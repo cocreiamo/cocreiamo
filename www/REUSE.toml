@@ -1,0 +1,15 @@
+version = 1
+
+# The code that builds and tests the site.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# What the site says and shows: its pages, its images, its marks.
+[[annotations]]
+path = ["src/**/*.md", "src/**/*.jpg", "src/**/*.png", "src/**/*.ico", "src/**/*.svg", "src/_data/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
+SPDX-License-Identifier = "LicenseRef-AllRightsReserved"
