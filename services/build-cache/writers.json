@@ -1,0 +1,12 @@
+[
+    {
+        "repository": "cocreiamo/anima",
+        "repository_id": "1474297630",
+        "repository_owner_id": "220197847",
+        "workflow_refs": [
+            "cocreiamo/anima/.github/workflows/system-tests.yml@refs/heads/main",
+            "cocreiamo/anima/.github/workflows/tool-mirror.yml@refs/heads/main"
+        ],
+        "reusable_workflow_refs": []
+    }
+]
