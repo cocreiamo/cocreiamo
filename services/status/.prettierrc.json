@@ -1,0 +1,5 @@
+{
+    "printWidth": 140,
+    "tabWidth": 4,
+    "overrides": [{ "files": ["*.yml", "*.yaml", "*.md", "package.json"], "options": { "tabWidth": 2 } }]
+}

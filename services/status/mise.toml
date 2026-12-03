@@ -1,0 +1,160 @@
+# Single entry point for the maintainer and CI: `mise run <task>`.
+# Every version here is exact: no ranges, no "latest". Where a tool is also
+# pinned by cocreiamo/infrastructure, the version is the same.
+
+[settings]
+# mise.lock records the download URL and checksum of every tool below.
+lockfile = true
+
+[tools]
+# The packages of npm (Prettier, TypeScript, Vitest, Wrangler) are pinned by
+# package-lock.json and run through the scripts of package.json.
+node = "26.13.1"
+# Java runs the validator of the requirements model; Python runs the shared
+# checks and the generator; uv installs REUSE.
+java = "temurin-21.0.13+9.0.LTS"
+python = "3.15.2"
+uv = "0.13.10"
+"pipx:reuse" = "6.3.0"
+# Decision records in MADR; not in mise's registry, hence the github backend.
+"github:joshrotenberg/adrs" = "0.13.0"
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+ruff = "0.17.6"
+taplo = "0.10.0"
+typos = "1.52.2"
+committed = "1.1.12"
+
+[env]
+# uv must use the Python pinned above, never one it downloads itself.
+UV_PYTHON_PREFERENCE = "only-system"
+# Everything generated or cached lives in .cache/, beside what npm and Wrangler write.
+PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
+# OMG SysML v2 Pilot Implementation, the validator of model/.
+SYSML_PILOT_RELEASE = "2026-09.1"
+SYSML_PILOT_VERSION = "0.63.1"
+SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
+
+[tasks.install]
+description = "Install the packages of package-lock.json"
+run = "npm ci --no-audit --no-fund"
+sources = ["package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks.test]
+description = "Run the automated verifications, in the runtime the Worker runs in"
+depends = ["install"]
+run = "npm test"
+
+[tasks."worker:check"]
+description = "Check that the Worker builds from its configuration"
+depends = ["install"]
+run = "npx wrangler deploy --dry-run"
+
+[tasks."model:check"]
+description = "Validate the SysML v2 requirements model"
+# The shared tasks take their own repository as the root: the validator they
+# download is kept in shared/.cache/, which that repository ignores.
+run = "MISE_PROJECT_ROOT={{config_root}}/shared shared/mise-tasks/model/check {{config_root}}/shared/requirements/traceability.sysml {{config_root}}/model/status.sysml {{config_root}}/model/requirements"
+
+[tasks."requirements:trace"]
+description = "Check the backward trace of the requirements: a source for each, a requirement for each verification, and the requirements each work item satisfies"
+# The trace library of shared/ and the model are assembled in one directory, which the shared check reads.
+run = 'shared/mise-tasks/requirements/trace --root {{config_root}} --model "$(mise-tasks/model/assemble)"'
+dir = "{{config_root}}"
+
+[tasks."work:check"]
+description = "Check the work records of work/ with the shared check"
+run = "shared/mise-tasks/work/check"
+
+[tasks."generate:check"]
+description = "Fail if a generated file is out of date, a test verifies no requirement or a requirement has no verification; writes nothing"
+depends = ["install"]
+run = "mise-tasks/generate --check"
+
+[tasks."adr:check"]
+description = "Check the decision records: required sections, statuses, dates, numbering, broken links"
+run = "adrs doctor --warnings-as-errors"
+
+[tasks."workflows:check"]
+description = "Analyse the GitHub Actions workflows (syntax, permissions, injection, unpinned actions)"
+run = ["actionlint", "zizmor --offline .github/workflows"]
+
+[tasks."naming:check"]
+description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
+run = "shared/mise-tasks/naming/check"
+
+[tasks."comments:check"]
+description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
+run = "shared/mise-tasks/comments/check"
+
+[tasks."licenses:check"]
+description = "Check that every file carries copyright and licence information (REUSE)"
+run = "reuse lint"
+
+[tasks."secrets:check"]
+description = "Scan the repository for committed secrets"
+run = "gitleaks git --no-banner --redact"
+
+[tasks.lint]
+description = "Lint and check the formatting of the repository's files"
+depends = ["install"]
+run = [
+  "npm run format",
+  "npm run types",
+  "ruff check --isolated mise-tasks/generate",
+  "ruff format --isolated --check mise-tasks/generate",
+  "taplo fmt --check",
+  "typos",
+]
+
+[tasks.format]
+description = "Write the generated files, then format the repository's files"
+depends = ["generate"]
+run = [
+  "npm run format:write",
+  "ruff format --isolated mise-tasks/generate",
+  "taplo fmt",
+]
+
+[tasks.check]
+description = "Run every check"
+depends = [
+  "adr:check",
+  "model:check",
+  "generate:check",
+  "licenses:check",
+  "secrets:check",
+  "lint",
+  "worker:check",
+  "workflows:check",
+  "naming:check",
+  "comments:check",
+  "work:check",
+  "requirements:trace",
+  "test",
+]
+
+# ---- Git hooks, installed by `mise run hooks:install` -----------------------
+
+[tasks."pre-commit"]
+description = "Git pre-commit hook: formatting and lint; the other checks run hosted on every push"
+depends = ["lint"]
+
+[tasks."commit-msg"]
+description = "Git commit-msg hook: the message follows Conventional Commits"
+run = "committed --commit-file"
+
+[tasks."pre-push"]
+description = "Git pre-push hook: no secret leaves the machine; a pushed secret cannot be withdrawn"
+depends = ["secrets:check"]
+
+[tasks."hooks:install"]
+description = "Install the git hooks that run the three tasks above"
+run = [
+  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
+  "mise generate git-pre-commit --write --hook commit-msg --task commit-msg",
+  "mise generate git-pre-commit --write --hook pre-push --task pre-push",
+]

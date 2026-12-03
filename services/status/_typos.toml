@@ -1,0 +1,14 @@
+[files]
+extend-exclude = [
+  ".cache/",
+  "shared/",
+  "LICENSE",
+  "LICENSES/",
+  "*.lock",
+  "package-lock.json",
+]
+
+# The founder's words are quoted in the language they were said
+# (shared/skills/recording-decisions.md, rule 12).
+[default]
+extend-ignore-re = ["(?m)^words: .*$"]
