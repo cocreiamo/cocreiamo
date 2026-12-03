@@ -2,7 +2,7 @@
 
 This is the part of the architecture repository of the cocreiamo organization that every other repository needs: what an agent working in any repository must read (the glossary, principles, requirements, standards, skills, agents, roles and memory model). The part read to decide and to remember (strategy, capabilities, products, decisions, compliance reviews and learnings) is in [`cocreiamo/architecture`](https://github.com/cocreiamo/architecture), split by use: a file stays here only if an agent working in another repository needs it. This repository also holds the shared mechanism that carries them out: reusable workflows, hooks, tool adapters, mise tasks and their tests. In the monorepo it is the folder `shared/`. The terms are in `GLOSSARY.md`.
 
-GitHub applies its community health files (code of conduct, contributing guide, security policy, issue forms and pull request template) to every repository that has none of its own. The organization profile is in `profile/README.md`. The default licence of the organization's repositories is AGPL-3.0-only, and a repository may override it with its own, stated in that repository; this repository uses the default.
+GitHub applies its community health files (code of conduct, contributing guide, security policy, issue forms and pull request template) to every repository that has none of its own. The default licence of the organization's repositories is AGPL-3.0-only, and a repository may override it with its own, stated in that repository; this repository uses the default.
 
 ## Layout
 

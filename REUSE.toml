@@ -43,7 +43,7 @@ SPDX-License-Identifier = "Apache-2.0"
 
 # Contributor Covenant 3.0, adapted only in its contact address.
 [[annotations]]
-path = "shared/CODE_OF_CONDUCT.md"
+path = "CODE_OF_CONDUCT.md"
 precedence = "override"
 SPDX-FileCopyrightText = "Organization for Ethical Source"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
