@@ -50,6 +50,7 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file"
 run = [
   "reuse lint",
+  "mise run third_party:check",
   "mise run workflows:check",
   "mise run secrets:check",
   "mise run generate:check",
@@ -63,6 +64,16 @@ run = [
 [tasks.format]
 description = "Format every file of the monorepo with the one configuration of the root"
 run = ["prettier --write .", "taplo fmt"]
+
+[tasks."third_party:check"]
+description = "Every folder of third_party/ carries a METADATA.toml (its upstream, the commit it is based on, its licence and our patches)"
+run = """
+status=0
+for dir in third_party/*/; do
+  [ -f "${dir}METADATA.toml" ] || { echo "third_party:check: ${dir} has no METADATA.toml" >&2; status=1; }
+done
+exit $status
+"""
 
 [tasks."secrets:check"]
 description = "Scan the whole history of the monorepo for committed secrets"

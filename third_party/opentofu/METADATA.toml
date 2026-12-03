@@ -1,0 +1,12 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/opentofu/opentofu"
+upstream_ref = "main"
+upstream_commit = "b71d43c2b4cbb781189feb3bd8d4df5aece1924d"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/anima-opentofu"
+fork_ref = "main"
+fork_commit = "b71d43c2b4cbb781189feb3bd8d4df5aece1924d"
+license = "MPL-2.0"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream main
+behind_by = 29  # upstream commits the fork does not have yet
+imported = "2026-12-04"

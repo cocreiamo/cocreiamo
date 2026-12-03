@@ -1,0 +1,12 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/percona/pg_oidc_validator"
+upstream_ref = "main"
+upstream_commit = "70c1c12330c46eb337d10829cf9662a605f1da81"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/anima-pg-oidc-validator"
+fork_ref = "main"
+fork_commit = "70c1c12330c46eb337d10829cf9662a605f1da81"
+license = "Apache-2.0"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream main
+behind_by = 0  # upstream commits the fork does not have yet
+imported = "2026-12-04"

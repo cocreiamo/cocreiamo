@@ -1,0 +1,18 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/PostgREST/postgrest-openapi"
+upstream_ref = "main"
+upstream_commit = "a7089ac42895ff5a699e28939ac5819fdd677e2b"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/postgrest-openapi"
+fork_ref = "main"
+fork_commit = "a7089ac42895ff5a699e28939ac5819fdd677e2b"
+license = "MIT"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream main
+behind_by = 0  # upstream commits the fork does not have yet
+imported = "2026-12-04"
+
+[[branches_not_imported]]
+name = "cocreiamo"
+ahead_by = 10
+behind_by = 0
+reason = "a branch of our fork that is not its default branch; the default branch is the one we use"

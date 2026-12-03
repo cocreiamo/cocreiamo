@@ -1,0 +1,12 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/grafana/mimir"
+upstream_ref = "main"
+upstream_commit = "352702b21638d7418e38af7cbc0c50b2a45cb100"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/mimir"
+fork_ref = "main"
+fork_commit = "352702b21638d7418e38af7cbc0c50b2a45cb100"
+license = "AGPL-3.0-only"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream main
+behind_by = 294  # upstream commits the fork does not have yet
+imported = "2026-12-04"
