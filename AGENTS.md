@@ -7,6 +7,7 @@ This repository holds, in folders, what used to be separate repositories. Work i
 | Folder               | What it is                                                                                              |
 | -------------------- | ------------------------------------------------------------------------------------------------------- |
 | `shared/`            | The standards, skills, agents, roles, hooks and mise tasks of the organization (start there)            |
+| `anima/`             | The product: requirements first, no code yet; core (AGPL), ee, config                                   |
 | `architecture/`      | Strategy, capabilities, decisions, compliance, learnings, work records of the architecture              |
 | `infrastructure/`    | The platform as code (never apply from a session; the pipeline applies)                                 |
 | `services/*`         | The Workers: `build-cache`, `sites`, `status`                                                           |
