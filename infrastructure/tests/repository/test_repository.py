@@ -25,6 +25,11 @@ def load_toml(name):
     return tomllib.loads((ROOT / name).read_text())
 
 
+def load_root_toml(name):
+    """A file of the root of the monorepo, which holds what spans the folders."""
+    return tomllib.loads((ROOT.parent / name).read_text())
+
+
 def repository_files(root=ROOT):
     """Files of the repository, tracked or not ignored."""
     out = subprocess.run(
@@ -52,11 +57,9 @@ def texts():
 
 
 def unit_files():
-    """The OpenTofu files of the units, outside the cache and the shared standards."""
+    """The OpenTofu files of the units, outside the cache."""
     return sorted(
-        p
-        for p in ROOT.rglob("*.tf")
-        if not {".cache", "shared"} & set(p.relative_to(ROOT).parts)
+        p for p in ROOT.rglob("*.tf") if not {".cache"} & set(p.relative_to(ROOT).parts)
     )
 
 
@@ -164,7 +167,7 @@ def units():
 def workflow_texts():
     return {
         path.name: path.read_text()
-        for path in (ROOT / ".github" / "workflows").glob("*.yml")
+        for path in (ROOT.parent / ".github" / "workflows").glob("*.yml")
     }
 
 
@@ -476,7 +479,11 @@ def encrypted_files():
 
 
 def scan(root):
-    return run(["gitleaks", "git", "--no-banner", "--redact"], cwd=root)
+    # The configuration of the monorepo root: the default rules and one generated file allowed.
+    config = str(ROOT.parent / ".gitleaks.toml")
+    return run(
+        ["gitleaks", "git", "--no-banner", "--redact", "--config", config], cwd=root
+    )
 
 
 def test_no_secret_in_clear_in_repository():
@@ -692,7 +699,16 @@ def tasks():
         capture_output=True,
         text=True,
     ).stdout
-    return {task["name"] for task in json.loads(listed)}
+    # In a monorepo mise names a task `//<folder>:<task>`; the tasks of this folder lose that prefix.
+    names = set()
+    for task in json.loads(listed):
+        name = task["name"]
+        if name.startswith("//"):
+            folder, _, name = name[2:].partition(":")
+            if folder != "infrastructure":
+                continue
+        names.add(name)
+    return names
 
 
 def test_procedures_written():
@@ -821,24 +837,31 @@ def issue_faults(settings, texts, renovate):
 
 
 def issue_texts():
-    paths = [*(ROOT / ".github" / "workflows").glob("*.yml")]
+    paths = [*(ROOT.parent / ".github" / "workflows").glob("*.yml")]
     paths += [
         p
         for p in (ROOT / "mise-tasks").rglob("*")
         if p.is_file() and p.suffix != ".pyc"
     ]
-    return {str(p.relative_to(ROOT)): p.read_text() for p in paths}
+    return {
+        str(p.relative_to(ROOT if ROOT in p.parents else ROOT.parent)): p.read_text()
+        for p in paths
+    }
 
 
 def test_the_repository_keeps_no_issues():
     settings = declared_merge_settings()["infrastructure"]
-    renovate = json.loads((ROOT / ".github" / "renovate-global.json").read_text())
+    renovate = json.loads(
+        (ROOT.parent / ".github" / "renovate-global.json").read_text()
+    )
     assert not issue_faults(settings, issue_texts(), renovate)
 
 
 def test_the_repository_keeps_no_issues_detects_violation():
     settings = declared_merge_settings()["infrastructure"]
-    renovate = json.loads((ROOT / ".github" / "renovate-global.json").read_text())
+    renovate = json.loads(
+        (ROOT.parent / ".github" / "renovate-global.json").read_text()
+    )
     texts = issue_texts()
     assert issue_faults({**settings, "has_issues": True}, texts, renovate)
     assert issue_faults({}, texts, renovate)
@@ -860,11 +883,18 @@ def test_the_repository_keeps_no_issues_detects_violation():
 # ---- The repository is licensed under AGPL-3.0-only ----------------------------
 
 
+def covers_folder(annotation):
+    """The annotation of the root REUSE.toml that covers this folder, whole."""
+    paths = annotation.get("path")
+    paths = [paths] if isinstance(paths, str) else paths
+    return "**" in paths or "infrastructure/**" in paths
+
+
 def licence_faults(annotations, licence_files):
     """`annotations` is the `annotations` table of REUSE.toml; `licence_files`
     the names in LICENSES/: the annotation that covers every file gives the
     one licence, and its text is kept with the repository."""
-    default = [a for a in annotations if a.get("path") == "**"]
+    default = [a for a in annotations if covers_folder(a)]
     faults = []
     if len(default) != 1:
         faults.append("no single annotation covers every file")
@@ -876,21 +906,21 @@ def licence_faults(annotations, licence_files):
 
 
 def test_the_repository_is_licensed_under_agpl_3_0_only():
-    annotations = load_toml("REUSE.toml")["annotations"]
-    files = {p.name for p in (ROOT / "LICENSES").iterdir()}
+    annotations = load_root_toml("REUSE.toml")["annotations"]
+    files = {p.name for p in (ROOT.parent / "LICENSES").iterdir()}
     assert not licence_faults(annotations, files)
 
 
 def test_the_repository_is_licensed_under_agpl_3_0_only_detects_violation():
-    annotations = load_toml("REUSE.toml")["annotations"]
-    files = {p.name for p in (ROOT / "LICENSES").iterdir()}
+    annotations = load_root_toml("REUSE.toml")["annotations"]
+    files = {p.name for p in (ROOT.parent / "LICENSES").iterdir()}
     other = [
-        {**a, "SPDX-License-Identifier": "Apache-2.0"} if a["path"] == "**" else a
+        {**a, "SPDX-License-Identifier": "Apache-2.0"} if covers_folder(a) else a
         for a in annotations
     ]
     assert licence_faults(other, files)
     assert licence_faults(annotations, files - {"AGPL-3.0-only.txt"})
-    assert licence_faults([a for a in annotations if a["path"] != "**"], files)
+    assert licence_faults([a for a in annotations if not covers_folder(a)], files)
 
 
 # ---- The repositories the code creates ---------------------------------------
@@ -922,7 +952,7 @@ def test_the_monorepo_is_declared_everywhere():
         "cocreiamo",
         declared_merge_settings(),
         load_toml("architecture.toml")["nodes"],
-        (ROOT / ".github/workflows/updates.yml").read_text(),
+        (ROOT.parent / ".github/workflows/updates.yml").read_text(),
         (ROOT / "source-control/repositories.tf").read_text(),
     )
 

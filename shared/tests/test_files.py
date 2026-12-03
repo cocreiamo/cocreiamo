@@ -65,7 +65,7 @@ def test_R8_workflows_well_formed_detects_violation(tmp_path):
 
 
 def test_R9_workflows_secure():
-    passes(run(["zizmor", "--offline", ".github/workflows"]))
+    passes(run(["zizmor", "--offline", ".github/workflows"], cwd=ROOT.parent))
 
 
 def test_R9_workflows_secure_detects_violation(tmp_path):

@@ -28,7 +28,7 @@ the product can?
 
 - No machine to keep running, except those declared in the architecture
   repository, and nothing to remember for years
-  ([principles](../../skills/infrastructure-principles.md), rule 10).
+  ([principles](../../skills/infrastructure-principles/SKILL.md), rule 10).
 - No credential that outlives a run is stored where a branch can read it.
 - What decides who may write is checked by the platform, not by a
   convention a workflow is trusted to follow.

@@ -3,7 +3,8 @@
 The sources are `skills/<name>/SKILL.md` (the Agent Skills open format, agentskills.io/specification),
 `agents/<team>.md` and `roles/<role>.md` (the machine-readable front matter described in
 `skills/composing-agents/SKILL.md`). The one adapter written is Claude Code's: `.claude/skills/`,
-`.claude/rules/`, `.claude/agents/` and a `CLAUDE.md` that imports `AGENTS.md`. The decisions are
+`.claude/rules/`, `.claude/agents/` and a `CLAUDE.md` that imports `AGENTS.md`. In a monorepo the skills of every
+folder's own `skills/` are read too (one generator, one `.claude/`). The decisions are
 functions of the text they are given; the files are read and written only by `main`. A generated file
 is never edited by hand: `check` generates again in a temporary directory and fails on any difference.
 """
@@ -280,21 +281,44 @@ def kind_of(text):
     return parsed[0].get("kind") if parsed else None
 
 
-def read_sources(shared):
+def read_sources(shared, skill_directories=()):
+    """The sources: the skills of `shared/skills` and of every directory of `skill_directories`
+    (the `skills/` folders of the other folders of a monorepo), the agents and the roles of
+    `shared`. A skill name that two directories both hold is a fault."""
     shared = Path(shared)
-    skills, other = {}, {}
-    for directory in sorted((shared / "skills").glob("*/")):
-        if (directory / "SKILL.md").is_file():
-            skills[directory.name] = (directory / "SKILL.md").read_text()
-        for file in sorted(directory.rglob("*")):
-            if file.is_file() and file != directory / "SKILL.md":
-                other[file.relative_to(shared / "skills").as_posix()] = file.read_text()
+    skills, other, clashes = {}, {}, []
+    for base in [shared / "skills", *map(Path, skill_directories)]:
+        for directory in sorted(base.glob("*/")):
+            if (directory / "SKILL.md").is_file():
+                if directory.name in skills:
+                    clashes.append(
+                        f"skill {directory.name} is in more than one skills directory"
+                    )
+                skills[directory.name] = (directory / "SKILL.md").read_text()
+            for file in sorted(directory.rglob("*")):
+                if file.is_file() and file != directory / "SKILL.md":
+                    other[file.relative_to(base).as_posix()] = file.read_text()
+    if clashes:
+        raise ValueError("\n".join(clashes))
     groups = [
         {p.stem: p.read_text() for p in sorted((shared / d).glob("*.md"))}
         for d in ("agents", "roles")
     ]
     agents = {s: t for s, t in groups[0].items() if kind_of(t) == "charter"}
     return skills, agents, groups[1], other
+
+
+def folder_skill_directories(root, shared):
+    """The `skills/` directories of the folders of the monorepo at root, shared excepted."""
+    root = Path(root)
+    found = [*root.glob("*/skills"), *root.glob("*/*/skills")]
+    return sorted(
+        p
+        for p in found
+        if p.is_dir()
+        and p.parent != Path(shared)
+        and not any(part.startswith(".") for part in p.relative_to(root).parts)
+    )
 
 
 def present(root):
@@ -313,9 +337,9 @@ def seeded_present(root):
     }
 
 
-def write(root, shared):
+def write(root, shared, skill_directories=()):
     """Generate into root: replace the generated directories, seed what is absent."""
-    files = generate(*read_sources(shared))
+    files = generate(*read_sources(shared, skill_directories))
     root = Path(root)
     for directory in GENERATED_DIRECTORIES:
         if (root / directory).is_dir():
@@ -329,10 +353,10 @@ def write(root, shared):
     return files
 
 
-def check(root, shared):
+def check(root, shared, skill_directories=()):
     """Generate again in a temporary directory and report every difference with root."""
     with tempfile.TemporaryDirectory() as scratch:
-        expected = write(scratch, shared)
+        expected = write(scratch, shared, skill_directories)
     return differences(expected, present(root), seeded_present(root))
 
 
@@ -346,15 +370,28 @@ def main(argv):
     parser.add_argument("action", choices=["write", "check"])
     parser.add_argument("--root", type=Path, default=Path.cwd())
     parser.add_argument("--shared", type=Path, default=None)
+    parser.add_argument(
+        "--skills",
+        type=Path,
+        action="append",
+        default=None,
+        help="a directory of skills besides shared/skills; repeatable (default: the skills/ "
+        "folder of every folder of the monorepo at root)",
+    )
     args = parser.parse_args(argv)
     root = args.root.resolve()
     shared = (args.shared or default_shared(root)).resolve()
+    skill_directories = (
+        [p.resolve() for p in args.skills]
+        if args.skills is not None
+        else folder_skill_directories(root, shared)
+    )
     try:
         if args.action == "write":
-            files = write(root, shared)
+            files = write(root, shared, skill_directories)
             print(f"generate: {len(files)} files written in {root}")
             return 0
-        faults = check(root, shared)
+        faults = check(root, shared, skill_directories)
     except ValueError as error:
         print(f"generate: {error}", file=sys.stderr)
         return 1

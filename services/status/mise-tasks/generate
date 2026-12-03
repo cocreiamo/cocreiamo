@@ -21,9 +21,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # The shared reader and the export task it calls take the shared repository as their root.
-os.environ["MISE_PROJECT_ROOT"] = str(ROOT / "shared")
-sys.path.insert(0, str(ROOT / "shared" / "tests"))
-sys.path.insert(0, str(ROOT / "shared" / "mise-tasks" / "requirements"))
+SHARED = Path(os.environ["SHARED"])
+os.environ["MISE_PROJECT_ROOT"] = str(SHARED)
+sys.path.insert(0, str(SHARED / "tests"))
+sys.path.insert(0, str(SHARED / "mise-tasks" / "requirements"))
 
 sysml_model = importlib.import_module("sysml_model")
 sysml_reader = importlib.import_module("sysml_reader")

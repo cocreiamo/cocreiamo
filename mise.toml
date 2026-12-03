@@ -1,0 +1,88 @@
+# The root of the monorepo: the one entry point of a person and of CI (`mise run <task>`).
+# Every folder keeps its own `mise.toml` and `mise.lock` (its tools, exact); this file holds what
+# spans the folders and the variables every folder reads. Tasks of a folder are named
+# `//<folder>:<task>`; from inside a folder the plain name works.
+
+monorepo_root = true
+
+[monorepo]
+# Listed, not discovered: the automatic discovery is deprecated and also finds `shared/mise-tasks`.
+config_roots = [
+  "architecture",
+  "infrastructure",
+  "releases",
+  "services/build-cache",
+  "services/sites",
+  "services/status",
+  "shared",
+  "www",
+]
+
+[settings]
+lockfile = true
+
+[tools]
+python = "3.13.18"
+uv = "0.13.10"
+node = "24.22.3"
+"pipx:reuse" = "6.3.0"
+"npm:prettier" = "3.10.1"
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+taplo = "0.10.0"
+typos = "1.52.2"
+ruff = "0.17.6"
+shellcheck = "0.11.0"
+
+[env]
+# The shared standards and tasks, at any depth: every folder reads them from here.
+SHARED = "{{config_root}}/shared"
+UV_PYTHON_PREFERENCE = "only-system"
+PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+
+[tasks."root:check"]
+description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of the root files"
+run = [
+  "reuse lint",
+  "mise run workflows:check",
+  "mise run secrets:check",
+  "mise run generate:check",
+  "prettier --check .",
+  "taplo fmt --check",
+  "typos",
+]
+
+[tasks."secrets:check"]
+description = "Scan the whole history of the monorepo for committed secrets"
+run = "$SHARED/mise-tasks/secrets/check ."
+
+[tasks."workflows:check"]
+description = "Analyse the GitHub Actions workflows of the monorepo (syntax, permissions, injection, unpinned actions) and apply the shared guard checks"
+run = "$SHARED/mise-tasks/workflows/check --root ."
+
+[tasks.generate]
+description = "Write the files Claude Code reads (.claude/) from the skills of shared/ and of every folder"
+run = "$SHARED/mise-tasks/generate/_default --root ."
+
+[tasks."generate:check"]
+description = "Fail on any difference between .claude/ and what the generator writes"
+run = "$SHARED/mise-tasks/generate/check --root ."
+
+[tasks."ci:changed"]
+description = "Print which folders a change touches (for $GITHUB_OUTPUT)"
+run = "$SHARED/mise-tasks/ci/changed"
+
+[tasks.check]
+description = "Every check of every folder, then the checks that span the folders (`//...:check` would run this task again)"
+run = [
+  "mise run //shared:check",
+  "mise run //architecture:check",
+  "mise run //infrastructure:check",
+  "mise run //services/build-cache:check",
+  "mise run //services/sites:check",
+  "mise run //services/status:check",
+  "mise run //releases:check",
+  "mise run //www:check",
+  "mise run root:check",
+]

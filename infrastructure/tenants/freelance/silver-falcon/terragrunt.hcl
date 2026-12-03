@@ -8,7 +8,7 @@ include "root" {
 }
 
 terraform {
-  source = "${get_repo_root()}/modules/tenant//."
+  source = "${get_parent_terragrunt_dir()}/modules/tenant//."
 }
 
 # The tenant's real names and identifiers, which are not public (ADR-0008).

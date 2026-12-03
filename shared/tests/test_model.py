@@ -238,7 +238,8 @@ SCRIPTS = (
     " mise-tasks/setup/install mise-tasks/setup/check"
     " mise-tasks/generate/_default mise-tasks/generate/check"
     " mise-tasks/work/check mise-tasks/work/index/_default mise-tasks/work/index/check"
-    " mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/requirements/trace"
+    " mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/work/next"
+    " mise-tasks/ci/changed mise-tasks/due/scan mise-tasks/requirements/trace"
     " mise-tasks/requirements/language mise-tasks/requirements/view"
     " mise-tasks/secrets/check mise-tasks/flaky/check mise-tasks/metrics/report mise-tasks/metrics/series mise-tasks/metrics/series-check mise-tasks/workflows/check"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
@@ -284,8 +285,14 @@ CHECKS = {
         "reworkRateIsDoneItemsReopenedOrRejudged",
         "rejectedVerdictsAreCountedFromTheLog",
         "costPerWorkItemIsReadFromEndOfTaskNumbers",
+        "dueDatesBecomeWorkItems",
+        "dueScanIsIdempotent",
+        "closedRecurringRecordGetsItsNextOccurrence",
+        "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
+        "aChangeTouchesOnlyTheFoldersItLiesIn",
+        "sharedAndRootConfigurationTouchEveryFolder",
     ],
-    "mise run work:check": ["workRecordsWellFormed"],
+    "mise run work:check": ["workRecordsWellFormed", "workDueAndEveryAreValid"],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
     "mise run requirements:trace -- --require-attributes": [
         "everyRequirementHasSource",
@@ -342,7 +349,14 @@ def check_task_faults(commands, checks, requirements):
 
 def test_R6_every_check_is_a_requirement(model):
     mise = tomllib.loads((ROOT / "mise.toml").read_text())
-    commands = mise["tasks"]["check"]["run"]
+    root = tomllib.loads((ROOT.parent / "mise.toml").read_text())
+    # The check of this folder and the check that spans the folders (reuse, workflows, secrets,
+    # the generated files, the root files) are the two halves of the commit moment of the monorepo.
+    commands = list(
+        dict.fromkeys(
+            mise["tasks"]["check"]["run"] + root["tasks"]["root:check"]["run"]
+        )
+    )
     assert commands, "the check task runs nothing"
     faults = check_task_faults(commands, CHECKS, set(requirement_docs(model)))
     assert not faults, faults

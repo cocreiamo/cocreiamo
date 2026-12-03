@@ -23,7 +23,7 @@ code in this repository?
 
 - Adopt what is maintained and widely used; nothing here should need
   attention for years
-  ([principles](../../skills/infrastructure-principles.md)).
+  ([principles](../../skills/infrastructure-principles/SKILL.md)).
 - Every credential and every delegation is one more thing that can be
   misused.
 - What is configured by hand is declared, never forgotten (requirement

@@ -1,0 +1,14 @@
+[files]
+extend-exclude = [
+  ".cache/",
+  ".claude/",
+  "LICENSE",
+  "LICENSES/",
+  "*.lock",
+  "/architecture/",
+  "/infrastructure/",
+  "/releases/",
+  "/services/",
+  "/shared/",
+  "/www/",
+]

@@ -56,40 +56,36 @@ run = [
   "tofu fmt -check -recursive",
   "terragrunt hcl fmt --check",
   "tflint --recursive",
-  "trivy config --quiet --exit-code 1 --skip-dirs .cache --skip-dirs shared .",
+  "trivy config --quiet --exit-code 1 --skip-dirs .cache .",
 ]
 
 [tasks."adr:check"]
 description = "Check the decision records: required sections, statuses, dates, numbering, broken links"
 run = "adrs doctor --warnings-as-errors"
 
-[tasks."workflows:check"]
-description = "Check the GitHub workflows: actionlint, zizmor and the shared guard checks (no pull_request_target, no expression in a shell, minimal permissions, timeouts, agent workflows)"
-run = "shared/mise-tasks/workflows/check"
-
 [tasks."work:check"]
 description = "Check the work records of work/ (the shared standard)"
-run = "shared/mise-tasks/work/check"
+run = "$SHARED/mise-tasks/work/check"
 
 [tasks."work:index"]
 description = "Write work/INDEX.md from the work records"
-run = "shared/mise-tasks/work/index/_default"
+run = "$SHARED/mise-tasks/work/index/_default"
 
 [tasks."work:index:check"]
 description = "Check that work/INDEX.md is the index of the work records"
-run = "shared/mise-tasks/work/index/check"
+run = "$SHARED/mise-tasks/work/index/check"
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
-run = "shared/mise-tasks/requirements/trace"
+run = "$SHARED/mise-tasks/requirements/trace"
 
 [tasks."naming:check"]
 description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = "shared/mise-tasks/naming/check"
+run = "$SHARED/mise-tasks/naming/check"
 
 [tasks."comments:check"]
 description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
-run = "shared/mise-tasks/comments/check"
+run = "$SHARED/mise-tasks/comments/check"
 
 [tasks.test]
 description = "Run the automated verifications"
@@ -97,14 +93,6 @@ description = "Run the automated verifications"
 # and both after model:check has downloaded the pilot implementation.
 depends = ["generate:check"]
 run = "uv run --locked pytest"
-
-[tasks."licenses:check"]
-description = "Check that every file carries copyright and licence information (REUSE)"
-run = "reuse lint"
-
-[tasks."secrets:check"]
-description = "Scan the repository for committed secrets"
-run = "gitleaks git --no-banner --redact"
 
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
@@ -134,12 +122,9 @@ depends = [
   "adr:check",
   "model:check",
   "generate:check",
-  "licenses:check",
-  "secrets:check",
   "lint",
   "code:check",
   "code:test",
-  "workflows:check",
   "work:check",
   "work:index:check",
   "requirements:trace",

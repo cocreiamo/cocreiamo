@@ -4,7 +4,7 @@ This repository is the site at cocreiamo.com: static pages built with Eleventy a
 
 ## Start here
 
-The agent of this repository is defined once, in the shared repository `cocreiamo/.github`, which is here as `shared/`, pinned to a commit: `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform). What a repository of a site holds, and what it does not, is `shared/skills/keeping-a-site-repository/SKILL.md`: follow it. Where this file and the shared ones differ, say so to the founder rather than choose.
+The agent of this repository is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform). What a repository of a site holds, and what it does not, is `shared/skills/keeping-a-site-repository/SKILL.md`: follow it. Where this file and the shared ones differ, say so to the founder rather than choose.
 
 ## Working rules
 

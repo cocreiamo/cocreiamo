@@ -617,8 +617,11 @@ def test_installed_adapters_match_their_source(tmp_path):
     again = (project / setup_tool.SETTINGS).read_text()
     assert setup_tool.install_claude(project, pointer) == written
     assert (project / setup_tool.SETTINGS).read_text() == again
-    committed = setup_tool.read_settings(ROOT / setup_tool.SETTINGS)
-    assert setup_tool.claude_drift(committed, command, ADAPTER) == []
+    # The one `.claude/settings.json` is the monorepo root's: it names the adapter of shared/.
+    committed = setup_tool.read_settings(ROOT.parent / setup_tool.SETTINGS)
+    in_monorepo = setup_tool.adapter_command(ROOT.parent, ROOT)
+    assert in_monorepo == '"$CLAUDE_PROJECT_DIR"/shared/hooks/adapters/claude/pre-bash'
+    assert setup_tool.claude_drift(committed, in_monorepo, ADAPTER) == []
 
 
 def test_installed_adapters_match_their_source_detects_violation(tmp_path):

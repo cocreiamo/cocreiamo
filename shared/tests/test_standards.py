@@ -629,7 +629,7 @@ def timeout_faults(workflow, budget_seconds):
 def test_R23_commit_moment_within_budget(model):
     value, unit = thresholds(model)["R23"]["maxCommitMomentSeconds"]
     assert unit == "s", "the budget is a duration in seconds"
-    workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    workflow = (ROOT.parent / ".github" / "workflows" / "ci.yml").read_text()
     assert not timeout_faults(workflow, int(value))
 
 
@@ -731,11 +731,16 @@ def authorised_doors(decisions):
 
 def scanned_files():
     paths = [
-        *(ROOT / ".github" / "workflows").glob("*.yml"),
+        *(ROOT.parent / ".github" / "workflows").glob("*.yml"),
         ROOT / "mise.toml",
         *(p for p in (ROOT / "mise-tasks").rglob("*") if p.is_file()),
     ]
-    return {str(p.relative_to(ROOT)): p.read_text() for p in paths}
+
+    def name(path):
+        # A file of this folder by its path in the folder; a root workflow by its path at the root.
+        return str(path.relative_to(ROOT if ROOT in path.parents else ROOT.parent))
+
+    return {name(p): p.read_text() for p in paths}
 
 
 def test_R24_one_way_doors_need_decisions(records):

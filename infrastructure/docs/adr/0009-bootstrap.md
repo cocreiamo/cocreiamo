@@ -54,7 +54,7 @@ from changing its own permissions.
    - a budget with an alert, and a second billing contact.
 2. **What already exists is imported, not recreated**, by the method of the
    skill
-   [`infrastructure-adopting-existing-resources`](../../skills/infrastructure-adopting-existing-resources.md).
+   [`infrastructure-adopting-existing-resources`](../../skills/infrastructure-adopting-existing-resources/SKILL.md).
    What does not exist is created. Either way the unit ends up describing
    the whole.
 3. The founder applies it **by hand, with their own credentials**. It starts

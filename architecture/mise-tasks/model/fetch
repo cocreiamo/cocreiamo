@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 #MISE description="Fetch the SysML v2 pilot into the cache of shared/ and print its directory (the shared task, called from this repository's root)"
 #
-# The shared export task looks for the fetch task under the root of the repository
+# The shared export task looks for the fetch task under the root of the folder
 # that calls it; this one hands the work to the shared task, whose cache is
-# shared/.cache/sysml-pilot, the one the workflow restores.
+# shared/.cache/sysml-pilot ($SHARED comes from the root mise.toml), the one the workflow restores.
 set -euo pipefail
 
 root="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
-MISE_PROJECT_ROOT="$root/shared" exec "$root/shared/mise-tasks/model/fetch"
+MISE_PROJECT_ROOT="$SHARED" exec "$SHARED/mise-tasks/model/fetch"

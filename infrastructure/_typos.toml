@@ -1,9 +1,2 @@
 [files]
-extend-exclude = [
-  ".cache/",
-  "shared/",
-  "LICENSE",
-  "LICENSES/",
-  "*.lock",
-  "*.enc.yaml",
-]
+extend-exclude = [".cache/", "LICENSE", "LICENSES/", "*.lock", "*.enc.yaml"]

@@ -9,11 +9,12 @@ model, a clause source has an applicability with a rationale, and every requirem
 is verified.
 """
 
+import os
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SHARED = ROOT / "shared"
+SHARED = Path(os.environ.get("SHARED") or ROOT.parent / "shared")
 sys.path.insert(0, str(SHARED / "mise-tasks" / "requirements"))
 
 import sysml_reader as reader  # noqa: E402

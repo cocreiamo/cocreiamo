@@ -3,6 +3,7 @@
   work_tool.py check [--root DIR]            the records of work/
   work_tool.py index [--root DIR]            write work/INDEX.md from the records
   work_tool.py index --check [--root DIR]    fail when work/INDEX.md differs from what index writes
+  work_tool.py next [--root DIR] [--today D] the next occurrence of each closed record that has `every`
   work_tool.py claim RECORD --as WHO         create and push the branch work/<record stem>
   work_tool.py trailers [--base REF] [--strict]  the Authored-By or Assisted-By trailer of the commits of a pull request
 
@@ -17,7 +18,7 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 TYPES = (
@@ -41,6 +42,9 @@ OPTIONAL = (
     "target",
     "satisfies",
     "satisfies-reason",
+    "due",
+    "every",
+    "source",
 )
 EXPORTED = ("id", "title", "closed", "origin", "labels")
 LISTS = ("links", "touches", "labels")
@@ -101,6 +105,107 @@ def parse(text):
     return fields, match[2]
 
 
+# ---- Dates and recurrence ------------------------------------------------------------
+
+ISO_EVERY = re.compile(r"^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?$")
+SIMPLE_EVERY = re.compile(r"^(\d+) ?(day|week|month|year)s?$")
+
+
+def parse_every(text):
+    """(months, days) of a recurrence, an ISO 8601 duration of years, months, weeks and days
+    (`P3M`, `P1Y`, `P2W`) or a simple form (`3 months`, `1 year`, `10 days`); None when it
+    is neither or lasts no time."""
+    text = str(text).strip()
+    found = ISO_EVERY.match(text)
+    if found and text != "P" and "T" not in text:
+        years, months, weeks, days = (int(g or 0) for g in found.groups())
+        result = (12 * years + months, 7 * weeks + days)
+    elif found := SIMPLE_EVERY.match(text):
+        count, unit = int(found[1]), found[2]
+        result = {
+            "day": (0, count),
+            "week": (0, 7 * count),
+            "month": (count, 0),
+            "year": (12 * count, 0),
+        }[unit]
+    else:
+        return None
+    return result if result != (0, 0) else None
+
+
+def add_every(day, every):
+    """The date `every` after `day`; a month shorter than the day takes its last day."""
+    months, days = parse_every(every)
+    total = day.year * 12 + day.month - 1 + months
+    year, month = divmod(total, 12)
+    month += 1
+    last = (date(year + (month == 12), month % 12 + 1, 1) - timedelta(days=1)).day
+    return date(year, month, min(day.day, last)) + timedelta(days=days)
+
+
+def day_of(value):
+    """The date of `yyyy-mm-dd`, or None."""
+    if not isinstance(value, str) or not DATE.match(value):
+        return None
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def title_slug(title, limit=60):
+    """A lower-case slug of a title, cut at a word boundary."""
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+    if len(slug) > limit:
+        slug = slug[:limit].rsplit("-", 1)[0]
+    return slug or "item"
+
+
+def record_text(
+    *,
+    kind,
+    owner,
+    author,
+    created,
+    title,
+    description,
+    due=None,
+    every=None,
+    source=None,
+    priority="normal",
+    evidence=None,
+    reason,
+    note,
+):
+    """The text of a new open record, with the sections `record_faults` requires."""
+    head = [
+        "---",
+        f"type: {kind}",
+        "state: open",
+        f"owner: {owner}",
+        f"author: {author}",
+        f'created: "{created}"',
+        f"priority: {priority}",
+        "satisfies: none",
+        f"satisfies-reason: {json.dumps(reason)}",
+    ]
+    for key, value in (("due", due), ("every", every), ("source", source)):
+        if value:
+            head.append(f"{key}: {json.dumps(str(value))}")
+    head += ["links: []", "touches: []", "---", "", f"# {title}", ""]
+    body = ["## Description", "", description.strip(), ""]
+    if kind == "problem-report":
+        body += ["## Evidence", "", (evidence or "No evidence recorded.").strip(), ""]
+    body += ["## Log", "", f"- {created}T00:00Z {note}"]
+    return "\n".join(head + body) + "\n"
+
+
+def section(body, name):
+    """The text of the section `## name` of a record body, or an empty string."""
+    found = re.search(rf"(?ms)^## {re.escape(name)}\n\n(.*?)(?=^## |\Z)", body)
+    return found[1].strip() if found else ""
+
+
 # ---- The records ------------------------------------------------------------------
 
 
@@ -133,6 +238,18 @@ def record_faults(stem, text):
         value = fields.get(key, [])
         if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
             faults.append(f"{stem}.md: {key} is not a list of strings")
+    if fields.get("due") and day_of(str(fields["due"])) is None:
+        faults.append(f"{stem}.md: due {fields['due']!r} is not a date yyyy-mm-dd")
+    if fields.get("every"):
+        if parse_every(fields["every"]) is None:
+            faults.append(
+                f"{stem}.md: every {fields['every']!r} is not an ISO 8601 duration"
+                " (P3M) or a form like `3 months`"
+            )
+        if not fields.get("due"):
+            faults.append(f"{stem}.md: every needs a due date to count from")
+    if "source" in fields and not str(fields["source"]).strip():
+        faults.append(f"{stem}.md: source is empty")
     assignee = fields.get("assignee") or ""
     state = fields.get("state")
     if state == "in-progress" and not ASSIGNEE.match(str(assignee)):
@@ -372,6 +489,77 @@ def run_check(root):
     return faults
 
 
+# ---- Recurrence ---------------------------------------------------------------------
+
+NEXT_AUTHOR = "platform / work-next (script)"
+
+
+def next_records(records, today):
+    """[(stem, text)] of the occurrences to create: for each done record with `every` and
+    `due`, one new open record due `every` after the closed one, unless a record whose
+    source is `next:<stem>` exists already. The date counts from the due date, never from
+    the day of closing, so a late close does not move the series. A record that is dropped
+    ends its recurrence."""
+    parsed = {stem: parse(text) for stem, text in records}
+    taken = {
+        str(p[0].get("source")) for p in parsed.values() if p and p[0].get("source")
+    }
+    taken_stems = set(parsed)
+    made = []
+    for stem, found in sorted(parsed.items()):
+        if not found:
+            continue
+        fields, body = found
+        if fields.get("state") != "done" or not fields.get("every"):
+            continue
+        due = day_of(str(fields.get("due")))
+        if due is None or parse_every(fields["every"]) is None:
+            continue
+        source = f"next:{stem}"
+        if source in taken:
+            continue
+        title = title_of(stem, fields, body)
+        name = f"{today}-{title_slug(title)}"
+        suffix = 1
+        while name in taken_stems:
+            suffix += 1
+            name = f"{today}-{title_slug(title)}-{suffix}"
+        taken_stems.add(name)
+        taken.add(source)
+        made.append(
+            (
+                name,
+                record_text(
+                    kind=fields.get("type")
+                    if fields.get("type") in ("work-item", "problem-report")
+                    else "work-item",
+                    owner=fields.get("owner"),
+                    author=NEXT_AUTHOR,
+                    created=str(today),
+                    title=title,
+                    description=section(body, "Description")
+                    or f"The next occurrence of {stem}.",
+                    due=add_every(due, fields["every"]).isoformat(),
+                    every=fields["every"],
+                    source=source,
+                    priority=fields.get("priority") or "normal",
+                    evidence="The previous occurrence was closed; see its record.",
+                    reason="a recurring record repeats the work of the one it follows",
+                    note=f"opened by work:next after {stem} was closed",
+                ),
+            )
+        )
+    return made
+
+
+def run_next(root, today):
+    made = next_records(read_records(root), today)
+    for stem, text in made:
+        (Path(root) / "work" / f"{stem}.md").write_text(text)
+        print(f"created work/{stem}.md")
+    return []
+
+
 def run_index(root, check):
     path = Path(root) / "work" / "INDEX.md"
     expected = index_text(read_records(root))
@@ -390,9 +578,11 @@ def report(faults):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    for name in ("check", "index", "trailers", "claim"):
+    for name in ("check", "index", "trailers", "claim", "next"):
         p = sub.add_parser(name)
         p.add_argument("--root", default=os.getcwd())
+        if name == "next":
+            p.add_argument("--today", default=None, help="yyyy-mm-dd, for a test")
         if name == "index":
             p.add_argument("--check", action="store_true")
         if name == "trailers":
@@ -407,6 +597,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.command == "check":
         return report(run_check(args.root))
+    if args.command == "next":
+        today = day_of(args.today) if args.today else datetime.now(UTC).date()
+        if today is None:
+            parser.error("--today is not a date yyyy-mm-dd")
+        return report(run_next(args.root, today))
     if args.command == "index":
         return report(run_index(args.root, args.check))
     if args.command == "claim":

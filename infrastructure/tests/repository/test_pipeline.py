@@ -11,12 +11,21 @@ import re
 import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOWS = ROOT / ".github" / "workflows"
+WORKFLOWS = ROOT.parent / ".github" / "workflows"
 TASKS = ROOT / "mise-tasks" / "pipeline"
 MARKER = "marker-7f3a9c-never-public"
+
+# The workflows of the infrastructure pipeline are moved to the root `.github/workflows/` and
+# disabled in the import of the monorepo (no trigger, no job of the old shape); these checks read
+# their triggers and jobs, so they return with the workflows, in the round named here.
+SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
+    "the pipeline workflows are disabled in the import; see "
+    "architecture/work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
+)
 
 
 def workflow(name):
@@ -254,6 +263,7 @@ def without_command(job, fragment):
     job["steps"] = [s for s in job["steps"] if fragment not in s.get("run", "")]
 
 
+@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_every_change_planned():
     assert not planned_faults(workflow("plan.yml"), workflow_texts())
 
@@ -467,10 +477,12 @@ def drift_faults(drift):
     return faults
 
 
+@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported():
     assert not drift_faults(workflow("drift.yml"))
 
 
+@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported_detects_violation():
     drift = workflow("drift.yml")
 

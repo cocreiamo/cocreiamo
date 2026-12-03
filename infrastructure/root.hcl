@@ -18,7 +18,7 @@ locals {
   backend_local  = <<-LOCAL
     terraform {
       backend "local" {
-        path = "${get_repo_root()}/.cache/state/${path_relative_to_include()}.tfstate"
+        path = "${get_parent_terragrunt_dir()}/.cache/state/${path_relative_to_include()}.tfstate"
       }
     }
   LOCAL

@@ -1,0 +1,46 @@
+name: Publish
+
+# DISABLED in the import: the job is guarded off. In the old repository a request that carries
+# a credential of the promotion started it (releases/README.md); in the monorepo any branch can
+# carry a workflow, so the release is rebound to the provenance of the image and the approval
+# of the founder (a later round) before this file runs. Only `workflow_dispatch` starts it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: The candidate image, by digest
+        type: string
+        required: true
+      target:
+        description: The release image
+        type: string
+        required: true
+
+permissions: {}
+
+# One publication at a time, each to its end.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    name: Copy of a tested image
+    if: vars.RELEASE_ENABLED == 'true' # off until the release is rebound (see the comment above)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          TOKEN: ${{ github.token }}
+          SOURCE_IMAGE: ${{ inputs.source }}
+          TARGET_IMAGE: ${{ inputs.target }}
+        run: |
+          skopeo login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<<"$TOKEN" >/dev/null
+          ./releases/copy "$SOURCE_IMAGE" "$TARGET_IMAGE"

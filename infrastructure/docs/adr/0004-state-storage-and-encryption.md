@@ -24,7 +24,7 @@ protects it?
 - An earlier version must be restorable.
 - Nothing to keep by hand for years: no key or passphrase to guard.
 - Ordinary before niche
-  ([`infrastructure-principles`](../../skills/infrastructure-principles.md)).
+  ([`infrastructure-principles`](../../skills/infrastructure-principles/SKILL.md)).
 
 ## Considered Options
 

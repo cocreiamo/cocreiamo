@@ -1,0 +1,17 @@
+# Texts adopted as they are.
+LICENSE
+LICENSES/
+
+# Every folder formats itself, with its own configuration (mise run //<folder>:check).
+/architecture/
+/infrastructure/
+/releases/
+/services/
+/shared/
+/www/
+
+# Generated.
+.mise/
+mise.lock
+.cache/
+.claude/

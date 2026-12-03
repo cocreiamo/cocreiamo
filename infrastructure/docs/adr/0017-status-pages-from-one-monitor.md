@@ -28,7 +28,7 @@ sites changes the cost and nothing else?
 
 - No machine to keep running, except those declared in the architecture
   repository
-  ([principles](../../skills/infrastructure-principles.md), rule 10).
+  ([principles](../../skills/infrastructure-principles/SKILL.md), rule 10).
 - No repository per site for its status, and no data of the checks in git.
 - What a page shows of a site is configured in the site's own repository.
 - The cost stays near nothing for a few sites and grows slowly with many.

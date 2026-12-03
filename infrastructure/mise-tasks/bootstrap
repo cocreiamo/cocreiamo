@@ -17,7 +17,7 @@ GOOGLE_OAUTH_ACCESS_TOKEN="$(gcloud auth print-access-token)"
 GITHUB_TOKEN="$(gh auth token)"
 export GOOGLE_OAUTH_ACCESS_TOKEN GITHUB_TOKEN
 
-root="$(git rev-parse --show-toplevel)"
+root="${MISE_PROJECT_ROOT:-$(git rev-parse --show-toplevel)/infrastructure}"
 plan="$root/.cache/plans/bootstrap.tfplan"
 mkdir -p "$(dirname "$plan")"
 
