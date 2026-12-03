@@ -1,0 +1,4 @@
+# Which namespace of candidates may be released under which package: one pair per
+# line, both without the registry and the organization. A request for any
+# other pair is refused.
+anima-candidates anima

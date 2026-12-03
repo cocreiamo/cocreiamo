@@ -1,0 +1,47 @@
+# Single entry point for the maintainer and CI: `mise run check`. Every
+# version is exact; where cocreiamo/infrastructure pins the same tool, the
+# version is the same.
+
+[settings]
+lockfile = true
+
+[tools]
+# Python runs the shared checks; uv installs REUSE.
+python = "3.15.2"
+uv = "0.13.10"
+"pipx:reuse" = "6.3.0"
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+
+[env]
+UV_PYTHON_PREFERENCE = "only-system"
+PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+
+[tasks."naming:check"]
+description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
+run = "shared/mise-tasks/naming/check"
+
+[tasks."comments:check"]
+description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
+run = "shared/mise-tasks/comments/check"
+
+[tasks."work:check"]
+description = "Check the work records of work/ with the shared check"
+run = "shared/mise-tasks/work/check"
+
+[tasks."workflows:check"]
+description = "Analyse the GitHub Actions workflows (syntax, permissions, injection, unpinned actions)"
+run = ["actionlint", "zizmor --offline .github/workflows"]
+
+[tasks."licenses:check"]
+description = "Check that every file carries copyright and licence information (REUSE)"
+run = "reuse lint"
+
+[tasks."secrets:check"]
+description = "Scan the repository for committed secrets"
+run = "gitleaks git --no-banner --redact"
+
+[tasks.check]
+description = "Run every check"
+depends = ["naming:check", "comments:check", "work:check", "workflows:check", "licenses:check", "secrets:check"]

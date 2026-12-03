@@ -1,0 +1,36 @@
+name: Publish
+
+# Started only by a request that carries a credential of the promotion
+# (README.md). There is no manual start and no start by a push: a request
+# always runs this file as it is on the default branch.
+
+on:
+  repository_dispatch:
+    types: [copy]
+
+permissions: {}
+
+# One publication at a time, each to its end.
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    name: Copy of a tested image
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          TOKEN: ${{ github.token }}
+          SOURCE_IMAGE: ${{ github.event.client_payload.source }}
+          TARGET_IMAGE: ${{ github.event.client_payload.target }}
+        run: |
+          skopeo login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<<"$TOKEN" >/dev/null
+          ./copy "$SOURCE_IMAGE" "$TARGET_IMAGE"

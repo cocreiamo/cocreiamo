@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Usage: copy <source image by digest> <target image and tag>
+#
+# Publishes by copying: the target tag comes to hold exactly the image the
+# source digest names. A tag that exists is never moved.
+set -euo pipefail
+
+source_image="${1:?the source image, by digest}"
+target_image="${2:?the target image and tag}"
+
+image='ghcr\.io/cocreiamo/[a-z0-9]+([._/-][a-z0-9]+)*'
+if ! [[ "$source_image" =~ ^${image}@sha256:[0-9a-f]{64}$ ]]; then
+    echo "refused: the source is not an image of the organization named by digest" >&2
+    exit 2
+fi
+if ! [[ "$target_image" =~ ^${image}:[A-Za-z0-9][A-Za-z0-9._-]{0,127}$ ]]; then
+    echo "refused: the target is not an image of the organization with a tag" >&2
+    exit 2
+fi
+
+# The request names no sender: what may be released where is declared here.
+allowed=false
+while read -r from to; do
+    case "$from" in "" | "#"*) continue ;; esac
+    if [[ "${source_image%@*}" == "ghcr.io/cocreiamo/$from/"* ]] &&
+        [ "${target_image%:*}" = "ghcr.io/cocreiamo/$to" ]; then
+        allowed=true
+    fi
+done <"$(dirname "$0")/routes"
+if ! $allowed; then
+    echo "refused: this namespace of candidates may not be released under this package" >&2
+    exit 2
+fi
+wanted="${source_image##*@}"
+
+# The digest of a tag is the hash of its manifest as the registry stores it.
+held() {
+    skopeo inspect --raw "docker://$1" 2>"$errors" | sha256sum | cut -d' ' -f1
+}
+
+errors="$(mktemp)"
+if now="$(held "$target_image")" && [ ! -s "$errors" ]; then
+    if [ "sha256:$now" = "$wanted" ]; then
+        echo "nothing to do: the tag already holds this image"
+        exit 0
+    fi
+    echo "refused: the tag exists and holds another image" >&2
+    exit 1
+elif ! grep -qiE 'manifest unknown|name unknown' "$errors"; then
+    echo "refused: cannot tell what the tag holds" >&2
+    grep -oiE '(denied|unauthorized|unknown|timeout|error)[^"]{0,120}' "$errors" | head -3 >&2
+    exit 1
+fi
+
+skopeo copy --all --preserve-digests "docker://$source_image" "docker://$target_image" >/dev/null
+
+if [ "sha256:$(held "$target_image")" != "$wanted" ]; then
+    echo "failed: the tag does not hold the image that was asked for" >&2
+    exit 1
+fi
+echo "published: the tag holds $wanted"
