@@ -1,0 +1,23 @@
+{
+    "name": "cocreiamo-updates",
+    "url": "https://cocreiamo.com",
+    "description": "Proposes updates by pull request: dependencies (Renovate) and release versions (release-please). See cocreiamo/infrastructure ADR 0016.",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://cocreiamo.com",
+        "active": false
+    },
+    "default_permissions": {
+        "actions": "read",
+        "administration": "read",
+        "checks": "read",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "write",
+        "vulnerability_alerts": "read",
+        "workflows": "write"
+    },
+    "default_events": []
+}

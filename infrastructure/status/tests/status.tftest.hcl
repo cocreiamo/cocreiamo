@@ -1,0 +1,50 @@
+# Verifications of what the status pages have on the platforms. They plan
+# the unit against simulated providers: no credential, nothing touched.
+
+mock_provider "cloudflare" {}
+mock_provider "cloudflare" {
+  alias = "tokens"
+
+  mock_data "cloudflare_account_api_token_permission_groups_list" {
+    defaults = {
+      result = [
+        { id = "11111111111111111111111111111111", name = "D1 Write", category = "", is_selectable = true, scopes = [] },
+        { id = "22222222222222222222222222222222", name = "Workers Scripts Write", category = "", is_selectable = true, scopes = [] },
+        { id = "33333333333333333333333333333333", name = "Queues Write", category = "", is_selectable = true, scopes = [] },
+        { id = "44444444444444444444444444444444", name = "Account Settings Read", category = "", is_selectable = true, scopes = [] },
+      ]
+    }
+  }
+}
+mock_provider "github" {}
+
+variables {
+  account_id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  hostnames = {
+    plain-example-www = "example.org"
+  }
+  zones = {
+    "example.org" = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}
+
+run "test_R46_status_pages_without_a_repository_each" {
+  command = plan
+
+  assert {
+    condition     = [for domain in cloudflare_workers_custom_domain.page : domain.hostname] == ["status.example.org"]
+    error_message = "Each site's page answers at status.<site>."
+  }
+  assert {
+    condition     = alltrue([for domain in cloudflare_workers_custom_domain.page : domain.service == "status"])
+    error_message = "Every page is served by the one Worker of the status pages."
+  }
+  assert {
+    condition     = alltrue([for secret in github_actions_secret.worker : secret.repository == "status"])
+    error_message = "The credentials go to the repository of the Worker alone: no site's repository holds one."
+  }
+  assert {
+    condition     = keys(jsondecode(cloudflare_account_token.deploy.policies[0].resources)) == ["com.cloudflare.api.account.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] && length(cloudflare_account_token.deploy.policies[0].permission_groups) == 4
+    error_message = "The deploy token is scoped to the account and holds the Worker, its database and its queue."
+  }
+}

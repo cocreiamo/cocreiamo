@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+#MISE description="Compare the merge settings of the repositories with repositories.json, or set them (ADR-0019, R49)"
+#USAGE flag "--apply" help="Set the settings that differ, with the identity that applies"
+#
+# The platform shows a repository's merge settings through REST only to a
+# caller that can write it (GAP-007), and through GraphQL to one that reads:
+# they are read through GraphQL and set through REST. Without --apply, prints
+# one line per difference and fails when there is one.
+set -euo pipefail
+
+# shellcheck source=mise-tasks/pipeline/lib.sh
+source "$(dirname "$0")/lib.sh"
+cd "$root"
+org=cocreiamo
+# A tree without the file (the throwaway tree of the tests) has nothing to compare.
+if [ ! -f repositories.json ]; then echo "No repository is described here." && exit 0; fi
+
+# The flag, whether through mise or from another task of the pipeline.
+apply="${usage_apply:-false}"
+if [ "${1:-}" = --apply ]; then apply=true; fi
+
+github_token
+
+# The GraphQL name of each setting, by its REST name.
+fields='{
+  "allow_squash_merge": "squashMergeAllowed",
+  "allow_merge_commit": "mergeCommitAllowed",
+  "allow_rebase_merge": "rebaseMergeAllowed",
+  "allow_auto_merge": "autoMergeAllowed",
+  "delete_branch_on_merge": "deleteBranchOnMerge",
+  "allow_update_branch": "allowUpdateBranch",
+  "squash_merge_commit_title": "squashMergeCommitTitle",
+  "squash_merge_commit_message": "squashMergeCommitMessage",
+  "merge_commit_title": "mergeCommitTitle",
+  "merge_commit_message": "mergeCommitMessage",
+  "web_commit_signoff_required": "webCommitSignoffRequired",
+  "has_issues": "hasIssuesEnabled"
+}'
+selection="$(jq -r '[.[]] | join(" ")' <<<"$fields")"
+
+# One query for every repository, each under an alias r0, r1, ...
+query="$(jq -r --arg org "$org" --arg selection "$selection" \
+    '[keys | to_entries[] | "r\(.key): repository(owner: \"\($org)\", name: \"\(.value)\") { \($selection) }"] | "{ " + join(" ") + " }"' \
+    repositories.json)"
+live="$(gh api graphql -f query="$query" --jq .data)"
+
+# Per repository, the settings whose value differs from the file. A setting the
+# file does not declare for a repository (has_issues, for one that keeps its
+# issues) is not compared.
+differences="$(jq -c --argjson live "$live" --argjson fields "$fields" '
+  . as $file | [
+    keys | to_entries[] | .value as $name | ($live["r\(.key)"]) as $now |
+    if $now == null then {repository: $name, missing: true}
+    else
+      {repository: $name, settings: ([$fields | to_entries[] |
+        select(. as $f | $file[$name] | has($f.key)) | select($now[.value] != $file[$name][.key]) | .key])}
+      | select(.settings | length > 0)
+    end
+  ]' repositories.json)"
+
+if [ "$apply" = true ]; then
+    jq -c '.[]' <<<"$differences" | while read -r difference; do
+        name="$(jq -r .repository <<<"$difference")"
+        if jq -e .missing <<<"$difference" >/dev/null; then
+            echo "$name: no such repository" >&2 && exit 1
+        fi
+        jq --arg name "$name" '.[$name]' repositories.json |
+            gh api -X PATCH "repos/$org/$name" --input - --silent
+        echo "$name: set $(jq -r '.settings | join(", ")' <<<"$difference")"
+    done
+    exit 0
+fi
+
+if [ "$(jq length <<<"$differences")" = 0 ]; then
+    echo "Every repository's merge settings match repositories.json."
+    exit 0
+fi
+jq -r '.[] | if .missing then "\(.repository): no such repository" else "\(.repository): \(.settings | join(", ")) differ from repositories.json" end' <<<"$differences"
+exit 1

@@ -1,0 +1,17 @@
+{
+    "name": "cocreiamo-ai-author",
+    "url": "https://github.com/cocreiamo",
+    "description": "The author of the organization's autonomous AI agents: it writes on agent branches and opens pull requests; a different App reviews.",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/cocreiamo",
+        "active": false
+    },
+    "default_permissions": {
+        "checks": "write",
+        "contents": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+    },
+    "default_events": []
+}

@@ -1,0 +1,15 @@
+{
+    "name": "cocreiamo-promote",
+    "url": "https://github.com/cocreiamo/infrastructure",
+    "description": "Moves a protected branch forward to a commit that passed every check.",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/cocreiamo/infrastructure",
+        "active": false
+    },
+    "default_permissions": {
+        "contents": "write",
+        "metadata": "read"
+    },
+    "default_events": []
+}

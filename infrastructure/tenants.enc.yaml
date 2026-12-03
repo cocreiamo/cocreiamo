@@ -1,0 +1,38 @@
+swift-lagoon:
+    name: ENC[AES256_GCM,data:nVVknywSH63VuLFu9LASxK8=,iv:C2cmCjzjvv0X/9zMwj83l4ZCfVrAquE56/6d1O6A3FE=,tag:Oq2JqWdki1gWefAhYYW03w==,type:str]
+    domains:
+        - ENC[AES256_GCM,data:GVPEtr6hbMQFWLaxIEw=,iv:ZUy5QbRfRKxlNDfZOi6jKRrgBer47sBN30yijjUMBvM=,tag:198HfRyw+XvZPGqXamcXow==,type:str]
+mellow-river:
+    name: ENC[AES256_GCM,data:RGB32T2b6WZs,iv:DXKl0xXQQWEgqShP584fGgMNS8Da56/NuR43Fw6WHdY=,tag:ghuQgY5mOxXCGxYqqKjCCQ==,type:str]
+    domains:
+        - ENC[AES256_GCM,data:N09lBKYkxRjz4Kp96Q==,iv:gR6w1iyLLXr1rDfxtUWbXpGrkM/mWZmUkOFgpaoGF9w=,tag:1FuKx14z4Aa+gmpU0Xpw0A==,type:str]
+nimble-harbor:
+    name: ENC[AES256_GCM,data:+nHsdv8Gf+8Ypjp9pMA=,iv:hVE9/CMPVb/NSYAWuDZSsQsNlG10tO8+Ysk0ubA4g+E=,tag:EYfNi4LrFAuPcTN/6UxdgA==,type:str]
+    domains:
+        - ENC[AES256_GCM,data:VOepv0V6n2mlg6p5VZwdZQ==,iv:0Eqc75SCiTE5b7PG1EaUcUtSkLXph1qeQ2tJgv/gUk0=,tag:csVCzECe/TcIg09WvKsYTQ==,type:str]
+silver-falcon:
+    name: ENC[AES256_GCM,data:WCT47dGxrRC+J1Xw,iv:NEKt0WAVxM+3tZsK231LjYPbhcHZYe/tTozUEHYT+VY=,tag:GbZ1qMKPfPlNQtgz/ETVzA==,type:str]
+    domains:
+        - ENC[AES256_GCM,data:6KbWj6GW3XwqhM8wG00=,iv:IrhC3/1rjw05mRJXgHjUlJTxI1AjuR2iDK+hyk49uzQ=,tag:43hR+OjDVq1rzWySyk+QZA==,type:str]
+clever-meadow:
+    name: ENC[AES256_GCM,data:c/efT280,iv:yxjSLnbR8iU+4lTDUfOqkR1wU9rZ6rL16K79/526hrU=,tag:Ft/px9ZrzlLwHIsOShjsLg==,type:str]
+    domains:
+        - ENC[AES256_GCM,data:ArXlp119UB2Y,iv:WSMuxOHZaNLuHy1zC9jahGFupsVDrEKWu9uR2KLWue8=,tag:ngj0YDDarkydn061yx4rYg==,type:str]
+        - ENC[AES256_GCM,data:MT0jVd/rCyacXQ==,iv:8Gxaag9dyNfF6xU5FnOvd/pCfaQWyzwRUf+84uidA0E=,tag:RMF4dGfOANn/coxU8/jJzA==,type:str]
+hidden-quartz:
+    name: ENC[AES256_GCM,data:9yWlQbw939GH4bXCWw==,iv:IM0Qg5+zfV5VdhSfu8GXLAAW1cBELsphKr3CXvT7dTc=,tag:m1MPzPwICQj2ffrEidKqjQ==,type:str]
+    domains:
+        - ENC[AES256_GCM,data:qpT3c8eUkfWLjDLtpNlUMvQ=,iv:kHcFBv9QiO5NTeoFPVyj8B8fqhkqZpy9no8CK6F+jYU=,tag:Mo8UaZET+SuY+JFSiwBd2g==,type:str]
+quiet-ember:
+    name: ENC[AES256_GCM,data:N0YF6NUQtPmBxA==,iv:6xhadCj4NvbzpvDIWwcfb/MyZbOXCmMzYZMu0TECmqs=,tag:iwvD4fwtqAIJP+fTPjJmJg==,type:str]
+    domains:
+        - ENC[AES256_GCM,data:t4shJIOQtBmoZA==,iv:xKlmcSSqfk6KKb1ONG/5UG4EPpMFl6VsEM8Hf+piGRQ=,tag:rDbjKCmjE6UbmXCI4B+vCw==,type:str]
+sops:
+    gcp_kms:
+        - created_at: "2026-11-28T14:56:59Z"
+          enc: CiQASNTjElX5x8Noc996k7VDhePur47tz96kFYprl1nJyZxAw0ASSQAQ32DrlwO/sDEMmIVjc6NODtOsTse71PqpTD7+TU3/TpmrRreN77KDsv3ZPB1vRq6km8IivluYXZy5zJhANYfik2UGfEzNZ3w=
+          resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
+    lastmodified: "2026-11-28T14:56:59Z"
+    mac: ENC[AES256_GCM,data:F0weeE0iHG9U0WM+1+tQKjS5zPMBz5nPBdXs8Wyn0IbcDaxsL4fCkqYJHG61nAtrwL79EA2te9TdWxDnGJcOtGnysvM0Wc6tZJDWV+LCyQlGlGtMncl0P4t9MOzNj6PeM7hd+TPPpwq/3c2V1g4zjgnJM2EfyWi1AV5LSo1p59k=,iv:X1dMrSP57girk/U1dO2iXzwA312h7xJ+X3gKLjQ8Ugs=,tag:9HEn3hc+QYmleCuYfXs5OA==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

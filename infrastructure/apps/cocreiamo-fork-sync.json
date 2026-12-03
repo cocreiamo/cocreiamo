@@ -1,0 +1,16 @@
+{
+    "name": "cocreiamo-fork-sync",
+    "url": "https://github.com/cocreiamo/infrastructure",
+    "description": "Keeps the mirror branches of the forks in step with their upstream.",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/cocreiamo/infrastructure",
+        "active": false
+    },
+    "default_permissions": {
+        "contents": "write",
+        "metadata": "read",
+        "workflows": "write"
+    },
+    "default_events": []
+}

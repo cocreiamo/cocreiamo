@@ -1,0 +1,19 @@
+billing_email: ENC[AES256_GCM,data:z3bHmqbrIsNI+3LZxdGIQPFHcTSkD1PsLLgueifrdA==,iv:XGsiB9QL2Np1J1yRU07qQRW/9e/9whetSRXn155dswY=,tag:rsDLm3l36wxv63tWqO7PPg==,type:str]
+contact_email: ENC[AES256_GCM,data:jVjWse7xxgnzBnxwcIMkqqVr2w==,iv:miOUsxvP7n8DvIDTmxeyeptxfnb1Af/ek7dYtzT6zng=,tag:/r/J/6V6SOoX0KsOUkpC1w==,type:str]
+owner_username: ENC[AES256_GCM,data:XkMVxXhRI6+PPw==,iv:byH7/3UFsP2hbgS5vdcU2xFXL99/LZTDe3Rf4bkBqrY=,tag:UoxqnYSR5+QGja4tqTvqfw==,type:str]
+apps:
+    promote:
+        id: ENC[AES256_GCM,data:qRWVuDfa9A==,iv:Pi7lvXH8gtxGv/tDLKk6sf9VYTZPOw5Fes6XtHqSBi0=,tag:Aq00t5RUdjrKfa+VdU6Lzw==,type:int]
+        installation: ENC[AES256_GCM,data:M4wZ7aP+P+Uf,iv:hJyaJpA7ZndwpTB5uh3wO3dD/fbIoZPQ9CQsP7jWODk=,tag:fPeZBGNce30vTOJT/V+7Rg==,type:str]
+    fork-sync:
+        id: ENC[AES256_GCM,data:yJaOmJovAQ==,iv:ux57BRitAOi3wyxrts5WX6nYbSkKznKXAOOLP0Ys3eA=,tag:EHgCKxEd8dhPB7O7n30rxQ==,type:int]
+        installation: ENC[AES256_GCM,data:nZsrxE942Hkr,iv:lwbRBqMW9dAmIBHqglL/l9a8/7/6reBenCA8EK2Dpm8=,tag:vbJ4jT32gJptdZ7O1O6I4w==,type:str]
+sops:
+    gcp_kms:
+        - created_at: "2026-11-28T17:19:52Z"
+          enc: CiQASNTjEmmsc96aOVbOoBZ1Eycmjdy7vT6uNPe/aqMcqZfTyz8SSQAQ32DrX9qzF0cXCLXMzwbs2eqPks92DG/4rYhZhOAcqZt5uoQPaw1XyxrBkA/avdAk5pPeCmohn6emG7+KB/WYFOy7ULG5t5k=
+          resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
+    lastmodified: "2026-11-28T17:19:52Z"
+    mac: ENC[AES256_GCM,data:Q/7ChnWX0n4Ih6kwbypFywIJVfoDr1HajeI+jhbxgc25jFDuwjfBa6bKne6mNkLg4abC+ejOy7MU59ML0DS1QPRPfBNv/sqKHOZPSvOVqk5F3zxa5nLZtQPrfX3FmGjvEnkS6sbZV0YiAtzbhORkCuZ7yypNd544y5Igc21lzo0=,iv:sVxNPBLx6+LnFckct6W4ypm9m4W+vKelyiKQqEpwPbA=,tag:16mdEo83Fk2+ESRHIHyggg==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

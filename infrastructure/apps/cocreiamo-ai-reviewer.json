@@ -1,0 +1,17 @@
+{
+    "name": "cocreiamo-ai-reviewer",
+    "url": "https://github.com/cocreiamo",
+    "description": "The reviewer of the organization's autonomous AI agents: it reads pull requests and writes the status judge/verdict; it never writes code.",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/cocreiamo",
+        "active": false
+    },
+    "default_permissions": {
+        "contents": "read",
+        "metadata": "read",
+        "pull_requests": "read",
+        "statuses": "write"
+    },
+    "default_events": []
+}

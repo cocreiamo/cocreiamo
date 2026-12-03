@@ -1,0 +1,15 @@
+# Texts adopted as they are.
+LICENSE
+LICENSES/
+
+# The shared standards: they are formatted in their own repository.
+shared/
+
+# Generated.
+.mise/
+mise.lock
+uv.lock
+.cache/
+
+# Encrypted: SOPS writes them.
+*.enc.yaml

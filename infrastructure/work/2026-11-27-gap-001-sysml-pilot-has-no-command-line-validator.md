@@ -1,0 +1,33 @@
+---
+id: "2026-11-27-gap-001-sysml-pilot-has-no-command-line-validator"
+title: "GAP-001: The SysML v2 pilot implementation has no command-line validator"
+type: problem-report
+state: open
+owner: platform
+author: platform / phase-3-work-records (opus) from infrastructure
+created: "2026-11-27"
+closed: null
+origin: gaps.toml GAP-001, moved to a work record on 2026-12-03
+labels: [gap]
+---
+
+# GAP-001: The SysML v2 pilot implementation has no command-line validator
+
+Known gap of an adopted component or platform. A workaround in the repository names this record by its code GAP-001.
+
+## Description
+
+There is no command-line validator. Its interactive shell reads a model on standard input and always exits 0, even when the model has errors.
+
+## Evidence
+
+- Component: SysML v2 Pilot Implementation.
+- Version: 0.63.1.
+- Impact: A model error would not fail a check by itself.
+- Workaround: mise-tasks/model/check
+- Upstream: not reported
+- Closed when: The pilot implementation offers a validator whose exit status reports errors and warnings.
+
+## Log
+
+- 2026-12-03, platform / phase-3-work-records (opus): moved here from `gaps.toml`, entry GAP-001; the entry is deleted.

@@ -1,0 +1,23 @@
+# This repository's part of the organization's register of names
+# (shared/naming.toml, shared/skills/naming.md). It may only state how many
+# names of a form no longer accepted it still has: the count only goes down.
+
+[cloud-resource]
+discover = [
+  'grep:bootstrap/*.tf#^\s+(?:name|account_id)\s*=\s*"([A-Za-z][^"$/]*)"',
+  'grep:email/*.tf#^\s+(?:name|account_id)\s*=\s*"([A-Za-z][^"$/]*)"',
+]
+grammar = "[<company>-]<role>[-<qualifier>], kebab case; the company comes first only where the cloud wants a name unique in the world"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*$'
+example = "write-credentials"
+counter_example = "WriteCredentials_1"
+max_length = 30
+owner = "platform"
+scope = "repository"
+check = "static"
+
+[test]
+legacy_max = 0
+
+[test-companion]
+legacy_max = 0

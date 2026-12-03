@@ -1,0 +1,14 @@
+{
+    "name": "Hostinger",
+    "owner": "hostinger",
+    "default_permissions": {
+        "actions": "read",
+        "administration": "write",
+        "contents": "write",
+        "members": "read",
+        "metadata": "read",
+        "pull_requests": "write",
+        "repository_hooks": "read"
+    },
+    "default_events": ["delete", "pull_request", "push", "repository"]
+}

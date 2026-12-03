@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+#MISE description="Record a drift as a problem report in a pull request: open it, or update the open one (ADR-0010)"
+#
+# Usage: drift-report <summary file> <run url>
+#
+# The summary is the one the plan wrote: addresses and actions, never a value
+# (ADR-0008). It becomes the evidence of a work record of type problem report
+# under work/, on the branch drift/<date>, in a pull request. While such a
+# pull request is open, a drift that lasts updates its record and does not open
+# another. The commits are made through the platform's contents interface with
+# the token of the App that proposes updates, so that the platform signs them.
+#
+# Needs GH_TOKEN (that token), GITHUB_REPOSITORY, and `mise run work:index`
+# (the index of the records is part of the change).
+set -euo pipefail
+
+summary="${1:?the summary file}"
+run="${2:?the run url}"
+repo="${GITHUB_REPOSITORY:?}"
+now="$(date -u +%Y-%m-%dT%H:%MZ)"
+day="${now%%T*}"
+who="platform / drift-check (none)"
+
+open="$(gh pr list --repo "$repo" --state open --base main --json number,headRefName \
+    --jq '[.[] | select(.headRefName | startswith("drift/"))] | first // empty')"
+number=""
+branch="drift/$day"
+if [ -n "$open" ]; then
+    number="$(jq -r .number <<<"$open")"
+    branch="$(jq -r .headRefName <<<"$open")"
+    day="${branch#drift/}"
+fi
+record="work/$day-drift-the-resources-differ-from-the-code.md"
+
+# What the record already says of the earlier days, to which today's line is added.
+log="- $now, $who: opened by the daily drift check, $run."
+if [ -n "$number" ]; then
+    before="$(gh api "repos/$repo/contents/$record?ref=$branch" --jq .content | base64 -d)"
+    log="$(sed -n '/^## Log$/,$p' <<<"$before" | tail -n +3)"
+    log="$log"$'\n'"- $now, $who: still different, $run."
+fi
+
+mkdir -p work
+{
+    cat <<TEXT
+---
+type: problem-report
+state: open
+owner: platform
+author: $who from infrastructure
+created: "$day"
+priority: high
+outcome: change
+---
+
+# Drift: the resources differ from the code
+
+## Description
+
+The daily comparison of every unit with the real resources found a difference (ADR-0010). Either the code changes to say what the resources are, or the resources are changed back. This record is closed when a plan of every unit reports no difference.
+
+## Evidence
+
+TEXT
+    cat "$summary"
+    printf '\n## Log\n\n%s\n' "$log"
+} >"$record"
+mise run work:index
+
+if [ -z "$number" ]; then
+    base="$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)"
+    gh api -X POST "repos/$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$base" --silent
+fi
+
+put() {
+    local file="$1" sha args
+    sha="$(gh api "repos/$repo/contents/$file?ref=$branch" --jq .sha 2>/dev/null || true)"
+    args=(-X PUT "repos/$repo/contents/$file" -f branch="$branch"
+        -f message="chore: record the drift seen on $day"$'\n\n'"Authored-By: $who"
+        -f content="$(base64 -w0 "$file")")
+    if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
+    gh api "${args[@]}" --silent
+}
+put "$record"
+put work/INDEX.md
+
+if [ -n "$number" ]; then
+    gh pr comment "$number" --repo "$repo" --body "Still different on $now: $run"
+else
+    gh pr create --repo "$repo" --base main --head "$branch" \
+        --title "chore: record the drift of the resources as a problem report" \
+        --body "The daily drift check found that the resources differ from the code. The record \`$record\` holds the plan summary (addresses and actions only, ADR-0008); the run is $run.
+
+While this pull request is open, the check updates it and opens no other. The record stays open until a plan of every unit reports no difference."
+fi

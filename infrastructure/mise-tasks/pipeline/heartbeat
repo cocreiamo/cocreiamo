@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="Tell the heartbeat that the drift check has run to the end (ADR-0010)"
+#
+# The address to call is in the encrypted state of the unit monitoring/. It
+# is read and used here and is never printed.
+set -euo pipefail
+
+# shellcheck source=mise-tasks/pipeline/lib.sh
+source "$(dirname "$0")/lib.sh"
+cd "$root/monitoring"
+sign_in
+credentials plan
+
+url="$(terragrunt run --non-interactive --log-level error -- output -raw drift_ping_url 2>/dev/null)" || url=""
+if [[ ! "$url" =~ ^https://hc-ping\.com/[0-9a-f-]+$ ]]; then
+    echo "the heartbeat has no address yet: nothing is told" >&2
+    exit 1
+fi
+curl --fail --silent --show-error --max-time 10 --retry 3 --output /dev/null "$url"
+echo "the heartbeat was told"

@@ -1,0 +1,129 @@
+# The bucket, read by anyone at a name of ours and written only with the
+# credentials the Worker gives (ADR-0015).
+
+locals {
+  # The names of the permissions as the platform lists them.
+  permissions = {
+    bucket_items  = "Workers R2 Storage Bucket Item Write"
+    worker_script = "Workers Scripts Write"
+    account_read  = "Account Settings Read"
+  }
+  permission = {
+    for key, name in local.permissions :
+    key => one([for group in data.cloudflare_account_api_token_permission_groups_list.this[key].result : group.id if group.name == name])
+  }
+  zone = one([for zone, id in var.zones : id if var.hostname == zone || endswith(var.hostname, ".${zone}")])
+}
+
+data "cloudflare_account_api_token_permission_groups_list" "this" {
+  provider = cloudflare.tokens
+  for_each = local.permissions
+
+  account_id = var.account_id
+  name       = urlencode(each.value)
+}
+
+resource "cloudflare_r2_bucket" "cache" {
+  account_id = var.account_id
+  name       = var.bucket
+  location   = "weur"
+}
+
+# What a build stored is removed by age: the storage does not know when a
+# file was last read.
+resource "cloudflare_r2_bucket_lifecycle" "cache" {
+  account_id  = var.account_id
+  bucket_name = cloudflare_r2_bucket.cache.name
+
+  # Each rule states both what it removes and when an upload in parts that
+  # was never completed is abandoned: the platform returns both for every
+  # rule, and one left out shows as a change at every plan.
+  rules = [
+    for prefix, days in var.days : {
+      id         = "remove ${trimsuffix(prefix, "/")} after ${days} days"
+      enabled    = true
+      conditions = { prefix = prefix }
+      delete_objects_transition = {
+        condition = { type = "Age", max_age = days * 86400 }
+      }
+      abort_multipart_uploads_transition = {
+        condition = { type = "Age", max_age = 86400 }
+      }
+    }
+  ]
+}
+
+resource "cloudflare_r2_custom_domain" "cache" {
+  account_id  = var.account_id
+  bucket_name = cloudflare_r2_bucket.cache.name
+  zone_id     = local.zone
+  domain      = var.hostname
+  enabled     = true
+  min_tls     = "1.2"
+}
+
+# The name at which a job asks the Worker for credentials: another name
+# than the bucket's, so that reading never passes through the Worker.
+resource "cloudflare_workers_custom_domain" "credentials" {
+  account_id = var.account_id
+  zone_id    = one([for zone, id in var.zones : id if var.credentials_hostname == zone || endswith(var.credentials_hostname, ".${zone}")])
+  hostname   = var.credentials_hostname
+  service    = var.worker_name
+}
+
+# The token from which the Worker derives the credentials it gives: it
+# reads and writes the objects of this bucket and nothing else. The storage
+# interface takes its identifier as the key and a digest of its value as
+# the secret.
+resource "cloudflare_account_token" "parent" {
+  provider = cloudflare.tokens
+
+  account_id = var.account_id
+  name       = "the Worker of the build cache derives credentials from it"
+
+  policies = [{
+    effect            = "allow"
+    permission_groups = [{ id = local.permission.bucket_items }]
+    resources = jsonencode({
+      "com.cloudflare.edge.r2.bucket.${var.account_id}_default_${cloudflare_r2_bucket.cache.name}" = "*"
+    })
+  }]
+}
+
+# The token the repository of the Worker deploys with: the Worker, and no
+# bucket.
+resource "cloudflare_account_token" "deploy" {
+  provider = cloudflare.tokens
+
+  account_id = var.account_id
+  name       = "deploys the Worker of the build cache"
+
+  policies = [{
+    effect = "allow"
+    permission_groups = [
+      { id = local.permission.worker_script },
+      { id = local.permission.account_read },
+    ]
+    resources = jsonencode({ "com.cloudflare.api.account.${var.account_id}" = "*" })
+  }]
+}
+
+# What the repository of the Worker reads when it deploys: its own token,
+# and the three values it stores in the Worker as secrets.
+locals {
+  secrets = {
+    CLOUDFLARE_ACCOUNT_ID       = var.account_id
+    CLOUDFLARE_API_TOKEN        = cloudflare_account_token.deploy.value
+    R2_ACCOUNT_ID               = var.account_id
+    R2_PARENT_ACCESS_KEY_ID     = cloudflare_account_token.parent.id
+    R2_PARENT_SECRET_ACCESS_KEY = sha256(cloudflare_account_token.parent.value)
+  }
+}
+
+resource "github_actions_secret" "worker" {
+  for_each = toset(keys(local.secrets))
+
+  repository  = var.worker_repository
+  secret_name = each.key
+  value       = local.secrets[each.key]
+}

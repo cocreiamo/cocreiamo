@@ -1,0 +1,16 @@
+{
+    "name": "cocreiamo-ai-assistant",
+    "url": "https://github.com/cocreiamo",
+    "description": "The AI assistant of a person (copilot mode): it writes work/ records through branches and pull requests and sends repository_dispatch; no administration, no workflows, no reviews.",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/cocreiamo",
+        "active": false
+    },
+    "default_permissions": {
+        "contents": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+    },
+    "default_events": []
+}

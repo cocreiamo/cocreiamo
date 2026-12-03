@@ -1,0 +1,10 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-global-schema.json",
+    "platform": "github",
+    "autodiscover": true,
+    "onboarding": false,
+    "requireConfig": "required",
+    "platformCommit": "enabled",
+    "dependencyDashboard": false,
+    "force": { "dependencyDashboard": false }
+}

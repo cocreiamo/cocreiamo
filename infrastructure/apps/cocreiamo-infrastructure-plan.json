@@ -1,0 +1,35 @@
+{
+    "name": "cocreiamo-infrastructure-plan",
+    "url": "https://cocreiamo.com",
+    "description": "",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://cocreiamo.com",
+        "active": false
+    },
+    "default_permissions": {
+        "actions": "read",
+        "actions_variables": "read",
+        "administration": "read",
+        "checks": "read",
+        "contents": "read",
+        "environments": "read",
+        "issues": "read",
+        "members": "read",
+        "metadata": "read",
+        "organization_actions_variables": "read",
+        "organization_administration": "read",
+        "organization_custom_properties": "read",
+        "organization_hooks": "read",
+        "organization_secrets": "read",
+        "organization_self_hosted_runners": "read",
+        "packages": "read",
+        "pages": "read",
+        "pull_requests": "read",
+        "repository_custom_properties": "read",
+        "secrets": "read",
+        "statuses": "read",
+        "vulnerability_alerts": "read"
+    },
+    "default_events": []
+}

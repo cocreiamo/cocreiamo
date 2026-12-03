@@ -1,0 +1,115 @@
+# What decides whether the pipeline may approve an apply by itself (ADR-0021,
+# founder decision 60 of 2026-12-03). `mise run pipeline:classify` reads the
+# saved plans against this file; an apply with no destroy, no replace, no import
+# and no door goes on without the maintainer, any other goes to them.
+#
+# It fails closed: a resource type that is in neither list below is a door, and
+# a test fails until every type the code declares is placed in one of them.
+# A type is a door when what it changes cannot be taken back by the next
+# change: a permission, a credential, a gate of the pipeline or of a branch, a
+# name or a key that stays reserved, or something that leaves the organization.
+#
+# This file and the paths of [control] are themselves doors: a change to them is
+# never approved by the pipeline.
+
+# Types whose change is undone by the next change.
+reversible = [
+  "aws_budgets_budget",
+  "aws_sesv2_configuration_set",
+  "aws_sesv2_configuration_set_event_destination",
+  "aws_sesv2_email_identity_mail_from_attributes",
+  "aws_sns_topic",
+  "cloudflare_d1_database",
+  "cloudflare_dns_record",
+  "cloudflare_email_routing_catch_all",
+  "cloudflare_queue",
+  "cloudflare_r2_bucket",
+  "cloudflare_r2_bucket_lifecycle",
+  "cloudflare_ruleset",
+  "cloudflare_workers_kv",
+  "cloudflare_workers_kv_namespace",
+  "cloudflare_zone_setting",
+  "google_billing_budget",
+  "google_essential_contacts_contact",
+  "google_monitoring_notification_channel",
+  "google_project_service",
+  "healthchecksio_check",
+]
+
+# Resource addresses (fnmatch patterns, unit-relative) that are doors although
+# their type is reversible. None today; the mechanism is tested.
+door_addresses = []
+
+# Units in which every change is a door.
+door_units = ["bootstrap"]
+
+# The switch. Off until the founder turns it on in a pull request; the file is a
+# control file, so that pull request is itself approved by the maintainer.
+[approval]
+enabled = false
+
+# Paths whose change in the commit being applied makes the whole apply a door:
+# the gate, its list, the credentials and what they are handed to.
+[control]
+paths = [
+  ".github/workflows/**",
+  ".sops.yaml",
+  "apps/**",
+  "bootstrap/**",
+  "doors.toml",
+  "mise-tasks/pipeline/**",
+  "mise.lock",
+  "mise.toml",
+  "root.hcl",
+  "secrets/**",
+]
+
+# The verdict of the reviewer: the commit status the judge writes on the head of
+# the pull request, by the App named here, which must not be the writer of the
+# change.
+[verdict]
+context = "judge/verdict"
+reviewer_app = "cocreiamo-ai-reviewer"
+
+# Types that are doors, with what makes each irreversible.
+[doors]
+aws_sns_topic_policy = "who may publish and subscribe leaves the organization"
+aws_sesv2_email_identity = "a sending identity speaks for a domain to people outside"
+cloudflare_account_token = "it issues a credential"
+cloudflare_workers_custom_domain = "it publishes a name to the world"
+cloudflare_r2_custom_domain = "it makes a bucket public under a name"
+cloudflare_zone = "a zone moves the authority of a domain"
+cloudflare_zone_dnssec = "a signed zone breaks resolution if its key is wrong or removed late"
+github_actions_environment_secret = "a secret of an Environment is a credential"
+github_actions_environment_variable = "a variable of an Environment names the identity a job becomes"
+github_actions_organization_permissions = "which actions the organization may run"
+github_actions_organization_workflow_permissions = "what the token of a workflow may do"
+github_actions_secret = "a secret of a repository is a credential"
+github_actions_variable = "a variable of a repository names the identity a job becomes"
+github_membership = "who belongs to the organization"
+github_organization_settings = "settings of the organization"
+github_repository = "a public repository exposes what is pushed to it, and the history of a push cannot be taken back"
+github_repository_environment = "an Environment is a gate of the pipeline"
+github_repository_environment_deployment_policy = "the branches an Environment accepts"
+github_repository_ruleset = "the rules of a protected branch are the gate of every change"
+github_team = "who may do what"
+github_team_membership = "who may do what"
+github_team_repository = "who may do what"
+google_folder = "the hierarchy that permissions inherit through"
+google_iam_deny_policy = "a guard on credentials"
+google_kms_crypto_key = "a key cannot be deleted at once and decides who reads the state and the secrets"
+google_kms_crypto_key_iam_binding = "who may use a key"
+google_kms_key_ring = "a key ring can never be deleted"
+google_org_policy_policy = "a constraint on the whole organization"
+google_organization_iam_member = "a permission on the whole organization"
+google_project = "the identifier of a project stays reserved after its deletion"
+google_project_iam_audit_config = "what the audit log records"
+google_project_iam_member = "a permission on a project"
+google_resource_manager_lien = "the protection that refuses the deletion of a project"
+google_service_account = "an identity"
+google_storage_bucket = "a bucket name is global and stays reserved; its access settings decide visibility"
+google_storage_bucket_iam_binding = "who may read or write a bucket"
+google_tags_location_tag_binding = "tags drive policies"
+google_tags_tag_key = "tags drive policies"
+google_tags_tag_value = "tags drive policies"
+mailtrap_domain = "a sending domain speaks to people outside"

@@ -1,0 +1,284 @@
+# Verifications of what the organization that hosts the code must hold. They
+# plan the unit against a simulated provider: no credential, nothing touched.
+
+mock_provider "github" {}
+
+variables {
+  owner_username = "someone"
+  billing_email  = "billing@example.org"
+  contact_email  = "contact@example.org"
+}
+
+# Part of R21: a job gets no more than it asks for.
+run "a_workflow_token_reads_by_default" {
+  command = plan
+
+  assert {
+    condition     = github_actions_organization_workflow_permissions.this.default_workflow_permissions == "read"
+    error_message = "The token of a workflow must read by default."
+  }
+}
+
+# A workflow never approves a pull request.
+run "a_workflow_token_never_approves_a_pull_request" {
+  command = plan
+
+  assert {
+    condition     = !github_actions_organization_workflow_permissions.this.can_approve_pull_request_reviews
+    error_message = "The token of a workflow must not be able to approve a pull request."
+  }
+}
+
+# Only the actions named in the code run, and each is pinned by commit.
+run "only_named_actions_run_and_each_is_pinned_by_commit" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_actions_organization_permissions.this.allowed_actions == "selected",
+      github_actions_organization_permissions.this.sha_pinning_required,
+      !github_actions_organization_permissions.this.allowed_actions_config[0].verified_allowed,
+      !contains(github_actions_organization_permissions.this.allowed_actions_config[0].patterns_allowed, "*"),
+    ])
+    error_message = "Actions must be limited to a named list and pinned by commit."
+  }
+}
+
+run "a_member_creates_no_repository" {
+  command = plan
+
+  assert {
+    condition = !anytrue([
+      github_organization_settings.this.members_can_create_repositories,
+      github_organization_settings.this.members_can_create_public_repositories,
+      github_organization_settings.this.members_can_create_private_repositories,
+    ])
+    error_message = "A repository is created by the code, not by a member."
+  }
+}
+
+run "a_pushed_secret_is_refused_in_every_new_repository" {
+  command = plan
+
+  assert {
+    condition     = github_organization_settings.this.secret_scanning_push_protection_enabled_for_new_repositories
+    error_message = "A new repository must refuse a push that carries a secret."
+  }
+}
+
+# R20: the main branch changes only through a pull request whose checks
+# pass, is never rewritten or deleted, and holds signed commits only.
+run "test_R20_main_branch_protected" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "rogita-main"] : alltrue([
+        github_repository_ruleset.this[name].enforcement == "active",
+        github_repository_ruleset.this[name].conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
+        github_repository_ruleset.this[name].rules[0].required_signatures,
+        github_repository_ruleset.this[name].rules[0].non_fast_forward,
+        github_repository_ruleset.this[name].rules[0].deletion,
+        length(github_repository_ruleset.this[name].rules[0].pull_request) == 1,
+      ])
+    ])
+    error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
+  }
+  assert {
+    condition     = alltrue([for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "rogita-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
+    error_message = "Nobody bypasses the rules of a main branch."
+  }
+  assert {
+    condition = alltrue([
+      for name in ["infrastructure-main", "anima-main"] :
+      length(github_repository_ruleset.this[name].rules[0].required_status_checks[0].required_check) > 0
+    ])
+    error_message = "The main branch of a repository that has checks must require them."
+  }
+}
+
+# The standard of the organization is the squash merge; no decision asks for
+# another method, so a main rule that allows the merge commit or the rebase
+# is a difference from it.
+run "every_main_rule_merges_by_squash_only" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name, rule in github_repository_ruleset.this :
+      rule.rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"])
+      if length(rule.rules[0].pull_request) > 0
+    ])
+    error_message = "A main rule allows the squash merge only."
+  }
+}
+
+run "test_a_repository_that_publishes_has_one_branch" {
+  command = plan
+
+  assert {
+    condition = length(github_repository_ruleset.single_branch) > 0 && alltrue([
+      for rule in github_repository_ruleset.single_branch : alltrue([
+        rule.enforcement == "active",
+        rule.rules[0].creation,
+        rule.conditions[0].ref_name[0].include == tolist(["~ALL"]),
+        rule.conditions[0].ref_name[0].exclude == tolist(["~DEFAULT_BRANCH"]),
+        length(rule.bypass_actors) == 0,
+      ])
+    ])
+    error_message = "No branch but the default one may be created in a repository that publishes, and nobody bypasses this."
+  }
+}
+
+run "integration_branches_never_rewritten" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name, rule in github_repository_ruleset.this : alltrue([
+        rule.name == "integration",
+        rule.enforcement == "active",
+        rule.rules[0].required_signatures,
+        rule.rules[0].non_fast_forward,
+        rule.rules[0].deletion,
+        length(rule.rules[0].pull_request) == 0,
+        length(rule.rules[0].required_status_checks) == 1,
+        length(rule.bypass_actors) == 0,
+      ]) if endswith(name, "-integration")
+    ])
+    error_message = "An integration branch must refuse rewriting and deletion, take signed commits only and require a check, with nobody bypassing."
+  }
+}
+
+run "test_acting_credentials_live_where_only_the_default_branch_enters" {
+  command = plan
+
+  assert {
+    condition = length(github_repository_environment.promote) > 0 && alltrue([
+      for repository, environment in github_repository_environment.promote : alltrue([
+        environment.deployment_branch_policy[0].custom_branch_policies,
+        !environment.deployment_branch_policy[0].protected_branches,
+        github_repository_environment_deployment_policy.promote_from_main[repository].branch_pattern == "main",
+      ])
+    ])
+    error_message = "A job must enter the environment that promotes only from the default branch."
+  }
+}
+
+# The branch that claims a work record is never rewritten, and nobody
+# bypasses this. It may be deleted: it is the head of its pull request.
+run "a_work_claim_is_never_rewritten" {
+  command = plan
+
+  assert {
+    condition = length(github_repository_ruleset.work_branches) > 0 && alltrue([
+      for rule in github_repository_ruleset.work_branches : alltrue([
+        rule.enforcement == "active",
+        rule.rules[0].non_fast_forward,
+        rule.rules[0].deletion != true,
+        rule.conditions[0].ref_name[0].include == tolist(["refs/heads/work/**"]),
+        length(rule.bypass_actors) == 0,
+      ])
+    ])
+    error_message = "A branch work/** must refuse rewriting, may be deleted, and nobody bypasses this."
+  }
+}
+
+# The review of the code owners is not required anywhere for now (founder
+# decision of 2026-12-03): the founder's own pull requests would wait for an
+# approval nobody else can give. The work record
+# `return-code-owner-review-when-the-ai-author-opens-the-pull-requests` brings
+# it back, and then this run asserts it on architecture and .github again.
+run "no_main_rule_requires_the_review_of_the_code_owners_yet" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name, rule in github_repository_ruleset.this :
+      !rule.rules[0].pull_request[0].require_code_owner_review
+      if length(rule.rules[0].pull_request) > 0
+    ])
+    error_message = "No main rule may require the review of the code owners until the pull requests are opened by the AI author identity."
+  }
+}
+
+# The platform's own merge queue is used where it exists: every public
+# repository whose checks report there. A private repository on the Team plan
+# has none, and a repository whose workflows do not run in the queue would
+# wait for ever.
+run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name in ["infrastructure-main", "anima-main", "sites-main", "build-cache-main", "status-main", "architecture-main", "dotgithub-main"] :
+      length(github_repository_ruleset.this[name].rules[0].merge_queue) == 1
+    ])
+    error_message = "The main rule of a public repository whose checks report in the queue must use the merge queue."
+  }
+  assert {
+    condition     = length(github_repository_ruleset.this["rogita-main"].rules[0].merge_queue) == 0
+    error_message = "A private repository on the Team plan has no merge queue."
+  }
+}
+
+# CODEOWNERS names a team, and the platform honours a team only if it can
+# write to the repository: every repository with a main rule gives it that.
+run "the_founder_team_can_write_where_it_owns_paths" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_team.founder.privacy == "closed",
+      github_team_membership.founder.role == "maintainer",
+      length(github_team_repository.founder) == length(toset([for rule in local.rules : rule.repository])),
+      alltrue([for name, access in github_team_repository.founder : access.permission == "push"]),
+    ])
+    error_message = "The founder team must write to every repository that has a main rule."
+  }
+}
+
+# A repository born from the code is public, created empty (the history of what
+# moves into it is pushed as it is), with issues off, never destroyed by a
+# plan, and its merge settings left to repositories.json (ADR-0019).
+run "the_monorepo_is_created_public_and_empty_by_the_code" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_repository.created["cocreiamo"].name == "cocreiamo",
+      github_repository.created["cocreiamo"].description == "The organization's monorepo",
+      github_repository.created["cocreiamo"].visibility == "public",
+      !github_repository.created["cocreiamo"].auto_init,
+      !github_repository.created["cocreiamo"].has_issues,
+      github_repository.created["cocreiamo"].vulnerability_alerts,
+      github_repository.created["cocreiamo"].archive_on_destroy,
+    ])
+    error_message = "The monorepo must be created public, empty, with issues off and the dependency alerts on."
+  }
+}
+
+# The rule of the monorepo's main branch is the standard one, with no check
+# until its first workflow exists, and it is enforced only once its history is
+# pushed (a rule that asks for a pull request refuses the first push).
+run "the_monorepo_main_rule_waits_for_its_history" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_repository_ruleset.this["cocreiamo-main"].repository == "cocreiamo",
+      github_repository_ruleset.this["cocreiamo-main"].rules[0].required_signatures,
+      github_repository_ruleset.this["cocreiamo-main"].rules[0].non_fast_forward,
+      github_repository_ruleset.this["cocreiamo-main"].rules[0].deletion,
+      github_repository_ruleset.this["cocreiamo-main"].rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"]),
+      length(github_repository_ruleset.this["cocreiamo-main"].rules[0].required_status_checks) == 0,
+      length(github_repository_ruleset.this["cocreiamo-main"].bypass_actors) == 0,
+      github_repository_ruleset.this["cocreiamo-main"].enforcement == (contains(local.history_pending_repositories, "cocreiamo") ? "disabled" : "active"),
+    ])
+    error_message = "The monorepo's main rule must be the standard one, enforced once its history is in."
+  }
+  assert {
+    condition     = github_repository_ruleset.work_branches["cocreiamo"].enforcement == "active" && github_team_repository.founder["cocreiamo"].permission == "push"
+    error_message = "The monorepo must have the work-branch rule and the founder team on it."
+  }
+}

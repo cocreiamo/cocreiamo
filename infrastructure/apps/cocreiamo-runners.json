@@ -1,0 +1,14 @@
+{
+    "name": "cocreiamo-runners",
+    "url": "https://github.com/cocreiamo/infrastructure",
+    "description": "Runner zone: Actions Runner Controller on the CI VM registers ephemeral self-hosted runners (organization self-hosted runners write only).",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/cocreiamo/infrastructure",
+        "active": false
+    },
+    "default_permissions": {
+        "organization_self_hosted_runners": "write"
+    },
+    "default_events": []
+}

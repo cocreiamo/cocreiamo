@@ -1,0 +1,10 @@
+channel: ENC[AES256_GCM,data:UVfc+Anfp4PG3E5/asRbHT1qdKOnhhQSqIKziF5mck3W/QUq,iv:eh8MyIbLD2qddsgWhyFir4glUi1YbsUw4VDI8OTYbKg=,tag:xmPxo9vbxilEE2OMP1fRYg==,type:str]
+sops:
+    gcp_kms:
+        - created_at: "2026-11-28T16:04:36Z"
+          enc: CiQASNTjEr6zbW2v6fS7FL6eMU+UNe0chYDGOX6PEMGzfdU52GUSSQAQ32Dr/1v/3w0Qpqcm7MjGBgp0X54tbRFt/YHowyn9p9/DTpEWf+bAiZo1OriSEXUouhO+CN0X7XqDtD+g7m5WZCYyoo1roQo=
+          resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
+    lastmodified: "2026-11-28T16:04:40Z"
+    mac: ENC[AES256_GCM,data:ZOKvs2KCXglPtM6eI2c12UcuJHfVEI7ezzw6FOzoGOvCP/UdchRIJA6h8h7pz0nxLdl4lrNxoyqqBFJP5cz6dUjIYfsrxrxw2ln7PZh4gIxezqXOtyv2SYAYnCDX43/3IWY2JR4rrSol/QWGiq36f8inzaOUumNCzYUULuGjsfI=,iv:h9geV4p6nO0Em6fjgI6uhVaofDTk3gVfd+2Skhkoexw=,tag:5ERx7NB1AWE8a8PgAefegw==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

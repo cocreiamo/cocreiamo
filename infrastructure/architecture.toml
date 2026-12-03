@@ -1,0 +1,264 @@
+# The map of the platform: what exists and what each thing gives to another.
+# `mise run generate` draws docs/architecture.md from it and refuses a map
+# that leaves out a unit of this repository, a repository whose main branch
+# the code protects, or a credential the pipeline hands over.
+#
+# A node is `<kind>:<name>`: unit (a unit of this repository), repo (a
+# repository of the organization), edge, cloud, host (what runs on a
+# platform) or person. A tenant never appears by name (ADR-0011).
+
+[groups]
+person = "People"
+repo = "Repositories"
+unit = "Units of this repository"
+edge = "Edge platform"
+cloud = "Cloud platform"
+host = "Hosting platform"
+
+[nodes]
+"person:visitor" = "A visitor of a site"
+"person:founder" = "The founder"
+"repo:infrastructure" = "infrastructure: the platform as code"
+"repo:.github" = ".github: shared standards and workflows"
+"repo:architecture" = "architecture: the organization's architecture repository"
+"repo:cocreiamo" = "cocreiamo: the organization's monorepo"
+"repo:sites" = "sites: the Worker that serves the sites"
+"repo:build-cache" = "build-cache: the Worker that gives credentials"
+"repo:publish" = "publish: copies a released image"
+"repo:anima" = "anima: the product"
+"repo:cocreiamo-www" = "cocreiamo-www: a site"
+"repo:iambilotta-www" = "iambilotta-www: a site"
+"repo:status" = "status: the Worker of the status pages"
+"repo:rogita" = "rogita: the private repository of the Rogita brand"
+"unit:bootstrap" = "bootstrap: what the pipeline needs to run"
+"unit:organization" = "organization: who administers the cloud"
+"unit:source-control" = "source-control: rules of the repositories"
+"unit:dns" = "dns: zones and records"
+"unit:email" = "email: where mail goes"
+"unit:edge" = "edge: redirects"
+"unit:sites" = "sites: bucket, token and name of each site"
+"unit:build-cache" = "build-cache: the bucket and tokens of the cache"
+"unit:status" = "status: database, queue and names of the status pages"
+"unit:monitoring" = "monitoring: heartbeat of the drift check"
+"unit:tenants" = "tenants: a cloud project for each tenant"
+"edge:zones" = "Zones, records, redirects, mail routing"
+"edge:sites-worker" = "Worker: sites"
+"edge:site-buckets" = "One bucket for each site"
+"edge:cache-worker" = "Worker: build-cache"
+"edge:cache-bucket" = "Bucket: build cache and mirror"
+"edge:status-worker" = "Worker: status"
+"edge:site-list" = "The one list of the sites"
+"edge:status-store" = "Database and queue of the status pages"
+"cloud:state" = "State, keys and the pipeline's identities"
+"cloud:organization" = "Organization, policies, projects of tenants"
+"host:registry" = "Container registry"
+
+[[edges]]
+from = "person:founder"
+to = "repo:infrastructure"
+what = "approves an apply"
+
+[[edges]]
+from = "unit:bootstrap"
+to = "cloud:state"
+what = "creates, by hand"
+
+[[edges]]
+from = "unit:organization"
+to = "cloud:organization"
+what = "declares"
+
+[[edges]]
+from = "unit:tenants"
+to = "cloud:organization"
+what = "declares projects"
+
+[[edges]]
+from = "unit:monitoring"
+to = "cloud:state"
+what = "is watched from outside"
+
+[[edges]]
+from = "unit:dns"
+to = "edge:zones"
+what = "declares"
+
+[[edges]]
+from = "unit:email"
+to = "edge:zones"
+what = "declares mail"
+
+[[edges]]
+from = "unit:edge"
+to = "edge:zones"
+what = "declares redirects"
+
+[[edges]]
+from = "unit:source-control"
+to = "repo:anima"
+what = "rules of main, of every protected repository"
+
+[[edges]]
+from = "unit:sites"
+to = "edge:site-buckets"
+what = "creates, with a token for each"
+
+[[edges]]
+from = "unit:sites"
+to = "repo:cocreiamo-www"
+what = "writes the token in an Environment"
+
+[[edges]]
+from = "unit:sites"
+to = "repo:iambilotta-www"
+what = "writes the token in an Environment"
+
+[[edges]]
+from = "unit:sites"
+to = "edge:sites-worker"
+what = "attaches the names"
+
+[[edges]]
+from = "unit:build-cache"
+to = "edge:cache-bucket"
+what = "creates, with rules of age"
+
+[[edges]]
+from = "unit:build-cache"
+to = "repo:build-cache"
+what = "writes its tokens"
+
+[[edges]]
+from = "repo:sites"
+to = "edge:sites-worker"
+what = "deploys"
+
+[[edges]]
+from = "repo:build-cache"
+to = "edge:cache-worker"
+what = "deploys"
+
+[[edges]]
+from = "repo:cocreiamo-www"
+to = "repo:.github"
+what = "calls the workflow of a site"
+
+[[edges]]
+from = "repo:iambilotta-www"
+to = "repo:.github"
+what = "calls the workflow of a site"
+
+[[edges]]
+from = "repo:.github"
+to = "repo:sites"
+what = "uses its actions"
+
+[[edges]]
+from = "repo:cocreiamo-www"
+to = "edge:site-buckets"
+what = "publishes, from main"
+
+[[edges]]
+from = "repo:iambilotta-www"
+to = "edge:site-buckets"
+what = "publishes, from main"
+
+[[edges]]
+from = "edge:sites-worker"
+to = "edge:site-buckets"
+what = "reads the live version"
+
+[[edges]]
+from = "person:visitor"
+to = "edge:sites-worker"
+what = "asks a page"
+
+[[edges]]
+from = "repo:anima"
+to = "edge:cache-worker"
+what = "asks credentials, from main"
+
+[[edges]]
+from = "repo:anima"
+to = "edge:cache-bucket"
+what = "reads, anyone; writes, with those credentials"
+
+[[edges]]
+from = "repo:anima"
+to = "repo:publish"
+what = "asks a copy, from main"
+
+[[edges]]
+from = "repo:publish"
+to = "host:registry"
+what = "writes the released image"
+
+[[edges]]
+from = "repo:infrastructure"
+to = "repo:infrastructure"
+what = "hands a key over, to propose updates"
+
+[[edges]]
+from = "repo:infrastructure"
+to = "repo:sites"
+what = "proposes updates, to every repository it lists"
+
+[[edges]]
+from = "repo:infrastructure"
+to = "repo:rogita"
+what = "proposes updates"
+
+[[edges]]
+from = "repo:infrastructure"
+to = "repo:anima"
+what = "hands a key over"
+
+[[edges]]
+from = "unit:status"
+to = "edge:status-store"
+what = "creates"
+
+[[edges]]
+from = "unit:status"
+to = "repo:status"
+what = "writes its token"
+
+[[edges]]
+from = "unit:status"
+to = "edge:status-worker"
+what = "attaches the names status.<site>"
+
+[[edges]]
+from = "repo:status"
+to = "edge:status-worker"
+what = "deploys"
+
+[[edges]]
+from = "edge:status-worker"
+to = "edge:status-store"
+what = "queues the checks, keeps what changes"
+
+[[edges]]
+from = "repo:.github"
+to = "edge:status-worker"
+what = "sends a site's configuration, with a token of the run"
+
+[[edges]]
+from = "person:visitor"
+to = "edge:status-worker"
+what = "reads a status page"
+
+[[edges]]
+from = "unit:sites"
+to = "edge:site-list"
+what = "writes"
+
+[[edges]]
+from = "edge:sites-worker"
+to = "edge:site-list"
+what = "reads which bucket to serve"
+
+[[edges]]
+from = "edge:status-worker"
+to = "edge:site-list"
+what = "reads which sites to check"

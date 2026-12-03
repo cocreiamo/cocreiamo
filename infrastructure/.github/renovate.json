@@ -1,0 +1,17 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended",
+        "helpers:pinGitHubActionDigests",
+        "docker:pinDigests"
+    ],
+    "dependencyDashboard": false,
+    "packageRules": [
+        {
+            "description": "The version each unit requires is the one of OpenTofu pinned in mise.toml, which is proposed there; the tool reads it as a version of another product.",
+            "matchManagers": ["terraform"],
+            "matchDepTypes": ["required_version"],
+            "enabled": false
+        }
+    ]
+}

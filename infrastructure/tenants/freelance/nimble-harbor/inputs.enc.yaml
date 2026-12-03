@@ -1,0 +1,14 @@
+project_id: ENC[AES256_GCM,data:AcMRI3mMZr9tBQfTrA==,iv:f4MDSI7L6Ehr5S02UELnk07hwzfkTdcqvR3HDXV0yXc=,tag:TyrzM4a1/6O/F+7iXnN6AQ==,type:str]
+project_name: ENC[AES256_GCM,data:EnkVJkORvajrmIf8EQ==,iv:+dCEYRLegq+T/oLWpNlwuZeJZh6+lecQ55jL9zfC+0I=,tag:ChKx/C9XS2YfcuKk0yd9ew==,type:str]
+folder: ENC[AES256_GCM,data:EkvOHgq4cTIZoFaV,iv:4V465elgs68J8k4pBbofyoKcl+UDnxg2wt/XH1KDGwg=,tag:dql2CYlz/YCuOSzj7BgaEg==,type:str]
+billing_account: ENC[AES256_GCM,data:uI/10C/beQDGjHZyBl9M9TSvP9U=,iv:xGg7sYW5QcSJW9aj+CHQFX1joSIqLwTjuhqAyngEmgI=,tag:JiiBDYgvr7sKojdmIsw8wA==,type:str]
+labels: {}
+sops:
+    gcp_kms:
+        - created_at: "2026-11-28T15:48:28Z"
+          enc: CiQASNTjEi6mvSmykmxiNrMdqj/qDXs3RlA6xn+gWpV8dXjyOO8SSQAQ32Drt+BuXNg3zm+vbzQ59NgutMT+O/fgP7k+8iZc4mjWs9kUaEgM6ZBoBv9fM+2sJLvBJTZsupEv+OhsxzXS1u4qGojNplE=
+          resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
+    lastmodified: "2026-11-28T15:48:29Z"
+    mac: ENC[AES256_GCM,data:uEew2EkXybF0FxE1NBVwaUN1120dzD4PIpTt51LMT2JMSfmPQXhY2OsYeG0QVyggZYCB9xS4IVYNUAGSmi/ki8sQtngDyYALzU5zcLXXd/Dh858a2RWts3qy7j3U8VPU8ZL0bfl/kq3HTy+dXISxdsjPDR6uJn4PN9b7vPCDfLE=,iv:4bgZzH57Q/giesI4sGxSGLcBlGnsqCcawoHy8YfOUBE=,tag:fv4R/Nx9kcnR24Q9x/+fzg==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

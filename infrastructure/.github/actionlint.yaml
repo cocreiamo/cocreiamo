@@ -1,0 +1,5 @@
+# The pinned linter does not know this hosted runner yet: it lists the labels
+# it knew when it was released.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04

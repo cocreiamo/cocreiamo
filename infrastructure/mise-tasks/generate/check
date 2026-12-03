@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# MISE description="Fail if a generated file is out of date; writes nothing"
+# MISE depends=["model:check"]
+#
+# model:check runs first: it downloads the pilot implementation, which the
+# export of the model needs and must not download at the same time.
+#
+# Usage: mise run generate:check
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import generators
+
+
+def read(name):
+    path = generators.ROOT / name
+    return path.read_text() if path.exists() else None
+
+
+stale = generators.stale(generators.outputs(), read)
+if stale:
+    print(f"generate:check: out of date: {', '.join(stale)}", file=sys.stderr)
+    print("generate:check: run `mise run generate`", file=sys.stderr)
+    sys.exit(1)
+print("generate:check: every generated file is current")

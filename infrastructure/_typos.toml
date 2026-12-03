@@ -1,0 +1,9 @@
+[files]
+extend-exclude = [
+  ".cache/",
+  "shared/",
+  "LICENSE",
+  "LICENSES/",
+  "*.lock",
+  "*.enc.yaml",
+]

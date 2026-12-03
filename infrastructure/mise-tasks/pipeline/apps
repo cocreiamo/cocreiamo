@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+#MISE description="Compare every GitHub App and installation of the organization with its file in apps/ (ADR-0018, R48)"
+#
+# Prints one line per difference and fails when there is one. An App of the
+# organization is compared with its file, and so is what each installation
+# was granted; for an App owned by someone else (a file with "owner"), only
+# the installation. Reads with the identity that plans; no App's key is used.
+set -euo pipefail
+
+# shellcheck source=mise-tasks/pipeline/lib.sh
+source "$(dirname "$0")/lib.sh"
+cd "$root"
+org=cocreiamo
+# A tree without apps/ (the throwaway tree of the tests) has nothing to compare.
+if [ ! -d apps ]; then echo "No App is described here." && exit 0; fi
+
+github_token
+
+installations="$(gh api --paginate "orgs/$org/installations" --jq '.installations[]' | jq -s .)"
+
+status=0
+differ() { echo "$1" && status=1; }
+
+sorted='to_entries | sort_by(.key) | from_entries'
+for file in apps/*.json; do
+    slug="$(basename "$file" .json)"
+    installation="$(jq --arg s "$slug" '.[] | select(.app_slug == $s)' <<<"$installations")"
+    if [ -z "$installation" ]; then
+        differ "$file: no installation in the organization"
+    else
+        [ "$(jq -c ".permissions | $sorted" <<<"$installation")" = "$(jq -c ".default_permissions | $sorted" "$file")" ] ||
+            differ "$file: the installation was granted other permissions (a change not accepted, or not in the file)"
+        [ "$(jq -c '.events | sort' <<<"$installation")" = "$(jq -c '.default_events | sort' "$file")" ] ||
+            differ "$file: the installation receives other events"
+    fi
+    if [ "$(jq -r '.owner // empty' "$file")" = "" ]; then
+        app="$(gh api "apps/$slug")"
+        for field in name description; do
+            [ "$(jq -r ".$field" <<<"$app")" = "$(jq -r ".$field" "$file")" ] || differ "$file: the App has another $field"
+        done
+        [ "$(jq -c ".permissions | $sorted" <<<"$app")" = "$(jq -c ".default_permissions | $sorted" "$file")" ] ||
+            differ "$file: the App asks for other permissions"
+        [ "$(jq -c '.events | sort' <<<"$app")" = "$(jq -c '.default_events | sort' "$file")" ] ||
+            differ "$file: the App subscribes to other events"
+    fi
+done
+for slug in $(jq -r '.[].app_slug' <<<"$installations"); do
+    [ -f "apps/$slug.json" ] || differ "apps/$slug.json: installed in the organization, but no file describes it"
+done
+
+[ "$status" = 1 ] || echo "Every App and installation matches its file in apps/."
+exit "$status"
