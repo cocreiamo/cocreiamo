@@ -19,7 +19,7 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 - The repository is public: no credential, no data about a person, and no token of a job, not even an expired one, in a file, a test, an issue or a pull request.
 - One row per check is never written: a change that stores more than the changes of state comes with a decision.
 - A condition on the token is never loosened to make a job pass: the job changes, or the founder decides.
-- What belongs to the platform (the database, the queue, a token, a name, a setting, a secret) is requested with a work item in `infrastructure/work/` (`cocreiamo/infrastructure`), never done from here.
+- What belongs to the platform (the database, the queue, a token, a name, a setting, a secret) is requested with a work item in `work/` (`cocreiamo/infrastructure`), never done from here.
 - When a check blocks an action, do not work around it; report it.
 - A generated file is never edited by hand: change its source and run `mise run generate`.
 

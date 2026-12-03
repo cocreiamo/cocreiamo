@@ -39,8 +39,6 @@ run = [
   "mise run naming:check",
   "mise run comments:check",
   "mise run lots:check",
-  "mise run work:check",
-  "mise run work:index:check",
   "mise run requirements:trace -- --require-attributes",
   "mise run requirements:language",
   "mise run flaky:check",

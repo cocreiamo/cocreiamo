@@ -18,7 +18,7 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 - Repository text is English; a requirement never names a product.
 - The repository is public: no credential, no data about a person, and nothing that tells who a client is beyond the names its site answers at.
 - An error in `src/` reaches every site at once: a change there comes with its requirement and its test.
-- What belongs to the platform (a bucket, a token, a name, a setting) is requested with a work item in `infrastructure/work/` (`cocreiamo/infrastructure`), never done from here.
+- What belongs to the platform (a bucket, a token, a name, a setting) is requested with a work item in `work/` (`cocreiamo/infrastructure`), never done from here.
 - When a check blocks an action, do not work around it; report it.
 - A generated file is never edited by hand: change its source and run `mise run generate`.
 

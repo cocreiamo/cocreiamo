@@ -26,10 +26,6 @@ description = "Check the decisions, the learnings, the authorisations and the re
 dir = "{{env.SHARED}}"
 run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26"'
 
-[tasks."work:check"]
-description = "Check the work records of work/ with the shared check"
-run = "$SHARED/mise-tasks/work/check"
-
 [tasks."naming:check"]
 description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
 run = "$SHARED/mise-tasks/naming/check"
@@ -49,7 +45,6 @@ depends = [
   "records:check",
   "naming:check",
   "comments:check",
-  "work:check",
   "requirements:trace",
   "metrics:series-check",
 ]

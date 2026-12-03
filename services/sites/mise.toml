@@ -45,10 +45,6 @@ description = "Check the backward trace of the requirements: a source for each, 
 run = '$SHARED/mise-tasks/requirements/trace --root {{config_root}} --model "$(mise-tasks/model/assemble)"'
 dir = "{{config_root}}"
 
-[tasks."work:check"]
-description = "Check the work records of work/ with the shared check"
-run = "$SHARED/mise-tasks/work/check"
-
 [tasks."generate:check"]
 description = "Fail if a generated file is out of date, a test verifies no requirement or a requirement has no verification; writes nothing"
 depends = ["install"]
@@ -90,7 +86,6 @@ depends = [
   "worker:check",
   "naming:check",
   "comments:check",
-  "work:check",
   "requirements:trace",
   "test",
 ]

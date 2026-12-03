@@ -53,6 +53,8 @@ run = [
   "mise run workflows:check",
   "mise run secrets:check",
   "mise run generate:check",
+  "mise run work:check",
+  "mise run work:index:check",
   "prettier --check .",
   "taplo fmt --check",
   "typos",
@@ -95,3 +97,15 @@ run = [
   "mise run //www:check",
   "mise run root:check",
 ]
+
+[tasks."work:check"]
+description = "Check the work records of the one backlog, work/"
+run = "$SHARED/mise-tasks/work/check --root ."
+
+[tasks."work:index"]
+description = "Write work/INDEX.md from the records"
+run = "$SHARED/mise-tasks/work/index/_default --root ."
+
+[tasks."work:index:check"]
+description = "Fail when work/INDEX.md differs from what work:index writes"
+run = "$SHARED/mise-tasks/work/index/check --root ."

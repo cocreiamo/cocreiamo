@@ -44,18 +44,6 @@ run = [
 description = "Check the decision records: required sections, statuses, dates, numbering, broken links"
 run = "adrs doctor --warnings-as-errors"
 
-[tasks."work:check"]
-description = "Check the work records of work/ (the shared standard)"
-run = "$SHARED/mise-tasks/work/check"
-
-[tasks."work:index"]
-description = "Write work/INDEX.md from the work records"
-run = "$SHARED/mise-tasks/work/index/_default"
-
-[tasks."work:index:check"]
-description = "Check that work/INDEX.md is the index of the work records"
-run = "$SHARED/mise-tasks/work/index/check"
-
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
 run = "$SHARED/mise-tasks/requirements/trace"
@@ -85,7 +73,7 @@ run = [
 
 [tasks.format]
 description = "Write the generated files, then format the repository's files"
-depends = ["generate", "work:index"]
+depends = ["generate"]
 run = ["ruff format .", "tofu fmt -recursive", "terragrunt hcl fmt"]
 
 [tasks.check]
@@ -97,8 +85,6 @@ depends = [
   "lint",
   "code:check",
   "code:test",
-  "work:check",
-  "work:index:check",
   "requirements:trace",
   "naming:check",
   "comments:check",
