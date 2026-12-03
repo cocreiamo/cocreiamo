@@ -33,7 +33,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-          cache-dependency-path: services/sites/package-lock.json
+          cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm test
       # The token is written here by cocreiamo/infrastructure (unit sites).

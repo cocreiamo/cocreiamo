@@ -68,7 +68,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-          cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+          cache-dependency-path: "**/package-lock.json"
       - run: npm ci
         working-directory: ${{ inputs.working-directory }}
       - run: npm run build
