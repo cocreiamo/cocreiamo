@@ -1,0 +1,41 @@
+name: Roll a site back
+description: Make an earlier version of a site live again, the one before or the one named, and list the versions kept.
+
+inputs:
+  version:
+    description: The version to go back to; empty for the one published before the live one.
+    required: false
+    default: ""
+  bucket:
+    description: The bucket of the site.
+    required: true
+  account-id:
+    description: The account that holds the bucket.
+    required: true
+  access-key-id:
+    description: The access key of a token that reads and writes that bucket alone.
+    required: true
+  secret-access-key:
+    description: The secret of that token.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: ${{ github.action_path }}/../.node-version
+    - shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npm ci --omit=dev --no-audit --no-fund
+    - shell: bash
+      env:
+        SITE_BUCKET: ${{ inputs.bucket }}
+        R2_ACCOUNT_ID: ${{ inputs.account-id }}
+        R2_ACCESS_KEY_ID: ${{ inputs.access-key-id }}
+        R2_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
+        VERSION: ${{ inputs.version }}
+      run: |
+        site="$GITHUB_ACTION_PATH/../bin/site.mjs"
+        if [ -n "$VERSION" ]; then node "$site" rollback "$VERSION"; else node "$site" rollback; fi
+        node "$site" versions

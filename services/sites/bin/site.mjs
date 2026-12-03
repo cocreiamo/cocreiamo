@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// site check <folder> [--headers <file.json>]     what the site lacks of what every site must hold
+// site publish <folder> [--headers <file.json>]   upload a built site and make it live
+// site rollback [<version>]                        go back to the version before, or to the one named
+// site versions                                    list the versions in the bucket
+//
+// The bucket and its credentials come from the environment: SITE_BUCKET,
+// R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY. The credentials are
+// of a token that can read and write that bucket alone.
+
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+
+import { DeleteObjectsCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+
+import { check } from "../src/check.js";
+import { CURRENT } from "../src/layout.js";
+import { publish, rollback, versions } from "../src/publish.js";
+
+/** @param {string} name */
+function need(name) {
+    const value = process.env[name];
+    if (!value) throw new Error(`${name} is not set`);
+    return value;
+}
+
+/** @returns {import("../src/types").Store} */
+function r2() {
+    const Bucket = need("SITE_BUCKET");
+    const client = new S3Client({
+        region: "auto",
+        endpoint: `https://${need("R2_ACCOUNT_ID")}.r2.cloudflarestorage.com`,
+        credentials: { accessKeyId: need("R2_ACCESS_KEY_ID"), secretAccessKey: need("R2_SECRET_ACCESS_KEY") },
+    });
+    return {
+        async put(Key, Body, ContentType) {
+            await client.send(new PutObjectCommand({ Bucket, Key, Body, ContentType }));
+        },
+        async get(Key) {
+            try {
+                const object = await client.send(new GetObjectCommand({ Bucket, Key }));
+                return (await object.Body?.transformToString()) ?? null;
+            } catch (error) {
+                if (error instanceof Error && error.name === "NoSuchKey") return null;
+                throw error;
+            }
+        },
+        async list(Prefix) {
+            /** @type {string[]} */
+            const keys = [];
+            /** @type {string | undefined} */
+            let ContinuationToken;
+            do {
+                /** @type {import("@aws-sdk/client-s3").ListObjectsV2CommandOutput} */
+                const page = await client.send(new ListObjectsV2Command({ Bucket, Prefix, ContinuationToken }));
+                for (const object of page.Contents ?? []) if (object.Key) keys.push(object.Key);
+                ContinuationToken = page.IsTruncated ? page.NextContinuationToken : undefined;
+            } while (ContinuationToken);
+            return keys;
+        },
+        async remove(keys) {
+            for (let at = 0; at < keys.length; at += 1000) {
+                const Objects = keys.slice(at, at + 1000).map((Key) => ({ Key }));
+                await client.send(new DeleteObjectsCommand({ Bucket, Delete: { Objects, Quiet: true } }));
+            }
+        },
+    };
+}
+
+/** @param {string} folder @returns {import("../src/types").SiteFile[]} */
+function filesOf(folder) {
+    /** @type {(dir: string) => string[]} */
+    const walk = (dir) =>
+        readdirSync(dir).flatMap((name) => {
+            const path = join(dir, name);
+            return statSync(path).isDirectory() ? walk(path) : [path];
+        });
+    return walk(folder).map((path) => ({ path: relative(folder, path).split(sep).join("/"), read: async () => readFileSync(path) }));
+}
+
+// Sortable, and safe as a folder name: 2026-11-30T10-23-20Z.
+const now = () =>
+    new Date()
+        .toISOString()
+        .replace(/\.\d+Z$/, "Z")
+        .replaceAll(":", "-");
+
+const [command, ...rest] = process.argv.slice(2);
+try {
+    if (command === "check" || command === "publish") {
+        const at = rest.indexOf("--headers");
+        const headers = at === -1 ? {} : JSON.parse(readFileSync(rest[at + 1], "utf8"));
+        const folder = rest.find((arg, index) => !arg.startsWith("--") && index !== at + 1);
+        if (!folder) throw new Error(`${command} needs the folder of the built site`);
+        if (command === "check") {
+            const faults = await check({ files: filesOf(folder), headers });
+            for (const fault of faults) console.error(fault);
+            if (faults.length) throw new Error(`${faults.length} faults: the site is not what every site must be`);
+            console.log("the site holds what every site must hold");
+        } else {
+            const done = await publish(r2(), { version: now(), files: filesOf(folder), headers });
+            console.log(`live: ${done.version}${done.removed.length ? `; removed: ${done.removed.join(", ")}` : ""}`);
+        }
+    } else if (command === "rollback") {
+        const done = await rollback(r2(), rest[0]);
+        console.log(`live: ${done.to} (was ${done.from})`);
+    } else if (command === "versions") {
+        const store = r2();
+        const live = JSON.parse((await store.get(CURRENT)) ?? "{}").version;
+        for (const version of await versions(store)) console.log(version === live ? `${version}  live` : version);
+    } else {
+        throw new Error(
+            "usage: site check <folder> [--headers <file.json>] | site publish <folder> [--headers <file.json>] | site rollback [<version>] | site versions",
+        );
+    }
+} catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    process.exit(1);
+}

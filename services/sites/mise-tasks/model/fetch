@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Print the directory of the SysML v2 pilot, fetched by the shared task"
+# The shared export and check tasks call this path under the root of the repository
+# that runs them. The pilot is kept in shared/.cache/, which that repository ignores.
+set -euo pipefail
+
+root="$(cd "$(dirname "$0")/../.." && pwd)"
+MISE_PROJECT_ROOT="$root/shared" exec "$root/shared/mise-tasks/model/fetch" "$@"

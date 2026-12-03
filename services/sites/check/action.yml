@@ -1,0 +1,31 @@
+name: Check a site
+description: Fail when a built site lacks what every site of the organization must hold.
+
+inputs:
+  folder:
+    description: The folder of the built site.
+    required: true
+  headers:
+    description: A JSON file of the headers the site adds to the common ones.
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: ${{ github.action_path }}/../.node-version
+    - shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npm ci --omit=dev --no-audit --no-fund
+    - shell: bash
+      env:
+        FOLDER: ${{ inputs.folder }}
+        HEADERS: ${{ inputs.headers }}
+      run: |
+        if [ -n "$HEADERS" ]; then
+          node "$GITHUB_ACTION_PATH/../bin/site.mjs" check "$FOLDER" --headers "$HEADERS"
+        else
+          node "$GITHUB_ACTION_PATH/../bin/site.mjs" check "$FOLDER"
+        fi
