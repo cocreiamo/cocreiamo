@@ -1,0 +1,2 @@
+# Only our own TOML files at the root: every folder has its own configuration.
+include = ["mise.toml", ".taplo.toml", "REUSE.toml"]

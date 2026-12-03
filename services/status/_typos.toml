@@ -1,7 +1,6 @@
 [files]
 extend-exclude = [
   ".cache/",
-  "shared/",
   "LICENSE",
   "LICENSES/",
   "*.lock",
@@ -9,6 +8,6 @@ extend-exclude = [
 ]
 
 # The founder's words are quoted in the language they were said
-# (shared/skills/recording-decisions.md, rule 12).
+# (shared/skills/recording-decisions/SKILL.md, rule 12).
 [default]
 extend-ignore-re = ["(?m)^words: .*$"]

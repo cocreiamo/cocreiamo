@@ -28,7 +28,7 @@ changes?
 ## Decision Drivers
 
 - No credential that outlives a run is stored anywhere a branch can read
-  ([principles](../../skills/infrastructure-principles.md)).
+  ([principles](../../skills/infrastructure-principles/SKILL.md)).
 - What decides who may publish is a setting of the platform, not a
   convention a workflow is trusted to follow.
 - Adopt what the platform offers before writing anything; what we write

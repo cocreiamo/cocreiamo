@@ -1,0 +1,11 @@
+.cache/
+__pycache__/
+node_modules/
+.wrangler/
+_site/
+.env
+.env.*
+!.env.example
+.envrc
+# Worktrees of the agents.
+.claude/worktrees/

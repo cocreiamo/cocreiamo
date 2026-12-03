@@ -1,0 +1,103 @@
+name: Due scan
+
+# Reusable: runs `due:scan` and `work:next` on the calling repository and, only when they wrote
+# records, opens or updates ONE pull request that adds them. Nothing found: no branch, no pull
+# request, no comment. A repository opts in by calling this workflow on a daily schedule
+# (skills/scheduling-checks/SKILL.md); its sources are those of `due.toml` and the registers it
+# has (mise-tasks/due/due_scan.py). The files are committed through the API so that the commit
+# is signed and verified, with the token the caller passes, because a pull request opened with
+# the token of the workflow starts no checks; without the secret, the token of the workflow is
+# used (the secret is named in due.yml). A scan that finds nothing leaves nothing; one that fails is
+# a failed scheduled run, which the caller reports as a work item through a pull request, never as
+# an issue (issues are off; skills/scheduling-checks). The pull request is the one open branch `due/scan-<day>`; a run while it is open adds
+# to it, so a record is never filed twice and the people have one place to look.
+
+on:
+  workflow_call:
+    inputs:
+      tool-path:
+        description: Path of the shared tasks in the caller (`shared` for a product, `.` for the shared repository itself)
+        type: string
+        default: shared
+    secrets:
+      token:
+        description: Token that commits the files and opens the pull request, so that its checks start; the workflow token when absent
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      TOOL_PATH: ${{ inputs.tool-path }}
+      DEFAULT_BRANCH: ${{ github.ref_name }}
+      GH_TOKEN: ${{ secrets.token || github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Find the open pull request of the scan
+        id: open
+        run: |
+          set -euo pipefail
+          branch="$(gh pr list --state open --base "$DEFAULT_BRANCH" --json headRefName \
+            --jq '[.[].headRefName | select(startswith("due/scan-"))][0] // ""')"
+          echo "branch=${branch}" >> "$GITHUB_OUTPUT"
+          if [ -n "$branch" ]; then
+            git fetch --no-tags origin "refs/heads/${branch}:refs/remotes/origin/${branch}"
+            # The records the open pull request holds count as filed: they are copied
+            # in, so the scan does not write them again under another day.
+            git diff --name-only --diff-filter=A "origin/${DEFAULT_BRANCH}...origin/${branch}" -- work \
+              | while read -r path; do git checkout "origin/${branch}" -- "$path"; done
+          fi
+      - name: Scan
+        run: |
+          set -euo pipefail
+          # The tools are the standard library of the Python of the runner: no tool to install.
+          python3 -I -B "$TOOL_PATH/mise-tasks/due/due_scan.py"
+          python3 -I -B "$TOOL_PATH/mise-tasks/work/work_tool.py" next
+          if [ -f work/INDEX.md ]; then
+            python3 -I -B "$TOOL_PATH/mise-tasks/work/work_tool.py" index
+          fi
+      - name: Commit through the API and open or update the pull request
+        env:
+          BRANCH: ${{ steps.open.outputs.branch }}
+        run: |
+          set -euo pipefail
+          # The files that differ from the branch the commits go to (the open one, or the default branch).
+          target="${BRANCH:-$DEFAULT_BRANCH}"
+          git add --intent-to-add work
+          mapfile -t files < <(git diff --name-only "origin/${target}" -- work)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "Nothing new is due: no commit, no pull request."
+            exit 0
+          fi
+          added="$(git diff --name-only --diff-filter=A "origin/${DEFAULT_BRANCH}" -- work | grep -v '/INDEX\.md$' || true)"
+          if [ -z "$BRANCH" ]; then
+            BRANCH="due/scan-$(date -u +%Y%m%d)"
+            gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f "ref=refs/heads/${BRANCH}" \
+              -f "sha=$(git rev-parse "origin/${DEFAULT_BRANCH}")" > /dev/null
+          fi
+          for path in "${files[@]}"; do
+            args=(-X PUT "repos/${GITHUB_REPOSITORY}/contents/${path}" -f "message=chore(work): records of what is due (${path##*/})" \
+              -f "branch=${BRANCH}" -f "content=$(base64 -w0 "$path")")
+            if blob="$(git rev-parse --verify --quiet "origin/${BRANCH}:${path}")"; then
+              args+=(-f "sha=${blob}")
+            fi
+            gh api "${args[@]}" > /dev/null
+          done
+          list="- ${added//$'\n'/$'\n'- }"
+          body="$(printf 'Work records written by the due scan: things that fall due within their lead time, and the next occurrences of closed recurring records.\n\n%s\n\nEach record names its source in the field source; a record that exists for a source is never written again. Close or drop the records you deal with.\n' "$list")"
+          if gh pr view "$BRANCH" --json state --jq .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$BRANCH" --body "$body"
+          else
+            gh pr create --base "$DEFAULT_BRANCH" --head "$BRANCH" \
+              --title "chore(work): records of what is due" --body "$body"
+          fi

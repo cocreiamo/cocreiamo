@@ -124,8 +124,10 @@ def test_agents_and_roles_are_machine_readable_detects_violation():
 
 
 def test_generated_files_equal_the_generators_output():
-    assert gt.check(ROOT, ROOT) == []
-    assert (ROOT / "CLAUDE.md").read_text() == "@AGENTS.md\n"
+    # The monorepo root holds the one `.claude/`, generated from shared/ and every folder's skills.
+    folders = gt.folder_skill_directories(ROOT.parent, ROOT)
+    assert gt.check(ROOT.parent, ROOT, folders) == []
+    assert "@AGENTS.md" in (ROOT.parent / "CLAUDE.md").read_text().split()
 
 
 def test_generated_files_equal_the_generators_output_detects_violation(tmp_path):
@@ -191,6 +193,19 @@ def sample_output():
 
 
 def test_generator_maps_sources_to_the_agent_tool(tmp_path):
+    # The skills of every folder's own `skills/` are read too; a name held twice is refused.
+    for place in ("one", "two"):
+        directory = tmp_path / place / "a-skill"
+        directory.mkdir(parents=True)
+        (directory / "SKILL.md").write_text(SKILL)
+    sources = gt.read_sources(ROOT, [tmp_path / "one"])
+    assert "a-skill" in sources[0] and "naming" in sources[0]
+    try:
+        gt.read_sources(ROOT, [tmp_path / "one", tmp_path / "two"])
+    except ValueError as error:
+        assert "more than one" in str(error)
+    else:
+        raise AssertionError("a skill held by two directories is accepted")
     output = sample_output()
     assert mapping_faults(output) == []
     real = gt.generate(*gt.read_sources(ROOT))

@@ -6,6 +6,3 @@ package-lock.json
 mise.lock
 LICENSE
 LICENSES/
-
-# The shared standards: they are formatted in their own repository.
-shared/

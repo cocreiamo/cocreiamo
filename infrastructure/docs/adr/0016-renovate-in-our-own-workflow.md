@@ -35,7 +35,7 @@ by a line of code and not by a visit to a console?
 ## Decision Drivers
 
 - No extra party
-  ([principles](../../skills/infrastructure-principles.md), rule 7).
+  ([principles](../../skills/infrastructure-principles/SKILL.md), rule 7).
 - Little upkeep: adding a repository is a change of a file, reviewed like
   any other.
 - No credential where a branch can read it.

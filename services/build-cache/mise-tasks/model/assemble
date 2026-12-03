@@ -6,7 +6,7 @@ root="$(cd "$(dirname "$0")/../.." && pwd)"
 target="$root/.cache/model"
 mkdir -p "$target/requirements"
 find "$target" -type f -name '*.sysml' -delete
-cp "$root/shared/requirements/traceability.sysml" "$target/"
+cp "$SHARED/requirements/traceability.sysml" "$target/"
 cp "$root"/model/*.sysml "$target/"
 cp "$root"/model/requirements/*.sysml "$target/requirements/"
 echo "$target"

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Turn the dates written in files into work records: deadlines, rotations, dispensations, flaky-test expiries, due and future records"
+#
+# Usage: mise run due:scan [--root DIR] [--today YYYY-MM-DD] [--dry-run]
+# A product calls the same tool through its pointer to this repository:
+#   shared/mise-tasks/due/scan
+# Writes one record in work/ per thing due within its lead time, unless one exists for its source.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python -I -B "$here/due_scan.py" "$@"

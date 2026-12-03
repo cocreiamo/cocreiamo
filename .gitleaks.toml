@@ -1,0 +1,7 @@
+# The default rules, plus the one false positive of a generated file.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "A generated list of the names of tests: a test name read as an API key"
+paths = ['''infrastructure/tests/pending\.toml''']

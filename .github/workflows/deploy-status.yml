@@ -1,0 +1,48 @@
+name: Deploy status
+
+on:
+  # DISABLED in the import: no trigger but `workflow_dispatch`. The Cloudflare token is a repository
+  # secret of the old repository; the deploy returns on push to main (paths services/status/**) when
+  # infrastructure writes it into the Environment `deploy-status` of this repository.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, and one that started is never cancelled midway.
+concurrency:
+  group: deploy-status
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy the Worker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: deploy-status
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: services/status
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: services/status/.node-version
+          cache: npm
+          cache-dependency-path: services/status/package-lock.json
+      - run: npm ci
+      - run: npm test
+      # The two secrets are written here by cocreiamo/infrastructure. The
+      # database's migrations are applied before the code that needs them.
+      - name: Apply the migrations of the database, then deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler d1 migrations apply status --remote
+          npx wrangler deploy

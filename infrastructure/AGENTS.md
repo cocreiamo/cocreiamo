@@ -4,7 +4,7 @@ This repository will hold the infrastructure of Cocreiamo as code, in the open: 
 
 ## Start here
 
-This repository is the platform's. Its agent is defined once, in the shared repository `cocreiamo/.github`, which is here as `shared/`, pinned to a commit: `agents/core.md` (what every agent does), `agents/founder.md` and `agents/platform.md` (what the platform owns and how a request reaches it). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
+This repository is the platform's. Its agent is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md` and `agents/platform.md` (what the platform owns and how a request reaches it). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
 
 Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything. The records hold decisions already taken, each with the alternatives that were rejected and why: follow them rather than reopening them. the principles gives the criteria that decide between options.
 

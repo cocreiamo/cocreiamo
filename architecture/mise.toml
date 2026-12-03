@@ -37,37 +37,25 @@ SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64ba
 description = "Check the decisions, the learnings, the authorisations and the review reports with the shared checks (requirements R17 to R20, R22, R24, R26 of shared/requirements/shared.sysml)"
 # The checks are those of shared/tests/test_standards.py; RECORDS_ROOT tells them
 # where the records are. The shared tasks take shared/ as their root: the
-# validator they download is kept in shared/.cache/, which that repository ignores.
-dir = "{{config_root}}/shared"
-run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT={{config_root}}/shared uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26"'
+# validator they download is kept in shared/.cache/, which the monorepo ignores.
+dir = "{{env.SHARED}}"
+run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26"'
 
 [tasks."work:check"]
 description = "Check the work records of work/ with the shared check"
-run = "shared/mise-tasks/work/check"
+run = "$SHARED/mise-tasks/work/check"
 
 [tasks."naming:check"]
 description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = "shared/mise-tasks/naming/check"
+run = "$SHARED/mise-tasks/naming/check"
 
 [tasks."comments:check"]
 description = "Check the comments against the organization's standard"
-run = "shared/mise-tasks/comments/check"
-
-[tasks."workflows:check"]
-description = "Analyse the GitHub Actions workflows (syntax, permissions, injection, unpinned actions)"
-run = ["actionlint", "zizmor --offline .github/workflows"]
-
-[tasks."licenses:check"]
-description = "Check that every file carries copyright and licence information (REUSE)"
-run = "reuse lint"
+run = "$SHARED/mise-tasks/comments/check"
 
 [tasks."metrics:series-check"]
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
-run = "shared/mise-tasks/metrics/series-check"
-
-[tasks."secrets:check"]
-description = "Scan the repository for committed secrets"
-run = "gitleaks git --no-banner --redact"
+run = "$SHARED/mise-tasks/metrics/series-check"
 
 [tasks.lint]
 description = "Check the formatting and the spelling of the repository's files"
@@ -82,10 +70,7 @@ description = "Run every check"
 depends = [
   "model:check",
   "records:check",
-  "licenses:check",
-  "secrets:check",
   "lint",
-  "workflows:check",
   "naming:check",
   "comments:check",
   "work:check",

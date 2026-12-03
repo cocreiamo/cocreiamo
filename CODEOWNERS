@@ -1,0 +1,31 @@
+# The founder team owns the paths that govern the organization and the platform, including this
+# file (the founder's decision of 2026-12-03: a team, not a personal account; continuity is
+# changing who is in the team). One section per folder; a path not named here has no owner.
+
+# The root: the workflows, the rules, the configuration of the tools.
+/CODEOWNERS @cocreiamo/founder
+/.github/ @cocreiamo/founder
+/mise.toml @cocreiamo/founder
+/REUSE.toml @cocreiamo/founder
+
+# shared: the standards, the roles, the hooks and the generator every folder obeys.
+/shared/ @cocreiamo/founder
+
+# architecture: the strategy, the decisions and the portfolio.
+/architecture/strategy/ @cocreiamo/founder
+/architecture/decisions/ @cocreiamo/founder
+/architecture/portfolio/ @cocreiamo/founder
+
+# infrastructure: everything that changes the platform.
+/infrastructure/ @cocreiamo/founder
+
+# releases: what decides which image is released.
+/releases/routes @cocreiamo/founder
+/releases/copy @cocreiamo/founder
+
+# services: the decisions of each service.
+/services/build-cache/docs/adr/ @cocreiamo/founder
+/services/build-cache/writers.json @cocreiamo/founder
+/services/sites/docs/adr/ @cocreiamo/founder
+/services/sites/docs/decisions/ @cocreiamo/founder
+/services/status/docs/adr/ @cocreiamo/founder

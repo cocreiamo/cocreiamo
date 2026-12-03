@@ -4,7 +4,7 @@ This repository is the one place from which a container image of the organizatio
 
 ## Start here
 
-The agent of this repository is defined once, in the shared repository `cocreiamo/.github`, which is here as `shared/`, pinned to a commit: `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
+The agent of this repository is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
 
 ## Working rules
 
@@ -23,6 +23,6 @@ The agent of this repository is defined once, in the shared repository `cocreiam
 | What holds, and how to ask for a publication  | `README.md`                                 |
 | What may be released where                    | `routes`                                    |
 | Names and their formulas                      | `shared/naming.toml` and `naming.toml`      |
-| The shared standards                          | `shared/`, a pointer to `cocreiamo/.github` |
+| The shared standards                          | `shared/` at the root of the monorepo|
 | Rules of the repository, roles on the packages | `cocreiamo/infrastructure`                  |
 | What is still to decide, verify or do         | work records in `work/`                     |

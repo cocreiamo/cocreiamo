@@ -1,0 +1,25 @@
+name: Due
+
+# The dates written in files become work records: once a day the shared scan writes a record for
+# each thing that falls due and opens ONE pull request with them (skills/scheduling-checks).
+# DISABLED in the import: no schedule, only `workflow_dispatch`, until the secret `DUE_SCAN_TOKEN`
+# exists. The token that opens the pull request must be one of the App that proposes updates,
+# so that the checks of the pull request start; infrastructure writes it as a secret of the
+# repository (an Environment `updates`-like secret is not usable here: a reusable workflow gets
+# a secret of the caller's job, so the caller job names the Environment when one is chosen). With
+# the secret, replace the trigger by the schedule `cron: "41 5 * * *"` and keep `workflow_dispatch`.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/due-scan.yml # zizmor: ignore[self-repository]
+    secrets:
+      token: ${{ secrets.DUE_SCAN_TOKEN }}

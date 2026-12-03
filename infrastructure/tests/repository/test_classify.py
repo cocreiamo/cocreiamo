@@ -223,7 +223,7 @@ def declared_types():
     found = set()
     for path in ROOT.rglob("*.tf"):
         parts = path.relative_to(ROOT).parts
-        if parts[0] in (".cache", ".claude", "shared"):
+        if parts[0] in (".cache", ".claude"):
             continue
         found |= set(
             re.findall(r'^resource "([a-z0-9_]+)"', path.read_text(), re.MULTILINE)

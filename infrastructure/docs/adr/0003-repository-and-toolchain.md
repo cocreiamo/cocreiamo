@@ -26,7 +26,7 @@ the repository organised so that it still works, unchanged, years from now?
 - One command that behaves the same on a laptop and in CI.
 - Nothing that changes by itself: no version range, no "latest".
 - The criteria of
-  [`infrastructure-principles`](../../skills/infrastructure-principles.md).
+  [`infrastructure-principles`](../../skills/infrastructure-principles/SKILL.md).
 
 ## Considered Options
 
@@ -75,7 +75,7 @@ every driver.
    and decisions in MADR records checked by the `adrs` tool, as in `anima`.
 
 The conventions that follow from this decision are in the skill
-[`infrastructure-repository-conventions`](../../skills/infrastructure-repository-conventions.md).
+[`infrastructure-repository-conventions`](../../skills/infrastructure-repository-conventions/SKILL.md).
 
 ### Consequences
 

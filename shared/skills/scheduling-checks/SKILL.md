@@ -17,13 +17,13 @@ Moved whole from rule 9 of `skills/verifying-hosted-first/SKILL.md`, which keeps
 
 ## Rules
 
-1. **A scheduled run that fails opens an issue in its repository, or updates the open one**, naming what failed and linking the run; a scheduled workflow says what it found, never only that it failed. GitHub's documentation says: "In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days" (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows, read 2026-11-29; re-read before relying on the figure), so a repository says who notices a schedule that stopped. Source: [decision](https://github.com/cocreiamo/architecture/blob/main/decisions/2026-11-29-a-failed-scheduled-run-opens-an-issue.md), 2026-11-29. Enforcer: each repository writes a test over its scheduled workflows that each has the step; none exists here, because this repository has no scheduled workflow; not checked: that anyone reads the issue, or notices a disabled schedule.
+1. **A scheduled run that fails opens a work item in the backlog through a pull request, or updates the open one** (issues are off in every repository; the drift alert does the same), naming what failed and linking the run; a scheduled workflow says what it found, never only that it failed. GitHub's documentation says: "In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days" (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows, read 2026-11-29; re-read before relying on the figure), so a repository says who notices a schedule that stopped. Source: decision `architecture/decisions/2026-11-29-a-failed-scheduled-run-opens-an-issue.md`, 2026-11-29, changed by `2026-12-03-dates-written-in-files-become-backlog-work.md` (the item replaces the issue). Enforcer: each repository writes a test over its scheduled workflows that each has the step; none exists here, because this repository has no scheduled workflow; not checked: that anyone reads the work item, or notices a disabled schedule.
 
 ## Questions to answer before proposing
 
-- Does a failure of this schedule open or update an issue that names what failed?
+- Does a failure of this schedule open or update a work item, through a pull request, that names what failed?
 - Who notices if the schedule is disabled?
 
 ## Where the result goes
 
-The scheduled workflows of the repository and its issues.
+The scheduled workflows of the repository and its work items.

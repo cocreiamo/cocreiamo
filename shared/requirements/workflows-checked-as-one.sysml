@@ -6,8 +6,8 @@ package WorkflowsCheckedAsOne {
         doc /* The static analysis of the workflows, with the actionlint and
              * zizmor tools at exact versions of the lock file, and the
              * guard checks of the workflows shall run as one task that the
-             * check task of the repository runs, and the reusable workflow
-             * that runs the checks of a caller runs it too. */
+             * root check task of the monorepo runs, and the root job of the
+             * workflow of the checks runs that check too. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::functional; rationale = "One task keeps the workflow checks from drifting apart."; }

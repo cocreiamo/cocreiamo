@@ -8,15 +8,19 @@ import re
 
 from sysml_model import ROOT
 
-WORKFLOWS = ROOT / ".github" / "workflows"
+WORKFLOWS = ROOT.parent / ".github" / "workflows"
 CHECK = WORKFLOWS / "check.yml"
 SETUP_ACTION = "jdx/mise-action@"
+# The workflows of the infrastructure pipeline install their tools with one attempt; they are
+# disabled in the import and move to the pattern of check.yml when they are enabled again
+# (architecture/work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys).
+PIPELINE_WORKFLOWS = ("apply.yml", "plan.yml", "drift.yml", "updates.yml")
 ARCHIVES = "path: ~/.cache/mise/downloads-cas"
 KEY_PARTS = (
     "runner.os",
     "runner.arch",
     "inputs.mise-version",
-    "hashFiles('mise.lock')",
+    "hashFiles(format('{0}/mise.lock', inputs.folder))",
 )
 
 
@@ -108,7 +112,9 @@ def install_elsewhere_faults(workflows):
     return [
         name
         for name, text in workflows.items()
-        if name != "check.yml" and SETUP_ACTION in text
+        if name != "check.yml"
+        and name not in PIPELINE_WORKFLOWS
+        and SETUP_ACTION in text
     ]
 
 
@@ -160,7 +166,7 @@ def test_check_workflow_downloads_tools_again_detects_violation():
     assert tool_install_faults(good.replace('MISE_LOCKED: "1"', "X: 1", 1))
     assert tool_install_faults(good.replace("cache: false", "cache: true", 1))
     # An attempt without its with: the cache setting under env, the version lost.
-    with_block = "        with:\n          version: ${{ inputs.mise-version }}\n          cache: false\n"
+    with_block = "        with:\n          version: ${{ inputs.mise-version }}\n          working_directory: ${{ inputs.folder }}\n          cache: false\n"
     assert good.count(with_block) == 3
     assert tool_install_faults(good.replace(with_block, "          cache: false\n", 1))
     assert tool_install_faults(
@@ -177,7 +183,9 @@ def test_check_workflow_downloads_tools_again_detects_violation():
     assert tool_install_faults(
         good.replace("github.event.repository.default_branch", "github.ref_name")
     )
-    assert tool_install_faults(good.replace("hashFiles('mise.lock')", "'x'"))
+    assert tool_install_faults(
+        good.replace("hashFiles(format('{0}/mise.lock', inputs.folder))", "'x'")
+    )
     # The archives restored after the install.
     restore = good[good.index("      - id: restore") : attempt]
     moved = good.replace(restore, "").replace(

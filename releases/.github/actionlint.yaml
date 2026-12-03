@@ -1,4 +1,0 @@
-# The workflow that releases an image runs on the runner image that carries skopeo.
-self-hosted-runner:
-  labels:
-    - ubuntu-26.04

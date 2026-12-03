@@ -22,28 +22,16 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 
 [tasks."naming:check"]
 description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = "shared/mise-tasks/naming/check"
+run = "$SHARED/mise-tasks/naming/check"
 
 [tasks."comments:check"]
 description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
-run = "shared/mise-tasks/comments/check"
+run = "$SHARED/mise-tasks/comments/check"
 
 [tasks."work:check"]
 description = "Check the work records of work/ with the shared check"
-run = "shared/mise-tasks/work/check"
-
-[tasks."workflows:check"]
-description = "Analyse the GitHub Actions workflows (syntax, permissions, injection, unpinned actions)"
-run = ["actionlint", "zizmor --offline .github/workflows"]
-
-[tasks."licenses:check"]
-description = "Check that every file carries copyright and licence information (REUSE)"
-run = "reuse lint"
-
-[tasks."secrets:check"]
-description = "Scan the repository for committed secrets"
-run = "gitleaks git --no-banner --redact"
+run = "$SHARED/mise-tasks/work/check"
 
 [tasks.check]
 description = "Every check of the repository that needs no build; the site is built, tested and checked by the workflow of a site"
-depends = ["naming:check", "comments:check", "work:check", "workflows:check", "licenses:check", "secrets:check"]
+depends = ["naming:check", "comments:check", "work:check"]

@@ -1,0 +1,20 @@
+name: pull-request
+
+# Both jobs of the reusable workflow are required checks of the main branch: the title of the
+# pull request and the review of its dependencies. They hold no secret and no cloud credential,
+# so they are safe for pull requests from forks. In the merge queue there is no pull request to
+# look at: they succeed without work, so that the required checks report there too.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  merge_group:
+
+permissions: {}
+
+jobs:
+  pull-request:
+    uses: ./.github/workflows/pull-request-checks.yml # zizmor: ignore[self-repository]
+    permissions:
+      contents: read
+      pull-requests: read

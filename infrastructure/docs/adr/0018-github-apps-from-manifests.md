@@ -27,7 +27,7 @@ How are the Apps kept as code when they cannot be changed by code?
 - No credential with an owner's whole power is stored anywhere.
 - Adopt before building; what is built is small.
 - An App's key stays in the Environment it was handed to (skill
-  [infrastructure-github-apps](../../skills/infrastructure-github-apps.md)).
+  [infrastructure-github-apps](../../skills/infrastructure-github-apps/SKILL.md)).
 
 ## Considered Options
 

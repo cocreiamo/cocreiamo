@@ -4,7 +4,7 @@ This repository watches every site of the organization and serves its status pag
 
 ## Start here
 
-The agent of this repository is defined once, in the shared repository `cocreiamo/.github`, which is here as `shared/`, pinned to a commit: `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform: databases, queues, tokens, names, repository settings). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
+The agent of this repository is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform: databases, queues, tokens, names, repository settings). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
 
 Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and `README.md` for what a site configures and what anyone reads. The records hold decisions already taken, each with the alternatives that were rejected and why: follow them rather than reopening them.
 
@@ -37,6 +37,6 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 | Tool versions                                | `mise.toml` and `mise.lock`; `package-lock.json` |
 | Names and their formulas                     | `shared/naming.toml` and `naming.toml`           |
 | Generated files                              | written by `mise run generate`                   |
-| The shared standards                         | `shared/`, a pointer to `cocreiamo/.github`      |
+| The shared standards                         | `shared/` at the root of the monorepo            |
 | The database, queue, tokens, names, secrets  | `cocreiamo/infrastructure`                       |
 | What is still to decide, verify or do        | work records in `work/`                          |

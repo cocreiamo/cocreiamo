@@ -10,4 +10,4 @@ set -euo pipefail
 root="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
 cd "$root"
 model="$(python mise-tasks/model/model_sources.py combine)"
-exec shared/mise-tasks/requirements/trace --root "$root" --model "${model#"$root"/}" "$@"
+exec "$SHARED/mise-tasks/requirements/trace" --root "$root" --model "${model#"$root"/}" "$@"

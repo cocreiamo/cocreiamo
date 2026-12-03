@@ -5,7 +5,7 @@ has a file in `apps/` ([ADR-0018](../adr/0018-github-apps-from-manifests.md)).
 Every plan compares the Apps and their installations with the files and
 fails on a difference (`mise run pipeline:apps` runs the comparison alone,
 with your own sign-in). Whether a job needs an App of its own is decided by
-the skill [infrastructure-github-apps](../../skills/infrastructure-github-apps.md).
+the skill [infrastructure-github-apps](../../skills/infrastructure-github-apps/SKILL.md).
 
 ## Create an App
 
