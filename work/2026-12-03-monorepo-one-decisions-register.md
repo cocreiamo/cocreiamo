@@ -1,7 +1,7 @@
 ---
 id: "2026-12-03-monorepo-one-decisions-register"
 scope: architecture
-title: "Monorepo: one decisions register and one learnings folder"
+title: "Monorepo: the ADRs of the folders join the one decisions register"
 type: work-item
 state: open
 owner: platform
@@ -15,7 +15,7 @@ links:
 touches:
   - "architecture/decisions/"
   - "infrastructure/docs/adr/"
-  - "infrastructure/docs/decisions/"
+  - "architecture/decisions/"
   - "services/"
 ---
 
@@ -32,3 +32,7 @@ Acceptance: `mise run check` at the root is green after the change, and no refer
 ## Log
 
 - 2026-12-03, copilot / monorepo-whole (opus): opened by the cleanup pull request of the monorepo; the safe part of the list was done there, this part is left for the reason above.
+
+## Progress (2026-12-04)
+
+Done: the founder decisions of infrastructure and sites are in `architecture/decisions/`, and the learnings of infrastructure in `architecture/learnings/`. Left: the ADRs of `infrastructure/docs/adr` and `services/*/docs/adr`, which use their own numbering and the `adrs` tool.

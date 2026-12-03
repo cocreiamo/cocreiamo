@@ -13,8 +13,7 @@
 ### Work item
 
 - [Consumer alignment: every repository adopts \`work/\`, the generator, the shared workflows; AGENTS.md of consumers say 'a work item in work/' instead of 'an issue'](2026-12-03-consumer-alignment-every-repository-adopts-work-the.md): owner platform, priority high
-- [Monorepo: one backlog with a scope field](2026-12-03-monorepo-one-backlog-with-a-scope.md): owner platform, priority high
-- [Monorepo: one decisions register and one learnings folder](2026-12-03-monorepo-one-decisions-register.md): owner platform, priority high
+- [Monorepo: the ADRs of the folders join the one decisions register](2026-12-03-monorepo-one-decisions-register.md): owner platform, priority high
 - [Monorepo: rebind the credentials, the pipeline and the deploys to the monorepo](2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md): owner platform, priority high
 - [Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on](2026-12-03-operating-model-01-guard-tests-and-static-workflow-analysis-as.md): owner platform, priority high
 - [Replace the hosts register and \`working-across-hosts\` with \`working-modes\` (copilot and autonomous, hand-off)](2026-12-03-operating-model-09-replace-the-hosts-register-and-working-across.md): owner platform, priority high
@@ -42,9 +41,7 @@
 - [Give every repository a place for design and allocate requirements to it](2026-12-03-give-every-repository-a-place-for-design.md): owner platform, priority normal
 - [Migrate anima backlog and infrastructure gaps.toml to \`work/\`](2026-12-03-migrate-anima-backlog-and-infrastructure-gaps-toml.md): owner platform, priority normal
 - [Monorepo: names for the infrastructure units that do not collide with services](2026-12-03-monorepo-infrastructure-unit-names-and-state.md): owner platform, priority normal
-- [Monorepo: npm workspaces and one uv workspace](2026-12-03-monorepo-npm-and-uv-workspaces.md): owner platform, priority normal
-- [Monorepo: one naming register and one copy of the lint configuration](2026-12-03-monorepo-one-naming-register-and-hoisted-lint-config.md): owner platform, priority normal
-- [Monorepo: one set of tool versions and one mise.lock](2026-12-03-monorepo-one-set-of-tool-versions.md): owner platform, priority normal
+- [Monorepo: one naming register](2026-12-03-monorepo-one-naming-register-and-hoisted-lint-config.md): owner platform, priority normal
 - [Monorepo: requirements in the same place and form in every folder](2026-12-03-monorepo-requirements-in-one-place.md): owner platform, priority normal
 - [Fast lane for \`work/\`-only pull requests](2026-12-03-operating-model-15-fast-lane-for-work-only-pull-requests.md): owner platform, priority normal
 - [Decision-rights matrix and communication plan](2026-12-03-operating-model-17-decision-rights-matrix-and-communication-plan.md): owner founder, priority normal
@@ -68,7 +65,6 @@
 - [GLOSSARY.md of .github takes the terms of decision 38 and AI assistant](2026-12-03-glossary-takes-the-terms-of-decision-38-and-ai-assistant.md): owner platform, priority low
 - [infrastructure applies the decisions on the contradictions](2026-12-03-infrastructure-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
 - [Distillation plan: where each captured learning goes](2026-12-03-learning-distillation-plan.md): owner platform, priority low
-- [Monorepo: \`tests/\` in every folder](2026-12-03-monorepo-one-test-folder-name.md): owner platform, priority low
 - [One trace library: @Applicability and @Example move to .github](2026-12-03-one-trace-library-applicability-moves-to-github.md): owner platform, priority low
 - [ISO 12207 gap: operation support, maintenance data and disposal records](2026-12-03-operation-maintenance-and-disposal-records.md): owner founder, priority low
 - [Comparison of what exists against the five gates of the shape at scale](2026-12-03-shape-at-scale-comparison.md): owner founder, priority low

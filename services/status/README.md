@@ -63,7 +63,7 @@ mise run check        # every check, the same command CI runs
 mise run format       # write the generated files and format
 ```
 
-What the Worker must do is in `model/status.sysml`; each test in `test/` is
+What the Worker must do is in `model/status.sysml`; each test in `tests/` is
 named like the verification it implements, and no test reaches the network.
 The instructions for AI agents are in `AGENTS.md`.
 

@@ -29,8 +29,8 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 | -------------------------------------------- | ------------------------------------------------ |
 | Decisions and rejected alternatives          | `docs/adr/`                                      |
 | Requirements and their verifications         | `model/`, one file for each requirement          |
-| Tests                                        | `test/`, each named like its verification        |
-| Tests not yet written                        | `test/pending.toml`, generated                   |
+| Tests                                        | `tests/`, each named like its verification        |
+| Tests not yet written                        | `tests/pending.toml`, generated                   |
 | The sites watched                            | the platform's list, `cocreiamo/infrastructure`  |
 | What the database keeps                      | `migrations/`                                    |
 | What a site configures and what anyone reads | `README.md`                                      |

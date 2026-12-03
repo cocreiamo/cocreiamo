@@ -120,7 +120,7 @@ comments, the requirements model and its tests. The types of the runtime and
 of `wrangler.jsonc` are written by `npm run types` to `.cache/`.
 
 What the Worker and the command must do is in `model/sites.sysml`; each
-test in `test/` is named like the verification it implements. Decisions are
+test in `tests/` is named like the verification it implements. Decisions are
 in `docs/adr/`, and the instructions for AI agents in `AGENTS.md`.
 
 ## Licence

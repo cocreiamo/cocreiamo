@@ -41,7 +41,7 @@ Chosen: the founder confirms the nine requirements. On 2026-12-03 the platform a
 ### Consequences
 
 - Good: no requirement has the source `unknown`; the shared check stops warning.
-- Good: the confirmation is recorded in the founder's words, in `docs/decisions/2026-12-03-adrs-accepted-and-unsourced-requirements-confirmed.md`.
+- Good: the confirmation is recorded in the founder's words, in `architecture/decisions/2026-12-03-adrs-accepted-and-unsourced-requirements-confirmed.md`.
 - Neutral: R22, R23, R24 and R32 still cite ADRs by a reading, tracked in `work/2026-12-03-resolve-the-unknown-sources-and-adopt-the-source-library.md`.
 
 ### Confirmation

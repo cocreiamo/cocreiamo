@@ -1,7 +1,7 @@
 ---
 id: "2026-12-03-monorepo-one-naming-register-and-hoisted-lint-config"
 scope: architecture
-title: "Monorepo: one naming register and one copy of the lint configuration"
+title: "Monorepo: one naming register"
 type: work-item
 state: open
 owner: platform
@@ -33,3 +33,7 @@ Acceptance: `mise run check` at the root is green after the change, and no refer
 ## Log
 
 - 2026-12-03, copilot / monorepo-whole (opus): opened by the cleanup pull request of the monorepo; the safe part of the list was done there, this part is left for the reason above.
+
+## Progress (2026-12-04)
+
+Done: one `.prettierrc.json`, `.prettierignore`, `.taplo.toml`, `_typos.toml` and `.node-version` at the root. Left: one `naming.toml`, which needs a `scope` per class in the naming tool.

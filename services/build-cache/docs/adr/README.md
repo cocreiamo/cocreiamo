@@ -5,6 +5,6 @@
 An ADR records a decision, in the MADR 4.0.0 format, with the options
 considered and why each lost. An ADR in the status "proposed" describes
 the intended system, not the present one: what is built and verified is
-told by the tests and by `test/pending.toml`.
+told by the tests and by `tests/pending.toml`.
 
 - [0001](0001-conditions-on-the-token-and-credentials-signed-in-the-worker.md) A job proves what it is with its token, and the Worker signs the credentials itself (proposed)

@@ -27,10 +27,10 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 | Kind of fact                                  | Home                                             |
 | --------------------------------------------- | ------------------------------------------------ |
 | Decisions and rejected alternatives           | `docs/adr/`                                      |
-| What the founder decided, in their words      | `docs/decisions/`                                |
+| What the founder decided, in their words      | `architecture/decisions/`                                |
 | Requirements and their verifications          | `model/`, one file for each requirement          |
-| Tests                                         | `test/`, each named like its verification        |
-| Tests not yet written                         | `test/pending.toml`, generated                   |
+| Tests                                         | `tests/`, each named like its verification        |
+| Tests not yet written                         | `tests/pending.toml`, generated                   |
 | How a site lies in its bucket, how to publish | `README.md`                                      |
 | The sites served: bucket, name, binding       | `wrangler.jsonc`                                 |
 | Tool versions                                 | `mise.toml` and `mise.lock`; `package-lock.json` |

@@ -7,7 +7,7 @@
     "scripts": {
         "build": "npx tailwindcss -i ./src/assets/css/input.css -o ./src/assets/css/site.css --minify && npx @11ty/eleventy && node faro/bundle.mjs",
         "dev": "npx tailwindcss -i ./src/assets/css/input.css -o ./src/assets/css/site.css --watch & npx @11ty/eleventy --serve",
-        "test": "node --test test/*.mjs"
+        "test": "node --test tests/*.mjs"
     },
     "devDependencies": {
         "@11ty/eleventy": "^3.1.2",
