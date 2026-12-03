@@ -8,6 +8,7 @@ monorepo_root = true
 [monorepo]
 # Listed, not discovered: the automatic discovery is deprecated and also finds `shared/mise-tasks`.
 config_roots = [
+  "anima",
   "architecture",
   "infrastructure",
   "releases",
@@ -77,6 +78,7 @@ run = "$SHARED/mise-tasks/ci/changed"
 description = "Every check of every folder, then the checks that span the folders (`//...:check` would run this task again)"
 run = [
   "mise run //shared:check",
+  "mise run //anima:check",
   "mise run //architecture:check",
   "mise run //infrastructure:check",
   "mise run //services/build-cache:check",

@@ -3,6 +3,7 @@ LICENSE
 LICENSES/
 
 # Every folder formats itself, with its own configuration (mise run //<folder>:check).
+/anima/
 /architecture/
 /infrastructure/
 /releases/
