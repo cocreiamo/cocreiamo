@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+#MISE description="Sum the close comments of the merged lots: tokens, seconds, rounds and findings; reads only"
+#
+# Usage: mise run lots:cost [--repository OWNER/NAME]
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python -I "$here/lots_tool.py" cost "$@"

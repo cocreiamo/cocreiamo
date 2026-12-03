@@ -1,0 +1,3 @@
+# Only our own TOML files: never generated files or caches.
+include = ["*.toml", ".taplo.toml"]
+exclude = ["mise.lock"]

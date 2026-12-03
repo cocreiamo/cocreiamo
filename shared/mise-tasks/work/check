@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Check the work records of work/ (memory/README.md)"
+#
+# Usage: mise run work:check [--root DIR]
+# A product calls the same tool through its pointer to this repository:
+#   shared/mise-tasks/work/check
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python -I "$here/work_tool.py" check "$@"

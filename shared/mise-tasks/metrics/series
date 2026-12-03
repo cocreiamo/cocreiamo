@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="Append the last complete week of the measures to the time series of the repository (metrics/series.csv)"
+#
+# Usage: mise run metrics:series [--root DIR] [--series FILE] [--today YYYY-MM-DD]
+# A product calls the same tool through its pointer to this repository:
+#   shared/mise-tasks/metrics/series
+# Appends only, and a week and a measure already in the file are never written again.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+for argument in "$@"; do
+  if [ "$argument" = "--series" ]; then
+    exec python -I -B "$here/metrics_report.py" "$@"
+  fi
+done
+exec python -I -B "$here/metrics_report.py" --series metrics/series.csv "$@"

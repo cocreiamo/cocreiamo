@@ -1,0 +1,355 @@
+"""The requirements model and the traceability to its tests. R1 to R6.
+
+Each check is a function of its inputs; its companion test
+(`<name>_detects_violation`) feeds it a deliberately wrong input.
+"""
+
+import subprocess
+import tomllib
+
+from sysml_model import (
+    NEGATIVE_SUFFIX,
+    ROOT,
+    enumeration_values,
+    fitness_functions,
+    names_of_all_tests,
+    requirement_docs,
+    verifications,
+)
+
+# ---- R1: the model is valid -----------------------------------------------
+
+
+def model_check(*files):
+    return subprocess.run(
+        [str(ROOT / "mise-tasks" / "model" / "check"), *files],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_R1_model_valid():
+    result = model_check()
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_R1_model_valid_detects_violation(tmp_path):
+    """A part typed by a definition that does not exist."""
+    broken = tmp_path / "broken.sysml"
+    broken.write_text("package Broken { part p : Missing; }\n")
+    assert model_check(str(broken)).returncode != 0
+
+
+# ---- R2: every requirement is verified, every verification is tested ----------
+
+
+PENDING = ROOT / "tests" / "pending.toml"
+
+
+def read_pending():
+    return set(tomllib.loads(PENDING.read_text())["pending"])
+
+
+def traceability_faults(requirements, found, tests, pending=frozenset()):
+    """Faults between the requirements, the verifications of the model
+    ({name: requirements it verifies}), the names of the written tests and the
+    names listed as pending: a pending name must be a verification and must
+    have no test yet."""
+    faults = []
+    if pending - set(found):
+        faults.append(
+            f"pending names that are no verification: {sorted(pending - set(found))}"
+        )
+    if pending & tests:
+        faults.append(
+            f"pending names that have a test, remove them: {sorted(pending & tests)}"
+        )
+    if not requirements:
+        faults.append("no requirement found in the model")
+    verified = set().union(*found.values()) if found else set()
+    if requirements - verified:
+        faults.append(
+            f"requirements without a verification: {sorted(requirements - verified)}"
+        )
+    missing = set(found) - tests - pending
+    if missing:
+        faults.append(f"verifications with no test: {sorted(missing)}")
+    return faults
+
+
+def test_R2_every_requirement_verified(model):
+    tests = {n for n in names_of_all_tests() if not n.endswith(NEGATIVE_SUFFIX)}
+    faults = traceability_faults(
+        set(requirement_docs(model)), verifications(model), tests, read_pending()
+    )
+    assert not faults, faults
+
+
+def test_R2_every_requirement_verified_detects_violation():
+    found = {"test_R1_x": {"R1"}}
+    assert traceability_faults({"R1"}, found, {"test_R1_x"}) == []
+    assert traceability_faults({"R1", "R2"}, found, {"test_R1_x"})
+    assert traceability_faults({"R1"}, found, set())
+    assert traceability_faults(set(), {}, set())
+    assert traceability_faults({"R1"}, found, set(), {"test_R1_x"}) == []
+    assert traceability_faults({"R1"}, found, {"test_R1_x"}, {"test_R1_x"})
+    assert traceability_faults({"R1"}, found, {"test_R1_x"}, {"test_gone"})
+
+
+# ---- R3: every test verifies a requirement --------------------------------------
+
+
+def untied_tests(test_names, verification_names):
+    """The tests that are neither a verification of the model nor the negative
+    case of one."""
+    return sorted(
+        n
+        for n in test_names
+        if n.removesuffix(NEGATIVE_SUFFIX) not in verification_names
+    )
+
+
+def test_R3_every_test_verifies_a_requirement(model):
+    names = names_of_all_tests()
+    assert names, "no test found"
+    untied = untied_tests(names, set(verifications(model)))
+    assert not untied, f"tests that verify no requirement: {untied}"
+
+
+def test_R3_every_test_verifies_a_requirement_detects_violation():
+    known = {"test_R1_x"}
+    assert untied_tests({"test_R1_x", "test_R1_x" + NEGATIVE_SUFFIX}, known) == []
+    assert untied_tests({"test_helper"}, known) == ["test_helper"]
+    assert untied_tests({"test_R2_y" + NEGATIVE_SUFFIX}, known)
+
+
+# ---- R4: every check seen to fail ---------------------------------------------------
+
+# Verifications that have no companion that shows them failing, each with the
+# reason, in this one place.
+EXCEPTIONS = {}
+
+
+def checks_without_companion(names, exceptions):
+    """Faults of the pairing of checks and companions: a check without its
+    companion, a companion without its check, an exception that is not needed."""
+    checks = {
+        n for n in names if n.startswith("test_R") and not n.endswith(NEGATIVE_SUFFIX)
+    }
+    companions = {n for n in names if n.endswith(NEGATIVE_SUFFIX)}
+    faults = [
+        f"{n} has no {n + NEGATIVE_SUFFIX}"
+        for n in sorted(checks)
+        if n + NEGATIVE_SUFFIX not in companions and n not in exceptions
+    ]
+    faults += [
+        f"{c} has no check named {c.removesuffix(NEGATIVE_SUFFIX)}"
+        for c in sorted(companions)
+        if c.startswith("test_R") and c.removesuffix(NEGATIVE_SUFFIX) not in checks
+    ]
+    faults += [
+        f"exception {n} is not a check, or has a companion, or has no reason"
+        for n, reason in sorted(exceptions.items())
+        if n not in checks or n + NEGATIVE_SUFFIX in companions or not reason
+    ]
+    return faults
+
+
+def test_R4_every_check_seen_to_fail():
+    faults = checks_without_companion(names_of_all_tests(), EXCEPTIONS)
+    assert not faults, faults
+
+
+def test_R4_every_check_seen_to_fail_detects_violation():
+    check = "test_R9_x"
+    companion = check + NEGATIVE_SUFFIX
+    assert checks_without_companion({check, companion}, {}) == []
+    assert checks_without_companion({check}, {})
+    assert checks_without_companion({companion}, {})
+    assert checks_without_companion({check}, {check: "why"}) == []
+    assert checks_without_companion({check}, {check: ""})
+    assert checks_without_companion({check, companion}, {check: "why"})
+    assert checks_without_companion({"test_helper_x"}, {}) == []
+
+
+# ---- R5: fitness-function markers (the pilot reports no fault of them) ---------
+
+# The specification of the requirements model (requirements/requirements-model.md): when a
+# fitness function runs.
+TRIGGERS = {"commit", "review", "promotion", "runtime"}
+
+
+def marker_faults(markers, requirements):
+    """The pilot reports no marker without a trigger, so this does: a marker
+    without a trigger or with one that is not a Trigger value, a marker on
+    something that is not a requirement of the model, and a requirement that is
+    not marked (every requirement of this model is a check that runs at every
+    commit)."""
+    faults = [
+        f"{r}: the marker has no valid trigger ({t})"
+        for r, t in sorted(markers.items())
+        if t not in TRIGGERS
+    ]
+    faults += [
+        f"{r}: marked but not a requirement"
+        for r in sorted(markers.keys() - requirements)
+    ]
+    faults += [f"{r}: not marked" for r in sorted(requirements - markers.keys())]
+    return faults
+
+
+def trigger_faults(values):
+    """The model defines the four triggers of the specification, no other."""
+    if values is None:
+        return ["the model defines no enumeration Trigger"]
+    return [
+        f"Trigger has {sorted(values)}, the specification has {sorted(TRIGGERS)}"
+    ] * (values != TRIGGERS)
+
+
+def test_R5_fitness_markers_complete(model):
+    markers = fitness_functions(model)
+    assert markers, "no requirement is marked as a fitness function"
+    assert not marker_faults(markers, set(requirement_docs(model)))
+    assert not trigger_faults(enumeration_values(model, "Trigger"))
+
+
+def test_R5_fitness_markers_complete_detects_violation():
+    assert marker_faults({"R1": "commit"}, {"R1"}) == []
+    assert marker_faults({"R1": None}, {"R1"})
+    assert marker_faults({"R1": "sometimes"}, {"R1"})
+    assert marker_faults({"R9": "commit"}, {"R1"})
+    assert marker_faults({}, {"R1"})
+    assert trigger_faults(set(TRIGGERS)) == []
+    assert trigger_faults({"commit"})
+    assert trigger_faults(TRIGGERS | {"weekly"})
+    assert trigger_faults(None)
+
+
+# ---- R6: every command of the check task is the check of a requirement ----------
+
+SCRIPTS = (
+    "mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch"
+    " mise-tasks/naming/check mise-tasks/comments/check mise-tasks/lots/check"
+    " mise-tasks/lots/status mise-tasks/lots/cost mise-tasks/lots/close"
+    " mise-tasks/review/post-findings mise-tasks/review/set-verdict"
+    " mise-tasks/setup/install mise-tasks/setup/check"
+    " mise-tasks/generate/_default mise-tasks/generate/check"
+    " mise-tasks/work/check mise-tasks/work/index/_default mise-tasks/work/index/check"
+    " mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/requirements/trace"
+    " mise-tasks/requirements/language mise-tasks/requirements/view"
+    " mise-tasks/secrets/check mise-tasks/flaky/check mise-tasks/metrics/report mise-tasks/metrics/series mise-tasks/metrics/series-check mise-tasks/workflows/check"
+    " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
+    " hooks/refuse-github-polling hooks/lib/commands.sh"
+    " hooks/adapters/claude/pre-bash"
+)
+
+# What each command of the check task verifies, in this one place.
+CHECKS = {
+    "mise run model:check": ["R1"],
+    "mise run test": ["R2", "R3", "R4", "R5", "R6", "R14"]
+    + [f"R{n}" for n in range(15, 31)]
+    + [
+        "lotsStatusListsFailingChecks",
+        "openLotsDoNotChangeTheSameFile",
+        "lotsReadyNotMergedWithinLimit",
+        "findingsPostedAsOneReview",
+        "verdictSetOnTheFullHeadSha",
+        "closeCommentPostsOnlyNumbers",
+        "checkWorkflowDownloadsToolsAgain",
+        "ruleCitationsResolve",
+        "hookRefusesRecursiveRemovalOfTemporaryRoot",
+        "hookRefusesSleepLoops",
+        "hookRefusesBarePython",
+        "hookRefusesPlatformPolling",
+        "hooksFollowTheNeutralContract",
+        "agentAdapterOnlyTranslates",
+        "installedAdaptersMatchTheirSource",
+        "skillsFollowTheOpenFormat",
+        "agentsAndRolesAreMachineReadable",
+        "generatorMapsSourcesToTheAgentTool",
+        "generatedFilesEqualTheGeneratorsOutput",
+        "workClaimIsAtomicAndNeverForces",
+        "commitCarriesAuthoredByTrailer",
+        "requirementViewIsGeneratedFromTheModel",
+        "applicabilityKindsAreFour",
+        "metricsAreGeneratedFromRecordsAndHistory",
+        "metricsSeriesHoldsOneLinePerWeekPerMeasure",
+        "deploymentFrequencyIsMergesToTheMainLinePerWeek",
+        "changeLeadTimeIsFromFirstCommitToDone",
+        "changeFailureRateIsDoneItemsWithALinkedProblemReport",
+        "failedDeploymentRecoveryTimeIsProblemReportOpenedToDone",
+        "reworkRateIsDoneItemsReopenedOrRejudged",
+        "rejectedVerdictsAreCountedFromTheLog",
+        "costPerWorkItemIsReadFromEndOfTaskNumbers",
+    ],
+    "mise run work:check": ["workRecordsWellFormed"],
+    "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
+    "mise run requirements:trace -- --require-attributes": [
+        "everyRequirementHasSource",
+        "everyVerificationNamesRequirement",
+        "everyWorkItemSatisfiesRequirement",
+        "requirementsCarryTheirAttributes",
+    ],
+    "mise run requirements:language": ["requirementTextAvoidsVagueLanguage"],
+    "mise run secrets:check": ["checkTaskScansHistoryForCommittedSecrets"],
+    "mise run flaky:check": ["flakyTestsAreRegisteredWithOwnerEvidenceAndExpiry"],
+    "mise run metrics:series-check": ["metricsSeriesIsAppendOnly"],
+    "mise run naming:check": ["R28", "R29", "R30"],
+    "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
+    "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
+    "mise run lots:check": [
+        "lotTemplatesCarryRequiredFields",
+        "lotCloseCommentWellFormed",
+        "findingsCarryTypeLocationAndScenario",
+    ],
+    "reuse lint": ["R7"],
+    "mise run workflows:check": [
+        "R8",
+        "R9",
+        "workflowsCheckedAsOne",
+        "workflowsNeverRunOnPullRequestTarget",
+        "workflowShellHoldsNoExpression",
+        "workflowsDeclareMinimalPermissions",
+        "everyJobHasTimeout",
+        "agentJobsNeverCheckOutPullRequestCode",
+        "agentJobsReadKillSwitch",
+    ],
+    "prettier --check .": ["R10"],
+    "taplo fmt --check": ["R11"],
+    "typos": ["R12"],
+    "ruff check .": ["R13"],
+    "ruff format --check .": ["R13"],
+    f"shellcheck {SCRIPTS}": ["R13"],
+}
+
+
+def check_task_faults(commands, checks, requirements):
+    """A command of the check task that checks no requirement, a command listed
+    here that the task does not run, and a requirement that does not exist."""
+    faults = [f"not a requirement's check: {c}" for c in commands if c not in checks]
+    faults += [f"not in the check task: {c}" for c in checks if c not in commands]
+    faults += [
+        f"{c}: {r} is not a requirement"
+        for c, rs in checks.items()
+        for r in rs
+        if r not in requirements
+    ]
+    return faults
+
+
+def test_R6_every_check_is_a_requirement(model):
+    mise = tomllib.loads((ROOT / "mise.toml").read_text())
+    commands = mise["tasks"]["check"]["run"]
+    assert commands, "the check task runs nothing"
+    faults = check_task_faults(commands, CHECKS, set(requirement_docs(model)))
+    assert not faults, faults
+
+
+def test_R6_every_check_is_a_requirement_detects_violation():
+    assert check_task_faults(["a"], {"a": ["R1"]}, {"R1"}) == []
+    assert check_task_faults(["a", "b"], {"a": ["R1"]}, {"R1"})
+    assert check_task_faults(["a"], {"a": ["R1"], "b": ["R1"]}, {"R1"})
+    assert check_task_faults(["a"], {"a": ["R9"]}, {"R1"})

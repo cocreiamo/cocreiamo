@@ -1,0 +1,7 @@
+# The git adapter of the neutral hooks (hooks/README.md): it only calls what exists. No file hook exists yet,
+# and git itself reports the markers of a conflict left in a staged file, and whitespace errors.
+# A product writes its own lefthook.yml with the same calls, by the path of its pointer (shared/hooks/...).
+pre-commit:
+  jobs:
+    - name: staged-files-have-no-conflict-markers
+      run: git diff --cached --check

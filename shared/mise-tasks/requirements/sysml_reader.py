@@ -1,0 +1,312 @@
+"""Reading a requirements model through the JSON export of the SysML v2 Pilot
+Implementation, never by parsing the text ourselves.
+
+The one reader of the organization: the tests of this repository and the task
+`requirements:trace` use it, and a product reaches it through its `shared/` pointer.
+Standard library only.
+"""
+
+import json
+import os
+import subprocess
+from pathlib import Path
+
+EXPORT = Path(__file__).resolve().parents[1] / "model" / "export"
+
+
+def export_model(source="requirements", root=None):
+    """Elements of a SysML file or of a directory of them (default: the model, read as
+    one), by id. `root` is the repository whose cache holds the export."""
+    root = Path(root or os.environ.get("MISE_PROJECT_ROOT") or Path.cwd())
+    env = {**os.environ, "MISE_PROJECT_ROOT": str(root)}
+    path = (
+        subprocess.run(
+            [
+                str(EXPORT),
+                str(Path(source) if Path(source).is_absolute() else root / source),
+            ],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        .stdout.strip()
+        .splitlines()[-1]
+    )
+    # The path is in the export cache, keyed by the hash of the model: never
+    # remove it.
+    exported = json.loads(Path(path).read_text())
+    elements = (e.get("payload", e) for e in exported)
+    return {e["@id"]: e for e in elements}
+
+
+def relationships(model, element, kind):
+    for ref in element.get("ownedRelationship", []):
+        relationship = model.get(ref["@id"])
+        if relationship is not None and relationship["@type"] == kind:
+            yield relationship
+
+
+def children(model, element, kind=None):
+    for ref in element.get("ownedRelationship", []):
+        relationship = model.get(ref["@id"])
+        if relationship is None or (kind and relationship["@type"] != kind):
+            continue
+        for child in relationship.get("ownedRelatedElement", []):
+            if child["@id"] in model:
+                yield model[child["@id"]]
+
+
+def referenced(model, element):
+    """The feature a `verify x` refers to, if any."""
+    for subsetting in relationships(model, element, "ReferenceSubsetting"):
+        return model.get(subsetting["referencedFeature"]["@id"])
+    return None
+
+
+def identifier(element):
+    """How a requirement is addressed: its short name (R1, R2, ..., the legacy
+    form) or, when it has none, its name, which is its identifier."""
+    return element.get("declaredShortName") or element.get("declaredName")
+
+
+def is_requirement(model, element):
+    return (
+        element["@type"] == "RequirementUsage"
+        and identifier(element)
+        and referenced(model, element) is None
+    )
+
+
+def requirement_docs(model):
+    """The `doc` text of every requirement, by identifier."""
+    docs = {}
+    for element in model.values():
+        if is_requirement(model, element):
+            docs[identifier(element)] = " ".join(
+                child["body"].strip()
+                for child in children(model, element)
+                if child["@type"] == "Documentation"
+            )
+    return docs
+
+
+def verifications(model):
+    """{verification name: set of short names of the requirements it verifies}."""
+    found = {}
+    for element in model.values():
+        if element["@type"] != "VerificationCaseDefinition":
+            continue
+        targets = set()
+        for objective in children(model, element, "ObjectiveMembership"):
+            for verify in children(
+                model, objective, "RequirementVerificationMembership"
+            ):
+                target = referenced(model, verify)
+                if target is not None:
+                    targets.add(identifier(target))
+        found[element["declaredName"]] = targets
+    return found
+
+
+# ---- Fitness functions: requirements marked in the model ---------------------
+
+
+def _type_name(model, element):
+    typing = next(relationships(model, element, "FeatureTyping"), None)
+    target = model.get(typing["type"]["@id"]) if typing else None
+    return target.get("declaredName") if target else None
+
+
+def _bound_value(model, feature):
+    return next(children(model, feature, "FeatureValue"), None)
+
+
+def fitness_functions(model, metadata="FitnessFunction"):
+    """{requirement short name: trigger} for every requirement marked with
+    `@FitnessFunction { trigger = Trigger::commit; }`. The trigger is the name of
+    the enumeration value, or None when the marker sets none: the pilot does not
+    report a missing trigger, so a test does."""
+    found = {}
+    for usage in model.values():
+        if usage["@type"] != "MetadataUsage" or _type_name(model, usage) != metadata:
+            continue
+        target = model.get(usage["owner"]["@id"])
+        trigger = None
+        for feature in children(model, usage, "FeatureMembership"):
+            redefinition = next(relationships(model, feature, "Redefinition"), None)
+            redefined = (
+                model.get(redefinition["redefinedFeature"]["@id"])
+                if redefinition
+                else None
+            )
+            if redefined is None or redefined.get("declaredName") != "trigger":
+                continue
+            reference = _bound_value(model, feature)
+            membership = (
+                next(relationships(model, reference, "Membership"), None)
+                if reference
+                else None
+            )
+            value = (
+                model.get(membership["memberElement"]["@id"]) if membership else None
+            )
+            trigger = value.get("declaredName") if value else None
+        if target and target["@type"] == "RequirementUsage" and identifier(target):
+            found[identifier(target)] = trigger
+    return found
+
+
+def enumeration_values(model, name):
+    """The names of the values of the enumeration definition `name`."""
+    found = None
+    for element in model.values():
+        if element["@type"] == "EnumerationDefinition" and (
+            element.get("declaredName") == name
+        ):
+            found = {c.get("declaredName") for c in children(model, element)}
+    return found
+
+
+# ---- Thresholds: numbers held in the model --------------------------------------
+# Promoted from a spike with the Pilot Implementation: a threshold is an attribute
+# of a requirement bound to a literal with a unit, e.g.
+# `attribute maxStartTime : ISQ::DurationValue = 180 [SI::s];`.
+
+LITERALS = {"LiteralInteger", "LiteralRational"}
+
+
+def _quantity(model, expression):
+    """(value, unit) of a literal `180` or `180 [s]`; None for anything else.
+
+    `180 [s]` is an OperatorExpression with operator "[" whose two parameters
+    are bound to the literal and to a reference whose Membership points at the
+    unit, exported as a library stub with declaredShortName "s".
+    """
+    if expression is None:
+        return None
+    if expression["@type"] in LITERALS:
+        return (expression["value"], None)
+    if (
+        expression["@type"] == "OperatorExpression"
+        and expression.get("operator") == "["
+    ):
+        number, unit = (
+            _bound_value(model, p)
+            for p in children(model, expression, "ParameterMembership")
+        )
+        if number is None or number["@type"] not in LITERALS or unit is None:
+            return None
+        membership = next(relationships(model, unit, "Membership"), None)
+        target = model.get(membership["memberElement"]["@id"]) if membership else None
+        if target is None:
+            return None
+        return (
+            number["value"],
+            target.get("declaredShortName") or target.get("declaredName"),
+        )
+    return None
+
+
+def thresholds(model):
+    """{requirement short name: {threshold name: (value, unit)}}: the attributes
+    of a requirement that are bound to a literal, with or without a unit. The
+    pilot does not check that the unit fits the attribute's quantity, so a test
+    that reads a threshold also asserts its unit."""
+    found = {}
+    for requirement in model.values():
+        if requirement["@type"] != "RequirementUsage" or not identifier(requirement):
+            continue
+        values = {}
+        for attribute in children(model, requirement, "FeatureMembership"):
+            if attribute["@type"] == "AttributeUsage":
+                quantity = _quantity(model, _bound_value(model, attribute))
+                if quantity is not None:
+                    values[attribute.get("declaredName")] = quantity
+        if values:
+            found[identifier(requirement)] = values
+    return found
+
+
+# ---- Sources: the backward trace of a requirement ---------------------------------
+# `@Source { kind = SourceKind::decision; decision = "<id>"; }` of
+# requirements/traceability.sysml, the one definition of every repository.
+
+
+def _feature_value(model, feature):
+    """The text of a literal string or the name of an enumeration value, or None."""
+    value = _bound_value(model, feature)
+    if value is None:
+        return None
+    if value["@type"] == "LiteralString":
+        return value["value"]
+    membership = next(relationships(model, value, "Membership"), None)
+    target = model.get(membership["memberElement"]["@id"]) if membership else None
+    return target.get("declaredName") if target else None
+
+
+def metadata_fields(model, metadata):
+    """{requirement identifier: [{field: value}]}: one dictionary for every `@<metadata>`
+    of a requirement, with the fields it sets, read as text or as the name of an
+    enumeration value. A requirement with none is absent."""
+    found = {}
+    for usage in model.values():
+        if usage["@type"] != "MetadataUsage" or _type_name(model, usage) != metadata:
+            continue
+        target = model.get(usage["owner"]["@id"])
+        if not (
+            target and target["@type"] == "RequirementUsage" and identifier(target)
+        ):
+            continue
+        fields = {}
+        for feature in children(model, usage, "FeatureMembership"):
+            redefinition = next(relationships(model, feature, "Redefinition"), None)
+            redefined = (
+                model.get(redefinition["redefinedFeature"]["@id"])
+                if redefinition
+                else None
+            )
+            if redefined is not None:
+                fields[redefined.get("declaredName")] = _feature_value(model, feature)
+        found.setdefault(identifier(target), []).append(fields)
+    return found
+
+
+def sources(model, metadata="Source"):
+    """The `@Source` markers of the requirements (fields kind, standard, clause,
+    stakeholder, decision, adr)."""
+    return metadata_fields(model, metadata)
+
+
+def characteristics(model):
+    """The `@Characteristics` markers of the requirements (fields rationale, type,
+    priority, risk): {requirement identifier: [{field: value}]}."""
+    return metadata_fields(model, "Characteristics")
+
+
+def kebab_to_camel(stem):
+    """`every-requirement-has-source` is the file of `everyRequirementHasSource`."""
+    first, *rest = stem.split("-")
+    return first + "".join(word.capitalize() for word in rest)
+
+
+def names_in_directory(root, directory):
+    """The requirement names of the files `<kebab-name>.sysml` under `directory`
+    (relative to `root`); empty when the directory does not exist."""
+    folder = Path(root) / directory
+    if not folder.is_dir():
+        return set()
+    return {kebab_to_camel(p.stem) for p in folder.rglob("*.sysml")}
+
+
+def requirement_names(model):
+    """Every name a requirement is addressed by: its name and its short name (the
+    legacy alias), when it has one."""
+    return {
+        name
+        for element in model.values()
+        if is_requirement(model, element)
+        for name in (element.get("declaredName"), element.get("declaredShortName"))
+        if name
+    }

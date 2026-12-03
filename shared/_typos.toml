@@ -1,0 +1,8 @@
+[files]
+extend-exclude = [".cache/", "LICENSE", "LICENSES/", "*.lock"]
+
+# The founder's words are quoted in the language they were said: the `words` field of
+# decisions/ and the lines of the founder's profile marked [words] are not spell-checked as English.
+# A quotation between guillemets, whole and on one line, is not either; outside them text is checked.
+[default]
+extend-ignore-re = ["(?m)^words: .*$", "(?m)^- .*\\[words\\]$", "«[^»\\n]*»"]

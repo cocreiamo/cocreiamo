@@ -1,0 +1,5 @@
+# Integrating a lot
+
+Rule 16 of `skills/running-a-lot/SKILL.md`, moved whole to this file because this skill reached its size limit; the rule reads as follows.
+
+**Integrate.** Verdict success, threads resolved, checks green: the driver integrates, into the integration branch of the wave or, on the default branch, through the repository's merge queue where it has one (its candidate runs the fast checks only; the full suite runs at promotion to `main-green`). A lot's pull request enters its wave's integration branch by the platform's squash merge, one commit per lot, so that nothing that lived only in intermediate commits goes forward; the default branch is brought into an integration branch by a true merge commit, never squashed, which would lose the ancestry and make the wave conflict again; how the wave enters the default branch is the repository's own rule ([decision](https://github.com/cocreiamo/architecture/blob/main/decisions/2026-11-29-a-lot-enters-its-integration-branch-as-one-commit.md)). The author never merges.

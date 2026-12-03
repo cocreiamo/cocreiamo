@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# input: command
+# Refuses rm -r of a temporary root (/tmp, /var/tmp, $TMPDIR) or of a glob under one: they hold the files of other sessions.
+# shellcheck disable=SC2016  # the patterns match the literal text $TMPDIR
+# shellcheck disable=SC2154  # command_words sets the array words
+set -u
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1091  # the library is checked as a file of its own
+. "$here/lib/commands.sh"
+
+temp_root_re='^(/tmp|/var/tmp|\$TMPDIR|\$\{TMPDIR\})(/.*)?$'
+glob_re='[*?[]'
+
+check_rm() {
+	local recursive=0 w
+	for w in "$@"; do
+		case "$w" in
+		--recursive) recursive=1 ;;
+		--*) ;;
+		-*[rR]*) recursive=1 ;;
+		esac
+	done
+	[ "$recursive" = 1 ] || return 0
+	for w in "$@"; do
+		w=${w//[\"\']/}
+		while [[ $w == *//* ]]; do w=${w//\/\//\/}; done
+		[[ $w == *..* ]] && w=$(realpath -sm -- "$w" 2>/dev/null || printf "%s" "$w")
+		[[ $w == -* ]] && continue
+		[[ $w =~ $temp_root_re ]] || continue
+		case "$w" in
+		/tmp | /tmp/ | /var/tmp | /var/tmp/ | '$TMPDIR' | '$TMPDIR/' | '${TMPDIR}' | '${TMPDIR}/')
+			refuse "rm -r of a temporary root removes other sessions' files: remove the directory you created, by its exact name."
+			;;
+		esac
+		[[ $w =~ $glob_re ]] && refuse "rm -r with a glob under a temporary root ($w) hits other sessions' directories: create your own with mktemp -d and remove that one by its exact name."
+	done
+	return 0
+}
+
+parse_commands "$(cat)"
+for i in "${!CMD_WORDS[@]}"; do
+	command_words "$i"
+	[ "${words[0]##*/}" = rm ] && check_rm "${words[@]:1}"
+done
+exit 0

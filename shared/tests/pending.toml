@@ -1,0 +1,73 @@
+# Verifications whose tests are not written yet (requirements/requirements-model.md,
+# rule 10). The list only shrinks: a verification with a test is removed from it.
+# Approved by the founder on 2026-12-03; it is written by hand until a generator exists.
+pending = [
+  # Needs an inventory of protected resources, which this repository does not hold:
+  # a static check, run where the inventory is, owned by the platform.
+  "test_every_protected_resource_declares_owner_control",
+  # An attack test with requester credentials that must be refused, run periodically
+  # against the running system by the platform.
+  "test_requester_credentials_are_refused",
+  # The permissions of the assistant's App are checked by the platform, where the App is.
+  "test_assistant_identity_holds_no_administrator_power",
+  # Checked where the release resources are, by the platform's gate.
+  "test_version_published_only_from_approved_release_merge",
+  "test_verified_commit_promoted_without_human_step",
+  # Each of these is a requirement of requirements/shared.sysml; the learning it comes from is
+  # in cocreiamo/architecture, work/2026-12-03-learning-distillation-plan.md.
+  # A pre-commit hook refuses a staged file over a declared size that is not on an allowlist,
+  # and says to move it to the ignored cache (learning 2026-11-28-git-status-after-a-tool).
+  "test_staged_file_over_declared_size_is_refused",
+  # Count per class the recurrences after the date of each rule, run at wave close
+  # (learnings 2026-11-28-no-feedback-on-rules and 2026-11-29-the-effect-of-a-rule-is-not-counted).
+  "test_recurrences_are_counted_per_class",
+  # A hook compares the lines of a script with the denied-command list and refuses the run,
+  # naming rule 3 of handling-denials (learning 2026-11-28-denial-worked-around-by-a-script).
+  "test_script_carrying_a_denied_command_is_refused",
+  # Record ids are allocated by the merge queue or are date plus slug; the id scheme needs the
+  # founder's yes (learnings 2026-11-28-sequential-identifiers-collide and
+  # 2026-11-28-task-numbers-per-worktree-collide, work item operating-model-13).
+  "test_record_ids_do_not_collide_across_branches",
+  # Naming live discovery proves each formula example creatable, in a scratch repository
+  # (learning 2026-11-29-a-branch-formula-was-accepted-with-an-example-that-cannot-exist).
+  "test_formula_examples_are_creatable",
+  # A session hook refuses a listed door command unless a decision with authorises
+  # <door id>:session exists (learning 2026-11-28-one-way-doors-session-hook).
+  "test_door_command_refused_without_session_decision",
+  # Requirements written by the reverse extraction of 2026-12-03 (founder decision 59): each is
+  # verified by the review until the check named by its work item exists.
+  # Verified by the review of each pull request until a check reads the text; the real names cannot be listed in a public check, so the check is designed first.
+  "test_public_text_names_no_real_subtenant",
+  # The code owners are declared in the file of owners; the platform does not yet require the code owner's review (accepted risk of the main rulesets), so the review of each pull request is the verification.
+  "test_governance_paths_change_only_with_the_founders_approval",
+  # Four narrow cases are checked by the hook requirements; the general case is the pending test of the requirement scriptCarryingADeniedCommandIsRefused.
+  "test_denied_action_is_reported_never_worked_around",
+  # The seven days are a promise of the security policy file; the review of the pull request that changes it is the verification.
+  "test_vulnerability_report_is_taken_privately_and_acknowledged",
+  # The order of two acts of people is verified by the review of the incident record; the detection side is the requirement checkTaskScansHistoryForCommittedSecrets.
+  "test_exposed_secret_is_revoked_before_it_is_explained",
+  # Today the review of the pull request is the verification; `cocreiamo/infrastructure` has a test of the same rule for its own workflows.
+  "test_required_checks_run_in_the_merge_queue_and_are_never_skipped",
+  # Not met by the commit-moment workflows of this repository today: they declare no concurrency (work item add-concurrency-to-the-commit-moment-workflows).
+  "test_push_cancels_superseded_run_and_never_a_promotion",
+  # Held today by the roles and by reading; a verdict check that only the reviewer identity can set is a setting of the platform.
+  "test_only_the_reviewer_writes_the_verdict_and_the_findings_review",
+  # Verified by the review of each pull request; every `runs-on` of the repository is a standard runner today.
+  "test_workflows_run_on_standard_hosted_runners",
+  # The naming check enforces the form of a name, not its meaning; the review of each pull request reads the meaning. The one name that did not meet it, the generator requirement, was renamed (work item rename-the-generator-requirement-named-after-a-product).
+  "test_a_name_says_its_role_and_never_the_product",
+  # No postmortem exists yet; the review of the first one is the verification.
+  "test_incident_is_recorded_before_any_fix_and_closed_with_a_protection",
+  # Verified by the review of each pull request of a product; a check reading the files of a product repository is designed by the platform.
+  "test_platform_things_are_requested_from_the_platform",
+  # Requirements written on 2026-12-03 from the decisions of the evening list (founder decision 62):
+  # each is verified by the review until the check of its work item exists.
+  # Held by the review of each pull request; the work item check-that-repository-text-is-english designs the check.
+  "test_repository_text_is_english",
+  # Main is protected by its ruleset and the claim command never forces; the branches of work have no ruleset yet (work item protect-work-branches).
+  "test_pushed_branch_is_never_rewritten",
+  # Held by the review of each pull request; the work item check-that-public-text-names-no-person designs the check.
+  "test_public_text_names_no_person",
+  # Held by the judge of each pull request that changes a legal text; the work item require-the-founders-review-on-legal-texts makes the platform enforce it.
+  "test_legal_text_is_merged_only_after_the_founder_reads_it",
+]

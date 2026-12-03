@@ -1,0 +1,552 @@
+# The naming register of the organization: every class of named thing, its one formula
+# and where its members are discovered (skills/naming/SKILL.md). The check is
+# `mise run naming:check`; a product calls it through its `shared/` pointer on its own
+# naming.toml, merged with this file.
+#
+# One table per class, sorted by class name. Fields:
+#   discover         where the members are found: a source, or a list of sources.
+#                    glob:<path pattern>[#task]   files (a trailing / means directories);
+#                    grep:<path pattern>#<regex>  the groups of the regex in each file;
+#                    workflow:names | workflow:jobs;
+#                    git:branches | git:subjects | gh:...   live, only with --live.
+#   grammar          the pattern as named parts, for a person.
+#   pattern          the regular expression derived from the grammar, whole name.
+#   legacy_pattern   optional, with legacy_end and legacy_max: a form that is not accepted anew.
+#                    Its names are counted, and their number may only go down: legacy_max is
+#                    the count today (a ratchet; in files it must equal the count). A repository
+#                    states its own counts by a table of the same class name in its own
+#                    naming.toml carrying legacy_max (and, if it has one of its own,
+#                    legacy_pattern and legacy_end).
+#   accepted_names   optional: names that a tool fixes, each as "NAME: the consumer that reads it".
+#   example          a name that matches; counter_example: one that does not.
+#   max_length       the longest name of the class, in characters.
+#   owner            platform (classes common to all repositories, and the shared
+#                    mechanisms and anything on the hosting platform or the cloud) or product
+#                    (what each product publishes under its own name).
+#   scope            organization (here) or repository (in a repository's own naming.toml).
+#   check            static (found in the files) or live (found only on the platform).
+#
+# A class that needs the platform's formula and has none yet is listed under [[pending]].
+
+[adr]
+discover = "glob:docs/adr/*"
+grammar = "<four-digit number>-<slug>.md, or README.md; the number is imposed by the record tool"
+pattern = '^([0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*|README)\.md$'
+example = "0005-engine-image-and-runtime.md"
+counter_example = "engine-image.md"
+max_length = 80
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[agent-file]
+discover = ["glob:agents/**/*.md", "glob:environments/*.md"]
+grammar = "<layer name>.md: core, charter (team), role or profile; kebab case"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*\.md$'
+example = "reviewer.md"
+counter_example = "Reviewer.md"
+max_length = 32
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[branch-release]
+discover = "git:branches"
+grammar = "release-please--branches--<branch> (imposed by the release tool), or backport/<major>.<minor>"
+pattern = '^(release-please--branches--[a-z0-9]+(-[a-z0-9]+)*|backport/[0-9]+\.[0-9]+)$'
+example = "backport/0.1"
+counter_example = "release/0.1"
+max_length = 60
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[branch-standards]
+discover = "git:branches"
+grammar = "standards/<slug>"
+pattern = '^standards/[a-z0-9]+(-[a-z0-9]+)*$'
+example = "standards/naming"
+counter_example = "standard/Naming"
+max_length = 60
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[branch-tool]
+discover = "git:branches"
+grammar = "<tool>/<whatever the tool writes>; the platform and the update bot impose it"
+pattern = '^(renovate|dependabot|gh-readonly-queue|q)/[A-Za-z0-9._/-]+$'
+example = "renovate/node-26.x"
+counter_example = "bot/node-26"
+max_length = 120
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[branch-trunk]
+discover = "git:branches"
+grammar = "main, or main-green (the newest commit that passed every suite)"
+pattern = '^(main|main-green)$'
+example = "main-green"
+counter_example = "master"
+max_length = 16
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[branch-wave]
+discover = "git:branches"
+grammar = "<integration branch>/w<wave number>-<slug>"
+pattern = '^[a-z]+(-[a-z]+)*/w[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
+example = "kickoff-restructure/w1-duration"
+counter_example = "kr/r0-foundations"
+max_length = 60
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[branch-work]
+discover = "git:branches"
+grammar = "<type>/<slug>, type one of the Conventional Commits types"
+pattern = '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)/[a-z0-9]+(-[a-z0-9]+)*$'
+legacy_pattern = '^task-[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
+legacy_end = "event: the branches named by a task are merged or deleted"
+legacy_max = 0
+example = "fix/release-patch-only"
+counter_example = "Task_60"
+max_length = 60
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[capability]
+discover = ["glob:engine/*/", "glob:config/*/"]
+grammar = "<role noun>, in lower case: the directory is the capability"
+pattern = '^[a-z]+$'
+example = "access"
+counter_example = "keycloak-access"
+max_length = 16
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[check-name]
+discover = [
+  'grep:.github/rulesets/*.json#"context":\s*"([^"]+)"',
+  'grep:**/*.tf#context\s*=\s*"([^"]+)"',
+]
+grammar = "<Sentence case name>, or <job id> / <job id>, or <job id> / <Sentence case name> for a called workflow"
+pattern = '^([A-Z][A-Za-z0-9]*( [A-Za-z0-9]+)*|[a-z][a-z0-9]*(-[a-z0-9]+)* / [a-z][a-z0-9]*(-[a-z0-9]+)*|[a-z][a-z0-9]*(-[a-z0-9]+)* / [A-Z][A-Za-z0-9]*( [A-Za-z0-9]+)*)$'
+example = "System tests"
+counter_example = "system_tests"
+max_length = 80
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[command]
+discover = [
+  "glob:mise-tasks/**/*#task",
+  'grep:mise.toml#^\[tasks\."?([^\]"]+)"?\]',
+]
+grammar = "[<area>:[<subarea>:]]<verb>[-<object>], lower case; a file of mise-tasks/ with an extension is a helper, not a command"
+pattern = '^([a-z][a-z0-9]*:){0,2}[a-z][a-z0-9]*(-[a-z0-9]+)*$'
+example = "engine:configure-build"
+counter_example = "engine_build"
+max_length = 40
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[commit-subject]
+discover = "git:subjects"
+grammar = "<type>[(<scope>)][!]: <subject starting in lower case>[ (#<pull request>)]"
+pattern = '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9-]+(, ?[a-z0-9-]+)*\))?!?: [a-z0-9`(].*$'
+example = "fix(ci): ask the registry whether the tag exists (#38)"
+counter_example = "Fixed the registry check"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[decision]
+discover = "glob:decisions/*"
+grammar = "<date>-<slug>.md; the id is the file name"
+pattern = '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$'
+example = "2026-11-28-one-way-doors.md"
+counter_example = "one-way-doors.md"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[env-var]
+discover = [
+  'grep:mise.toml#^([A-Z][A-Z0-9_]+) = ',
+  'grep:.github/workflows/*.yml#^\s+([A-Z][A-Z0-9_]+):\s',
+]
+grammar = "[<PRODUCT>_]<NOUN>[_<NOUN>...], upper case with underscores"
+pattern = '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$'
+example = "UV_PROJECT_ENVIRONMENT"
+counter_example = "uvProjectEnvironment"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[github-app]
+discover = 'grep:configured-by-hand.yaml#\bApp (cocreiamo-[a-z]+(?:-[a-z]+)*)'
+grammar = "<organization>-<capability>, the capability in kebab case"
+pattern = '^cocreiamo-[a-z]+(-[a-z]+)*$'
+example = "cocreiamo-fork-sync"
+counter_example = "fork-sync-app"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[image-name]
+discover = [
+  'grep:.github/workflows/*.yml#ghcr\.io/(cocreiamo/[a-z0-9_.-]+(?:/[a-z0-9_.-]*[a-z0-9])?)',
+  'grep:*.toml#ghcr\.io/(cocreiamo/[a-z0-9_.-]+(?:/[a-z0-9_.-]*[a-z0-9])?)',
+  'grep:mise-tasks/**/*#ghcr\.io/(cocreiamo/[a-z0-9_.-]+(?:/[a-z0-9_.-]*[a-z0-9])?)',
+]
+grammar = "<organization>/<repository> (released), <organization>/<repository>-build/<image> (keyed builds) or <organization>/<repository>-mirror/<image> (copies of upstream images): the role of a package namespace is released, build or mirror"
+pattern = '^cocreiamo/([a-z0-9]+(-[a-z0-9]+)*-(build|mirror)/[a-z0-9]+(-[a-z0-9]+)*|[a-z0-9]+(-[a-z0-9]+)*)$'
+example = "cocreiamo/anima-mirror/alpine"
+counter_example = "cocreiamo/Anima"
+max_length = 80
+owner = "product"
+scope = "organization"
+check = "static"
+
+[image-tag]
+discover = "gh:package-tags"
+grammar = "<major>.<minor>.<patch> (a release), key-<16 hex digits> (a keyed build), sha256-<64 hex digits>[.sig] (a mirror copy by digest, and its signature) or <upstream tag>-<yyyymmdd> (a mirror copy by day)"
+pattern = '^([0-9]+\.[0-9]+\.[0-9]+|key-[0-9a-f]{16}|sha256-[0-9a-f]{64}(\.sig)?|[A-Za-z0-9._-]+-[0-9]{8})$'
+example = "key-0123456789abcdef"
+counter_example = "latest"
+max_length = 80
+owner = "product"
+scope = "organization"
+check = "live"
+
+[job-id]
+discover = "workflow:jobs"
+grammar = "<noun or verb>[-<word>...], lower case"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*$'
+example = "system-tests"
+counter_example = "System_Tests"
+max_length = 32
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[label-key]
+discover = [
+  'grep:**/Containerfile#^LABEL\s+([a-z][a-z0-9.-]*)=',
+  'grep:mise-tasks/**/*#--label[= ]([a-z][a-z0-9.-]*)=',
+]
+grammar = "<reverse domain>.<area>[.<key>], lower case"
+pattern = '^[a-z][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)+$'
+example = "org.anima.test.run"
+counter_example = "testRun"
+max_length = 64
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[learning]
+discover = "glob:learnings/*"
+grammar = "<date>-<slug>.md; the id is the file name"
+pattern = '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$'
+example = "2026-11-28-secret-seen.md"
+counter_example = "secret-seen.md"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[org-secret]
+discover = [
+  'grep:.github/workflows/*.yml#secrets\.(?!GITHUB_TOKEN\b)([A-Z][A-Z0-9_]*)',
+  "gh:org-secrets",
+]
+grammar = "<CAPABILITY>_APP_PRIVATE_KEY for an App; otherwise the exact name that its consumer documents, listed in accepted_names with the consumer (a secret is named like the variable its consumer reads, and a provider that fixes its name cannot be renamed); a repository lists its own in its naming.toml"
+pattern = '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*_APP_PRIVATE_KEY$'
+accepted_names = [
+  "CLOUDFLARE_API_TOKEN: the provider of the DNS and the edge",
+  "GITHUB_APP_PEM_FILE: the provider of the source-control settings",
+  "HCLOUD_TOKEN: the provider of the servers, which fixes the name",
+  "R2_ACCESS_KEY_ID: the action that publishes a site, written in the site's Environment by the platform",
+  "R2_ACCOUNT_ID: the action that publishes a site, written in the site's Environment by the platform",
+  "R2_SECRET_ACCESS_KEY: the action that publishes a site, written in the site's Environment by the platform",
+]
+example = "PROMOTE_APP_PRIVATE_KEY"
+counter_example = "FORK_SYNC_TOKEN"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[org-variable]
+discover = [
+  'grep:.github/workflows/*.yml#vars\.([A-Z][A-Z0-9_]*)',
+  "gh:org-variables",
+]
+grammar = "<CAPABILITY>_APP_ID or <CAPABILITY>_APP_CLIENT_ID, scoped to the organization: an identifier of an App is always a variable, never a secret"
+pattern = '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*_APP_(ID|CLIENT_ID)$'
+example = "PROMOTE_APP_ID"
+counter_example = "PROMOTE_APP"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[port]
+discover = 'grep:requirements/**/*.sysml#part def (\w+) :> Port\b'
+grammar = "<Role><Noun>..., Pascal case: the contract named by what it does, never by a product"
+pattern = '^[A-Z][a-z0-9]+([A-Z][a-z0-9]+)*$'
+example = "OutgoingMail"
+counter_example = "Keycloak_Issuer"
+max_length = 32
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[postmortem]
+discover = "glob:docs/postmortems/*"
+grammar = "<date>-<slug>.md; the id is the file name"
+pattern = '^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*\.md$'
+legacy_pattern = '^PM-[0-9]{3}-[a-z0-9]+(-[a-z0-9]+)*\.md$'
+legacy_end = "event: the postmortems named by a number are renamed by date"
+legacy_max = 0
+example = "2026-11-28-routing-table-padding-blocked-a-pull-request.md"
+counter_example = "postmortem-16.md"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[pull-request-title]
+discover = "gh:pr-titles"
+grammar = "<type>[(<scope>)][!]: <subject starting in lower case>, as a commit subject"
+pattern = '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-z0-9-]+(, ?[a-z0-9-]+)*\))?!?: [a-z0-9`(].*$'
+example = "feat(ci): add the naming check"
+counter_example = "Add the naming check"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[repository]
+discover = "gh:repos"
+grammar = "<noun>[-<word>...], lower case; .github for the shared repository"
+pattern = '^(\.github|[a-z0-9]+(-[a-z0-9]+)*)$'
+example = "infrastructure"
+counter_example = "Infrastructure_Repo"
+max_length = 50
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[repository-fork]
+discover = "gh:forks"
+grammar = "<product>-<component>, in kebab case: the fork of an adopted component; a fork that keeps its upstream's name is legacy and is never renamed, because a renamed fork breaks its users' remotes"
+pattern = '^[a-z0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
+legacy_pattern = '^[A-Za-z0-9._-]+$'
+legacy_end = "until revoked"
+legacy_max = 13
+example = "anima-keycloak"
+counter_example = "Bad Name"
+max_length = 50
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[requirement]
+discover = 'grep:requirements/**/*.sysml#^\s*requirement\s+(?:<\x27[^\x27]*\x27>\s*)?(?!def\b)([A-Za-z_]\w*)'
+grammar = "<property stated as a camel-case sentence>"
+pattern = '^[a-z][a-zA-Z0-9]*$'
+example = "everyRequirementVerified"
+counter_example = "Every_requirement"
+max_length = 64
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[requirement-file]
+discover = "glob:requirements/**/*.sysml"
+grammar = "<property stated as a kebab-case sentence>.sysml; the name is the identifier, no number"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*\.sysml$'
+legacy_pattern = '^R[0-9]+-[a-z][a-z0-9]*(-[a-z0-9]+)*\.sysml$'
+legacy_end = "event: the requirements that carry a number are renamed by their names"
+legacy_max = 0
+example = "every-requirement-verified.sysml"
+counter_example = "Every_requirement.sysml"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[secret-container]
+discover = [
+  "glob:*.enc.yaml",
+  "glob:**/inputs.enc.yaml",
+  "glob:secrets/*.enc.yaml",
+]
+grammar = "<reader>.enc.yaml: a file of secrets named for who may read it, in kebab case"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*\.enc\.yaml$'
+example = "plan.enc.yaml"
+counter_example = "Plan_Secrets.enc.yaml"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[secret-source-file]
+discover = "glob:secrets/apply/*.enc.yaml"
+grammar = "secrets/apply/<NAME OF THE SECRET>.enc.yaml, upper case with underscores, as its consumer reads it"
+pattern = '^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*\.enc\.yaml$'
+example = "HCLOUD_TOKEN.enc.yaml"
+counter_example = "plan.enc.yaml"
+max_length = 64
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[skill]
+discover = "glob:skills/*/"
+grammar = "<verb-ing>-<object>, or <capability>-design, or <product>-<name>; kebab case; the name of the directory of the skill, which holds SKILL.md"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*$'
+example = "writing-standards"
+counter_example = "WritingStandards"
+max_length = 64
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[template]
+discover = "glob:references/templates/*"
+grammar = "<moment or kind>.md, kebab case"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*\.md$'
+example = "writing-to-the-founder.md"
+counter_example = "Handover_Template.md"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[test]
+discover = 'grep:tests/**/*.py#^\s*def (test_\w+)'
+grammar = "test_<requirement name in snake case>[_<what it checks>]"
+pattern = '^test_(?!.*_detects_violation$)[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+legacy_pattern = '^test_R[0-9]+(_[0-9]+)*_(?!.*_detects_violation$)[a-z][a-z0-9]*(_[a-z0-9]+)*$'
+legacy_end = "event: the tests of the requirements that carry a number are renamed by the name of the requirement"
+legacy_max = 30
+example = "test_every_requirement_verified"
+counter_example = "testEveryRequirementVerified"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[test-area]
+discover = "glob:tests/*/"
+grammar = "<area>, the same word as the area of the commands that run it"
+pattern = '^[a-z]+$'
+example = "promote"
+counter_example = "Promote_Tests"
+max_length = 16
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[test-companion]
+discover = 'grep:tests/**/*.py#^\s*def (test_\w+)'
+grammar = "<name of the test>_detects_violation"
+pattern = '^test_[a-z][a-z0-9]*(_[a-z0-9]+)*_detects_violation$'
+legacy_pattern = '^test_R[0-9]+(_[0-9]+)*_[a-z][a-z0-9]*(_[a-z0-9]+)*_detects_violation$'
+legacy_end = "event: the tests of the requirements that carry a number are renamed by the name of the requirement"
+legacy_max = 30
+example = "test_every_requirement_verified_detects_violation"
+counter_example = "test_every_requirement_verified_fails"
+max_length = 120
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[test-file]
+discover = "glob:tests/**/*.py"
+grammar = "test_<topic>.py for tests, <topic>.py for a helper, conftest.py; snake case"
+pattern = '^[a-z][a-z0-9]*(_[a-z0-9]+)*\.py$'
+example = "test_workflow_steps.py"
+counter_example = "TestWorkflowSteps.py"
+max_length = 64
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[threshold]
+discover = 'grep:requirements/**/*.sysml#attribute\s+((?:max|min)\w+)\s*:\s*([\w:]+)\s*=\s*(\d+(?:\.\d+)?)\s*(\[[^\]]+\])?\s*;'
+grammar = "(max|min)<Measure>, camel case, then its type, its value and, for a quantity, its unit in brackets"
+pattern = '^(max|min)[A-Z][A-Za-z0-9]* (ScalarValues::Integer [0-9]+|ISQ::[A-Za-z]+ [0-9.]+ \[[A-Za-z:*/^0-9-]+\])$'
+example = "maxStartTime ISQ::DurationValue 180 [SI::s]"
+counter_example = "startLimit ISQ::DurationValue 180"
+max_length = 90
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[work-record]
+discover = "glob:work/*.md"
+grammar = "<yyyy-mm-dd>-<slug>.md, the date of creation; README.md and INDEX.md are the two others"
+pattern = '^(README|INDEX|[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*)\.md$'
+example = "2026-12-03-protect-work-branches.md"
+counter_example = "Protect_Work.md"
+max_length = 80
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[workflow-file]
+discover = "glob:.github/workflows/*"
+grammar = "<noun or verb>[-<word>...].yml, lower case"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*\.yml$'
+example = "pull-request.yml"
+counter_example = "Pull_Request.yaml"
+max_length = 40
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[workflow-name]
+discover = "workflow:names"
+grammar = "<Capitalised word>[ <lower-case word>...]; an acronym or a product name keeps its own case"
+pattern = '^[A-Z][A-Za-z0-9]*( [a-z0-9]+)*$'
+example = "Mirror base images"
+counter_example = "mirror-base-images"
+max_length = 40
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[workflow-variable]
+discover = [
+  'grep:.github/workflows/*.yml#vars\.([A-Z][A-Z0-9_]*)',
+  "gh:org-variables",
+]
+grammar = "<PLATFORM>_<WHAT IT NAMES>, the name that the platform's own sign-in action documents, scoped to a repository or an Environment because the value differs between the identity that reads and the one that changes; a repository lists its names in accepted_names with the action that reads them"
+pattern = '^(AWS|AZURE|GOOGLE)_[A-Z0-9]+(_[A-Z0-9]+)*$'
+accepted_names = [
+  "AWS_ROLE_ARN: the sign-in action of the cloud that holds the role",
+  "GOOGLE_SERVICE_ACCOUNT: the sign-in action of the cloud that holds the keys",
+  "GOOGLE_WORKLOAD_IDENTITY_PROVIDER: the sign-in action of the cloud that holds the keys",
+  "SITE_BUCKET: the action that publishes a site, written in the site's Environment by the platform",
+]
+example = "GOOGLE_SERVICE_ACCOUNT"
+counter_example = "service_account"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"

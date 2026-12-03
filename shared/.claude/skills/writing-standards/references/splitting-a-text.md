@@ -1,0 +1,5 @@
+# Splitting a text at its size limit
+
+Rule 14 of `skills/writing-standards/SKILL.md`, moved whole to this file because this skill reached its size limit; the rule reads as follows.
+
+**A text at its size limit is split, never condensed**: conditions, exceptions, numbers and dated evidence are not cut to fit; the text is divided by what triggers each part and the parts point to each other. Source: 2026-11-29, two skills were shortened to meet their budget and a fresh reader found the losses. Enforcer: none; since 2026-12-03 no skill, charter or role has a size budget (R21), so the rule applies to a text that is split for being hard to read, and to the always-loaded context when its alert fires (R15). Source of the words: 2026-11-29, four agents, eight times in a day. Where a moved rule lands it reads whole: it states its own subject (it does not rely on the title or the neighbours of the skill it left) and cites other rules by skill name and number, never by a bare number. Source: 2026-11-30, rules moved by size lost their subject and their references.

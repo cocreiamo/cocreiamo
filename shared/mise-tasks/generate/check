@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Generate again in a temporary directory and fail on any difference with the committed generated files"
+#
+# Usage: mise run generate:check [--root DIR] [--shared DIR]
+# A product calls the same tool through its pointer to this repository:
+#   shared/mise-tasks/generate/check
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python -I "$here/generate_tool.py" check "$@"

@@ -1,0 +1,83 @@
+# Single entry point for developers and CI: `mise run <task>`.
+# Every version here is exact: no ranges, no "latest". Only the tools the checks of this repository need.
+
+[settings]
+# mise.lock records the download URL and checksum of every tool below.
+lockfile = true
+
+[tools]
+# Java runs the validator of the requirements model; Python and uv run the tests and
+# install REUSE, a Python tool installed through pipx.
+java = "temurin-21.0.13+9.0.LTS"
+python = "3.13.18"
+uv = "0.13.10"
+node = "24.22.3"
+"pipx:reuse" = "6.3.0"
+"npm:prettier" = "3.10.1"
+# The scan of the whole history for committed secrets (mise-tasks/secrets/check).
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+taplo = "0.10.0"
+typos = "1.52.2"
+ruff = "0.17.6"
+shellcheck = "0.11.0"
+# The git hook manager (hooks/README.md) and the JSON reader of the Claude Code adapter.
+lefthook = "2.2.4"
+jq = "1.8.2"
+# The shell parser of the hooks that read a command (hooks/lib/commands.sh): its syntax tree as JSON.
+shfmt = "3.14.1"
+# Decision records: the tool that creates and checks them, for the shared template.
+"github:joshrotenberg/adrs" = "0.13.0"
+
+[env]
+# uv must use the Python pinned above, never one it downloads itself.
+UV_PYTHON_PREFERENCE = "only-system"
+# Everything generated or cached lives in .cache/, the one ignored directory.
+UV_PROJECT_ENVIRONMENT = "{{config_root}}/.cache/venv"
+PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
+# OMG SysML v2 Pilot Implementation, the validator of requirements/*.sysml.
+SYSML_PILOT_RELEASE = "2026-09.1"
+SYSML_PILOT_VERSION = "0.63.1"
+SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
+
+# model:check and model:export are file tasks in mise-tasks/model/.
+
+[tasks.format]
+description = "Format our own files"
+run = ["ruff format .", "prettier --write .", "taplo fmt"]
+
+[tasks.check]
+description = "Run every check: the model, the tests, REUSE, the workflows, formatting, linting and spelling"
+run = [
+  "mise run model:check",
+  "mise run test",
+  "reuse lint",
+  "mise run workflows:check",
+  "prettier --check .",
+  "taplo fmt --check",
+  "typos",
+  "ruff check .",
+  "ruff format --check .",
+  "mise run naming:check",
+  "mise run generate:check",
+  "mise run comments:check",
+  "mise run lots:check",
+  "mise run work:check",
+  "mise run work:index:check",
+  "mise run requirements:trace -- --require-attributes",
+  "mise run requirements:language",
+  "mise run secrets:check",
+  "mise run flaky:check",
+  "mise run metrics:series-check",
+  "shellcheck mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch mise-tasks/naming/check mise-tasks/comments/check mise-tasks/lots/check mise-tasks/lots/status mise-tasks/lots/cost mise-tasks/lots/close mise-tasks/review/post-findings mise-tasks/review/set-verdict mise-tasks/setup/install mise-tasks/setup/check mise-tasks/generate/_default mise-tasks/generate/check mise-tasks/work/check mise-tasks/work/index/_default mise-tasks/work/index/check mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/requirements/trace mise-tasks/requirements/language mise-tasks/requirements/view mise-tasks/secrets/check mise-tasks/flaky/check mise-tasks/metrics/report mise-tasks/metrics/series mise-tasks/metrics/series-check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash",
+]
+
+[tasks.test]
+description = "Run the automated verifications of the requirements model"
+run = "uv run --locked pytest"
+
+[tasks.setup]
+description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
+run = "mise run setup:install"

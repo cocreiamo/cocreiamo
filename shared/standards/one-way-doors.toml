@@ -1,0 +1,99 @@
+# The kinds of action that need the founder before they happen (skills/one-way-doors/SKILL.md).
+#
+# Each door: what makes it irreversible, how an agent recognises that it is about to do it
+# (regular expressions over the commands of workflows and tasks, API calls and triggers),
+# an example that the patterns must catch, and what to do instead.
+
+[[door]]
+id = "publish"
+kind = "publishing a release, an image or a package"
+irreversible_because = "what is published is pulled and cached by others; a public package cannot be made private again"
+recognise = [
+  '\bgh release (create|upload|edit)\b',
+  '\b(podman|docker|buildah) push\b',
+  '\bskopeo (copy|sync)\b',
+  '\boras push\b',
+  '\b(npm|cargo|uv) publish\b',
+  '\btwine upload\b',
+  'softprops/action-gh-release',
+  'build-push-action',
+]
+example = "podman push localhost/image registry.example/org/image:1"
+instead = "write the request with the visibility the registry will give by default, verified by reading the default, never assumed"
+
+[[door]]
+id = "visibility"
+kind = "changing the visibility of anything"
+irreversible_because = "what was public was copied while it was public"
+recognise = ['--visibility\b', '\bgh api\b.*\bvisibility\b']
+example = "gh repo edit org/repo --visibility public"
+instead = "write the request naming what, from which visibility to which, and the effect on people"
+
+[[door]]
+id = "delete"
+kind = "deleting a repository, branch protection, package, release or data"
+irreversible_because = "the thing and its history are gone"
+recognise = [
+  '\bgh (repo|release|cache|secret|variable) delete\b',
+  '\bgh api\b.*(?:-X[ =]?|--method[ =])(?i:DELETE)\b',
+  '\bgit push\b.*(--delete|\s:[\w/.-]+)',
+  '\bDROP (TABLE|DATABASE)\b',
+  '\bgh api\b.*protection',
+]
+excluded = "a label operation on an issue or pull request, reversible in one call: a line that is one gh api call whose own endpoint argument, after shell word-splitting with the quotes removed, is exactly the pattern of excluded_endpoint (no query string), with no &, ;, | or # on the line. A slot (owner, repository, number, label name) may be one shell variable, $name or ${name}, which is trusted to hold an owner, a repository, a number or a label name: that is the limit of the reading; a command substitution, a default-value expansion, a concatenation or a whole endpoint in a variable is not excluded. A command continued over several lines is read line by line, as before."
+excluded_endpoint = '^repos/(?:(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/issues/(?:\d+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/labels(?:/(?!\.{1,2}$)(?:[\w.%~-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\}))?$'
+example = "gh release delete v1"
+instead = "write the request with what is deleted, what depends on it and where a copy is"
+
+[[door]]
+id = "settings"
+kind = "changing a repository or organization setting"
+irreversible_because = "a setting changes what everyone may do at once, and some (a public package) cannot be undone"
+recognise = [
+  '\bgh repo edit\b',
+  '\bgh api\b.*(?:-X[ =]?|--method[ =])(?i:PATCH|PUT|POST)\b.*\b(orgs|repos)/',
+  '\bgh (secret|variable) set\b',
+  '\bgh ruleset\b',
+]
+excluded = "a label operation on an issue or pull request, reversible in one call: a line that is one gh api call whose own endpoint argument, after shell word-splitting with the quotes removed, is exactly the pattern of excluded_endpoint (no query string), with no &, ;, | or # on the line. A slot (owner, repository, number, label name) may be one shell variable, $name or ${name}, which is trusted to hold an owner, a repository, a number or a label name: that is the limit of the reading; a command substitution, a default-value expansion, a concatenation or a whole endpoint in a variable is not excluded. A command continued over several lines is read line by line, as before."
+excluded_endpoint = '^repos/(?:(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/issues/(?:\d+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/labels(?:/(?!\.{1,2}$)(?:[\w.%~-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\}))?$'
+example = "gh repo edit org/repo --enable-issues=false"
+instead = "write the request to the platform (agents/platform.md), with the evidence and the effect on people"
+
+[[door]]
+id = "apply-live"
+kind = "applying to a live system outside its pipeline"
+irreversible_because = "the pipeline is where the plan is read and approved; outside it nothing was read"
+recognise = [
+  '\b(tofu|terraform|terragrunt)\b.*\bapply\b',
+  '\bkubectl apply\b',
+  '\bhelm (install|upgrade)\b',
+]
+example = "tofu apply -auto-approve"
+instead = "open the pull request and let the pipeline plan; one unit at a time"
+
+[[door]]
+id = "outside-people"
+kind = "sending anything to people outside the organization"
+irreversible_because = "a message cannot be recalled"
+recognise = [
+  '\bsendmail\b',
+  '\bmailx\b',
+  '\bswaks\b',
+  'hooks\.slack\.com',
+  'api\.(sendgrid|mailgun)',
+]
+example = "curl https://hooks.slack.com/services/x"
+instead = "write the text and the recipients for the founder to send or approve"
+
+[[door]]
+id = "history"
+kind = "rewriting published history"
+irreversible_because = "others have built on the commits that are replaced"
+recognise = [
+  '\bgit push\b.*(--force\b|--force-with-lease|\s-f\b|\s\+[\w/.:-]+)',
+  '\bgit filter-(repo|branch)\b',
+  '\bbfg\b',
+]
+example = "git push --force origin main"
+instead = "add a commit that corrects, never rewrite"

@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# input: command
+# Refuses polling GitHub: a loop (or watch) that reads a run, a pull request or the API, and gh run watch and gh pr checks --watch
+# whatever their interval, which each poll for themselves. The message says what to do instead.
+# shellcheck disable=SC2154  # command_words sets the array words
+set -u
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck disable=SC1091  # the library is checked as a file of its own
+. "$here/lib/commands.sh"
+
+instead="wait on the event with the waiting command of the repository if it has one; otherwise read once after a fixed wait, never in a loop."
+
+parse_commands "$(cat)"
+for i in "${!CMD_WORDS[@]}"; do
+	command_words "$i"
+	[ "${words[0]##*/}" = gh ] || continue
+	rest=("${words[@]:1}")
+	while [ "${#rest[@]}" -gt 0 ]; do
+		case "${rest[0]}" in
+		-R | --repo | --hostname) rest=("${rest[@]:2}") ;;
+		-*) rest=("${rest[@]:1}") ;;
+		*) break ;;
+		esac
+	done
+	subcommand="${rest[0]:-} ${rest[1]:-}"
+	case "$subcommand" in
+	"run watch") refuse "gh run watch polls GitHub by itself: $instead" ;;
+	"pr checks")
+		for w in "${rest[@]:2}"; do
+			[[ $w == --watch || $w == --watch=* ]] && refuse "gh pr checks --watch polls GitHub by itself: $instead"
+		done
+		;;
+	esac
+	if [ "${CMD_IN_LOOP[i]}" = 1 ]; then
+		case "$subcommand" in
+		"run view" | "run list" | "pr view" | "pr checks" | "pr status" | "pr list" | "api "*)
+			refuse "a loop that reads GitHub polls it: $instead"
+			;;
+		esac
+	fi
+done
+exit 0

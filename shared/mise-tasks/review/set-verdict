@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Set the verdict of the judge, the commit status judge/verdict, on the full head commit of a pull request (skills/judging-a-lot/SKILL.md)"
+#
+# Usage: mise run review:set-verdict <pull request> <judged sha> <success|failure|pending> <description> [--repository OWNER/NAME] [--proof]
+# Only the judge writes judge/verdict. --proof writes judge/proof instead and cannot write the real one: use it, on a scratch pull request, to prove the command.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python -I "$here/../lots/lots_tool.py" set-verdict "$@"
