@@ -100,21 +100,12 @@ run = [
   "ruff check .",
   "ruff format --check .",
   "shellcheck -x mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/classify mise-tasks/pipeline/gate mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set",
-  "prettier --check .",
-  "taplo fmt --check",
-  "typos",
 ]
 
 [tasks.format]
 description = "Write the generated files, then format the repository's files"
 depends = ["generate", "work:index"]
-run = [
-  "ruff format .",
-  "tofu fmt -recursive",
-  "terragrunt hcl fmt",
-  "prettier --write .",
-  "taplo fmt",
-]
+run = ["ruff format .", "tofu fmt -recursive", "terragrunt hcl fmt"]
 
 [tasks.check]
 description = "Run every check"

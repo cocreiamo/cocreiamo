@@ -18,11 +18,11 @@ The agent of this repository is defined once, in `shared/` at the root of the mo
 
 ## Where facts live
 
-| Kind of fact                                  | Home                                        |
-| --------------------------------------------- | ------------------------------------------- |
-| What holds, and how to ask for a publication  | `README.md`                                 |
-| What may be released where                    | `routes`                                    |
-| Names and their formulas                      | `shared/naming.toml` and `naming.toml`      |
-| The shared standards                          | `shared/` at the root of the monorepo|
-| Rules of the repository, roles on the packages | `cocreiamo/infrastructure`                  |
-| What is still to decide, verify or do         | work records in `work/`                     |
+| Kind of fact                                   | Home                                   |
+| ---------------------------------------------- | -------------------------------------- |
+| What holds, and how to ask for a publication   | `README.md`                            |
+| What may be released where                     | `routes`                               |
+| Names and their formulas                       | `shared/naming.toml` and `naming.toml` |
+| The shared standards                           | `shared/` at the root of the monorepo  |
+| Rules of the repository, roles on the packages | `cocreiamo/infrastructure`             |
+| What is still to decide, verify or do          | work records in `work/`                |

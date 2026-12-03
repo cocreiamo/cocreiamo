@@ -42,7 +42,7 @@ UV_PYTHON_PREFERENCE = "only-system"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 
 [tasks."root:check"]
-description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of the root files"
+description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file"
 run = [
   "reuse lint",
   "mise run workflows:check",
@@ -52,6 +52,10 @@ run = [
   "taplo fmt --check",
   "typos",
 ]
+
+[tasks.format]
+description = "Format every file of the monorepo with the one configuration of the root"
+run = ["prettier --write .", "taplo fmt"]
 
 [tasks."secrets:check"]
 description = "Scan the whole history of the monorepo for committed secrets"

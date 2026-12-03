@@ -57,20 +57,11 @@ run = "$SHARED/mise-tasks/comments/check"
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
 run = "$SHARED/mise-tasks/metrics/series-check"
 
-[tasks.lint]
-description = "Check the formatting and the spelling of the repository's files"
-run = ["prettier --check .", "taplo fmt --check", "typos"]
-
-[tasks.format]
-description = "Format the repository's files"
-run = ["prettier --write .", "taplo fmt"]
-
 [tasks.check]
 description = "Run every check"
 depends = [
   "model:check",
   "records:check",
-  "lint",
   "naming:check",
   "comments:check",
   "work:check",

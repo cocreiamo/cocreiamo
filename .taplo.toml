@@ -1,2 +1,10 @@
-# Only our own TOML files at the root: every folder has its own configuration.
-include = ["mise.toml", ".taplo.toml", "REUSE.toml"]
+# One configuration for the whole monorepo: only our own TOML files, never generated files or caches.
+include = ["**/*.toml"]
+exclude = [
+  "**/mise.lock",
+  "**/.cache/**",
+  "**/.mise/**",
+  "**/node_modules/**",
+  "third_party/**",
+  ".claude/**",
+]

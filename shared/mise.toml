@@ -46,16 +46,13 @@ SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64ba
 
 [tasks.format]
 description = "Format our own files"
-run = ["ruff format .", "prettier --write .", "taplo fmt"]
+run = "ruff format ."
 
 [tasks.check]
 description = "Run every check: the model, the tests, REUSE, the workflows, formatting, linting and spelling"
 run = [
   "mise run model:check",
   "mise run test",
-  "prettier --check .",
-  "taplo fmt --check",
-  "typos",
   "ruff check .",
   "ruff format --check .",
   "mise run naming:check",

@@ -90,22 +90,15 @@ run = "$SHARED/mise-tasks/comments/check"
 description = "Lint and check the formatting of the repository's files"
 depends = ["install"]
 run = [
-  "npm run format",
   "npm run types",
   "ruff check --isolated mise-tasks/generate",
   "ruff format --isolated --check mise-tasks/generate",
-  "taplo fmt --check",
-  "typos",
 ]
 
 [tasks.format]
 description = "Write the generated files, then format the repository's files"
 depends = ["generate"]
-run = [
-  "npm run format:write",
-  "ruff format --isolated mise-tasks/generate",
-  "taplo fmt",
-]
+run = ["ruff format --isolated mise-tasks/generate"]
 
 [tasks.check]
 description = "Run every check"
