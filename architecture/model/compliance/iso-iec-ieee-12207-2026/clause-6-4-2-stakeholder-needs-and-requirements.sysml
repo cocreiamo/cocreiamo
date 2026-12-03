@@ -1,0 +1,21 @@
+/* ISO/IEC/IEEE 12207:2026, clause 6.4.2, in the organization's words.
+ *
+ * Evidence: strategy/stakeholders.md; model/stakeholder/ (one requirement per file, each with its decision); decision the-stakeholder-concerns-are-confirmed; mise run model:check.
+ * Gap: Concerns without a requirement are listed in stakeholders.md and writing them is the founder's to ask for; suppliers, partners and investors have no concerns stated, and the founder has not stated them. Work: work/2026-12-03-stakeholder-concerns-without-a-requirement.md (open)
+ */
+package Iso12207Clause642 {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement stakeholderNeedsAndRequirements {
+        doc /* The organization shall identify its stakeholders, state their needs, turn them into requirements and agree them with the stakeholders. */
+        @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.2"; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the stakeholders are known and the users exist (the clients of the tenant freelance and the visitors of their sites, and the clients of future brands, of whom a waiting list exists); the agreement (g) of the requirements is given by the founder, who stands for the users, since it cannot be asked of each one."; }
+        subject organization : Organization;
+    }
+
+    verification def validateStakeholderNeedsAndRequirements {
+        subject organization : Organization;
+        objective { verify stakeholderNeedsAndRequirements; }
+    }
+}

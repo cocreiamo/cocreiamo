@@ -1,0 +1,44 @@
+# Records of the life cycle, without new record types
+
+What each life cycle process leaves as a record, using the records that exist: the decision, the work record, the problem report and the entries of the Log. No new record type is made here. Where a record has no place for a fact, the fact becomes a section or a line of the record that already carries the work, and the reason is given. It answers the clauses of the [12207 profile](../compliance/README.md) named in each section. Nothing here names a client, a contract or a person: a client is a codename, and the real name is encrypted where the infrastructure keeps it (ADR 0011 of the infrastructure).
+
+## Acquisition (6.1.1)
+
+The register of [`allowed-providers.md`](allowed-providers.md) is the acquisition record. A line holds the need (For), the acceptance (the decision record and its date) and where the terms are kept (the provider's own terms; nothing is copied into git). A provider is added only with its decision record in the same change; one outside the register is a dispensation ([`dispensations.md`](dispensations.md)), which has an end.
+
+## Supply (6.1.2)
+
+A delivery to a client or a tenant is a work item of the repository that delivers it, and its Log is the supply record, in three lines: the scope (what was agreed, one sentence), the delivery (the link of the pull request or the release) and the acceptance (the date and the founder's one-line summary). The client is a codename. An agreement is not kept in git: what is kept is the scope line, and the contract, if any, is outside this repository. For a tenant the same three lines apply when the first one exists.
+
+Unverified: what counts as the agreement of a client, in the founder's freelance work, is the founder's to confirm.
+
+## Analysis (6.4.6)
+
+An analysis is made inside a decision or a work item. Its assumptions and its result are a section `## Analysis` of that record, with three lines: the need it serves (a link to the requirement, the concern or the decision), the assumptions (each one is marked unverified until read from a source) and the result. A decision without an analysis has no such section. The trace to the need is the link of the first line.
+
+## Validation (6.4.11)
+
+The criterion of acceptance of a work item is the acceptance written in its Description. The validation by users is the founder's summary of the feedback received, aggregated and without names, as one line of the Log of the work item or of the release it validates. No record is made per client and no list of users is kept in git.
+
+## Activation (6.4.10)
+
+The activation of an installed system is a line in the Log of the work item that closes it, when it closes a change that is applied or released: the link of the run that applied or released it, the digest or the version, and the first check that passed on the running system. The run is itself the record of the pipeline; the line points at it and says that the system did its job. The status monitor ([`status`](../decisions/2026-12-03-status-portal-and-no-backstage.md)) shows whether the system stays up.
+
+## Operation and support (6.4.12)
+
+Monitoring is the status monitor and the heartbeats of the scheduled checks. The route of support to the users of a vertical is stated when a vertical is live; none is yet, so none is written.
+
+## Maintenance (6.4.13)
+
+A problem report is the record of a failure. Its cost and its time are read, not typed: the time from the report to its closing is its recovery time, and the cost is the numbers of its end-of-task block, both printed by `mise run metrics:report` of `cocreiamo/.github` (measures of the way of working, from the files and the history). The needs of maintenance are problem reports and work items like any other. Updates of dependencies are the pull requests of Renovate, counted on the platform; they are not copied here.
+
+## Disposal (6.4.14)
+
+A disposal is a work item (the destroy that is approved, the repository that is archived, the tenant that ends) whose Description carries this checklist, filled in:
+
+- What was removed or switched off, and where it was.
+- What data was deleted, what was kept, and why each choice.
+- Who accepted it: the decision record, or the approval of the destroy (`approving-a-destroy`).
+- What was checked afterwards that nothing of it still runs or is still exposed.
+
+The constraints that a disposal must meet (export of a subtenant's data, erasure, retention) are the concerns of the subtenants in [`stakeholders.md`](stakeholders.md) and the table of retention in [`knowledge.md`](knowledge.md); they become requirements when the founder asks for them, before the first tenant holds data.

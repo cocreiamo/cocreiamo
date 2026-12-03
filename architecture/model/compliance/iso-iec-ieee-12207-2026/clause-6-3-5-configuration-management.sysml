@@ -1,0 +1,21 @@
+/* ISO/IEC/IEEE 12207:2026, clause 6.3.5, in the organization's words.
+ *
+ * Evidence: rulesets and merge queue (infrastructure); decisions github-native-merge-queue-is-the-default, a-release-is-merged-only-when-the-founder-says, a-version-is-published-only-from-an-approved-release-pull-request, nothing-is-trusted-on-a-tag-a-branch-can-write; requirements generated-files-equal-the-generators-output, installed-adapters-match-their-source, work-index-equals-generator-output; mise.lock; the publish repository.
+ * Gap: Configuration audits (e) are drift checks in infrastructure only; CODEOWNERS approval is not enforced (inventory DG-03). Work: work/2026-12-03-gaps-handed-to-other-repositories.md
+ */
+package Iso12207Clause635 {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement configurationManagement {
+        doc /* The organization shall identify what is under configuration control, control the changes to it, record its status and audit it. */
+        @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.5"; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Everything is in git under a protected main."; }
+        subject organization : Organization;
+    }
+
+    verification def validateConfigurationManagement {
+        subject organization : Organization;
+        objective { verify configurationManagement; }
+    }
+}

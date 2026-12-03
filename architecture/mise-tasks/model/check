@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#MISE description="Validate model/ with the SysML v2 pilot, check that every requirement has a source and is verified, and run the companions of that check"
+#
+# The validator is the shared task (shared/mise-tasks/model/check), given every
+# file of model/ with the shared trace library and structure.sysml first. The check of the sources reads the export.
+set -euo pipefail
+
+root="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
+cd "$root"
+files=("shared/requirements/traceability.sysml" "model/structure.sysml")
+while IFS= read -r file; do
+    files+=("$file")
+done < <(find model -name '*.sysml' ! -name structure.sysml | sort)
+
+MISE_PROJECT_ROOT="$root/shared" shared/mise-tasks/model/check "${files[@]/#/$root/}"
+python mise-tasks/model/model_sources.py
+python -m unittest discover -s tests

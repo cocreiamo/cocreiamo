@@ -1,0 +1,16 @@
+name: Scorecard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions: {}
+
+jobs:
+  scorecard:
+    uses: cocreiamo/.github/.github/workflows/scorecard.yml@3c75f525eef80e905635ad9d60e3d85aeab911c8 # the commit of shared/
+    permissions:
+      contents: read
+      id-token: write

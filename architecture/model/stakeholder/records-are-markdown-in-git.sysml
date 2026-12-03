@@ -1,0 +1,19 @@
+package RecordsAreMarkdownInGit {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement recordsAreMarkdownInGit {
+        doc /* Every record of the organization (decisions, work, learnings,
+             * postmortems and the memory of an agent) shall be a
+             * markdown file in git, and any tool that shows or
+             * changes records shall be an adapter over those
+             * files. */
+        @Source { kind = SourceKind::decision; decision = "2026-12-03-records-are-markdown-in-git-tools-are-adapters"; }
+        subject organization : Organization;
+    }
+
+    verification def validate_records_are_markdown_in_git {
+        subject organization : Organization;
+        objective { verify recordsAreMarkdownInGit; }
+    }
+}

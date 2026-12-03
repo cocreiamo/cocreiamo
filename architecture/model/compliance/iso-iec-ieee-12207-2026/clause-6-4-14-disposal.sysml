@@ -1,0 +1,21 @@
+/* ISO/IEC/IEEE 12207:2026, clause 6.4.14, in the organization's words.
+ *
+ * Evidence: skill approving-a-destroy; decision greenfield-no-upgrade-path-in-0-0-releases; strategy/stakeholders.md (portability concern without a requirement); the disposal checklist of strategy/life-cycle-records.md.
+ * Gap: The checklist of a disposal record (e) is written; the disposal constraints (a) become stakeholder requirements only when the founder asks for them, before the first tenant holds data. Work: work/2026-12-03-operation-maintenance-and-disposal-records.md (open)
+ */
+package Iso12207Clause6414 {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement disposalProcess {
+        doc /* The organization shall retire what it no longer needs in an orderly way: state the constraints of disposal, carry it out, and record it. */
+        @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.14"; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Applies: disposal covers decommissioned repositories and resources now, and the data of tenants before the first tenant holds data."; }
+        subject organization : Organization;
+    }
+
+    verification def validateDisposalProcess {
+        subject organization : Organization;
+        objective { verify disposalProcess; }
+    }
+}

@@ -1,0 +1,94 @@
+# Single entry point for the maintainer and CI: `mise run <task>`.
+# Every version here is exact: no ranges, no "latest". Where a tool is also
+# pinned by cocreiamo/.github, the version is the same.
+
+[settings]
+# mise.lock records the download URL and checksum of every tool below.
+lockfile = true
+
+[tools]
+# Java runs the validator of the requirements model that the shared checks of
+# the records read; Python and uv run those checks; uv installs REUSE.
+java = "temurin-21.0.13+9.0.LTS"
+python = "3.13.18"
+uv = "0.13.10"
+node = "24.22.3"
+"pipx:reuse" = "6.3.0"
+"npm:prettier" = "3.10.1"
+gitleaks = "8.30.1"
+zizmor = "1.33.1"
+actionlint = "1.7.12"
+taplo = "0.10.0"
+typos = "1.52.2"
+
+[env]
+# uv must use the Python pinned above, never one it downloads itself.
+UV_PYTHON_PREFERENCE = "only-system"
+# Everything generated or cached lives in .cache/, the one ignored directory.
+UV_PROJECT_ENVIRONMENT = "{{config_root}}/.cache/venv"
+PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+# OMG SysML v2 Pilot Implementation, the validator the shared checks read the model with.
+# The same as in shared/mise.toml.
+SYSML_PILOT_RELEASE = "2026-09.1"
+SYSML_PILOT_VERSION = "0.63.1"
+SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
+
+[tasks."records:check"]
+description = "Check the decisions, the learnings, the authorisations and the review reports with the shared checks (requirements R17 to R20, R22, R24, R26 of shared/requirements/shared.sysml)"
+# The checks are those of shared/tests/test_standards.py; RECORDS_ROOT tells them
+# where the records are. The shared tasks take shared/ as their root: the
+# validator they download is kept in shared/.cache/, which that repository ignores.
+dir = "{{config_root}}/shared"
+run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT={{config_root}}/shared uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26"'
+
+[tasks."work:check"]
+description = "Check the work records of work/ with the shared check"
+run = "shared/mise-tasks/work/check"
+
+[tasks."naming:check"]
+description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
+run = "shared/mise-tasks/naming/check"
+
+[tasks."comments:check"]
+description = "Check the comments against the organization's standard"
+run = "shared/mise-tasks/comments/check"
+
+[tasks."workflows:check"]
+description = "Analyse the GitHub Actions workflows (syntax, permissions, injection, unpinned actions)"
+run = ["actionlint", "zizmor --offline .github/workflows"]
+
+[tasks."licenses:check"]
+description = "Check that every file carries copyright and licence information (REUSE)"
+run = "reuse lint"
+
+[tasks."metrics:series-check"]
+description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
+run = "shared/mise-tasks/metrics/series-check"
+
+[tasks."secrets:check"]
+description = "Scan the repository for committed secrets"
+run = "gitleaks git --no-banner --redact"
+
+[tasks.lint]
+description = "Check the formatting and the spelling of the repository's files"
+run = ["prettier --check .", "taplo fmt --check", "typos"]
+
+[tasks.format]
+description = "Format the repository's files"
+run = ["prettier --write .", "taplo fmt"]
+
+[tasks.check]
+description = "Run every check"
+depends = [
+  "model:check",
+  "records:check",
+  "licenses:check",
+  "secrets:check",
+  "lint",
+  "workflows:check",
+  "naming:check",
+  "comments:check",
+  "work:check",
+  "requirements:trace",
+  "metrics:series-check",
+]

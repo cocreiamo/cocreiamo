@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Check the backward trace of the requirements of model/ and the work records that satisfy them (the shared check, given the model in one file)"
+#
+# The shared check reads one model. The requirements of model/ import the trace
+# library of shared/ and structure.sysml, which are outside the directory model/,
+# so the model is given to the check as the one file that model_sources.py writes:
+# the library, structure.sysml, then every other file of model/.
+set -euo pipefail
+
+root="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
+cd "$root"
+model="$(python mise-tasks/model/model_sources.py combine)"
+exec shared/mise-tasks/requirements/trace --root "$root" --model "${model#"$root"/}" "$@"

@@ -1,0 +1,27 @@
+---
+id: "2026-12-03-the-assistant-sends-only-out-of-threshold-measures"
+title: "The AI assistant sends only the measures that are out of threshold"
+type: work-item
+state: future
+owner: founder
+author: author / iso12207-gaps (opus)
+created: "2026-12-03"
+satisfies: none
+satisfies-reason: "The requirement this item serves is written when it is started: the measures of the series are the requirements of cocreiamo/.github that begin with metrics."
+links:
+  - "work/2026-12-03-epic-migration-to-the-operating-model.md"
+  - "work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md"
+  - "metrics/series.csv"
+---
+
+# The AI assistant sends only the measures that are out of threshold
+
+## Description
+
+The AI assistant tells the founder only the measures of the series that are beyond their threshold, never the whole series. Acceptance: a measure with an empty threshold is never sent; one beyond its threshold is sent once for its week.
+
+When: the assistant's bot exists.
+
+## Log
+
+- 2026-12-03, author / iso12207-gaps (opus): opened as `future` on the founder's approval of the series («si ok»), linked from the epic.

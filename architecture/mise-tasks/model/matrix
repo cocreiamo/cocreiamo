@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Print the compliance matrix, a view generated from the requirements of model/compliance"
+set -euo pipefail
+
+root="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
+cd "$root"
+python mise-tasks/model/model_sources.py matrix
