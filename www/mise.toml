@@ -5,17 +5,6 @@
 [settings]
 lockfile = true
 
-[tools]
-node = "26.13.1"
-# Python runs the shared checks; uv installs REUSE.
-python = "3.15.2"
-uv = "0.13.10"
-"pipx:reuse" = "6.3.0"
-gitleaks = "8.30.1"
-zizmor = "1.33.1"
-actionlint = "1.7.12"
-typos = "1.52.2"
-
 [env]
 UV_PYTHON_PREFERENCE = "only-system"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
