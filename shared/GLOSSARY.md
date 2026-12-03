@@ -21,9 +21,16 @@ Decisions: [`control-plane-platform-tenant-subtenant-organization`](https://gith
 - **Tenant**: a brand: a vertical business line of Cocreiamo that runs on the platform (`rogita`, the real-estate vertical; `freelance`, the founder's freelance work). The platform knows that a tenant exists and which Anima instances it has (zero, one or N). Declared in git; a brand name is public.
 - **Tenant zero**: the tenant `cocreiamo`: Cocreiamo as a brand, holding its own things (website, status pages, later its own Anima instances); the first customer of the platform.
 - **Subtenant**: a customer of a brand. The platform knows nothing about subtenants: how a brand isolates them (a database per customer, a schema, a column, a project per customer) is the brand's choice, an adapter of the brand. A subtenant is never public, for any brand: a codename only, the real name encrypted.
-- **Anima**: the brand and the widened engine every vertical is launched on and standardised by. Each tenant runs one Anima instance, or N.
-- **Anima instance**: one running installation of Anima, always as one container image on any machine.
-- **App**: one database inside an Anima instance.
+- **Anima**: the brand and the widened engine every vertical is launched on and standardised by. Each tenant runs zero, one or N Anima instances.
+- **Anima instance**: one run of the Anima image with its data (decision 73 of 2026-12-04, founder «tutta la proposta ok»); a tenant has zero, one or N instances, and an instance has exactly one PostgreSQL server. "Instance" without a qualifier means an agent instance (see above); only Anima has instances in this sense.
+- **PostgreSQL server**: the database server inside an Anima instance; never "PostgreSQL instance" and never "cluster". Exactly one per instance.
+- **Database**: a database in the PostgreSQL server; a server has N databases.
+- **Context**: a schema in a database, a bounded context; a database has N contexts.
+- **Aggregate** (provisional): a table; to be designed with the requirements.
+- **Entity** (provisional): a table prefixed by its aggregate; to be designed with the requirements.
+- **App**: what the user uses: an Angular application for one audience, composing N contexts. It is not a database (the earlier entry "one database inside an Anima instance" is replaced).
+- **API gateway**: the single entry of an Anima instance; it routes each call to the API of a context and applies identity and limits (decision 74 of 2026-12-04, founder «Tieni conto che il system of record è API first»). The system of record is API first: every context is exposed and used only through its API; an App calls contexts, across databases, through the gateway and never reads a database directly.
+- **Composition layer** (optional): a layer of an App that joins the data of several contexts, only where needed; an App may call several contexts through the gateway without one.
 - **Product**: what the organization builds and ships, one repository each (`anima`, `rogita`); a product has its features, epics and roadmap in its own repository.
 - **Adopter**: who runs an installation of a product of the organization outside it.
 - **Actor** and **factory agent**: two planes, two names. An **actor** is something that acts inside a vertical (a user, a service, a process of an App). A **factory agent** is an agent of the organization that builds and runs the verticals (author, reviewer). "Agent" alone, in this repository, means the factory agent.
