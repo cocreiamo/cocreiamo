@@ -172,7 +172,7 @@ def workflow_texts():
 
 
 def container():
-    return json.loads((ROOT / ".devcontainer" / "devcontainer.json").read_text())
+    return json.loads((ROOT.parent / ".devcontainer" / "devcontainer.json").read_text())
 
 
 def test_every_dependency_pinned():
