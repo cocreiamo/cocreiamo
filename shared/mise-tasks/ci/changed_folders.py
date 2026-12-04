@@ -14,6 +14,7 @@ import subprocess
 import sys
 
 FOLDERS = (
+    "anima",
     "architecture",
     "infrastructure",
     "shared",

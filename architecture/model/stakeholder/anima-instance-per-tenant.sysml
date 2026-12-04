@@ -3,10 +3,9 @@ package AnimaInstancePerTenant {
     private import Structure::*;
 
     requirement animaInstancePerTenant {
-        doc /* The platform shall give each tenant one Anima database instance,
-             * and each App of the tenant shall be one database inside that
-             * instance. */
-        @Source { kind = SourceKind::decision; decision = "2026-12-03-the-four-levels-anima-is-the-instance-an-app-is-a-database"; }
+        doc /* The platform shall give each tenant its Anima instances, and
+             * each Anima instance shall have exactly one PostgreSQL server. */
+        @Source { kind = SourceKind::decision; decision = "2026-12-04-anima-vocabulary-and-openness"; }
         subject organization : Organization;
     }
 

@@ -7,6 +7,7 @@ The public monorepo of the cocreiamo organization: the platform as code, the arc
 | Folder                  | Holds                                                                                                                |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `shared/`               | What every folder obeys and uses: glossary, principles, requirements, standards, skills, agents, roles, hooks, tasks |
+| `anima/`                | The product: its requirements, written before any code, and the skeleton of core, ee and config                      |
 | `architecture/`         | What is read to decide and to remember: strategy, capabilities, products, decisions, compliance, learnings           |
 | `infrastructure/`       | The platform as code: Google Cloud, GitHub and Cloudflare (OpenTofu and Terragrunt)                                  |
 | `services/build-cache/` | The Worker that hands out one-hour credentials to write the build cache                                              |
@@ -25,4 +26,4 @@ The public monorepo of the cocreiamo organization: the platform as code, the arc
 
 ## Licences
 
-AGPL-3.0-only by default, as `REUSE.toml` says. `releases/` is Apache-2.0 and the words and images of `www/` are all rights reserved; each is stated in the REUSE.toml of its folder. The texts are in `LICENSES/`.
+AGPL-3.0-only by default, as `REUSE.toml` says. `anima/` is AGPL-3.0-or-later (its `ee/` will carry its own licence), `releases/` is Apache-2.0 and the words and images of `www/` are all rights reserved; each is stated in the REUSE.toml of its folder. The texts are in `LICENSES/`.
