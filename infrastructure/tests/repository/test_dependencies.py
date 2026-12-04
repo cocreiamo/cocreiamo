@@ -20,8 +20,17 @@ def undeclared(text):
 
 
 def test_a_unit_that_reads_another_units_file_declares_a_dependency():
-    units = sorted(p for p in ROOT.glob("*/terragrunt.hcl"))
-    assert len(units) >= 5
+    """Cells and platform units: a cell reads the contract and declares none (ADR-0022)."""
+    units = sorted(
+        p
+        for pattern in (
+            "*/terragrunt.hcl",
+            "cells/*/terragrunt.hcl",
+            "cells/clients/*/terragrunt.hcl",
+        )
+        for p in ROOT.glob(pattern)
+    )
+    assert len(units) >= 10
     faults = {
         str(p.parent.name): undeclared(p.read_text())
         for p in units

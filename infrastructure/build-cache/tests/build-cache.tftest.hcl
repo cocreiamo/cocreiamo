@@ -18,7 +18,7 @@ mock_provider "cloudflare" {
 mock_provider "github" {}
 
 variables {
-  account_id           = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  contract_file        = "../modules/platform-contract/tests/filled.json"
   hostname             = "cache.example.org"
   credentials_hostname = "cache-credentials.example.org"
   zones = {

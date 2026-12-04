@@ -25,7 +25,7 @@ The table of clause, applicability and requirement is generated from the model, 
 
 ## Rules
 
-1. One standard at a time. The order is ISO/IEC/IEEE 12207:2026, then ISO/IEC/IEEE 29148, then ISO/IEC 42001; the next profile starts when the previous one is done.
+1. One standard at a time. The order is ISO/IEC/IEEE 12207:2026, then ISO/IEC/IEEE 29148, then ISO/IEC 42001; the next profile starts when the previous one is done. OWASP DSOMM is the exception: it runs in parallel as the security profile, on the founder's instruction of 2026-12-04 ([decision](../decisions/2026-12-04-owasp-dsomm-is-a-compliance-profile-run-in-parallel.md)). Its source is the activity, named by dimension, sub-dimension, level and id, and its licence (GPL-3.0) forbids copying any text of it.
 2. A profile is written by the founder with the copilot (the founder owns architecture).
 3. Clause numbers only, never text; a title of a clause is not copied either.
 4. The profile does not change a rule. A rule that a gap needs is a work item for the platform.
@@ -39,8 +39,9 @@ The requirements that the organization already meets without having written them
 
 ## Profiles
 
-| Standard                | Profile                            | Work item                                                                                            |
-| ----------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| ISO/IEC/IEEE 12207:2026 | written, to be read by the founder | [`2026-12-03-compliance-profile-12207-2026`](../../work/2026-12-03-compliance-profile-12207-2026.md) |
-| ISO/IEC/IEEE 29148      | not yet                            | after 12207:2026                                                                                     |
-| ISO/IEC 42001           | not yet                            | after 29148                                                                                          |
+| Standard                | Profile                                                                                                                          | Work item                                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| ISO/IEC/IEEE 12207:2026 | confirmed by the founder on 2026-12-04 (decision `2026-12-04-the-12207-profile-is-confirmed-and-freelance-supply-is-consulting`) | [`2026-12-03-compliance-profile-12207-2026`](../../work/2026-12-03-compliance-profile-12207-2026.md)               |
+| ISO/IEC/IEEE 29148      | not yet                                                                                                                          | after 12207:2026                                                                                                   |
+| ISO/IEC 42001           | not yet                                                                                                                          | after 29148                                                                                                        |
+| OWASP DSOMM 5.1.0       | levels 1 and 2 written, to be read by the founder (security profile, in parallel)                                                | [`2026-12-04-compliance-profile-owasp-dsomm-5-1-0`](../../work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md) |

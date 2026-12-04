@@ -129,7 +129,8 @@ def test_an_integration_anomaly_names_its_interface_detects_violation():
 
 
 def test_work_index_equals_generator_output():
-    # The one backlog of the monorepo is work/ at its root.
+    # The one backlog of the monorepo is work/ at its root: every record is well formed and
+    # no index is committed.
     result = run_task("index", "--check", "--root", str(ROOT.parent))
     assert result.returncode == 0, result.stdout + result.stderr
 
@@ -137,13 +138,17 @@ def test_work_index_equals_generator_output():
 def test_work_index_equals_generator_output_detects_violation():
     records = [
         (STEM, GOOD),
-        ("2026-12-02-b", GOOD.replace("open", "done").replace("A title", "B")),
+        (
+            "2026-12-02-b",
+            GOOD.replace("open", "done")
+            .replace("A title", "B")
+            .replace("2026-12-03", "2026-12-02"),
+        ),
     ]
     expected = wt.index_text(records)
-    assert wt.index_faults(expected, expected) == []
-    assert wt.index_faults(None, expected)
-    assert wt.index_faults(expected + "- edited by hand\n", expected)
-    assert wt.index_faults(expected, wt.index_text(records[:1]))
+    assert wt.index_faults(records, tracked=False) == []
+    assert wt.index_faults(records, tracked=True)
+    assert wt.index_faults([(STEM, GOOD.replace("open", "nonsense"))], tracked=False)
     assert expected.index("## Open") < expected.index("## Done")
     assert "[A title](2026-12-03-a-title.md)" in expected
 

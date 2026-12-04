@@ -198,7 +198,7 @@ def test_agent_jobs_read_kill_switch_detects_violation():
 def task_faults(mise, task, workflow, pins):
     """The check task, the task of the workflows, the reusable workflow and the pins of the tools."""
     faults = []
-    if "mise run workflows:check" not in mise["tasks"]["root:check"]["run"]:
+    if "workflows:check" not in mise["tasks"]["root:check"].get("depends", []):
         faults.append("the root check task does not run workflows:check")
     for command in ("actionlint", "zizmor", "workflow_guards.py"):
         if command not in task:
@@ -228,7 +228,7 @@ def test_workflows_checked_as_one():
 
 def test_workflows_checked_as_one_detects_violation():
     mise = {
-        "tasks": {"root:check": {"run": ["mise run workflows:check"]}},
+        "tasks": {"root:check": {"depends": ["workflows:check"]}},
         "tools": {"actionlint": "1.7.12", "zizmor": "1.33.1"},
     }
     task = "actionlint\nzizmor\nworkflow_guards.py"
@@ -236,7 +236,7 @@ def test_workflows_checked_as_one_detects_violation():
     pins = "[[tools.actionlint]]\n[[tools.zizmor]]\n"
     assert task_faults(mise, task, workflow, pins) == []
     assert task_faults(
-        {**mise, "tasks": {"root:check": {"run": []}}}, task, workflow, pins
+        {**mise, "tasks": {"root:check": {"depends": []}}}, task, workflow, pins
     )
     assert task_faults(mise, "actionlint\nzizmor", workflow, pins)
     assert task_faults(mise, task, "", pins)

@@ -741,7 +741,7 @@ def run_drift_report(tmp_path, open_pr):
         ("gh", STAND_IN),
         (
             "mise",
-            '#!/usr/bin/env bash\necho "mise $*" >> "$CALLS"\necho index > work/INDEX.md\n',
+            '#!/usr/bin/env bash\necho "mise $*" >> "$CALLS"\n',
         ),
     ):
         path = bin_directory / name
@@ -793,7 +793,7 @@ def test_drift_reported_in_one_pull_request(tmp_path):
     assert done.returncode == 0, done.stderr
     assert not drift_calls_faults(calls, already_open=False)
     assert any("git/refs" in c and "refs/heads/drift/" in c for c in calls)
-    assert any("-X PUT" in c and "contents/work/INDEX.md" in c for c in calls)
+    assert not any("work/INDEX.md" in c for c in calls)
     record = next(tree.glob("work/*-drift-the-resources-differ-from-the-code.md"))
     text = record.read_text()
     assert "type: problem-report" in text

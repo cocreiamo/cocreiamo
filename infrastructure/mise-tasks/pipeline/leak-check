@@ -27,6 +27,9 @@ PUBLIC = (
     r"source-control/inputs\.enc\.yaml: apps",
     r"monitoring/inputs\.enc\.yaml: channel",
     r"secrets/plan\.enc\.yaml: GITHUB_APP_(ID|INSTALLATION_ID)",
+    # The company site publishes from the public monorepo, whose name is in
+    # every log of this repository; a client's site never publishes from here.
+    r"cells/mellow-river/inputs\.enc\.yaml: sites\.mellow-river-www\.repository",
 )
 # Shorter values are words of the platform (a record type, a status), found
 # in any log by chance.

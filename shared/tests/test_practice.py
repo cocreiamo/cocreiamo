@@ -519,12 +519,19 @@ def test_every_shell_script_is_linted_detects_violation():
 # ---- everyScriptStartsTheInterpreterIsolated ---------------------------------------
 
 INTERPRETER = re.compile(r"(?<![\w./-])(python3?)((?:\s+-[A-Za-z]+)*)(?=\s|$)")
+# A value of a mapping that names a language (`language: python`), which starts no interpreter.
+LANGUAGE_VALUE = re.compile(r"\s*(?:-\s+)?(?!run\b)[\w-]+:\s+python3?\s*")
 
 
 def isolation_faults(name, text):
     faults = []
     for n, line in enumerate(text.splitlines(), 1):
-        if commented(line) or "mise.toml" in name and "python =" in line:
+        if (
+            commented(line)
+            or "mise.toml" in name
+            and "python =" in line
+            or LANGUAGE_VALUE.fullmatch(line)
+        ):
             continue
         for match in INTERPRETER.finditer(line):
             if "I" not in match[2]:
@@ -552,6 +559,9 @@ def test_every_script_starts_the_interpreter_isolated_detects_violation():
     assert isolation_faults("a.yml", "run: python3 -B x.py")
     assert isolation_faults("a.yml", 'run: x="$(python3 -c "print(1)")"')
     assert isolation_faults("a.yml", "# python3 x.py") == []
+    assert isolation_faults("a.yml", "          language: python") == []
+    assert isolation_faults("a.yml", "      - run: python") != []
+    assert isolation_faults("a.yml", "          language: python x.py")
 
 
 # ---- aScriptOfABareRunnerUsesOnlyTheStandardLibrary --------------------------------
