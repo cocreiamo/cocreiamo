@@ -1,0 +1,11 @@
+# The boundaries of this component, in the Backstage descriptor format
+# (architecture/runbooks/declaring-and-testing-boundaries.md).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: releases
+  description: The release of images by digest; it provides and consumes no interface of another component.
+spec:
+  type: service
+  lifecycle: production
+  owner: platform

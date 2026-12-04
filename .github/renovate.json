@@ -12,6 +12,31 @@
             "matchManagers": ["terraform"],
             "matchDepTypes": ["required_version"],
             "enabled": false
+        },
+        {
+            "description": "Step two of the updates: a patch or a digest update of a tool, an action or an image merges by itself, through the merge queue of the main rule (platformAutomerge enables the platform's auto-merge, which waits for the required check and the queue), three days after the release. A minor, a major and what is a one-way door stay with a person (below).",
+            "matchManagers": [
+                "mise",
+                "github-actions",
+                "dockerfile",
+                "docker-compose",
+                "custom.regex"
+            ],
+            "matchUpdateTypes": ["patch", "digest", "pin", "pinDigest"],
+            "minimumReleaseAge": "3 days",
+            "automerge": true,
+            "automergeType": "pr",
+            "platformAutomerge": true
+        },
+        {
+            "description": "Whatever publishes or applies is a one-way door (standards/one-way-doors.toml): a person merges its update, whatever the type.",
+            "matchPackageNames": [
+                "softprops/action-gh-release",
+                "docker/build-push-action",
+                "googleapis/release-please-action",
+                "release-please"
+            ],
+            "automerge": false
         }
     ],
     "ignorePaths": [

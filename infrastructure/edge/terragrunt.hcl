@@ -6,6 +6,16 @@ include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
+# This unit reads the zones, and the account, that the unit of the DNS
+# describes (from its inputs file): the edge is written, so the graph orders
+# the DNS first. `skip_outputs` keeps the values read as they are today; a
+# change to read them from the outputs of the DNS unit needs a real plan
+# (`architecture/runbooks/declaring-and-testing-boundaries.md`).
+dependency "dns" {
+  config_path  = "../dns"
+  skip_outputs = true
+}
+
 locals {
   # The zones are described once, in the unit of the DNS; here only their
   # identifiers are read. None is public (ADR-0008).

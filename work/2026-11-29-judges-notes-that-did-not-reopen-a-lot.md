@@ -3,11 +3,11 @@ id: "2026-11-29-judges-notes-that-did-not-reopen-a-lot"
 scope: shared
 title: "Judges' notes that did not reopen a lot"
 type: discussion
-state: open
+state: done
 owner: platform
 author: coordinator-export (sonnet) from .github
 created: "2026-11-29"
-closed: null
+closed: "2026-12-04"
 origin: GitHub issue cocreiamo/.github#23
 labels: []
 ---
@@ -56,3 +56,7 @@ Notes of the judge on pull request 26 (head 46bc1bf), left open by decision.
 6. Order between the table of lots (`governing-parallel-work` rule 10) and "tasks moved" is not stated.
 7. Whether a product session's coordinator loads the role file and so the new skill is unverified; the role has 3 bytes left.
 8. "A first whole run usually finds defects" rests on one night; the rules assume a repository has a backlog and this repository has none.
+
+## Log
+
+- 2026-12-04T12:00Z done by copilot / branch-governance (sonnet) from cocreiamo: applied: rule 13 of running-a-lot qualifies "one push, one heavy run" and "green" for a base with a merge queue; rule 14 of designing says that reversibility decides between rules 4 and 14; protecting-heavy-runs is pointed to from running-a-lot. The notes about skills that no longer exist (limiting-judge-passes, handling-judge-notes, governing-parallel-work) and about the sources of rules rewritten since are obsolete; the learnings status note is a matter of the learnings register.

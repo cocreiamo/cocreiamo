@@ -6,7 +6,7 @@ load("//shared/bazel:node.bzl", "vitest_suite")
 
 npm_link_all_packages(name = "node_modules")
 
-vitest_suite(vitest.vitest_test)
+vitest_suite(vitest.vitest_test, data = ["//services:bindings", "//services/sites:contracts"])
 
 component(deps = ["//shared"])
 

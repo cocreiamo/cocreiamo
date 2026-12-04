@@ -8,7 +8,7 @@
 #                    glob:<path pattern>[#task]   files (a trailing / means directories);
 #                    grep:<path pattern>#<regex>  the groups of the regex in each file;
 #                    workflow:names | workflow:jobs;
-#                    git:branches | git:subjects | gh:...   live, only with --live.
+#                    git:branches | git:tags | git:subjects | gh:...   live, only with --live.
 #   grammar          the pattern as named parts, for a person.
 #   pattern          the regular expression derived from the grammar, whole name.
 #   legacy_pattern   optional, with legacy_end and legacy_max: a form that is not accepted anew.
@@ -50,6 +50,17 @@ owner = "platform"
 scope = "organization"
 check = "static"
 
+[branch-claim]
+discover = "git:branches"
+grammar = "work/<file stem of the work record it claims>"
+pattern = '^work/[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$'
+example = "work/2026-12-04-turn-on-private-vulnerability-reporting"
+counter_example = "work/turn-on-reporting"
+max_length = 100
+owner = "platform"
+scope = "organization"
+check = "live"
+
 [branch-release]
 discover = "git:branches"
 grammar = "release-please--branches--<branch> (imposed by the release tool), or backport/<major>.<minor>"
@@ -85,21 +96,10 @@ check = "live"
 
 [branch-trunk]
 discover = "git:branches"
-grammar = "main, or main-green (the newest commit that passed every suite)"
-pattern = '^(main|main-green)$'
-example = "main-green"
-counter_example = "master"
-max_length = 16
-owner = "platform"
-scope = "organization"
-check = "live"
-
-[branch-wave]
-discover = "git:branches"
-grammar = "<integration branch>/w<wave number>-<slug>"
-pattern = '^[a-z]+(-[a-z]+)*/w[0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
-example = "kickoff-restructure/w1-duration"
-counter_example = "kr/r0-foundations"
+grammar = "main, or green/<component path> (the newest commit of main that passed the tests of that component and of those it depends on)"
+pattern = '^(main|green/[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)*)$'
+example = "green/services/status"
+counter_example = "main-green"
 max_length = 60
 owner = "platform"
 scope = "organization"
@@ -335,6 +335,17 @@ pattern = '^(build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)(\([a-
 example = "feat(ci): add the naming check"
 counter_example = "Add the naming check"
 max_length = 100
+owner = "platform"
+scope = "organization"
+check = "live"
+
+[release-tag]
+discover = "git:tags"
+grammar = "<component>-v<major>.<minor>.<patch>: the baseline of a release of a component (ISO 10007), as the release tool writes it"
+pattern = '^[a-z0-9]+(-[a-z0-9]+)*-v[0-9]+\.[0-9]+\.[0-9]+$'
+example = "build-cache-v1.2.3"
+counter_example = "services/status/v1.2.0"
+max_length = 60
 owner = "platform"
 scope = "organization"
 check = "live"
