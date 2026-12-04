@@ -46,14 +46,14 @@ data "cloudflare_account_api_token_permission_groups_list" "pipeline" {
   for_each = local.pipeline_permission_names
 
   account_id = var.cloudflare_account_id
-  name       = urlencode(each.value)
+  name       = each.value
 }
 
 resource "cloudflare_account_token" "pipeline" {
   for_each = local.pipeline_permissions
 
   account_id = var.cloudflare_account_id
-  name       = each.key == "plan" ? "the pipeline reads the edge platform" : "the pipeline changes the edge platform"
+  name       = each.key == "plan" ? "infrastructure-plan" : "infrastructure-tofu"
 
   policies = local.pipeline_policies[each.key]
 

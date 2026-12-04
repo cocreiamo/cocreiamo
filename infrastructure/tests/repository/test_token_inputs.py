@@ -11,8 +11,8 @@ import secrets
 import pytest
 from test_pipeline_tasks import ROOT, Tree
 
-PLAN_NAME = "the pipeline reads the edge platform"
-APPLY_NAME = "the pipeline changes the edge platform"
+PLAN_NAME = "infrastructure-plan"
+APPLY_NAME = "infrastructure-tofu"
 
 
 def hex32():

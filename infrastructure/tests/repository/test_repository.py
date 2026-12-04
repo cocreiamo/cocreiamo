@@ -879,7 +879,7 @@ def issue_texts():
 
 
 def test_the_repository_keeps_no_issues():
-    settings = declared_merge_settings()["infrastructure"]
+    settings = declared_merge_settings()["cocreiamo"]
     renovate = json.loads(
         (ROOT.parent / ".github" / "renovate-global.json").read_text()
     )
@@ -887,7 +887,7 @@ def test_the_repository_keeps_no_issues():
 
 
 def test_the_repository_keeps_no_issues_detects_violation():
-    settings = declared_merge_settings()["infrastructure"]
+    settings = declared_merge_settings()["cocreiamo"]
     renovate = json.loads(
         (ROOT.parent / ".github" / "renovate-global.json").read_text()
     )

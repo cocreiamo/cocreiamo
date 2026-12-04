@@ -46,7 +46,7 @@ if [ "$(jq '(.result_info.total_count // 0) > (.result | length)' <<<"$list")" =
     exit 1
 fi
 
-declare -A name=([plan]="the pipeline reads the edge platform" [apply]="the pipeline changes the edge platform")
+declare -A name=([plan]="infrastructure-plan" [apply]="infrastructure-tofu")
 ids='{}' other='{}' held='{}'
 for role in plan apply; do
     found="$(jq -c --arg name "${name[$role]}" '[.result[] | select(.name == $name) | .id]' <<<"$list")"
