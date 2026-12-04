@@ -1,0 +1,21 @@
+/* OWASP DSOMM 5.1.0 (data release v5.1.0), Information Gathering / Monitoring / level 1, activity f08a3219-6941-43ec-8762-4aff739f4664, in the organization's words.
+ *
+ * Evidence: infrastructure: spending-reported, hosted-jobs-within-budget; shared: cost-and-status-alerts-become-work-records
+ * Gap: None.
+ */
+package DsommBudgetMetricsExistForCriticalResources {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement budgetMetricsExistForCriticalResources {
+        doc /* The organization shall watch the budget of each critical resource and raise an alert when its threshold is reached. */
+        @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "f08a3219-6941-43ec-8762-4aff739f4664"; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Same evidence as the cost activity: the thresholds are set and crossing one opens a record."; }
+        subject organization : Organization;
+    }
+
+    verification def validateBudgetMetricsExistForCriticalResources {
+        subject organization : Organization;
+        objective { verify budgetMetricsExistForCriticalResources; }
+    }
+}
