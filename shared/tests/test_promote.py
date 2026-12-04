@@ -5,8 +5,8 @@ red check must leave the ref untouched, which shows as no call to `gh api`.
 """
 
 import pytest
-from sysml_model import ROOT
 from standins import StandIns
+from sysml_model import ROOT
 
 PROMOTE = ROOT / "mise-tasks" / "components" / "promote"
 SHA = "0123456789abcdef0123456789abcdef01234567"

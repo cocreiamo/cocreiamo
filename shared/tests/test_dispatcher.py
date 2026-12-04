@@ -273,10 +273,12 @@ def test_two_dispatchers_never_run_together(tmp_path):
             [
                 sys.executable,
                 "-c",
-                "import fcntl,sys\n"
-                f"h=open({str(tmp_path / 'lock')!r},'w')\n"
-                "try:\n fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)\n"
-                "except BlockingIOError:\n sys.exit(7)\n",
+                (
+                    "import fcntl,sys\n"
+                    f"h=open({str(tmp_path / 'lock')!r},'w')\n"
+                    "try:\n fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)\n"
+                    "except BlockingIOError:\n sys.exit(7)\n"
+                ),
             ],
             check=False,
         )

@@ -685,7 +685,9 @@ def encoding_faults(name, data):
         faults.append(f"{name}: a carriage return")
     if text and not text.endswith("\n"):
         faults.append(f"{name}: no final newline")
-    if not name.endswith(".md") and re.search(r"(?m)[ \t]+$", text):
+    # A licence text is kept exactly as its steward publishes it.
+    verbatim = name.endswith(".md") or name.startswith("LICENSES/")
+    if not verbatim and re.search(r"(?m)[ \t]+$", text):
         faults.append(f"{name}: trailing whitespace")
     return faults
 

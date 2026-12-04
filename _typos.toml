@@ -3,7 +3,12 @@
 # decisions/ and the lines of the founder's profile marked [words] are not spell-checked as English.
 # A quotation between guillemets, whole and on one line, is not either; outside them text is checked.
 [default]
-extend-ignore-re = ["(?m)^words: .*$", "(?m)^- .*\\[words\\]$", "«[^»\\n]*»"]
+extend-ignore-re = [
+  "alls-green",
+  "(?m)^words: .*$",
+  "(?m)^- .*\\[words\\]$",
+  "«[^»\\n]*»",
+]
 
 [files]
 extend-exclude = [

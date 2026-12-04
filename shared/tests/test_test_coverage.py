@@ -43,7 +43,7 @@ def uncovered(root):
     for path in find_test_files(root):
         package = package_of(path, root)
         build = (package / "BUILD.bazel").read_text() if package else ""
-        if not re.search(r'"%s"' % re.escape(path.name), build):
+        if not re.search(f'"{re.escape(path.name)}"', build):
             missing.append(str(path.relative_to(root)))
     return missing
 

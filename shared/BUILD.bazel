@@ -25,6 +25,7 @@ pytest_suite(
         "test_workflows.py",
     ],
     sandboxed_off = {
+        "test_practice.py": "reads the tracked files of the whole tree",
         "test_test_coverage.py": "reads the whole tree to find the test files",
         "test_records.py": "runs adrs",
         "test_root_tasks.py": "runs mise and pnpm",

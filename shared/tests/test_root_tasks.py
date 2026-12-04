@@ -358,12 +358,20 @@ def test_the_link_check_finds_a_dead_relative_link(tmp_path):
     (tmp_path / "other.md").write_text("x\n")
     command = commands_of("links:check")[0]
     clean = subprocess.run(
-        ["bash", "-c", command], cwd=tmp_path, capture_output=True, text=True
+        ["bash", "-c", command],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
     )
     assert clean.returncode == 0, clean.stdout
     (tmp_path / "ok.md").write_text("[a](missing.md)\n")
     dead = subprocess.run(
-        ["bash", "-c", command], cwd=tmp_path, capture_output=True, text=True
+        ["bash", "-c", command],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=False,
     )
     assert dead.returncode != 0
 

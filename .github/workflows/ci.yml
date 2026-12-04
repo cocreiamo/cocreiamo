@@ -110,7 +110,7 @@ jobs:
       mise-version: 2026.11.16
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
-      timeout-minutes: 10
+      timeout-minutes: 5
 
   # The site of www: built, tested and checked by the workflow of a site. The publication is
   # disabled in the import (no push): the token of the site is in the old repository.
