@@ -18,4 +18,9 @@ package EveryTestFileIsRunByATarget {
         subject tools : Toolchain;
         objective { verify everyTestFileIsRunByATarget; }
     }
+
+    verification def test_every_test_file_is_run_by_a_target_or_by_the_test_task {
+        subject tools : Toolchain;
+        objective { verify everyTestFileIsRunByATarget; }
+    }
 }
