@@ -18,6 +18,8 @@
 - [Delete GitHub issues after export and switch issues off (platform)](2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md): owner platform, priority high
 - [The coordinator session becomes a copilot: briefs are work items in git, not temporary files](2026-12-03-the-coordinator-session-becomes-a-copilot-briefs.md): owner founder/copilot, priority high
 - [\`touches\` binding: judge check and coordinator rule](2026-12-03-touches-binding-judge-check-and-coordinator-rule.md): owner platform, priority high
+- [Shorten the critical path of CI: compute the affected targets once](2026-12-04-ci-critical-path.md): owner platform, priority high
+- [Make the slow tests of shared splittable, and find why one takes 140 s](2026-12-04-hook-tests-and-trace-fixture.md): owner platform, priority high
 - [Protect the main branch of the public monorepo](2026-12-04-protect-the-main-branch-of-the-public-monorepo.md): owner platform, priority high
 - [Release each component from its own green](2026-12-04-release-each-component-from-its-own-green.md): owner platform, priority high
 - [Remove the old repository from the federation](2026-12-04-remove-the-old-repository-from-the-federation.md): owner platform, priority high
@@ -51,6 +53,7 @@
 - [Run the test sheriff on failed runs](2026-12-03-run-the-test-sheriff-on-failed-runs.md): owner platform, priority normal
 - [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
+- [Start Bazel from one environment and release idle servers](2026-12-04-bazel-one-environment.md): owner platform, priority normal
 - [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
 - [Measure and gate test coverage](2026-12-04-measure-and-gate-test-coverage.md): owner platform, priority normal
 - [Move the client tenants to the private monorepo](2026-12-04-move-the-client-tenants-to-the-private-monorepo.md): owner platform, priority normal
@@ -58,10 +61,13 @@
 - [Refresh third-party snapshots with Copybara](2026-12-04-refresh-third-party-snapshots-with-copybara.md): owner platform, priority normal
 - [Releases carry provenance, an SBOM and a signature](2026-12-04-releases-carry-provenance-an-sbom-and-a-signature.md): owner platform, priority normal
 - [Review the factory dispatcher](2026-12-04-review-the-factory-dispatcher.md): owner platform, priority normal
+- [Run the checks of root:check together](2026-12-04-root-check-in-depends.md): owner platform, priority normal
 - [Scan the cloud and environment configuration](2026-12-04-scan-the-cloud-and-environment-configuration.md): owner platform, priority normal
 - [Sign the contributor licence agreement with a workflow](2026-12-04-sign-the-contributor-licence-agreement-with-a-workflow.md): owner platform, priority normal
 - [Triage scanner findings with suppressions and exploit likelihood](2026-12-04-triage-scanner-findings-with-suppressions-and-exploit-likelihood.md): owner platform, priority normal
 - [Turn secret scanning alerts into work records](2026-12-04-turn-secret-scanning-alerts-into-work-records.md): owner platform, priority normal
+- [Stop committing work/INDEX.md; generate it at integration](2026-12-04-work-index-is-not-committed.md): owner platform, priority normal
+- [Write the parallelism requirements the founder chooses](2026-12-04-write-the-parallelism-requirements.md): owner platform, priority normal
 - [Write the security case and the test policy](2026-12-04-write-the-security-case-and-the-test-policy.md): owner platform, priority normal
 - [ISO 12207 gap: analysis records, validation criteria and activation records](2026-12-03-analysis-assumptions-validation-criteria-and-activation.md): owner founder, priority low
 - [anima applies the decisions on the contradictions after the freeze](2026-12-03-anima-applies-the-decisions-on-the-contradictions-after-the-freeze.md): owner platform, priority low
@@ -74,6 +80,7 @@
 - [The private repository rogita has no GitHub merge queue on the Team plan](2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md): owner platform, priority low
 - [Decide on a second reviewer whose approval counts](2026-12-04-decide-on-a-second-reviewer-whose-approval-counts.md): owner platform, priority low
 - [Inventories and a decommissioning process](2026-12-04-inventories-and-a-decommissioning-process.md): owner platform, priority low
+- [Share the provider downloads and plan the Apps and merge settings beside the units](2026-12-04-provider-cache-and-parallel-plan-checks.md): owner platform, priority low
 - [Register the OpenSSF Best Practices badge](2026-12-04-register-the-openssf-best-practices-badge.md): owner platform, priority low
 - [Security metrics and central audit logs](2026-12-04-security-metrics-and-central-audit-logs.md): owner platform, priority low
 
