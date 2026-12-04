@@ -11,5 +11,5 @@
             "extensions": ["hverlin.mise-vscode"]
         }
     },
-    "postCreateCommand": "mise trust && mise install && mise run hooks:install"
+    "postCreateCommand": "mise trust && mise run setup"
 }

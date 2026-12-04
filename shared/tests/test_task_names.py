@@ -30,6 +30,7 @@ VERBS = {
     "lint",
     "plan",
     "post",
+    "prepare",
     "promote",
     "release",
     "report",

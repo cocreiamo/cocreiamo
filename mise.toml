@@ -27,6 +27,9 @@ python = "3.15.2"
 uv = "0.13.10"
 node = "26.13.1"
 "aqua:bazelbuild/bazelisk" = "1.31.0"
+lychee = "0.24.2"
+trivy = "0.77.0"
+"npm:release-please" = "17.11.2"
 java = "temurin-21.0.13+9.0.LTS"
 "pipx:reuse" = "6.3.0"
 "npm:prettier" = "3.10.1"
@@ -54,7 +57,7 @@ SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64ba
 [tasks."root:check"]
 description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file"
 run = [
-  "reuse lint",
+  "mise run licenses:check",
   "mise run workflows:check",
   "mise run secrets:check",
   "mise run generate:check",
@@ -64,14 +67,20 @@ run = [
   "mise run comments:check",
   "mise run adr:check",
   "mise run lint",
-  "prettier --check .",
-  "taplo fmt --check",
-  "typos",
+  "mise run format:check",
 ]
 
 [tasks.format]
-description = "Format every file of the monorepo with the one configuration of the root"
-run = ["prettier --write .", "taplo fmt"]
+description = "Write the corrections of formatting and of fixable lint findings to every file of the monorepo"
+run = ["prettier --write .", "taplo fmt", "ruff format .", "ruff check --fix ."]
+
+[tasks."format:check"]
+description = "Check the formatting and the spelling of every file of the monorepo"
+run = ["prettier --check .", "taplo fmt --check", "typos"]
+
+[tasks."licenses:check"]
+description = "Check that every file states its licence and copyright"
+run = "reuse lint"
 
 [tasks."secrets:check"]
 description = "Scan the whole history of the monorepo for committed secrets"
@@ -82,12 +91,18 @@ description = "Analyse the GitHub Actions workflows of the monorepo (syntax, per
 run = "$SHARED/mise-tasks/workflows/check --root ."
 
 [tasks.generate]
-description = "Write the files Claude Code reads (.claude/) from the skills of shared/ and of every folder"
-run = "$SHARED/mise-tasks/generate/_default --root ."
+description = "Write the generated files: the agent files (.claude/) from the skills, and the Python lock Bazel reads from uv.lock"
+run = [
+  "$SHARED/mise-tasks/generate/_default --root .",
+  "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header -o requirements.lock",
+]
 
 [tasks."generate:check"]
-description = "Fail on any difference between .claude/ and what the generator writes"
-run = "$SHARED/mise-tasks/generate/check --root ."
+description = "Fail on any difference between a generated file and what its generator writes"
+run = [
+  "$SHARED/mise-tasks/generate/check --root .",
+  "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header | diff -u requirements.lock -",
+]
 
 [tasks."ci:changed"]
 description = "Print which folders a change touches (for $GITHUB_OUTPUT)"
@@ -212,3 +227,56 @@ run = [
 [tasks.test]
 description = "Build and test every Bazel target of the monorepo, in the sandbox"
 run = "bazelisk test //..."
+
+[tasks.setup]
+description = "Make a fresh clone ready in one command: the tools, the git hooks, the agent adapters and the Bazel modules"
+run = [
+  "mise install",
+  "mise run hooks:install",
+  "mise run //shared:setup",
+  "bazelisk fetch //...",
+]
+
+[tasks.update]
+description = "Refresh every lock file from its manifest, then the files generated from them"
+run = [
+  "mise lock",
+  "uv lock",
+  "npm install --package-lock-only",
+  "bazelisk mod deps --lockfile_mode=update",
+  "mise run generate",
+]
+
+[tasks.build]
+description = "Build every Bazel target of the monorepo"
+run = "bazelisk build //..."
+
+[tasks.clean]
+description = "Remove the outputs of Bazel and the caches of the tools, never a tracked file"
+run = [
+  "bazelisk clean",
+  "find . \\( -path ./third_party -o -name node_modules -o -name .git \\) -prune -o -type d \\( -name .cache -o -name .ruff_cache -o -name .pytest_cache \\) -prune -exec rm -rf {} +",
+]
+
+[tasks."links:check"]
+description = "Check that every link of the documents of the monorepo resolves"
+run = "lychee --no-progress --exclude-path third_party --exclude-path node_modules --exclude-path .cache '**/*.md'"
+
+[tasks."vulnerabilities:scan"]
+description = "Scan the lock files and declared dependencies of the monorepo for known vulnerabilities"
+run = "trivy fs --scanners vuln --skip-dirs third_party --skip-dirs node_modules --exit-code 1 ."
+
+[tasks."release:prepare"]
+description = "Open or update the release pull request of a component, from its green ref"
+usage = 'arg "<component>" help="The folder of the component, for example services/status"'
+run = "release-please release-pr --repo-url=cocreiamo/cocreiamo --token=\"$GH_TOKEN\" --config-file=release-please-config.json --manifest-file=.release-please-manifest.json --target-branch=\"green/${usage_component}\""
+
+[tasks.deploy]
+description = "Start the deploy workflow of a component, which deploys its released digest"
+usage = 'arg "<component>" help="The folder of the component, for example services/status"'
+run = "gh workflow run \"deploy-$(basename \"${usage_component}\").yml\""
+
+[tasks.run]
+description = "Serve a site locally while editing it"
+usage = 'arg "<folder>" help="The folder of the site, for example www"'
+run = "npm run dev --workspace \"${usage_folder}\""

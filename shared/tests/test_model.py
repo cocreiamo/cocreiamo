@@ -317,7 +317,7 @@ CHECKS = {
         "lotCloseCommentWellFormed",
         "findingsCarryTypeLocationAndScenario",
     ],
-    "reuse lint": ["R7"],
+    "mise run licenses:check": ["R7"],
     "mise run workflows:check": [
         "R8",
         "R9",
@@ -329,9 +329,7 @@ CHECKS = {
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
     ],
-    "prettier --check .": ["R10"],
-    "taplo fmt --check": ["R11"],
-    "typos": ["R12"],
+    "mise run format:check": ["R10", "R11", "R12"],
     f"shellcheck {SCRIPTS}": ["R13"],
 }
 
