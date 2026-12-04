@@ -128,7 +128,9 @@ def test_an_agent_starts_only_under_its_limits_memory_limit():
     assert command[:4] == ["systemd-run", "--user", "--scope", "--quiet"]
     assert f"MemoryMax={limit}M" in command
     after = command[command.index("env") :]
-    assert after[:2] == ["env", "-i"], "the agent's environment is exactly the one built"
+    assert after[:2] == ["env", "-i"], (
+        "the agent's environment is exactly the one built"
+    )
     assert after[2:4] == ["HOME=/h", "PATH=/p"]
     assert after[4:] == POLICY["runtime"][POLICY["local"]["runtime"]]["command"]
 
@@ -165,7 +167,10 @@ def test_only_a_failed_open_agent_pull_request_is_an_event_identifier():
 
 
 def test_only_a_failed_open_agent_pull_request_is_an_event_unit_name():
-    assert d.unit_name("checks-failed:7:abc/../x") == "factory-agent-checks-failed-7-abc-..-x"
+    assert (
+        d.unit_name("checks-failed:7:abc/../x")
+        == "factory-agent-checks-failed-7-abc-..-x"
+    )
 
 
 # ---- the kill switch, the ledger, the limits ------------------------------------------------
@@ -217,9 +222,13 @@ def test_an_agent_is_given_no_credential_launched_agent(on):
     environment = {**SECRET_ENVIRONMENT, "PATH": "/usr/bin", "LANG": "C"}
     _, launcher = tick(on, {"prs": FAILED_PR}, environ=environment)
     (call,) = launcher.calls
-    agent = dict(a.split("=", 1) for a in call["command"] if "=" in a and a[0].isupper())
+    agent = dict(
+        a.split("=", 1) for a in call["command"] if "=" in a and a[0].isupper()
+    )
     assert d.env_faults(agent) == []
-    assert "GH_TOKEN" not in call["command"] and "GH_TOKEN" not in " ".join(call["command"])
+    assert "GH_TOKEN" not in call["command"] and "GH_TOKEN" not in " ".join(
+        call["command"]
+    )
     assert "GH_TOKEN" not in call["env"] and "SSH_AUTH_SOCK" not in call["env"]
     assert "x" not in call["prompt"].split(), "the prompt carries identifiers only"
 
@@ -227,7 +236,8 @@ def test_an_agent_is_given_no_credential_launched_agent(on):
 def test_an_agent_starts_only_under_its_limits_concurrency(on):
     limit = POLICY["local"]["concurrency"]
     events = [
-        {"id": f"e{n}", "kind": "agent-ready", "subject": f"pr-{n}"} for n in range(limit + 3)
+        {"id": f"e{n}", "kind": "agent-ready", "subject": f"pr-{n}"}
+        for n in range(limit + 3)
     ]
     started, _ = tick(on, {"events": events})
     assert len(started) == limit

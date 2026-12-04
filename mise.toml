@@ -27,6 +27,7 @@ lockfile = true
 python = "3.15.2"
 uv = "0.13.10"
 node = "26.13.1"
+pnpm = "12.26.0"
 "aqua:bazelbuild/bazelisk" = "1.31.0"
 lychee = "0.24.2"
 trivy = "0.77.0"
@@ -258,6 +259,7 @@ run = [
   "mise lock",
   "uv lock",
   "npm install --package-lock-only",
+  "pnpm import",
   "bazelisk mod deps --lockfile_mode=update",
   "mise run generate",
 ]

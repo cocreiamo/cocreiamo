@@ -88,16 +88,23 @@ class MatrixTest(unittest.TestCase):
 
     def test_the_matrix_has_one_table_per_standard_and_one_row_per_clause(self):
         text = ms.matrix_text(self.CLAUSES, self.APPLICABILITIES, {"a": {}})
-        self.assertEqual([l for l in text.splitlines() if l.startswith("## ")], ["## GDPR", "## ISO 27001"])
+        self.assertEqual(
+            [l for l in text.splitlines() if l.startswith("## ")],
+            ["## GDPR", "## ISO 27001"],
+        )
         self.assertIn("| A.5.1 | applies | a | yes |", text)
         self.assertIn("| A.5.2 | applies | b |  |", text)
-        self.assertLess(text.index("A.5.1"), text.index("A.5.2"), "rows are in clause order")
+        self.assertLess(
+            text.index("A.5.1"), text.index("A.5.2"), "rows are in clause order"
+        )
 
     def test_a_requirement_that_is_not_a_clause_is_not_in_the_matrix(self):
         text = ms.matrix_text(self.CLAUSES, self.APPLICABILITIES, {})
         self.assertNotIn("| d |", text)
 
-    def test_the_matrix_is_the_same_whatever_order_the_model_lists_requirements_in(self):
+    def test_the_matrix_is_the_same_whatever_order_the_model_lists_requirements_in(
+        self,
+    ):
         reordered = dict(reversed(list(self.CLAUSES.items())))
         self.assertEqual(
             ms.matrix_text(self.CLAUSES, self.APPLICABILITIES, {}),
@@ -114,11 +121,17 @@ class MatrixTest(unittest.TestCase):
         ]
 
     def test_the_matrix_is_a_view_no_file_of_the_repository_holds_it(self):
-        self.assertEqual(self.copies_in(ms.ROOT), [], "the matrix is printed by `model:matrix`, never written by hand")
+        self.assertEqual(
+            self.copies_in(ms.ROOT),
+            [],
+            "the matrix is printed by `model:matrix`, never written by hand",
+        )
 
     def test_the_matrix_is_a_view_detects_a_copy_kept_by_hand(self):
         import tempfile
 
         with tempfile.TemporaryDirectory() as folder:
-            (Path(folder) / "matrix.md").write_text(ms.matrix_text(self.CLAUSES, self.APPLICABILITIES, {}))
+            (Path(folder) / "matrix.md").write_text(
+                ms.matrix_text(self.CLAUSES, self.APPLICABILITIES, {})
+            )
             self.assertEqual(len(self.copies_in(folder)), 1)

@@ -18,7 +18,7 @@ package EveryComponentHasTheDeployWorkflowTheDeployTaskStarts {
         objective { verify everyComponentHasTheDeployWorkflowTheDeployTaskStarts; }
     }
 
-    verification def test_every_component_has_the_deploy_workflow_the_deploy_task_starts_task_starts_the_named_workflow {
+    verification def test_every_component_has_the_deploy_workflow_the_deploy_task_starts_named_by_the_folder {
         subject tools : Toolchain;
         objective { verify everyComponentHasTheDeployWorkflowTheDeployTaskStarts; }
     }

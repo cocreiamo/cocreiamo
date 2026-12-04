@@ -24,7 +24,9 @@ def tools(tmp_path):
   test*) [ ! -f "$FAKE_DIR/red_test" ];;
 esac""",
     )
-    stand.add("mise", 'grep -qxF "$2" "$FAKE_DIR/red_checks" 2>/dev/null && exit 1; exit 0')
+    stand.add(
+        "mise", 'grep -qxF "$2" "$FAKE_DIR/red_checks" 2>/dev/null && exit 1; exit 0'
+    )
     stand.add("git", f"echo {SHA}")
     stand.add(
         "gh",
@@ -39,9 +41,7 @@ esac""",
 
 
 def promote(tools, folder="services/status"):
-    return tools.run(
-        [PROMOTE], usage_folder=folder, GITHUB_REPOSITORY="o/r"
-    )
+    return tools.run([PROMOTE], usage_folder=folder, GITHUB_REPOSITORY="o/r")
 
 
 def writes(tools):
@@ -52,7 +52,9 @@ def test_component_green_advances_only_on_its_own_pass(tools):
     result = promote(tools)
     assert result.returncode == 0, result.stderr
     # Every package the component depends on is tested and checked, the tests as one call.
-    assert tools.calls("bazelisk")[-1] == "test //shared:test_a //services/status:test_b"
+    assert (
+        tools.calls("bazelisk")[-1] == "test //shared:test_a //services/status:test_b"
+    )
     assert [c for c in tools.calls("mise")] == [
         "run //services/status:check",
         "run //shared:check",
@@ -92,7 +94,9 @@ def test_component_green_advances_only_on_its_own_pass_new_ref(tools):
     assert f"sha={SHA}" in call and "ref=refs/heads/green/services/status" in call
 
 
-def test_component_green_advances_only_on_its_own_pass_existing_ref_without_force(tools):
+def test_component_green_advances_only_on_its_own_pass_existing_ref_without_force(
+    tools,
+):
     tools.file("ref_exists")
     result = promote(tools)
     assert result.returncode == 0

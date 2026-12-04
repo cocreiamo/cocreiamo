@@ -33,9 +33,21 @@ def run_task(stand, name, cwd, **env):
 
 def git(directory, *args, check=True):
     return subprocess.run(
-        ["git", "-C", str(directory), "-c", "user.name=t", "-c", "user.email=t@e.test",
-         "-c", "commit.gpgsign=false", *args],
-        check=check, capture_output=True, text=True,
+        [
+            "git",
+            "-C",
+            str(directory),
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@e.test",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        check=check,
+        capture_output=True,
+        text=True,
     )
 
 
@@ -96,9 +108,13 @@ def test_clean_removes_only_the_caches_tracked_file_inside(stand, repo):
 
 def test_tidy_removes_only_branches_whose_remote_is_gone(stand, tmp_path):
     remote = tmp_path / "remote.git"
-    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+    subprocess.run(
+        ["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True
+    )
     clone = tmp_path / "clone"
-    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "clone", "-q", str(remote), str(clone)], check=True, capture_output=True
+    )
     (clone / "f").write_text("x")
     git(clone, "add", "f")
     git(clone, "commit", "-qm", "first")
@@ -117,11 +133,17 @@ def test_tidy_removes_only_branches_whose_remote_is_gone(stand, tmp_path):
     assert not worktree.exists()
 
 
-def test_tidy_removes_only_branches_whose_remote_is_gone_checked_out_branch(stand, tmp_path):
+def test_tidy_removes_only_branches_whose_remote_is_gone_checked_out_branch(
+    stand, tmp_path
+):
     remote = tmp_path / "remote.git"
-    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+    subprocess.run(
+        ["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True
+    )
     clone = tmp_path / "clone"
-    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "clone", "-q", str(remote), str(clone)], check=True, capture_output=True
+    )
     (clone / "f").write_text("x")
     git(clone, "add", "f")
     git(clone, "commit", "-qm", "first")
@@ -149,10 +171,14 @@ def stage(repo, **files):
     git(repo, "add", "-A")
 
 
-def test_the_pre_commit_hook_gives_each_formatter_only_its_files_empty_index(formatters, repo):
+def test_the_pre_commit_hook_gives_each_formatter_only_its_files_empty_index(
+    formatters, repo
+):
     result = run_task(formatters, "pre-commit", repo)
     assert result.returncode == 0
-    assert all(formatters.calls(t) == [] for t in ("prettier", "taplo", "typos", "ruff"))
+    assert all(
+        formatters.calls(t) == [] for t in ("prettier", "taplo", "typos", "ruff")
+    )
 
 
 def test_the_pre_commit_hook_gives_each_formatter_only_its_files(formatters, repo):
@@ -166,7 +192,9 @@ def test_the_pre_commit_hook_gives_each_formatter_only_its_files(formatters, rep
     assert formatters.calls("typos") == ["a.toml b.py c.md"]
 
 
-def test_the_pre_commit_hook_gives_each_formatter_only_its_files_deleted_file(formatters, repo):
+def test_the_pre_commit_hook_gives_each_formatter_only_its_files_deleted_file(
+    formatters, repo
+):
     stage(repo, **{"gone.py": "x = 1\n", "kept.md": "# k\n"})
     git(repo, "commit", "-qm", "first")
     (repo / "gone.py").unlink()
@@ -176,7 +204,9 @@ def test_the_pre_commit_hook_gives_each_formatter_only_its_files_deleted_file(fo
     assert "gone.py" not in " ".join(formatters.calls("prettier"))
 
 
-def test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails(formatters, repo):
+def test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails(
+    formatters, repo
+):
     formatters.add("ruff", "exit 1")
     stage(repo, **{"b.py": "x=1\n"})
     assert run_task(formatters, "pre-commit", repo).returncode != 0
@@ -215,7 +245,7 @@ def test_setup_runs_its_steps_in_order(stand, tmp_path):
 
 
 def test_update_regenerates_the_files_after_the_locks(stand, tmp_path):
-    for tool in ("mise", "uv", "npm", "bazelisk"):
+    for tool in ("mise", "uv", "npm", "pnpm", "bazelisk"):
         stand.add(tool)
     commands = commands_of("update")
     assert commands[-1] == "mise run generate", "the generated files come last"
@@ -223,11 +253,13 @@ def test_update_regenerates_the_files_after_the_locks(stand, tmp_path):
         assert stand.run(["bash", "-c", command], cwd=tmp_path).returncode == 0
     assert stand.calls("bazelisk") == ["mod deps --lockfile_mode=update"]
     assert stand.calls("uv") == ["lock"]
+    assert stand.calls("pnpm") == ["import"], (
+        "the pnpm lock follows the npm lock it is imported from"
+    )
     assert stand.calls("mise") == ["lock", "run generate"]
 
 
 # ---- release:prepare, deploy, run: the components they name -----------------------------------------
-
 
 
 def components():
@@ -241,15 +273,25 @@ def components():
 def test_every_component_has_a_manifest_entry_and_a_build_target():
     folders, manifest = components()
     assert folders
-    assert sorted(folders) == sorted(manifest), "config and manifest name the same folders"
+    assert sorted(folders) == sorted(manifest), (
+        "config and manifest name the same folders"
+    )
     for folder in folders:
         build = (MONOREPO / folder / "BUILD.bazel").read_text()
         assert "component(" in build, f"{folder} has no //{folder}:component to promote"
 
 
-def test_a_release_pull_request_is_made_from_the_green_ref_of_the_component(stand, tmp_path):
+def test_a_release_pull_request_is_made_from_the_green_ref_of_the_component(
+    stand, tmp_path
+):
     stand.add("release-please")
-    result = run_task(stand, "release:prepare", tmp_path, usage_component="services/status", GH_TOKEN="t")
+    result = run_task(
+        stand,
+        "release:prepare",
+        tmp_path,
+        usage_component="services/status",
+        GH_TOKEN="t",
+    )
     assert result.returncode == 0, result.stderr
     (call,) = stand.calls("release-please")
     assert "--target-branch=green/services/status" in call
@@ -275,15 +317,20 @@ def test_every_component_has_the_deploy_workflow_the_deploy_task_starts():
 def test_every_component_has_the_deploy_workflow_the_deploy_task_starts_detects_violation():
     folders, _ = components()
     undeclared = [
-        f for f in folders
-        if not (MONOREPO / ".github" / "workflows" / f"deploy-{os.path.basename(f)}.yml").is_file()
+        f
+        for f in folders
+        if not (
+            MONOREPO / ".github" / "workflows" / f"deploy-{os.path.basename(f)}.yml"
+        ).is_file()
     ]
     assert sorted(undeclared) == sorted(NOT_DEPLOYED_BY_ITS_OWN_WORKFLOW), (
         "a component without a deploy workflow must be declared with the workflow that deploys it"
     )
 
 
-def test_every_component_has_the_deploy_workflow_the_deploy_task_starts_task_starts_the_named_workflow(stand, tmp_path):
+def test_every_component_has_the_deploy_workflow_the_deploy_task_starts_named_by_the_folder(
+    stand, tmp_path
+):
     stand.add("gh")
     result = run_task(stand, "deploy", tmp_path, usage_component="services/status")
     assert result.returncode == 0, result.stderr
@@ -310,10 +357,14 @@ def test_the_link_check_finds_a_dead_relative_link(tmp_path):
     (tmp_path / "ok.md").write_text("[a](other.md)\n")
     (tmp_path / "other.md").write_text("x\n")
     command = commands_of("links:check")[0]
-    clean = subprocess.run(["bash", "-c", command], cwd=tmp_path, capture_output=True, text=True)
+    clean = subprocess.run(
+        ["bash", "-c", command], cwd=tmp_path, capture_output=True, text=True
+    )
     assert clean.returncode == 0, clean.stdout
     (tmp_path / "ok.md").write_text("[a](missing.md)\n")
-    dead = subprocess.run(["bash", "-c", command], cwd=tmp_path, capture_output=True, text=True)
+    dead = subprocess.run(
+        ["bash", "-c", command], cwd=tmp_path, capture_output=True, text=True
+    )
     assert dead.returncode != 0
 
 
@@ -365,7 +416,9 @@ def test_every_adr_of_a_folder_is_well_formed(stand, tmp_path):
     adr_folder(tmp_path, "bad", "garbage\n")
     (tmp_path / "none").mkdir()
     result = run_task(stand, "adr:check", tmp_path, FOLDERS="good bad none")
-    assert result.returncode != 0, "a malformed record in one folder fails the task for all"
+    assert result.returncode != 0, (
+        "a malformed record in one folder fails the task for all"
+    )
     assert "bad" in result.stderr + result.stdout
 
 

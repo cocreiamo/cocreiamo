@@ -183,7 +183,9 @@ def test_the_migrations_are_applied_before_the_code_that_needs_them(tmp_path):
     ]
 
 
-def test_the_migrations_are_applied_before_the_code_that_needs_them_failed_migration_stops_the_deploy(tmp_path):
+def test_the_migrations_are_applied_before_the_code_that_needs_them_failed_migration_stops_the_deploy(
+    tmp_path,
+):
     stand = StandIns(tmp_path)
     stand.add("npx", '[ "$2" != d1 ]')
     result = bash(stand, MIGRATE, tmp_path)
@@ -294,11 +296,15 @@ def cache_key(tmp_path, file_text, variable):
     return output.read_text().strip()
 
 
-def test_every_cache_key_a_workflow_asks_for_is_not_empty_key_is_the_named_line(tmp_path):
+def test_every_cache_key_a_workflow_asks_for_is_not_empty_key_is_the_named_line(
+    tmp_path,
+):
     assert cache_key(tmp_path, 'A = "1"\nB = "2"\n', "B") == "value=2"
 
 
-def test_every_cache_key_a_workflow_asks_for_is_not_empty_empty_when_line_missing(tmp_path):
+def test_every_cache_key_a_workflow_asks_for_is_not_empty_empty_when_line_missing(
+    tmp_path,
+):
     assert cache_key(tmp_path, 'A = "1"\n', "B") == "value="
 
 

@@ -53,7 +53,11 @@ S3Client.prototype.send = async function send(command) {
         const from = input.ContinuationToken ? Number(input.ContinuationToken) : 0;
         const page = keys.slice(from, from + Number(FAKE_S3_PAGE));
         const more = from + page.length < keys.length;
-        return { Contents: page.map((Key) => ({ Key })), IsTruncated: more, NextContinuationToken: more ? String(from + page.length) : undefined };
+        return {
+            Contents: page.map((Key) => ({ Key })),
+            IsTruncated: more,
+            NextContinuationToken: more ? String(from + page.length) : undefined,
+        };
     }
     if (command instanceof DeleteObjectsCommand) {
         const gone = input.Delete.Objects.map((object) => object.Key);
