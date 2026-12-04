@@ -65,8 +65,8 @@ def model_check(*files):
     )
 
 
-def test_R1_model_valid():
-    result = model_check()
+def test_R1_model_valid(model_build):
+    result = model_build
     assert result.returncode == 0, result.stdout + result.stderr
 
 
