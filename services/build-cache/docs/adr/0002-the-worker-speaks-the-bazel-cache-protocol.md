@@ -5,6 +5,9 @@ status: accepted
 date: 2026-12-04
 decision-makers:
   - founder
+links:
+  - target: 1
+    kind: supersedes
 ---
 
 # The Worker speaks the Bazel cache protocol and writes through its binding
