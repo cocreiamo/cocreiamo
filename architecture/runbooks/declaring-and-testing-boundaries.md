@@ -16,13 +16,13 @@ Put a `catalog-info.yaml` in the folder of the component, in the Backstage descr
 
 ## 2. Test the boundary on both sides
 
-| Boundary                                       | Declare it in                                                             | Test it with                                                                                                                             |
-| ---------------------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| An HTTP interface between our own components   | a Pact written by the consumer, kept in the consumer's folder             | the consumer test writes the Pact (`services/sites/tests/contract/`); the provider replays it (`services/status/tests/contract.test.js`) |
-| A Worker's bindings, variables and secrets     | `wrangler.jsonc`, validated by `shared/schemas/worker-config.schema.json` | `tests/bindings.test.js` of the Worker, which calls `bindingTests` of `services/bindings-test.js` in the Workers runtime                 |
-| A value one Terragrunt unit takes from another | a `dependency` block in its `terragrunt.hcl`                              | `infrastructure/tests/repository/test_dependencies.py`; `mise run dag:show` prints the graph                                             |
-| A condition a resource needs of another        | `precondition`, `postcondition` or `check` in the module                  | a `tofu test` with `mock_provider` in the unit's `tests/`                                                                                |
-| A configuration file that is not code          | a schema in `shared/schemas/` and a line of `map.toml`                    | `mise run schemas:check`                                                                                                                 |
+| Boundary                                       | Declare it in                                                             | Test it with                                                                                                                                                                                                               |
+| ---------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| An HTTP interface between our own components   | a Pact written by the consumer, kept in the consumer's folder             | the consumer test writes the Pact (`services/sites/tests/contract/`); the provider verifies it with the official Pact verifier against the Worker served locally (`services/status/tests/contract/provider.node-test.mjs`) |
+| A Worker's bindings, variables and secrets     | `wrangler.jsonc`, validated by `shared/schemas/worker-config.schema.json` | `tests/bindings.test.js` of the Worker, which calls `bindingTests` of `services/bindings-test.js` in the Workers runtime                                                                                                   |
+| A value one Terragrunt unit takes from another | a `dependency` block in its `terragrunt.hcl`                              | `infrastructure/tests/repository/test_dependencies.py`; `mise run dag:show` prints the graph                                                                                                                               |
+| A condition a resource needs of another        | `precondition`, `postcondition` or `check` in the module                  | a `tofu test` with `mock_provider` in the unit's `tests/`                                                                                                                                                                  |
+| A configuration file that is not code          | a schema in `shared/schemas/` and a line of `map.toml`                    | `mise run schemas:check`                                                                                                                                                                                                   |
 
 Rules that apply to every row:
 
@@ -30,6 +30,8 @@ Rules that apply to every row:
 2. A binding is declared in `wrangler.jsonc` and named in the code once; renaming it on one side breaks the test of the other.
 3. A dependency block uses `skip_outputs = true` while the values still come from the encrypted inputs of the other unit; moving to its outputs changes where an applied value comes from, so it needs a real plan that shows no difference.
 4. Never decrypt a `*.enc.yaml` to write a schema or a test; a schema describes the keys, which are in clear.
+
+An interface gets a Pact contract as soon as it has a real consumer of ours (decision of 2026-12-04, `decisions/2026-12-04-an-interface-gets-a-pact-contract-as-soon-as-it-has-a-real-consumer.md`). The token the provider checks is never weakened for the test: the verification makes a key pair, gives the local entry its public part and signs the token the Worker receives.
 
 ## 3. Add the check to the folder's checks
 

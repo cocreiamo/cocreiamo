@@ -7,7 +7,7 @@ import { defineConfig } from "vitest/config";
 import { bindingsOf } from "../bindings-config.mjs";
 
 const migrations = await readD1Migrations("./migrations");
-// The contracts the consumers of this Worker's interfaces wrote, as files of the repository.
+// The contract the consumer wrote, as a file of the repository (the Pact verifier runs in tests/contract/).
 const contract = readFileSync(resolve(import.meta.dirname, "../sites/contracts/sites-workflow-status.json"), "utf8");
 
 export default defineConfig({

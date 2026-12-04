@@ -25,8 +25,8 @@ metadata:
   description: A publication sends the configuration of a site's status page, with a token of its run.
   annotations:
     cocreiamo.com/contract: services/sites/contracts/sites-workflow-status.json
-    cocreiamo.com/contract-test: services/status/tests/contract.test.js
-    cocreiamo.com/contract-command: npx vitest run tests/contract.test.js
+    cocreiamo.com/contract-test: services/status/tests/contract/provider.node-test.mjs
+    cocreiamo.com/contract-command: node --test tests/contract/provider.node-test.mjs
 spec:
   type: pact
   lifecycle: production
