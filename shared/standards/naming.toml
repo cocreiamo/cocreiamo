@@ -211,8 +211,8 @@ discover = [
   'grep:*.toml#ghcr\.io/(cocreiamo/[a-z0-9_.-]+(?:/[a-z0-9_.-]*[a-z0-9])?)',
   'grep:mise-tasks/**/*#ghcr\.io/(cocreiamo/[a-z0-9_.-]+(?:/[a-z0-9_.-]*[a-z0-9])?)',
 ]
-grammar = "<organization>/<repository> (released), <organization>/<repository>-build/<image> (keyed builds) or <organization>/<repository>-mirror/<image> (copies of upstream images): the role of a package namespace is released, build or mirror"
-pattern = '^cocreiamo/([a-z0-9]+(-[a-z0-9]+)*-(build|mirror)/[a-z0-9]+(-[a-z0-9]+)*|[a-z0-9]+(-[a-z0-9]+)*)$'
+grammar = "<organization>/<repository> (released), <organization>/<repository>-build/<image> (keyed builds), <organization>/<repository>-mirror/<image> (copies of upstream images) or <organization>/<repository>-candidates/<image> (tested candidates a promotion pushes and the publication copies by digest; nothing there is trusted on a tag): the role of a package namespace is released, build, mirror or candidates"
+pattern = '^cocreiamo/([a-z0-9]+(-[a-z0-9]+)*-(build|mirror|candidates)/[a-z0-9]+(-[a-z0-9]+)*|[a-z0-9]+(-[a-z0-9]+)*)$'
 example = "cocreiamo/anima-mirror/alpine"
 counter_example = "cocreiamo/Anima"
 max_length = 80

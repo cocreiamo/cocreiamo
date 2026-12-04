@@ -95,7 +95,6 @@
 
 ### Change request
 
-- [naming.toml: add the role 'staging' to image namespaces](2026-11-29-naming-toml-add-the-role-staging-to-image-namespaces.md): owner platform
 - [Three facts about packages from the platform's publication gate, to enter the standards](2026-11-29-three-facts-about-packages-from-the-platforms-publication.md): owner platform
 - [Apps, secrets and a ruleset for the product's agents on the hosting platform](2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md): owner platform
 - [Require the verdict of the judge on the product's main branch, and allow auto-merge](2026-11-30-require-the-verdict-of-the-judge-on-the-products-main.md): owner platform
@@ -189,6 +188,7 @@
 
 - [Delete the branch of a merged pull request, on anima and as a default](2026-11-28-delete-the-branch-of-a-merged-pull-request-on-anima-and-as.md): owner platform
 - [Source control: five settings asked by the anima repository](2026-11-28-source-control-five-settings-asked-by-the-anima-repository.md): owner platform
+- [naming.toml: add the role 'staging' to image namespaces](2026-11-29-naming-toml-add-the-role-staging-to-image-namespaces.md): owner platform
 - [Publication to the product's container packages only from its default branch](2026-11-29-publication-to-the-products-container-packages-only-from.md): owner platform
 - [A build cache and a mirror of pinned downloads for the product](2026-11-30-a-build-cache-and-a-mirror-of-pinned-downloads-for-the.md): owner platform
 - [Confine the Apps of the product's AI agents to the branches agent/\*\*](2026-12-01-confine-the-apps-of-the-products-ai-agents-to-the-branches.md): owner platform
