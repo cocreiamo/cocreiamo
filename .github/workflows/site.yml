@@ -131,7 +131,7 @@ jobs:
           access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
           secret-access-key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
 
-  # The status page of the site (cocreiamo/status): after each publication,
+  # The status page of the site (services/status): after each publication,
   # the site's status.toml, or nothing for the defaults, is sent to the one
   # monitor with a token of this run, which names the repository it comes
   # from. The publication is done before this job starts.

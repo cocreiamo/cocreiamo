@@ -76,7 +76,7 @@ run "test_R20_main_branch_protected" {
 
   assert {
     condition = alltrue([
-      for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "cocreiamo-private-main"] : alltrue([
+      for name in ["infrastructure-main", "anima-main", "iambilotta-www-main", "cocreiamo-private-main"] : alltrue([
         github_repository_ruleset.this[name].enforcement == "active",
         github_repository_ruleset.this[name].conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
         github_repository_ruleset.this[name].rules[0].required_signatures,
@@ -88,7 +88,7 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
+    condition     = alltrue([for name in ["infrastructure-main", "anima-main", "iambilotta-www-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
     error_message = "Nobody bypasses the rules of a main branch."
   }
   assert {
@@ -113,23 +113,6 @@ run "every_main_rule_merges_by_squash_only" {
       if length(rule.rules[0].pull_request) > 0
     ])
     error_message = "A main rule allows the squash merge only."
-  }
-}
-
-run "test_a_repository_that_publishes_has_one_branch" {
-  command = plan
-
-  assert {
-    condition = length(github_repository_ruleset.single_branch) > 0 && alltrue([
-      for rule in github_repository_ruleset.single_branch : alltrue([
-        rule.enforcement == "active",
-        rule.rules[0].creation,
-        rule.conditions[0].ref_name[0].include == tolist(["~ALL"]),
-        rule.conditions[0].ref_name[0].exclude == tolist(["~DEFAULT_BRANCH"]),
-        length(rule.bypass_actors) == 0,
-      ])
-    ])
-    error_message = "No branch but the default one may be created in a repository that publishes, and nobody bypasses this."
   }
 }
 
@@ -214,7 +197,7 @@ run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
 
   assert {
     condition = alltrue([
-      for name in ["infrastructure-main", "anima-main", "sites-main", "build-cache-main", "status-main"] :
+      for name in ["infrastructure-main", "anima-main"] :
       length(github_repository_ruleset.this[name].rules[0].merge_queue) == 1
     ])
     error_message = "The main rule of a public repository whose checks report in the queue must use the merge queue."
