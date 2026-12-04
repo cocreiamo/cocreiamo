@@ -37,16 +37,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          scan-type: config
-          scan-ref: infrastructure
-          version: v0.77.0
-          format: sarif
-          output: trivy.sarif
-          exit-code: "1"
-          skip-dirs: infrastructure/.cache
-          trivyignores: infrastructure/.trivyignore
+      # The image of the version pinned in mise.toml, by digest: the action that wraps it installs the tool
+      # through a second action the organization does not allow.
+      - env:
+          TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36 # v0.77.0
+        run: >-
+          docker run --rm --volume "$PWD:/work" --workdir /work "$TRIVY_IMAGE"
+          config --format sarif --output trivy.sarif --exit-code 1
+          --skip-dirs infrastructure/.cache --ignorefile infrastructure/.trivyignore infrastructure
       - if: ${{ !cancelled() }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
