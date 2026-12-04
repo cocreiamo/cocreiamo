@@ -17,6 +17,7 @@ path = [
   "infrastructure/**",
   "services/**",
   "shared/**",
+  "third_party/README.md",
   "work/**",
 ]
 precedence = "aggregate"
@@ -49,3 +50,177 @@ path = "CODE_OF_CONDUCT.md"
 precedence = "override"
 SPDX-FileCopyrightText = "Organization for Ethical Source"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
+
+# Third-party code (third_party/README.md). Each folder keeps the licence of its upstream, read
+# from the licence files of the snapshot (the SPDX identifier is also in its METADATA.toml); the
+# annotation overrides what the files say, so that the many identifiers of vendored dependencies
+# inside a snapshot are not read as ours. A vendored dependency keeps its own licence file where it
+# sits. Never the default licence of this repository, which covers only what Cocreiamo writes.
+
+[[annotations]]
+path = "third_party/Backlog.md/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of Backlog.md (MrLesk/Backlog.md)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/IvorySQL/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of IvorySQL (IvorySQL/IvorySQL)"
+SPDX-License-Identifier = "Apache-2.0 AND PostgreSQL"
+
+[[annotations]]
+path = "third_party/cnpg-plugin-pgbackrest/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of cnpg-plugin-pgbackrest (dalibo/cnpg-plugin-pgbackrest)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "third_party/distribution/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of distribution (distribution/distribution)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "third_party/ivorysql_docs/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of ivorysql_docs (IvorySQL/ivorysql_docs)"
+SPDX-License-Identifier = "LicenseRef-NoLicenseFile"
+
+[[annotations]]
+path = "third_party/keycloak/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of keycloak (keycloak/keycloak)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "third_party/keycloak-phone-provider/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of keycloak-phone-provider (cooperlyt/keycloak-phone-provider)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/loki/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of loki (grafana/loki)"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = "third_party/mailpit/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of mailpit (axllent/mailpit)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/mimir/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of mimir (grafana/mimir)"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = "third_party/openbao/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of openbao (openbao/openbao)"
+SPDX-License-Identifier = "MPL-2.0"
+
+[[annotations]]
+path = "third_party/opentofu/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of opentofu (opentofu/opentofu)"
+SPDX-License-Identifier = "MPL-2.0"
+
+[[annotations]]
+path = "third_party/packages.groonga.org/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of packages.groonga.org (groonga/packages.groonga.org)"
+SPDX-License-Identifier = "GPL-3.0-or-later AND CC0-1.0"
+
+[[annotations]]
+path = "third_party/pg-schema-diff/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of pg-schema-diff (stripe/pg-schema-diff)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/pg_oidc_validator/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of pg_oidc_validator (percona/pg_oidc_validator)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "third_party/pgbackrest/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of pgbackrest (pgbackrest/pgbackrest)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/pgnodemx/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of pgnodemx (pgnodemx/pgnodemx)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "third_party/pgroonga/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of pgroonga (pgroonga/pgroonga)"
+SPDX-License-Identifier = "PostgreSQL"
+
+[[annotations]]
+path = "third_party/pgvector/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of pgvector (pgvector/pgvector)"
+SPDX-License-Identifier = "PostgreSQL"
+
+[[annotations]]
+path = "third_party/postgres/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of postgres (postgres/postgres)"
+SPDX-License-Identifier = "PostgreSQL"
+
+[[annotations]]
+path = "third_party/postgrest/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of postgrest (PostgREST/postgrest)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/postgrest-openapi/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of postgrest-openapi (PostgREST/postgrest-openapi)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/pyroscope/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of pyroscope (grafana/pyroscope)"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = "third_party/refine/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of refine (refinedev/refine)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "third_party/terraform-provider-keycloak/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of terraform-provider-keycloak (keycloak/terraform-provider-keycloak)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "third_party/terraform-provider-postgresql/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of terraform-provider-postgresql (cyrilgdn/terraform-provider-postgresql)"
+SPDX-License-Identifier = "MPL-2.0"
+
+[[annotations]]
+path = "third_party/terraform-provider-vault/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of terraform-provider-vault (hashicorp/terraform-provider-vault)"
+SPDX-License-Identifier = "MPL-2.0"
+
+[[annotations]]
+path = "third_party/yarp/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of yarp (dotnet/yarp)"
+SPDX-License-Identifier = "MIT"

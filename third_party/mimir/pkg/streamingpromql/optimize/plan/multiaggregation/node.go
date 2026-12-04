@@ -1,0 +1,225 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+package multiaggregation
+
+import (
+	"context"
+	"fmt"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/gogo/protobuf/proto"
+	"github.com/prometheus/prometheus/promql/parser"
+	"github.com/prometheus/prometheus/promql/parser/posrange"
+
+	"github.com/grafana/mimir/pkg/streamingpromql/planning"
+	"github.com/grafana/mimir/pkg/streamingpromql/planning/core"
+	"github.com/grafana/mimir/pkg/streamingpromql/types"
+)
+
+func init() {
+	planning.RegisterNodeFactory(func() planning.Node {
+		return &MultiAggregationGroup{MultiAggregationGroupDetails: &MultiAggregationGroupDetails{}}
+	})
+	planning.RegisterNodeFactory(func() planning.Node {
+		return &MultiAggregationInstance{MultiAggregationInstanceDetails: &MultiAggregationInstanceDetails{}}
+	})
+}
+
+//node:generate
+type MultiAggregationGroup struct {
+	core.NodeIdentifier
+	*MultiAggregationGroupDetails
+	Inner planning.Node `node:"child"`
+}
+
+func (g *MultiAggregationGroup) Details() proto.Message {
+	return g.MultiAggregationGroupDetails
+}
+
+func (g *MultiAggregationGroup) NodeType() planning.NodeType {
+	return planning.NODE_TYPE_MULTI_AGGREGATION_GROUP
+}
+
+func (g *MultiAggregationGroup) MergeHints(other planning.Node) error {
+	_, ok := other.(*MultiAggregationGroup)
+	if !ok {
+		return fmt.Errorf("cannot merge hints from %T into %T", other, g)
+	}
+
+	return nil
+}
+
+func (g *MultiAggregationGroup) Describe() string {
+	return ""
+}
+
+func (g *MultiAggregationGroup) ChildrenTimeRange(parentTimeRange types.QueryTimeRange) types.QueryTimeRange {
+	return parentTimeRange
+}
+
+func (g *MultiAggregationGroup) ResultType() (parser.ValueType, error) {
+	return g.Inner.ResultType()
+}
+
+func (g *MultiAggregationGroup) QueriedTimeRange(queryTimeRange types.QueryTimeRange, lookbackDelta time.Duration) (planning.QueriedTimeRange, error) {
+	return g.Inner.QueriedTimeRange(queryTimeRange, lookbackDelta)
+}
+
+func (g *MultiAggregationGroup) ExpressionPosition() (posrange.PositionRange, error) {
+	return g.Inner.ExpressionPosition()
+}
+
+func (g *MultiAggregationGroup) MinimumRequiredPlanVersion(types.QueryTimeRange) (planning.QueryPlanVersion, error) {
+	return planning.QueryPlanV5, nil
+}
+
+//node:generate
+type MultiAggregationInstance struct {
+	core.NodeIdentifier
+	*MultiAggregationInstanceDetails
+	Group *MultiAggregationGroup `node:"child,label=expression"`
+	Param planning.Node          `node:"child,nilable,label=parameter"` // nil for non-parameterized aggregations (eg. sum), set for quantile.
+}
+
+func (a *MultiAggregationInstance) Details() proto.Message {
+	return a.MultiAggregationInstanceDetails
+}
+
+func (a *MultiAggregationInstance) NodeType() planning.NodeType {
+	return planning.NODE_TYPE_MULTI_AGGREGATION_INSTANCE
+}
+
+func (a *MultiAggregationInstance) MergeHints(other planning.Node) error {
+	otherInstance, ok := other.(*MultiAggregationInstance)
+	if !ok {
+		return fmt.Errorf("cannot merge hints from %T into %T", other, a)
+	}
+
+	return a.Aggregation.MergeHints(otherInstance.Aggregation)
+}
+
+func (a *MultiAggregationInstance) Describe() string {
+	builder := &strings.Builder{}
+	a.Aggregation.DescribeTo(builder)
+
+	if len(a.Filters) > 0 {
+		builder.WriteString(", filters: ")
+		core.FormatMatchers(builder, a.Filters)
+
+		builder.WriteString(", subset index: ")
+		builder.WriteString(strconv.FormatInt(a.SubsetIndex, 10))
+	}
+
+	return builder.String()
+}
+
+func (a *MultiAggregationInstance) ChildrenTimeRange(parentTimeRange types.QueryTimeRange) types.QueryTimeRange {
+	return parentTimeRange
+}
+
+func (a *MultiAggregationInstance) ResultType() (parser.ValueType, error) {
+	return a.Group.ResultType()
+}
+
+func (a *MultiAggregationInstance) QueriedTimeRange(queryTimeRange types.QueryTimeRange, lookbackDelta time.Duration) (planning.QueriedTimeRange, error) {
+	groupRange, err := a.Group.QueriedTimeRange(queryTimeRange, lookbackDelta)
+	if err != nil {
+		return planning.NoDataQueried(), err
+	}
+
+	if a.Param == nil {
+		return groupRange, nil
+	}
+
+	paramRange, err := a.Param.QueriedTimeRange(queryTimeRange, lookbackDelta)
+	if err != nil {
+		return planning.NoDataQueried(), err
+	}
+
+	return groupRange.Union(paramRange), nil
+}
+
+func (a *MultiAggregationInstance) ExpressionPosition() (posrange.PositionRange, error) {
+	return a.Group.ExpressionPosition()
+}
+
+func (a *MultiAggregationInstance) MinimumRequiredPlanVersion(types.QueryTimeRange) (planning.QueryPlanVersion, error) {
+	if a.Param != nil {
+		return planning.QueryPlanV15, nil
+	}
+
+	if len(a.Filters) > 0 {
+		return planning.QueryPlanV8, nil
+	}
+
+	return planning.QueryPlanV5, nil
+}
+
+func MaterializeMultiAggregationGroup(ctx context.Context, node *MultiAggregationGroup, materializer *planning.Materializer, timeRange types.QueryTimeRange, params *planning.OperatorParameters) (planning.OperatorFactory, error) {
+	inner, err := materializer.ConvertNodeToInstantVectorOperator(ctx, node.Inner, timeRange)
+	if err != nil {
+		return nil, err
+	}
+
+	evaluator := NewMultiAggregatorGroupEvaluator(inner, params.MemoryConsumptionTracker, timeRange, params.Logger)
+
+	return &MultiAggregationInstanceFactory{group: evaluator}, nil
+}
+
+type MultiAggregationInstanceFactory struct {
+	group *MultiAggregatorGroupEvaluator
+}
+
+func (m *MultiAggregationInstanceFactory) Produce() (types.Operator, error) {
+	return m.group.AddInstance(), nil
+}
+
+func MaterializeMultiAggregationInstance(ctx context.Context, node *MultiAggregationInstance, materializer *planning.Materializer, timeRange types.QueryTimeRange, params *planning.OperatorParameters) (planning.OperatorFactory, error) {
+	operator, err := materializer.ConvertNodeToInstantVectorOperator(ctx, node.Group, timeRange)
+	if err != nil {
+		return nil, err
+	}
+
+	instance, ok := operator.(*MultiAggregatorInstanceOperator)
+	if !ok {
+		return nil, fmt.Errorf("expected MultiAggregatorInstanceOperator, got %T", operator)
+	}
+
+	op, ok := node.Aggregation.Op.ToItemType()
+	if !ok {
+		return nil, fmt.Errorf("unknown aggregation operation %s", node.Aggregation.Op.String())
+	}
+
+	matchers, err := core.LabelMatchersToPrometheusType(node.Filters)
+	if err != nil {
+		return nil, err
+	}
+
+	var param types.ScalarOperator
+	if node.Param != nil {
+		param, err = materializer.ConvertNodeToScalarOperator(ctx, node.Param, timeRange)
+		if err != nil {
+			return nil, fmt.Errorf("could not create parameter operator for MultiAggregationInstance %s: %w", node.Aggregation.Op.String(), err)
+		}
+	}
+
+	err = instance.Configure(
+		op,
+		node.Aggregation.Grouping,
+		node.Aggregation.Without,
+		matchers,
+		int(node.SubsetIndex),
+		params.MemoryConsumptionTracker,
+		timeRange,
+		node.Aggregation.ExpressionPosition.ToPrometheusType(),
+		param,
+	)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return planning.NewSingleUseOperatorFactory(instance), nil
+}

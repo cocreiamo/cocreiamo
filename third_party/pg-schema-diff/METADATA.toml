@@ -1,0 +1,37 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/stripe/pg-schema-diff"
+upstream_ref = "main"
+upstream_commit = "9ada4710c28718312557c84cca1be4b2557eed54"  # the upstream commit the snapshot is based on; ours sits on it
+fork = "https://github.com/cocreiamo/pg-schema-diff"
+fork_ref = "main"
+fork_commit = "9f56520a42e7ac83e3f61049ba7dab3393937a59"
+license = "MIT"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 21  # commits of ours on top of upstream main
+behind_by = 0  # upstream commits the fork does not have yet
+imported = "2026-12-04"
+
+# Our commits on top of upstream, newest first.
+patches = [
+  "Bump golang.org/x/crypto in the go_modules group across 1 directory",
+  "fix: order sql functions after relations",
+  "Add function/view/matview dependency ordering and cascade recreation",
+  "fix: order policies after the relations and functions they reference",
+  "fix: support DEFERRABLE attribute on unique constraints",
+  "Merge branch 'pr-281' into rogita",
+  "Merge branch 'pr-286' into rogita",
+  "Merge branch 'fix/policy-dependency-ordering' into rogita",
+  "ci: release binaries and sync from upstream, for the cocreiamo fork",
+  "ci: pin actions to commits, no persisted credentials, gh release from…",
+  "Merge branch 'pr-297' into rogita",
+  "test: policies of a new table carry no hazard, and the cycle case doe…",
+  "Merge remote-tracking branch 'origin/fix/policy-dependency-ordering' …",
+  "test: policies of a new table carry no hazard, and the cycle case doe…",
+  "Merge remote-tracking branch 'origin/fix/policy-dependency-ordering' …",
+  "feat: support domains",
+  "Merge branch 'feat/domain-support' into rogita",
+  "fix: plan exclusion constraints and WITHOUT OVERLAPS keys as constraints",
+  "ci: run the test suite on Postgres 18 too",
+  "fix: temporary databases outlive neither a timeout nor a straggler, a…",
+  "ci: trunk-based fork, main carries our fixes and upstream is mirrored…",
+]

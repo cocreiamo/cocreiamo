@@ -1,0 +1,12 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/groonga/packages.groonga.org"
+upstream_ref = "main"
+upstream_commit = "505b1b1637ded0999b4a2b7650c0ea5c60f0a8bf"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/packages.groonga.org"
+fork_ref = "main"
+fork_commit = "505b1b1637ded0999b4a2b7650c0ea5c60f0a8bf"
+license = "GPL-3.0-or-later AND CC0-1.0"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream main
+behind_by = 1  # upstream commits the fork does not have yet
+imported = "2026-12-04"

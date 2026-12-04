@@ -37,6 +37,18 @@ def test_shared_and_root_configuration_touch_every_folder_detects_violation():
     assert not cf.touched(["README.md"])["www"]
 
 
+def test_third_party_changes_touch_no_folder():
+    result = cf.touched(
+        ["third_party/postgres/src/backend/main.c", "third_party/loki/README.md"]
+    )
+    assert result["root"]
+    assert not any(v for k, v in result.items() if k != "root")
+
+
+def test_third_party_changes_touch_no_folder_detects_violation():
+    assert cf.touched(["third_party/postgres/METADATA.toml", "www/index.html"])["www"]
+
+
 def test_components_lists_the_touched_folders(capsys):
     import io
     import sys

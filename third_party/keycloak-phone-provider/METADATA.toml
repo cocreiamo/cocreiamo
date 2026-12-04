@@ -1,0 +1,38 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/cooperlyt/keycloak-phone-provider"
+upstream_ref = "master"
+upstream_commit = "353095b2dbb949916a359e810053c5770df874ac"  # the upstream commit the snapshot is based on; ours sits on it
+fork = "https://github.com/cocreiamo/keycloak-phone-provider"
+fork_ref = "main"
+fork_commit = "4042a2808b22d43d8af5124a11e8d46ebf53a98b"
+license = "MIT"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 22  # commits of ours on top of upstream master
+behind_by = 2  # upstream commits the fork does not have yet
+imported = "2026-12-04"
+
+# Our commits on top of upstream, newest first.
+patches = [
+  "Support Keycloak 25",
+  "Merge pull request #114 from mapidentity/keycloak-25",
+  "ConditionalPhoneProvided Negate output set default value",
+  "WeiXin APP Grant",
+  "Fix aliyun provider jar conflict",
+  "fix default Locale choice,",
+  "fix default Locale choice,",
+  "Update README.md",
+  "fix default Locale choice,",
+  "Merge remote-tracking branch 'origin/keycloak25.x.x' into keycloak25.x.x",
+  "#108",
+  "#108",
+  "#108",
+  "#108",
+  "feat: whatsapp authentication code template sender",
+  "feat: add initiatedActionSupport",
+  "Merge pull request #121 from taufikdev88/feat/whatsapp-sms-provider",
+  "build: port the provider to Keycloak 26",
+  "feat(openapi): add the openapi.it SMS sender",
+  "feat(browser): sign in with the phone number only, in two steps",
+  "fix(security): harden code sending and verification",
+  "build: version 2.4.1-cocreiamo.1",
+]

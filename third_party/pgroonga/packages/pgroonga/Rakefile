@@ -1,0 +1,29 @@
+require_relative "../pgroonga-package-task"
+
+class PGroongaPackageTask < GenericPGroongaPackageTask
+  def initialize
+    super("pgroonga")
+  end
+
+  def enable_apt?
+    false
+  end
+
+  def enable_ubuntu?
+    false
+  end
+
+  def yum_targets_default
+    [
+      # "fedora-33",
+    ]
+  end
+
+  def release(target_namespace)
+    return if target_namespace.start_with?("fedora-")
+    super
+  end
+end
+
+task = PGroongaPackageTask.new
+task.define
