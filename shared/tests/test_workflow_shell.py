@@ -274,10 +274,6 @@ def calls_of_check(workflow_text):
     return found
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="check.yml defaults the key file to shared/mise.toml, which holds no SYSML_PILOT_VERSION: the key is cache-SYSML_PILOT_VERSION-",
-)
 def test_every_cache_key_a_workflow_asks_for_is_not_empty(tmp_path):
     asked = []
     for workflow in WORKFLOWS.glob("*.yml"):

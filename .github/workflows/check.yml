@@ -37,7 +37,7 @@ on:
       cache-key-file:
         description: File that holds the variable the cache key comes from
         type: string
-        default: shared/mise.toml
+        default: mise.toml
       cache-key-variable:
         description: Name of the `NAME = "value"` line of that file whose value is the cache key
         type: string

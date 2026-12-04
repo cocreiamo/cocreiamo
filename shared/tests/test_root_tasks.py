@@ -82,10 +82,6 @@ def test_clean_removes_the_caches_and_never_a_tracked_file_or_another_tree(stand
         assert (repo / name).exists(), name
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="clean removes whole directories named .cache, .ruff_cache or .pytest_cache, so a tracked file inside one is deleted",
-)
 def test_clean_never_removes_a_tracked_file_inside_a_cache_directory(stand, repo):
     stand.add("bazelisk")
     (repo / ".cache").mkdir()

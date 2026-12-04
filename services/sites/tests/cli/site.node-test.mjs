@@ -54,7 +54,7 @@ function site(store, args, { now = "2026-12-01T10:00:00Z", page = "1000", env = 
     });
 }
 
-/** The arguments of publish or check with a headers file: without one the command does not find the folder (see the todo below). */
+/** The arguments of publish or check with a headers file: the same arguments with a headers file. */
 function withHeaders(store, command, folder, headers = {}) {
     const file = join(store.dir, "headers.json");
     writeFileSync(file, JSON.stringify(headers));
@@ -126,15 +126,13 @@ describe("publish", () => {
 });
 
 describe("the folder argument", () => {
-    const reason = "bin/site.mjs skips the first argument when there is no --headers, so `publish <folder>` and `check <folder>` fail with 'needs the folder' (action.yml calls them so)";
-
-    test("publish finds its folder when no headers file is given", { todo: reason }, () => {
+    test("publish finds its folder when no headers file is given", () => {
         const store = bucket("no-headers-publish");
         const done = site(store, ["publish", built(store.dir, PAGES)]);
         assert.equal(done.status, 0, done.stderr);
     });
 
-    test("check finds its folder when no headers file is given", { todo: reason }, () => {
+    test("check finds its folder when no headers file is given", () => {
         const store = bucket("no-headers-check");
         const done = site(store, ["check", built(store.dir, PAGES)]);
         assert.doesNotMatch(done.stderr, /needs the folder/);
