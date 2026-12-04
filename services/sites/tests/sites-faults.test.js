@@ -16,7 +16,8 @@ const clocked = () => storeOf(env.SITE_IAMBILOTTA_WWW);
 const pages = (/** @type {string} */ home) => filesOf({ "index.html": home, "404.html": "lost" });
 
 /** @param {string} path @param {Record<string, unknown>} settings @param {string} [host] */
-const ask = (path, settings, host = HOST) => site.fetch(new Request(`https://${host}${path}`), /** @type {any} */ ({ ...env, ...settings }));
+const ask = (path, settings, host = HOST) =>
+    site.fetch(new Request(`https://${host}${path}`), /** @type {any} */ ({ ...env, ...settings }));
 
 beforeEach(async () => {
     await env.SITES.put(HOST, JSON.stringify({ binding: "SITE_COCREIAMO_WWW" }));
@@ -93,7 +94,7 @@ describe("the path a request asks for", () => {
         ["/about/", { file: "about/index.html" }],
         ["/about", { redirect: "/about/" }],
         ["/file.css", { file: "file.css" }],
-    ])("test_resolve_of_%s", (path, expected) => {
+    ])("test_request_path_resolved_or_refused", (path, expected) => {
         expect(resolve(path)).toEqual(expected);
     });
 

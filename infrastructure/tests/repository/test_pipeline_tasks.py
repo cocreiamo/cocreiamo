@@ -8,9 +8,10 @@ shows as "the tool was called" and nothing real ever starts. No network.
 """
 
 import json
-import os
 import shutil
 import stat
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -21,6 +22,15 @@ MARKER = "marker-91c2e4-never-public"
 OPAQUE = "opaque-value-31b7"
 
 
+SABOTAGED = False
+
+
+@pytest.fixture
+def sabotage(monkeypatch):
+    """A tree whose every task does nothing: what a regression of a task would be."""
+    monkeypatch.setattr(sys.modules[__name__], "SABOTAGED", True)
+
+
 class Tree:
     """A temporary copy of the tasks, a temporary root, and the stand-ins."""
 
@@ -28,18 +38,30 @@ class Tree:
         self.stand = StandIns(tmp_path / "stand")
         self.tasks = tmp_path / "mise-tasks"
         shutil.copytree(ROOT / "mise-tasks", self.tasks)
+        if SABOTAGED:
+            for task in self.tasks.rglob("*"):
+                if task.is_file():
+                    task.write_text(
+                        ":\n" if task.suffix == ".sh" else "#!/bin/bash\nexit 0\n"
+                    )
         self.root = tmp_path / "root"
         self.root.mkdir()
+        subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
         for tool in ("gcloud", "sops", "tofu"):
             self.stand.add(tool)
         self.stand.add("gcloud", "echo access-token-from-gcloud")
         # `sops decrypt` gives an empty object of credentials; `encrypt` passes its input on.
-        self.stand.add("sops", 'case "$1" in decrypt) echo "{}";; *) cat >/dev/null; echo "{}";; esac')
+        self.stand.add(
+            "sops",
+            'case "$1" in decrypt) echo "{}";; *) cat >/dev/null; echo "{}";; esac',
+        )
 
     def replace(self, task, body="exit 0"):
         """A stand-in for a sibling task that the task under test calls."""
         path = self.tasks / "pipeline" / task
-        path.write_text(f"#!/bin/bash\nprintf '%s\\n' \"$*\" >> \"$FAKE_DIR/{task}.calls\"\n{body}\n")
+        path.write_text(
+            f'#!/bin/bash\nprintf \'%s\\n\' "$*" >> "$FAKE_DIR/{task}.calls"\n{body}\n'
+        )
         path.chmod(path.stat().st_mode | stat.S_IXUSR)
 
     def write(self, name, text=""):
@@ -83,7 +105,7 @@ def apply_tree(tree, units, with_plan=True, with_hcl=True):
     return artifact
 
 
-def test_apply_applies_only_the_saved_plans_of_the_listed_units_and_removes_them(tree):
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units(tree):
     artifact = apply_tree(tree, ["dns", "tenants/a-b"])
     result = tree.run("pipeline/apply")
     assert result.returncode == 0, result.stderr
@@ -91,12 +113,18 @@ def test_apply_applies_only_the_saved_plans_of_the_listed_units_and_removes_them
     assert "--filter ./dns --filter ./tenants/a-b" in call
     assert "-- apply -input=false" in call and "plan" not in call.split("--")[-1]
     assert tree.stand.calls("tofu") == [], "it never plans again"
-    assert (tree.stand.dir / "merge-settings.calls").read_text().strip() == "--apply"
+    assert (
+        tree.stand.dir / "merge-settings.calls"
+    ).read_text().strip() == "--apply --exists"
     assert not (artifact / "plans").exists(), "the plans are removed after the apply"
 
 
-@pytest.mark.parametrize("unit", ["../x", "/abs", "UPPER", "a b", "-x", "a;b", "a/../b"])
-def test_apply_refuses_a_name_that_is_not_a_unit_before_any_terragrunt_call(tree, unit):
+@pytest.mark.parametrize(
+    "unit", ["../x", "/abs", "UPPER", "a b", "-x", "a;b", "a/../b"]
+)
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_unit_name(
+    tree, unit
+):
     apply_tree(tree, [], with_plan=False)
     (tree.root / ".cache/pipeline/artifact/units").write_text(f"{unit}\n")
     result = tree.run("pipeline/apply")
@@ -105,28 +133,28 @@ def test_apply_refuses_a_name_that_is_not_a_unit_before_any_terragrunt_call(tree
     assert tree.stand.calls("terragrunt") == []
 
 
-def test_apply_refuses_a_directory_without_a_terragrunt_file(tree):
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_directory(tree):
     apply_tree(tree, ["dns"], with_hcl=False)
     result = tree.run("pipeline/apply")
     assert result.returncode == 1 and "not a unit: refused" in result.stderr
     assert tree.stand.calls("terragrunt") == []
 
 
-def test_apply_refuses_a_unit_without_a_saved_plan(tree):
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_saved_plan(tree):
     apply_tree(tree, ["dns"], with_plan=False)
     result = tree.run("pipeline/apply")
     assert result.returncode == 1 and "dns: no saved plan" in result.stderr
     assert tree.stand.calls("terragrunt") == []
 
 
-def test_apply_with_no_unit_applies_nothing(tree):
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_no_unit(tree):
     apply_tree(tree, [])
     result = tree.run("pipeline/apply")
     assert result.returncode == 0 and "nothing to apply" in result.stdout
     assert tree.stand.calls("terragrunt") == []
 
 
-def test_apply_reports_the_failure_of_the_run_and_still_removes_the_artifact(tree):
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_failure(tree):
     artifact = apply_tree(tree, ["dns"])
     tree.stand.add("terragrunt", "exit 3")
     result = tree.run("pipeline/apply")
@@ -157,22 +185,30 @@ def hand(tree, line, **env):
     )
 
 
-def test_a_handover_gives_the_value_to_the_environment_through_stdin_only(handover):
+def test_the_handover_gives_a_credential_through_stdin_only(handover):
     result = hand(handover, "MY_KEY anima promote")
     assert result.returncode == 0, result.stderr
     assert "MY_KEY: handed to promote of anima" in result.stdout
-    assert handover.stand.calls("gh") == ["secret set MY_KEY --repo cocreiamo/anima --env promote"]
+    assert handover.stand.calls("gh") == [
+        "secret set MY_KEY --repo cocreiamo/anima --env promote"
+    ]
     assert (handover.stand.dir / "gh.stdin").read_text() == OPAQUE
-    everything = result.stdout + result.stderr + "".join(
-        "".join(handover.stand.calls(t)) for t in ("gh", "curl", "openssl", "sops")
+    everything = (
+        result.stdout
+        + result.stderr
+        + "".join(
+            "".join(handover.stand.calls(t)) for t in ("gh", "curl", "openssl", "sops")
+        )
     )
     assert OPAQUE not in everything, "the value is on no command line and in no output"
 
 
-def test_a_handover_can_take_another_name_and_the_repository_itself(handover):
+def test_the_handover_gives_a_credential_through_stdin_only_another_name(handover):
     result = hand(handover, "MY_KEY anima - OTHER_NAME")
     assert result.returncode == 0, result.stderr
-    assert handover.stand.calls("gh") == ["secret set OTHER_NAME --repo cocreiamo/anima"]
+    assert handover.stand.calls("gh") == [
+        "secret set OTHER_NAME --repo cocreiamo/anima"
+    ]
 
 
 @pytest.mark.parametrize(
@@ -187,33 +223,37 @@ def test_a_handover_can_take_another_name_and_the_repository_itself(handover):
         "MY_KEY anima",  # no Environment
     ],
 )
-def test_a_line_that_is_not_a_handover_is_refused_before_anything_is_written(handover, line):
+def test_the_handover_gives_a_credential_through_stdin_only_line(handover, line):
     result = hand(handover, line)
     assert result.returncode == 1
     assert "not a handover: refused" in result.stderr
     assert handover.stand.calls("gh") == []
 
 
-def test_a_credential_without_a_file_in_secrets_apply_is_refused(handover):
+def test_the_handover_gives_a_credential_through_stdin_only_no_file(handover):
     result = hand(handover, "OTHER_KEY anima promote", OTHER_KEY="v")
-    assert result.returncode == 1 and "not a credential of secrets/apply/" in result.stderr
+    assert (
+        result.returncode == 1 and "not a credential of secrets/apply/" in result.stderr
+    )
     assert handover.stand.calls("gh") == []
 
 
-def test_a_credential_that_was_not_decrypted_is_refused(handover):
+def test_the_handover_gives_a_credential_through_stdin_only_not_decrypted(handover):
     result = hand(handover, "MY_KEY anima promote", MY_KEY="")
-    assert result.returncode == 1 and "not a credential of secrets/apply/" in result.stderr
+    assert (
+        result.returncode == 1 and "not a credential of secrets/apply/" in result.stderr
+    )
     assert handover.stand.calls("gh") == []
 
 
-def test_a_list_with_nothing_in_it_hands_nothing_over(handover):
+def test_the_handover_gives_a_credential_through_stdin_only_empty_list(handover):
     handover.write("secrets/handovers", "# only a comment\n\n")
     result = handover.run("pipeline/handover")
     assert result.returncode == 0 and "nothing to hand over" in result.stdout
     assert handover.stand.calls("gh") == [] and handover.stand.calls("sops") == []
 
 
-def test_a_failed_handover_names_the_credential_and_not_its_value(handover):
+def test_the_handover_gives_a_credential_through_stdin_only_failure(handover):
     handover.stand.add("gh", "exit 1")
     result = hand(handover, "MY_KEY anima promote")
     assert result.returncode == 1
@@ -221,7 +261,7 @@ def test_a_failed_handover_names_the_credential_and_not_its_value(handover):
     assert OPAQUE not in result.stdout + result.stderr
 
 
-def test_the_signed_claim_is_short_lived(handover):
+def test_the_handover_gives_a_credential_through_stdin_only_signed_claim(handover):
     result = hand(handover, "MY_KEY anima promote")
     assert result.returncode == 0, result.stderr
     (call,) = handover.stand.calls("curl")
@@ -233,13 +273,15 @@ def test_the_signed_claim_is_short_lived(handover):
 
 
 def beat(tree, url):
-    tree.stand.add("terragrunt", f"printf '%s' '{url}'" if url is not None else "exit 1")
+    tree.stand.add(
+        "terragrunt", f"printf '%s' '{url}'" if url is not None else "exit 1"
+    )
     tree.stand.add("curl")
     tree.write("monitoring/terragrunt.hcl")
     return tree.run("pipeline/heartbeat")
 
 
-def test_the_heartbeat_calls_an_address_of_the_service_once_and_never_prints_it(tree):
+def test_the_heartbeat_calls_only_the_address_of_the_service(tree):
     url = "https://hc-ping.com/0a1b2c3d-4e5f"
     result = beat(tree, url)
     assert result.returncode == 0, result.stderr
@@ -260,7 +302,7 @@ def test_the_heartbeat_calls_an_address_of_the_service_once_and_never_prints_it(
         None,
     ],
 )
-def test_an_address_that_is_not_the_heartbeat_is_never_called(tree, url):
+def test_the_heartbeat_calls_only_the_address_of_the_service_other_address(tree, url):
     result = beat(tree, url)
     assert result.returncode == 1
     assert "the heartbeat has no address yet" in result.stderr
@@ -280,7 +322,10 @@ PLAN = {
 }
 NO_CHANGE = {
     "resource_changes": [
-        {"address": "terraform_data.same", "change": {"actions": ["no-op"], "after": {"v": MARKER}}}
+        {
+            "address": "terraform_data.same",
+            "change": {"actions": ["no-op"], "after": {"v": MARKER}},
+        }
     ]
 }
 
@@ -306,7 +351,7 @@ echo "$MARKER_OUTPUT"
     tree.write("dns/terragrunt.hcl")
 
 
-def test_the_plan_lists_only_the_units_that_change_and_prints_no_value(tree):
+def test_the_plan_lists_only_the_units_that_change(tree):
     plan_tree(tree, {"dns": PLAN, "edge": NO_CHANGE})
     output = tree.root / "github-output"
     result = tree.run("pipeline/plan", GITHUB_OUTPUT=str(output), MARKER_OUTPUT=MARKER)
@@ -320,10 +365,12 @@ def test_the_plan_lists_only_the_units_that_change_and_prints_no_value(tree):
     shown = result.stdout + result.stderr + summary
     assert MARKER not in shown, "neither the plan nor what the tool printed is public"
     assert not (pipeline / "json").exists(), "the unencrypted plans are removed"
-    assert not (pipeline / "log" / "plan.log").exists(), "the log is sealed, not kept in clear"
+    assert not (pipeline / "log" / "plan.log").exists(), (
+        "the log is sealed, not kept in clear"
+    )
 
 
-def test_the_plan_of_a_change_free_run_reports_no_changes(tree):
+def test_the_plan_lists_only_the_units_that_change_no_change(tree):
     plan_tree(tree, {"edge": NO_CHANGE})
     output = tree.root / "github-output"
     result = tree.run("pipeline/plan", GITHUB_OUTPUT=str(output), MARKER_OUTPUT="")
@@ -332,7 +379,7 @@ def test_the_plan_of_a_change_free_run_reports_no_changes(tree):
     assert (tree.root / ".cache/pipeline/artifact/units").read_text() == ""
 
 
-def test_the_plan_excludes_the_cache_and_does_not_lock_the_state(tree):
+def test_the_plan_lists_only_the_units_that_change_excludes_the_cache(tree):
     plan_tree(tree, {"dns": PLAN})
     tree.run("pipeline/plan", MARKER_OUTPUT="")
     (call,) = tree.stand.calls("terragrunt")
@@ -341,14 +388,14 @@ def test_the_plan_excludes_the_cache_and_does_not_lock_the_state(tree):
     assert "origin/main" not in call
 
 
-def test_the_affected_plan_compares_with_the_main_branch(tree):
+def test_the_plan_lists_only_the_units_that_change_affected(tree):
     plan_tree(tree, {"dns": PLAN})
     tree.run("pipeline/plan", "--affected", usage_affected="true", MARKER_OUTPUT="")
     (call,) = tree.stand.calls("terragrunt")
     assert "--filter [origin/main...HEAD]" in call
 
 
-def test_a_plan_whose_apps_differ_fails_the_run(tree):
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change(tree):
     plan_tree(tree, {"dns": PLAN})
     tree.replace("apps", "echo difference; exit 1")
     result = tree.run("pipeline/plan", MARKER_OUTPUT="")
@@ -356,7 +403,9 @@ def test_a_plan_whose_apps_differ_fails_the_run(tree):
     assert "difference" in (tree.root / ".cache/pipeline/summary.md").read_text()
 
 
-def test_a_merge_setting_difference_is_a_change_not_a_failure(tree):
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_merge_setting(
+    tree,
+):
     plan_tree(tree, {"edge": NO_CHANGE})
     tree.replace("merge-settings", "echo difference; exit 1")
     output = tree.root / "github-output"
@@ -405,7 +454,9 @@ esac""",
     return tree.run("pipeline/apps")
 
 
-def test_apps_that_match_their_files_pass(tree):
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_apps_match(
+    tree,
+):
     result = apps_run(tree)
     assert result.returncode == 0, result.stdout
     assert "Every App and installation matches" in result.stdout
@@ -433,8 +484,12 @@ def test_apps_that_match_their_files_pass(tree):
         ),
     ],
 )
-def test_each_difference_of_an_app_is_one_line_and_a_failure(tree, case, expected):
-    result = apps_run(tree, app=case.get("app"), installations=case.get("installations"))
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_one_line_each(
+    tree, case, expected
+):
+    result = apps_run(
+        tree, app=case.get("app"), installations=case.get("installations")
+    )
     assert result.returncode == 1
     assert expected in result.stdout
     assert "Every App and installation matches" not in result.stdout
@@ -456,11 +511,16 @@ def secrets(tree):
 
 
 def set_secret(tree, name, value, *flags):
-    return tree.run("secrets/set", *flags, stdin=value, usage_name=name,
-                    **({"usage_apply": "true"} if flags else {}))
+    return tree.run(
+        "secrets/set",
+        *flags,
+        stdin=value,
+        usage_name=name,
+        **({"usage_apply": "true"} if flags else {}),
+    )
 
 
-def test_a_secret_is_written_into_its_file_without_the_value_on_any_command_line(secrets):
+def test_a_secret_is_written_only_into_its_own_file(secrets):
     result = set_secret(secrets, "NEW_TOKEN", OPAQUE)
     assert result.returncode == 0, result.stderr
     written = (secrets.root / "secrets" / "plan.enc.yaml").read_text()
@@ -471,30 +531,35 @@ def test_a_secret_is_written_into_its_file_without_the_value_on_any_command_line
     assert OPAQUE not in result.stdout + result.stderr
 
 
-def test_an_apply_credential_is_its_own_file_and_the_plan_credentials_are_untouched(secrets):
+def test_a_secret_is_written_only_into_its_own_file_apply_credential(secrets):
     result = set_secret(secrets, "NEW_TOKEN", OPAQUE, "--apply")
     assert result.returncode == 0, result.stderr
-    assert OPAQUE in (secrets.root / "secrets" / "apply" / "NEW_TOKEN.enc.yaml").read_text()
+    assert (
+        OPAQUE
+        in (secrets.root / "secrets" / "apply" / "NEW_TOKEN.enc.yaml").read_text()
+    )
     assert (secrets.root / "secrets" / "plan.enc.yaml").read_text() == "original"
 
 
 @pytest.mark.parametrize("name", ["lower", "1ABC", "A-B", "A B", "A;B"])
-def test_a_name_that_is_not_a_variable_is_refused_before_any_sign_in(secrets, name):
+def test_a_secret_is_written_only_into_its_own_file_name(secrets, name):
     result = set_secret(secrets, name, OPAQUE)
     assert result.returncode == 2
     assert secrets.stand.calls("gcloud") == [] and secrets.stand.calls("sops") == []
 
 
 @pytest.mark.parametrize("value", ["", "\n"])
-def test_an_empty_value_writes_nothing(secrets, value):
+def test_a_secret_is_written_only_into_its_own_file_empty_value(secrets, value):
     result = set_secret(secrets, "NEW_TOKEN", value)
     assert result.returncode == 1 and "nothing is written" in result.stderr
     assert (secrets.root / "secrets" / "plan.enc.yaml").read_text() == "original"
     assert not list((secrets.root / "secrets").glob("*.new"))
 
 
-def test_a_failed_encryption_leaves_the_old_file_whole(secrets):
-    secrets.stand.add("sops", 'case "$1" in decrypt) echo "{}";; *) cat >/dev/null; exit 1;; esac')
+def test_a_secret_is_written_only_into_its_own_file_failed_encryption(secrets):
+    secrets.stand.add(
+        "sops", 'case "$1" in decrypt) echo "{}";; *) cat >/dev/null; exit 1;; esac'
+    )
     result = set_secret(secrets, "NEW_TOKEN", OPAQUE)
     assert result.returncode != 0
     assert (secrets.root / "secrets" / "plan.enc.yaml").read_text() == "original"
@@ -511,13 +576,13 @@ def bootstrap(tree):
     return tree
 
 
-def test_bootstrap_without_an_argument_is_a_usage_error_and_runs_nothing(bootstrap):
+def test_the_bootstrap_runs_only_what_it_is_asked_for(bootstrap):
     result = bootstrap.run("bootstrap")
     assert result.returncode == 2 and "usage:" in result.stderr
     assert bootstrap.stand.calls("terragrunt") == []
 
 
-def test_bootstrap_plan_writes_a_plan_file_and_apply_uses_it(bootstrap):
+def test_the_bootstrap_runs_only_what_it_is_asked_for_plan_file(bootstrap):
     plan = f"{bootstrap.root}/.cache/plans/bootstrap.tfplan"
     assert bootstrap.run("bootstrap", "plan").returncode == 0
     assert bootstrap.run("bootstrap", "apply").returncode == 0
@@ -526,7 +591,7 @@ def test_bootstrap_plan_writes_a_plan_file_and_apply_uses_it(bootstrap):
     assert applied == f"run -- apply -input=false {plan}"
 
 
-def test_the_local_state_is_a_feature_flag_only_when_asked_for(bootstrap):
+def test_the_bootstrap_runs_only_what_it_is_asked_for_local_state(bootstrap):
     bootstrap.run("bootstrap", "plan")
     bootstrap.run("bootstrap", "plan", BOOTSTRAP_LOCAL_STATE="1")
     bootstrap.run("bootstrap", "plan", BOOTSTRAP_LOCAL_STATE="0")
@@ -535,7 +600,7 @@ def test_the_local_state_is_a_feature_flag_only_when_asked_for(bootstrap):
     assert "--feature" not in other
 
 
-def test_bootstrap_passes_another_argument_through_and_prints_no_token(bootstrap):
+def test_the_bootstrap_runs_only_what_it_is_asked_for_argument(bootstrap):
     result = bootstrap.run("bootstrap", "state", "list")
     assert result.returncode == 0
     assert bootstrap.stand.calls("terragrunt") == ["run -- state list"]
@@ -545,20 +610,25 @@ def test_bootstrap_passes_another_argument_through_and_prints_no_token(bootstrap
 # ---- adopt:draft -------------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize("kind", ["google_project", "cloudflare", "cloudflare_", "cloudflare_X", "cloudflare_a;b"])
-def test_a_kind_that_is_not_a_cloudflare_resource_is_refused_and_writes_nothing(tree, kind):
+@pytest.mark.parametrize(
+    "kind",
+    ["google_project", "cloudflare", "cloudflare_", "cloudflare_X", "cloudflare_a;b"],
+)
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache_kind(tree, kind):
     result = tree.run("adopt/draft", usage_kind=kind)
     assert result.returncode == 2
     assert tree.stand.calls("tofu") == [] and tree.stand.calls("sops") == []
     assert not (tree.root / ".cache" / "draft").exists()
 
 
-def test_a_draft_stays_in_the_cache(tree):
-    tree.stand.add("cf-terraforming", "echo 'resource \"cloudflare_zone\" \"a\" {}'")
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache(tree):
+    tree.stand.add("cf-terraforming", 'echo \'resource "cloudflare_zone" "a" {}\'')
     result = tree.run("adopt/draft", usage_kind="cloudflare_zone", usage_zone="z1")
     assert result.returncode == 0, result.stderr
     assert "1 resources" in result.stdout
-    written = {p.relative_to(tree.root).parts[0] for p in tree.root.rglob("*") if p.is_file()}
+    written = {
+        p.relative_to(tree.root).parts[0] for p in tree.root.rglob("*") if p.is_file()
+    }
     assert written == {".cache"}
     assert (tree.root / ".cache" / "draft" / "cloudflare_zone.z1.tf").is_file()
     assert "--zone z1" in tree.stand.calls("cf-terraforming")[0]
@@ -568,18 +638,20 @@ def test_a_draft_stays_in_the_cache(tree):
 
 
 @pytest.mark.parametrize("run", ["abc", "12a", "../x", "1 2", ""])
-def test_a_run_id_that_is_not_a_number_is_refused_before_anything_is_downloaded(tree, run):
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache_run_id(tree, run):
     tree.stand.add("gh")
     result = tree.run("plan/show", usage_run=run) if run else tree.run("plan/show")
     assert result.returncode != 0
     assert tree.stand.calls("gh") == []
 
 
-def test_a_run_is_downloaded_into_the_cache_only(tree):
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache_run(tree):
     tree.stand.add("gh", 'mkdir -p "$5"')
     result = tree.run("plan/show", usage_run="42")
     assert result.returncode == 0, result.stderr
-    assert tree.stand.calls("gh") == [f"run download 42 --dir {tree.root}/.cache/shown/42"]
+    assert tree.stand.calls("gh") == [
+        f"run download 42 --dir {tree.root}/.cache/shown/42"
+    ]
 
 
 # ---- pipeline/lib.sh: what a run prints and keeps ----------------------------------------------------
@@ -587,13 +659,17 @@ def test_a_run_is_downloaded_into_the_cache_only(tree):
 
 def lib(tree, script):
     return tree.stand.run(
-        ["bash", "-c", f'set -euo pipefail; source "{tree.tasks}/pipeline/lib.sh"; {script}'],
+        [
+            "bash",
+            "-c",
+            f'set -euo pipefail; source "{tree.tasks}/pipeline/lib.sh"; {script}',
+        ],
         cwd=tree.root,
         MISE_PROJECT_ROOT=str(tree.root),
     )
 
 
-def test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit_and_nothing_else(tree):
+def test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit(tree):
     report = [
         {"Name": "dns", "Result": "succeeded", "Detail": MARKER},
         {"Name": "edge", "Result": "failed", "Reason": "run failed", "Output": MARKER},
@@ -604,20 +680,22 @@ def test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit_and_nothing_el
     assert MARKER not in result.stdout + result.stderr
 
 
-def test_a_run_without_a_report_says_that_no_unit_was_run(tree):
+def test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit_no_report(tree):
     assert lib(tree, "results").stdout.strip() == "no unit was run"
 
 
-def test_a_log_is_encrypted_and_the_clear_copy_is_removed(tree):
+def test_a_run_log_is_encrypted_and_never_printed(tree):
     tree.write(".cache/pipeline/log/plan.log", MARKER)
     tree.stand.add("sops", "echo '{\"sealed\":true}'")
     result = lib(tree, "seal plan")
     assert result.returncode == 0, result.stderr
-    assert (tree.root / ".cache/pipeline/artifact/plan.log.enc.json").read_text().strip() == '{"sealed":true}'
+    assert (
+        tree.root / ".cache/pipeline/artifact/plan.log.enc.json"
+    ).read_text().strip() == '{"sealed":true}'
     assert not (tree.root / ".cache/pipeline/log/plan.log").exists()
 
 
-def test_a_log_that_cannot_be_encrypted_is_kept_nowhere(tree):
+def test_a_run_log_is_encrypted_and_never_printed_unencryptable(tree):
     tree.write(".cache/pipeline/log/plan.log", MARKER)
     tree.stand.add("sops", "exit 1")
     result = lib(tree, "seal plan")
@@ -627,8 +705,8 @@ def test_a_log_that_cannot_be_encrypted_is_kept_nowhere(tree):
     assert MARKER not in result.stdout + result.stderr
 
 
-def test_credentials_reach_the_environment_of_the_command_and_are_not_printed(tree):
-    tree.stand.add("sops", 'echo \'{"PLAIN_TOKEN":"' + OPAQUE + '"}\'')
+def test_a_run_log_is_encrypted_and_never_printed_credentials(tree):
+    tree.stand.add("sops", 'echo \'{"PLAIN_TOKEN":"' + OPAQUE + "\"}'")
     result = lib(tree, 'credentials plan; test "$PLAIN_TOKEN" = "' + OPAQUE + '"')
     assert result.returncode == 0, result.stderr
     assert OPAQUE not in result.stdout + result.stderr
@@ -637,8 +715,10 @@ def test_credentials_reach_the_environment_of_the_command_and_are_not_printed(tr
 # ---- code:test -----------------------------------------------------------------------------------------
 
 
-def test_code_test_tests_every_directory_that_holds_a_tftest_file_and_fails_when_one_fails(tree):
-    tree.stand.add("tofu", '[ "$1 $2" != "-chdir=./bad test" ] || { echo failing; exit 1; }')
+def test_code_test_tests_every_directory_that_holds_a_tftest_file(tree):
+    tree.stand.add(
+        "tofu", '[ "$1 $2" != "-chdir=./bad test" ] || { echo failing; exit 1; }'
+    )
     for unit in ("good", "bad", "nested/inner"):
         tree.write(f"{unit}/tests/x.tftest.hcl")
     tree.write("untested/main.tf")
@@ -654,6 +734,323 @@ def test_code_test_tests_every_directory_that_holds_a_tftest_file_and_fails_when
     assert "failing" in result.stdout
 
 
-def test_code_test_passes_when_every_unit_passes(tree):
+def test_code_test_tests_every_directory_that_holds_a_tftest_file_passes(tree):
     tree.write("good/tests/x.tftest.hcl")
     assert tree.run("code/test").returncode == 0
+
+
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_apply_applies_only_the_saved_plans_of_the_listed_units(tree)
+
+
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_unit_name_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_apply_applies_only_the_saved_plans_of_the_listed_units_unit_name(
+            tree, "../x"
+        )
+
+
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_directory_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_apply_applies_only_the_saved_plans_of_the_listed_units_directory(tree)
+
+
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_saved_plan_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_apply_applies_only_the_saved_plans_of_the_listed_units_saved_plan(tree)
+
+
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_no_unit_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_apply_applies_only_the_saved_plans_of_the_listed_units_no_unit(tree)
+
+
+def test_the_apply_applies_only_the_saved_plans_of_the_listed_units_failure_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_apply_applies_only_the_saved_plans_of_the_listed_units_failure(tree)
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only(handover)
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_another_name_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only_another_name(handover)
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_line_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only_line(
+            handover, "my_key anima promote"
+        )
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_no_file_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only_no_file(handover)
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_not_decrypted_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only_not_decrypted(handover)
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_empty_list_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only_empty_list(handover)
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_failure_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only_failure(handover)
+
+
+def test_the_handover_gives_a_credential_through_stdin_only_signed_claim_detects_violation(
+    sabotage, handover
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_handover_gives_a_credential_through_stdin_only_signed_claim(handover)
+
+
+def test_the_heartbeat_calls_only_the_address_of_the_service_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_heartbeat_calls_only_the_address_of_the_service(tree)
+
+
+def test_the_heartbeat_calls_only_the_address_of_the_service_other_address_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_heartbeat_calls_only_the_address_of_the_service_other_address(
+            tree, "http://hc-ping.com/0a1b"
+        )
+
+
+def test_the_plan_lists_only_the_units_that_change_detects_violation(sabotage, tree):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_plan_lists_only_the_units_that_change(tree)
+
+
+def test_the_plan_lists_only_the_units_that_change_no_change_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_plan_lists_only_the_units_that_change_no_change(tree)
+
+
+def test_the_plan_lists_only_the_units_that_change_excludes_the_cache_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_plan_lists_only_the_units_that_change_excludes_the_cache(tree)
+
+
+def test_the_plan_lists_only_the_units_that_change_affected_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_plan_lists_only_the_units_that_change_affected(tree)
+
+
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change(tree)
+
+
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_merge_setting_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_merge_setting(
+            tree
+        )
+
+
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_apps_match_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_apps_match(
+            tree
+        )
+
+
+def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_one_line_each_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_one_line_each(
+            tree, {"installations": []}, "no installation in the organization"
+        )
+
+
+def test_a_secret_is_written_only_into_its_own_file_detects_violation(
+    sabotage, secrets
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_secret_is_written_only_into_its_own_file(secrets)
+
+
+def test_a_secret_is_written_only_into_its_own_file_apply_credential_detects_violation(
+    sabotage, secrets
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_secret_is_written_only_into_its_own_file_apply_credential(secrets)
+
+
+def test_a_secret_is_written_only_into_its_own_file_name_detects_violation(
+    sabotage, secrets
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_secret_is_written_only_into_its_own_file_name(secrets, "lower")
+
+
+def test_a_secret_is_written_only_into_its_own_file_empty_value_detects_violation(
+    sabotage, secrets
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_secret_is_written_only_into_its_own_file_empty_value(secrets, "")
+
+
+def test_a_secret_is_written_only_into_its_own_file_failed_encryption_detects_violation(
+    sabotage, secrets
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_secret_is_written_only_into_its_own_file_failed_encryption(secrets)
+
+
+def test_the_bootstrap_runs_only_what_it_is_asked_for_detects_violation(
+    sabotage, bootstrap
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_bootstrap_runs_only_what_it_is_asked_for(bootstrap)
+
+
+def test_the_bootstrap_runs_only_what_it_is_asked_for_plan_file_detects_violation(
+    sabotage, bootstrap
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_bootstrap_runs_only_what_it_is_asked_for_plan_file(bootstrap)
+
+
+def test_the_bootstrap_runs_only_what_it_is_asked_for_local_state_detects_violation(
+    sabotage, bootstrap
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_bootstrap_runs_only_what_it_is_asked_for_local_state(bootstrap)
+
+
+def test_the_bootstrap_runs_only_what_it_is_asked_for_argument_detects_violation(
+    sabotage, bootstrap
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_bootstrap_runs_only_what_it_is_asked_for_argument(bootstrap)
+
+
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache_kind_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_draft_and_a_downloaded_run_stay_in_the_cache_kind(tree, "google_project")
+
+
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_draft_and_a_downloaded_run_stay_in_the_cache(tree)
+
+
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache_run_id_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_draft_and_a_downloaded_run_stay_in_the_cache_run_id(tree, "abc")
+
+
+def test_a_draft_and_a_downloaded_run_stay_in_the_cache_run_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_draft_and_a_downloaded_run_stay_in_the_cache_run(tree)
+
+
+def test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit(tree)
+
+
+def test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit_no_report_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_result_of_a_run_is_the_name_and_outcome_of_each_unit_no_report(tree)
+
+
+def test_a_run_log_is_encrypted_and_never_printed_detects_violation(sabotage, tree):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_run_log_is_encrypted_and_never_printed(tree)
+
+
+def test_a_run_log_is_encrypted_and_never_printed_unencryptable_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_run_log_is_encrypted_and_never_printed_unencryptable(tree)
+
+
+def test_a_run_log_is_encrypted_and_never_printed_credentials_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_run_log_is_encrypted_and_never_printed_credentials(tree)
+
+
+def test_code_test_tests_every_directory_that_holds_a_tftest_file_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_code_test_tests_every_directory_that_holds_a_tftest_file(tree)
+
+
+def test_code_test_tests_every_directory_that_holds_a_tftest_file_passes_detects_violation(
+    tree,
+):
+    tree.stand.add("tofu", "exit 1")
+    with pytest.raises(AssertionError):
+        test_code_test_tests_every_directory_that_holds_a_tftest_file_passes(tree)

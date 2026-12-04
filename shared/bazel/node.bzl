@@ -1,21 +1,34 @@
-"""One test per npm workspace: a clean install of the lock, then the workspace's own `npm test`."""
+"""The npm tests of a workspace, run by aspect_rules_js with the packages of the pnpm lock: nothing is installed on the machine."""
 
-load("@rules_shell//shell:sh_test.bzl", "sh_test")
+load("@aspect_rules_js//js:defs.bzl", "js_test")
 
-def node_suite(workspace, build = False):
-    """Declares the test of the workspace of this package, run with the Node of the Bazel toolchain.
+def vitest_suite(vitest_test):
+    """Declares the Vitest run of the workspace of this package.
 
     Args:
-        workspace: the folder of the workspace, relative to the root, as the root package.json lists it.
-        build: whether the tests read what `npm run build` writes, so the build runs first.
+        vitest_test: the `vitest_test` macro of the workspace's `@npm//<workspace>:vitest/package_json.bzl`.
     """
-    sh_test(
+    vitest_test(
         name = "npm_test",
-        srcs = ["//shared/bazel:node_test.sh"],
-        args = ["$(NODE_PATH)", workspace] + (["build"] if build else []),
-        data = [":component", "//:npm_lock", "@rules_nodejs//nodejs:current_node_toolchain"],
-        toolchains = ["@rules_nodejs//nodejs:current_node_toolchain"],
-        # The install downloads the packages of package-lock.json; the aspect_rules_js translation of the lock replaces this.
-        tags = ["requires-network"],
+        args = ["run"],
+        chdir = native.package_name(),
+        data = [":files", ":node_modules"],
+        size = "large",
+    )
+
+def node_tests(name, tests, data = []):
+    """Declares the files of the `node:test` runner of this package as one test.
+
+    Args:
+        name: the name of the test.
+        tests: the test files, relative to the package.
+        data: more files the tests read.
+    """
+    js_test(
+        name = name,
+        entry_point = "//shared/bazel:node_tests_main",
+        args = tests,
+        chdir = native.package_name(),
+        data = tests + data + [":files", ":node_modules"],
         size = "large",
     )

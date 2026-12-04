@@ -12,9 +12,9 @@ from sysml_model import ROOT, export_model
 WORKFLOWS = ROOT.parent / ".github" / "workflows"
 
 # The job that runs each moment, and the threshold that bounds it. The commit moment is the job
-# of this folder in the one CI of the monorepo; it calls the reusable check, whose limit it gives.
+# of the folders, a matrix with one leg per changed folder, in the one CI of the monorepo; it calls the reusable check, whose limit it gives.
 JOBS = {
-    ("ci.yml", "infrastructure"): "maxCommitMomentSeconds",
+    ("ci.yml", "folders"): "maxCommitMomentSeconds",
     ("plan.yml", "plan"): "maxReviewMomentSeconds",
     ("apply.yml", "plan"): "maxPromotionPlanSeconds",
     ("apply.yml", "apply"): "maxPromotionApplySeconds",
@@ -63,7 +63,7 @@ def time_faults(found, budgets):
 # pipeline, and the one job of the CI that checks this folder. The jobs the CI starts for the other
 # folders and for the whole tree are the monorepo's, not this folder's.
 PIPELINE_WORKFLOWS = ("plan.yml", "apply.yml", "drift.yml", "updates.yml")
-CHECK_JOB = ("ci.yml", "infrastructure")
+CHECK_JOB = ("ci.yml", "folders")
 
 
 def started_by_this_folder(found):
@@ -134,7 +134,7 @@ def test_hosted_jobs_within_budget_detects_violation():
     two = {True: "push", "jobs": {"c": {}}}
     assert jobs_per_event({"one.yml": one, "two.yml": two}) == {"push": 3}
     # The jobs the CI starts for the other folders are not this folder's.
-    ci = {"on": ["push"], "jobs": {"infrastructure": {}, "www": {}, "required": {}}}
+    ci = {"on": ["push"], "jobs": {"folders": {}, "www-site": {}, "required": {}}}
     deploy = {"on": ["push"], "jobs": {"deploy": {}}}
     kept = started_by_this_folder({"ci.yml": ci, "deploy-sites.yml": deploy})
     assert jobs_per_event(kept) == {"push": 1}

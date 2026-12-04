@@ -266,10 +266,10 @@ def test_R5_fitness_markers_complete_detects_violation():
 # ---- R6: every command of the check task is the check of a requirement ----------
 
 SCRIPTS = (
-    "mise-tasks/secrets/check mise-tasks/workflows/check mise-tasks/components/show"
+    "mise-tasks/secrets/check mise-tasks/workflows/check"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
     " hooks/refuse-github-polling hooks/lib/commands.sh"
-    " hooks/adapters/claude/pre-bash"
+    " hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote"
 )
 
 # What each command of the check task verifies, in this one place.
@@ -317,10 +317,28 @@ CHECKS = {
         "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
         "aChangeTouchesOnlyTheFoldersItLiesIn",
-        "sharedAndRootConfigurationTouchEveryFolder",
+        "aChangeThatCannotBeComparedTouchesEveryComponent",
         "taskNamesUseAStandardVerb",
         "workflowsCancelOnlySupersededCheckRuns",
         "taskRunnerVersionIsTheSameEverywhere",
+        "disabledWorkflowStartsOnlyByHand",
+        "everyRunnerImageIsNamedByVersion",
+        "everyUploadedArtifactIsKeptBriefly",
+        "aWorkflowThatChecksAPullRequestHoldsNoSecret",
+        "aWorkerIsDeployedOnlyAfterItsTests",
+        "theJobThatPublishesASiteBuildsNothing",
+        "theCacheOfDownloadedToolsIsSavedOnlyFromTheDefaultBranch",
+        "everyPathThatGovernsThePlatformHasAFounderOwner",
+        "everyInstallReadsItsLockFile",
+        "theBuildNeverChangesTheModuleLockFile",
+        "languageRuntimesHaveOneVersionEverywhere",
+        "everyTaskScriptCarriesADescription",
+        "everyShellScriptIsLinted",
+        "everyScriptStartsTheInterpreterIsolated",
+        "aScriptOfABareRunnerUsesOnlyTheStandardLibrary",
+        "theSecretScanUsesTheWholeDefaultRuleSet",
+        "aSecretFindingNeverPrintsItsValue",
+        "everyTextFileHasTheOneEncodingAndLineEnding",
     ],
     "mise run work:check": ["workRecordsWellFormed", "workDueAndEveryAreValid"],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],

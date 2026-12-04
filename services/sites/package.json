@@ -7,7 +7,7 @@
   },
   "scripts": {
     "test": "vitest run && node --test tests/cli/site.node-test.mjs",
-    "types": "wrangler types .cache/worker-configuration.d.ts && tsc",
+    "types": "mkdir -p .cache && wrangler types .cache/worker-configuration.d.ts && tsc",
     "deploy": "wrangler deploy"
   },
   "dependencies": {

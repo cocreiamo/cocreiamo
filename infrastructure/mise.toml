@@ -12,7 +12,6 @@ terragrunt = "1.2.3"
 sops = "3.13.3"
 "aqua:cloudflare/cf-terraforming" = "0.31.0"
 tflint = "0.66.0"
-trivy = "0.76.2"
 # The maintainer's sign-in to Google Cloud and GitHub (ADR 0005, 0008).
 gcloud = "594.0.1"
 gh = "2.106.0"
@@ -59,7 +58,7 @@ run = "uv run --locked pytest"
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [
-  "shellcheck -x mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/classify mise-tasks/pipeline/gate mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set",
+  "shellcheck -x mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/pipeline/merge-settings mise-tasks/pipeline/token-permissions",
 ]
 
 [tasks.format]

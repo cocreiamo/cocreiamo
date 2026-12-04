@@ -19,4 +19,14 @@ package WriterGetsTemporaryCredentials {
         subject issuer : Issuer;
         objective { verify writerGetsTemporaryCredentials; }
     }
+
+    verification def test_the_credentials_expire_exactly_one_ttl_after_the_moment_they_are_made {
+        subject issuer : Issuer;
+        objective { verify writerGetsTemporaryCredentials; }
+    }
+
+    verification def test_a_token_about_to_expire_still_gets_the_whole_ttl {
+        subject issuer : Issuer;
+        objective { verify writerGetsTemporaryCredentials; }
+    }
 }

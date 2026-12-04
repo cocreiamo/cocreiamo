@@ -733,7 +733,11 @@ def scanned_files():
     paths = [
         *(ROOT.parent / ".github" / "workflows").glob("*.yml"),
         ROOT / "mise.toml",
-        *(p for p in (ROOT / "mise-tasks").rglob("*") if p.is_file()),
+        *(
+            p
+            for p in (ROOT / "mise-tasks").rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts
+        ),
     ]
 
     def name(path):

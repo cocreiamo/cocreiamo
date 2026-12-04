@@ -5,8 +5,8 @@ red check must leave the ref untouched, which shows as no call to `gh api`.
 """
 
 import pytest
-from sysml_model import ROOT
 from standins import StandIns
+from sysml_model import ROOT
 
 PROMOTE = ROOT / "mise-tasks" / "components" / "promote"
 SHA = "0123456789abcdef0123456789abcdef01234567"
@@ -24,7 +24,9 @@ def tools(tmp_path):
   test*) [ ! -f "$FAKE_DIR/red_test" ];;
 esac""",
     )
-    stand.add("mise", 'grep -qxF "$2" "$FAKE_DIR/red_checks" 2>/dev/null && exit 1; exit 0')
+    stand.add(
+        "mise", 'grep -qxF "$2" "$FAKE_DIR/red_checks" 2>/dev/null && exit 1; exit 0'
+    )
     stand.add("git", f"echo {SHA}")
     stand.add(
         "gh",
@@ -39,9 +41,7 @@ esac""",
 
 
 def promote(tools, folder="services/status"):
-    return tools.run(
-        [PROMOTE], usage_folder=folder, GITHUB_REPOSITORY="o/r"
-    )
+    return tools.run([PROMOTE], usage_folder=folder, GITHUB_REPOSITORY="o/r")
 
 
 def writes(tools):
@@ -52,7 +52,9 @@ def test_component_green_advances_only_on_its_own_pass(tools):
     result = promote(tools)
     assert result.returncode == 0, result.stderr
     # Every package the component depends on is tested and checked, the tests as one call.
-    assert tools.calls("bazelisk")[-1] == "test //shared:test_a //services/status:test_b"
+    assert (
+        tools.calls("bazelisk")[-1] == "test //shared:test_a //services/status:test_b"
+    )
     assert [c for c in tools.calls("mise")] == [
         "run //services/status:check",
         "run //shared:check",
@@ -69,14 +71,14 @@ def test_component_green_advances_only_on_its_own_pass_detects_violation(tools):
     assert tools.calls("mise") == [], "no check runs after a red test"
 
 
-def test_a_red_check_of_a_dependency_leaves_the_ref_untouched(tools):
+def test_component_green_advances_only_on_its_own_pass_red_check(tools):
     tools.file("red_checks", "//shared:check\n")
     result = promote(tools)
     assert result.returncode != 0
     assert writes(tools) == []
 
 
-def test_a_component_with_no_test_still_runs_its_checks(tools):
+def test_component_green_advances_only_on_its_own_pass_no_test(tools):
     tools.file("tests", "")
     result = promote(tools)
     assert result.returncode == 0, result.stderr
@@ -84,7 +86,7 @@ def test_a_component_with_no_test_still_runs_its_checks(tools):
     assert len(tools.calls("mise")) == 2
 
 
-def test_a_new_green_ref_is_created(tools):
+def test_component_green_advances_only_on_its_own_pass_new_ref(tools):
     result = promote(tools)
     assert result.returncode == 0
     (call,) = writes(tools)
@@ -92,7 +94,9 @@ def test_a_new_green_ref_is_created(tools):
     assert f"sha={SHA}" in call and "ref=refs/heads/green/services/status" in call
 
 
-def test_an_existing_green_ref_advances_without_force(tools):
+def test_component_green_advances_only_on_its_own_pass_existing_ref_without_force(
+    tools,
+):
     tools.file("ref_exists")
     result = promote(tools)
     assert result.returncode == 0

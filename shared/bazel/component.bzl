@@ -10,7 +10,7 @@ def component(deps = []):
         name = "files",
         srcs = native.glob(
             ["**"],
-            exclude = ["BUILD.bazel", ".cache/**", "**/node_modules/**", "bazel-*/**"],
+            exclude = ["BUILD.bazel", ".cache/**", "**/__pycache__/**", "**/node_modules/**", "bazel-*/**"],
         ),
         visibility = ["//visibility:public"],
     )

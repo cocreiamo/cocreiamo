@@ -30,7 +30,11 @@ describe("the keys of the hosting platform", () => {
     const configure = (settings = {}) =>
         token(env.AUDIENCE).then((bearer) =>
             worker(unreachable).fetch(
-                new Request(`https://status.${SITE}/config`, { method: "POST", headers: { Authorization: `Bearer ${bearer}` }, body: "{}" }),
+                new Request(`https://status.${SITE}/config`, {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${bearer}` },
+                    body: "{}",
+                }),
                 /** @type {Env} */ ({ ...env, ...settings }),
             ),
         );
@@ -55,7 +59,11 @@ describe("configuration of the service", () => {
         const bearer = await token(env.AUDIENCE);
         const ask = (settings = {}) =>
             worker(keys).fetch(
-                new Request(`https://status.${SITE}/config`, { method: "POST", headers: { Authorization: `Bearer ${bearer}` }, body: "{}" }),
+                new Request(`https://status.${SITE}/config`, {
+                    method: "POST",
+                    headers: { Authorization: `Bearer ${bearer}` },
+                    body: "{}",
+                }),
                 /** @type {Env} */ ({ ...env, ...settings }),
             );
         expect((await ask()).status).toBe(204);
@@ -94,9 +102,7 @@ describe("the checks", () => {
 
     test("test_a_run_is_forgotten_after_exactly_a_day", async () => {
         const now = 10 * DAY;
-        await env.DB.batch(
-            [now - DAY - 1, now - DAY, now - 1].map((at) => env.DB.prepare("INSERT INTO runs (at) VALUES (?)").bind(at)),
-        );
+        await env.DB.batch([now - DAY - 1, now - DAY, now - 1].map((at) => env.DB.prepare("INSERT INTO runs (at) VALUES (?)").bind(at)));
         await schedule({ ...env, CHECKS: queue }, now);
         const kept = (await env.DB.prepare("SELECT at FROM runs ORDER BY at").all()).results.map((row) => row.at);
         expect(kept).toEqual([now - DAY, now - 1, now]);
@@ -109,7 +115,14 @@ describe("the list of sites", () => {
     test("test_the_list_is_read_page_after_page_until_it_is_complete", async () => {
         const pages = [
             { keys: [{ name: "a.example", metadata: entry("o/a") }], list_complete: false, cursor: "next-1" },
-            { keys: [{ name: "b.example", metadata: entry("o/b") }, { name: "off.example", metadata: { ...entry("o/off"), status: false } }], list_complete: false, cursor: "next-2" },
+            {
+                keys: [
+                    { name: "b.example", metadata: entry("o/b") },
+                    { name: "off.example", metadata: { ...entry("o/off"), status: false } },
+                ],
+                list_complete: false,
+                cursor: "next-2",
+            },
             { keys: [{ name: "c.example", metadata: entry("o/c") }], list_complete: true },
         ];
         const cursors = [];

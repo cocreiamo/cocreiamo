@@ -3,9 +3,9 @@ package AChangeTouchesOnlyTheFoldersItLiesIn {
     private import Traceability::*;
 
     requirement aChangeTouchesOnlyTheFoldersItLiesIn {
-        doc /* The change detection of the monorepo shall name a folder as touched when a changed path lies under it, and the workflow shared by the two sites touches both of them. */
+        doc /* The change detection of the monorepo shall name as touched only the components that hold a build target the change affects, as the build graph says. */
         @FitnessFunction { trigger = Trigger::commit; }
-        @Source { kind = SourceKind::decision; decision = "2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo"; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-04-the-whole-monorepo-builds-with-bazel-hermetically"; }
         @Characteristics { type = RequirementType::functional; rationale = "A change to one folder must not pay for the checks of the others."; }
         subject tools : Toolchain;
     }
@@ -17,8 +17,4 @@ package AChangeTouchesOnlyTheFoldersItLiesIn {
         objective { verify aChangeTouchesOnlyTheFoldersItLiesIn; }
     }
 
-    verification def test_components_lists_the_touched_folders {
-        subject tools : Toolchain;
-        objective { verify aChangeTouchesOnlyTheFoldersItLiesIn; }
-    }
 }

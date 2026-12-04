@@ -77,7 +77,7 @@ SECRET_ENVIRONMENT = {
 }
 
 
-def test_an_agent_environment_holds_no_credential():
+def test_an_agent_is_given_no_credential_environment():
     env = d.build_env(SECRET_ENVIRONMENT, "/cache/home")
     assert d.env_faults(env) == []
     assert set(env) <= set(d.ALLOWED_ENVIRONMENT) | {
@@ -90,7 +90,7 @@ def test_an_agent_environment_holds_no_credential():
     assert env["HOME"] == "/cache/home", "the home is the agent's own, never copied"
 
 
-def test_an_agent_environment_holds_no_credential_detects_violation():
+def test_an_agent_is_given_no_credential_environment_detects_violation():
     assert d.env_faults({"GH_TOKEN": "x"})
     assert d.env_faults({"MY_KEY": "x"})
     assert d.env_faults({"SSH_AUTH_SOCK": "/s"})
@@ -100,13 +100,13 @@ def test_an_agent_environment_holds_no_credential_detects_violation():
     assert d.env_faults(d.build_env({"PATH": "/usr/bin", "LANG": "C"}, "/h")) == []
 
 
-def test_the_launcher_alone_is_given_the_bus_of_the_service_manager():
+def test_an_agent_is_given_no_credential_bus_of_the_launcher_only():
     launcher = d.launcher_env(SECRET_ENVIRONMENT)
     assert "DBUS_SESSION_BUS_ADDRESS" in launcher and "XDG_RUNTIME_DIR" in launcher
     assert "GH_TOKEN" not in launcher and "SSH_AUTH_SOCK" not in launcher
 
 
-def test_a_home_with_a_route_to_a_credential_is_a_fault(tmp_path):
+def test_an_agent_is_given_no_credential_home(tmp_path):
     assert d.home_faults(tmp_path) == []
     (tmp_path / ".netrc").write_text("machine x")
     (tmp_path / ".config").mkdir()
@@ -122,18 +122,20 @@ def test_a_home_with_a_route_to_a_credential_is_a_fault(tmp_path):
 # ---- the command that starts an agent ---------------------------------------------------
 
 
-def test_an_agent_is_launched_under_a_memory_limit_and_a_clean_environment():
+def test_an_agent_starts_only_under_its_limits_memory_limit():
     command = d.launch_command(POLICY, "factory-agent-x", {"HOME": "/h", "PATH": "/p"})
     limit = POLICY["local"]["memory_max_megabytes"]
     assert command[:4] == ["systemd-run", "--user", "--scope", "--quiet"]
     assert f"MemoryMax={limit}M" in command
     after = command[command.index("env") :]
-    assert after[:2] == ["env", "-i"], "the agent's environment is exactly the one built"
+    assert after[:2] == ["env", "-i"], (
+        "the agent's environment is exactly the one built"
+    )
     assert after[2:4] == ["HOME=/h", "PATH=/p"]
     assert after[4:] == POLICY["runtime"][POLICY["local"]["runtime"]]["command"]
 
 
-def test_the_memory_limit_of_the_policy_is_declared():
+def test_an_agent_starts_only_under_its_limits_limits_declared():
     assert POLICY["local"]["memory_max_megabytes"] > 0
     assert POLICY["local"]["concurrency"] > 0
 
@@ -153,7 +155,7 @@ def test_only_a_failed_open_agent_pull_request_is_an_event():
         assert d.events_of(other) == [], change
 
 
-def test_an_event_that_is_not_an_identifier_is_dropped():
+def test_only_a_failed_open_agent_pull_request_is_an_event_identifier():
     state = {
         "events": [
             {"id": "e1", "kind": "agent-ready", "subject": "pr-1"},
@@ -164,8 +166,11 @@ def test_an_event_that_is_not_an_identifier_is_dropped():
     assert [e["id"] for e in d.events_of(state)] == ["e1"]
 
 
-def test_a_unit_name_has_only_safe_characters():
-    assert d.unit_name("checks-failed:7:abc/../x") == "factory-agent-checks-failed-7-abc-..-x"
+def test_only_a_failed_open_agent_pull_request_is_an_event_unit_name():
+    assert (
+        d.unit_name("checks-failed:7:abc/../x")
+        == "factory-agent-checks-failed-7-abc-..-x"
+    )
 
 
 # ---- the kill switch, the ledger, the limits ------------------------------------------------
@@ -182,7 +187,7 @@ def test_the_dispatcher_is_off_until_turned_on(tmp_path):
     assert d.kill_switch_set(tmp_path)
 
 
-def test_nothing_starts_while_the_kill_switch_is_set(tmp_path):
+def test_the_dispatcher_is_off_until_turned_on_nothing_starts(tmp_path):
     started, launcher = tick(tmp_path, {"prs": FAILED_PR})
     assert started == [] and launcher.calls == []
 
@@ -196,7 +201,7 @@ def test_an_event_starts_an_agent_once(on):
     assert EVENT_ID in json.loads((on / "handled.json").read_text())
 
 
-def test_an_event_started_once_detects_a_dispatcher_that_forgets(on):
+def test_an_event_starts_an_agent_once_detects_violation(on):
     # The same event with the ledger removed starts again: the ledger is what holds it.
     state = {"prs": FAILED_PR}
     tick(on, state)
@@ -205,7 +210,7 @@ def test_an_event_started_once_detects_a_dispatcher_that_forgets(on):
     assert again == [EVENT_ID]
 
 
-def test_an_agent_that_failed_to_start_is_not_retried(on):
+def test_an_event_starts_an_agent_once_failed_start_not_retried(on):
     state = {"prs": FAILED_PR}
     started, _ = tick(on, state, launcher=Launcher(fail=True))
     assert started == []
@@ -213,21 +218,26 @@ def test_an_agent_that_failed_to_start_is_not_retried(on):
     assert again == [] and launcher.calls == []
 
 
-def test_the_launched_agent_holds_no_credential(on):
+def test_an_agent_is_given_no_credential_launched_agent(on):
     environment = {**SECRET_ENVIRONMENT, "PATH": "/usr/bin", "LANG": "C"}
     _, launcher = tick(on, {"prs": FAILED_PR}, environ=environment)
     (call,) = launcher.calls
-    agent = dict(a.split("=", 1) for a in call["command"] if "=" in a and a[0].isupper())
+    agent = dict(
+        a.split("=", 1) for a in call["command"] if "=" in a and a[0].isupper()
+    )
     assert d.env_faults(agent) == []
-    assert "GH_TOKEN" not in call["command"] and "GH_TOKEN" not in " ".join(call["command"])
+    assert "GH_TOKEN" not in call["command"] and "GH_TOKEN" not in " ".join(
+        call["command"]
+    )
     assert "GH_TOKEN" not in call["env"] and "SSH_AUTH_SOCK" not in call["env"]
     assert "x" not in call["prompt"].split(), "the prompt carries identifiers only"
 
 
-def test_the_agents_that_run_never_pass_the_concurrency(on):
+def test_an_agent_starts_only_under_its_limits_concurrency(on):
     limit = POLICY["local"]["concurrency"]
     events = [
-        {"id": f"e{n}", "kind": "agent-ready", "subject": f"pr-{n}"} for n in range(limit + 3)
+        {"id": f"e{n}", "kind": "agent-ready", "subject": f"pr-{n}"}
+        for n in range(limit + 3)
     ]
     started, _ = tick(on, {"events": events})
     assert len(started) == limit
@@ -236,13 +246,13 @@ def test_the_agents_that_run_never_pass_the_concurrency(on):
     assert later == [], "active scopes count, whoever's ledger they are in"
 
 
-def test_a_kind_that_names_no_role_starts_nothing(on):
+def test_only_a_failed_open_agent_pull_request_is_an_event_role(on):
     events = [{"id": "e1", "kind": "unknown-kind", "subject": "pr-1"}]
     started, _ = tick(on, {"events": events})
     assert started == []
 
 
-def test_not_knowing_the_scopes_is_not_zero(on):
+def test_an_agent_starts_only_under_its_limits_scopes_unknown(on):
     def broken():
         raise subprocess.CalledProcessError(1, "systemctl")
 
@@ -250,23 +260,25 @@ def test_not_knowing_the_scopes_is_not_zero(on):
     assert started == [] and launcher.calls == []
 
 
-def test_a_home_with_a_credential_stops_every_start(on):
+def test_an_agent_is_given_no_credential_home_stops_every_start(on):
     (on / "home").mkdir()
     (on / "home" / ".netrc").write_text("machine x")
     started, launcher = tick(on, {"prs": FAILED_PR})
     assert started == [] and launcher.calls == []
 
 
-def test_two_dispatchers_hold_one_lock(tmp_path):
+def test_two_dispatchers_never_run_together(tmp_path):
     with d.locked(tmp_path):
         probe = subprocess.run(
             [
                 sys.executable,
                 "-c",
-                "import fcntl,sys\n"
-                f"h=open({str(tmp_path / 'lock')!r},'w')\n"
-                "try:\n fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)\n"
-                "except BlockingIOError:\n sys.exit(7)\n",
+                (
+                    "import fcntl,sys\n"
+                    f"h=open({str(tmp_path / 'lock')!r},'w')\n"
+                    "try:\n fcntl.flock(h, fcntl.LOCK_EX | fcntl.LOCK_NB)\n"
+                    "except BlockingIOError:\n sys.exit(7)\n"
+                ),
             ],
             check=False,
         )
@@ -287,12 +299,12 @@ def dispatch(tmp_path, *arguments):
 
 
 @pytest.mark.parametrize("arguments", [(), ("start",), ("on", "off")])
-def test_a_wrong_usage_returns_two(tmp_path, arguments):
+def test_the_dispatcher_is_off_until_turned_on_wrong_usage(tmp_path, arguments):
     result = dispatch(tmp_path, *arguments)
     assert result.returncode == 2 and "usage:" in result.stdout
 
 
-def test_on_and_off_set_the_mark_and_once_with_the_switch_set_starts_nothing(tmp_path):
+def test_the_dispatcher_is_off_until_turned_on_command_line(tmp_path):
     cache = tmp_path / "factory"
     assert dispatch(tmp_path, "on").returncode == 0
     assert (cache / "on").read_text().strip() == "on"

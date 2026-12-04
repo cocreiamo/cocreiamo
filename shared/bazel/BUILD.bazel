@@ -1,7 +1,7 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
 load("@rules_python//python:defs.bzl", "py_binary", "py_library")
 
 exports_files([
-    "node_test.sh",
     "pytest_main.py",
     "sysml_check.py",
     "tofu_test.sh",
@@ -54,5 +54,11 @@ alias(
         ":linux_amd64": "@tofu_linux_amd64//:tofu",
         ":linux_arm64": "@tofu_linux_arm64//:tofu",
     }),
+    visibility = ["//visibility:public"],
+)
+
+js_library(
+    name = "node_tests_main",
+    srcs = ["node_tests_main.mjs"],
     visibility = ["//visibility:public"],
 )

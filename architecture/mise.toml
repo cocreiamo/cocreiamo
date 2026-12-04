@@ -31,7 +31,7 @@ description = "Validate model/ with the SysML v2 pilot, check that every require
 run = [
   "bazelisk test //architecture:model_check",
   'bazelisk run --run_under="cd $PWD &&" //architecture:model_sources',
-  "python -m unittest discover -s tests",
+  "python -I -m unittest discover -s tests",
 ]
 
 [tasks."model:export"]

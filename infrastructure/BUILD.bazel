@@ -6,9 +6,19 @@ load("//shared/bazel:tofu.bzl", "tofu_suite")
 
 pytest_suite(
     hermetic = [
-        "test_budgets.py",
         "test_classify.py",
+        "test_units.py",
     ],
+    sandboxed_off = {
+    },
+    mise_only = {
+        "test_budgets.py": "runs bazelisk",
+        "test_pipeline.py": "runs tofu",
+        "test_pipeline_tasks.py": "runs git in a copy of the tasks",
+        "test_repository.py": "runs mise tasks that run bazelisk",
+        "test_tasks.py": "runs the tasks of the pipeline",
+        "test_traceability.py": "runs bazelisk",
+    },
     data = ["//:mise.toml", "//:workflows", "//shared:files"],
     directory = "tests/repository",
 )

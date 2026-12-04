@@ -13,7 +13,7 @@ import re
 from sysml_model import ROOT
 
 SKILLS = ROOT / "skills"
-IGNORED = {".git", ".cache", ".venv", "node_modules"}
+IGNORED = {".git", ".cache", ".venv", "node_modules", "__pycache__"}
 SUFFIXES = {".md", ".sysml", ".py", ".toml", ".yml", ".yaml"}
 THIS_FILE = "tests/test_citations.py"
 NUMBERS = r"rules? (\d+)(?: (to|and) (\d+))?"

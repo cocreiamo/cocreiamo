@@ -72,7 +72,7 @@ const deletes = (store) =>
 const minute = (n) => `2026-12-01T10:0${n}:00Z`;
 
 // A site that holds what every site must hold.
-const PAGES = { "index.html": "<!doctype html><html lang=\"en\"><title>t</title>home", "404.html": "lost", "assets/site.css": "css" };
+const PAGES = { "index.html": '<!doctype html><html lang="en"><title>t</title>home', "404.html": "lost", "assets/site.css": "css" };
 
 describe("publish", () => {
     test("a built site is uploaded under a version named by the clock and made live last", () => {
@@ -119,8 +119,17 @@ describe("publish", () => {
             const done = site(store, withHeaders(store, "publish", built(store.dir, PAGES)), { now: minute(n) });
             assert.equal(done.status, 0, done.stderr);
         }
-        const versions = [...new Set(Object.keys(objects(store)).filter((k) => k.startsWith("versions/")).map((k) => k.split("/")[1]))];
-        assert.deepEqual(versions.sort(), [1, 2, 3, 4, 5].map((n) => minute(n).replaceAll(":", "-")));
+        const versions = [
+            ...new Set(
+                Object.keys(objects(store))
+                    .filter((k) => k.startsWith("versions/"))
+                    .map((k) => k.split("/")[1]),
+            ),
+        ];
+        assert.deepEqual(
+            versions.sort(),
+            [1, 2, 3, 4, 5].map((n) => minute(n).replaceAll(":", "-")),
+        );
         assert.deepEqual(deletes(store), [1000, 204]);
     });
 });
@@ -148,11 +157,7 @@ describe("versions and rollback", () => {
         }
         const listed = site(store, ["versions"], { page: "2" });
         assert.equal(listed.status, 0, listed.stderr);
-        assert.deepEqual(listed.stdout.trim().split("\n"), [
-            "2026-12-01T10-00-00Z",
-            "2026-12-01T10-01-00Z",
-            "2026-12-01T10-02-00Z  live",
-        ]);
+        assert.deepEqual(listed.stdout.trim().split("\n"), ["2026-12-01T10-00-00Z", "2026-12-01T10-01-00Z", "2026-12-01T10-02-00Z  live"]);
     });
 
     test("a rollback goes to the version before, or to the one named", () => {
@@ -205,9 +210,13 @@ describe("the command", () => {
 
     test("a check needs no credential and fails on a site that lacks what every site must hold", () => {
         const store = bucket("check");
-        const done = site(store, withHeaders(store, "check", built(store.dir, { "index.html": "<script src=https://cdn.example/x.js></script>" })), {
-            env: { SITE_BUCKET: "", R2_ACCOUNT_ID: "" },
-        });
+        const done = site(
+            store,
+            withHeaders(store, "check", built(store.dir, { "index.html": "<script src=https://cdn.example/x.js></script>" })),
+            {
+                env: { SITE_BUCKET: "", R2_ACCOUNT_ID: "" },
+            },
+        );
         assert.equal(done.status, 1);
         assert.match(done.stderr, /faults/);
     });

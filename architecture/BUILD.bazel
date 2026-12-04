@@ -1,6 +1,9 @@
 load("//shared/bazel:component.bzl", "component")
+load("//shared/bazel:pytest.bzl", "pytest_suite")
 load("//shared/bazel:python_tool.bzl", "python_tool")
 load("//shared/bazel:sysml.bzl", "model_check", "model_export")
+
+pytest_suite(mise_only = {"test_model_sources.py": "runs bazelisk"})
 
 component(deps = ["//shared"])
 

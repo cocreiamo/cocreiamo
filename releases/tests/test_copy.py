@@ -158,10 +158,15 @@ def test_a_tag_that_cannot_be_read_is_not_taken_for_a_missing_one(registry, mess
         f"ghcr.io/cocreiamo/anima-candidates/server@{DIGEST.upper()}",
     ],
 )
-def test_a_source_that_is_not_an_organization_image_by_digest_is_refused(registry, source):
+def test_a_source_that_is_not_an_organization_image_by_digest_is_refused(
+    registry, source
+):
     result = registry.run(source=source)
     assert result.returncode == 2
-    assert "the source is not an image of the organization named by digest" in result.stderr
+    assert (
+        "the source is not an image of the organization named by digest"
+        in result.stderr
+    )
     assert registry.calls() == []
 
 
@@ -175,7 +180,9 @@ def test_a_source_that_is_not_an_organization_image_by_digest_is_refused(registr
         "ghcr.io/cocreiamo/anima:" + "a" * 129,
     ],
 )
-def test_a_target_that_is_not_an_organization_image_with_a_tag_is_refused(registry, target):
+def test_a_target_that_is_not_an_organization_image_with_a_tag_is_refused(
+    registry, target
+):
     result = registry.run(target=target)
     assert result.returncode == 2
     assert "the target is not an image of the organization with a tag" in result.stderr
@@ -192,7 +199,9 @@ def test_every_declared_route_is_allowed(registry):
     assert declared_routes()
     for source_namespace, package in declared_routes():
         source = f"ghcr.io/cocreiamo/{source_namespace}/server@{DIGEST}"
-        result = registry.run(source=source, target=f"ghcr.io/cocreiamo/{package}:1.0.0")
+        result = registry.run(
+            source=source, target=f"ghcr.io/cocreiamo/{package}:1.0.0"
+        )
         assert result.returncode == 0, (source_namespace, package, result.stderr)
 
 
@@ -200,7 +209,10 @@ def test_every_declared_route_is_allowed(registry):
     "source, target",
     [
         # A pair that is not declared, in either direction.
-        (f"ghcr.io/cocreiamo/anima/server@{DIGEST}", "ghcr.io/cocreiamo/anima-candidates:1"),
+        (
+            f"ghcr.io/cocreiamo/anima/server@{DIGEST}",
+            "ghcr.io/cocreiamo/anima-candidates:1",
+        ),
         (SOURCE, "ghcr.io/cocreiamo/other:1.2.3"),
         # The source must be inside the namespace, not merely start with its name.
         (f"ghcr.io/cocreiamo/anima-candidates-x/server@{DIGEST}", TARGET),

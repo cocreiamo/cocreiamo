@@ -70,8 +70,12 @@ run "exactly_two_credentials_go_to_the_repository_of_the_worker" {
   command = plan
 
   assert {
-    condition     = toset(keys(github_actions_secret.worker)) == toset(["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"])
-    error_message = "The repository of the Worker holds the account and the deploy token, nothing else."
+    condition     = toset(keys(github_actions_environment_secret.worker)) == toset(["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"])
+    error_message = "The Environment of the Worker holds the account and the deploy token, nothing else."
+  }
+  assert {
+    condition     = github_repository_environment.deploy.deployment_branch_policy[0].custom_branch_policies && !github_repository_environment.deploy.deployment_branch_policy[0].protected_branches && github_repository_environment_deployment_policy.deploy_from_main.branch_pattern == "main"
+    error_message = "Only the default branch enters the Environment that holds the deploy token."
   }
 }
 

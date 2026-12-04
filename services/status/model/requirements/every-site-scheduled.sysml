@@ -20,4 +20,9 @@ package EverySiteScheduled {
         subject monitor : Monitor;
         objective { verify everySiteScheduled; }
     }
+
+    verification def test_the_list_is_read_page_after_page_until_it_is_complete {
+        subject monitor : Monitor;
+        objective { verify everySiteScheduled; }
+    }
 }
