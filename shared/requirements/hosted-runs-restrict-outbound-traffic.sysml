@@ -4,7 +4,7 @@ package HostedRunsRestrictOutboundTraffic {
 
     requirement hostedRunsRestrictOutboundTraffic {
         doc /* Every hosted job shall reach only the network destinations its workflow
-             * declares, and any other attempt shall be blocked and reported. */
+             * declares; any other attempt is blocked and reported. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "A compromised step cannot send data anywhere it likes."; }

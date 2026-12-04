@@ -3,8 +3,8 @@ package ReleasePullRequestIsMergedOnlyByTheFounder {
     private import Traceability::*;
 
     requirement releasePullRequestIsMergedOnlyByTheFounder {
-        doc /* A release pull request shall stay open until the founder merges it, and no
-             * workflow or agent shall merge it. */
+        doc /* A release pull request shall stay open until the founder merges it; no workflow
+             * or agent merges it. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "Publishing is a one-way door."; }

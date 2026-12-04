@@ -5,8 +5,8 @@ package ComponentGreenAdvancesOnlyOnItsOwnPass {
     requirement componentGreenAdvancesOnlyOnItsOwnPass {
         doc /* The green ref of a component, green/<folder>, shall advance only to a commit of
              * main on which the tests of that component and of every component it depends on
-             * passed, as the build graph declares them, and a red run shall leave it at the
-             * last commit that passed. */
+             * passed, as the build graph declares them; a red run leaves it at the last
+             * commit that passed. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "A fragile component does not stop the release of the others, and nothing is released from a commit that failed."; }

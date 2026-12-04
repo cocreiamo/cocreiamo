@@ -4,7 +4,7 @@ package BuildsShareARemoteCacheAndRunOnlyAffectedTargets {
 
     requirement buildsShareARemoteCacheAndRunOnlyAffectedTargets {
         doc /* A hosted build shall read and write a remote cache of the organization, and a
-             * pull request shall build and test only the targets its change can affect. */
+             * pull request builds and tests only the targets its change can affect. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "Hosted runs stay fast as the monorepo grows."; }

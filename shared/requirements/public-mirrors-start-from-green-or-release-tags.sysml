@@ -3,8 +3,8 @@ package PublicMirrorsStartFromGreenOrReleaseTags {
     private import Traceability::*;
 
     requirement publicMirrorsStartFromGreenOrReleaseTags {
-        doc /* A public mirror of a component shall be fed only from its green ref or its
-             * release tags, never from main. */
+        doc /* A public mirror of a component shall take its commits only from the green ref
+             * of the component or from its release tags, never from main. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "Outsiders never see a commit that failed."; }

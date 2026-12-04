@@ -21,7 +21,7 @@ touches: ["services/build-cache/**", "infrastructure/build-cache/**"]
 
 ## Description
 
-The build-cache bucket exists (ADR 0015). Add the HTTP cache protocol of Bazel (`/ac/<hash>`, `/cas/<hash>`) to the Worker: reads public, writes only with the token of a job of the default branch or of a green promotion, as the Worker already checks; add a lifecycle rule for the prefix; point `.bazelrc` of CI at it. Serves `buildsShareARemoteCacheAndRunOnlyAffectedTargets`. Done when a second CI run of an unchanged commit takes its results from the cache.
+As ADR 0002 of `services/build-cache` decides: the Worker speaks the Bazel HTTP cache protocol (`/ac/<hash>`, `/cas/<hash>`) and writes through its bucket binding; reads go straight to the bucket's public name; a write presents the job's token through Bazel's credential helper and is accepted only from a push of the default branch or a promotion; a `/cas/` write whose SHA-256 differs from its key is refused. Remove the signing of temporary credentials. Add a lifecycle rule for the prefixes and point the `.bazelrc` of CI at the cache. Serves `buildsShareARemoteCacheAndRunOnlyAffectedTargets`. Done when a second CI run of an unchanged commit takes its results from the cache and a pull request's write is refused.
 
 ## Log
 

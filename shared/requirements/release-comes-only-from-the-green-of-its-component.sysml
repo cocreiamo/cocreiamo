@@ -3,8 +3,8 @@ package ReleaseComesOnlyFromTheGreenOfItsComponent {
     private import Traceability::*;
 
     requirement releaseComesOnlyFromTheGreenOfItsComponent {
-        doc /* A component shall be released only from a commit that its green ref has
-             * reached, never from main. */
+        doc /* The release of a component shall start only from a commit that the green ref of
+             * the component has reached, never from main. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "What is released always passed its own tests and those of its dependencies."; }

@@ -255,7 +255,7 @@ run = "bazelisk build //..."
 description = "Remove the outputs of Bazel and the caches of the tools, never a tracked file"
 run = [
   "bazelisk clean",
-  "find . \\( -path ./third_party -o -name node_modules -o -name .git \\) -prune -o -type d \\( -name .cache -o -name .ruff_cache -o -name .pytest_cache \\) -prune -exec rm -rf {} +",
+  "find . \\( -path ./third_party -o -path ./.worktrees -o -name node_modules -o -name .git \\) -prune -o -type d \\( -name .cache -o -name .ruff_cache -o -name .pytest_cache \\) -prune -exec rm -rf {} +",
 ]
 
 [tasks."links:check"]

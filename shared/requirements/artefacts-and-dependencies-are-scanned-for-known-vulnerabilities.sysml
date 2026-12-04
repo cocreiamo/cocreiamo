@@ -3,8 +3,8 @@ package ArtefactsAndDependenciesAreScannedForKnownVulnerabilities {
     private import Traceability::*;
 
     requirement artefactsAndDependenciesAreScannedForKnownVulnerabilities {
-        doc /* Every image, lock file and declared dependency of the monorepo shall be scanned
-             * for known vulnerabilities before the merge and on a schedule. */
+        doc /* A scan for known vulnerabilities shall read every image, lock file and declared
+             * dependency of the monorepo before the merge and on a schedule. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "A known vulnerability is found before it ships and after it is disclosed."; }

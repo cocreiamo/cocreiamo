@@ -4,8 +4,8 @@ package WorkflowsCancelOnlySupersededCheckRuns {
 
     requirement workflowsCancelOnlySupersededCheckRuns {
         doc /* A workflow of the commit or review moment shall cancel the run that a newer
-             * push supersedes, and a workflow that releases, applies, mirrors or synchronises
-             * shall never cancel a run in progress. */
+             * push supersedes, while a workflow that releases, applies, mirrors or
+             * synchronises never cancels a run in progress. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "Checks do not waste runners, and a cancelled release never leaves a registry or a branch half changed."; }
