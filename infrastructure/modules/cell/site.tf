@@ -110,6 +110,13 @@ resource "github_repository_environment_deployment_policy" "site_from_main" {
   repository     = each.value.repository
   environment    = github_repository_environment.site[each.key].environment
   branch_pattern = "main"
+
+  lifecycle {
+    postcondition {
+      condition     = self.branch_pattern == "main"
+      error_message = "The deployment policy of the Environment of a site is the main branch alone."
+    }
+  }
 }
 
 resource "github_actions_environment_variable" "bucket" {
@@ -128,6 +135,31 @@ resource "github_actions_environment_secret" "site" {
   environment = github_repository_environment.site[each.value.site].environment
   secret_name = each.value.name
   value       = local.secrets[each.value.site][each.value.name]
+
+  lifecycle {
+    precondition {
+      condition = (
+        github_repository_environment_deployment_policy.site_from_main[each.value.site].branch_pattern == "main" &&
+        github_repository_environment.site[each.value.site].deployment_branch_policy[0].custom_branch_policies &&
+        !github_repository_environment.site[each.value.site].deployment_branch_policy[0].protected_branches
+      )
+      error_message = "A credential goes into an Environment only when its deployment policy admits the main branch alone."
+    }
+  }
+}
+
+# The boundary between this cell and the repository of a site: the token that
+# publishes sits in an Environment that only the default branch enters. A
+# check reports it at every plan, whatever the secrets do.
+check "site_environments_admit_main_only" {
+  assert {
+    condition = alltrue([
+      for key, environment in github_repository_environment.site :
+      github_repository_environment_deployment_policy.site_from_main[key].branch_pattern == "main" &&
+      environment.deployment_branch_policy[0].custom_branch_policies
+    ])
+    error_message = "The Environment of a site admits more than the main branch."
+  }
 }
 
 # The name a site answers at is attached to the Worker of the sites here, by

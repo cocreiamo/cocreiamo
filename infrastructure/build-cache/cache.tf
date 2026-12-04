@@ -138,6 +138,13 @@ resource "github_repository_environment_deployment_policy" "deploy_from_main" {
   repository     = module.contract.worker_repository
   environment    = github_repository_environment.deploy.environment
   branch_pattern = "main"
+
+  lifecycle {
+    postcondition {
+      condition     = self.branch_pattern == "main"
+      error_message = "The deployment policy of the deploy Environment is the main branch alone."
+    }
+  }
 }
 
 resource "github_actions_environment_secret" "worker" {
@@ -147,4 +154,28 @@ resource "github_actions_environment_secret" "worker" {
   environment = github_repository_environment.deploy.environment
   secret_name = each.key
   value       = local.secrets[each.key]
+
+  lifecycle {
+    precondition {
+      condition = (
+        github_repository_environment_deployment_policy.deploy_from_main.branch_pattern == "main" &&
+        github_repository_environment.deploy.deployment_branch_policy[0].custom_branch_policies &&
+        !github_repository_environment.deploy.deployment_branch_policy[0].protected_branches
+      )
+      error_message = "A credential goes into an Environment only when its deployment policy admits the main branch alone."
+    }
+  }
+}
+
+# The boundary between this unit and the repository of the Worker: the
+# credentials of the deploy sit in an Environment that only the default
+# branch enters. A check reports it at every plan, whatever the secrets do.
+check "deploy_environment_admits_main_only" {
+  assert {
+    condition = (
+      github_repository_environment_deployment_policy.deploy_from_main.branch_pattern == "main" &&
+      github_repository_environment.deploy.deployment_branch_policy[0].custom_branch_policies
+    )
+    error_message = "The Environment of the deploy admits more than the main branch."
+  }
 }

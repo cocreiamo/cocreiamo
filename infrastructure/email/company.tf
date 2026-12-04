@@ -115,6 +115,7 @@ resource "aws_budgets_budget" "monthly" {
 # What the contract says is read back from the platform: the account the
 # role of the job holds must be the sending account the cells are told of,
 # or the plan fails.
+# tflint-ignore: terraform_unused_declarations
 data "aws_caller_identity" "contract" {
   lifecycle {
     postcondition {

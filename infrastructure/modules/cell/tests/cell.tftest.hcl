@@ -228,6 +228,10 @@ run "a_token_kept_in_an_environment_is_not_in_the_repository" {
     condition     = github_repository_environment_deployment_policy.site_from_main["other-example-www"].branch_pattern == "main"
     error_message = "The Environment of a site is entered only from the default branch."
   }
+  assert {
+    condition     = !github_repository_environment.site["other-example-www"].deployment_branch_policy[0].protected_branches && github_repository_environment.site["other-example-www"].deployment_branch_policy[0].custom_branch_policies
+    error_message = "Only the branches the policy lists enter the Environment of a site."
+  }
 }
 
 run "test_R47_one_list_of_the_sites" {

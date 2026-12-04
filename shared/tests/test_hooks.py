@@ -8,11 +8,14 @@ cases of a hook are a function of the answer it is asked for, so that its compan
 one that always refuses, and see the cases fail.
 """
 
+import atexit
+import functools
 import json
 import os
 import shutil
 import stat
 import subprocess
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -48,8 +51,10 @@ def run_hook(hook, command, cwd=None, env=None):
 @pytest.fixture
 def exec_dir():
     """A directory where scripts may be executed (the temporary root of the system may not
-    allow it), removed afterwards."""
-    directory = ROOT / ".cache" / "hooks-tests" / uuid.uuid4().hex
+    allow it), removed afterwards. It is outside the repository: Bazel reads the folders of the
+    repository while the tests run, and one that appears and goes breaks its package loading."""
+    base = Path.home() / ".cache" / "cocreiamo-hooks-tests"
+    directory = base / uuid.uuid4().hex
     directory.mkdir(parents=True)
     yield directory
     shutil.rmtree(directory)
@@ -63,7 +68,19 @@ DESCRIPTION = (
 )
 
 
-def through_adapter(command, cwd=None):
+@functools.cache
+def adapter_with_only(hook):
+    """A hooks directory that holds only HOOK (and the library it sources), so that the adapter
+    runs the one hook under test and not every hook of hooks/ for each case: the adapter's own
+    handling of all the hooks is tried in test_agent_adapter_only_translates."""
+    directory = Path(tempfile.mkdtemp(prefix="hook-adapter-"))
+    atexit.register(shutil.rmtree, directory, ignore_errors=True)
+    (directory / hook).symlink_to(HOOKS / hook)
+    (directory / "lib").symlink_to(HOOKS / "lib")
+    return directory
+
+
+def through_adapter(command, cwd=None, hook=None):
     payload = {
         "tool_name": "Bash",
         "tool_input": {"command": command, "description": DESCRIPTION},
@@ -75,7 +92,9 @@ def through_adapter(command, cwd=None):
         text=True,
         check=False,
         cwd=cwd,
-        env=clean_env(),
+        env=clean_env(
+            **({"COCREIAMO_HOOKS_DIR": str(adapter_with_only(hook))} if hook else {})
+        ),
     )
 
 
@@ -86,7 +105,7 @@ def refused(hook, command, cwd=None):
     if result.returncode != 0:
         assert result.returncode == 2, (command, result)
         assert len(result.stderr.strip().splitlines()) == 1, result.stderr
-    via = through_adapter(command, cwd)
+    via = through_adapter(command, cwd, hook)
     if result.returncode == 2:
         assert via.returncode == 2, (command, via)
     else:
@@ -102,6 +121,29 @@ def always_refuses(command, cwd=None):
     return True
 
 
+def check_cases(refuse, refused_commands, allowed_commands):
+    for command in refused_commands:
+        assert refuse(command), command
+    for command in allowed_commands:
+        assert not refuse(command), command
+
+
+def rows(refused_commands, allowed_commands, extra=()):
+    """One test row per case, so that the runner can spread them: the rows keep the name of the
+    test that holds them."""
+    return [
+        *(
+            pytest.param(c, True, id=f"refuses-{i:03d}")
+            for i, c in enumerate(refused_commands)
+        ),
+        *(
+            pytest.param(c, False, id=f"allows-{i:03d}")
+            for i, c in enumerate(allowed_commands)
+        ),
+        *extra,
+    ]
+
+
 def cases_fail_for_stand_ins(cases):
     """The cases hold for neither a hook that always allows nor one that always refuses."""
     for stand_in_hook in (always_allows, always_refuses):
@@ -114,87 +156,88 @@ def cases_fail_for_stand_ins(cases):
 RM = "refuse-recursive-rm-of-temporary-root"
 
 
+RM_REFUSED = (
+    "rm -rf /tmp",
+    "rm -r /var/tmp/",
+    "rm -rf $TMPDIR",
+    "rm -rf /tmp/*",
+    "rm -rf /tmp//",
+    'rm -rf "${TMPDIR}"',
+    'rm -rf "/tmp/claude-*"',
+    "cd x && sudo rm --recursive /tmp/a?",
+    "bash -c 'rm -rf /tmp/*'",
+    'echo ok; sh -c "rm -r $TMPDIR"',
+    "rm -rf \\\n/tmp/*",
+    "echo a && \\\nrm -rf /tmp/*",
+    "{ rm -r /tmp; }",
+    "( rm -r /tmp )",
+    "env -i rm -rf /tmp/*",
+    "sudo -u root rm -rf /tmp",
+    "timeout 5 rm -rf /tmp/*",
+    "echo $(rm -rf /tmp/*)",
+    "ls | xargs rm -rf /tmp/*",
+    "if true; then rm -rf /tmp/*; fi",
+    "echo 'unterminated",
+    "\\rm -rf /tmp/*",
+    "rm -rf /t\\mp/*",
+    "bash -ce 'rm -rf /tmp/*'",
+    "sudo --user root rm -rf /tmp/*",
+    "ls | xargs --max-args 1 rm -rf /tmp/*",
+    'env -S "rm -rf /tmp/*"',
+    "rm -rf /tmp/../tmp",
+    'watch "rm -rf /tmp/*"',
+    'echo > "$(rm -rf /tmp/*)"',
+    "diff <(rm -rf /tmp/*) x",
+    "case x in y) : ;; *) rm -rf /tmp ;; esac",
+    "true && false || rm -rf /tmp/*",
+    "f() { rm -rf /tmp/*; }; f",
+    "X=$(rm -rf /tmp/*) true",
+    "export Y=$(rm -rf /tmp/*)",
+    "! rm -rf /tmp/*",
+    'rm -rf "$TMPDIR"/*',
+    "rm -rf /tmp/{a,b}*",
+    '"rm" -rf /tmp/*',
+    "r'm' -rf /tmp/*",
+    "command -p rm -rf /tmp/*",
+    "nice -n 5 ionice -c 3 rm -rf /tmp/*",
+    "timeout --signal=KILL 5 rm -rf /tmp/*",
+    "xargs -0 -I{} rm -rf /tmp/*",
+    "eval 'eval \"rm -rf /tmp/*\"'",
+    "bash -c \"bash -c 'rm -rf /tmp/*'\"",
+    "sh <<EOF\nrm -rf /tmp/*\nEOF",
+    "coproc rm -rf /tmp/*",
+    "rm -rf /tmp/* &",
+    "rm -rf -- /tmp/*",
+    "rm -Rf /var/tmp/x*",
+    "bash -o pipefail -c 'rm -rf /tmp/*'",
+)
+RM_ALLOWED = (
+    "rm -rf /tmp/my-own-dir",
+    "rm /tmp/*",
+    "rm -rf ./build",
+    "echo rm -rf /tmp",
+    "git commit -m 'rm -rf /tmp'",
+    'git commit -m "never rm -rf /tmp/*; use mktemp"',
+    'grep -rn "rm -rf /tmp/*" docs',
+    "ls /tmp",
+    "echo a && \\\necho b",
+    "cat > n.md <<EOF\nrm -rf /tmp/*\nEOF",
+    "echo a # rm -rf /tmp/*",
+    "rm -rf ./x \\\n./y",
+    'rm -rf "$(mktemp -d)"',
+    'f() { rm -rf "$1"; }; f /tmp/mine',
+    "git commit -m \"$(printf %s 'rm -rf /tmp/*')\"",
+    "printf '%s\\n' 'rm -rf /tmp/*' > notes.txt",
+    "cat <<-EOF\n\trm -rf /tmp/*\n\tEOF",
+    "echo $((1+(2)))",
+    "python3 -c 'print(1)'",
+    'bash deploy.sh -conf "if then"',
+    'for f in a; do "it is (odd"; done',
+)
+
+
 def rm_cases(refuse):
-    for command in (
-        "rm -rf /tmp",
-        "rm -r /var/tmp/",
-        "rm -rf $TMPDIR",
-        "rm -rf /tmp/*",
-        "rm -rf /tmp//",
-        'rm -rf "${TMPDIR}"',
-        'rm -rf "/tmp/claude-*"',
-        "cd x && sudo rm --recursive /tmp/a?",
-        "bash -c 'rm -rf /tmp/*'",
-        'echo ok; sh -c "rm -r $TMPDIR"',
-        "rm -rf \\\n/tmp/*",
-        "echo a && \\\nrm -rf /tmp/*",
-        "{ rm -r /tmp; }",
-        "( rm -r /tmp )",
-        "env -i rm -rf /tmp/*",
-        "sudo -u root rm -rf /tmp",
-        "timeout 5 rm -rf /tmp/*",
-        "echo $(rm -rf /tmp/*)",
-        "ls | xargs rm -rf /tmp/*",
-        "if true; then rm -rf /tmp/*; fi",
-        "echo 'unterminated",
-        "\\rm -rf /tmp/*",
-        "rm -rf /t\\mp/*",
-        "bash -ce 'rm -rf /tmp/*'",
-        "sudo --user root rm -rf /tmp/*",
-        "ls | xargs --max-args 1 rm -rf /tmp/*",
-        'env -S "rm -rf /tmp/*"',
-        "rm -rf /tmp/../tmp",
-        'watch "rm -rf /tmp/*"',
-        'echo > "$(rm -rf /tmp/*)"',
-        "diff <(rm -rf /tmp/*) x",
-        "case x in y) : ;; *) rm -rf /tmp ;; esac",
-        "true && false || rm -rf /tmp/*",
-        "f() { rm -rf /tmp/*; }; f",
-        "X=$(rm -rf /tmp/*) true",
-        "export Y=$(rm -rf /tmp/*)",
-        "! rm -rf /tmp/*",
-        'rm -rf "$TMPDIR"/*',
-        "rm -rf /tmp/{a,b}*",
-        '"rm" -rf /tmp/*',
-        "r'm' -rf /tmp/*",
-        "command -p rm -rf /tmp/*",
-        "nice -n 5 ionice -c 3 rm -rf /tmp/*",
-        "timeout --signal=KILL 5 rm -rf /tmp/*",
-        "xargs -0 -I{} rm -rf /tmp/*",
-        "eval 'eval \"rm -rf /tmp/*\"'",
-        "bash -c \"bash -c 'rm -rf /tmp/*'\"",
-        "sh <<EOF\nrm -rf /tmp/*\nEOF",
-        "coproc rm -rf /tmp/*",
-        "rm -rf /tmp/* &",
-        "rm -rf -- /tmp/*",
-        "rm -Rf /var/tmp/x*",
-        "bash -o pipefail -c 'rm -rf /tmp/*'",
-    ):
-        assert refuse(command), command
-    for command in (
-        "rm -rf /tmp/my-own-dir",
-        "rm /tmp/*",
-        "rm -rf ./build",
-        "echo rm -rf /tmp",
-        "git commit -m 'rm -rf /tmp'",
-        'git commit -m "never rm -rf /tmp/*; use mktemp"',
-        'grep -rn "rm -rf /tmp/*" docs',
-        "ls /tmp",
-        "echo a && \\\necho b",
-        "cat > n.md <<EOF\nrm -rf /tmp/*\nEOF",
-        "echo a # rm -rf /tmp/*",
-        "rm -rf ./x \\\n./y",
-        'rm -rf "$(mktemp -d)"',
-        'f() { rm -rf "$1"; }; f /tmp/mine',
-        "git commit -m \"$(printf %s 'rm -rf /tmp/*')\"",
-        "printf '%s\\n' 'rm -rf /tmp/*' > notes.txt",
-        "cat <<-EOF\n\trm -rf /tmp/*\n\tEOF",
-        "echo $((1+(2)))",
-        "python3 -c 'print(1)'",
-        'bash deploy.sh -conf "if then"',
-        'for f in a; do "it is (odd"; done',
-    ):
-        assert not refuse(command), command
+    check_cases(refuse, RM_REFUSED, RM_ALLOWED)
 
 
 def parser_outcome(directory, tool, body, command):
@@ -226,9 +269,17 @@ def parser_failure_cases(directory):
     assert parser_outcome(directory, "shfmt", warned, "echo hi").returncode == 0
 
 
-def test_hook_refuses_recursive_removal_of_temporary_root(exec_dir):
-    rm_cases(lambda command: refused(RM, command))
-    parser_failure_cases(exec_dir)
+PARSER_FAILURES = pytest.param(None, None, id="parser-failures")
+
+
+@pytest.mark.parametrize(
+    "command, expected", rows(RM_REFUSED, RM_ALLOWED, [PARSER_FAILURES])
+)
+def test_hook_refuses_recursive_removal_of_temporary_root(command, expected, exec_dir):
+    if command is None:
+        parser_failure_cases(exec_dir)
+    else:
+        assert refused(RM, command) is expected, command
 
 
 def test_hook_refuses_recursive_removal_of_temporary_root_detects_violation(exec_dir):
@@ -248,44 +299,46 @@ def test_hook_refuses_recursive_removal_of_temporary_root_detects_violation(exec
 LOOP = "refuse-sleep-loop"
 
 
+LOOP_REFUSED = (
+    f"for i in 1 2 3; do {SLEEP} 5; done",
+    f"while true; do gh run view 1; {SLEEP} 30; done",
+    f"until test -f x; do {SLEEP} 1; done",
+    f"i=0\nwhile [ $i -lt 3 ]\ndo\n  {SLEEP} 2\ndone",
+    f"bash -c 'while true; do {SLEEP} 1; done'",
+    f"while true; do \\\n  {SLEEP} 1; done",
+    f"{{ for i in 1; do {SLEEP} 1; done; }}",
+    f"for i in 1; do timeout 5 {SLEEP} 1; done",
+    f"for i in 1; do echo $({SLEEP} 1); done",
+    f"echo a | xargs sh -c 'while true; do {SLEEP} 1; done'",
+    f"while true; do env -i {SLEEP} 1; done",
+    f"if true; then while true; do {SLEEP} 1; done; fi",
+)
+LOOP_ALLOWED = (
+    f"{SLEEP} 5",
+    f"echo hi && {SLEEP} 1 && echo there",
+    f"echo 'while true; do {SLEEP} 1; done'",
+    "for f in a b; do echo $f; done",
+    f'git commit -m "no more: while true; do {SLEEP} 1; done"',
+    f"grep 'until x; do {SLEEP} 1' notes",
+    f"bash -c 'echo a'; {SLEEP} 1",
+    f"for f in a; do echo $f; done && {SLEEP} 5",
+    f"while read l; do echo $l; done < x; {SLEEP} 2",
+    f"for f in a; do echo $f; done\n{SLEEP} 5",
+    f"cat > n.md <<EOF\nwhile true; do {SLEEP} 1; done\nEOF",
+    f"echo a # for i in 1; do {SLEEP} 1; done",
+    f"timeout 5 {SLEEP} 1",
+    "echo a && \\\necho b",
+    "echo $(true)",
+)
+
+
 def loop_cases(refuse):
-    for command in (
-        f"for i in 1 2 3; do {SLEEP} 5; done",
-        f"while true; do gh run view 1; {SLEEP} 30; done",
-        f"until test -f x; do {SLEEP} 1; done",
-        f"i=0\nwhile [ $i -lt 3 ]\ndo\n  {SLEEP} 2\ndone",
-        f"bash -c 'while true; do {SLEEP} 1; done'",
-        f"while true; do \\\n  {SLEEP} 1; done",
-        f"{{ for i in 1; do {SLEEP} 1; done; }}",
-        f"for i in 1; do timeout 5 {SLEEP} 1; done",
-        f"for i in 1; do echo $({SLEEP} 1); done",
-        f"echo a | xargs sh -c 'while true; do {SLEEP} 1; done'",
-        f"while true; do env -i {SLEEP} 1; done",
-        f"if true; then while true; do {SLEEP} 1; done; fi",
-    ):
-        assert refuse(command), command
-    for command in (
-        f"{SLEEP} 5",
-        f"echo hi && {SLEEP} 1 && echo there",
-        f"echo 'while true; do {SLEEP} 1; done'",
-        "for f in a b; do echo $f; done",
-        f'git commit -m "no more: while true; do {SLEEP} 1; done"',
-        f"grep 'until x; do {SLEEP} 1' notes",
-        f"bash -c 'echo a'; {SLEEP} 1",
-        f"for f in a; do echo $f; done && {SLEEP} 5",
-        f"while read l; do echo $l; done < x; {SLEEP} 2",
-        f"for f in a; do echo $f; done\n{SLEEP} 5",
-        f"cat > n.md <<EOF\nwhile true; do {SLEEP} 1; done\nEOF",
-        f"echo a # for i in 1; do {SLEEP} 1; done",
-        f"timeout 5 {SLEEP} 1",
-        "echo a && \\\necho b",
-        "echo $(true)",
-    ):
-        assert not refuse(command), command
+    check_cases(refuse, LOOP_REFUSED, LOOP_ALLOWED)
 
 
-def test_hook_refuses_sleep_loops():
-    loop_cases(lambda command: refused(LOOP, command))
+@pytest.mark.parametrize("command, expected", rows(LOOP_REFUSED, LOOP_ALLOWED))
+def test_hook_refuses_sleep_loops(command, expected):
+    assert refused(LOOP, command) is expected, command
 
 
 def test_hook_refuses_sleep_loops_detects_violation():
@@ -299,32 +352,36 @@ def test_hook_refuses_sleep_loops_detects_violation():
 BARE = "refuse-bare-python"
 
 
+BARE_PYTHON_REFUSED = (
+    "python3 -c 'print(1)'",
+    "python script.py",
+    "cd x && python3 -m pytest",
+    "/usr/bin/python3 - <<EOF\nprint(1)\nEOF",
+    "bash -c 'python3 x.py'",
+    "echo a | python3 -c 'pass'",
+    "python3.12 x.py",
+    "env FOO=1 python3 x.py",
+)
+BARE_PYTHON_ALLOWED = (
+    "mise run test",
+    "echo python3",
+    'git commit -m "never run python3 bare"',
+    "grep python3 notes",
+    "cat > n.md <<EOF\npython3 x\nEOF",
+    "echo a # python3 x",
+    "pythonic --help",
+)
+
+
 def bare_python_cases(refuse):
-    for command in (
-        "python3 -c 'print(1)'",
-        "python script.py",
-        "cd x && python3 -m pytest",
-        "/usr/bin/python3 - <<EOF\nprint(1)\nEOF",
-        "bash -c 'python3 x.py'",
-        "echo a | python3 -c 'pass'",
-        "python3.12 x.py",
-        "env FOO=1 python3 x.py",
-    ):
-        assert refuse(command), command
-    for command in (
-        "mise run test",
-        "echo python3",
-        'git commit -m "never run python3 bare"',
-        "grep python3 notes",
-        "cat > n.md <<EOF\npython3 x\nEOF",
-        "echo a # python3 x",
-        "pythonic --help",
-    ):
-        assert not refuse(command), command
+    check_cases(refuse, BARE_PYTHON_REFUSED, BARE_PYTHON_ALLOWED)
 
 
-def test_hook_refuses_bare_python():
-    bare_python_cases(lambda command: refused(BARE, command))
+@pytest.mark.parametrize(
+    "command, expected", rows(BARE_PYTHON_REFUSED, BARE_PYTHON_ALLOWED)
+)
+def test_hook_refuses_bare_python(command, expected):
+    assert refused(BARE, command) is expected, command
 
 
 def test_hook_refuses_bare_python_detects_violation():
@@ -435,19 +492,37 @@ def polling_cases(refuse, plain, waiting, inside):
         assert not refuse(command, waiting), command
 
 
-def test_hook_refuses_platform_polling(tmp_path):
+POLLING_ROWS = [
+    *(
+        pytest.param(c, "loop", id=f"loop-{i:03d}")
+        for i, c in enumerate(LOOPS_OF_READS)
+    ),
+    *(pytest.param(c, "watch", id=f"watch-{i:03d}") for i, c in enumerate(WATCHES)),
+    *(
+        pytest.param(c, "never", id=f"never-{i:03d}")
+        for i, c in enumerate(NEVER_REFUSED)
+    ),
+    pytest.param(None, "messages", id="messages"),
+]
+
+
+@pytest.mark.parametrize("command, kind", POLLING_ROWS)
+def test_hook_refuses_platform_polling(command, kind, tmp_path):
     waiting = waiting_repository(tmp_path / "with-wait-task")
-    for where in (tmp_path, waiting / "sub"):
-        message = run_hook(POLL, "gh run watch 1", where).stderr
-        assert "waiting command of the repository if it has one" in message
-        assert "read once after a fixed wait" in message
-        assert "agents:wait" not in message
-    polling_cases(
-        lambda command, cwd: refused(POLL, command, cwd),
-        tmp_path,
-        waiting,
-        waiting / "sub",
-    )
+    if kind == "messages":
+        for where in (tmp_path, waiting / "sub"):
+            message = run_hook(POLL, "gh run watch 1", where).stderr
+            assert "waiting command of the repository if it has one" in message
+            assert "read once after a fixed wait" in message
+            assert "agents:wait" not in message
+        return
+    places = {
+        "loop": (tmp_path, waiting),
+        "watch": (tmp_path, waiting, waiting / "sub"),
+        "never": (tmp_path, waiting),
+    }[kind]
+    for where in places:
+        assert refused(POLL, command, where) is (kind != "never"), (command, where)
 
 
 def test_hook_refuses_platform_polling_detects_violation(tmp_path):

@@ -4,7 +4,7 @@ The sequence of a lot, from the first commit to closed, is `skills/running-a-lot
 
 ## Lot
 
-The role, the branch (from the integration branch of its wave, never pushing to it) and the number of its draft pull request. Also the sequence of the work this lot is part of (`skills/running-a-lot/SKILL.md`, rule 6): what comes before it, what comes after and depends on it, what else is in flight on the same paths, and any act that is not wanted (a re-run, a push, an edit of a shared file).
+The role, the branch (from the default branch) and the number of its draft pull request. Also the sequence of the work this lot is part of (`skills/running-a-lot/SKILL.md`, rule 6): what comes before it, what comes after and depends on it, what else is in flight on the same paths, and any act that is not wanted (a re-run, a push, an edit of a shared file).
 
 ## Tasks it closes
 

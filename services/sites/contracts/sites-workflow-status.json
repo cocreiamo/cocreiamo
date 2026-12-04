@@ -1,0 +1,76 @@
+{
+  "consumer": {
+    "name": "sites-workflow"
+  },
+  "interactions": [
+    {
+      "description": "the configuration of the status page of a site",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "the repository of the request is the repository of a watched site"
+        }
+      ],
+      "request": {
+        "body": {
+          "content": {
+            "expect": 200,
+            "name": "Example",
+            "paths": [
+              "/"
+            ]
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Authorization": [
+            "Bearer token-of-the-run"
+          ],
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "header": {
+            "Authorization": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "regex",
+                  "regex": "^Bearer \\S+$"
+                }
+              ]
+            }
+          }
+        },
+        "method": "POST",
+        "path": "/config"
+      },
+      "response": {
+        "headers": {
+          "Cache-Control": [
+            "no-store"
+          ]
+        },
+        "status": 204
+      },
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-js": {
+      "version": "17.1.4"
+    },
+    "pactRust": {
+      "ffi": "0.5.8",
+      "models": "1.3.16"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "status"
+  }
+}

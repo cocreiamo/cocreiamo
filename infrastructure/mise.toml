@@ -25,15 +25,22 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
 # Terragrunt copies each unit here before running it, so nothing is written next to the code.
 TG_DOWNLOAD_DIR = "{{config_root}}/.cache/terragrunt"
+# The rulesets of tflint (.tflint.hcl) are installed here, never beside the code.
+TFLINT_PLUGIN_DIR = "{{config_root}}/.cache/tflint-plugins"
 
 [tasks."code:check"]
 description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
 run = [
   "tofu fmt -check -recursive",
   "terragrunt hcl fmt --check",
+  "tflint --init",
   "tflint --recursive",
   "trivy config --quiet --exit-code 1 --skip-dirs .cache .",
 ]
+
+[tasks."dag:show"]
+description = "Print the graph of the units, in DOT: which unit applies after which (the dependency blocks of the units)"
+run = "terragrunt dag graph --no-tips"
 
 [tasks."model:check"]
 description = "Validate the SysML v2 requirements model"

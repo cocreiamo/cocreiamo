@@ -1,0 +1,33 @@
+# The boundaries of this component, in the Backstage descriptor format
+# (architecture/runbooks/declaring-and-testing-boundaries.md).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: build-cache
+  description: The Worker that gives a job of the organization credentials, for minutes, to the build cache.
+  annotations:
+    cocreiamo.com/consumer-test: services/build-cache/tests/bindings.test.js
+spec:
+  type: service
+  lifecycle: production
+  owner: platform
+  providesApis:
+    - build-cache-credentials
+  consumesApis:
+    - platform-bindings
+  dependsOn:
+    - component:default/infrastructure
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: build-cache-credentials
+  description: A job posts its identity token at /credentials and receives short credentials to the cache bucket.
+  annotations:
+    cocreiamo.com/contract-test: services/build-cache/tests/build-cache.test.js
+    cocreiamo.com/contract-command: npx vitest run tests/build-cache.test.js
+spec:
+  type: http
+  lifecycle: production
+  owner: platform
+  definition: POST /credentials with a bearer token of an allowed writer (writers.json).

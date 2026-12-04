@@ -57,6 +57,7 @@ provider "aws" {
   allowed_account_ids = var.company_sending == null ? [] : [module.contract.sending_account]
 }
 
+# tflint-ignore: terraform_unused_declarations
 provider "aws" {
   alias               = "billing"
   region              = "us-east-1"

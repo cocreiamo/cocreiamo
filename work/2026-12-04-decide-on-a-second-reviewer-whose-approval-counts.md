@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-04"
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -26,3 +27,4 @@ Scorecard Code-Review and the Best Practices two-person review need an approval 
 ## Log
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
+- 2026-12-04T12:00Z done by copilot / branch-governance (sonnet) from cocreiamo: decided by the founder ("ok tutto", 2026-12-04): the gap is accepted while the organization has one maintainer. Scorecard Code-Review and the Best Practices two-person review count only the approval of a second human, and a bot's review does not count; the gap is recorded here and in architecture/decisions/2026-12-04-branch-governance-and-the-doubtful-cases-of-the-night.md. Undo: name a reviewer later, which reopens this record.

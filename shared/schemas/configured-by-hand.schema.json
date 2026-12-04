@@ -1,0 +1,17 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "What is configured by hand on a platform (infrastructure/configured-by-hand.yaml)",
+    "type": "object",
+    "additionalProperties": {
+        "type": "array",
+        "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["what", "why"],
+            "properties": {
+                "what": { "type": "string", "minLength": 1 },
+                "why": { "type": "string", "minLength": 1 }
+            }
+        }
+    }
+}
