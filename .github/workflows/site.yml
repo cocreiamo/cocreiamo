@@ -154,7 +154,7 @@ jobs:
           SITE_DIRECTORY: ${{ inputs.working-directory }}
         run: |
           set -euo pipefail
-          config="$(python3 -c 'import json, os, pathlib, tomllib; p = pathlib.Path(os.environ["SITE_DIRECTORY"]) / "status.toml"; print(json.dumps(tomllib.loads(p.read_text()) if p.exists() else {}))')"
+          config="$(python3 -I -c 'import json, os, pathlib, tomllib; p = pathlib.Path(os.environ["SITE_DIRECTORY"]) / "status.toml"; print(json.dumps(tomllib.loads(p.read_text()) if p.exists() else {}))')"
           token="$(curl --fail --silent --show-error \
             -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://status.cocreiamo.com" | jq -r .value)"
