@@ -100,12 +100,16 @@ def _export_directory_uncached(repository, directory):
     return out
 
 
-def export_model(source=None, root=None, build=True):
+def export_model(source=None, root=None, build=True, exported=None):
     """Elements of the model of a folder, by id: the JSON that Bazel builds as the target
     `model_export` of the folder's BUILD.bazel, which caches it by the content of the model's
     files. `root` is the folder (default: the working directory). A `source` that is a
     directory outside `root` (a fixture of a test) is exported by the same tools instead.
-    `build=False` reads the export a caller has just built with the folder's other targets."""
+    `build=False` reads the export a caller has just built with the folder's other targets.
+    `exported` is the path of an export already built (a test under Bazel receives it as data):
+    it is read as it is and no Bazel command runs."""
+    if exported is not None:
+        return _elements(Path(exported))
     root = Path(root or os.environ.get("MISE_PROJECT_ROOT") or Path.cwd()).resolve()
     repository = monorepo_root(root)
     package = root.relative_to(repository).as_posix()
@@ -135,6 +139,10 @@ def export_model(source=None, root=None, build=True):
         )
     name = "model_export.json"
     path = repository / "bazel-bin" / ("" if package == "." else package) / name
+    return _elements(path)
+
+
+def _elements(path):
     exported = json.loads(path.read_text())
     elements = (e.get("payload", e) for e in exported)
     return {e["@id"]: e for e in elements}

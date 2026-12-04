@@ -28,19 +28,12 @@ while read -r unit; do
     filter+=(--filter "./$unit")
 done <"$out/artifact/units"
 
-if [ "${#filter[@]}" = 0 ]; then
-    # No unit creates a repository: the merge settings (ADR-0019) are set now.
-    "$(dirname "$0")/merge-settings" --apply --exists
-    echo "nothing to apply" && exit 0
-fi
+if [ "${#filter[@]}" = 0 ]; then echo "nothing to apply" && exit 0; fi
 
 status=0
 terragrunt run --all --non-interactive "${filter[@]}" \
     --out-dir "$out/artifact/plans" --report-file "$out/report.json" \
     -- apply -input=false >"$out/log/apply.log" 2>&1 || status=$?
-# The merge settings, which no unit can manage (ADR-0019), from the same commit
-# the plan read, once the units have created the repositories they describe.
-"$(dirname "$0")/merge-settings" --apply --exists || status=$?
 rm -rf "$out/artifact"
 # What failed, without the detail OpenTofu printed (ADR-0008).
 if [ "$status" != 0 ]; then "$(dirname "$0")/show-diagnostics" "$out/log/apply.log" "$out/report.json"; fi

@@ -320,7 +320,6 @@ def approved_faults(jobs, task):
     elif uploads != [downloads[0]["with"]["name"]]:
         faults.append("the plans applied are not the ones this run saved")
     if commands(apply) != [
-        "mise run pipeline:token-permissions",
         "mise run pipeline:apply",
         "mise run pipeline:handover",
     ]:
@@ -562,65 +561,6 @@ def test_credentials_handed_over_by_the_pipeline_detects_violation():
     assert handover_faults(lines, known, job)
 
 
-TOKEN_PERMISSIONS = ROOT / "secrets" / "token-permissions"
-
-
-def token_permission_faults(lines, apply_job, task):
-    """`lines` are the lines of the list, `apply_job` the job that applies,
-    `task` the text of the task that gives the permissions."""
-    faults = []
-    for line in lines:
-        fields = line.split()
-        if not fields or fields[0].startswith("#"):
-            continue
-        if fields[0] not in ("plan", "apply") or len(fields) < 2:
-            faults.append(f"{line!r}: not a token of the pipeline and a permission")
-    run = commands(apply_job)
-    if "mise run pipeline:token-permissions" not in run:
-        faults.append("the job that applies gives no permission")
-    elif run.index("mise run pipeline:token-permissions") > run.index(
-        "mise run pipeline:apply"
-    ):
-        faults.append("the permissions come after the apply")
-    # The credential that changes tokens reaches the addresses of tokens only.
-    for line in task.splitlines():
-        if (
-            "CLOUDFLARE_BOOTSTRAP_TOKEN" in line
-            and "call " in line
-            and '"$tokens' not in line
-        ):
-            faults.append(
-                f"the credential that changes tokens is used elsewhere: {line.strip()}"
-            )
-    if "DELETE" in task or "/value" in task:
-        faults.append("the task removes a token or replaces its value")
-    return faults
-
-
-def test_token_permissions_given_by_the_pipeline():
-    lines = TOKEN_PERMISSIONS.read_text().splitlines()
-    job = workflow("apply.yml")["jobs"]["apply"]
-    task = (ROOT / "mise-tasks" / "pipeline" / "token-permissions").read_text()
-    assert not token_permission_faults(lines, job, task)
-    assert "set -x" not in task
-
-
-def test_token_permissions_given_by_the_pipeline_detects_violation():
-    lines = TOKEN_PERMISSIONS.read_text().splitlines()
-    job = workflow("apply.yml")["jobs"]["apply"]
-    task = (ROOT / "mise-tasks" / "pipeline" / "token-permissions").read_text()
-
-    assert token_permission_faults([*lines, "someone Workers Scripts Write"], job, task)
-    assert token_permission_faults([*lines, "apply"], job, task)
-    elsewhere = task + '\ncall "$CLOUDFLARE_BOOTSTRAP_TOKEN" GET /zones\n'
-    assert token_permission_faults(lines, job, elsewhere)
-    assert token_permission_faults(
-        lines, job, task + '\ncall "$own" DELETE "$tokens/$id"\n'
-    )
-    without_command(job, "pipeline:token-permissions")
-    assert token_permission_faults(lines, job, task)
-
-
 # R48: the Apps, which no unit manages, are described by files that the plan
 # compares with the platform. The comparison itself needs the platform; here,
 # that every file can be compared and that every plan compares them.
@@ -686,36 +626,52 @@ MERGE_SETTINGS = {
 OPTIONAL_SETTINGS = {"has_issues"}
 
 
-def merge_settings_violations(file, plan_task, apply_task):
+def merge_settings_violations(file, bootstrap_unit, plan_task, apply_task):
     found = []
     for name, settings in json.loads(file.read_text()).items():
         if set(settings) - OPTIONAL_SETTINGS != MERGE_SETTINGS:
             found.append(
                 f"{name}: settings {sorted(set(settings) - OPTIONAL_SETTINGS ^ MERGE_SETTINGS)}"
             )
-    if '"$(dirname "$0")/merge-settings"' not in plan_task.read_text():
-        found.append("the plan does not compare the merge settings")
-    if '"$(dirname "$0")/merge-settings" --apply' not in apply_task.read_text():
-        found.append("the apply does not set the merge settings")
+    unit = (bootstrap_unit / "terragrunt.hcl").read_text()
+    if "repositories.json" not in unit:
+        found.append("the bootstrap does not read the file")
+    resources = (bootstrap_unit / "merge-settings.tf").read_text()
+    for setting in MERGE_SETTINGS | OPTIONAL_SETTINGS:
+        if f"each.value.{setting}" not in resources:
+            found.append(f"the bootstrap does not set {setting}")
+    for task in (plan_task, apply_task):
+        if "merge-settings" in task.read_text():
+            found.append("a task of the pipeline still runs the removed script")
     return found
 
 
 def test_merge_settings_as_code():
     file = ROOT / "repositories.json"
     assert json.loads(file.read_text())
-    assert merge_settings_violations(file, TASKS / "plan", TASKS / "apply") == []
+    assert not (TASKS / "merge-settings").exists()
+    assert (
+        merge_settings_violations(
+            file, ROOT / "bootstrap", TASKS / "plan", TASKS / "apply"
+        )
+        == []
+    )
 
 
 def test_merge_settings_as_code_detects_violation(tmp_path):
     (tmp_path / "repositories.json").write_text(
         json.dumps({"x": {"allow_auto_merge": True}})
     )
-    (tmp_path / "plan").write_text("terragrunt run --all\n")
+    (tmp_path / "plan").write_text('"$(dirname "$0")/merge-settings"\n')
     (tmp_path / "apply").write_text("terragrunt run --all\n")
+    unit = tmp_path / "bootstrap"
+    unit.mkdir()
+    (unit / "terragrunt.hcl").write_text("inputs = {}\n")
+    (unit / "merge-settings.tf").write_text("resource {}\n")
     found = merge_settings_violations(
-        tmp_path / "repositories.json", tmp_path / "plan", tmp_path / "apply"
+        tmp_path / "repositories.json", unit, tmp_path / "plan", tmp_path / "apply"
     )
-    assert len(found) == 3
+    assert len(found) > 3
 
 
 # The drift record: the script that opens the pull request, or updates the one that
@@ -758,6 +714,7 @@ def run_drift_report(tmp_path, open_pr):
         "CALLS": str(calls),
         "OPEN": str(tmp_path / "open"),
         "GITHUB_REPOSITORY": "x/y",
+        "GITHUB_OUTPUT": str(tmp_path / "output"),
     }
     done = subprocess.run(
         [str(TASKS / "drift-report"), str(tmp_path / "summary.md"), "https://run/1"],
@@ -770,162 +727,60 @@ def run_drift_report(tmp_path, open_pr):
     return done, calls.read_text().splitlines(), tree
 
 
-def drift_calls_faults(calls, already_open):
-    """The calls the script made: one pull request is opened when none is open, and
-    the open one is updated, never a second opened; no issue is touched."""
+def drift_calls_faults(calls):
+    """The calls the script made: it only reads. The pull request is opened or
+    updated, signed, by the action that follows it in the workflow."""
     faults = []
-    created = sum(1 for c in calls if c.startswith("gh pr create"))
-    if already_open and created:
-        faults.append("a second pull request is opened while one is open")
-    if already_open and not any(c.startswith("gh pr comment") for c in calls):
-        faults.append("the open pull request is not told")
-    if not already_open and created != 1:
-        faults.append("no pull request, or more than one, is opened")
+    if any(
+        c.startswith(("gh pr create", "gh pr comment", "gh pr edit")) for c in calls
+    ):
+        faults.append("a pull request is written by the task")
+    if any("-X " in c or "--input" in c or "-f " in c for c in calls):
+        faults.append("the platform is written through its API by the task")
     if any(" issue" in c or "/issues" in c for c in calls):
         faults.append("an issue is used")
-    if not any("contents/work/" in c and "-X PUT" in c for c in calls):
-        faults.append("no record is written")
     return faults
+
+
+def drift_outputs(tmp_path):
+    return dict(
+        line.split("=", 1) for line in (tmp_path / "output").read_text().splitlines()
+    )
 
 
 def test_drift_reported_in_one_pull_request(tmp_path):
     done, calls, tree = run_drift_report(tmp_path / "none", "")
     assert done.returncode == 0, done.stderr
-    assert not drift_calls_faults(calls, already_open=False)
-    assert any("git/refs" in c and "refs/heads/drift/" in c for c in calls)
-    assert not any("work/INDEX.md" in c for c in calls)
+    assert not drift_calls_faults(calls)
+    out = drift_outputs(tmp_path / "none")
+    assert out["branch"].startswith("drift/") and out["number"] == ""
     record = next(tree.glob("work/*-drift-the-resources-differ-from-the-code.md"))
+    assert out["record"] == f"work/{record.name}"
     text = record.read_text()
     assert "type: problem-report" in text
     assert "**dns**: no change" in text
     assert text.rstrip().splitlines()[-1].startswith("- ")
+    assert not (tree / "work" / "INDEX.md").exists()
 
-    # While a pull request of a drift is open, it is updated: no second one.
+    # While a pull request of a drift is open, its branch and record are the ones
+    # written: the action updates it, no second one is opened.
     opened = '{"number": 7, "headRefName": "drift/2026-12-01"}'
     done, calls, tree = run_drift_report(tmp_path / "open", opened)
     assert done.returncode == 0, done.stderr
-    assert not drift_calls_faults(calls, already_open=True)
-    assert not any("git/refs" in c for c in calls)
-    assert any(c.startswith("gh pr comment 7") for c in calls)
-    assert any("branch=drift/2026-12-01" in c for c in calls)
+    assert not drift_calls_faults(calls)
+    out = drift_outputs(tmp_path / "open")
+    assert out["branch"] == "drift/2026-12-01" and out["number"] == "7"
     assert (
         tree / "work" / "2026-12-01-drift-the-resources-differ-from-the-code.md"
     ).exists()
 
 
 def test_drift_reported_in_one_pull_request_detects_violation():
-    created = ["gh pr create --title t", "gh api -X PUT repos/x/y/contents/work/a.md"]
-    assert drift_calls_faults(created, already_open=True)
-    assert drift_calls_faults([*created, "gh pr create --title t"], already_open=False)
-    assert drift_calls_faults(created[1:], already_open=False)
-    assert drift_calls_faults([*created, "gh issue create"], already_open=False)
-    assert drift_calls_faults(created[:1], already_open=False)
-
-
-# The merge settings of a repository that the same apply is about to create: the
-# platform answers with an error and no data for it, and the command fails.
-
-SETTINGS = {
-    "allow_squash_merge": True,
-    "delete_branch_on_merge": True,
-}
-
-GRAPHQL_FIELDS = {
-    "allow_squash_merge": "squashMergeAllowed",
-    "delete_branch_on_merge": "deleteBranchOnMerge",
-}
-
-MERGE_STAND_IN = """#!/usr/bin/env bash
-echo "gh $*" >> "$CALLS"
-case "$*" in
-    "api graphql"*)
-        cat "$ANSWER"
-        echo "gh: Could not resolve to a Repository with the name 'cocreiamo/b'." >&2
-        exit 1 ;;
-    *"-X PATCH"*) cat >/dev/null ;;
-esac
-"""
-
-
-def run_merge_settings(tmp_path, *arguments):
-    """Run the task over two repositories: "a" exists with settings that differ,
-    "b" does not exist yet."""
-    bin_directory = tmp_path / "bin"
-    bin_directory.mkdir(parents=True)
-    gh = bin_directory / "gh"
-    gh.write_text(MERGE_STAND_IN)
-    gh.chmod(0o755)
-    tree = tmp_path / "tree"
-    tree.mkdir()
-    subprocess.run(["git", "init", "-q"], cwd=tree, check=True)
-    (tree / "repositories.json").write_text(json.dumps({"a": SETTINGS, "b": SETTINGS}))
-    (tmp_path / "answer").write_text(
-        json.dumps(
-            {
-                "data": {
-                    "r0": {GRAPHQL_FIELDS[k]: False for k in SETTINGS},
-                    "r1": None,
-                },
-                "errors": [{"type": "NOT_FOUND", "path": ["r1"]}],
-            }
-        )
-    )
-    calls = tmp_path / "calls"
-    calls.write_text("")
-    done = subprocess.run(
-        [str(TASKS / "merge-settings"), *arguments],
-        check=False,
-        cwd=tree,
-        env={
-            "PATH": f"{bin_directory}:/usr/bin:/bin",
-            "CALLS": str(calls),
-            "ANSWER": str(tmp_path / "answer"),
-        },
-        capture_output=True,
-        text=True,
-    )
-    return done, calls.read_text().splitlines()
-
-
-def test_merge_settings_of_a_repository_not_created_yet(tmp_path):
-    # Before the units: "b" is to be set after creation, "a" is set.
-    done, calls = run_merge_settings(tmp_path / "before", "--apply")
-    assert done.returncode == 0, done.stderr
-    assert "b: not created yet" in done.stdout
-    assert "a: set " in done.stdout
-    assert any("-X PATCH repos/cocreiamo/a" in c for c in calls)
-    assert not any("repos/cocreiamo/b" in c for c in calls)
-
-    # The plan only compares: the missing repository is not an error.
-    done, _ = run_merge_settings(tmp_path / "plan")
-    assert "b: not created yet" in done.stdout
-    assert "a: " in done.stdout and "differ" in done.stdout
-    assert "no such repository" not in done.stdout
-
-    # After the units: a repository that is still missing is a failure.
-    done, calls = run_merge_settings(tmp_path / "after", "--apply", "--exists")
-    assert done.returncode == 1
-    assert "b: no such repository" in done.stderr
-
-
-def test_merge_settings_of_a_repository_not_created_yet_detects_violation(tmp_path):
-    # An answer without data at all is a failure, never "nothing to do".
-    run_merge_settings(tmp_path)
-    (tmp_path / "answer").write_text('{"errors": []}')
-    again = subprocess.run(
-        [str(TASKS / "merge-settings")],
-        check=False,
-        cwd=tmp_path / "tree",
-        env={
-            "PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin",
-            "CALLS": str(tmp_path / "calls"),
-            "ANSWER": str(tmp_path / "answer"),
-        },
-        capture_output=True,
-        text=True,
-    )
-    assert again.returncode == 1
-    assert "could not be read" in again.stderr
+    assert drift_calls_faults(["gh pr create --title t"])
+    assert drift_calls_faults(["gh pr comment 7 --body x"])
+    assert drift_calls_faults(["gh api -X PUT repos/x/y/contents/work/a.md"])
+    assert drift_calls_faults(["gh issue create"])
+    assert not drift_calls_faults(["gh pr list --state open"])
 
 
 # What a failed run says: the summary, the address and the place of each error, and never its detail.

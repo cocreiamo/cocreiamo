@@ -51,7 +51,7 @@ pytest_suite(
         "test_standards.py": "runs bazelisk",
         "test_trace.py": "runs bazelisk",
     },
-    data = ["//:mise.toml", "//:workflows"],
+    data = ["//:mise.toml", "//:workflows", ":model_export"],
 )
 
 component()

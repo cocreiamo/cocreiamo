@@ -64,6 +64,7 @@ resource "github_actions_organization_permissions" "this" {
       "googleapis/release-please-action@*",
       "jdx/mise-action@*",
       "ossf/scorecard-action@*",
+      "peter-evans/create-pull-request@*",
       "re-actors/alls-green@*",
       "renovatebot/github-action@*",
       "sigstore/cosign-installer@*",

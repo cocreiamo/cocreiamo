@@ -69,3 +69,41 @@ locals {
   # What the federation matches for that identity: the Environment and the branch it runs from.
   audit_archive_federation_attribute = "attribute.environment_at_ref/audit-archive@refs/heads/main"
 }
+
+variable "merge_settings" {
+  description = "How each repository of the organization merges pull requests, by repository name: the content of repositories.json."
+  type = map(object({
+    allow_auto_merge            = bool
+    allow_merge_commit          = bool
+    allow_rebase_merge          = bool
+    allow_squash_merge          = bool
+    allow_update_branch         = bool
+    delete_branch_on_merge      = bool
+    merge_commit_message        = string
+    merge_commit_title          = string
+    squash_merge_commit_message = string
+    squash_merge_commit_title   = string
+    web_commit_signoff_required = bool
+    has_issues                  = optional(bool)
+  }))
+}
+
+variable "cloudflare_account_id" {
+  description = "The account of the edge platform that owns the tokens of the pipeline."
+  type        = string
+}
+
+variable "pipeline_token_ids" {
+  description = "The identifiers of the pipeline's two tokens of the edge platform, which exist and are adopted: plan and apply."
+  type        = map(string)
+}
+
+variable "pipeline_token_other_policies" {
+  description = "What each token of the pipeline holds besides the permissions of cloudflare-tokens.tf (a permission of a zone or of a bucket names its resources). An update replaces the whole token: what is not here is removed from it."
+  type = map(list(object({
+    effect            = string
+    resources         = string
+    permission_groups = list(object({ id = string }))
+  })))
+  default = { plan = [], apply = [] }
+}

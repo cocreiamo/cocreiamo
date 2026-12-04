@@ -8,12 +8,63 @@ mock_provider "google" {
 }
 mock_provider "google-beta" {}
 mock_provider "github" {}
+mock_provider "cloudflare" {
+  mock_data "cloudflare_account_api_token_permission_groups_list" {
+    defaults = {
+      result = [
+        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", name = "Account API Tokens Read", category = "", is_selectable = true, scopes = [] },
+        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2", name = "Workers Scripts Read", category = "", is_selectable = true, scopes = [] },
+        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3", name = "D1 Read", category = "", is_selectable = true, scopes = [] },
+        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", name = "Queues Read", category = "", is_selectable = true, scopes = [] },
+        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", name = "Workers KV Storage Read", category = "", is_selectable = true, scopes = [] },
+        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6", name = "Account Settings Read", category = "", is_selectable = true, scopes = [] },
+        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", name = "Workers R2 Storage Write", category = "", is_selectable = true, scopes = [] },
+        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", name = "Workers Scripts Write", category = "", is_selectable = true, scopes = [] },
+        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3", name = "D1 Write", category = "", is_selectable = true, scopes = [] },
+        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb4", name = "Queues Write", category = "", is_selectable = true, scopes = [] },
+        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5", name = "Workers KV Storage Write", category = "", is_selectable = true, scopes = [] },
+      ]
+    }
+  }
+}
 
 variables {
   organization_id = "000000000000"
   billing_account = "000000-000000-000000"
   aws_account     = "000000000000"
   contacts        = ["first@example.org", "second@example.org"]
+
+  cloudflare_account_id = "cccccccccccccccccccccccccccccccc"
+  pipeline_token_ids    = { plan = "dddddddddddddddddddddddddddddddd", apply = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" }
+  merge_settings = {
+    squash-only = {
+      allow_auto_merge            = true
+      allow_merge_commit          = false
+      allow_rebase_merge          = false
+      allow_squash_merge          = true
+      allow_update_branch         = false
+      delete_branch_on_merge      = true
+      merge_commit_message        = "PR_TITLE"
+      merge_commit_title          = "MERGE_MESSAGE"
+      squash_merge_commit_message = "COMMIT_MESSAGES"
+      squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
+      web_commit_signoff_required = false
+      has_issues                  = false
+    }
+    all-ways = {
+      allow_auto_merge            = true
+      allow_merge_commit          = true
+      allow_rebase_merge          = true
+      allow_squash_merge          = true
+      allow_update_branch         = false
+      delete_branch_on_merge      = true
+      merge_commit_message        = "PR_TITLE"
+      merge_commit_title          = "MERGE_MESSAGE"
+      squash_merge_commit_message = "COMMIT_MESSAGES"
+      squash_merge_commit_title   = "COMMIT_OR_PR_TITLE"
+      web_commit_signoff_required = false
+    }
+  }
 }
 
 # Part of R9. The requirement asks for a second contact, and today there is
@@ -242,4 +293,63 @@ run "test_edge_audit_archive_writer_is_not_the_plan_identity_detects_violation" 
   }
 
   expect_failures = [var.audit_archive_writer]
+}
+
+# ADR-0019: the merge settings of each repository are the ones of the file,
+# and the repository is never deleted by a plan.
+run "merge_settings_follow_the_file" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name, repository in github_repository.merge_settings :
+      repository.allow_auto_merge == var.merge_settings[name].allow_auto_merge &&
+      repository.allow_merge_commit == var.merge_settings[name].allow_merge_commit &&
+      repository.allow_rebase_merge == var.merge_settings[name].allow_rebase_merge &&
+      repository.allow_squash_merge == var.merge_settings[name].allow_squash_merge &&
+      repository.allow_update_branch == var.merge_settings[name].allow_update_branch &&
+      repository.delete_branch_on_merge == var.merge_settings[name].delete_branch_on_merge &&
+      repository.merge_commit_message == var.merge_settings[name].merge_commit_message &&
+      repository.merge_commit_title == var.merge_settings[name].merge_commit_title &&
+      repository.squash_merge_commit_message == var.merge_settings[name].squash_merge_commit_message &&
+      repository.squash_merge_commit_title == var.merge_settings[name].squash_merge_commit_title &&
+      repository.web_commit_signoff_required == var.merge_settings[name].web_commit_signoff_required
+    ])
+    error_message = "A repository must merge as repositories.json says."
+  }
+  assert {
+    condition     = github_repository.merge_settings["squash-only"].allow_squash_merge && !github_repository.merge_settings["squash-only"].allow_merge_commit && !github_repository.merge_settings["squash-only"].allow_rebase_merge && !github_repository.merge_settings["squash-only"].has_issues
+    error_message = "A repository that only squashes must refuse merge commits and rebases."
+  }
+  assert {
+    condition     = alltrue([for repository in github_repository.merge_settings : repository.delete_branch_on_merge && repository.archive_on_destroy])
+    error_message = "A merged branch is deleted and a repository is archived, never deleted, when its code is removed."
+  }
+}
+
+# R42: the pipeline's tokens hold the permissions of the account they are given, the one that reads
+# only reads and the one that changes holds the writes.
+run "pipeline_tokens_hold_their_permissions" {
+  command = plan
+
+  assert {
+    condition = (
+      [for group in cloudflare_account_token.pipeline["plan"].policies[0].permission_groups : group.id] == [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6",
+      ] &&
+      [for group in cloudflare_account_token.pipeline["apply"].policies[0].permission_groups : group.id] == [
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb4", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5",
+      ]
+    )
+    error_message = "Each token of the pipeline holds the permissions listed for it and no other."
+  }
+  assert {
+    condition = alltrue([
+      for token in cloudflare_account_token.pipeline :
+      token.policies[0].effect == "allow" && keys(jsondecode(token.policies[0].resources)) == ["com.cloudflare.api.account.cccccccccccccccccccccccccccccccc"]
+    ])
+    error_message = "The permissions are those of the account and nothing narrower or wider."
+  }
 }

@@ -91,7 +91,6 @@ def tree(tmp_path):
 
 def apply_tree(tree, units, with_plan=True, with_hcl=True):
     tree.stand.add("terragrunt")
-    tree.replace("merge-settings")
     artifact = tree.root / ".cache" / "pipeline" / "artifact"
     artifact.mkdir(parents=True)
     (artifact / "units").write_text("".join(f"{u}\n" for u in units))
@@ -113,9 +112,6 @@ def test_the_apply_applies_only_the_saved_plans_of_the_listed_units(tree):
     assert "--filter ./dns --filter ./tenants/a-b" in call
     assert "-- apply -input=false" in call and "plan" not in call.split("--")[-1]
     assert tree.stand.calls("tofu") == [], "it never plans again"
-    assert (
-        tree.stand.dir / "merge-settings.calls"
-    ).read_text().strip() == "--apply --exists"
     assert not (artifact / "plans").exists(), "the plans are removed after the apply"
 
 
@@ -332,7 +328,7 @@ NO_CHANGE = {
 
 def plan_tree(tree, plans):
     """A terragrunt that writes the plans {unit: plan} into the directory it is given."""
-    for name in ("apps", "merge-settings", "classify"):
+    for name in ("apps", "classify"):
         tree.replace(name)
     for unit, plan in plans.items():
         (tree.stand.dir / f"{unit}.json").write_text(json.dumps(plan))
@@ -401,17 +397,6 @@ def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change(tre
     result = tree.run("pipeline/plan", MARKER_OUTPUT="")
     assert result.returncode == 1
     assert "difference" in (tree.root / ".cache/pipeline/summary.md").read_text()
-
-
-def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_merge_setting(
-    tree,
-):
-    plan_tree(tree, {"edge": NO_CHANGE})
-    tree.replace("merge-settings", "echo difference; exit 1")
-    output = tree.root / "github-output"
-    result = tree.run("pipeline/plan", GITHUB_OUTPUT=str(output), MARKER_OUTPUT="")
-    assert result.returncode == 0
-    assert output.read_text() == "changes=true\n"
 
 
 # ---- pipeline:apps ---------------------------------------------------------------------------------
@@ -888,15 +873,6 @@ def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_det
 ):
     with pytest.raises((AssertionError, ValueError, OSError)):
         test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change(tree)
-
-
-def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_merge_setting_detects_violation(
-    sabotage, tree
-):
-    with pytest.raises((AssertionError, ValueError, OSError)):
-        test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_merge_setting(
-            tree
-        )
 
 
 def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_apps_match_detects_violation(

@@ -4,6 +4,7 @@ The logic is a function of its inputs, the clock included; each companion test f
 deliberately wrong input. The scan runs over repositories made in a temporary directory.
 """
 
+import re
 import subprocess
 import sys
 from datetime import date
@@ -284,30 +285,25 @@ def test_work_due_and_every_are_valid_detects_violation():
 def workflow_faults(text):
     """The faults of the workflow: text analysis, so that no parser is needed."""
     faults = []
-    if "secrets.DUE_SCAN_TOKEN || github.token" not in text:
-        faults.append("the caller's token is not used")
+    if "actions/create-github-app-token@" not in text:
+        faults.append("the pull request is not opened with the token of an App")
     if "git push" in text or "git commit" in text:
-        faults.append("a commit made on the runner is not signed: use the API")
-    if "contents/" not in text or "-X PUT" not in text:
-        faults.append("the files are not committed through the API")
-    if text.count("gh pr create") != 1:
+        faults.append("a commit made on the runner is not signed: use the action")
+    if "gh api" in text:
+        faults.append("the platform's API is called by hand")
+    if text.count("peter-evans/create-pull-request@") != 1:
         faults.append("not exactly one place that opens a pull request")
-    nothing = text.find("-eq 0 ]; then")
-    first_write = min(
-        (i for i in (text.find("git/refs"), text.find("gh pr create")) if i >= 0),
-        default=-1,
-    )
-    if nothing < 0 or "exit 0" not in text[nothing : nothing + 200]:
-        faults.append("no early exit when nothing is new")
-    elif first_write < nothing:
-        faults.append(
-            "a branch or a pull request is made before the check of nothing new"
-        )
+    elif not re.search(r"create-pull-request@[0-9a-f]{40} # v\d", text):
+        faults.append("the action is not pinned by its commit with the version")
+    if "sign-commits: true" not in text:
+        faults.append("the commit is not signed")
+    if "gh pr create" in text or "gh pr edit" in text or "gh issue" in text:
+        faults.append("a pull request is made outside the action")
+    if "add-paths: work" not in text:
+        faults.append("the files committed are not limited to work/")
     if "gh pr list --state open" not in text or "due/scan-" not in text:
         faults.append("an open pull request of the scan is not looked for")
-    if "gh pr edit" not in text:
-        faults.append("an open pull request is not updated")
-    if "gh pr comment" in text or "gh issue" in text:
+    if "gh pr comment" in text:
         faults.append("it makes noise outside the one pull request")
     return faults
 
@@ -319,14 +315,10 @@ def test_due_scan_workflow_opens_one_pull_request_only_when_records_are_written(
 def test_due_scan_workflow_opens_one_pull_request_only_when_records_are_written_detects_violation():
     good = WORKFLOW.read_text()
     assert workflow_faults(good) == []
-    assert workflow_faults(good.replace("secrets.DUE_SCAN_TOKEN || ", ""))
-    assert workflow_faults(good.replace("gh api ", "git push # "))
-    assert workflow_faults(good.replace("-eq 0 ]; then", "-eq 99 ]; then"))
-    assert workflow_faults(good.replace("gh pr edit", "gh pr comment"))
+    assert workflow_faults(good.replace("actions/create-github-app-token@", "x/y@"))
+    assert workflow_faults(good + "\n gh api repos/x/git/refs\n")
+    assert workflow_faults(good.replace("sign-commits: true", "sign-commits: false"))
     assert workflow_faults(good + "\n gh pr create\n")
     assert workflow_faults(good.replace("due/scan-", "x/"))
-    moved = good.replace(
-        'if [ "${#files[@]}" -eq 0 ]; then',
-        'gh api repos/x/git/refs\n          if [ "${#files[@]}" -eq 0 ]; then',
-    )
-    assert workflow_faults(moved)
+    assert workflow_faults(good.replace("add-paths: work", "add-paths: ."))
+    assert workflow_faults(re.sub(r"(create-pull-request@)[0-9a-f]{40}", r"\1v8", good))
