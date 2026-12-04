@@ -17,6 +17,7 @@ mock_provider "cloudflare" {
         { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3", name = "D1 Read", category = "", is_selectable = true, scopes = [] },
         { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", name = "Queues Read", category = "", is_selectable = true, scopes = [] },
         { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", name = "Workers KV Storage Read", category = "", is_selectable = true, scopes = [] },
+        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6", name = "Account Settings Read", category = "", is_selectable = true, scopes = [] },
         { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", name = "Workers R2 Storage Write", category = "", is_selectable = true, scopes = [] },
         { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", name = "Workers Scripts Write", category = "", is_selectable = true, scopes = [] },
         { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3", name = "D1 Write", category = "", is_selectable = true, scopes = [] },
@@ -335,7 +336,7 @@ run "pipeline_tokens_hold_their_permissions" {
     condition = (
       [for group in cloudflare_account_token.pipeline["plan"].policies[0].permission_groups : group.id] == [
         "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3",
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5",
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6",
       ] &&
       [for group in cloudflare_account_token.pipeline["apply"].policies[0].permission_groups : group.id] == [
         "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3",

@@ -15,6 +15,8 @@ locals {
       "D1 Read",
       "Queues Read",
       "Workers KV Storage Read",
+      # The daily read of the account audit log (decision 2026-12-04-the-read-only-edge-token-reads-the-audit-log).
+      "Account Settings Read",
     ]
     apply = [
       "Workers R2 Storage Write",
