@@ -1,0 +1,41 @@
+{
+  "sample_types": [
+    {
+      "type": "samples",
+      "unit": "ms"
+    }
+  ],
+  "samples": [
+    {
+      "locations": [
+        {
+          "address": "0x1e",
+          "mapping": "0x1000-0x1000@0x0 firefox.so()"
+        },
+        {
+          "address": "0x2e",
+          "mapping": "0x1000-0x1000@0x0 firefox.so()"
+        }
+      ],
+      "values": "239",
+      "labels": "cpu.logical_number=0,process=firefox"
+    },
+    {
+      "locations": [
+        {
+          "address": "0x3e",
+          "mapping": "0x1000-0x1000@0x0 chrome.so()"
+        },
+        {
+          "address": "0x4e",
+          "mapping": "0x1000-0x1000@0x0 chrome.so()"
+        }
+      ],
+      "values": "61423",
+      "labels": "cpu.logical_number=7,process=chrome"
+    }
+  ],
+  "time_nanos": "239",
+  "duration_nanos": "10000000000",
+  "period": "0"
+}

@@ -1,0 +1,8 @@
+[package]
+name = "basic"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+pyroscope = { version = "^2.1.5", features = ["backend-pprof-rs"] }
+pretty_env_logger = "0.5"
