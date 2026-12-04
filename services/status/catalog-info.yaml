@@ -1,0 +1,36 @@
+# The boundaries of this component, in the Backstage descriptor format
+# (architecture/runbooks/declaring-and-testing-boundaries.md).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: status
+  description: The Worker that checks the sites and serves their status pages.
+  annotations:
+    cocreiamo.com/consumer-test: services/status/tests/bindings.test.js
+spec:
+  type: service
+  lifecycle: production
+  owner: platform
+  providesApis:
+    - status-configuration
+  consumesApis:
+    - platform-bindings
+  dependsOn:
+    - component:default/infrastructure
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: status-configuration
+  description: A publication sends the configuration of a site's status page, with a token of its run.
+  annotations:
+    cocreiamo.com/contract: services/sites/contracts/sites-workflow-status.json
+    cocreiamo.com/contract-test: services/status/tests/contract.test.js
+    cocreiamo.com/contract-command: npx vitest run tests/contract.test.js
+spec:
+  type: pact
+  lifecycle: production
+  owner: platform
+  definition: |
+    POST /config at status.<site>, bearer token of a job of the shared site workflow.
+    The contract is the Pact file named in the annotations.

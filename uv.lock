@@ -122,9 +122,13 @@ source = { virtual = "shared" }
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
 
 [package.metadata.requires-dev]
-dev = [{ name = "pytest" }]
+dev = [
+    { name = "pytest" },
+    { name = "pyyaml", specifier = ">=6.0.4" },
+]

@@ -29,12 +29,12 @@ A component is a folder of the monorepo that is built and released on its own (`
 4. **What is released is decided by what was touched**: the commit scopes since the last tag of the component and the targets Bazel finds affected. The scope of a pull request title names the component, because the changelog of each component is generated from it.
 5. **The release pull request stays open; only the founder merges it** (`skills/one-way-doors/SKILL.md`, door `publish`).
 6. **Artefacts are published by digest, with a provenance attestation and a bill of materials**; `releases/` copies images by digest, never by a moving tag.
-7. **An interface between components has a contract test run by the provider**; narrowing it fails unless the contraction is declared (expand only).
+7. **An interface between components has a contract test run by the provider**; narrowing it fails unless the contraction is declared (expand only) Every interface is declared in the `catalog-info.yaml` of its component (`providesApis`, `consumesApis`, `dependsOn`) with the contract test the provider runs; how to declare and test a boundary is `architecture/runbooks/declaring-and-testing-boundaries.md`, and `mise run interfaces:check` fails an interface without one.
 8. **Rollback restores the previous digest**; the code is fixed forward by a revert in a new pull request.
 9. **A public mirror of a component starts from its green ref or its release tags**, never from `main`.
 10. **The full suite at promotion is cheap only with the remote cache and the affected targets**; both are requirements (`buildsShareARemoteCacheAndRunOnlyAffectedTargets`).
 
-Source: the founder's decision of 2026-12-04 (`architecture/decisions/2026-12-04-components-are-released-independently-from-their-own-green.md`). Enforcer: the requirements of the decision, listed in `shared/tests/pending.toml` until each check is built.
+Source: the founder's decisions of 2026-12-04 (`architecture/decisions/2026-12-04-components-are-released-independently-from-their-own-green.md`; rule 7 also `architecture/decisions/2026-12-04-every-boundary-between-components-is-declared-and-has-a-contract-test.md`). Enforcer: the requirements of the decision, listed in `shared/tests/pending.toml` until each check is built.
 
 ## Questions to answer before proposing
 
