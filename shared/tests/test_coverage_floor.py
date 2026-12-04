@@ -130,7 +130,7 @@ def test_coverage_floors_follow_the_measure_detects_violation(tmp_path):
     summary = '{"total": {"statements": {"pct": 94.05}}}'
     assert ratchet.measured_of("vitest", summary) == pytest.approx(94.05)
     assert (
-        ratchet.measured_of("python", '{"totals": {"percent_covered": 78.4}}') == 78.4
+        ratchet.measured_of("pytest", '{"totals": {"percent_covered": 78.4}}') == 78.4
     )
     report = tmp_path / "r.json"
     report.write_text(summary)

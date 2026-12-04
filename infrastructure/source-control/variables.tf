@@ -32,3 +32,9 @@ variable "audit_archive_branch" {
     error_message = "Only the main branch enters the Environment that writes the audit archive."
   }
 }
+
+variable "platform_project" {
+  description = "The project of the cloud platform that holds the pipeline identities (the one bootstrap names as local.project)."
+  type        = string
+  default     = "cocreiamo-infrastructure"
+}

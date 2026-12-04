@@ -52,14 +52,15 @@ run = [
 ]
 
 [tasks.test]
-description = "Run the tests that cannot run under Bazel, three files at a time (running-tests, rule 5); the others are Bazel targets (bazelisk test //shared:all, and the affected job of ci.yml)"
-run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && printf "%s\n" $files | xargs -n 1 -P 3 uv run --locked pytest -q'
+description = "Run the tests that cannot run under Bazel; the others are Bazel targets (bazelisk test //shared:all, and the affected job of ci.yml)"
+# Four workers: the declared capacity of the hosted runner (running-tests, rule 5), not the processor count of the machine.
+run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && uv run --locked pytest -n 4 $files'
 
 [tasks.test-coverage]
 description = "Run every test of this folder, the ones Bazel runs too, with the coverage of the statements of mise-tasks/; fails below the floor of pyproject.toml. Slow (8 minutes on 16 vCPU): not part of check; the coverage workflow runs it, with the ratchet"
 run = [
   'uv run --locked pytest --cov --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider tests',
-  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" python .cache/coverage.json pyproject.toml',
+  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" pytest .cache/coverage.json pyproject.toml',
 ]
 
 [tasks.setup]

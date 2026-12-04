@@ -81,7 +81,7 @@ resource "github_actions_environment_variable" "audit_archive_identity" {
   repository    = "cocreiamo"
   environment   = github_repository_environment.audit_archive.environment
   variable_name = "GOOGLE_SERVICE_ACCOUNT"
-  value         = "pipeline-audit@cocreiamo-infrastructure.iam.gserviceaccount.com"
+  value         = "pipeline-audit@${var.platform_project}.iam.gserviceaccount.com"
 }
 
 # The Apps of the product's agents (record `work/2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md`), one for each role:

@@ -30,8 +30,24 @@ def _bazel(repository, *arguments):
     ).stdout
 
 
+_EXPORTED = {}
+
+
 def _export_directory(repository, directory):
-    """The export of a directory of SysML files outside any folder's target, by the same tools."""
+    """The export of a directory of SysML files outside any folder's target, by the same tools.
+    The pilot takes about half a minute a run, so a directory whose files have the content of one
+    already exported in this process is not exported again."""
+    key = tuple(
+        (str(file.relative_to(directory)), file.read_bytes())
+        for file in sorted(directory.rglob("*.sysml"))
+    )
+    done = _EXPORTED.get(key)
+    if done is None or not done.is_file():
+        done = _EXPORTED[key] = _export_directory_uncached(repository, directory)
+    return done
+
+
+def _export_directory_uncached(repository, directory):
     labels = (
         "//shared/bazel:sysml_export",
         "@sysml_pilot//:to_json",

@@ -5,17 +5,16 @@ owner: founder
 assignee:
 author: copilot / subagent (sonnet) from cocreiamo
 created: "2026-12-04"
-priority: medium
+priority: normal
 scope: infrastructure
 satisfies: none
 satisfies-reason: "the founder asked for the audit log of the hosting organization to be read daily by its API and kept with the others; the API is not available on the current plan, so no check can be written yet"
-outcome: decision
+outcome: record
 links:
-  [
-    "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md",
-  ]
+  - architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md
 touches:
-  ["infrastructure/mise-tasks/audit/**", ".github/workflows/audit-log.yml"]
+  - infrastructure/mise-tasks/audit/**
+  - .github/workflows/audit-log.yml
 ---
 
 # Read the GitHub organization audit log by the API

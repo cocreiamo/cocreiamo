@@ -5,7 +5,7 @@ owner: platform
 assignee:
 author: copilot / subagent (sonnet) from cocreiamo
 created: "2026-12-04"
-priority: medium
+priority: normal
 scope: infrastructure
 satisfies: none
 satisfies-reason: "the daily read of the audit log of the edge platform (requirement edgeAuditLogIsReadDailyThroughTheApi) needs a permission the platform does not hold yet; the requirement is met by the workflow and the task, which fail until this is done"

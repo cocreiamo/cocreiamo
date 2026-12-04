@@ -1,7 +1,7 @@
 """The ratchet of a coverage floor (requirement `coverageFloorsFollowTheMeasure`).
 
   ratchet.py vitest REPORT CONFIG    REPORT is the coverage-summary.json of vitest, CONFIG its vitest.config.js
-  ratchet.py python REPORT CONFIG    REPORT is the JSON of coverage.py, CONFIG a TOML file with [tool.coverage.report]
+  ratchet.py pytest REPORT CONFIG    REPORT is the JSON of coverage.py, CONFIG a TOML file with [tool.coverage.report]
 
 The tool of the component already fails below its floor; this adds the other half: a measure more than
 one point above the floor fails until the floor is raised in the same change. Standard library only.
@@ -54,7 +54,7 @@ def ratchet_faults(measured, floor):
 
 
 def main(argv):
-    if len(argv) != 4 or argv[1] not in ("vitest", "python"):
+    if len(argv) != 4 or argv[1] not in ("vitest", "pytest"):
         print(__doc__, file=sys.stderr)
         return 2
     kind, report, config = argv[1:]
