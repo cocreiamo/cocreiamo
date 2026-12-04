@@ -24,3 +24,4 @@ Candidates not written because no source was found, or the source is a skill rul
 ## Log
 
 - 2026-12-03, platform / macro-wave-2026-12-03 (opus): created with the macro pull request.
+- 2026-12-04T09:00Z copilot / parent-session (opus): the check of anAdoptedTextKeepsItsAuthorsLicence is written (infrastructure/tests/repository/test_adopted_texts.py: an annotation declared adapted names an author outside the organization, every licence text is present) and its pending entry removed; the Environment assertions remain
