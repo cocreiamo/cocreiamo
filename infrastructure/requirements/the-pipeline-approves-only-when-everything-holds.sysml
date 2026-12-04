@@ -16,4 +16,9 @@ package ThePipelineApprovesOnlyWhenEverythingHolds {
         subject repo : Repository;
         objective { verify thePipelineApprovesOnlyWhenEverythingHolds; }
     }
+
+    verification def test_every_script_a_pipeline_task_calls_beside_it_exists {
+        subject repo : Repository;
+        objective { verify thePipelineApprovesOnlyWhenEverythingHolds; }
+    }
 }

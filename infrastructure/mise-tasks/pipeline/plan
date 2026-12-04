@@ -89,7 +89,7 @@ if [ "${GITHUB_EVENT_NAME:-}" = push ]; then
     classify=(--json-dir "$out/json" --units "$out/artifact/units" --changed-from HEAD~1 --summary "$out/summary.md")
     if [ "$apps" != 0 ]; then classify+=(--apps-differ); fi
     if [ "$merge" != 0 ]; then classify+=(--merge-differ); fi
-    "$(dirname "$0")/classify" "${classify[@]}" >/dev/null
+    mise run pipeline:classify -- "${classify[@]}" >/dev/null
 fi
 rm -rf "$out/json"
 
