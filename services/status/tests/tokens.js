@@ -21,7 +21,7 @@ export const good = {
     ref: "refs/heads/main",
     ref_type: "branch",
     workflow_ref: "cocreiamo/cocreiamo-www/.github/workflows/ci.yml@refs/heads/main",
-    job_workflow_ref: "cocreiamo/.github/.github/workflows/site.yml@0123456789abcdef0123456789abcdef01234567",
+    job_workflow_ref: "cocreiamo/cocreiamo/.github/workflows/site.yml@0123456789abcdef0123456789abcdef01234567",
     runner_environment: "github-hosted",
 };
 

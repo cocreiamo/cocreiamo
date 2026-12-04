@@ -1,9 +1,9 @@
-// Who may set how a site is watched: a job of the organization's shared
+// Who may set how a site is watched: a job of the shared
 // site workflow, run for the default branch of the repository of that
 // site, on a machine of the hosting platform (ADR 0001).
 
 export const OWNER_ID = "220197847";
-export const SITE_WORKFLOW = "cocreiamo/.github/.github/workflows/site.yml@";
+export const SITE_WORKFLOW = "cocreiamo/cocreiamo/.github/workflows/site.yml@";
 // A change of the default branch, or a run started by hand on it (a
 // rollback). Every other event can run for a change not yet in it.
 const EVENTS = ["push", "workflow_dispatch"];

@@ -116,11 +116,11 @@ jobs:
       cache-key-variable: SYSML_PILOT_VERSION
       timeout-minutes: 5
 
-  # The site of www: built, tested and checked by the workflow of a site. The publication is
-  # disabled in the import (no push): the token of the site is in the old repository.
+  # The site of www: built, tested and checked by the workflow of a site, which publishes it on a
+  # push to main from the Environment only main enters (its token is handed over by the sites unit).
   www-site:
     needs: changes
-    if: contains(fromJSON(needs.changes.outputs.components), 'www') && github.event_name != 'push'
+    if: contains(fromJSON(needs.changes.outputs.components), 'www')
     uses: ./.github/workflows/site.yml # zizmor: ignore[self-repository]
     with:
       working-directory: www
