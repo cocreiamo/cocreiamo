@@ -6,6 +6,7 @@ deliberately wrong input. The scan runs over repositories made in a temporary di
 
 import re
 import subprocess
+import sys
 from datetime import date
 
 import due_scan as ds
@@ -156,7 +157,13 @@ def test_due_scan_is_idempotent(tmp_path):
     assert write_scan(root, date(2026, 12, 5)) == [], "a closed record is dealt with"
     assert (
         subprocess.run(
-            [str(ROOT / "mise-tasks" / "due" / "scan"), "--root", str(root)],
+            [
+                sys.executable,
+                "-I",
+                str(ROOT / "mise-tasks/due/due_scan.py"),
+                "--root",
+                str(root),
+            ],
             check=False,
             capture_output=True,
             text=True,
@@ -195,7 +202,10 @@ def test_closed_recurring_record_gets_its_next_occurrence(tmp_path):
     assert "Do it." in made[0][1]
     done = subprocess.run(
         [
-            str(ROOT / "mise-tasks" / "work" / "next"),
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/work/work_tool.py"),
+            "next",
             "--root",
             str(root),
             "--today",
@@ -246,7 +256,7 @@ def test_work_due_and_every_are_valid():
         stem, text = record(extra=f'due: "2026-12-26"\nevery: "{good}"\n')
         assert wt.record_faults(stem, text) == [], good
     result = subprocess.run(
-        [str(ROOT / "mise-tasks" / "work" / "check")],
+        [sys.executable, "-I", str(ROOT / "mise-tasks/work/work_tool.py"), "check"],
         cwd=ROOT,
         check=False,
         capture_output=True,
@@ -311,6 +321,4 @@ def test_due_scan_workflow_opens_one_pull_request_only_when_records_are_written_
     assert workflow_faults(good + "\n gh pr create\n")
     assert workflow_faults(good.replace("due/scan-", "x/"))
     assert workflow_faults(good.replace("add-paths: work", "add-paths: ."))
-    assert workflow_faults(
-        re.sub(r"(create-pull-request@)[0-9a-f]{40}", r"\1v8", good)
-    )
+    assert workflow_faults(re.sub(r"(create-pull-request@)[0-9a-f]{40}", r"\1v8", good))

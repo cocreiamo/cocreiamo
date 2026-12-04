@@ -12,7 +12,6 @@ terragrunt = "1.2.3"
 sops = "3.13.3"
 "aqua:cloudflare/cf-terraforming" = "0.31.0"
 tflint = "0.66.0"
-trivy = "0.76.2"
 # The maintainer's sign-in to Google Cloud and GitHub (ADR 0005, 0008).
 gcloud = "594.0.1"
 gh = "2.106.0"
@@ -26,31 +25,57 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
 # Terragrunt copies each unit here before running it, so nothing is written next to the code.
 TG_DOWNLOAD_DIR = "{{config_root}}/.cache/terragrunt"
+# OpenTofu keeps each provider it downloads here, so a unit that needs one already fetched does not download it again; the checksums of the lock file still guard it.
+TF_PLUGIN_CACHE_DIR = "{{config_root}}/.cache/plugins"
+# The rulesets of tflint (.tflint.hcl) are installed here, never beside the code.
+TFLINT_PLUGIN_DIR = "{{config_root}}/.cache/tflint-plugins"
 
 [tasks."code:check"]
 description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
 run = [
   "tofu fmt -check -recursive",
   "terragrunt hcl fmt --check",
+  "tflint --init",
   "tflint --recursive",
   "trivy config --quiet --exit-code 1 --skip-dirs .cache .",
 ]
 
+[tasks."dag:show"]
+description = "Print the graph of the units, in DOT: which unit applies after which (the dependency blocks of the units)"
+run = "terragrunt dag graph --no-tips"
+
+[tasks."model:check"]
+description = "Validate the SysML v2 requirements model"
+run = "bazelisk test //infrastructure:model_check"
+
+[tasks."model:export"]
+description = "Export the model to JSON (Bazel caches it by the content of the files) and print the path of the JSON file"
+run = [
+  "bazelisk build --noshow_progress --ui_event_filters=-info //infrastructure:model_export",
+  'echo "$(bazelisk info bazel-bin)/infrastructure/model_export.json"',
+]
+
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
-run = "$SHARED/mise-tasks/requirements/trace"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}}'
 
 [tasks.test]
 description = "Run the automated verifications"
-# The tests export the model, and generate:check does too: one after the other,
-# and both after model:check has downloaded the pilot implementation.
 depends = ["generate:check"]
 run = "uv run --locked pytest"
+
+[tasks.test-coverage]
+description = "Run the automated verifications with the coverage of the statements of mise-tasks/; fails below the floor of pyproject.toml or more than a point above it"
+depends = ["generate:check"]
+run = [
+  'uv run --locked pytest --cov --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider',
+  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" pytest .cache/coverage.json pyproject.toml',
+]
 
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [
-  "shellcheck -x mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/classify mise-tasks/pipeline/gate mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set",
+  "shellcheck -x mise-tasks/audit/fetch-edge-log mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/cells/generate-inputs mise-tasks/cells/generate-scaffold",
 ]
 
 [tasks.format]
@@ -65,7 +90,18 @@ depends = [
   "generate:check",
   "lint",
   "code:check",
-  "code:test",
   "requirements:trace",
   "test",
 ]
+
+[tasks."cells:test-trial"]
+description = "Try the migration to cells on a throwaway tree: what a change selects, the action of a removed block, and whether a failed cell stops the others"
+run = "uv run --locked pytest tests/repository/test_cells_trial.py"
+
+[tasks."pipeline:classify"]
+description = "Classify the saved plans: no destroy, replace, import or one-way door lets the pipeline approve the apply (ADR-0021)"
+run = 'bazelisk run --run_under="cd $PWD &&" //infrastructure:classify_tool -- classify'
+
+[tasks."pipeline:gate"]
+description = "Decide whether the pipeline approves this apply itself: switch on, plan clear, reviewer's verdict positive (ADR-0021)"
+run = 'bazelisk run --run_under="cd $PWD &&" //infrastructure:classify_tool -- gate'

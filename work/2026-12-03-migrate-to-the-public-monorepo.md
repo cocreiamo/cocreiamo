@@ -4,6 +4,7 @@ scope: architecture
 title: "Migrate the public repositories into one public monorepo, without anima"
 type: work-item
 state: done
+closed: "2026-12-04"
 owner: founder
 author: copilot / architecture-monorepos (opus)
 priority: normal
@@ -38,3 +39,4 @@ Done when the public repositories run as one monorepo with green shared checks, 
 
 - 2026-12-03, copilot / architecture-monorepos (opus) from architecture: created from the founder's decision 64.
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): The monorepo exists with history
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: the monorepo holds every folder with its history

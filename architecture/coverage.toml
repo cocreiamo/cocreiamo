@@ -1,0 +1,6 @@
+[tool.coverage.run]
+source = ["mise-tasks"]
+data_file = ".cache/coverage"
+
+[tool.coverage.report]
+fail_under = 87

@@ -1,0 +1,28 @@
+# The boundaries of this component, in the Backstage descriptor format
+# (architecture/runbooks/declaring-and-testing-boundaries.md). The graph of the
+# units is the one `mise run dag:show` prints.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: infrastructure
+  description: The platform as code; it creates what the Workers bind and attaches the names they answer at.
+spec:
+  type: infrastructure
+  lifecycle: production
+  owner: platform
+  providesApis:
+    - platform-bindings
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: platform-bindings
+  description: The buckets, lists, databases, queues, tokens and names that the configuration of each Worker binds.
+  annotations:
+    cocreiamo.com/contract-test: infrastructure/status/tests/status.tftest.hcl
+    cocreiamo.com/contract-command: mise run code:test
+spec:
+  type: platform-resources
+  lifecycle: production
+  owner: platform
+  definition: What each unit creates is what services/*/wrangler.jsonc names; the Workers' binding tests declare the other side.

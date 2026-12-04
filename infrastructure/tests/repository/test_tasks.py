@@ -9,20 +9,11 @@ import stat
 import subprocess
 from pathlib import Path
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TASKS = ROOT / "mise-tasks"
 MARKER = "marker-4c1e77-never-public"
-
-# The workflows of the infrastructure pipeline are moved to the root `.github/workflows/` and
-# disabled in the import of the monorepo (no trigger, no job of the old shape); these checks read
-# their triggers and jobs, so they return with the workflows, in the round named here.
-SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
-    "the pipeline workflows are disabled in the import; see "
-    "work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
-)
 
 
 def script(path, text):
@@ -34,79 +25,6 @@ def run(command, cwd, env):
     return subprocess.run(
         command, cwd=cwd, env=env, check=False, capture_output=True, text=True
     )
-
-
-class Validator:
-    """The model check, with the validator replaced by a stand-in that counts
-    its runs and says what a file tells it to say."""
-
-    def __init__(self, tmp_path):
-        self.count = tmp_path / "count"
-        self.count.write_text("")
-        self.says = tmp_path / "says"
-        bin_directory = tmp_path / "bin"
-        bin_directory.mkdir()
-        script(
-            bin_directory / "java",
-            f"""#!/usr/bin/env bash
-echo run >> "{self.count}"
-cat "{self.says}" 2>/dev/null
-cat > /dev/null
-""",
-        )
-        self.model = tmp_path / "model.sysml"
-        self.model.write_text("package One;\n")
-        version = f"0.0.0-test-{tmp_path.name}"
-        self.home = ROOT / ".cache" / "sysml-pilot" / version
-        (self.home / "sysml").mkdir(parents=True, exist_ok=True)
-        (self.home / "sysml" / f"jupyter-sysml-kernel-{version}-all.jar").write_text("")
-        self.env = dict(
-            os.environ,
-            PATH=f"{bin_directory}:{os.environ['PATH']}",
-            SYSML_PILOT_VERSION=version,
-            SYSML_PILOT_RELEASE="test",
-            SYSML_PILOT_SHA256="test",
-            MISE_PROJECT_ROOT=str(ROOT),
-        )
-
-    def check(self):
-        command = [str(TASKS / "model" / "check"), str(self.model)]
-        return run(command, ROOT, self.env).returncode
-
-    def runs(self):
-        return len(self.count.read_text().split())
-
-    def remove(self):
-        for leftover in sorted(self.home.rglob("*"), reverse=True):
-            leftover.unlink() if leftover.is_file() else leftover.rmdir()
-        self.home.rmdir()
-
-
-def test_unchanged_model_not_validated_again(tmp_path):
-    validator = Validator(tmp_path)
-    try:
-        assert validator.check() == 0
-        assert validator.runs() == 1
-        assert validator.check() == 0
-        assert validator.runs() == 1, "an unchanged model was validated again"
-
-        validator.model.write_text("package Two;\n")
-        assert validator.check() == 0
-        assert validator.runs() == 2, "a changed model was not validated again"
-    finally:
-        validator.remove()
-
-
-def test_unchanged_model_not_validated_again_detects_violation(tmp_path):
-    # A model with an error fails, and is never recorded as passed.
-    validator = Validator(tmp_path)
-    try:
-        validator.says.write_text("ERROR:something\n")
-        assert validator.check() != 0
-        assert validator.check() != 0
-        assert validator.runs() == 2, "a model that failed was recorded as passed"
-    finally:
-        validator.remove()
 
 
 def throwaway_tree(tmp_path):
@@ -162,7 +80,13 @@ exit 1
         MISE_PROJECT_ROOT=str(tree),
         TG_DOWNLOAD_DIR=str(tree / ".cache" / "terragrunt"),
     )
-    for name in ("GITHUB_OUTPUT", "GOOGLE_APPLICATION_CREDENTIALS"):
+    # A run of the workflow on a push to main sets the event; the plan of main
+    # then classifies through a mise task, which the throwaway tree does not have.
+    for name in (
+        "GITHUB_OUTPUT",
+        "GITHUB_EVENT_NAME",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+    ):
         env.pop(name, None)
     return tree, env
 
@@ -265,10 +189,9 @@ def test_required_check_never_skipped():
     assert not skippable_faults(required, workflows())
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_required_check_never_skipped_detects_violation():
     required = required_checks()
     found = workflows()
-    found["ci.yml"]["jobs"]["check"]["if"] = "github.event_name == 'push'"
+    found["check.yml"]["jobs"]["check"]["if"] = "github.event_name == 'push'"
     assert skippable_faults(required, found)
     assert skippable_faults(required | {"A check nobody runs"}, workflows())

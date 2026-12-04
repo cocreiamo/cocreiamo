@@ -75,7 +75,7 @@ resource "github_actions_variable" "federation" {
 
 # The second cloud platform lets the pipeline in by federation too: each
 # Environment names the role it becomes there, one that reads and one that
-# changes. The roles trust this repository and that Environment only; they
+# changes. The roles trust this repository (the monorepo) and that Environment only; they
 # are described with the mail they serve. Not a secret.
 resource "github_actions_environment_variable" "mail_account_role" {
   for_each = {

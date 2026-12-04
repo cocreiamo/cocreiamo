@@ -6,6 +6,7 @@ companion test feeds it a deliberately wrong input.
 """
 
 import subprocess
+import sys
 
 import lots_tool as lt
 from sysml_model import ROOT, thresholds
@@ -19,7 +20,14 @@ def text(name):
 
 def run_check(root):
     return subprocess.run(
-        [str(ROOT / "mise-tasks" / "lots" / "check"), "--root", str(root)],
+        [
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/lots/lots_tool.py"),
+            "check",
+            "--root",
+            str(root),
+        ],
         check=False,
         capture_output=True,
         text=True,

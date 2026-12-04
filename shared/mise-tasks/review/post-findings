@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="Post the findings of a judge as one review of type comment on the head commit of a pull request (skills/judging-a-lot/SKILL.md)"
-#
-# Usage: mise run review:post-findings <pull request> <judged sha> <findings file> [--repository OWNER/NAME]
-# One finding per line, `<blocking|question|note> <file>:<line> <what breaks, and when>`.
-set -euo pipefail
-
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python -I "$here/../lots/lots_tool.py" post-findings "$@"

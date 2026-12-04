@@ -17,4 +17,14 @@ package DailyUptimeFromChanges {
         subject monitor : Monitor;
         objective { verify dailyUptimeFromChanges; }
     }
+
+    verification def test_daily_uptime_from_changes_for_any_history {
+        subject monitor : Monitor;
+        objective { verify dailyUptimeFromChanges; }
+    }
+
+    verification def test_daily_uptime_from_changes_for_any_history_detects_violation {
+        subject monitor : Monitor;
+        objective { verify dailyUptimeFromChanges; }
+    }
 }

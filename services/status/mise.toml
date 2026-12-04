@@ -24,23 +24,33 @@ description = "Run the automated verifications, in the runtime the Worker runs i
 depends = ["install"]
 run = "npm test"
 
+[tasks.test-coverage]
+description = "Run the automated verifications with the coverage of the statements of src/, and fail below the floor of the vitest configuration"
+depends = ["install"]
+run = [
+  "npm run coverage",
+  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" vitest .cache/coverage/coverage-summary.json vitest.config.js',
+]
+
 [tasks."worker:check"]
 description = "Check that the Worker builds from its configuration"
 depends = ["install"]
 run = "npx wrangler deploy --dry-run"
 
 [tasks."model:check"]
-sources = ["model/**/*.sysml", "../../shared/requirements/**"]
-outputs = { auto = true }
 description = "Validate the SysML v2 requirements model"
-# The shared tasks take their own repository as the root: the validator they
-# download is kept in shared/.cache/, which the monorepo ignores.
-run = "MISE_PROJECT_ROOT=$SHARED $SHARED/mise-tasks/model/check $SHARED/requirements/traceability.sysml {{config_root}}/model/status.sysml {{config_root}}/model/requirements"
+run = "bazelisk test //services/status:model_check"
+
+[tasks."model:export"]
+description = "Export the model to JSON (Bazel caches it by the content of the files) and print the path of the JSON file"
+run = [
+  "bazelisk build --noshow_progress --ui_event_filters=-info //services/status:model_export",
+  'echo "$(bazelisk info bazel-bin)/services/status/model_export.json"',
+]
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source for each, a requirement for each verification, and the requirements each work item satisfies"
-# The trace library of shared/ and the model are assembled in one directory, which the shared check reads.
-run = '$SHARED/mise-tasks/requirements/trace --root {{config_root}} --model "$(mise-tasks/model/assemble)"'
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}} --model model'
 dir = "{{config_root}}"
 
 [tasks.generate]
@@ -71,6 +81,6 @@ depends = [
   "generate:check",
   "lint",
   "worker:check",
+  "test-coverage",
   "requirements:trace",
-  "test",
 ]

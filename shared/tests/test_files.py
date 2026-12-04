@@ -107,11 +107,14 @@ def test_R12_spelling_checked_detects_violation(tmp_path):
     misspelt = "rec" + "ieve"
     (tmp_path / "bad.md").write_text(f"We {misspelt} the list.\n")
     assert run(["typos", str(tmp_path / "bad.md")]).returncode != 0
-    # A quotation between guillemets is let through; the same misspelling outside it is not.
+    # A quotation between guillemets is let through in a decision (a file named from a date);
+    # the same misspelling outside it, or in another file, is not.
     config = ["--config", str(ROOT.parent / "_typos.toml")]
     quoted = "«Irrevers" + "ibile»"
-    (tmp_path / "good.md").write_text(f"Said: {quoted}.\n")
-    assert run(["typos", *config, str(tmp_path / "good.md")]).returncode == 0
+    (tmp_path / "2026-12-04-good.md").write_text(f"Said: {quoted}.\n")
+    assert run(["typos", *config, str(tmp_path / "2026-12-04-good.md")]).returncode == 0
+    (tmp_path / "skill.md").write_text(f"Said: {quoted}.\n")
+    assert run(["typos", *config, str(tmp_path / "skill.md")]).returncode != 0
     (tmp_path / "bad.md").write_text(f"We {misspelt} it, said {quoted}.\n")
     assert run(["typos", *config, str(tmp_path / "bad.md")]).returncode != 0
 
@@ -119,10 +122,8 @@ def test_R12_spelling_checked_detects_violation(tmp_path):
 # ---- R13: Python and shell code ----------------------------------------------------
 
 SCRIPTS = [
-    "mise-tasks/model/check",
-    "mise-tasks/model/export",
-    "mise-tasks/model/fetch",
-    "mise-tasks/naming/check",
+    "mise-tasks/secrets/check",
+    "mise-tasks/workflows/check",
 ]
 
 

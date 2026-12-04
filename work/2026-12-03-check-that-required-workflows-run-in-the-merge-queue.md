@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-04"
 owner: platform
 assignee:
 author: platform / reverse-extraction (sonnet) from .github
@@ -25,3 +26,4 @@ Requirement: `requirements/required-checks-run-in-the-merge-queue-and-are-never-
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / reverse-extraction (sonnet)
+- 2026-12-04T07:20Z done by copilot / parent-session (opus): the guard mergeQueue checks that the workflow of the required job runs on pull requests and the merge queue and that the job runs always, with its companion; the pending entry is removed

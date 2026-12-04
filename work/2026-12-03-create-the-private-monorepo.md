@@ -4,6 +4,7 @@ scope: architecture
 title: "Create the private monorepo parallel to the public one"
 type: work-item
 state: done
+closed: "2026-12-04"
 owner: founder
 author: copilot / architecture-monorepos (opus)
 priority: low
@@ -37,3 +38,4 @@ Done when the private repositories run as one private monorepo with a merge queu
 
 - 2026-12-03, copilot / architecture-monorepos (opus) from architecture: created from the founder's decision 64.
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): cocreiamo-private exists (not verifiable from this tree)
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: cocreiamo-private exists, with rogita and freelance imported

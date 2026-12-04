@@ -6,6 +6,7 @@ resource "google_service_account" "pipeline" {
   for_each = {
     plan  = "Reads state and resources for a pull request and for the drift check"
     apply = "Applies an approved plan from the main branch"
+    audit = "Reads the audit log of the edge platform from the main branch and adds it to the archive"
   }
 
   project      = google_project.this.project_id
@@ -26,8 +27,8 @@ module "federation" {
   pool_description  = "Jobs of the infrastructure repository"
   provider_id       = "github"
 
-  # Only a token of this repository, under this owner, is accepted at all.
-  attribute_condition = "assertion.repository_id == '${local.github_repository_id}' && assertion.repository_owner_id == '${local.github_owner_id}'"
+  # Only a token of these repositories, under this owner, is accepted at all.
+  attribute_condition = "assertion.repository_id in [${join(", ", [for id in local.github_repository_ids : "'${id}'"])}] && assertion.repository_owner_id == '${local.github_owner_id}'"
 
   attribute_mapping = {
     "google.subject"       = "assertion.sub"
@@ -54,6 +55,13 @@ module "federation" {
     apply_auto = {
       sa_name   = "projects/${local.project}/serviceAccounts/${trimprefix(local.pipeline.apply, "serviceAccount:")}"
       attribute = "attribute.environment_at_ref/apply-auto@refs/heads/main"
+    }
+    # The daily read of the audit log: its own identity, the only one that may write the
+    # archive, reached from the Environment "audit-archive" on the main branch only. The plan
+    # identity, which a pull request reaches, stays read-only.
+    audit = {
+      sa_name   = "projects/${local.project}/serviceAccounts/${trimprefix(local.pipeline.audit, "serviceAccount:")}"
+      attribute = local.audit_archive_federation_attribute
     }
   }
 

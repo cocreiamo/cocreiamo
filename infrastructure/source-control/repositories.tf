@@ -15,30 +15,50 @@ locals {
   created_repositories = {
     cocreiamo = {
       description = "The organization's monorepo"
+      visibility  = "public"
+    }
+    # The private monorepo, created by command line on 2026-12-03 and imported
+    # with its history before the code described it: the code adopts it.
+    cocreiamo-private = {
+      description = "The organization's private monorepo"
+      visibility  = "private"
     }
   }
 }
 
-# Public on purpose: the organization works in the open (founder decision 64).
+# The repositories cocreiamo and cocreiamo-private were created by hand on
+# 2026-12-03 (the platform lets only a person create one, GAP-007), empty, before the code described it: the
+# code adopts it. A repository created later by the code needs no import.
+# Once it is in the state the block does nothing; it can then be removed. The
+# tests of the unit set the list empty: a simulated provider cannot import.
+import {
+  for_each = var.adopted_repositories
+  to       = github_repository.created[each.key]
+  id       = each.key
+}
+
+# Public unless an entry says private: the organization works in the open
+# (founder decision 64); what is private is private on purpose.
 # trivy:ignore:GIT-0001
 resource "github_repository" "created" {
   for_each = local.created_repositories
 
   name        = each.key
   description = each.value.description
-  visibility  = "public"
+  visibility  = each.value.visibility
 
   # No licence file, no template, no initial commit: the content sets the
   # licence. Issues are off (decision of 2026-12-03): work is recorded as files.
-  auto_init                   = false
-  has_issues                  = false
-  has_wiki                    = false
-  has_projects                = false
-  has_discussions             = false
-  has_downloads               = false
-  vulnerability_alerts        = true
-  archive_on_destroy          = true
-  allow_forking               = true
+  auto_init            = false
+  has_issues           = false
+  has_wiki             = false
+  has_projects         = false
+  has_discussions      = false
+  has_downloads        = false
+  vulnerability_alerts = true
+  archive_on_destroy   = true
+  # The organization refuses forks of a private repository: an update asking one fails.
+  allow_forking               = each.value.visibility == "public"
   web_commit_signoff_required = false
 
   lifecycle {

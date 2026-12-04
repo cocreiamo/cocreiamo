@@ -1,0 +1,12 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/pgroonga/pgroonga"
+upstream_ref = "main"
+upstream_commit = "5ae9889da187a03351e94b329c5ee059cb7485b7"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/pgroonga"
+fork_ref = "main"
+fork_commit = "5ae9889da187a03351e94b329c5ee059cb7485b7"
+license = "PostgreSQL"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream main
+behind_by = 37  # upstream commits the fork does not have yet
+imported = "2026-12-04"

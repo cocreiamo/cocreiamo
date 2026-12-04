@@ -28,3 +28,4 @@ Backlog. A build of the product that the build cache serves (ADR 0015) should be
 
 - 2026-12-03, platform / session (opus): created on the founder's «si». Backlog; nothing is built.
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Hermetic, checksummed, sandboxed builds are the Bazel decision
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: hermetic, checksummed, sandboxed builds are the Bazel decision

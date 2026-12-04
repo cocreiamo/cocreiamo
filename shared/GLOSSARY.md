@@ -104,10 +104,10 @@ Decisions: [`control-plane-platform-tenant-subtenant-organization`](https://gith
 ## Delivery
 
 - **Candidate**: an image built once from a verified commit, waiting to be promoted.
-- **Promotion**: moving a verified candidate forward (the green branch, the candidate package) without rebuilding it. Automatic.
+- **Promotion**: moving a verified candidate forward (the green ref of a component, the candidate package) without rebuilding it. Automatic.
 - **Release**: publishing a version to adopters. Only from the merge of an approved release pull request.
 - **Merge queue**: the line where a change is verified against the latest main before it merges. GitHub's native merge queue is the default; Trunk.io serves private repositories, where GitHub's queue is not available on the Team plan (decision [`github-native-merge-queue-is-the-default`](https://github.com/cocreiamo/architecture/blob/main/decisions/2026-12-03-github-native-merge-queue-is-the-default.md)).
-- **Main / main-green**: `main` is the trunk; `main-green` is the last commit of main that passed every verification and was promoted. Two speeds: fast checks guard the way to `main`; the full suite runs once, at promotion to `main-green` (decision [`main-and-main-green-at-two-speeds-autonomy-in-every-capability`](https://github.com/cocreiamo/architecture/blob/main/decisions/2026-12-03-main-and-main-green-at-two-speeds-autonomy-in-every-capability.md)).
+- **Main / green ref**: `main` is the trunk; `green/<component path>` is the last commit of main that passed the tests of that component and of those it depends on, and was promoted (one green ref per component, decision `components-are-released-independently-from-their-own-green`; `main-green` was the single ref of the earlier decision). Two speeds: fast checks guard the way to `main`; the full suite runs once, at promotion to the green refs (decision [`main-and-main-green-at-two-speeds-autonomy-in-every-capability`](https://github.com/cocreiamo/architecture/blob/main/decisions/2026-12-03-main-and-main-green-at-two-speeds-autonomy-in-every-capability.md)).
 - **Verdict**: the result of a review bound to a commit (`judge/verdict`): pass, or the list of defects.
 - **Version**: a number in Semantic Versioning; only `0.0.*` until the founder says otherwise.
 - **Licence of Anima**: AGPL-3.0-only or Elastic-2.0 at the recipient's choice; the enterprise part in `ee/` under a commercial licence. Contributions only under the contributor agreement (CLA); a plugin may carry any licence (plugin exception).

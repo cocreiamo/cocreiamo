@@ -21,8 +21,43 @@ from sysml_model import (
 
 
 def model_check(*files):
+    """The model of this folder as the Bazel test checks it, or the given files with the same tool."""
+    if not files:
+        return subprocess.run(
+            ["bazelisk", "test", "--noshow_progress", "//shared:model_check"],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    pilot = "external/+http_archive+sysml_pilot"
+    subprocess.run(
+        [
+            "bazelisk",
+            "build",
+            "--noshow_progress",
+            "//shared/bazel:sysml_check_tool",
+            "@sysml_pilot//:shell",
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    )
+    root = ROOT.parent
+    output_base = subprocess.run(
+        ["bazelisk", "info", "output_base"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
     return subprocess.run(
-        [str(ROOT / "mise-tasks" / "model" / "check"), *files],
+        [
+            str(root / "bazel-bin" / "shared" / "bazel" / "sysml_check_tool"),
+            f"--shell={root / 'bazel-bin' / pilot / 'shell'}",
+            f"--library={output_base}/{pilot}/library.tar",
+            *files,
+        ],
         cwd=ROOT,
         check=False,
         capture_output=True,
@@ -30,8 +65,8 @@ def model_check(*files):
     )
 
 
-def test_R1_model_valid():
-    result = model_check()
+def test_R1_model_valid(model_build):
+    result = model_build
     assert result.returncode == 0, result.stdout + result.stderr
 
 
@@ -231,25 +266,16 @@ def test_R5_fitness_markers_complete_detects_violation():
 # ---- R6: every command of the check task is the check of a requirement ----------
 
 SCRIPTS = (
-    "mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch"
-    " mise-tasks/naming/check mise-tasks/comments/check mise-tasks/lots/check"
-    " mise-tasks/lots/status mise-tasks/lots/cost mise-tasks/lots/close"
-    " mise-tasks/review/post-findings mise-tasks/review/set-verdict"
-    " mise-tasks/setup/install mise-tasks/setup/check"
-    " mise-tasks/generate/_default mise-tasks/generate/check"
-    " mise-tasks/work/check mise-tasks/work/index/_default mise-tasks/work/index/check"
-    " mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/work/next"
-    " mise-tasks/ci/changed mise-tasks/due/scan mise-tasks/requirements/trace"
-    " mise-tasks/requirements/language mise-tasks/requirements/view"
-    " mise-tasks/secrets/check mise-tasks/flaky/check mise-tasks/metrics/report mise-tasks/metrics/series mise-tasks/metrics/series-check mise-tasks/workflows/check"
+    "mise-tasks/secrets/check mise-tasks/workflows/check"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
     " hooks/refuse-github-polling hooks/lib/commands.sh"
-    " hooks/adapters/claude/pre-bash"
+    " hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/security/show-zap-targets"
 )
 
 # What each command of the check task verifies, in this one place.
 CHECKS = {
     "mise run model:check": ["R1"],
+    "mise run third_party:check": ["thirdPartyChangesTouchNoFolder"],
     "mise run test": ["R2", "R3", "R4", "R5", "R6", "R14"]
     + [f"R{n}" for n in range(15, 31)]
     + [
@@ -264,6 +290,8 @@ CHECKS = {
         "hookRefusesRecursiveRemovalOfTemporaryRoot",
         "hookRefusesSleepLoops",
         "hookRefusesBarePython",
+        "testsDeclareTheirIndependence",
+        "workersFollowTheDeclaredCapacity",
         "hookRefusesPlatformPolling",
         "hooksFollowTheNeutralContract",
         "agentAdapterOnlyTranslates",
@@ -288,14 +316,41 @@ CHECKS = {
         "dueDatesBecomeWorkItems",
         "dueScanIsIdempotent",
         "closedRecurringRecordGetsItsNextOccurrence",
+        "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
         "aChangeTouchesOnlyTheFoldersItLiesIn",
-        "sharedAndRootConfigurationTouchEveryFolder",
+        "aChangeThatCannotBeComparedTouchesEveryComponent",
         "taskNamesUseAStandardVerb",
         "workflowsCancelOnlySupersededCheckRuns",
         "taskRunnerVersionIsTheSameEverywhere",
+        "disabledWorkflowStartsOnlyByHand",
+        "everyRunnerImageIsNamedByVersion",
+        "everyUploadedArtifactIsKeptBriefly",
+        "aWorkflowThatChecksAPullRequestHoldsNoSecret",
+        "aWorkerIsDeployedOnlyAfterItsTests",
+        "theJobThatPublishesASiteBuildsNothing",
+        "theCacheOfDownloadedToolsIsSavedOnlyFromTheDefaultBranch",
+        "everyPathThatGovernsThePlatformHasAFounderOwner",
+        "everyInstallReadsItsLockFile",
+        "theBuildNeverChangesTheModuleLockFile",
+        "languageRuntimesHaveOneVersionEverywhere",
+        "everyTaskScriptCarriesADescription",
+        "everyShellScriptIsLinted",
+        "everyScriptStartsTheInterpreterIsolated",
+        "aScriptOfABareRunnerUsesOnlyTheStandardLibrary",
+        "theSecretScanUsesTheWholeDefaultRuleSet",
+        "aSecretFindingNeverPrintsItsValue",
+        "everyTextFileHasTheOneEncodingAndLineEnding",
+        "criticalPathOfTheCommitMomentWithinBudget",
+        "checkTasksNeedNoOrder",
+        "aGeneratedFileIsNotEditedByTwoChanges",
+        "aBazelCallStartsFromOneEnvironment",
     ],
-    "mise run work:check": ["workRecordsWellFormed", "workDueAndEveryAreValid"],
+    "mise run work:check": [
+        "workRecordsWellFormed",
+        "workDueAndEveryAreValid",
+        "anIntegrationAnomalyNamesItsInterface",
+    ],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
     "mise run requirements:trace -- --require-attributes": [
         "everyRequirementHasSource",
@@ -308,9 +363,13 @@ CHECKS = {
     "mise run flaky:check": ["flakyTestsAreRegisteredWithOwnerEvidenceAndExpiry"],
     "mise run metrics:series-check": ["metricsSeriesIsAppendOnly"],
     "mise run naming:check": ["R28", "R29", "R30"],
+    "mise run schemas:check": ["everyConfigurationFileThatIsNotCodeMatchesItsSchema"],
+    "mise run interfaces:check": [
+        "everyBoundaryBetweenComponentsIsDeclaredAndHasAContractTest"
+    ],
     "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
     "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
-    "mise run adr:check": ["decisionsWellFormed"],
+    "mise run adr:check": ["R22"],
     "mise run lint": ["R13"],
     "mise run lots:check": [
         "lotTemplatesCarryRequiredFields",
@@ -328,6 +387,8 @@ CHECKS = {
         "everyJobHasTimeout",
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
+        "everyJobHardensItsRunnerFirst",
+        "everyActionIsOnTheOrganizationsAllowedList",
     ],
     "mise run format:check": ["R10", "R11", "R12"],
     f"shellcheck {SCRIPTS}": ["R13"],
@@ -355,7 +416,9 @@ def test_R6_every_check_is_a_requirement(model):
     # the generated files, the root files) are the two halves of the commit moment of the monorepo.
     commands = list(
         dict.fromkeys(
-            mise["tasks"]["check"]["run"] + root["tasks"]["root:check"]["run"]
+            [f"mise run {d}" for d in mise["tasks"]["check"].get("depends", [])]
+            + mise["tasks"]["check"]["run"]
+            + [f"mise run {d}" for d in root["tasks"]["root:check"]["depends"]]
         )
     )
     assert commands, "the check task runs nothing"

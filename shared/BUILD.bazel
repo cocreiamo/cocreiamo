@@ -1,15 +1,168 @@
+load("@pypi//:requirements.bzl", "requirement")
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:pytest.bzl", "pytest_suite")
+load("//shared/bazel:python_tool.bzl", "python_tool")
+load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
 pytest_suite(
     hermetic = [
-        "test_ci_changed.py",
         "test_citations.py",
+        "test_components_show.py",
+        "test_dispatcher.py",
+        "test_due.py",
+        "test_flaky.py",
+        "test_generate.py",
+        "test_metrics.py",
+        "test_naming.py",
+        "test_promote.py",
+        "test_review.py",
         "test_task_names.py",
+        "test_tree_files.py",
+        "test_work.py",
         "test_workflow_guards.py",
         "test_workflow_moments.py",
+        "test_workflow_shell.py",
         "test_workflows.py",
     ],
+    sandboxed_off = {
+        "test_interfaces.py": "reads the descriptors of the whole tree",
+        "test_practice.py": "reads the tracked files of the whole tree",
+        "test_coverage_floor.py": "reads the configuration of every Worker in the tree",
+        "test_schemas.py": "reads the tracked files of the whole tree and runs the validator of the machine",
+        "test_public_addresses.py": "reads the tracked files of the whole tree",
+        "test_security_policy.py": "reads the tracked files of the whole tree",
+        "test_text_language.py": "reads the tracked files of the whole tree",
+        "test_secrets.py": "runs the secret scanner of the machine",
+        "test_test_coverage.py": "reads the whole tree to find the test files",
+        "test_records.py": "runs adrs",
+        "test_root_tasks.py": "runs mise and pnpm",
+    },
+    mise_only = {
+        "test_ci_parallelism.py": "runs bazelisk and reads the whole tree",
+        "test_branches.py": "reads the model exported by bazelisk",
+        "test_comments.py": "runs mise tasks, which run bazelisk",
+        "test_files.py": "runs mise tasks that run bazelisk",
+        "test_hooks.py": "runs the hooks with the machine shell and its temporary root",
+        "test_lots.py": "runs bazelisk",
+        "test_model.py": "runs bazelisk",
+        "test_parallelism.py": "reads the model exported by bazelisk",
+        "test_requirement_quality.py": "runs bazelisk",
+        "test_security_scans.py": "runs the configuration scanner of the machine",
+        "test_standards.py": "runs bazelisk",
+        "test_trace.py": "runs bazelisk",
+    },
+    data = ["//:mise.toml", "//:workflows"],
 )
 
 component()
+
+# The trace library every model of the monorepo imports.
+exports_files(["requirements/traceability.sysml"])
+
+model_check(
+    first = [
+        "requirements/traceability.sysml",
+        "requirements/shared.sysml",
+    ],
+    srcs = glob(["requirements/**/*.sysml"]),
+)
+
+model_export(
+    name = "model_export",
+    srcs = glob(["requirements/**/*.sysml"]),
+)
+
+# The tools the mise tasks run (`bazelisk run //shared:<tool> -- <arguments>`).
+python_tool(
+    name = "comments_check",
+    main = "mise-tasks/comments/comments_check.py",
+    data = ["mise-tasks/tree_files.py"],
+)
+
+python_tool(
+    name = "due_scan",
+    main = "mise-tasks/due/due_scan.py",
+    data = ["mise-tasks/work/work_tool.py"],
+)
+
+python_tool(
+    name = "branches_check",
+    main = "mise-tasks/branches/branches_check.py",
+)
+
+python_tool(
+    name = "flaky_check",
+    main = "mise-tasks/flaky/flaky_check.py",
+    data = ["mise-tasks/work/work_tool.py"],
+)
+
+python_tool(
+    name = "generate_tool",
+    main = "mise-tasks/generate/generate_tool.py",
+)
+
+python_tool(
+    name = "interfaces_check",
+    main = "mise-tasks/interfaces/interfaces_check.py",
+    deps = [requirement("pyyaml")],
+)
+
+python_tool(
+    name = "schemas_check",
+    main = "mise-tasks/schemas/schemas_check.py",
+    data = ["mise-tasks/tree_files.py"],
+)
+
+python_tool(
+    name = "lots_tool",
+    main = "mise-tasks/lots/lots_tool.py",
+)
+
+python_tool(
+    name = "metrics_report",
+    main = "mise-tasks/metrics/metrics_report.py",
+    data = [
+        "mise-tasks/lots/lots_tool.py",
+        "mise-tasks/work/work_tool.py",
+    ],
+)
+
+python_tool(
+    name = "naming_check",
+    main = "mise-tasks/naming/naming_check.py",
+    data = ["mise-tasks/tree_files.py"],
+)
+
+python_tool(
+    name = "language_tool",
+    main = "mise-tasks/requirements/language_tool.py",
+    data = ["mise-tasks/requirements/sysml_reader.py"],
+)
+
+python_tool(
+    name = "trace_tool",
+    main = "mise-tasks/requirements/trace_tool.py",
+    data = [
+        "mise-tasks/requirements/sysml_reader.py",
+        "mise-tasks/work/work_tool.py",
+    ],
+)
+
+python_tool(
+    name = "view_tool",
+    main = "mise-tasks/requirements/view_tool.py",
+    data = [
+        "mise-tasks/requirements/language_tool.py",
+        "mise-tasks/requirements/sysml_reader.py",
+    ],
+)
+
+python_tool(
+    name = "setup_tool",
+    main = "mise-tasks/setup/setup_tool.py",
+)
+
+python_tool(
+    name = "work_tool",
+    main = "mise-tasks/work/work_tool.py",
+)

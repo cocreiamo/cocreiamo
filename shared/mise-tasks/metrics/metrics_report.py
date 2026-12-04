@@ -3,6 +3,7 @@
 
   metrics_report.py [--root DIR] [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--json]
   metrics_report.py [--root DIR] --series FILE [--today YYYY-MM-DD]
+  metrics_report.py [--root DIR] --series FILE --security FILE.json [--today YYYY-MM-DD]
   metrics_report.py [--root DIR] --check-series FILE
 
 Each measure follows the measurement information model of ISO/IEC/IEEE 15939 (annex A):
@@ -38,7 +39,11 @@ is an append-only time series in git: one line per week per measure,
 before today and never for a week and a measure that are already there. The threshold is
 empty until the founder sets one; the definition version is DEFINITION_VERSION, raised when
 a definition of a measure changes. `--check-series FILE` fails when the history of the file
-in git ever deleted or changed a line. Standard library only; nothing is
+in git ever deleted or changed a line. `--security FILE.json` adds the security measures of the
+week to the lines written, read from a file that the caller makes from the platform's alerts and the
+lock files (SECURITY_MEASURES: the open vulnerabilities of each severity, the median days to patch,
+the libyear); without it the series holds none of them, and a missing value is never written as zero.
+Standard library only; nothing is
 written and no target value is stated.
 """
 
@@ -77,6 +82,16 @@ SERIES_MEASURES = (
     ("rejected_verdict_rate", "rejected_verdict_rate"),
     ("tokens", "tokens"),
     ("seconds", "seconds"),
+)
+# The security measures: the name in the series, and the key the input file holds it under. They are
+# read from a file, never computed here: the alerts and the registries are the platform's.
+SECURITY_MEASURES = (
+    ("open_vulnerabilities_critical", "critical"),
+    ("open_vulnerabilities_high", "high"),
+    ("open_vulnerabilities_medium", "medium"),
+    ("open_vulnerabilities_low", "low"),
+    ("median_days_to_patch", "median_days_to_patch"),
+    ("libyear", "libyear"),
 )
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -345,12 +360,29 @@ def last_complete_week(today):
     return f"{year}-W{number:02d}", monday, monday + timedelta(days=6)
 
 
-def series_lines(existing, week, totals):
+def security_totals(text):
+    """The security measures of a week from the text of the input file, by the key of each; a
+    value that is absent is None, and one that is not a non-negative number is a fault."""
+    document = json.loads(text)
+    if not isinstance(document, dict):
+        raise TypeError("the security file is not an object")
+    found = {}
+    for _, key in SECURITY_MEASURES:
+        value = document.get(key)
+        if value is not None and (
+            isinstance(value, bool) or not isinstance(value, (int, float)) or value < 0
+        ):
+            raise ValueError(f"{key} is not a non-negative number")
+        found[key] = value
+    return found
+
+
+def series_lines(existing, week, totals, measures=SERIES_MEASURES):
     """The lines to append for `week` given the text of the file so far: the header when
     the file is empty, then each measure of the week that the file does not hold."""
     held = {tuple(line.split(",")[:2]) for line in existing.splitlines()}
     lines = [SERIES_HEADER] if not existing.strip() else []
-    for name, key in SERIES_MEASURES:
+    for name, key in measures:
         if (week, name) in held:
             continue
         value = "" if totals[key] is None else totals[key]
@@ -358,13 +390,18 @@ def series_lines(existing, week, totals):
     return lines
 
 
-def append_series(root, path, today):
-    """Append the last complete week to the file; returns the lines written."""
+def append_series(root, path, today, security=None):
+    """Append the last complete week to the file; returns the lines written. `security` is the
+    text of the security file, whose measures are written beside the others."""
     week, monday, sunday = last_complete_week(today)
     _, _, totals = report(root, monday, sunday)
     file = Path(root) / path
     existing = file.read_text() if file.is_file() else ""
-    lines = series_lines(existing, week, totals)
+    measures = SERIES_MEASURES
+    if security is not None:
+        totals = {**totals, **security_totals(security)}
+        measures = SERIES_MEASURES + SECURITY_MEASURES
+    lines = series_lines(existing, week, totals, measures)
     if lines:
         file.parent.mkdir(parents=True, exist_ok=True)
         prefix = "" if not existing or existing.endswith("\n") else "\n"
@@ -414,6 +451,9 @@ def main():
     parser.add_argument("--until", help="yyyy-mm-dd, the last day opened")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--series", help="the file to append the last complete week to")
+    parser.add_argument(
+        "--security", help="the JSON file of the security measures of the week"
+    )
     parser.add_argument("--check-series", help="the file whose history must only grow")
     parser.add_argument("--today", help="yyyy-mm-dd, for a test of the clock")
     args = parser.parse_args()
@@ -433,7 +473,15 @@ def main():
         today = day_of(args.today) if args.today else date.today()
         if today is None:
             parser.error("--today is a date yyyy-mm-dd")
-        for line in append_series(root, args.series, today):
+        security = None
+        if args.security:
+            try:
+                security = Path(args.security).read_text()
+                security_totals(security)
+            except (OSError, TypeError, ValueError) as fault:
+                print(f"metrics:series: {args.security}: {fault}", file=sys.stderr)
+                sys.exit(1)
+        for line in append_series(root, args.series, today, security):
             print(line)
         return
     rows, reports, totals = report(root, since, until)

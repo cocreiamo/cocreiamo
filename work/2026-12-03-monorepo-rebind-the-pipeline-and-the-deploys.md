@@ -40,3 +40,4 @@ Rulesets: `cocreiamo-main` requires `required` (workflow `ci`) and the two jobs 
 ## Log
 
 - 2026-12-03, copilot / monorepo-whole (opus): opened with the pull request that makes the tree whole.
+- 2026-12-04, infrastructure agent (opus): the code trusts the monorepo (both repository ids during the switch), its Environments and the deploy credentials of the three Workers are written by the units, the triggers of `plan`, `apply`, `drift`, `updates` and the three `deploy-*` workflows are back, the six skipped tests run, and a failed unit prints its error summaries. What stays open: the AWS trust and the first bootstrap apply (by hand, listed in the pull request), the Apps installation on the monorepo (a person), `publish`, `metrics-series`, `due`, the `www-site` publication and the rulesets.

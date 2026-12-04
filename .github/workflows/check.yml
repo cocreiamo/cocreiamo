@@ -17,6 +17,13 @@ name: Check
 
 on:
   workflow_call:
+    outputs:
+      components:
+        description: The components the task named, when it writes them
+        value: ${{ jobs.check.outputs.components }}
+      tests:
+        description: The affected test targets the task named, when it writes them
+        value: ${{ jobs.check.outputs.tests }}
     inputs:
       folder:
         description: The folder of the monorepo to check, for example `services/status`
@@ -26,6 +33,14 @@ on:
         description: The task to run in the folder
         type: string
         default: check
+      arguments:
+        description: Arguments of the task, separated by spaces
+        type: string
+        default: ""
+      write-output:
+        description: Whether the lines the task prints, as name=value, are the outputs of this workflow
+        type: boolean
+        default: false
       mise-version:
         description: Exact version of mise to set up
         type: string
@@ -37,7 +52,7 @@ on:
       cache-key-file:
         description: File that holds the variable the cache key comes from
         type: string
-        default: shared/mise.toml
+        default: mise.toml
       cache-key-variable:
         description: Name of the `NAME = "value"` line of that file whose value is the cache key
         type: string
@@ -54,9 +69,15 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.timeout-minutes }}
+    outputs:
+      components: ${{ steps.task.outputs.components }}
+      tests: ${{ steps.task.outputs.tests }}
     permissions:
       contents: read
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -117,7 +138,57 @@ jobs:
         with:
           path: ${{ inputs.cache-path }}
           key: cache-${{ inputs.cache-key-variable }}-${{ steps.key.outputs.value }}
-      - run: mise run "$TASK"
+      # The archives Bazel downloads (toolchains, npm packages, providers), kept by checksum; the lock of the modules names every one.
+      - id: bazel-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel-repo
+          key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock') }}
+          restore-keys: bazel-repo-${{ runner.os }}-${{ runner.arch }}-
+      # What Bazel built, kept by content: the disk cache of `.bazelrc` and the Bazel that bazelisk fetched. A key per job and per commit of the default branch, the newest one restored.
+      - id: bazel-disk-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-${{ github.sha }}
+          restore-keys: |
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-
+      - id: task
+        run: |
+          read -ra arguments <<< "$ARGUMENTS"
+          if [ "$WRITE_OUTPUT" = true ]; then
+            mise run "$TASK" "${arguments[@]}" | tee -a "$GITHUB_OUTPUT"
+          else
+            mise run "$TASK" "${arguments[@]}"
+          fi
         working-directory: ${{ inputs.folder }}
         env:
+          WRITE_OUTPUT: ${{ inputs.write-output }}
           TASK: ${{ inputs.task }}
+          ARGUMENTS: ${{ inputs.arguments }}
+          # Tools that download from GitHub (the rulesets of tflint) are limited per address without a token, and
+          # the shared runners share addresses. This token only reads the repository (the job's permissions).
+          GITHUB_TOKEN: ${{ github.token }}
+      # The Bazel server outlives the task; left running, the runner's cleanup of orphan processes waited on it
+      # past the job's limit and the leg was cancelled after its check had passed. A folder without Bazel has
+      # no server to stop, which is not a failure.
+      - if: always()
+        run: bazelisk shutdown 2>/dev/null || true
+        working-directory: ${{ inputs.folder }}
+      - id: bazel-save
+        if: success() && steps.bazel-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel-repo
+          key: ${{ steps.bazel-restore.outputs.cache-primary-key }}
+      - id: bazel-disk-save
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: ${{ steps.bazel-disk-restore.outputs.cache-primary-key }}

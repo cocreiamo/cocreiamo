@@ -4,6 +4,7 @@ scope: architecture
 title: "Replace the hosts register and `working-across-hosts` with `working-modes` (copilot and autonomous, hand-off)"
 type: work-item
 state: done
+closed: "2026-12-04"
 owner: platform
 author: coordinator
 priority: high
@@ -30,3 +31,4 @@ The two modes are copilot (the founder with the copilot, local) and autonomous (
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform); scope updated.
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): working-modes exists, working-across-hosts and hosts register are gone
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: the skill working-modes replaced the hosts register and working-across-hosts

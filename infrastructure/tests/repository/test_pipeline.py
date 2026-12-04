@@ -11,21 +11,12 @@ import re
 import subprocess
 from pathlib import Path
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT.parent / ".github" / "workflows"
 TASKS = ROOT / "mise-tasks" / "pipeline"
 MARKER = "marker-7f3a9c-never-public"
-
-# The workflows of the infrastructure pipeline are moved to the root `.github/workflows/` and
-# disabled in the import of the monorepo (no trigger, no job of the old shape); these checks read
-# their triggers and jobs, so they return with the workflows, in the round named here.
-SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
-    "the pipeline workflows are disabled in the import; see "
-    "work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
-)
 
 
 def workflow(name):
@@ -263,7 +254,6 @@ def without_command(job, fragment):
     job["steps"] = [s for s in job["steps"] if fragment not in s.get("run", "")]
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_every_change_planned():
     assert not planned_faults(workflow("plan.yml"), workflow_texts())
 
@@ -476,12 +466,10 @@ def drift_faults(drift):
     return faults
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported():
     assert not drift_faults(workflow("drift.yml"))
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported_detects_violation():
     drift = workflow("drift.yml")
 
@@ -663,7 +651,9 @@ def test_merge_settings_as_code():
     assert json.loads(file.read_text())
     assert not (TASKS / "merge-settings").exists()
     assert (
-        merge_settings_violations(file, ROOT / "bootstrap", TASKS / "plan", TASKS / "apply")
+        merge_settings_violations(
+            file, ROOT / "bootstrap", TASKS / "plan", TASKS / "apply"
+        )
         == []
     )
 
@@ -707,7 +697,7 @@ def run_drift_report(tmp_path, open_pr):
         ("gh", STAND_IN),
         (
             "mise",
-            '#!/usr/bin/env bash\necho "mise $*" >> "$CALLS"\necho index > work/INDEX.md\n',
+            '#!/usr/bin/env bash\necho "mise $*" >> "$CALLS"\n',
         ),
     ):
         path = bin_directory / name
@@ -770,7 +760,7 @@ def test_drift_reported_in_one_pull_request(tmp_path):
     assert "type: problem-report" in text
     assert "**dns**: no change" in text
     assert text.rstrip().splitlines()[-1].startswith("- ")
-    assert (tree / "work" / "INDEX.md").exists()
+    assert not (tree / "work" / "INDEX.md").exists()
 
     # While a pull request of a drift is open, its branch and record are the ones
     # written: the action updates it, no second one is opened.
@@ -791,3 +781,101 @@ def test_drift_reported_in_one_pull_request_detects_violation():
     assert drift_calls_faults(["gh api -X PUT repos/x/y/contents/work/a.md"])
     assert drift_calls_faults(["gh issue create"])
     assert not drift_calls_faults(["gh pr list --state open"])
+
+
+# What a failed run says: the summary, the address and the place of each error, and never its detail.
+
+
+def load_diagnostics():
+    from importlib.machinery import SourceFileLoader
+    from importlib.util import module_from_spec, spec_from_loader
+
+    loader = SourceFileLoader("diagnostics", str(TASKS / "show-diagnostics"))
+    module = module_from_spec(spec_from_loader("diagnostics", loader))
+    loader.exec_module(module)
+    return module
+
+
+FAILED_LOG = f"""[source-control] Initializing the backend...
+[source-control] ╷
+[source-control] │ Error: PUT https://api.example.invalid/environments: 403 Resource not accessible
+[source-control] │
+[source-control] │   with github_repository_environment.updates,
+[source-control] │   on environments.tf line 38, in resource "github_repository_environment" "updates":
+[source-control] │   38: resource "github_repository_environment" "updates" {{
+[source-control] │
+[source-control] │ the detail holds {MARKER} and ::add-mask::x
+[source-control] ╵
+"""
+
+
+def test_a_failed_unit_says_why_without_the_detail():
+    module = load_diagnostics()
+    found = module.diagnostics(FAILED_LOG.splitlines())
+    assert [(unit, kind) for unit, kind, _ in found] == [
+        ("source-control", "error"),
+        ("source-control", "at"),
+        ("source-control", "in"),
+    ]
+    text = "\n".join(
+        module.render(found, [], lambda _text, _values: [], ["source-control"])
+    )
+    assert "failed: source-control" in text
+    assert "403 Resource not accessible" in text
+    assert "github_repository_environment.updates" in text
+    assert "environments.tf line 38" in text
+    assert MARKER not in text
+    assert "::" not in text
+
+
+def test_a_failed_unit_says_why_without_the_detail_detects_violation():
+    module = load_diagnostics()
+    found = module.diagnostics(FAILED_LOG.splitlines())
+    # A summary that holds a private value is not printed, and its place is said.
+    text = "\n".join(
+        module.render(
+            found,
+            [("x/inputs.enc.yaml: k", "403")],
+            module.load_leak_check().findings,
+            [],
+        )
+    )
+    assert "403 Resource" not in text
+    assert "x/inputs.enc.yaml: k" in text
+    # A failure with no diagnostic at all is said, not hidden.
+    assert "no error diagnostic" in "\n".join(
+        module.render([], [], lambda _t, _v: [], ["dns"])
+    )
+
+
+SIBLING_CALL = re.compile(r'"\$\(dirname "\$0"\)/([A-Za-z0-9_.-]+)"')
+
+
+def missing_siblings(folder):
+    """The scripts a task of the folder calls beside itself that are not there."""
+    return sorted(
+        f"{task.name} calls {name}"
+        for task in folder.iterdir()
+        if task.is_file()
+        for name in SIBLING_CALL.findall(task.read_text(errors="replace"))
+        if not (folder / name).is_file()
+    )
+
+
+def test_every_script_a_pipeline_task_calls_beside_it_exists():
+    assert SIBLING_CALL.search((TASKS / "plan").read_text()), (
+        "the pattern finds no call"
+    )
+    assert missing_siblings(TASKS) == [], (
+        "a task calls a script that is not beside it: call the mise task that replaced it"
+    )
+
+
+def test_every_script_a_pipeline_task_calls_beside_it_exists_detects_violation(
+    tmp_path,
+):
+    (tmp_path / "plan").write_text(
+        '#!/bin/bash\n"$(dirname "$0")/lib.sh"\n"$(dirname "$0")/classify" x\n'
+    )
+    (tmp_path / "lib.sh").write_text("")
+    assert missing_siblings(tmp_path) == ["plan calls classify"]

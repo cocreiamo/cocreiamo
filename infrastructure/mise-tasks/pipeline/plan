@@ -27,11 +27,20 @@ credentials plan
 filter=(--filter '!./.cache/**')
 if [ "${usage_affected:-false}" = true ]; then filter+=(--filter '[origin/main...HEAD]'); fi
 
+# The Apps (ADR-0018) read GitHub, not the plan: they run beside it and are
+# waited for before the summary.
+apps_text="$(mktemp)"
+"$(dirname "$0")/apps" &>"$apps_text" &
+apps_pid=$!
+
 # The identity that plans cannot write the state, so it cannot lock it.
 status=0
 terragrunt run --all --non-interactive "${filter[@]}" \
+    --provider-cache --provider-cache-dir "$root/.cache/providers" \
     --out-dir "$out/artifact/plans" --json-out-dir "$out/json" --report-file "$out/report.json" \
     -- plan -input=false -lock=false >"$out/log/plan.log" 2>&1 || status=$?
+# What failed, without the detail OpenTofu printed (ADR-0008).
+if [ "$status" != 0 ]; then "$(dirname "$0")/show-diagnostics" "$out/log/plan.log" "$out/report.json"; fi
 seal plan
 results
 
@@ -63,19 +72,21 @@ results
 
 # The Apps, which no unit can manage, against their files (ADR-0018).
 apps=0
+wait "$apps_pid" || apps=$?
 {
     echo "### Apps"
     echo
-    "$(dirname "$0")/apps" 2>&1 || apps=$?
+    cat "$apps_text"
 } >>"$out/summary.md"
 if [ "$apps" != 0 ]; then status=1; fi
+rm -f "$apps_text"
 
 # Whether the pipeline may approve the apply by itself (ADR-0021). Only the plan
 # of a merge to main is classified: that is the commit an apply runs from.
 if [ "${GITHUB_EVENT_NAME:-}" = push ]; then
     classify=(--json-dir "$out/json" --units "$out/artifact/units" --changed-from HEAD~1 --summary "$out/summary.md")
     if [ "$apps" != 0 ]; then classify+=(--apps-differ); fi
-    "$(dirname "$0")/classify" "${classify[@]}" >/dev/null
+    mise run pipeline:classify -- "${classify[@]}" >/dev/null
 fi
 rm -rf "$out/json"
 

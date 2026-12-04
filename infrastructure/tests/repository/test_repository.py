@@ -770,6 +770,29 @@ def test_map_of_the_platform_complete_detects_violation():
     assert generators.map_faults(dangling, units, repositories, handed)
 
 
+def test_inventory_of_production_is_generated():
+    import generators
+
+    chart = tomllib.loads((ROOT / "architecture.toml").read_text())
+    assert not generators.inventory_faults(chart)
+    text = generators.inventory()
+    assert "## Accounts" in text and "## Artefacts" in text
+    assert "docs/inventory.md" not in generators.outputs()
+    assert not (ROOT / "docs" / "inventory.md").exists(), (
+        "the inventory is printed by mise run inventory:show; remove the file"
+    )
+
+
+def test_inventory_of_production_is_generated_detects_violation():
+    import generators
+
+    chart = tomllib.loads((ROOT / "architecture.toml").read_text())
+    assert generators.inventory_faults({**chart, "accounts": {}})
+    assert generators.inventory_faults({**chart, "artefacts": {}})
+    assert generators.inventory_faults({**chart, "accounts": {"a": "too short"}})
+    assert generators.inventory_faults({**chart, "nodes": {"person:a": "A person"}})
+
+
 # ---- Merge settings: a merged branch is deleted, auto-merge is allowed ------
 
 
@@ -968,3 +991,102 @@ def test_the_monorepo_is_declared_everywhere_detects_violation():
         len(created_repository_faults("cocreiamo", {}, {}, "repositories: a,b", ""))
         == 5
     )
+
+
+def test_edge_audit_log_is_read_daily_through_the_api():
+    import edge_log
+
+    workflow = (ROOT.parent / ".github/workflows/audit-log.yml").read_text()
+    assert "schedule:" in workflow
+    assert "environment: audit-archive" in workflow
+    assert "environment: plan" not in workflow
+    assert "mise run audit:fetch-edge-log" in workflow
+    assert "retention-days: 7" in workflow
+    task = (ROOT / "mise-tasks/audit/fetch-edge-log").read_text()
+    assert "credentials plan" in task
+    assert "seal edge-audit" in task
+    archive = (ROOT / "bootstrap/audit-log.tf").read_text()
+    bucket = re.search(
+        r'resource "google_storage_bucket" "audit_archive" \{.*?name\s*=\s*"([^"]+)"',
+        archive,
+        re.DOTALL,
+    )
+    assert bucket and f"gs://{bucket.group(1)}/edge/" in task
+    assert "--no-clobber" in task and "objectCreator" in archive
+    assert (
+        "gcloud storage cp"
+        not in (ROOT.parent / ".github/workflows/audit-log.yml").read_text()
+    )
+    entries = [{"action": {"type": "create"}, "actor": {"email": "x"}}] * 2 + [
+        {"action": {"type": "delete"}}
+    ]
+    assert edge_log.entries_of({"success": True, "result": entries}) == entries
+    assert edge_log.summary(entries) == {"create": 2, "delete": 1}
+    assert "x" not in "".join(edge_log.summary(entries))
+
+
+def test_edge_audit_log_is_read_daily_through_the_api_detects_violation():
+    import edge_log
+    import pytest
+
+    with pytest.raises(ValueError):
+        edge_log.entries_of({"success": False, "result": []})
+    with pytest.raises(TypeError):
+        edge_log.entries_of({"success": True, "result": "not a list"})
+    assert edge_log.summary([None, {"action": None}]) == {"unknown": 2}
+    task = (ROOT / "mise-tasks/audit/fetch-edge-log").read_text()
+    assert task.index("seal edge-audit") < task.index("gcloud storage cp")
+    assert 'edge-audit.log"' not in task.split("gcloud storage cp")[1], (
+        "only the encrypted file leaves"
+    )
+
+
+def test_edge_audit_log_is_read_daily_through_the_api_reads_every_page(
+    monkeypatch, tmp_path, capsys
+):
+    import edge_log
+
+    full = [{"action": {"type": "create"}}] * edge_log.PER_PAGE
+    calls = []
+
+    def fake(token, path):
+        calls.append(path)
+        if path == "/accounts":
+            return {"success": True, "result": [{"id": "a"}]}
+        page = int(path.rsplit("page=", 1)[1])
+        last = [{"action": {"type": "delete"}}]
+        return {"success": True, "result": full if page == 1 else last}
+
+    monkeypatch.setattr(edge_log, "call", fake)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    target = tmp_path / "log"
+    monkeypatch.setattr(sys, "argv", ["edge_log.py", str(target)])
+    assert edge_log.main() == 0
+    assert len(target.read_text().splitlines()) == edge_log.PER_PAGE + 1
+    assert "delete: 1" in capsys.readouterr().out
+    assert len(calls) == 3
+
+
+def test_edge_audit_log_is_read_daily_through_the_api_reads_every_page_detects_violation(
+    monkeypatch, tmp_path
+):
+    import edge_log
+
+    target = tmp_path / "log"
+    monkeypatch.setattr(sys, "argv", ["edge_log.py", str(target)])
+    monkeypatch.delenv("CLOUDFLARE_API_TOKEN", raising=False)
+    assert edge_log.main() == 1
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "t")
+    monkeypatch.setattr(
+        edge_log, "call", lambda token, path: {"success": False, "result": None}
+    )
+    assert edge_log.main() == 1
+    assert not target.exists()
+    monkeypatch.setattr(edge_log, "MAX_PAGES", 1)
+    monkeypatch.setattr(edge_log, "PER_PAGE", 1)
+    monkeypatch.setattr(
+        edge_log,
+        "call",
+        lambda token, path: {"success": True, "result": [{"id": "a"}]},
+    )
+    assert edge_log.main() == 1

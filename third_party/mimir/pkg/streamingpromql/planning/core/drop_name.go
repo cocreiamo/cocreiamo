@@ -1,0 +1,80 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+package core
+
+import (
+	"context"
+	"fmt"
+	"time"
+
+	"github.com/gogo/protobuf/proto"
+	"github.com/prometheus/prometheus/promql/parser"
+	"github.com/prometheus/prometheus/promql/parser/posrange"
+
+	"github.com/grafana/mimir/pkg/streamingpromql/operators"
+	"github.com/grafana/mimir/pkg/streamingpromql/planning"
+	"github.com/grafana/mimir/pkg/streamingpromql/types"
+)
+
+//node:generate
+type DropName struct {
+	NodeIdentifier
+	*DropNameDetails
+	Inner planning.Node `node:"child"`
+}
+
+func (n *DropName) Details() proto.Message {
+	return n.DropNameDetails
+}
+
+func (n *DropName) NodeType() planning.NodeType {
+	return planning.NODE_TYPE_DROP_NAME
+}
+
+func (n *DropName) MergeHints(_ planning.Node) error {
+	// Nothing to do.
+	return nil
+}
+
+func (n *DropName) Describe() string {
+	return ""
+}
+
+func (n *DropName) ChildrenTimeRange(parentTimeRange types.QueryTimeRange) types.QueryTimeRange {
+	return parentTimeRange
+}
+
+func (n *DropName) ResultType() (parser.ValueType, error) {
+	return n.Inner.ResultType()
+}
+
+func (n *DropName) QueriedTimeRange(queryTimeRange types.QueryTimeRange, lookbackDelta time.Duration) (planning.QueriedTimeRange, error) {
+	return n.Inner.QueriedTimeRange(queryTimeRange, lookbackDelta)
+}
+
+func (n *DropName) ExpressionPosition() (posrange.PositionRange, error) {
+	return n.Inner.ExpressionPosition()
+}
+
+func (n *DropName) MinimumRequiredPlanVersion(types.QueryTimeRange) (planning.QueryPlanVersion, error) {
+	return planning.QueryPlanV1, nil
+}
+
+func MaterializeDropName(ctx context.Context, n *DropName, materializer *planning.Materializer, timeRange types.QueryTimeRange, params *planning.OperatorParameters) (planning.OperatorFactory, error) {
+	inner, err := materializer.ConvertNodeToOperator(ctx, n.Inner, timeRange)
+	if err != nil {
+		return nil, err
+	}
+
+	var o types.Operator
+	switch i := inner.(type) {
+	case types.InstantVectorOperator:
+		o = operators.NewDropNameInstant(i, params.MemoryConsumptionTracker)
+	case types.RangeVectorOperator:
+		o = operators.NewDropNameRange(i, params.MemoryConsumptionTracker)
+	default:
+		return nil, fmt.Errorf("unexpected inner operator type for %+v DropName node, this is a bug: %T", n, i)
+	}
+
+	return planning.NewSingleUseOperatorFactory(o), nil
+}

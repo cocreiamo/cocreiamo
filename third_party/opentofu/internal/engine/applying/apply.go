@@ -1,0 +1,100 @@
+// Copyright (c) The OpenTofu Authors
+// SPDX-License-Identifier: MPL-2.0
+// Copyright (c) 2023 HashiCorp, Inc.
+// SPDX-License-Identifier: MPL-2.0
+
+package applying
+
+import (
+	"context"
+
+	"github.com/zclconf/go-cty/cty"
+
+	"github.com/opentofu/opentofu/internal/addrs"
+	"github.com/opentofu/opentofu/internal/checks"
+	"github.com/opentofu/opentofu/internal/engine/internal/execgraph"
+	"github.com/opentofu/opentofu/internal/engine/plugins"
+	"github.com/opentofu/opentofu/internal/lang/eval"
+	"github.com/opentofu/opentofu/internal/lang/grapheval"
+	"github.com/opentofu/opentofu/internal/plans"
+	"github.com/opentofu/opentofu/internal/shared"
+	"github.com/opentofu/opentofu/internal/states"
+	"github.com/opentofu/opentofu/internal/tfdiags"
+)
+
+// ApplyPlannedChanges is a temporary placeholder entrypoint for a new approach
+// to applying based on an execution graph generated during the planning phase.
+//
+// The signature here is a little confusing because we're currently reusing
+// our old-style plan and state models, even though their shape isn't quite
+// right for what we need here. A future version of this function will hopefully
+// have a signature more tailored to the needs of the new apply engine, once
+// we have a stronger understanding of what those needs are.
+func ApplyPlannedChanges(ctx context.Context, plan *plans.Plan, configInst *eval.ConfigInstance, plugins plugins.Plugins, persistState PersistState) (*states.State, tfdiags.Diagnostics) {
+	var diags tfdiags.Diagnostics
+
+	// We'll make the "shared" tracer also available to everything we call.
+	tracer := contextTracer(ctx)
+	ctx = shared.ContextWithTracer(ctx, &tracer.Tracer)
+
+	// NOTE: The current runtime starts off with a copy of checks from
+	// the plan. Since we visit each node and don't perform graph
+	// surgery here, we can just start with a fresh set of check results
+	checkReport := &checks.ReportedChecks{}
+	ctx = checks.ContextWithCheckReporting(ctx, checkReport)
+	ctx = checks.ContextWithSeverity(ctx, func(addr addrs.Checkable) tfdiags.Severity {
+		if plan.Destroying && addr.CheckableKind() == addrs.CheckableOutputValue {
+			// The current runtime skips evaluating these all in the first place.
+			// However, going from a NOP to a Warning in this edge case is probably fine?
+			return tfdiags.Warning
+		}
+		return tfdiags.Error
+	})
+	ctx = grapheval.ContextWithRequestTracker(ctx, grapheval.NewRequestTracker())
+
+	glue := &evalGlue{
+		plugins: plugins,
+		// graph field populated below before we actually use the oracle
+		// during graph execution.
+	}
+	oracle, moreDiags := configInst.ApplyOracle(ctx, glue)
+	diags = diags.Append(moreDiags)
+	if moreDiags.HasErrors() {
+		return nil, diags
+	}
+
+	execGraph, execOps, moreDiags := compileExecutionGraph(ctx, plan, oracle, plugins, persistState)
+	diags = diags.Append(moreDiags)
+	if moreDiags.HasErrors() {
+		return nil, diags
+	}
+	glue.graph = execGraph
+	glue.ops = execOps
+
+	moreDiags = execGraph.Execute(ctx)
+	diags = diags.Append(moreDiags)
+
+	// We skip updating the output values for the new state when destroying
+	// because after destroy output values would be in a confusing state due to
+	// referring to resource instance objects that no longer exist.
+	newState, moreDiags := execOps.Finish(ctx, !plan.Destroying)
+	diags = diags.Append(moreDiags)
+
+	// NOTE: The current runtime has a few scenarios where it copies
+	// the checks from the plan (refresh-only), but that should not
+	// be necessary due to how we structured the this runtime.
+	newState.CheckResults = states.NewCheckResults(checkReport.State())
+
+	return newState, diags
+}
+
+type evalGlue struct {
+	graph   *execgraph.CompiledGraph
+	ops     *execOperations
+	plugins plugins.Plugins
+}
+
+// ResourceInstanceFinalState implements [eval.ApplyGlue].
+func (e *evalGlue) ResourceInstanceFinalState(ctx context.Context, addr addrs.AbsResourceInstance) cty.Value {
+	return e.graph.ResourceInstanceValue(ctx, addr)
+}

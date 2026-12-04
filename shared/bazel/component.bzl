@@ -10,10 +10,11 @@ def component(deps = []):
         name = "files",
         srcs = native.glob(
             ["**"],
-            exclude = ["BUILD.bazel", ".cache/**", "**/node_modules/**", "bazel-*/**"],
+            exclude = ["BUILD.bazel", ".cache/**", "**/__pycache__/**", "**/node_modules/**", "bazel-*/**"],
         ),
         visibility = ["//visibility:public"],
     )
+    native.exports_files(native.glob(["package.json"], allow_empty = True), visibility = ["//visibility:public"])
     native.filegroup(
         name = "component",
         srcs = [":files"] + [dep + ":component" for dep in deps],

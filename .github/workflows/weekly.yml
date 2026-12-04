@@ -1,8 +1,9 @@
 name: Weekly
 
 # The checks whose answer changes without a commit: links to the outside and newly disclosed
-# vulnerabilities (requirements linksInDocumentsResolve and
-# artefactsAndDependenciesAreScannedForKnownVulnerabilities).
+# vulnerabilities, work branches older than their limit and the time the commit moment takes
+# (requirements linksInDocumentsResolve, artefactsAndDependenciesAreScannedForKnownVulnerabilities,
+# workBranchesAreShortLived and criticalPathOfTheCommitMomentWithinBudget).
 
 on:
   schedule:
@@ -31,3 +32,23 @@ jobs:
       task: vulnerabilities:scan
       mise-version: 2026.11.16
       timeout-minutes: 15
+
+  critical-path:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: .
+      task: ci:check-critical-path
+      mise-version: 2026.11.16
+      timeout-minutes: 10
+
+  branches:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: .
+      task: branches:check-age
+      mise-version: 2026.11.16
+      timeout-minutes: 10

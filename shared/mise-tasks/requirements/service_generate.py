@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# MISE description="Write the generated files of a service, or with --check fail when one is out of date"
 """The generated files of the repository, and the traceability between the
 requirements model and the tests (shared/requirements/requirements-model.md).
 
@@ -21,9 +22,7 @@ from pathlib import Path
 
 # The service whose files are generated: the task runs in its folder.
 ROOT = Path.cwd()
-# The shared reader and the export task it calls take the shared repository as their root.
 SHARED = Path(os.environ["SHARED"])
-os.environ["MISE_PROJECT_ROOT"] = str(SHARED)
 sys.path.insert(0, str(SHARED / "tests"))
 sys.path.insert(0, str(SHARED / "mise-tasks" / "requirements"))
 
@@ -94,9 +93,7 @@ def pending_toml(verifications, tests):
 
 
 def main(check):
-    model = sysml_model.export_model(
-        run(str(ROOT / "mise-tasks" / "model" / "assemble")).strip()
-    )
+    model = sysml_reader.export_model(root=ROOT)
     verifications = sysml_model.verifications(model)
     tests = names_of_tests()
     faults = trace_faults(model, verifications, tests)

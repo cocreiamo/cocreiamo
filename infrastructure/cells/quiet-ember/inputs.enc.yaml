@@ -1,0 +1,17 @@
+catch_all:
+    quiet-ember-0:
+        enabled: ENC[AES256_GCM,data:JC4QcVI=,iv:kcVpCpKJTBy38uypf79pmkMWY6buCbB7kk9sJgLAnGg=,tag:c8rr4uSLYU65SAUM425ZlA==,type:bool]
+zones:
+    quiet-ember-0:
+        dnssec: ENC[AES256_GCM,data:JMgnTWQZPfU=,iv:y71t+mbShEZjZPNJY7JV3Crso6xsl19MYvhCPKvz7pE=,tag:lYV6ofM9SbU20kq7SgYgAw==,type:str]
+        id: ENC[AES256_GCM,data:2fBPdwv5hiaLU50sWVd/ptUMBGLjfAmQNdfFAqf3pMs=,iv:6YH/7Kntzox4DwrozXBI6mSKRV8UR7UsQzSXWSBgi38=,tag:+rQ9psySj32akAJWaL2z7g==,type:str]
+        name: ENC[AES256_GCM,data:/XDqFmkaGsrU1g==,iv:39WtyaSH8TUXE9cqfXPcQ06ZQRyBU/i1z9zItHsf0es=,tag:zQM555wM27zluPdmWOKIPg==,type:str]
+sops:
+    gcp_kms:
+        - created_at: "2026-12-04T14:32:43Z"
+          enc: CiQASNTjElei09FDYhqNNqIrnV7OZqMPetBz16gvA7M+mfr2TzMSSQAQ32Drsba9amjTFNqApTHFsXUra16xofIv76E6LQ7nxw3CHAWEExEJcOqwIoSzQlC60hyaZzG+jv4s1j1WrZ4/2wG0uPSVqsQ=
+          resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
+    lastmodified: "2026-12-04T14:32:43Z"
+    mac: ENC[AES256_GCM,data:8uMKgfi6+O7q+sRsVB4KPJ5Aukv5AOv55Xqy6J5LKqiLcDkAfxkqyaRcQnTAvFv1vcD2gpNqirs0znWaWPzosKXWz3APDDujhuI0fM8fSc3EnZ9fJYxN5si2bB0RLYdklWapqNjs9MavasTM5fWMnp5SiN8PBLSiTSfrTed7654=,iv:b2ptZUBMU1ci4ZJ6+p1ZqqKw0rC7PFnNz4en5Vpuafs=,tag:VDCG4h3qoVGqg2pSGycm0g==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

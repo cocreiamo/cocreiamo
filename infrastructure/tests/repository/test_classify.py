@@ -89,7 +89,7 @@ def test_a_door_is_not_clear_whatever_its_action_detects_violation():
 def test_what_is_not_recognised_is_a_door():
     unknown = one(["create"], kind="some_new_resource")
     assert reasons({"u": unknown}) == ["unknown type (some_new_resource)"]
-    assert reasons({"u": one(["forget"])}) == ["unknown-action"]
+    assert reasons({"u": one(["forget"])}) == ["forget"]
     moved = one(["create"])
     moved["resource_changes"][0]["previous_address"] = "a.b"
     assert reasons({"u": moved}) == ["move"]
@@ -172,6 +172,36 @@ def test_the_files_the_apply_runs_from_make_a_door_of_the_commit_detects_violati
     assert (
         reasons({"dns": one(["update"])}, changed=["dns/zones.tf", "work/x.md"]) == []
     )
+
+
+def test_a_commit_of_the_monorepo_names_its_files_from_the_root():
+    # Git names the files of a commit from the root of the repository: this folder's
+    # control files carry its name, the workflows and the tool runner's are at the root.
+    for path in (
+        "infrastructure/doors.toml",
+        "infrastructure/mise-tasks/pipeline/classify_tool.py",
+        "infrastructure/secrets/handovers",
+        "infrastructure/bootstrap/identity.tf",
+        ".github/workflows/apply.yml",
+        ".github/actions/install-tools/action.yml",
+        "mise.toml",
+        "mise.lock",
+    ):
+        assert reasons({"dns": one(["update"])}, changed=[path]) == ["control file"], (
+            path
+        )
+
+
+def test_a_commit_of_the_monorepo_names_its_files_from_the_root_detects_violation():
+    # What is not a control file of this folder, or of the root, is no door.
+    for path in (
+        "infrastructure/dns/zones.tf",
+        "infrastructure/work/x.md",
+        "services/status/mise.toml",
+        "www/bootstrap/page.html",
+        "architecture/doors.toml",
+    ):
+        assert reasons({"dns": one(["update"])}, changed=[path]) == [], path
 
 
 def test_the_apps_and_the_merge_settings_that_differ_are_doors():
@@ -369,3 +399,11 @@ def test_the_gate_approves_when_the_switch_is_on_and_the_verdict_holds_detects_v
         (on, lambda *a: (pull(), AUTHORS, status("failure"))),
     ]
     assert gate_outputs(tmp_path, monkeypatch, steps) == ["auto=false"] * 4
+
+
+def test_a_forgotten_object_goes_to_the_maintainer():
+    assert reasons({"u": one(["forget"])}) == ["forget"]
+
+
+def test_a_forgotten_object_goes_to_the_maintainer_detects_violation():
+    assert reasons({"u": one(["no-op"])}) == []

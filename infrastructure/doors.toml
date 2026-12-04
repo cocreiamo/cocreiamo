@@ -32,6 +32,7 @@ reversible = [
   "google_billing_budget",
   "google_essential_contacts_contact",
   "google_monitoring_notification_channel",
+  "google_logging_project_sink",
   "google_project_service",
   "healthchecksio_check",
 ]
@@ -51,8 +52,11 @@ enabled = false
 # Paths whose change in the commit being applied makes the whole apply a door:
 # the gate, its list, the credentials and what they are handed to.
 [control]
+#
+# The paths are read from this folder, `infrastructure/`; a commit of the monorepo names its
+# files from the root, so `root_paths` are read from there: the workflows, which GitHub reads
+# only from the root, and the tool runner's own files.
 paths = [
-  ".github/workflows/**",
   ".sops.yaml",
   "apps/**",
   "bootstrap/**",
@@ -62,6 +66,12 @@ paths = [
   "mise.toml",
   "root.hcl",
   "secrets/**",
+]
+root_paths = [
+  ".github/actions/**",
+  ".github/workflows/**",
+  "mise.lock",
+  "mise.toml",
 ]
 
 # The verdict of the reviewer: the commit status the judge writes on the head of
@@ -100,6 +110,7 @@ google_iam_deny_policy = "a guard on credentials"
 google_kms_crypto_key = "a key cannot be deleted at once and decides who reads the state and the secrets"
 google_kms_crypto_key_iam_binding = "who may use a key"
 google_kms_key_ring = "a key ring can never be deleted"
+google_logging_project_bucket_config = "a log bucket holds the audit log, which its deletion loses"
 google_org_policy_policy = "a constraint on the whole organization"
 google_organization_iam_member = "a permission on the whole organization"
 google_project = "the identifier of a project stays reserved after its deletion"

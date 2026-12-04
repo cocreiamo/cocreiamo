@@ -1,30 +1,21 @@
-# Mail: where the mail of each zone goes, and how mail is sent (ADR-0003).
-# Everything here existed before the code and is adopted.
+# What the sending account holds, whoever sends through it: the configuration
+# set, the topic of bounces and complaints and the budget (ADR-0003). What a
+# tenant sends from and receives at is in its cell (ADR-0022).
 
 include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
-locals {
-  # The zones are described once, in the unit of the DNS; here only their
-  # identifiers are read. None is public (ADR-0008).
-  zones   = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/../dns/inputs.enc.yaml")).zones
-  private = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml"))
-  # The account that sends the company's mail and who is told about its
-  # spending are described once, with what the pipeline stands on.
-  shared = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/../bootstrap/inputs.enc.yaml"))
+# The unit calls the contract module, which is outside its directory: the
+# whole tree is copied, and the unit runs from its own folder.
+terraform {
+  source = "${get_parent_terragrunt_dir()}//email"
+
+  exclude_from_copy = [".cache/**", "**/.terraform/**"]
 }
 
-inputs = {
-  zones     = { for key, zone in local.zones : key => zone.id }
-  catch_all = local.private.catch_all
-  sending   = local.private.sending
-  company_sending = merge(local.private.company_sending, {
-    domain   = local.zones[local.private.company_sending.zone].name
-    account  = local.shared.aws_account
-    contacts = local.shared.contacts
-  })
-}
+# Who is told of the spending is not public (ADR-0008).
+inputs = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml"))
 
 # What is adopted, declared as code and applied by the pipeline (R23).
 #
@@ -35,30 +26,8 @@ generate "imports" {
   if_exists = "overwrite"
   contents  = <<-IMPORTS
     import {
-      for_each = var.catch_all
-      to       = cloudflare_email_routing_catch_all.this[each.key]
-      id       = var.zones[each.key]
-    }
-
-    import {
-      for_each = var.sending
-      to       = mailtrap_domain.sending[each.key]
-      id       = each.value.id
-    }
-
-    import {
       to = aws_sesv2_configuration_set.default
       id = "default"
-    }
-
-    import {
-      to = aws_sesv2_email_identity.company
-      id = var.company_sending.domain
-    }
-
-    import {
-      to = aws_sesv2_email_identity_mail_from_attributes.company
-      id = var.company_sending.domain
     }
 
     import {
@@ -78,7 +47,7 @@ generate "imports" {
 
     import {
       to = aws_budgets_budget.monthly
-      id = "$${var.company_sending.account}:$${var.company_sending.budget_name}"
+      id = "$${module.contract.sending_account}:$${var.budget_name}"
     }
   IMPORTS
 }

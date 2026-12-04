@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-04"
 owner: platform
 assignee:
 author: platform / close-out (sonnet) from .github
@@ -25,3 +26,4 @@ Requirement: `requirements/repository-text-is-english.sysml`, written on 2026-12
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / close-out (sonnet)
+- 2026-12-04T08:05Z done by copilot / parent-session (opus): requirement noTrackedTextReadsAsItalianOutsideQuotations and its check, which reads the quotations and the pages of another language from _typos.toml; a single Italian sentence stays with the review under repositoryTextIsEnglish, still pending

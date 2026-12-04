@@ -1,6 +1,8 @@
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 
+import { bindingsOf } from "../bindings-config.mjs";
+
 export default defineConfig({
     plugins: [
         cloudflareTest({
@@ -11,8 +13,18 @@ export default defineConfig({
                     R2_ACCOUNT_ID: "0123456789abcdef0123456789abcdef",
                     R2_PARENT_ACCESS_KEY_ID: "parent-access-key-id-of-the-tests",
                     R2_PARENT_SECRET_ACCESS_KEY: "parent-secret-access-key-of-the-tests",
+                    ...bindingsOf(import.meta.dirname),
                 },
             },
         }),
     ],
+    test: {
+        coverage: {
+            provider: "istanbul",
+            include: ["src/**"],
+            reportsDirectory: ".cache/coverage",
+            reporter: ["text-summary", "json-summary"],
+            thresholds: { statements: 100 },
+        },
+    },
 });

@@ -1,0 +1,312 @@
+name: Windows
+on:
+  push:
+    branches-ignore:
+      - "copilot/**"
+    tags:
+      - "*"
+  pull_request:
+  schedule:
+    - cron: |
+        0 0 * * *
+concurrency:
+  group: ${{ github.head_ref || github.sha }}-${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: >-
+      github.event_name != 'schedule' ||
+      (github.event_name == 'schedule' &&
+       github.repository_owner == 'pgroonga')
+    name: PostgreSQL ${{ matrix.postgresql-version-major }} ${{ matrix.groonga-main == 'yes' && '+ Groonga main' || '' }}
+    timeout-minutes: 30
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - postgresql-version-major: "14"
+            postgresql-version: "14.24-1"
+          - postgresql-version-major: "15"
+            postgresql-version: "15.19-1"
+          - postgresql-version-major: "16"
+            postgresql-version: "16.15-1"
+          - postgresql-version-major: "17"
+            postgresql-version: "17.11-1"
+          - postgresql-version-major: "18"
+            postgresql-version: "18.6-1"
+          - groonga-main: "yes"
+            postgresql-version-major: "18"
+            postgresql-version: "18.6-1"
+    env:
+      PGROONGA_BENCHMARK_GEMFILE: ${{ github.workspace }}\pgroonga-benchmark\Gemfile
+      PGROONGA_TEST_DATA: "test-data"
+      PGROONGA_TEST_ENCODING: "UTF-8"
+      PGROONGA_TEST_USER: "pgroonga-test"
+    steps:
+      - name: Disable crash dialog
+        run: |
+          reg add "HKCU\SOFTWARE\Microsoft\Windows\Windows Error Reporting" `
+            /v DontShowUI `
+            /t REG_DWORD `
+            /d 1 `
+            /f
+      - name: Use JST
+        run: |
+          Set-TimeZone -Id "Tokyo Standard Time"
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - name: Install Visual Studio
+        if:
+          matrix.visual-studio-package
+        run: |
+          choco install -y ${{ matrix.visual-studio-package }}
+      # This is a workaround for the following error:
+      #
+      #   Run-time dependency groonga found: NO  (tried cmake)
+      #   ERR:
+      #   The --no-warn-unused-cli option is deprecated.  Use -Wno-unused-cli instead.
+      #   CMake Error: This should not have happened. If you see this message, you are probably using a broken CMakeLists.txt file or a problematic release of CMake
+      #   CMake Error at C:/Program Files/CMake/share/cmake-4.4/Modules/Internal/CheckSourceCompiles.cmake:138 (try_compile):
+      #     Failed to configure test project build system.
+      #   Call Stack (most recent call first):
+      #     C:/Program Files/CMake/share/cmake-4.4/Modules/CheckCSourceCompiles.cmake:103 (cmake_check_source_compiles)
+      #     C:/Program Files/CMake/share/cmake-4.4/Modules/FindThreads.cmake:160 (check_c_source_compiles)
+      #     C:/Program Files/CMake/share/cmake-4.4/Modules/FindThreads.cmake:226 (_threads_check_libc)
+      #     C:/Program Files/CMake/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake:93 (find_package)
+      #     C:/Program Files/CMake/share/cmake-4.4/Modules/CMakeFindDependencyMacro.cmake:125 (__find_dependency_common)
+      #     D:/a/pgroonga/pgroonga-4.0.7-postgresql-14-x64/lib/cmake/Groonga/GroongaConfig.cmake:49 (find_dependency)
+      #     CMakeLists.txt:20 (find_package)
+      #
+      # We can remove this when the Meson v1.11.3 is released.
+      # This error occurs due to a Meson issue.
+      # See: https://gitlab.kitware.com/cmake/cmake/-/work_items/27971
+      # This problem only occurs with CMake 4.4.0. So, We use CMake 4.3.4 temporary.
+      - name: Prepare old CMake
+        run: |
+          choco install -y cmake --version=4.3.4 --force
+          cmake --version
+      - name: Prepare environments
+        run: |
+          $InstallDir = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $InstallDir) { throw "vswhere couldn't find a Visual Studio installation with VC tools." }
+          Write-Output "VC_PREFIX=$InstallDir\VC" | `
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+          Write-Output "CCACHE_DIR=${{ github.workspace }}\ccache" | `
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+          $ARTIFACT_ID = "postgresql-${{ matrix.postgresql-version-major }}-x64"
+          if ("${{ matrix.groonga-main }}" -eq "yes") {
+            $ARTIFACT_ID += "-groonga-main"
+          } else {
+            $ARTIFACT_ID = "release-${ARTIFACT_ID}"
+          }
+          Write-Output "ARTIFACT_ID=${ARTIFACT_ID}" | `
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+          $VERSION = $(ruby -e "puts(ARGF.read[/version: '(.+)'/, 1])" meson.build)
+          Write-Output "VERSION=${VERSION}" | `
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+          $ARCHIVE_BASE_NAME = "pgroonga-${VERSION}-postgresql-${{ matrix.postgresql-version-major }}-x64"
+          Write-Output "ARCHIVE_BASE_NAME=${ARCHIVE_BASE_NAME}" | `
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+          $ARCHIVE_DIR = "$(Get-Location)\..\${ARCHIVE_BASE_NAME}"
+          New-Item "${ARCHIVE_DIR}" -ItemType "Directory"
+          Write-Output "ARCHIVE_DIR=${ARCHIVE_DIR}" | `
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Cache ccache
+        uses: actions/cache@v6
+        with:
+          path: ccache
+          key: windows-msvc-${{ env.ARTIFACT_ID }}-ccache-${{ hashFiles('src/**') }}
+          restore-keys: windows-msvc-${{ env.ARTIFACT_ID }}-ccache-
+      - name: Prepare ccache
+        run: |
+          choco install ccache
+          Get-Command ccache
+          (Get-Command ccache).Source
+          ccache --show-stats --verbose --version
+      - name: Download PostgreSQL
+        run: |
+          cd ..
+          $POSTGRESQL_ARCHIVE_NAME = `
+            "postgresql-${{ matrix.postgresql-version }}-windows-x64-binaries.zip"
+          Invoke-WebRequest `
+            "https://get.enterprisedb.com/postgresql/$POSTGRESQL_ARCHIVE_NAME" `
+            -OutFile $POSTGRESQL_ARCHIVE_NAME
+          Expand-Archive -Path $POSTGRESQL_ARCHIVE_NAME -DestinationPath .
+      - name: Create CMake package for LZ4 in PostgreSQL
+        run: |
+          Copy-Item cmake ..\pgsql\lib\ -Recurse
+      - name: Download Groonga
+        run: |
+          if ("${{ matrix.groonga-main }}" -eq "yes") {
+            git clone --depth 1 `
+              https://github.com/groonga/groonga.git `
+              ..\groonga
+            cd ..\groonga
+            git submodule update --init
+            cd vendor
+            ruby download_groonga_normalizer_mysql.rb
+            ruby download_mecab.rb
+            ruby download_rapidjson.rb
+            ruby download_xxhash.rb
+            ruby download.rb
+          } else {
+            Invoke-WebRequest `
+              https://packages.groonga.org/source/groonga/groonga-latest.zip `
+              -OutFile groonga-latest.zip
+            Expand-Archive -Path groonga-latest.zip -DestinationPath .
+            rm groonga-latest.zip
+            mv groonga-* ..\groonga
+          }
+      - name: Configure Groonga
+        shell: cmd
+        run: |
+          call "%VC_PREFIX%\Auxiliary\Build\vcvars64.bat"
+          cmake ^
+            -B ..\groonga.build ^
+            -G Ninja ^
+            -S ..\groonga ^
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo ^
+            -DCMAKE_INSTALL_PREFIX="%ARCHIVE_DIR%" ^
+            -DGRN_BUNDLED_MESSAGE_PACK_SHARED=ON ^
+            -DGRN_WITH_MECAB=bundled ^
+            -DGRN_WITH_MESSAGE_PACK=bundled ^
+            -DGRN_WITH_MRUBY=yes ^
+            -DGRN_WITH_RAPIDJSON=bundled ^
+            -DGRN_WITH_XXHASH=bundled ^
+            -DGRN_WITH_ZSTD=bundled ^
+            -Dlz4_ROOT="..\pgsql\lib\cmake"
+      - name: Build Groonga
+        shell: cmd
+        run: |
+          call "%VC_PREFIX%\Auxiliary\Build\vcvars64.bat"
+          cmake --build ..\groonga.build
+      - name: Install Groonga
+        shell: cmd
+        run: |
+          call "%VC_PREFIX%\Auxiliary\Build\vcvars64.bat"
+          cmake --install ..\groonga.build
+      - name: Install Build Tools
+        run: |
+          # This returns 3010 not 0 because this requires reboot. If
+          # reboot is required, MSI returns 3010 and "choco install"
+          # also returns 3010. 3010 is one of success exit codes.
+          #
+          # See also:
+          # https://github.com/chocolatey/choco/issues/512#issuecomment-214284461
+          choco install meson
+          $MESON_PATH = "C:\Program Files\Meson"
+          Write-Output ${MESON_PATH} | `
+            Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          # Check whether Meson can be used.
+          & "${MESON_PATH}\meson.exe" --version
+      - name: Add pgsql\bin to PATH
+        run: |
+          # This is for finding pg_config.exe for Meson and libpq.dll
+          # for pg_regress.exe.
+          #
+          # pg_regress.exe on PostgreSQL 17+ depends on libpq.dll and
+          # libpq.dll exists in pgsql\bin\. We add the bin directory
+          # to PATH so that pg_regress.exe can find libpq.dll. This
+          # must run BEFORE "meson setup" so the dependency is resolved.
+          $PGSQL_BIN = "$(Resolve-Path ..\pgsql\bin)"
+          Write-Output "${PGSQL_BIN}" | `
+            Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Configure PGroonga
+        shell: cmd
+        run: |
+          call "%VC_PREFIX%\Auxiliary\Build\vcvars64.bat"
+          meson setup ^
+            --buildtype=release ^
+            --cmake-prefix-path="%ARCHIVE_DIR%" ^
+            --prefix="%ARCHIVE_DIR%" ^
+            -Dinstall_to_postgresql=false ^
+            ..\pgroonga.build
+      - name: Build PGroonga
+        shell: cmd
+        run: |
+          call "%VC_PREFIX%\Auxiliary\Build\vcvars64.bat"
+          meson compile -C ..\pgroonga.build
+      - name: Install PGroonga
+        shell: cmd
+        run: |
+          call "%VC_PREFIX%\Auxiliary\Build\vcvars64.bat"
+          meson install -C ..\pgroonga.build
+
+      # Upload artifacts
+      - name: Package
+        run: |
+          New-Item artifacts -ItemType Directory
+          Compress-Archive `
+            -DestinationPath "artifacts\${Env:ARCHIVE_BASE_NAME}.zip" `
+            -Path ${Env:ARCHIVE_DIR}\*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.ARTIFACT_ID }}
+          path: artifacts
+
+      # Test
+      - name: Deploy
+        run: |
+          Expand-Archive `
+            -DestinationPath ..\pgsql `
+            -Path artifacts\${Env:ARCHIVE_BASE_NAME}.zip
+      - name: Run PostgreSQL for test
+        run: |
+          initdb `
+            --encoding=${Env:PGROONGA_TEST_ENCODING} `
+            --locale=C `
+            --pgdata=${Env:PGROONGA_TEST_DATA} `
+            --username=${Env:PGROONGA_TEST_USER}
+          Add-Content `
+            -Path ${Env:PGROONGA_TEST_DATA}\postgresql.conf `
+            -Value "enable_partitionwise_join = on","max_prepared_transactions = 1","random_page_cost = 0" `
+            -Encoding utf8
+          pg_ctl start `
+            --pgdata=${Env:PGROONGA_TEST_DATA}
+      - name: Prepare test files
+        run: |
+          # TODO: Remove me when Groonga bundles libstemmer
+          Remove-Item sql\full-text-search\text\options\token-filters\custom.sql
+          # Reduce tests to reduce test time
+          Remove-Item sql\compatibility -Recurse -Force
+      - name: Run regression test
+        shell: cmd
+        run: |
+          call "%VC_PREFIX%\Auxiliary\Build\vcvars64.bat"
+          set PGUSER=%PGROONGA_TEST_USER%
+          meson test -C ..\pgroonga.build -v
+      - name: Shutdown PostgreSQL for test
+        if: always()
+        run: |
+          pg_ctl stop `
+            --pgdata=${Env:PGROONGA_TEST_DATA}
+      - name: Show diff
+        if: failure()
+        run: |
+          Get-Content ..\pgroonga.build\regression.diffs
+      - name: Show pgroonga.log
+        if: failure()
+        run: |
+          Get-Content ${Env:PGROONGA_TEST_DATA}\pgroonga.log
+      - uses: actions/checkout@v7
+        with:
+          repository: pgroonga/benchmark
+          path: pgroonga-benchmark
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+      - name: Run unit test
+        run: |
+          # TODO: Remove me when we fix test failure on Windows
+          Remove-Item test\test-streaming-replication.rb
+          bundle exec ruby `
+            -I${{ github.workspace }}\pgroonga-benchmark\lib `
+            test\run-test.rb

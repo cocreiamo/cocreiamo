@@ -1,8 +1,9 @@
 # Not public (ADR-0008): they come from the encrypted inputs.
 
-variable "account_id" {
-  description = "The account that holds the bucket and the Worker."
+variable "contract_file" {
+  description = "Another file of the platform's values, for the tests; the file of the contract module when null."
   type        = string
+  default     = null
 }
 
 variable "hostname" {
@@ -16,7 +17,7 @@ variable "credentials_hostname" {
 }
 
 variable "zones" {
-  description = "The identifier of each zone, keyed by the name of the zone."
+  description = "The identifier of each zone the names are under, keyed by the name of the zone (the company's cell holds the zones)."
   type        = map(string)
 
   validation {
@@ -54,10 +55,10 @@ variable "worker_name" {
   default     = "build-cache"
 }
 
-variable "worker_repository" {
-  description = "The repository of the Worker that gives the credentials."
+variable "worker_environment" {
+  description = "The Environment of that repository the deploy of the Worker enters, which only the default branch enters and which holds the credentials of the deploy."
   type        = string
-  default     = "build-cache"
+  default     = "deploy-build-cache"
 }
 
 variable "token_that_changes_tokens" {

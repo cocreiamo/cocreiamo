@@ -1,0 +1,41 @@
+name: OSV scanner
+
+# The lock files of the monorepo against the OSV database of known vulnerabilities, once a week on the
+# default branch and when asked. The findings go to code scanning (requirement
+# artefactsAndDependenciesAreScannedForKnownVulnerabilities); a finding fails the run, which is how the
+# schedule says it found something. Third-party code is not scanned: only the lock files named here.
+
+on:
+  schedule:
+    - cron: "41 5 * * 2"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+        with:
+          scan-args: |-
+            --format=sarif
+            --output=results.sarif
+            --lockfile=package-lock.json
+            --lockfile=pnpm-lock.yaml
+            --lockfile=uv.lock
+      - if: ${{ !cancelled() }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: results.sarif
+          category: osv-scanner

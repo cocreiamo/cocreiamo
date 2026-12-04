@@ -1,9 +1,14 @@
 name: Deploy sites
 
 on:
-  # DISABLED in the import: no trigger but `workflow_dispatch`. The Cloudflare token is a repository
-  # secret of the old repository; the deploy returns on push to main (paths services/sites/**) when
-  # infrastructure writes it into the Environment `deploy-sites` of this repository.
+  # A change of the Worker reaches the platform once it is on main. The credentials are secrets of
+  # the Environment `deploy-sites`, which only the main branch enters (written by the unit `sites` of
+  # infrastructure/).
+  push:
+    branches: [main]
+    paths:
+      - "services/sites/**"
+      - ".github/workflows/deploy-sites.yml"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +20,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  attest:
+    name: Attest the bundle of the Worker
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/attest-worker # zizmor: ignore[self-repository] the action of this commit, which is the code being deployed
+        with:
+          folder: services/sites
+
   deploy:
+    needs: attest
     name: Deploy the Worker
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -26,6 +51,9 @@ jobs:
       run:
         working-directory: services/sites
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -36,7 +64,7 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm test
-      # The token is written here by cocreiamo/infrastructure (unit sites).
+      # The token is written here by the unit sites of infrastructure/.
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

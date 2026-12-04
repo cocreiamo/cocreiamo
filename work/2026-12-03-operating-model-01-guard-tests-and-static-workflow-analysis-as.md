@@ -4,6 +4,7 @@ scope: architecture
 title: "Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on"
 type: work-item
 state: done
+closed: "2026-12-04"
 owner: platform
 author: coordinator
 priority: high
@@ -26,3 +27,4 @@ Guard tests and static workflow analysis as shared required checks (.github), be
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): Guards are required checks
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: the workflow guards run in the root check, behind the one required check

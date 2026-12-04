@@ -1,1 +1,64 @@
-exports_files(["pytest_main.py"])
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+exports_files([
+    "pytest_main.py",
+    "sysml_check.py",
+    "tofu_test.sh",
+])
+
+py_library(
+    name = "sysml_pilot",
+    srcs = ["sysml_pilot.py"],
+    imports = ["."],
+    visibility = ["//visibility:public"],
+)
+
+py_binary(
+    name = "sysml_export",
+    srcs = ["sysml_export.py"],
+    visibility = ["//visibility:public"],
+    deps = [":sysml_pilot"],
+)
+
+py_binary(
+    name = "sysml_check_tool",
+    srcs = ["sysml_check.py"],
+    main = "sysml_check.py",
+    visibility = ["//visibility:public"],
+    deps = [":sysml_pilot"],
+)
+
+[
+    config_setting(
+        name = platform,
+        constraint_values = [
+            "@platforms//os:" + os,
+            "@platforms//cpu:" + cpu,
+        ],
+    )
+    for platform, os, cpu in [
+        ("darwin_amd64", "macos", "x86_64"),
+        ("darwin_arm64", "macos", "arm64"),
+        ("linux_amd64", "linux", "x86_64"),
+        ("linux_arm64", "linux", "aarch64"),
+    ]
+]
+
+# The OpenTofu of the platform the test runs on.
+alias(
+    name = "tofu",
+    actual = select({
+        ":darwin_amd64": "@tofu_darwin_amd64//:tofu",
+        ":darwin_arm64": "@tofu_darwin_arm64//:tofu",
+        ":linux_amd64": "@tofu_linux_amd64//:tofu",
+        ":linux_arm64": "@tofu_linux_arm64//:tofu",
+    }),
+    visibility = ["//visibility:public"],
+)
+
+js_library(
+    name = "node_tests_main",
+    srcs = ["node_tests_main.mjs"],
+    visibility = ["//visibility:public"],
+)

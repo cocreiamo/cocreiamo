@@ -52,14 +52,24 @@ resource "github_actions_organization_permissions" "this" {
     verified_allowed     = false
     patterns_allowed = [
       "amannn/action-semantic-pull-request@*",
+      "anchore/sbom-action@*",
+      "aquasecurity/trivy-action@*",
       "aws-actions/configure-aws-credentials@*",
       "cocreiamo/*",
       "fsfe/reuse-action@*",
       "google-github-actions/auth@*",
+      "google/clusterfuzzlite/actions/build_fuzzers@*",
+      "google/clusterfuzzlite/actions/run_fuzzers@*",
+      "google/osv-scanner-action/osv-scanner-action@*",
       "googleapis/release-please-action@*",
       "jdx/mise-action@*",
       "ossf/scorecard-action@*",
+      "peter-evans/create-pull-request@*",
+      "re-actors/alls-green@*",
       "renovatebot/github-action@*",
+      "sigstore/cosign-installer@*",
+      "step-security/harden-runner@*",
+      "zaproxy/action-baseline@*",
     ]
   }
 }

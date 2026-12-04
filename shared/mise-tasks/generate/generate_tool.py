@@ -318,7 +318,8 @@ def folder_skill_directories(root, shared):
         if p.is_dir()
         and p.parent != Path(shared)
         and not any(
-            part.startswith((".", "bazel-")) for part in p.relative_to(root).parts
+            part.startswith((".", "bazel-")) or part == "third_party"
+            for part in p.relative_to(root).parts
         )
     )
 

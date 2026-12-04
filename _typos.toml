@@ -1,9 +1,21 @@
 # One configuration for the whole monorepo.
 # The founder's words are quoted in the language they were said: the `words` field of
 # decisions/ and the lines of the founder's profile marked [words] are not spell-checked as English.
-# A quotation between guillemets, whole and on one line, is not either; outside them text is checked.
+# A quotation between guillemets, whole and on one line, is not either, but only in a decision (a file
+# whose name starts with a date): a type's glob is matched on the file name alone, which is why a path
+# glob never applied. Outside a decision, a quoted misspelling is caught.
 [default]
-extend-ignore-re = ["(?m)^words: .*$", "(?m)^- .*\\[words\\]$", "«[^»\\n]*»"]
+extend-ignore-re = ["alls-green", "(?m)^words: .*$", "(?m)^- .*\\[words\\]$"]
+
+# Italian words of the founder's quotations in files that are not decisions (the operating model, the
+# founder's profile, the personal assistant's reference): the words are right, the check reads them as English.
+[default.extend-words]
+coordinatore = "coordinatore"
+rendere = "rendere"
+
+[type.decision]
+extend-glob = ["20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md"]
+extend-ignore-re = ["«[^»\\n]*»"]
 
 [files]
 extend-exclude = [
@@ -15,6 +27,7 @@ extend-exclude = [
   "*.lock",
   "*.enc.yaml",
   "package-lock.json",
+  "pnpm-lock.yaml",
   "node_modules/",
   "third_party/",
   "bazel-*",

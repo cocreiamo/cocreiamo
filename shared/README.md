@@ -18,7 +18,7 @@ GitHub applies its community health files (code of conduct, contributing guide, 
 | `roles/`        | The way an instance works on one piece of work (author, reviewer)                                                                                      | Architecture Capability              |
 | `environments/` | Profiles of the machine and harness an instance runs in                                                                                                | Architecture Capability              |
 | `memory/`       | Which kinds of information exist, and the end-of-task record                                                                                           | Architecture Capability              |
-| `work/`         | The work records of this repository (types, states, claims), replacing issues; `INDEX.md` is generated                                                 | Architecture Capability              |
+| `work/`         | The work records of this repository (types, states, claims), replacing issues; `INDEX.md` is generated, never committed                                | Architecture Capability              |
 | `references/`   | Reference models and guidance adopted from others; `references/templates/` holds the templates of the records the organization writes                  | Reference Library                    |
 
 `principles/` is ours: TOGAF's component list does not name it as a repository of its own. The other areas of TOGAF's repository are in [`cocreiamo/architecture`](https://github.com/cocreiamo/architecture):

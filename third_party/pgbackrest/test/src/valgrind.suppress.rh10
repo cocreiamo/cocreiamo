@@ -1,0 +1,10 @@
+# RHEL 10 ships zlib-ng, which uses aligned_alloc() for its internal deflate/inflate buffers. Valgrind reports these
+# aligned library allocations as "possibly lost" (it only finds interior pointers to them), so suppress the false
+# positive for any allocation made inside zlib-ng.
+{
+    zlib_ng_aligned_alloc
+    Memcheck:Leak
+    match-leak-kinds: possible
+    fun:aligned_alloc
+    obj:*libz.so*zlib-ng*
+}

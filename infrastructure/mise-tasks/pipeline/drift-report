@@ -7,14 +7,15 @@
 # (ADR-0008). It becomes the evidence of a work record of type problem report
 # under work/, on the branch drift/<date>, in a pull request. While such a
 # pull request is open, a drift that lasts updates its record and does not open
-# another. This task only writes the record and the index in the working tree
+# another. This task only writes the record in the working tree
 # and says the branch and the day in GITHUB_OUTPUT; the step that follows in
 # the workflow commits them, signed, and opens or updates the pull request
 # (peter-evans/create-pull-request, with the token of the App that proposes
 # updates).
 #
-# Needs GH_TOKEN (to read the open pull request), GITHUB_REPOSITORY, and
-# `mise run work:index` (the index of the records is part of the change).
+# Needs GH_TOKEN (to read the open pull request) and GITHUB_REPOSITORY. The index of
+# the records is generated and never committed. It runs in the folder
+# `infrastructure/` of the monorepo: the files are written there.
 set -euo pipefail
 
 summary="${1:?the summary file}"
@@ -33,12 +34,14 @@ if [ -n "$open" ]; then
     branch="$(jq -r .headRefName <<<"$open")"
     day="${branch#drift/}"
 fi
+# The path of this folder from the root of the repository; empty outside one.
+prefix="$(git rev-parse --show-prefix 2>/dev/null || true)"
 record="work/$day-drift-the-resources-differ-from-the-code.md"
 
 # What the record already says of the earlier days, to which today's line is added.
 log="- $now, $who: opened by the daily drift check, $run."
 if [ -n "$number" ]; then
-    before="$(gh api "repos/$repo/contents/$record?ref=$branch" --jq .content | base64 -d)"
+    before="$(gh api "repos/$repo/contents/$prefix$record?ref=$branch" --jq .content | base64 -d)"
     log="$(sed -n '/^## Log$/,$p' <<<"$before" | tail -n +3)"
     log="$log"$'\n'"- $now, $who: still different, $run."
 fi
@@ -68,7 +71,6 @@ TEXT
     cat "$summary"
     printf '\n## Log\n\n%s\n' "$log"
 } >"$record"
-mise run work:index
 
 {
     echo "branch=$branch"

@@ -16,4 +16,9 @@ package UnpublishedSiteSaysSo {
         subject server : Server;
         objective { verify unpublishedSiteSaysSo; }
     }
+
+    verification def test_a_site_that_was_never_published_answers_unavailable {
+        subject server : Server;
+        objective { verify unpublishedSiteSaysSo; }
+    }
 }

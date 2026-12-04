@@ -19,9 +19,8 @@ host = "Hosting platform"
 "person:visitor" = "A visitor of a site"
 "person:founder" = "The founder"
 "repo:infrastructure" = "infrastructure: the platform as code"
-"repo:.github" = ".github: shared standards and workflows"
-"repo:architecture" = "architecture: the organization's architecture repository"
 "repo:cocreiamo" = "cocreiamo: the organization's monorepo"
+"repo:cocreiamo-private" = "cocreiamo-private: the organization's private monorepo"
 "repo:sites" = "sites: the Worker that serves the sites"
 "repo:build-cache" = "build-cache: the Worker that gives credentials"
 "repo:publish" = "publish: copies a released image"
@@ -29,18 +28,17 @@ host = "Hosting platform"
 "repo:cocreiamo-www" = "cocreiamo-www: a site"
 "repo:iambilotta-www" = "iambilotta-www: a site"
 "repo:status" = "status: the Worker of the status pages"
-"repo:rogita" = "rogita: the private repository of the Rogita brand"
 "unit:bootstrap" = "bootstrap: what the pipeline needs to run"
 "unit:organization" = "organization: who administers the cloud"
 "unit:source-control" = "source-control: rules of the repositories"
-"unit:dns" = "dns: zones and records"
-"unit:email" = "email: where mail goes"
-"unit:edge" = "edge: redirects"
-"unit:sites" = "sites: bucket, token and name of each site"
+"unit:dns" = "dns: forgets the zones the cells hold; deleted when every cell is applied"
+"unit:email" = "email: the sending account, its bounce topic and budget"
+"unit:edge" = "edge: forgets the redirects the cells hold; deleted when every cell is applied"
+"unit:sites" = "sites: the deploy token of the Worker and the registry of the sites"
 "unit:build-cache" = "build-cache: the bucket and tokens of the cache"
-"unit:status" = "status: database, queue and names of the status pages"
+"unit:status" = "status: database, queue and deploy token of the monitor"
 "unit:monitoring" = "monitoring: heartbeat of the drift check"
-"unit:tenants" = "tenants: a cloud project for each tenant"
+"unit:cells" = "cells: one tenant each, with its zones, mail, sites, status pages and project"
 "edge:zones" = "Zones, records, redirects, mail routing"
 "edge:sites-worker" = "Worker: sites"
 "edge:site-buckets" = "One bucket for each site"
@@ -69,7 +67,7 @@ to = "cloud:organization"
 what = "declares"
 
 [[edges]]
-from = "unit:tenants"
+from = "unit:cells"
 to = "cloud:organization"
 what = "declares projects"
 
@@ -79,19 +77,9 @@ to = "cloud:state"
 what = "is watched from outside"
 
 [[edges]]
-from = "unit:dns"
+from = "unit:cells"
 to = "edge:zones"
-what = "declares"
-
-[[edges]]
-from = "unit:email"
-to = "edge:zones"
-what = "declares mail"
-
-[[edges]]
-from = "unit:edge"
-to = "edge:zones"
-what = "declares redirects"
+what = "declares zones, redirects and mail routing"
 
 [[edges]]
 from = "unit:source-control"
@@ -99,22 +87,22 @@ to = "repo:anima"
 what = "rules of main, of every protected repository"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "edge:site-buckets"
 what = "creates, with a token for each"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "repo:cocreiamo-www"
 what = "writes the token in an Environment"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "repo:iambilotta-www"
 what = "writes the token in an Environment"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "edge:sites-worker"
 what = "attaches the names"
 
@@ -140,16 +128,16 @@ what = "deploys"
 
 [[edges]]
 from = "repo:cocreiamo-www"
-to = "repo:.github"
+to = "repo:cocreiamo"
 what = "calls the workflow of a site"
 
 [[edges]]
 from = "repo:iambilotta-www"
-to = "repo:.github"
+to = "repo:cocreiamo"
 what = "calls the workflow of a site"
 
 [[edges]]
-from = "repo:.github"
+from = "repo:cocreiamo"
 to = "repo:sites"
 what = "uses its actions"
 
@@ -195,7 +183,7 @@ what = "writes the released image"
 
 [[edges]]
 from = "repo:infrastructure"
-to = "repo:infrastructure"
+to = "repo:cocreiamo"
 what = "hands a key over, to propose updates"
 
 [[edges]]
@@ -205,8 +193,8 @@ what = "proposes updates, to every repository it lists"
 
 [[edges]]
 from = "repo:infrastructure"
-to = "repo:rogita"
-what = "proposes updates"
+to = "repo:cocreiamo-private"
+what = "proposes updates; hands a key over, to mirror the client sites"
 
 [[edges]]
 from = "repo:infrastructure"
@@ -224,7 +212,7 @@ to = "repo:status"
 what = "writes its token"
 
 [[edges]]
-from = "unit:status"
+from = "unit:cells"
 to = "edge:status-worker"
 what = "attaches the names status.<site>"
 
@@ -239,7 +227,7 @@ to = "edge:status-store"
 what = "queues the checks, keeps what changes"
 
 [[edges]]
-from = "repo:.github"
+from = "repo:cocreiamo"
 to = "edge:status-worker"
 what = "sends a site's configuration, with a token of the run"
 
@@ -262,3 +250,18 @@ what = "reads which bucket to serve"
 from = "edge:status-worker"
 to = "edge:site-list"
 what = "reads which sites to check"
+
+# The inventory (mise run inventory:show) lists these beside the components of the nodes above. An account is
+# a kind of account, never its identifier, and never a person; an artefact is a kind of thing that
+# production runs or serves.
+[accounts]
+"hosting-platform-organization" = "The organization that owns the repositories and the apps of the pipeline; administered by the founder."
+"edge-platform-account" = "The account that holds the zones, the Workers, the buckets and the database of the sites; administered by the founder, changed by the pipeline."
+"cloud-platform-organization" = "The organization, the project of the state and the keys, and one project for each tenant; administered by the founder, changed by the pipeline."
+"container-registry" = "The registry that holds the released images; written by the release workflow only."
+
+[artefacts]
+"released-images" = "The images of the products, released by digest from the monorepo and copied to the registry."
+"worker-bundles" = "The three Workers, deployed by the pipeline after their tests pass."
+"site-versions" = "The versions of each site in its own bucket, five kept, one live."
+"state-objects" = "The state of each unit, encrypted, with its earlier versions kept."

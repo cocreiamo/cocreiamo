@@ -6,12 +6,13 @@ companion test feeds it a deliberately wrong input.
 
 import re
 import subprocess
+import sys
 
 import naming_check as nc
 from sysml_model import ROOT
 
 REGISTER = ROOT / "standards" / "naming.toml"
-ENTRY = ROOT / "mise-tasks" / "naming" / "check"
+ENTRY = ROOT / "mise-tasks" / "naming" / "naming_check.py"
 
 GOOD = {
     "check": "static",
@@ -165,7 +166,7 @@ def test_R29_every_name_belongs_to_its_class_detects_violation(tmp_path):
     (tmp_path / "dist" / "skills" / "Ignored_Name").mkdir(parents=True)
     (tmp_path / "dist" / "skills" / "Ignored_Name" / "SKILL.md").write_text("x\n")
     result = subprocess.run(
-        [str(ENTRY), "--root", str(tmp_path)],
+        [sys.executable, "-I", str(ENTRY), "--root", str(tmp_path)],
         check=False,
         capture_output=True,
         text=True,

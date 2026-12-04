@@ -17,4 +17,14 @@ package RefusalNamesFailedCondition {
         subject issuer : Issuer;
         objective { verify refusalNamesFailedCondition; }
     }
+
+    verification def test_refusal_names_failed_condition_for_any_claim {
+        subject issuer : Issuer;
+        objective { verify refusalNamesFailedCondition; }
+    }
+
+    verification def test_refusal_names_failed_condition_for_any_claim_detects_violation {
+        subject issuer : Issuer;
+        objective { verify refusalNamesFailedCondition; }
+    }
 }

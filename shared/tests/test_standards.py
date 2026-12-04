@@ -686,6 +686,65 @@ def endpoint_of(line):
     return positional[0] if len(positional) == 1 else None
 
 
+SHORT_FLAGS_WITH_VALUE = "XfFHq"
+
+
+def gh_api_calls(line):
+    """[(methods, positional arguments)] of each `gh api` call of a line, read from the words
+    of the call as a shell splits them: the method from the flags (`-X`, `--method`, in any
+    case, quoted, attached or `=`, or combined with short flags as `-iXDELETE`), the
+    endpoint from the positional argument. Not seen: a call continued over several lines
+    and a method held in a variable."""
+    calls = []
+    for segment in re.split(r"[;&|]+", line):
+        try:
+            words = shlex.split(segment)
+        except ValueError:
+            continue
+        for start in range(len(words) - 1):
+            if words[start : start + 2] == ["gh", "api"]:
+                break
+        else:
+            continue
+        methods, positional, index = [], [], start + 2
+        while index < len(words):
+            word = words[index]
+            index += 1
+            if word.startswith("--"):
+                name, equals, value = word.partition("=")
+                if name == "--method":
+                    if not equals and index < len(words):
+                        value, index = words[index], index + 1
+                    methods.append(value.upper())
+                elif name in FLAGS_WITH_VALUE and not equals:
+                    index += 1
+            elif word.startswith("-") and len(word) > 1:
+                for position, letter in enumerate(word[1:], 1):
+                    if letter in SHORT_FLAGS_WITH_VALUE:
+                        value = word[position + 1 :].lstrip("=")
+                        if not value and index < len(words):
+                            value, index = words[index], index + 1
+                        if letter == "X":
+                            methods.append(value.upper())
+                        break
+            else:
+                positional.append(word)
+        calls.append((methods, positional))
+    return calls
+
+
+def method_door_matches(door, line):
+    """The door names the methods it recognises (`methods`) and, optionally, the endpoint
+    they must reach (`method_endpoint`): judged on the parsed words of the call."""
+    wanted = {m.upper() for m in door.get("methods", [])}
+    pattern = door.get("method_endpoint")
+    return any(
+        wanted & set(methods)
+        and (pattern is None or any(re.search(pattern, p) for p in positional))
+        for methods, positional in gh_api_calls(line)
+    )
+
+
 def is_excluded(door, line):
     """The door excludes a call whose own endpoint matches `excluded_endpoint`
     exactly: judged on the endpoint, never on the rest of the line."""
@@ -705,7 +764,9 @@ def door_matches(doors, files):
             for door in doors:
                 if is_excluded(door, line):
                     continue
-                if any(re.search(p, line) for p in door["recognise"]):
+                if method_door_matches(door, line) or any(
+                    re.search(p, line) for p in door["recognise"]
+                ):
                     found.add((door["id"], path))
     return found
 
@@ -733,7 +794,11 @@ def scanned_files():
     paths = [
         *(ROOT.parent / ".github" / "workflows").glob("*.yml"),
         ROOT / "mise.toml",
-        *(p for p in (ROOT / "mise-tasks").rglob("*") if p.is_file()),
+        *(
+            p
+            for p in (ROOT / "mise-tasks").rglob("*")
+            if p.is_file() and "__pycache__" not in p.parts
+        ),
     ]
 
     def name(path):
@@ -860,6 +925,24 @@ def test_R25_one_way_doors_list_well_formed_detects_violation():
     ):
         assert (door, "a.sh") in door_matches(real, {"a.sh": command}), command
     ref = "repos/o/r/git/refs/heads/b"
+    for spelling in (
+        "-X 'DELETE'",
+        '--method "DELETE"',
+        "-X  DELETE",
+        "-iXDELETE",
+        "-X delete",
+        "--method=delete",
+        "-i -X=DELETE",
+    ):
+        command = f"gh api {spelling} {ref}"
+        assert ("delete", "a.sh") in door_matches(real, {"a.sh": command}), command
+    for spelling in ("-X 'PATCH'", "-iXPATCH", "--method  put", '-X "POST"'):
+        command = f"gh api {spelling} repos/o/r -f private=false"
+        assert ("settings", "a.sh") in door_matches(real, {"a.sh": command}), command
+    assert gh_api_calls("gh api -X GET repos/o/r -f x=DELETE") == [
+        (["GET"], ["repos/o/r"])
+    ]
+    assert door_matches(real, {"g.sh": "gh api -X GET repos/o/r -f x=DELETE"}) == set()
     for spelling in ("-XDELETE", "-X DELETE", "-X=DELETE", "--method=DELETE"):
         for target in ("repos/o/r", ref):
             command = f"gh api {spelling} {target}"
@@ -880,6 +963,77 @@ def test_R25_one_way_doors_list_well_formed_detects_violation():
         assert ("delete", "a.sh") in door_matches(real, {"a.sh": command}), command
         command = f"gh api {spelling} repos/o/r/issues/7/labels/."
         assert ("delete", "a.sh") in door_matches(real, {"a.sh": command}), command
+
+
+# ---- A closed postmortem names its protection ------------------------------------------
+
+POSTMORTEM_FIELDS = ("state", "incident", "protection")
+POSTMORTEM_STATES = ("open", "closed")
+WORK_STEM = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
+
+
+def postmortem_faults(fields, work_stems):
+    """What is wrong with the front matter of a postmortem. That the record of the incident
+    was written before the fix is for the review: no file shows the order."""
+    if fields is None:
+        return [f"no front matter with {', '.join(POSTMORTEM_FIELDS)}"]
+    faults = [f"missing {k}" for k in ("state", "incident") if not fields.get(k)]
+    if fields.get("state") not in POSTMORTEM_STATES:
+        faults.append(
+            f"state is {fields.get('state')!r}, not one of {POSTMORTEM_STATES}"
+        )
+    incident = fields.get("incident")
+    if incident and incident not in work_stems:
+        faults.append(f"incident {incident!r} is no record of work/")
+    protection = str(fields.get("protection") or "").strip()
+    if fields.get("state") == "closed":
+        if not protection:
+            faults.append(
+                "closed without a protection: name the work item, rule or check"
+            )
+        elif WORK_STEM.match(protection) and protection not in work_stems:
+            faults.append(f"protection {protection!r} is no record of work/")
+    return faults
+
+
+def work_stems_near(records):
+    for work in (records / "work", records.parent / "work"):
+        if work.is_dir():
+            return {p.stem for p in work.glob("*.md")}
+    return set()
+
+
+def test_incident_is_recorded_before_any_fix_and_closed_with_a_protection(records):
+    template = front_matter(
+        (ROOT / "references" / "templates" / "postmortem.md").read_text()
+    )
+    stems = work_stems_near(records)
+    assert set(template) == set(POSTMORTEM_FIELDS)
+    faults = []
+    for path in sorted((records / "postmortems").glob("*.md")):
+        if path.name != "README.md":
+            fields = front_matter(path.read_text())
+            faults += [f"{path.name}: {f}" for f in postmortem_faults(fields, stems)]
+    assert not faults, faults
+
+
+def test_incident_is_recorded_before_any_fix_and_closed_with_a_protection_detects_violation():
+    stems = {"2026-12-04-an-incident", "2026-12-04-the-protection"}
+    good = {
+        "state": "closed",
+        "incident": "2026-12-04-an-incident",
+        "protection": "2026-12-04-the-protection",
+    }
+    assert postmortem_faults(good, stems) == []
+    assert postmortem_faults({**good, "state": "open", "protection": ""}, stems) == []
+    assert postmortem_faults({**good, "protection": ""}, stems), "closed, no protection"
+    assert postmortem_faults({**good, "protection": "  "}, stems)
+    assert postmortem_faults({**good, "protection": "2026-12-04-gone"}, stems)
+    assert postmortem_faults({**good, "protection": "mise run x:check"}, stems) == []
+    assert postmortem_faults({**good, "incident": "2026-12-04-gone"}, stems)
+    assert postmortem_faults({**good, "incident": ""}, stems)
+    assert postmortem_faults({**good, "state": "done"}, stems)
+    assert postmortem_faults(None, stems)
 
 
 # ---- R26: a standing authorisation has scope, class and end -----------------------------

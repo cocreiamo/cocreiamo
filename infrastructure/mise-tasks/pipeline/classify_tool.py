@@ -5,7 +5,7 @@
   classify_tool.py gate --repository OWNER/NAME --sha SHA [--doors FILE]
 
 `classify` reads the plans of the units, as data (`tofu show -json`), and says whether the
-apply may go on without the maintainer: only when no plan has a destroy, a replace, an import
+apply may go on without the maintainer: only when no plan has a destroy, a replace, a forget, an import
 or a resource that is a door (doors.toml), and nothing the apply runs from was changed by the
 commit. `gate` adds the verdict of the reviewer and the switch of doors.toml, and writes
 `auto=true|false` to $GITHUB_OUTPUT.
@@ -26,6 +26,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DOORS = ROOT / "doors.toml"
+# The folder of the monorepo this tool belongs to: git names the files of a commit from the
+# root of the repository.
+REPOSITORY_FOLDER = ROOT.name
 
 SAFE_ACTIONS = {"no-op", "create", "update", "read"}
 
@@ -56,15 +59,19 @@ def path_matches(path, pattern):
 
 
 def kinds_of(change):
-    """The reasons, among destroy, replace, import, move, unknown-action, why a change of
+    """The reasons, among destroy, replace, forget, import, move, unknown-action, why a change of
     a resource is not one the pipeline approves; none for a create or an update."""
     actions = change.get("change", {}).get("actions")
     if not isinstance(actions, list) or not actions:
         return ["unreadable"]
     kinds = []
+    if "forget" in actions:
+        # A removed block that destroys nothing: the state lets an object go and the
+        # platform keeps it (a cell took it over). It is never approved by the pipeline.
+        kinds.append("forget")
     if "delete" in actions:
         kinds.append("replace" if "create" in actions else "destroy")
-    elif not set(actions) <= SAFE_ACTIONS:
+    elif not set(actions) <= SAFE_ACTIONS | {"forget"}:
         kinds.append("unknown-action")
     if change.get("change", {}).get("importing") is not None:
         kinds.append("import")
@@ -115,15 +122,25 @@ def plan_findings(unit, plan, doors):
 
 def control_findings(changed, doors):
     """[(unit, address, reason)] for the files the commit changed that the apply runs from;
-    `changed` is None when what the commit touches could not be read."""
+    `changed` is None when what the commit touches could not be read. The files are named
+    from the root of the repository, which this folder is a part of: the paths of
+    [control] are read from this folder (a file outside it never matches them), the paths
+    of [control_root] from the root."""
     if changed is None:
         return [("-", "-", "the files of the commit could not be read")]
     patterns = doors["control"]["paths"]
-    return [
-        ("-", path, "control file")
-        for path in sorted(changed)
-        if any(path_matches(path, pattern) for pattern in patterns)
-    ]
+    root_patterns = doors["control"].get("root_paths", [])
+    folder = REPOSITORY_FOLDER + "/"
+
+    def controlled(path):
+        if any(path_matches(path, pattern) for pattern in root_patterns):
+            return True
+        # A path outside this folder is read as it is: it fails closed on a name that
+        # looks like one of the folder's, and a file of another folder never matches.
+        inside = path.removeprefix(folder) if path.startswith(folder) else path
+        return any(path_matches(inside, pattern) for pattern in patterns)
+
+    return [("-", path, "control file") for path in sorted(changed) if controlled(path)]
 
 
 def classify(plans, units, doors, changed, apps_differ=False, merge_differ=False):

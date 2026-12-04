@@ -1,0 +1,4 @@
+# Findings of the ZAP baseline scan that are accepted (workflow zap.yml). One rule per line, three
+# fields separated by a tab: the ZAP rule id, IGNORE or WARN or FAIL, and the name of the rule in
+# parentheses. The reason is a comment on the line above, and a rule without one fails
+# `workflow_zap_rules_carry_their_reason`. Nothing is accepted today.

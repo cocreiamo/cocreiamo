@@ -46,18 +46,12 @@ pending = [
   "test_vulnerability_report_is_taken_privately_and_acknowledged",
   # The order of two acts of people is verified by the review of the incident record; the detection side is the requirement checkTaskScansHistoryForCommittedSecrets.
   "test_exposed_secret_is_revoked_before_it_is_explained",
-  # Today the review of the pull request is the verification; `cocreiamo/infrastructure` has a test of the same rule for its own workflows.
-  "test_required_checks_run_in_the_merge_queue_and_are_never_skipped",
   # Not met by the commit-moment workflows of this repository today: they declare no concurrency (work item add-concurrency-to-the-commit-moment-workflows).
   "test_push_cancels_superseded_run_and_never_a_promotion",
   # Held today by the roles and by reading; a verdict check that only the reviewer identity can set is a setting of the platform.
   "test_only_the_reviewer_writes_the_verdict_and_the_findings_review",
-  # Verified by the review of each pull request; every `runs-on` of the repository is a standard runner today.
-  "test_workflows_run_on_standard_hosted_runners",
   # The naming check enforces the form of a name, not its meaning; the review of each pull request reads the meaning. The one name that did not meet it, the generator requirement, was renamed (work item rename-the-generator-requirement-named-after-a-product).
   "test_a_name_says_its_role_and_never_the_product",
-  # No postmortem exists yet; the review of the first one is the verification.
-  "test_incident_is_recorded_before_any_fix_and_closed_with_a_protection",
   # Verified by the review of each pull request of a product; a check reading the files of a product repository is designed by the platform.
   "test_platform_things_are_requested_from_the_platform",
   # Requirements written on 2026-12-03 from the decisions of the evening list (founder decision 62):
@@ -73,8 +67,6 @@ pending = [
   # Practices of mature monorepos adopted on 2026-12-04; each test comes with the change that builds it.
   "test_code_scanning_runs_on_every_change_and_weekly",
   "test_whole_history_is_scanned_for_secrets_on_schedule",
-  "test_released_artefacts_carry_provenance_and_bill_of_materials",
-  "test_artefacts_and_dependencies_are_scanned_for_known_vulnerabilities",
   "test_builds_share_a_remote_cache_and_run_only_affected_targets",
   "test_third_party_snapshots_are_refreshed_from_upstream",
   "test_dependency_updates_are_proposed_automatically",
@@ -82,7 +74,6 @@ pending = [
   "test_hosted_runs_restrict_outbound_traffic",
   "test_every_check_runs_hermetically",
   # The release of a component, decided on 2026-12-04.
-  "test_component_green_advances_only_on_its_own_pass",
   "test_release_comes_only_from_the_green_of_its_component",
   "test_components_are_versioned_independently",
   "test_release_is_proposed_only_for_touched_components",

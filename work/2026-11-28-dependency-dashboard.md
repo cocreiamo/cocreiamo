@@ -270,3 +270,4 @@ The following updates have all been created. To force a retry/rebase of any, cli
 
 - [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Bot export of a dashboard of a merged repository; dashboard is off
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: an export of a dashboard of a merged repository; the dashboard is off

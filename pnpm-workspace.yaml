@@ -1,0 +1,15 @@
+# The workspaces of the monorepo, as the "workspaces" of package.json lists them; pnpm-lock.yaml is imported from package-lock.json.
+packages:
+  - services/build-cache
+  - services/sites
+  - services/status
+  - www
+
+# No package runs an install script: the tests used `npm ci --ignore-scripts` before, and the binaries come in packages of their own.
+allowBuilds: {}
+
+# GHSA-37g9-w4hg-h9qr: ws before 8.23.0 can be made to exhaust memory. pnpm resolves an older
+# miniflare than package-lock.json while the newer one is younger than its minimum release age,
+# and that miniflare pins the vulnerable ws; this keeps the fixed one until the two agree.
+overrides:
+  ws@>=8.0.0 <8.23.0: 8.23.1

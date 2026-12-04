@@ -7,6 +7,9 @@ variables {
   owner_username = "someone"
   billing_email  = "billing@example.org"
   contact_email  = "contact@example.org"
+
+  # A simulated provider cannot import.
+  adopted_repositories = []
 }
 
 # Part of R21: a job gets no more than it asks for.
@@ -73,7 +76,7 @@ run "test_R20_main_branch_protected" {
 
   assert {
     condition = alltrue([
-      for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "rogita-main"] : alltrue([
+      for name in ["infrastructure-main", "anima-main", "iambilotta-www-main", "cocreiamo-private-main"] : alltrue([
         github_repository_ruleset.this[name].enforcement == "active",
         github_repository_ruleset.this[name].conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
         github_repository_ruleset.this[name].rules[0].required_signatures,
@@ -85,7 +88,7 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "rogita-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
+    condition     = alltrue([for name in ["infrastructure-main", "anima-main", "iambilotta-www-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
     error_message = "Nobody bypasses the rules of a main branch."
   }
   assert {
@@ -97,36 +100,20 @@ run "test_R20_main_branch_protected" {
   }
 }
 
-# The standard of the organization is the squash merge; no decision asks for
-# another method, so a main rule that allows the merge commit or the rebase
-# is a difference from it.
+# The standard of the organization is the squash merge; the private monorepo
+# also allows the merge commit, so that an import keeps its history (decision
+# 2026-12-04-the-private-monorepo-also-merges-with-a-merge-commit). Any other
+# main rule that allows the merge commit or the rebase is a difference.
 run "every_main_rule_merges_by_squash_only" {
   command = plan
 
   assert {
     condition = alltrue([
       for name, rule in github_repository_ruleset.this :
-      rule.rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"])
+      toset(rule.rules[0].pull_request[0].allowed_merge_methods) == toset(name == "cocreiamo-private-main" ? ["merge", "squash"] : ["squash"])
       if length(rule.rules[0].pull_request) > 0
     ])
     error_message = "A main rule allows the squash merge only."
-  }
-}
-
-run "test_a_repository_that_publishes_has_one_branch" {
-  command = plan
-
-  assert {
-    condition = length(github_repository_ruleset.single_branch) > 0 && alltrue([
-      for rule in github_repository_ruleset.single_branch : alltrue([
-        rule.enforcement == "active",
-        rule.rules[0].creation,
-        rule.conditions[0].ref_name[0].include == tolist(["~ALL"]),
-        rule.conditions[0].ref_name[0].exclude == tolist(["~DEFAULT_BRANCH"]),
-        length(rule.bypass_actors) == 0,
-      ])
-    ])
-    error_message = "No branch but the default one may be created in a repository that publishes, and nobody bypasses this."
   }
 }
 
@@ -162,6 +149,24 @@ run "test_acting_credentials_live_where_only_the_default_branch_enters" {
       ])
     ])
     error_message = "A job must enter the environment that promotes only from the default branch."
+  }
+
+  assert {
+    condition = alltrue([
+      for environment in concat(
+        [github_repository_environment.updates, github_repository_environment.prepare_release, github_repository_environment.sync_forks],
+        values(github_repository_environment.agent),
+      ) : environment.deployment_branch_policy[0].custom_branch_policies && !environment.deployment_branch_policy[0].protected_branches
+    ])
+    error_message = "Every Environment that holds a credential which acts must be entered only by its custom branch rule."
+  }
+
+  assert {
+    condition = alltrue(concat(
+      [for policy in [github_repository_environment_deployment_policy.updates_from_main, github_repository_environment_deployment_policy.prepare_release_from_main, github_repository_environment_deployment_policy.sync_forks_from_main] : policy.branch_pattern == "main"],
+      [for policy in values(github_repository_environment_deployment_policy.agent_from_main) : policy.branch_pattern == "main"],
+    ))
+    error_message = "The branch rule of every Environment that holds a credential which acts must name the default branch only."
   }
 }
 
@@ -211,13 +216,13 @@ run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
 
   assert {
     condition = alltrue([
-      for name in ["infrastructure-main", "anima-main", "sites-main", "build-cache-main", "status-main", "architecture-main", "dotgithub-main"] :
+      for name in ["infrastructure-main", "anima-main"] :
       length(github_repository_ruleset.this[name].rules[0].merge_queue) == 1
     ])
     error_message = "The main rule of a public repository whose checks report in the queue must use the merge queue."
   }
   assert {
-    condition     = length(github_repository_ruleset.this["rogita-main"].rules[0].merge_queue) == 0
+    condition     = length(github_repository_ruleset.this["cocreiamo-private-main"].rules[0].merge_queue) == 0
     error_message = "A private repository on the Team plan has no merge queue."
   }
 }
@@ -256,12 +261,16 @@ run "the_monorepo_is_created_public_and_empty_by_the_code" {
     ])
     error_message = "The monorepo must be created public, empty, with issues off and the dependency alerts on."
   }
+
+  assert {
+    condition     = github_repository.created["cocreiamo"].allow_forking && !github_repository.created["cocreiamo-private"].allow_forking
+    error_message = "Only a public repository allows forks: the organization refuses forking of a private one, and an update that asks it fails."
+  }
 }
 
-# The rule of the monorepo's main branch is the standard one, with no check
-# until its first workflow exists, and it is enforced only once its history is
-# pushed (a rule that asks for a pull request refuses the first push).
-run "the_monorepo_main_rule_waits_for_its_history" {
+# The rule of the monorepo's main branch is the standard one with its required
+# check and the merge queue, enforced now that its history is pushed.
+run "the_monorepo_main_rule_is_enforced" {
   command = plan
 
   assert {
@@ -271,14 +280,74 @@ run "the_monorepo_main_rule_waits_for_its_history" {
       github_repository_ruleset.this["cocreiamo-main"].rules[0].non_fast_forward,
       github_repository_ruleset.this["cocreiamo-main"].rules[0].deletion,
       github_repository_ruleset.this["cocreiamo-main"].rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"]),
-      length(github_repository_ruleset.this["cocreiamo-main"].rules[0].required_status_checks) == 0,
+      github_repository_ruleset.this["cocreiamo-main"].rules[0].required_status_checks[0].required_check[*].context == tolist(["required"]),
+      length(github_repository_ruleset.this["cocreiamo-main"].rules[0].merge_queue) == 1,
       length(github_repository_ruleset.this["cocreiamo-main"].bypass_actors) == 0,
-      github_repository_ruleset.this["cocreiamo-main"].enforcement == (contains(local.history_pending_repositories, "cocreiamo") ? "disabled" : "active"),
+      github_repository_ruleset.this["cocreiamo-main"].enforcement == "active",
     ])
     error_message = "The monorepo's main rule must be the standard one, enforced once its history is in."
   }
   assert {
+    condition = alltrue([
+      github_repository_ruleset.this["cocreiamo-private-main"].repository == "cocreiamo-private",
+      github_repository_ruleset.this["cocreiamo-private-main"].enforcement == "active",
+      github_repository.created["cocreiamo-private"].visibility == "private",
+      github_repository.created["cocreiamo-private"].has_issues == false,
+      github_repository.created["cocreiamo-private"].has_wiki == false,
+      github_repository_ruleset.work_branches["cocreiamo-private"].enforcement == "active",
+      github_team_repository.founder["cocreiamo-private"].permission == "push",
+    ])
+    error_message = "The private monorepo must be private, enforced at once, with the work-branch rule and the founder team on it."
+  }
+  assert {
     condition     = github_repository_ruleset.work_branches["cocreiamo"].enforcement == "active" && github_team_repository.founder["cocreiamo"].permission == "push"
     error_message = "The monorepo must have the work-branch rule and the founder team on it."
+  }
+}
+
+run "the_audit_archive_environment_admits_only_main" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_repository_environment.audit_archive.deployment_branch_policy[0].custom_branch_policies,
+      !github_repository_environment.audit_archive.deployment_branch_policy[0].protected_branches,
+      github_repository_environment_deployment_policy.audit_archive_from_main.branch_pattern == "main",
+      github_actions_environment_variable.audit_archive_identity.value != "pipeline-plan@${var.platform_project}.iam.gserviceaccount.com",
+    ])
+    error_message = "The Environment of the writer of the audit archive admits only the main branch, and is not the identity of a pull request."
+  }
+}
+
+run "the_audit_archive_environment_admits_only_main_detects_violation" {
+  command = plan
+
+  variables {
+    audit_archive_branch = "*"
+  }
+
+  expect_failures = [var.audit_archive_branch]
+}
+
+# The green refs and the release tags of the components are never deleted or
+# moved, for everyone.
+run "green_refs_and_release_tags_are_never_moved_or_deleted" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_repository_ruleset.green_refs["cocreiamo"].enforcement == "active",
+      github_repository_ruleset.green_refs["cocreiamo"].conditions[0].ref_name[0].include == tolist(["refs/heads/green/**"]),
+      github_repository_ruleset.green_refs["cocreiamo"].rules[0].non_fast_forward,
+      github_repository_ruleset.green_refs["cocreiamo"].rules[0].deletion,
+      github_repository_ruleset.release_tags["cocreiamo"].enforcement == "active",
+      github_repository_ruleset.release_tags["cocreiamo"].target == "tag",
+      github_repository_ruleset.release_tags["cocreiamo"].conditions[0].ref_name[0].include == tolist(["refs/tags/*-v*"]),
+      github_repository_ruleset.release_tags["cocreiamo"].rules[0].non_fast_forward,
+      github_repository_ruleset.release_tags["cocreiamo"].rules[0].deletion,
+      length(github_repository_ruleset.green_refs["cocreiamo"].bypass_actors) == 0,
+      length(github_repository_ruleset.release_tags["cocreiamo"].bypass_actors) == 0,
+    ])
+    error_message = "The green refs and the release tags must be refused deletion and force push, with no bypass."
   }
 }

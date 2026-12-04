@@ -115,3 +115,4 @@ The following updates have all been created. To force a retry/rebase of any, cli
 </blockquote>
 </details>
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): same
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: same: the dashboard is off

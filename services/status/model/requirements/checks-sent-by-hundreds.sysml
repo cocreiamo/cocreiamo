@@ -17,4 +17,9 @@ package ChecksSentByHundreds {
         subject monitor : Monitor;
         objective { verify checksSentByHundreds; }
     }
+
+    verification def test_a_run_is_forgotten_after_exactly_a_day {
+        subject monitor : Monitor;
+        objective { verify checksSentByHundreds; }
+    }
 }

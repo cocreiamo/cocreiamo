@@ -90,7 +90,7 @@ try {
     if (command === "check" || command === "publish") {
         const at = rest.indexOf("--headers");
         const headers = at === -1 ? {} : JSON.parse(readFileSync(rest[at + 1], "utf8"));
-        const folder = rest.find((arg, index) => !arg.startsWith("--") && index !== at + 1);
+        const folder = rest.find((arg, index) => !arg.startsWith("--") && (at === -1 || index !== at + 1));
         if (!folder) throw new Error(`${command} needs the folder of the built site`);
         if (command === "check") {
             const faults = await check({ files: filesOf(folder), headers });

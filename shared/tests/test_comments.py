@@ -5,11 +5,12 @@ the companion test feeds it deliberately wrong comments.
 """
 
 import subprocess
+import sys
 
 import comments_check as cc
 from sysml_model import ROOT
 
-ENTRY = ROOT / "mise-tasks" / "comments" / "check"
+ENTRY = ROOT / "mise-tasks" / "comments" / "comments_check.py"
 HASH = ("hash",)
 SLASH = ("slash",)
 
@@ -72,7 +73,7 @@ def test_comments_hold_no_dead_code_or_unowned_todo_detects_violation(tmp_path):
         (tmp_path / directory).mkdir(parents=True)
         (tmp_path / directory / "built.py").write_text("# value = other(2)\n")
     result = subprocess.run(
-        [str(ENTRY), "--root", str(tmp_path)],
+        [sys.executable, "-I", str(ENTRY), "--root", str(tmp_path)],
         check=False,
         capture_output=True,
         text=True,

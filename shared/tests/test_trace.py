@@ -4,11 +4,18 @@ The logic is in mise-tasks/requirements/trace_tool.py, a function of its inputs;
 companion test feeds it a deliberately wrong input.
 """
 
+import functools
 import shutil
 import subprocess
+import sys
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 
+import pytest
+import sysml_reader
 import trace_tool as tt
 from sysml_model import ROOT, requirement_docs, sources, verifications
+from sysml_reader import export_model as export_directory
 from sysml_reader import requirement_names
 
 DECISION = {"kind": "decision", "decision": "2026-11-28-one-way-doors"}
@@ -35,9 +42,16 @@ STEM = "2026-12-03-a-title"
 NAMES = {"modelValid", "R1"}
 
 
+@functools.cache
 def run_trace(*args):
+    """The task on the real model, once per arguments and process: every call is the same run."""
     return subprocess.run(
-        [str(ROOT / "mise-tasks" / "requirements" / "trace"), *args],
+        [
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/requirements/trace_tool.py"),
+            *args,
+        ],
         cwd=ROOT,
         check=False,
         capture_output=True,
@@ -80,6 +94,9 @@ def test_every_requirement_has_source_detects_violation(tmp_path, monkeypatch, c
     assert faults({"R1": [{**clause, "clause": "The system shall"}]})[0], "text"
     for number in ("A.2", "A.2.1", "A2", "5.2.5(b)", "6.4.11"):
         assert faults({"R1": [{**clause, "clause": number}]}) == ([], []), number
+    uuid = "f6f7737f-25a9-4317-8de2-09bf59f29b5b"
+    assert faults({"R1": [{**clause, "clause": uuid}]}) == ([], []), "an activity id"
+    assert faults({"R1": [{**clause, "clause": uuid[:-1]}]})[0], "a cut id"
     for number in ("A.", ".2", "AA.2", "A.2.", "A..2"):
         assert faults({"R1": [{**clause, "clause": number}]})[0], number
     adr = {"kind": "adr", "adr": "0015"}
@@ -102,10 +119,29 @@ def test_every_requirement_has_source_detects_violation(tmp_path, monkeypatch, c
     assert tt.source_faults(
         {"R1"}, {"R1": [{"kind": "decision", "decision": "unknown"}]}
     )
+    export_key_follows_the_content(tmp_path / "keys")
     adr_numbers_read_the_directory_of_the_repository(tmp_path / "numbers")
     adr_source_is_read_from_the_model(tmp_path / "model", monkeypatch, capsys)
     strict = run_trace("--strict")
     assert strict.returncode == (1 if "warning" in run_trace().stdout else 0)
+
+
+def export_key_follows_the_content(tmp_path):
+    """The kept export of a directory is found by every input: a changed or renamed file, or
+    another pinned pilot, is another key."""
+    folder = tmp_path / "model"
+    folder.mkdir(parents=True)
+    (folder / "a.sysml").write_text("package A {}")
+    key = sysml_reader._export_key(ROOT.parent, folder)
+    assert sysml_reader._export_key(ROOT.parent, folder) == key
+    (folder / "a.sysml").write_text("package B {}")
+    changed = sysml_reader._export_key(ROOT.parent, folder)
+    assert changed != key
+    (folder / "a.sysml").rename(folder / "b.sysml")
+    assert sysml_reader._export_key(ROOT.parent, folder) != changed
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("SYSML_PILOT_SHA256", "other")
+        assert sysml_reader._export_key(ROOT.parent, folder) != changed
 
 
 def adr_numbers_read_the_directory_of_the_repository(tmp_path):
@@ -119,18 +155,18 @@ def adr_numbers_read_the_directory_of_the_repository(tmp_path):
 
 
 def adr_source_is_read_from_the_model(tmp_path, monkeypatch, capsys):
-    source = '@Source { kind = SourceKind::adr; adr = "0015"; }'
+    source = ADR_SOURCE
     monkeypatch.setattr(tt.work_tool, "read_records", lambda root: [])
     model = fixture_model(tmp_path, source)
     assert tt.run(ROOT, False, model, "no-such-directory") == 0
-    folder = ROOT / ".cache" / "adr-fixture"
+    folder = ROOT / ".cache" / f"adr-fixture-{uuid.uuid4().hex}"
     folder.mkdir(parents=True, exist_ok=True)
     try:
         (folder / "0001-other.md").write_text("x")
-        assert tt.run(ROOT, False, model, ".cache/adr-fixture") == 1
+        assert tt.run(ROOT, False, model, str(folder.relative_to(ROOT))) == 1
         assert "adr 0015 is not an ADR of this repository" in capsys.readouterr().err
         (folder / "0015-cache.md").write_text("x")
-        assert tt.run(ROOT, False, model, ".cache/adr-fixture") == 0
+        assert tt.run(ROOT, False, model, str(folder.relative_to(ROOT))) == 0
     finally:
         for path in folder.iterdir():
             path.unlink()
@@ -194,6 +230,21 @@ FIXTURE = """package Fixture {{
 FIXTURE_SOURCE = (
     '@Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }'
 )
+
+
+ADR_SOURCE = '@Source { kind = SourceKind::adr; adr = "0015"; }'
+
+
+@pytest.fixture(scope="module", autouse=True)
+def fixture_exports(tmp_path_factory):
+    """The exports of the fixture models, which the tests below need, run together: each is a
+    pilot run of tens of seconds, and the exports are kept by the content of their files."""
+    directories = [
+        fixture_model(tmp_path_factory.mktemp("fixture"), source)
+        for source in (FIXTURE_SOURCE, "", ADR_SOURCE)
+    ]
+    with ThreadPoolExecutor(len(directories)) as pool:
+        list(pool.map(lambda d: export_directory(d, root=ROOT), directories))
 
 
 def fixture_model(tmp_path, source):

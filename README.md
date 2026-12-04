@@ -7,6 +7,7 @@ The public monorepo of the cocreiamo organization: the platform as code, the arc
 | Folder                  | Holds                                                                                                                |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | `shared/`               | What every folder obeys and uses: glossary, principles, requirements, standards, skills, agents, roles, hooks, tasks |
+| `anima/`                | The product: its requirements, written before any code, and the skeleton of core, ee and config                      |
 | `architecture/`         | What is read to decide and to remember: strategy, capabilities, products, decisions, compliance, learnings           |
 | `infrastructure/`       | The platform as code: Google Cloud, GitHub and Cloudflare (OpenTofu and Terragrunt)                                  |
 | `services/build-cache/` | The Worker that hands out one-hour credentials to write the build cache                                              |
@@ -19,10 +20,10 @@ The public monorepo of the cocreiamo organization: the platform as code, the arc
 ## Working
 
 - Tools come from `mise.toml`: the root one for what spans the folders, each folder's own for what only it needs. `mise run check` at the root runs every folder's check and then the checks that span them; `mise run //<folder>:check` runs one (`mise run check` inside a folder does the same). `mise run generate` writes `.claude/`.
-- One CI (`.github/workflows/ci.yml`): it checks only the folders a change touches, and its job `required` is the one the ruleset requires.
+- One CI (`.github/workflows/ci.yml`): it tests the Bazel targets a change affects, checks the components they belong to, and its job `required` is the one the ruleset requires.
 - Every change reaches `main` through a pull request; commits are signed and follow Conventional Commits.
 - `AGENTS.md` carries the rules for agents; each folder has its own `AGENTS.md` for what is local to it.
 
 ## Licences
 
-AGPL-3.0-only by default, as `REUSE.toml` says. `releases/` is Apache-2.0 and the words and images of `www/` are all rights reserved; each is stated in the REUSE.toml of its folder. The texts are in `LICENSES/`.
+AGPL-3.0-only by default, as `REUSE.toml` says. `anima/` is AGPL-3.0-or-later (its `ee/` will carry its own licence), `releases/` is Apache-2.0 and the words and images of `www/` are all rights reserved; each is stated in the REUSE.toml of its folder. The texts are in `LICENSES/`.

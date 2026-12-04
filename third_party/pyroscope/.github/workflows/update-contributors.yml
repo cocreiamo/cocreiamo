@@ -1,0 +1,60 @@
+name: Update Contributors in README
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  update-contributors:
+    if: github.repository == 'grafana/pyroscope'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1
+        with:
+          persist-credentials: 'false'
+          ref: main
+      - id: get-github-app-token
+        uses: grafana/shared-workflows/actions/create-github-app-token@46f48da11e78ebdba7a8747ae456b11062fac83e # create-github-app-token/v0.3.1
+        with:
+          github_app: pyroscope-development-app
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: 1.26.10
+      - name: Update contributors
+        run: make update-contributors
+
+      - name: Commit and push changes
+        env:
+          GITHUB_TOKEN: ${{ steps.get-github-app-token.outputs.token }}
+        run: |
+          if ! git diff --exit-code README.md; then
+              BRANCH_NAME="update-contributors-$(date +%Y%m%d)"
+              # Commit through the API so GitHub signs it on behalf of the app:
+              # the ruleset requires verified signatures on every branch.
+              gh api "repos/${{ github.repository }}/git/refs" --method POST \
+                -f "ref=refs/heads/${BRANCH_NAME}" \
+                -f "sha=$(git rev-parse HEAD)"
+              gh api "repos/${{ github.repository }}/contents/README.md" --method PUT \
+                -f "message=docs: updates the list of contributors in README" \
+                -f "branch=${BRANCH_NAME}" \
+                -f "sha=$(git rev-parse HEAD:README.md)" \
+                -f "content=$(base64 -w0 README.md)"
+
+              # Check if PR already exists for this branch
+              EXISTING_PR=$(gh pr list --head "${BRANCH_NAME}" --json number --jq '.[0].number' || echo "")
+              if [ -z "$EXISTING_PR" ]; then
+                  gh pr create \
+                    --title "docs: updates the list of contributors in README" \
+                    --body "This PR automatically updates the list of contributors in the README." \
+                    --base main \
+                    --head "${BRANCH_NAME}"
+              else
+                  echo "PR #${EXISTING_PR} already exists for this branch"
+              fi
+          fi

@@ -62,7 +62,7 @@ github:
   - what: the App cocreiamo-infrastructure-plan, which only reads
     why: it is the identity that plans and checks drift; its key is in secrets/plan.enc.yaml
   - what: the App cocreiamo-updates, which writes contents, pull requests and workflows to propose updates (dependencies and release versions)
-    why: created as cocreiamo-bot and renamed on 2026-12-01 for what it does; its key is in secrets/apply/, and the pipeline hands it to the Environments that propose updates (secrets/handovers). Its installation reaches only the repositories it updates, chosen by hand on 2026-12-01 (which repositories an installation reaches is changed only by a person, architecture/learnings/2026-11-29-app-installation-reach-needs-a-person.md)
+    why: created as cocreiamo-bot and renamed on 2026-12-01 for what it does; its key is in secrets/apply/, and the pipeline hands it to the Environments that propose updates (secrets/handovers). Its installation reaches only the repositories it updates, chosen by hand on 2026-12-01, and on 2026-12-04 widened to the private monorepo and the two repositories of the client sites it mirrors to, by the founder's decision (which repositories an installation reaches is changed only by a person, architecture/learnings/2026-11-29-app-installation-reach-needs-a-person.md)
   - what: the App cocreiamo-promote, which writes contents on the repositories that keep a branch of commits that passed every check
     why: created on 2026-11-28; a ruleset can exempt an App and not the token of a workflow; its key is in secrets/apply/, and the pipeline hands it to the Environment that promotes (secrets/handovers); the secret of the organization that held it was deleted on 2026-11-30
   - what: the Apps cocreiamo-ai-author and cocreiamo-ai-reviewer of the organization's autonomous AI agents (record `work/2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md`), installed on the product's repository alone
@@ -75,6 +75,10 @@ github:
     why: the platform shows who bypasses a rule only to an identity that can write it, so the identity that plans would see a difference at every plan (GAP-009); set by the pipeline on 2026-11-29, then let go by the code
   - what: the rule agent-tags of the product (record `work/2026-12-01-confine-the-apps-of-the-products-ai-agents-to-the-branches.md`), which refuses creating, moving or deleting a tag to all but the founder and the App that promotes
     why: who bypasses a ruleset is shown only to an identity that can write it (GAP-009); set on 2026-12-01. Its companion on every branch, agent-branches, stopped the merge queue and was deleted that day (architecture/learnings/2026-12-01-a-ruleset-on-every-branch-stops-the-merge-queue.md)
+  - what: private vulnerability reporting of the public monorepo (the Security tab takes reports in private), turned on
+    why: the provider (integrations/github 6.13.0) has no resource or attribute for it; SECURITY.md sends reporters to it; decided by the founder on 2026-12-04, work record `work/2026-12-04-turn-on-private-vulnerability-reporting.md`; to be done by a person with the sign-in of an administrator (`gh api -X PUT repos/cocreiamo/cocreiamo/private-vulnerability-reporting`) and read back
+  - what: the restriction of who may create a release tag (`<component>-v*`) or a green ref (`green/*`) of the public monorepo, to the App that promotes
+    why: who bypasses a ruleset is shown only to an identity that can write it (GAP-009), so the code cannot declare the bypass without a difference at every plan; the code holds the rules that forbid deletion and force push (rulesets green-refs and release-tags), the creation rule is set by the pipeline like agent-tags of the product; decided by the founder on 2026-12-04, not set yet
   - what: the repositories each of those two Apps is installed on
     why: the platform lets only a person's sign-in change them, not an App, so the pipeline cannot (GAP-010); set on 2026-11-28
   - what: the secrets and variables of the organization that hand those two Apps, and the bot, to the workflows that use them (identifier, client identifier and key of each)
@@ -91,10 +95,18 @@ github:
     why: creating a repository is an act of the owner; its bucket, its name and its tokens are described by the code (ADR-0015)
   - what: the repository of the organization's architecture (cocreiamo/architecture), created public with its first commit under the AGPL like the others
     why: the creation of a repository is configured by hand (GAP-007); the founder decided on 2026-12-03; it must exist before this change is merged, because the apply sets its merge settings and its main rule and fails on a repository that does not exist
+  - what: the creation of the repository cocreiamo/cocreiamo (the monorepo), by command line on 2026-12-03, public and empty, issues and wiki off, description set
+    why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
+  - what: the creation of the repository cocreiamo/cocreiamo-private (the private monorepo), by command line on 2026-12-03, private, created empty and then imported with its history, issues and wiki off, description set
+    why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
+  - what: the deletion of the repository cocreiamo/rogita, after the apply of the change that stops managing it (its content lives in cocreiamo-private/rogita/)
+    why: deleting a repository is a person's act and a plan never does it (prevent_destroy); the founder decided on 2026-12-03
   - what: the dependency graph of the repository cocreiamo/architecture (Settings, Advanced Security, Dependency graph, enabled)
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)
-    why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`
+    why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`. cocreiamo-updates was installed on it on 2026-12-04, so that the drift check can record a difference
+  - what: the installations of the Apps cocreiamo-infrastructure and cocreiamo-infrastructure-plan on the repository cocreiamo (the monorepo)
+    why: the platform lets only a person's sign-in change which repositories an installation reaches, not an App (GAP-010); done on 2026-12-04 so that the pipeline, which now runs from the monorepo, can plan and apply to GitHub
   - what: the role each repository holds on a released package for its workflows (the repository that publishes writes it, the product reads it)
     why: the access of a package is a setting of its page, with no description in the code; set on 2026-11-29 and, for the product, lowered to reading on 2026-11-30 after a release was seen published through the repository that publishes (ADR-0013)
   - what: a new package of the organization is public by default
@@ -103,7 +115,7 @@ github:
     why: kept although no runner of ours exists today, because it may serve again
   - what: the Hostinger application, installed on selected repositories
     why: it deploys the sites of two tenants; it goes when they leave Hostinger
-  - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`) are created by the code, and only their merge settings are set from repositories.json
+  - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`, `cocreiamo-private`) are created by the code, and only their merge settings are set from repositories.json
     why: the platform shows how a repository merges pull requests only to an identity that can write to it, so the identity that plans would see a difference at every plan (GAP-007); the rules of the branches are described by the code
   - what: the archived repositories
     why: nothing changes on them, and GitHub refuses to read their settings
@@ -126,6 +138,8 @@ google_workspace:
     why: no interface
 
 google_cloud:
+  - what: the first widening of the attribute condition of the provider `github` of the federation pool, by `gcloud`, to accept the repository id of the monorepo besides the old one (the same condition `bootstrap/identity.tf` now describes)
+    why: the pipeline cannot sign in from the monorepo before it is trusted, and the unit that describes the trust is applied by hand, from the same monorepo; done on 2026-12-04 and then confirmed by the first apply of the bootstrap, which reports no difference on it. The old repository id leaves the condition in a later change
   - what: the billing account and its payment profile
     why: no interface; the roles on it are described by the code
   - what: the consent screen and the client of the Google sign-in used by Cloudflare Access
@@ -133,7 +147,7 @@ google_cloud:
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline
-    why: no change to what the pipeline may do is applied by the pipeline (ADR-0009), and the bootstrap cannot reach this platform by hand without a stored credential; their trust was pointed at this repository and its two Environments on 2026-11-28
+    why: no change to what the pipeline may do is applied by the pipeline (ADR-0009), and the bootstrap cannot reach this platform by hand without a stored credential; their trust was pointed at the repository cocreiamo/infrastructure and its two Environments on 2026-11-28; on 2026-12-04, for the clean cut to the monorepo, it was widened by hand to also accept the subjects of cocreiamo/cocreiamo for the Environments plan, apply and apply-auto, and the subjects of the old repository are removed by hand once a run of the monorepo has applied
   - what: who receives the bounces and complaints of sent mail
     why: a person's address, confirmed from that person's mailbox
   - what: the root user and its passkey
@@ -149,6 +163,8 @@ healthchecks_io:
   - what: the project and its email integration
     why: no interface to write them
 
+  - what: the rule of the main branch of the two repositories the client sites are deployed from, which only the App that proposes updates may move (updates restricted, no deletion, no force push), and the repository variable SITES_SYNC_TO_MAIN of the private monorepo
+    why: set on 2026-12-04 after the dry run of the mirror found both trees identical (founder's «sì, continua, fai da solo»); the client repositories are not managed by this code, and the private monorepo has no pipeline of its own yet. The first sync to main pushed nothing.
 not_adopted:
   # Evaluated and left out on purpose, so that nobody proposes them again without a new reason.
   - what: a nightly copy of the encrypted state somewhere else

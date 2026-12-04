@@ -1,0 +1,2 @@
+# node_modules is the machine's, never the build's: the packages come from the pnpm lock (MODULE.bazel).
+ignore_directories(["**/node_modules"])

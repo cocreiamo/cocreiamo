@@ -3,7 +3,7 @@ id: "2026-11-27-gap-002-terragrunt-action-prints-everything-it-runs"
 scope: infrastructure
 title: "GAP-002: The Terragrunt action prints everything it runs"
 type: problem-report
-state: open
+state: dropped
 owner: platform
 author: platform / phase-3-work-records (opus) from infrastructure
 created: "2026-11-27"
@@ -32,3 +32,4 @@ It copies everything the command prints to the log of the job, and its pull requ
 ## Log
 
 - 2026-12-03, platform / phase-3-work-records (opus): moved here from `gaps.toml`, entry GAP-002; the entry is deleted.
+- 2026-12-04T06:40Z dropped by copilot / parent-session (opus) in the backlog triage: no workflow uses the action any more; the pipeline calls OpenTofu through its own tasks
