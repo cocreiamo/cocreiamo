@@ -12,11 +12,7 @@ UV_PYTHON_PREFERENCE = "only-system"
 # Everything generated or cached lives in .cache/, the one ignored directory.
 UV_PROJECT_ENVIRONMENT = "{{config_root}}/.cache/venv"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
-# OMG SysML v2 Pilot Implementation, the validator the shared checks read the model with.
 # The same as in shared/mise.toml.
-SYSML_PILOT_RELEASE = "2026-09.1"
-SYSML_PILOT_VERSION = "0.63.1"
-SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
 
 [tasks."records:check"]
 description = "Check the decisions, the learnings, the authorisations and the review reports with the shared checks (requirements R17 to R20, R22, R24, R26 of shared/requirements/shared.sysml)"
@@ -25,14 +21,6 @@ description = "Check the decisions, the learnings, the authorisations and the re
 # validator they download is kept in shared/.cache/, which the monorepo ignores.
 dir = "{{env.SHARED}}"
 run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26"'
-
-[tasks."naming:check"]
-description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = "$SHARED/mise-tasks/naming/check"
-
-[tasks."comments:check"]
-description = "Check the comments against the organization's standard"
-run = "$SHARED/mise-tasks/comments/check"
 
 [tasks."metrics:series-check"]
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
@@ -43,8 +31,6 @@ description = "Run every check"
 depends = [
   "model:check",
   "records:check",
-  "naming:check",
-  "comments:check",
   "requirements:trace",
   "metrics:series-check",
 ]

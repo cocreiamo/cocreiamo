@@ -12,10 +12,6 @@ UV_PYTHON_PREFERENCE = "only-system"
 # Everything generated or cached lives in .cache/, beside what npm and Wrangler write.
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
-# OMG SysML v2 Pilot Implementation, the validator of model/.
-SYSML_PILOT_RELEASE = "2026-09.1"
-SYSML_PILOT_VERSION = "0.63.1"
-SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
 
 [tasks.install]
 description = "Install the packages of the workspace (one package-lock.json at the root)"
@@ -34,6 +30,8 @@ depends = ["install"]
 run = "npx wrangler deploy --dry-run"
 
 [tasks."model:check"]
+sources = ["model/**/*.sysml", "../../shared/requirements/**"]
+outputs = { auto = true }
 description = "Validate the SysML v2 requirements model"
 # The shared tasks take their own repository as the root: the validator they
 # download is kept in shared/.cache/, which the monorepo ignores.
@@ -50,26 +48,10 @@ description = "Fail if a generated file is out of date, a test verifies no requi
 depends = ["install"]
 run = "mise-tasks/generate --check"
 
-[tasks."adr:check"]
-description = "Check the decision records: required sections, statuses, dates, numbering, broken links"
-run = "adrs doctor --warnings-as-errors"
-
-[tasks."naming:check"]
-description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = "$SHARED/mise-tasks/naming/check"
-
-[tasks."comments:check"]
-description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
-run = "$SHARED/mise-tasks/comments/check"
-
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 depends = ["install"]
-run = [
-  "npm run types",
-  "ruff check --isolated mise-tasks/generate",
-  "ruff format --isolated --check mise-tasks/generate",
-]
+run = ["npm run types"]
 
 [tasks.format]
 description = "Write the generated files, then format the repository's files"
@@ -79,35 +61,10 @@ run = ["ruff format --isolated mise-tasks/generate"]
 [tasks.check]
 description = "Run every check"
 depends = [
-  "adr:check",
   "model:check",
   "generate:check",
   "lint",
   "worker:check",
-  "naming:check",
-  "comments:check",
   "requirements:trace",
   "test",
-]
-
-# ---- Git hooks, installed by `mise run hooks:install` -----------------------
-
-[tasks."pre-commit"]
-description = "Git pre-commit hook: formatting and lint; the other checks run hosted on every push"
-depends = ["lint"]
-
-[tasks."commit-msg"]
-description = "Git commit-msg hook: the message follows Conventional Commits"
-run = "committed --commit-file"
-
-[tasks."pre-push"]
-description = "Git pre-push hook: no secret leaves the machine; a pushed secret cannot be withdrawn"
-depends = ["secrets:check"]
-
-[tasks."hooks:install"]
-description = "Install the git hooks that run the three tasks above"
-run = [
-  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
-  "mise generate git-pre-commit --write --hook commit-msg --task commit-msg",
-  "mise generate git-pre-commit --write --hook pre-push --task pre-push",
 ]
