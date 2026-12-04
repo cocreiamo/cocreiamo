@@ -9,7 +9,7 @@ priority: high
 scope: architecture
 satisfies: none
 satisfies-reason: "a decision request; each line names the record it unblocks"
-outcome: decision
+outcome: record
 links:
   [
     "work/2026-12-04-protect-the-main-branch-of-the-public-monorepo.md",
