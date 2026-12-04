@@ -1,7 +1,6 @@
 ---
 id: "2026-12-04-how-objects-in-queries-and-commands-show-their-context"
 scope: anima
-scope: anima
 title: "How objects in queries and commands show which context owns them"
 type: work-item
 state: open
