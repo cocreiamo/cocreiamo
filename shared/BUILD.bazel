@@ -5,7 +5,6 @@ load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
 pytest_suite(
     hermetic = [
-        "test_branches.py",
         "test_citations.py",
         "test_components_show.py",
         "test_dispatcher.py",
@@ -35,6 +34,7 @@ pytest_suite(
         "test_root_tasks.py": "runs mise and pnpm",
     },
     mise_only = {
+        "test_branches.py": "reads the model exported by bazelisk",
         "test_comments.py": "runs mise tasks, which run bazelisk",
         "test_files.py": "runs mise tasks that run bazelisk",
         "test_hooks.py": "runs the hooks with the machine shell and its temporary root",

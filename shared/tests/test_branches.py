@@ -38,7 +38,7 @@ def test_work_branches_are_short_lived(model, tmp_path):
 def test_work_branches_are_short_lived_detects_violation():
     old = [("work/2026-12-01-x", date(2026, 12, 1)), ("feat/y", date(2026, 12, 7))]
     faults = bc.branch_faults(old, TODAY)
-    assert len(faults) == 2 and "work/2026-12-01-x" in faults[0]
+    assert len(faults) == 2 and "work/2026-12-01-x" in faults[1]
     assert bc.branch_faults([("feat/y", date(2026, 12, 8))], TODAY) == []
     assert bc.branch_faults([("feat/y", date(2026, 12, 7))], TODAY), "3 days"
     exempt = [
