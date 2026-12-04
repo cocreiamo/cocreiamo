@@ -1,6 +1,6 @@
 ---
 name: responding-to-an-incident
-description: "Use when something in production, the pipeline or an agent job is broken, anomalous or exposed: record it, contain it, restore service, then write the postmortem in cocreiamo/architecture."
+description: "Use when something in production, the pipeline or an agent job is broken, anomalous or exposed: record it, contain it, restore service, then write the postmortem in architecture/."
 metadata:
   family: organization
   paths: "work/**, postmortems/**"
