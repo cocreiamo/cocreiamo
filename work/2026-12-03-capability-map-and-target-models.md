@@ -3,11 +3,12 @@ id: "2026-12-03-capability-map-and-target-models"
 scope: architecture
 title: "ISO 12207 gap: capability map and models of the target platform"
 type: work-item
-state: open
+state: done
 owner: founder
 author: author / architecture-profile-12207 (sonnet)
 priority: normal
 created: "2026-12-03"
+closed: "2026-12-04"
 satisfies: [conformanceByProfile]
 links:
   - "work/2026-12-03-compliance-profile-12207-2026.md"
@@ -31,3 +32,4 @@ Done when the map has its first rows and each row traces to a decision.
 ## Log
 
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
+- 2026-12-04, author / close-the-12207-profile (sonnet): done by its own condition. [`capabilities/README.md`](../architecture/capabilities/README.md) has its first nine rows, in the order that Rogita needs the capabilities, and every row names the decision that establishes it in a new column; the problem statements of [`strategy/gap-analysis.md`](../architecture/strategy/gap-analysis.md) already link each contradiction to the decision that closed it. Not done: the first view of the target platform as a SysML model. It would repeat the map in a second home; it is written when the first view that the map cannot give is needed, and clause 6.4.4 of the profile says so.

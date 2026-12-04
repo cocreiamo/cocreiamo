@@ -1,0 +1,17 @@
+package AClientsDataCanLeaveAtTheEnd {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement aClientsDataCanLeaveAtTheEnd {
+        doc /* At the end of the relationship with a client, the organization shall hand the client
+             * the whole of their data, the files, the database and the media of their site, in a
+             * form the client can use elsewhere, and record a checksum of what was handed over. */
+        @Source { kind = SourceKind::decision; decision = "2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps"; }
+        subject organization : Organization;
+    }
+
+    verification def validate_a_clients_data_can_leave_at_the_end {
+        subject organization : Organization;
+        objective { verify aClientsDataCanLeaveAtTheEnd; }
+    }
+}

@@ -82,7 +82,7 @@ flowchart LR
     repo_publish -->|"writes the released image"| host_registry
     repo_infrastructure -->|"hands a key over, to propose updates"| repo_cocreiamo
     repo_infrastructure -->|"proposes updates, to every repository it lists"| repo_sites
-    repo_infrastructure -->|"proposes updates"| repo_cocreiamo_private
+    repo_infrastructure -->|"proposes updates; hands a key over, to mirror the client sites"| repo_cocreiamo_private
     repo_infrastructure -->|"hands a key over"| repo_anima
     unit_status -->|"creates"| edge_status_store
     unit_status -->|"writes its token"| repo_status

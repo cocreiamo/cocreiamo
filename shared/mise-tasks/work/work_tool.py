@@ -46,6 +46,7 @@ OPTIONAL = (
     "every",
     "source",
     "scope",
+    "integration",
 )
 EXPORTED = ("id", "title", "closed", "origin", "labels")
 LISTS = ("links", "touches", "labels")
@@ -259,6 +260,18 @@ def record_faults(stem, text):
         )
     if state in ("open", "future") and assignee:
         faults.append(f"{stem}.md: a record that is {state} has no assignee")
+    if "integration" in fields:
+        if fields.get("type") != "problem-report":
+            faults.append(f"{stem}.md: integration belongs to a problem report")
+        if not re.match(rf"^{SLUG}/{SLUG}$", str(fields["integration"])):
+            faults.append(
+                f"{stem}.md: integration {fields['integration']!r} is not"
+                " <folder>/<interface>"
+            )
+        if not section(body, "Interface"):
+            faults.append(
+                f"{stem}.md: integration needs a non-empty section ## Interface"
+            )
     if "origin" not in fields:
         headings = [line for line in body.splitlines() if line.startswith("## ")]
         needed = ["## Description"]
