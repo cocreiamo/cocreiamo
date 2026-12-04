@@ -82,7 +82,11 @@ exit 1
     )
     # A run of the workflow on a push to main sets the event; the plan of main
     # then classifies through a mise task, which the throwaway tree does not have.
-    for name in ("GITHUB_OUTPUT", "GITHUB_EVENT_NAME", "GOOGLE_APPLICATION_CREDENTIALS"):
+    for name in (
+        "GITHUB_OUTPUT",
+        "GITHUB_EVENT_NAME",
+        "GOOGLE_APPLICATION_CREDENTIALS",
+    ):
         env.pop(name, None)
     return tree, env
 
