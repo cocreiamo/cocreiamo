@@ -18,3 +18,11 @@ py_binary(
     visibility = ["//visibility:public"],
     deps = [":sysml_pilot"],
 )
+
+py_binary(
+    name = "sysml_check_tool",
+    srcs = ["sysml_check.py"],
+    main = "sysml_check.py",
+    visibility = ["//visibility:public"],
+    deps = [":sysml_pilot"],
+)

@@ -21,8 +21,43 @@ from sysml_model import (
 
 
 def model_check(*files):
+    """The model of this folder as the Bazel test checks it, or the given files with the same tool."""
+    if not files:
+        return subprocess.run(
+            ["bazelisk", "test", "--noshow_progress", "//shared:model_check"],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    pilot = "external/+http_archive+sysml_pilot"
+    subprocess.run(
+        [
+            "bazelisk",
+            "build",
+            "--noshow_progress",
+            "//shared/bazel:sysml_check_tool",
+            "@sysml_pilot//:shell",
+        ],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    )
+    root = ROOT.parent
+    output_base = subprocess.run(
+        ["bazelisk", "info", "output_base"],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
     return subprocess.run(
-        [str(ROOT / "mise-tasks" / "model" / "check"), *files],
+        [
+            str(root / "bazel-bin" / "shared" / "bazel" / "sysml_check_tool"),
+            f"--shell={root / 'bazel-bin' / pilot / 'shell'}",
+            f"--library={output_base}/{pilot}/library.tar",
+            *files,
+        ],
         cwd=ROOT,
         check=False,
         capture_output=True,
