@@ -14,3 +14,7 @@ credentials plan
 mkdir -p "$out/log"
 python3 -I -B "$(dirname "$0")/edge_log.py" "$out/log/edge-audit.log"
 seal edge-audit
+# The durable copy, still encrypted: one object a day that cannot be replaced (the identity may only
+# add), in the bucket of bootstrap/audit-log.tf that keeps it 400 days in Europe.
+gcloud storage cp --no-clobber "$out/artifact/edge-audit.log.enc.json" \
+    "gs://cocreiamo-infrastructure-audit-archive/edge/$(date -u +%F).log.enc.json"

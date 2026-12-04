@@ -190,3 +190,40 @@ run "test_cloud_audit_log_is_kept_four_hundred_days_in_europe_detects_violation"
 
   expect_failures = [var.audit_log_location, var.audit_log_retention_days]
 }
+
+
+run "test_edge_audit_archive_is_kept_four_hundred_days_in_europe" {
+  command = plan
+
+  assert {
+    condition     = google_storage_bucket.audit_archive.location == "EU"
+    error_message = "The archive of the audit log must be in Europe."
+  }
+  assert {
+    condition     = tonumber(one(google_storage_bucket.audit_archive.retention_policy).retention_period) == 400 * 86400
+    error_message = "The archive of the audit log must keep an object 400 days."
+  }
+  assert {
+    condition     = google_storage_bucket.audit_archive.public_access_prevention == "enforced"
+    error_message = "The archive of the audit log must never be public."
+  }
+  assert {
+    condition     = google_storage_bucket_iam_binding.audit_archive_write.role == "roles/storage.objectCreator"
+    error_message = "The identity that reads the log may only add an object to the archive."
+  }
+  assert {
+    condition     = google_storage_bucket_iam_binding.audit_archive_write.members == toset([local.pipeline.plan])
+    error_message = "Only the identity that reads may write the archive."
+  }
+}
+
+run "test_edge_audit_archive_is_kept_four_hundred_days_in_europe_detects_violation" {
+  command = plan
+
+  variables {
+    audit_log_location       = "us"
+    audit_log_retention_days = 30
+  }
+
+  expect_failures = [var.audit_log_location, var.audit_log_retention_days]
+}

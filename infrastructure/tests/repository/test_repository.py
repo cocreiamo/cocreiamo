@@ -1001,6 +1001,18 @@ def test_edge_audit_log_is_read_daily_through_the_api():
     task = (ROOT / "mise-tasks/audit/fetch-edge-log").read_text()
     assert "credentials plan" in task
     assert "seal edge-audit" in task
+    archive = (ROOT / "bootstrap/audit-log.tf").read_text()
+    bucket = re.search(
+        r'resource "google_storage_bucket" "audit_archive" \{.*?name\s*=\s*"([^"]+)"',
+        archive,
+        re.DOTALL,
+    )
+    assert bucket and f"gs://{bucket.group(1)}/edge/" in task
+    assert "--no-clobber" in task and "objectCreator" in archive
+    assert (
+        "gcloud storage cp"
+        not in (ROOT.parent / ".github/workflows/audit-log.yml").read_text()
+    )
     entries = [{"action": {"type": "create"}, "actor": {"email": "x"}}] * 2 + [
         {"action": {"type": "delete"}}
     ]
@@ -1018,6 +1030,11 @@ def test_edge_audit_log_is_read_daily_through_the_api_detects_violation():
     with pytest.raises(TypeError):
         edge_log.entries_of({"success": True, "result": "not a list"})
     assert edge_log.summary([None, {"action": None}]) == {"unknown": 2}
+    task = (ROOT / "mise-tasks/audit/fetch-edge-log").read_text()
+    assert task.index("seal edge-audit") < task.index("gcloud storage cp")
+    assert 'edge-audit.log"' not in task.split("gcloud storage cp")[1], (
+        "only the encrypted file leaves"
+    )
 
 
 def test_edge_audit_log_is_read_daily_through_the_api_reads_every_page(

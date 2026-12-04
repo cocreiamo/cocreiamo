@@ -45,3 +45,54 @@ resource "google_logging_project_sink" "audit" {
   destination = "logging.googleapis.com/${google_logging_project_bucket_config.audit.id}"
   filter      = "logName:\"cloudaudit.googleapis.com\""
 }
+
+
+# A log bucket takes only log entries, not files, so the edge platform's audit log (read by the
+# workflow audit-log.yml, already encrypted) is kept in a storage bucket beside it, in the same
+# place for the same time. Objects cannot be removed or replaced before the retention ends.
+# The scanner asks for a key of ours on the bucket and for its access log in a second bucket: the
+# content is encrypted with a key of ours before it arrives, and every access is in the audit log
+# of the project.
+# trivy:ignore:GCP-0066
+# trivy:ignore:GCP-0077
+resource "google_storage_bucket" "audit_archive" {
+  project  = google_project.this.project_id
+  name     = "cocreiamo-infrastructure-audit-archive"
+  location = upper(var.audit_log_location)
+
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+
+  retention_policy {
+    retention_period = var.audit_log_retention_days * 86400
+  }
+
+  versioning {
+    enabled = true
+  }
+
+  lifecycle_rule {
+    condition {
+      age = var.audit_log_retention_days
+    }
+    action {
+      type = "Delete"
+    }
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+
+  depends_on = [google_project_service.this]
+}
+
+# The identity of a pull request and of the scheduled reads may add an object to this bucket and
+# nothing else: it cannot replace, read or delete one.
+resource "google_storage_bucket_iam_binding" "audit_archive_write" {
+  bucket  = google_storage_bucket.audit_archive.name
+  role    = "roles/storage.objectCreator"
+  members = [local.pipeline.plan]
+
+  depends_on = [google_service_account.pipeline]
+}
