@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/install-tools
+      - uses: ./.github/actions/install-tools # zizmor: ignore[self-repository] the action of this commit, which is the code under review
         with:
           folder: infrastructure
           mise-version: 2026.11.16
@@ -100,7 +100,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/install-tools
+      - uses: ./.github/actions/install-tools # zizmor: ignore[self-repository] the action of this commit, which is the code under review
         with:
           folder: infrastructure
           mise-version: 2026.11.16

@@ -40,7 +40,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/install-tools
+      - uses: ./.github/actions/install-tools # zizmor: ignore[self-repository] the action of this commit, which is the code under review
         with:
           folder: infrastructure
           mise-version: 2026.11.16
