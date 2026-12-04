@@ -57,8 +57,14 @@ SELF = "shared/tests/test_text_language.py"
 
 
 def declared():
+    """The exclusions, and every quotation pattern the spell check declares, its own
+    or a file type's: the spell check narrows a pattern to the files whose misspellings
+    it may hide, while a quotation of the founder is one in any file."""
     typos = tomllib.loads((REPOSITORY / "_typos.toml").read_text())
-    return typos["files"]["extend-exclude"], typos["default"]["extend-ignore-re"]
+    quotations = list(typos["default"]["extend-ignore-re"])
+    for kind in typos.get("type", {}).values():
+        quotations += kind.get("extend-ignore-re", [])
+    return typos["files"]["extend-exclude"], quotations
 
 
 def exempt(name, excluded):
