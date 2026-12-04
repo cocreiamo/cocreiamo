@@ -85,7 +85,7 @@ def test_an_adopted_text_keeps_its_authors_licence_detects_violation():
     good = '# Adapted from upstream.\n[[annotations]]\npath = "a"\nprecedence = "override"\nSPDX-FileCopyrightText = ["Upstream Authors", "2026 Cocreiamo"]\nSPDX-License-Identifier = "Apache-2.0"\n'
     assert adopted_faults("REUSE.toml", good, known) == []
     assert adopted_faults("REUSE.toml", good.replace('"Upstream Authors", ', ""), known)
-    assert adopted_faults("REUSE.toml", good.replace("Apache-2.0", "MPL-2.0"), known)
+    assert adopted_faults("REUSE.toml", good.replace("Apache-2.0", "EUPL-1.2"), known)
     own = good.replace("# Adapted from upstream.", "# Our pages.").replace(
         '"Upstream Authors", ', ""
     )

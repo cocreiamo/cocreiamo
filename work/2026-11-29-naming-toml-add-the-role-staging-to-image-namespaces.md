@@ -30,4 +30,5 @@ Requested by the product coordinator on 2026-11-29; the class is owned by the pr
 ### 2026-11-29, founder
 
 The founder chose the word on 2026-11-29: **candidates**, not staging, which names an environment. The namespace of the product's built images is `anima-candidates`; the repository that publishes and infrastructure's ADR 0013 follow.
+
 - 2026-12-04T08:15Z done by copilot / parent-session (opus): the class image-name of shared/standards/naming.toml takes the role candidates, the word the founder chose on 2026-11-29, with the rule that an image there is named by digest

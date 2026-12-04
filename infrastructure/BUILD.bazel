@@ -10,6 +10,7 @@ pytest_suite(
         "test_units.py",
     ],
     sandboxed_off = {
+        "test_adopted_texts.py": "reads the tracked files of the whole tree",
     },
     mise_only = {
         "test_budgets.py": "runs bazelisk",

@@ -82,7 +82,8 @@ def text_faults(files, excluded, quotations):
     return [
         f"{name}: {count} Italian words outside quotations; write it in English or quote the founder"
         for name, text in files
-        if not exempt(name, excluded)
+        if name != SELF
+        and not exempt(name, excluded)
         and (count := italian_words(text, quotations)) >= THRESHOLD
     ]
 
