@@ -1,0 +1,86 @@
+<release date="2024-08-19" version="2.53.1" title="PostgreSQL 17 Support">
+    <release-core-list>
+        <release-bug-list>
+            <release-item>
+                <github-issue id="2407"/>
+                <github-pull-request id="2416"/>
+
+                <release-item-contributor-list>
+                    <release-item-ideator id="will.m"/>
+                    <release-item-contributor id="david.steele"/>
+                    <release-item-reviewer id="stefan.fercot"/>
+                </release-item-contributor-list>
+
+                <p>Fix permissions when <cmd>restore</cmd> run as root user.</p>
+
+                <p>When <cmd>restore</cmd> was run as root, <file>pg_control</file> was owned by root. A restore as root also failed when the base path did not exist. This was introduced in <commit-link subject="Prevent invalid recovery when backup_label removed."/>.</p>
+            </release-item>
+
+            <release-item>
+                <github-issue id="2420"/>
+                <github-pull-request id="2422"/>
+
+                <release-item-contributor-list>
+                    <release-item-ideator id="anton.glushakov"/>
+                    <release-item-contributor id="david.steele"/>
+                    <release-item-reviewer id="david.christensen"/>
+                </release-item-contributor-list>
+
+                <p>Fix segfault on delayed connection errors.</p>
+
+                <p>A connection error that was delayed long enough to be reported on a later wait could cause a segfault. This was introduced in <commit-link subject="Improved support for dual stack connections."/>.</p>
+            </release-item>
+
+            <release-item>
+                <github-issue id="2418"/>
+                <github-pull-request id="2421"/>
+
+                <release-item-contributor-list>
+                    <release-item-ideator id="anton.kurochkin"/>
+                    <release-item-contributor id="reid.thompson"/>
+                    <release-item-reviewer id="david.steele"/>
+                </release-item-contributor-list>
+
+                <p>Skip local repository duplicate check for <proper>SFTP</proper>.</p>
+
+                <p>The check for local repositories that are configured more than once was also applied to <proper>SFTP</proper> repositories, which are never local.</p>
+            </release-item>
+        </release-bug-list>
+
+        <release-improvement-list>
+            <release-item>
+                <commit subject="PostgreSQL 17beta3 support."/>
+
+                <release-item-contributor-list>
+                    <release-item-contributor id="david.steele"/>
+                </release-item-contributor-list>
+
+                <p><proper>PostgreSQL</proper> 17 support.</p>
+
+                <p><postgres/> 17beta3 changed the control and WAL formats, which is unusual for a beta.</p>
+            </release-item>
+        </release-improvement-list>
+
+        <release-development-list>
+            <release-item>
+                <release-item-contributor-list>
+                    <release-item-contributor id="david.steele"/>
+                </release-item-contributor-list>
+
+                <p>Do not allow help for command roles other than main.</p>
+            </release-item>
+        </release-development-list>
+    </release-core-list>
+
+    <release-doc-list>
+        <release-development-list>
+            <release-item>
+                <release-item-contributor-list>
+                    <release-item-contributor id="aleksey.tsalolikhin"/>
+                </release-item-contributor-list>
+
+                <p>Fix typo in user guide.</p>
+            </release-item>
+        </release-development-list>
+    </release-doc-list>
+</release>

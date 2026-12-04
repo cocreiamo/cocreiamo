@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc title="{[project]}" subtitle="News" toc="n">
+    <description>News</description>
+
+    <!-- ======================================================================================================================= -->
+    <section id="release-2-60-1" date="2026-11-16">
+        <title><backrest/> 2.60.1 Released</title>
+
+        <p>The <backrest/> community is pleased to announce the release of <link url="{[backrest-url-base]}">{[project]}</link> 2.60.1, the latest version of the reliable, easy-to-use backup and restore solution that can seamlessly scale up to the largest databases and workloads.</p>
+
+        <p><backrest/> supports a robust set of features for managing your backup and recovery infrastructure, including: parallel backup/restore, full/differential/incremental backups, block incremental backup, multiple repositories, delta restore, parallel asynchronous archiving, malware/ransomware protection, per-file checksums, page checksums (when enabled) validated during backup, multiple compression types, encryption, partial/failed backup resume, backup from standby, tablespace and link support, S3/Azure/GCS/SFTP support, backup expiration, local/remote operation via SSH or TLS, flexible configuration, and more.</p>
+
+        <p><backrest/> can be installed from the <link url="https://yum.postgresql.org">{[postgres]} Yum Repository</link> or the <link url="https://apt.postgresql.org">{[postgres]} APT Repository</link> and packages are also available for many other distributions. Source code can be downloaded from <link page="release">releases</link>.</p>
+
+        <section id="feature">
+            <title>Bug Fixes</title>
+
+            <list>
+                <list-item>Fix annotate saving backup.info to the default repository (David Steele)</list-item>
+                <list-item>Fix possible block incremental restore failure on SFTP storage (David Steele)</list-item>
+                <list-item>Fix use of SFTP file handles after a reconnect (David Steele)</list-item>
+                <list-item>Fix excessive memory use by the memory context free list (Vasiliy Koshkin)</list-item>
+                <list-item>Do not lower a minimum TLS version set by the OpenSSL config (David Steele)</list-item>
+                <list-item>Fix reporting of OpenSSL errors (David Steele)</list-item>
+            </list>
+
+            <p>See the <link page="release" section="/2.60.1">2.60.1 Release Notes</link> for additional fixes and improvements.</p>
+        </section>
+
+        <section id="note">
+            <title>Important Notes</title>
+
+            <list>
+                <list-item><postgres/> 19rc2 is supported by v2.59.2 and later, including this release.</list-item>
+            </list>
+        </section>
+
+        <section id="link">
+            <title>Links</title>
+
+            <list>
+                <list-item><link url="{[backrest-url-base]}">Website</link></list-item>
+                <list-item><link page="user-guide-index">User Guides</link></list-item>
+                <list-item><link page="release">Release Notes</link></list-item>
+            </list>
+        </section>
+
+        <section id="Sponsorship">
+            <title>Sponsorship</title>
+
+            <p>This release was made possible by the generous sponsorship of <link url="https://aws.amazon.com">AWS</link>, <link url="https://supabase.com">Supabase</link>, <link url="https://pgedge.com">pgEdge</link>, <link url="https://tigerdata.com">Tiger Data</link>, <link url="https://percona.com">Percona</link>, <link url="https://eon.io">Eon</link>, <link url="https://xata.io">Xata</link>, <link url="https://dalibo.com">Dalibo</link>, and <link url="https://dataegret.com/">Data Egret</link>.</p>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="release-2-60-0" date="2026-10-18">
+        <title><backrest/> 2.60.0 Released</title>
+
+        <p>The <backrest/> community is pleased to announce the release of <link url="{[backrest-url-base]}">{[project]}</link> 2.60.0, the latest version of the reliable, easy-to-use backup and restore solution that can seamlessly scale up to the largest databases and workloads.</p>
+
+        <p><backrest/> supports a robust set of features for managing your backup and recovery infrastructure, including: parallel backup/restore, full/differential/incremental backups, block incremental backup, multiple repositories, delta restore, parallel asynchronous archiving, malware/ransomware protection, per-file checksums, page checksums (when enabled) validated during backup, multiple compression types, encryption, partial/failed backup resume, backup from standby, tablespace and link support, S3/Azure/GCS/SFTP support, backup expiration, local/remote operation via SSH or TLS, flexible configuration, and more.</p>
+
+        <p><backrest/> can be installed from the <link url="https://yum.postgresql.org">{[postgres]} Yum Repository</link> or the <link url="https://apt.postgresql.org">{[postgres]} APT Repository</link> and packages are also available for many other distributions. Source code can be downloaded from <link page="release">releases</link>.</p>
+
+        <section id="feature">
+            <title>Significant New Features and Improvements</title>
+
+            <list>
+                <list-item>Add checksum-page-error option to error on invalid page checksums (Andrew Pogrebnoi)</list-item>
+                <list-item>Support for GCS Workload Identity Federation (Adol Rodriguez)</list-item>
+                <list-item>Prefetch multi-file/range reads from object stores (David Steele)</list-item>
+                <list-item>Reduce keep-alive requests to remote processes (David Steele)</list-item>
+                <list-item>Retry Azure batch sub-requests missing from the response (David Steele)</list-item>
+                <list-item>Reduce the manifest checks made when reconstructing backup.info (David Steele)</list-item>
+                <list-item>Support building on illumos (Kalevi Kolttonen)</list-item>
+                <list-item>Support OpenSSL 4 (David Steele)</list-item>
+                <list-item>Modernize the website (David Steele, Jan Wieremjewicz)</list-item>
+            </list>
+
+            <p>See the <link page="release" section="/2.60.0">2.60.0 Release Notes</link> for additional features and improvements.</p>
+        </section>
+
+        <section id="note">
+            <title>Important Notes</title>
+
+            <list>
+                <list-item>The restore command will now error and stop if any restored file contains an invalid page checksum, which leaves the cluster incomplete and unable to start, so the restore must be rerun. The expire command will now refuse to expire if the oldest retained backup would contain checksum errors, which also prevents archive from being expired in that repository. Set checksum-page-error=n to warn instead of erroring.</list-item>
+                <list-item>Building from a git checkout requires PyYAML instead of libyaml. The distribution tarball includes the generated code and requires neither.</list-item>
+                <list-item><postgres/> 19rc1 is supported by v2.59.2 and later, including this release.</list-item>
+            </list>
+        </section>
+
+        <section id="link">
+            <title>Links</title>
+
+            <list>
+                <list-item><link url="{[backrest-url-base]}">Website</link></list-item>
+                <list-item><link page="user-guide-index">User Guides</link></list-item>
+                <list-item><link page="release">Release Notes</link></list-item>
+            </list>
+        </section>
+
+        <section id="Sponsorship">
+            <title>Sponsorship</title>
+
+            <p>This release was made possible by the generous sponsorship of <link url="https://aws.amazon.com">AWS</link>, <link url="https://supabase.com">Supabase</link>, <link url="https://pgedge.com">pgEdge</link>, <link url="https://tigerdata.com">Tiger Data</link>, <link url="https://percona.com">Percona</link>, <link url="https://eon.io">Eon</link>, <link url="https://xata.io">Xata</link>, <link url="https://dalibo.com">Dalibo</link>, and <link url="https://dataegret.com/">Data Egret</link>.</p>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="weak-encryption" date="2026-10-04">
+        <title>Weak Encryption Subkeys and Salts</title>
+
+        <p>Versions of <backrest/> prior to 2.59.3 did not check for an error when generating random data for encryption. If OpenSSL was unable to get random data from the operating system, then encryption subkeys and salts were generated from data already in memory and no error was reported. Repositories without encryption are not affected.</p>
+
+        <p>This error should be rare. Possible causes include a sandbox or seccomp policy that blocks the <code>getrandom()</code> system call and an invalid OpenSSL configuration.</p>
+
+        <p>The subkeys in <file>archive.info</file> and <file>backup.info</file> are the main concern. They are generated once by <cmd>stanza-create</cmd> and used for the life of the stanza, so upgrading does not replace a weak subkey. Weak backup subkeys and salts are removed as backups and WAL expire.</p>
+
+        <section id="impact">
+            <title>Impact</title>
+
+            <p>The WAL subkey is stored in <file>archive.info</file> and the manifest subkey is stored in <file>backup.info</file>. A weak subkey is easier to guess than a random subkey, and a guessed subkey decrypts the files encrypted with it without <setting>repo-cipher-pass</setting>. How much easier depends on what was in memory, which varies by platform and build. A weak subkey in <file>archive.info</file> exposes all WAL in the repository. A weak subkey in <file>backup.info</file> exposes every backup, since the manifests are encrypted with it and each manifest stores the subkey for the files in its backup. This includes WAL and backups added after upgrading.</p>
+
+            <p>The subkey for the files in a backup is generated for each full backup and also used by the differential and incremental backups based on it. A weak backup subkey exposes the files in those backups.</p>
+
+            <p>A weak salt does not expose a subkey. Files encrypted with the same subkey and salt use the same key and IV, so identical data in those files produces identical encrypted data. The salt is stored unencrypted at the start of each file, and a weak salt may contain up to eight bytes of data that was previously in memory.</p>
+        </section>
+
+        <section id="check-subkey">
+            <title>Check Subkeys</title>
+
+            <p>Run the following on a host that has access to the repository, with <code>STANZA</code> set to the stanza name. Add <setting>--repo</setting> to the <cmd>pgbackrest</cmd> commands to check a repository other than the first one.</p>
+
+            <code-block>
+STANZA=demo
+
+for file in archive/$STANZA/archive.info backup/$STANZA/backup.info; do
+    for key in $(pgbackrest --stanza=$STANZA repo-get $file | grep '^cipher-pass=' | grep -oE '[A-Za-z0-9+/]{64}'); do
+        echo "$(printf '%s' $key | base64 -d | od -An -v -tx1 | tr -s ' ' '\n' | grep -c '^00$') $file"
+    done
+done
+            </code-block>
+
+            <p>The first column is the number of zero bytes in the subkey. A random subkey has six or more zero bytes less than once in 25 million, while the weak subkeys found in testing had 13 or more. A subkey with six or more zero bytes should be considered weak.</p>
+        </section>
+
+        <section id="openssl-1-0">
+            <title>OpenSSL 1.0</title>
+
+            <p>Versions of <backrest/> prior to 2.53 could be built with OpenSSL 1.0, which generates random data from a state that was not seeded with random data when it is unable to get random data from the operating system. Weak subkeys generated this way cannot be detected with the check above.</p>
+        </section>
+
+        <section id="remediation">
+            <title>Remediation</title>
+
+            <list>
+                <list-item>Upgrade to <backrest/> 2.59.3 or later, which reports an error when random data cannot be generated.</list-item>
+                <list-item>If the subkey in <file>archive.info</file> or <file>backup.info</file> is weak, create the stanza in a new repository and keep the old repository only as long as its backups are needed.</list-item>
+                <list-item>Consider making a new full backup after upgrading, since differential and incremental backups use the subkey of their full backup.</list-item>
+                <list-item>Weak backup subkeys and salts are removed as backups and WAL from before the upgrade expire. Backups with a long retention period keep them until they expire.</list-item>
+            </list>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="release-2-59-3" date="2026-10-04">
+        <title><backrest/> 2.59.3 Released</title>
+
+        <p>The <backrest/> community is pleased to announce the release of <link url="{[backrest-url-base]}">{[project]}</link> 2.59.3, the latest version of the reliable, easy-to-use backup and restore solution that can seamlessly scale up to the largest databases and workloads.</p>
+
+        <p><backrest/> supports a robust set of features for managing your backup and recovery infrastructure, including: parallel backup/restore, full/differential/incremental backups, block incremental backup, multiple repositories, delta restore, parallel asynchronous archiving, malware/ransomware protection, per-file checksums, page checksums (when enabled) validated during backup, multiple compression types, encryption, partial/failed backup resume, backup from standby, tablespace and link support, S3/Azure/GCS/SFTP support, backup expiration, local/remote operation via SSH or TLS, flexible configuration, and more.</p>
+
+        <p><backrest/> can be installed from the <link url="https://yum.postgresql.org">{[postgres]} Yum Repository</link> or the <link url="https://apt.postgresql.org">{[postgres]} APT Repository</link> and packages are also available for many other distributions. Source code can be downloaded from <link page="release">releases</link>.</p>
+
+        <section id="feature">
+            <title>Bug Fixes</title>
+
+            <list>
+                <list-item>Fix possible weak encryption subkeys/salts (j0uinim)</list-item>
+                <list-item>Fix possible checksum error loading encrypted info and manifest files (j0uinim)</list-item>
+            </list>
+
+            <p>See the <link page="release" section="/2.59.3">2.59.3 Release Notes</link> for additional fixes and improvements.</p>
+        </section>
+
+        <section id="note">
+            <title>Important Notes</title>
+
+            <list>
+                <list-item>In prior versions it was possible for weak encryption subkeys and salts to be generated if there was an error accessing system random data. See <link url="{[backrest-url-base]}/news.html#weak-encryption">Weak Encryption Subkeys and Salts</link> for more information.</list-item>
+            </list>
+        </section>
+
+        <section id="link">
+            <title>Links</title>
+
+            <list>
+                <list-item><link url="{[backrest-url-base]}">Website</link></list-item>
+                <list-item><link page="user-guide-index">User Guides</link></list-item>
+                <list-item><link page="release">Release Notes</link></list-item>
+            </list>
+        </section>
+
+        <section id="Sponsorship">
+            <title>Sponsorship</title>
+
+            <p>This release was made possible by the generous sponsorship of <link url="https://aws.amazon.com">AWS</link>, <link url="https://supabase.com">Supabase</link>, <link url="https://pgedge.com">pgEdge</link>, <link url="https://tigerdata.com">Tiger Data</link>, <link url="https://percona.com">Percona</link>, <link url="https://eon.io">Eon</link>, <link url="https://xata.io">Xata</link>, <link url="https://dalibo.com">Dalibo</link>, and <link url="https://dataegret.com/">Data Egret</link>.</p>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="release-2-59-2" date="2026-09-27">
+        <title><backrest/> 2.59.2 Released</title>
+
+        <p>The <backrest/> community is pleased to announce the release of <link url="{[backrest-url-base]}">{[project]}</link> 2.59.2, the latest version of the reliable, easy-to-use backup and restore solution that can seamlessly scale up to the largest databases and workloads.</p>
+
+        <p><backrest/> supports a robust set of features for managing your backup and recovery infrastructure, including: parallel backup/restore, full/differential/incremental backups, block incremental backup, multiple repositories, delta restore, parallel asynchronous archiving, malware/ransomware protection, per-file checksums, page checksums (when enabled) validated during backup, multiple compression types, encryption, partial/failed backup resume, backup from standby, tablespace and link support, S3/Azure/GCS/SFTP support, backup expiration, local/remote operation via SSH or TLS, flexible configuration, and more.</p>
+
+        <p><backrest/> can be installed from the <link url="https://yum.postgresql.org">{[postgres]} Yum Repository</link> or the <link url="https://apt.postgresql.org">{[postgres]} APT Repository</link> and packages are also available for many other distributions. Source code can be downloaded from <link page="release">releases</link>.</p>
+
+        <section id="feature">
+            <title>New Features and Bug Fixes</title>
+
+            <list>
+                <list-item><postgres/> 19beta4 support (David Steele)</list-item>
+                <list-item>Fix empty block map when file is truncated to zero during backup (David Steele)</list-item>
+                <list-item>Disable read retry when filters are passed to the driver (David Steele)</list-item>
+                <list-item>Fix pagination of S3 version listing (David Steele)</list-item>
+                <list-item>Set the Azure version header for SAS authentication (David Steele)</list-item>
+                <list-item>Fix async archive-push stalling on a zero-size backup history file (Andrew Kroh)</list-item>
+                <list-item>Fix annotate command on a remote encrypted repository (Douglas J Hunley)</list-item>
+            </list>
+
+            <p>See the <link page="release" section="/2.59.2">2.59.2 Release Notes</link> for additional fixes and improvements.</p>
+        </section>
+
+        <section id="note">
+            <title>Important Notes</title>
+
+            <list>
+                <list-item><postgres/> 19beta4 changed the pg_control and WAL formats, so clusters and WAL from an earlier 19 beta are no longer supported. Clusters running an earlier beta should be recreated with 19beta4.</list-item>
+            </list>
+        </section>
+
+        <section id="link">
+            <title>Links</title>
+
+            <list>
+                <list-item><link url="{[backrest-url-base]}">Website</link></list-item>
+                <list-item><link page="user-guide-index">User Guides</link></list-item>
+                <list-item><link page="release">Release Notes</link></list-item>
+            </list>
+        </section>
+
+        <section id="Sponsorship">
+            <title>Sponsorship</title>
+
+            <p>This release was made possible by the generous sponsorship of <link url="https://aws.amazon.com">AWS</link>, <link url="https://supabase.com">Supabase</link>, <link url="https://pgedge.com">pgEdge</link>, <link url="https://tigerdata.com">Tiger Data</link>, <link url="https://percona.com">Percona</link>, <link url="https://eon.io">Eon</link>, <link url="https://xata.io">Xata</link>, <link url="https://dalibo.com">Dalibo</link>, and <link url="https://dataegret.com/">Data Egret</link>.</p>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="release-2-59-1" date="2026-08-17">
+        <title><backrest/> 2.59.1 Released</title>
+
+        <p>The <backrest/> community is pleased to announce the release of <link url="{[backrest-url-base]}">{[project]}</link> 2.59.1, the latest version of the reliable, easy-to-use backup and restore solution that can seamlessly scale up to the largest databases and workloads.</p>
+
+        <p><backrest/> supports a robust set of features for managing your backup and recovery infrastructure, including: parallel backup/restore, full/differential/incremental backups, block incremental backup, multiple repositories, delta restore, parallel asynchronous archiving, malware/ransomware protection, per-file checksums, page checksums (when enabled) validated during backup, multiple compression types, encryption, partial/failed backup resume, backup from standby, tablespace and link support, S3/Azure/GCS/SFTP support, backup expiration, local/remote operation via SSH or TLS, flexible configuration, and more.</p>
+
+        <p><backrest/> can be installed from the <link url="https://yum.postgresql.org">{[postgres]} Yum Repository</link> or the <link url="https://apt.postgresql.org">{[postgres]} APT Repository</link> and packages are also available for many other distributions. Source code can be downloaded from <link page="release">releases</link>.</p>
+
+        <section id="feature">
+            <title>New Features and Bug Fixes</title>
+
+            <list>
+                <list-item><postgres/> 19beta3 support (Lardi&amp;egrave;re S&amp;eacute;bastien)</list-item>
+                <list-item>Fix hang when the chunk buffer is smaller than the input buffer (David Steele)</list-item>
+                <list-item>Compare a new backup label only against its own full backup set (David Steele)</list-item>
+                <list-item>Fix source archives generated by GitHub missing files required to build (David Steele)</list-item>
+            </list>
+
+            <p>See the <link page="release" section="/2.59.1">2.59.1 Release Notes</link> for additional fixes and improvements.</p>
+        </section>
+
+        <section id="note">
+            <title>Important Notes</title>
+
+            <list>
+                <list-item><postgres/> 19beta3 changed the WAL format, so WAL archived from an earlier 19 beta is no longer readable. Clusters running an earlier beta should be recreated with 19beta3.</list-item>
+            </list>
+        </section>
+
+        <section id="link">
+            <title>Links</title>
+
+            <list>
+                <list-item><link url="{[backrest-url-base]}">Website</link></list-item>
+                <list-item><link page="user-guide-index">User Guides</link></list-item>
+                <list-item><link page="release">Release Notes</link></list-item>
+            </list>
+        </section>
+
+        <section id="Sponsorship">
+            <title>Sponsorship</title>
+
+            <p>This release was made possible by the generous sponsorship of <link url="https://aws.amazon.com">AWS</link>, <link url="https://supabase.com">Supabase</link>, <link url="https://pgedge.com">pgEdge</link>, <link url="https://tigerdata.com">Tiger Data</link>, <link url="https://percona.com">Percona</link>, <link url="https://eon.io">Eon</link>, <link url="https://xata.io">Xata</link>, <link url="https://dalibo.com">Dalibo</link>, and <link url="https://dataegret.com/">Data Egret</link>.</p>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="distribution-tarball" date="2026-07-20">
+        <title>New Distribution Tarball</title>
+
+        <p>Starting with <backrest/> 2.59.0, every release includes a distribution tarball that makes building from source simpler. Unlike a checkout of the git repository, the tarball ships the generated source and the rendered documentation pre-built, so <backrest/> builds and installs without the code generation or documentation tooling that a repository checkout requires.</p>
+
+        <p>The tarball contains the <backrest/> source with the pre-generated code, the command reference man page, the HTML documentation, and a smoke test to verify the build. It builds with meson and ninja using only the usual <backrest/> libraries.</p>
+
+        <p>The tarball is attached to each release as an asset named <file>pgbackrest-{version}.tar.gz</file>, along with a matching <file>.sha256sum</file> checksum. Download it from the <link url="{[github-url-base]}/releases">releases</link> page on GitHub, then see the <file>README.md</file> in the tarball for build and test instructions.</p>
+
+        <p>Packagers are encouraged to build from the distribution tarball to avoid the extra build tooling that generating code and documentation will require in future releases.</p>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="release-2-59-0" date="2026-07-20">
+        <title><backrest/> 2.59.0 Released</title>
+
+        <p>The <backrest/> community is pleased to announce the release of <link url="{[backrest-url-base]}">{[project]}</link> 2.59.0, the latest version of the reliable, easy-to-use backup and restore solution that can seamlessly scale up to the largest databases and workloads.</p>
+
+        <p><backrest/> supports a robust set of features for managing your backup and recovery infrastructure, including: parallel backup/restore, full/differential/incremental backups, block incremental backup, multiple repositories, delta restore, parallel asynchronous archiving, malware/ransomware protection, per-file checksums, page checksums (when enabled) validated during backup, multiple compression types, encryption, partial/failed backup resume, backup from standby, tablespace and link support, S3/Azure/GCS/SFTP support, backup expiration, local/remote operation via SSH or TLS, flexible configuration, and more.</p>
+
+        <p><backrest/> can be installed from the <link url="https://yum.postgresql.org">{[postgres]} Yum Repository</link> or the <link url="https://apt.postgresql.org">{[postgres]} APT Repository</link> and packages are also available for many other distributions. Source code can be downloaded from <link page="release">releases</link>.</p>
+
+        <section id="feature">
+            <title>Significant New Features and Improvements</title>
+
+            <list>
+                <list-item><postgres/> 19 support (David Steele)</list-item>
+                <list-item>Add archive-expire-before option to clean up WAL archive (Stefan Fercot)</list-item>
+                <list-item>Add support for S3 Outposts (Shiva Kumar Ambigi)</list-item>
+                <list-item>Add S3 process authentication (David Steele)</list-item>
+                <list-item>Add user/group caching for faster manifest build (Gunnar Lindholm)</list-item>
+                <list-item>Reconnect SFTP storage after the server drops an idle connection (David Steele)</list-item>
+                <list-item>Add per-repo backup progress to info command output (Will Morland)</list-item>
+                <list-item>Add batch delete for Azure storage (David Steele)</list-item>
+                <list-item>Add backup.info checks to verify command (Denis Garsh)</list-item>
+                <list-item>Allow the S3 STS endpoint to be configured (Simon Gratton)</list-item>
+                <list-item>Add systemd notify integration (Andrew Jackson)</list-item>
+                <list-item>Error when running as root unless allow-root is enabled (David Steele)</list-item>
+                <list-item>Exit async archive-push on first error (David Steele)</list-item>
+            </list>
+
+            <p>See the <link page="release" section="/2.59.0">2.59.0 Release Notes</link> for additional features and improvements.</p>
+        </section>
+
+        <section id="note">
+            <title>Important Notes</title>
+
+            <list>
+                <list-item>Only the restore command may be run as root by default. Use allow-root to run other commands as root (though this is not recommended).</list-item>
+                <list-item>A new distribution tarball with pregenerated documentation, man page, and code is attached to each release to simplify packaging. See <link url="{[backrest-url-base]}/news.html#distribution-tarball">New Distribution Tarball</link> for more information.</list-item>
+                <list-item>There is a new optional dependency on libsystemd.</list-item>
+            </list>
+        </section>
+
+        <section id="link">
+            <title>Links</title>
+
+            <list>
+                <list-item><link url="{[backrest-url-base]}">Website</link></list-item>
+                <list-item><link page="user-guide-index">User Guides</link></list-item>
+                <list-item><link page="release">Release Notes</link></list-item>
+            </list>
+        </section>
+
+        <section id="Sponsorship">
+            <title>Sponsorship</title>
+
+            <p>This release was made possible by the generous sponsorship of <link url="https://aws.amazon.com">AWS</link>, <link url="https://supabase.com">Supabase</link>, <link url="https://pgedge.com">pgEdge</link>, <link url="https://tigerdata.com">Tiger Data</link>, <link url="https://percona.com">Percona</link>, <link url="https://eon.io">Eon</link>, <link url="https://xata.io">Xata</link>, <link url="https://dalibo.com">Dalibo</link>, and <link url="https://dataegret.com/">Data Egret</link>.</p>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="will-continue" date="2026-05-18">
+        <title><backrest/> Will Continue!</title>
+
+        <p>I am pleased to announce that <backrest/> will continue! Over the last few weeks, a coalition of sponsors has come together to fund ongoing development. Their support means the project is no longer reliant on a single sponsor, giving <backrest/> the stability it needs for the long term.</p>
+
+        <p>I'd like to thank each of our sponsors:</p>
+
+        <p><link url="https://aws.amazon.com">Amazon Web Services</link> provides on-demand cloud computing resources to individuals, companies, and governments. Access computing power, storage, databases, machine learning, and over 200 services, paying only for what you use. Built to grow with you, investing in the communities we share.</p>
+
+        <p><link url="https://supabase.com">Supabase</link>, a complete backend platform built on PostgreSQL, enables developers to build and scale applications quickly without managing infrastructure. It includes a Postgres database, user authentication, real-time subscriptions, file storage, edge functions, and serverless functions, all backed by an active open-source community.</p>
+
+        <p><link url="https://pgedge.com">pgEdge</link> is an enterprise-class open source Postgres platform for AI, high availability and more, with Agentic AI native tooling and DBA workbench, monitoring and incident response, flexible deployment, and zero downtime maintenance. It scales from a single node to active-active multi-master within the cloud, on-premises, or air-gapped environments.</p>
+
+        <p><link url="https://tigerdata.com">Tiger Data</link>, the creators of TimescaleDB, develops the open-source time-series database built on PostgreSQL and operates Tiger Cloud, a managed platform for time-series, analytics, and AI workloads. Both self-managed and cloud options enable organizations to capture, store, and analyze time-series data at scale, from edge to centralized cloud deployments.</p>
+
+        <p><link url="https://percona.com">Percona</link> is an open source database software, support, and services company focused on helping organizations maintain full control over their data infrastructure. They help businesses run MySQL, PostgreSQL, MongoDB, Valkey, and Redis securely and efficiently through freely available open source software, 24/7 expert support, and hands-on database expertise.</p>
+
+        <p><link url="https://eon.io">Eon.io</link> is an intelligent cloud infrastructure for backup, recovery, and data management, helps teams store and access backups more efficiently, making data accessible for analytics and AI workflows. It offers fast, granular recovery and significantly lower storage costs for Postgres and data-intensive workloads across all clouds, including recovery from accidental data loss and AI agent regressions.</p>
+
+        <p>These organizations rely on <backrest/> to provide reliable disaster recovery for their products and customers. Their investment reflects the critical role that <backrest/> plays in the PostgreSQL ecosystem, and their collective support ensures the project's long-term sustainability.</p>
+
+        <p>I'm looking forward to getting back to work. There are features and optimizations in the pipeline that I'm excited to share in upcoming releases. Thank you to our sponsors for making this possible, and thank you to the community for your patience and support during this transition.</p>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="maintenance-update" date="2026-05-04">
+        <title>Maintenance Update</title>
+
+        <p>After I announced that I am no longer maintaining <backrest/> my inbox blew up. It took a while to sort through the messages &amp;mdash; many of them were well wishes and thank-yous for my work over the years.</p>
+
+        <p>But a pattern soon emerged. It is clear that many <backrest/> users, especially those with <backrest/> users of their own to support, would prefer the project to continue with me as the primary maintainer. I would like nothing more, but after months of fundraising I had just decided it wasn't going to happen.</p>
+
+        <p>Now the situation has changed, and it appears all but certain that I will be able to secure enough funding to continue the project. This time <backrest/> will be funded by a coalition of sponsors so that a single acquisition will no longer affect my ability to continue work on the project. We should also be able to bring on another maintainer to distribute the workload and provide continuity in the future.</p>
+
+        <p>I know this has been a shock and there is a lot of uncertainty. Please be patient &amp;mdash; the current version of <backrest/> works, and there are no critical outstanding bugs or security issues so there is no need to immediately fork the project.</p>
+
+        <p>I expect to make a more definitive announcement by the end of the week. Until then, please hold tight and know that we are actively working to revive <backrest/>.</p>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="no-longer-maintained" date="2026-04-27">
+        <title><backrest/> Is No Longer Being Maintained</title>
+
+        <p>TL;DR: <backrest/> is no longer being maintained. If you fork <backrest/>, please select a new name for your project.</p>
+
+        <p>After a lot of thought, I have decided to stop working on <backrest/>. I did not come to this decision lightly. <backrest/> has been my passion project for the last thirteen years, and I was fortunate to have corporate sponsorship for much of this time, but there were also many late nights and weekends as I worked to make <backrest/> the project it is today, aided by numerous contributors. Every open-source developer knows exactly what I mean and how much of your life gets devoted to a special project.</p>
+
+        <p>Since Crunchy Data was sold, I have been maintaining <backrest/> and looking for a position that would allow me to continue the work, but so far I have not been successful. Likewise, my efforts to secure sponsorship have also fallen far short of what I need to make the project viable.</p>
+
+        <p>Like everyone else, I need to make a living, and the range of <backrest/>-related roles is very limited. I can now consider a wider variety of opportunities, but those will not leave me time to work on <backrest/>, which requires a fair amount of time for maintenance, bug fixes, PR reviews, answering issues, etc. That does not even include time to write new features, which is what I really love to do. Rather than do the work poorly and/or sporadically, I think it makes more sense to have a hard stop.</p>
+
+        <p>I imagine at some point <backrest/> will be forked, but that will be a new project with new maintainers, and they will need to build trust the same way we did.</p>
+
+        <p>Again, many thanks to all the <backrest/> contributors over the years. It was a pleasure working with you!</p>
+    </section>
+</doc>
