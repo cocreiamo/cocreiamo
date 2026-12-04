@@ -1,0 +1,31 @@
+# The label of a pull request is each top-level folder it changes (the workflow labeler.yml).
+anima:
+  - changed-files:
+      - any-glob-to-any-file: "anima/**"
+architecture:
+  - changed-files:
+      - any-glob-to-any-file: "architecture/**"
+infrastructure:
+  - changed-files:
+      - any-glob-to-any-file: "infrastructure/**"
+releases:
+  - changed-files:
+      - any-glob-to-any-file: "releases/**"
+services:
+  - changed-files:
+      - any-glob-to-any-file: "services/**"
+shared:
+  - changed-files:
+      - any-glob-to-any-file: "shared/**"
+third_party:
+  - changed-files:
+      - any-glob-to-any-file: "third_party/**"
+work:
+  - changed-files:
+      - any-glob-to-any-file: "work/**"
+www:
+  - changed-files:
+      - any-glob-to-any-file: "www/**"
+workflows:
+  - changed-files:
+      - any-glob-to-any-file: ".github/**"

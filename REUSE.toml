@@ -10,6 +10,7 @@ path = [
   ".*",
   ".github/**",
   ".claude/**",
+  ".clusterfuzzlite/**",
   ".devcontainer/**",
   ".mise/**",
   "LICENSES/**",

@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+#MISE description="Print targets=<JSON list> of the public URLs the ZAP baseline scans: the audience of each Worker's wrangler.jsonc, and the URLs of the sites in ZAP_SITE_URLS"
+#
+# The Workers' hostnames come from their configuration, the sites' from the variable ZAP_SITE_URLS (URLs
+# separated by spaces, set by the platform), so that no hostname of a tenant is written in the repository.
+# A URL that is not https with a plain host and path is refused.
+set -euo pipefail
+
+urls=$(grep -h '^[[:space:]]*"AUDIENCE"' services/*/wrangler.jsonc 2> /dev/null |
+  sed -E 's/^[^:]*:[[:space:]]*"([^"]*)".*/\1/' || true)
+urls="$urls ${ZAP_SITE_URLS:-}"
+
+json=""
+for url in $(printf '%s\n' "$urls" | tr ' ' '\n' | sort -u); do
+  if ! [[ "$url" =~ ^https://[A-Za-z0-9.-]+(/[A-Za-z0-9._~/-]*)?$ ]]; then
+    echo "refused: not an https URL with a plain host and path: $url" >&2
+    exit 2
+  fi
+  json="${json:+$json,}\"$url\""
+done
+echo "targets=[$json]"

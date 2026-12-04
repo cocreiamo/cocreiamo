@@ -46,6 +46,7 @@ pytest_suite(
         "test_model.py": "runs bazelisk",
         "test_parallelism.py": "reads the model exported by bazelisk",
         "test_requirement_quality.py": "runs bazelisk",
+        "test_security_scans.py": "runs the configuration scanner of the machine",
         "test_standards.py": "runs bazelisk",
         "test_trace.py": "runs bazelisk",
     },
