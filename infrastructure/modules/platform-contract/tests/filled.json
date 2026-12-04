@@ -1,6 +1,6 @@
 {
-  "account_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
-  "registry_namespace_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-  "sending_account": "000000000000",
-  "folder": "000000000000"
+    "account_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "registry_namespace_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sending_account": "000000000000",
+    "folder": "000000000000"
 }
