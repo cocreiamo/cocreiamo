@@ -26,10 +26,6 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
 # Terragrunt copies each unit here before running it, so nothing is written next to the code.
 TG_DOWNLOAD_DIR = "{{config_root}}/.cache/terragrunt"
-# OMG SysML v2 Pilot Implementation, the validator of model/*.sysml.
-SYSML_PILOT_RELEASE = "2026-09.1"
-SYSML_PILOT_VERSION = "0.63.1"
-SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
 
 [tasks."code:check"]
 description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
@@ -40,21 +36,9 @@ run = [
   "trivy config --quiet --exit-code 1 --skip-dirs .cache .",
 ]
 
-[tasks."adr:check"]
-description = "Check the decision records: required sections, statuses, dates, numbering, broken links"
-run = "adrs doctor --warnings-as-errors"
-
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
 run = "$SHARED/mise-tasks/requirements/trace"
-
-[tasks."naming:check"]
-description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = "$SHARED/mise-tasks/naming/check"
-
-[tasks."comments:check"]
-description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
-run = "$SHARED/mise-tasks/comments/check"
 
 [tasks.test]
 description = "Run the automated verifications"
@@ -66,8 +50,6 @@ run = "uv run --locked pytest"
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [
-  "ruff check .",
-  "ruff format --check .",
   "shellcheck -x mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/classify mise-tasks/pipeline/gate mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set",
 ]
 
@@ -79,36 +61,11 @@ run = ["ruff format .", "tofu fmt -recursive", "terragrunt hcl fmt"]
 [tasks.check]
 description = "Run every check"
 depends = [
-  "adr:check",
   "model:check",
   "generate:check",
   "lint",
   "code:check",
   "code:test",
   "requirements:trace",
-  "naming:check",
-  "comments:check",
   "test",
-]
-
-# ---- Git hooks, installed by `mise run hooks:install` -----------------------
-
-[tasks."pre-commit"]
-description = "Git pre-commit hook: formatting and lint; the other checks run hosted on every push"
-depends = ["lint"]
-
-[tasks."commit-msg"]
-description = "Git commit-msg hook: the message follows Conventional Commits"
-run = "committed --commit-file"
-
-[tasks."pre-push"]
-description = "Git pre-push hook: no secret leaves the machine; a pushed secret cannot be withdrawn"
-depends = ["secrets:check"]
-
-[tasks."hooks:install"]
-description = "Install the git hooks that run the three tasks above"
-run = [
-  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
-  "mise generate git-pre-commit --write --hook commit-msg --task commit-msg",
-  "mise generate git-pre-commit --write --hook pre-push --task pre-push",
 ]

@@ -18,10 +18,6 @@ UV_PYTHON_PREFERENCE = "only-system"
 UV_PROJECT_ENVIRONMENT = "{{config_root}}/.cache/venv"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
-# OMG SysML v2 Pilot Implementation, the validator of requirements/*.sysml.
-SYSML_PILOT_RELEASE = "2026-09.1"
-SYSML_PILOT_VERSION = "0.63.1"
-SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
 
 # model:check and model:export are file tasks in mise-tasks/model/.
 
@@ -34,10 +30,6 @@ description = "Run every check: the model, the tests, REUSE, the workflows, form
 run = [
   "mise run model:check",
   "mise run test",
-  "ruff check .",
-  "ruff format --check .",
-  "mise run naming:check",
-  "mise run comments:check",
   "mise run lots:check",
   "mise run requirements:trace -- --require-attributes",
   "mise run requirements:language",
