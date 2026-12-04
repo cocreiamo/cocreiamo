@@ -48,3 +48,53 @@ run "test_R46_status_pages_without_a_repository_each" {
     error_message = "The deploy token is scoped to the account and holds the Worker, its database and its queue."
   }
 }
+
+run "the_database_and_the_queue_are_the_ones_the_worker_is_deployed_against" {
+  command = plan
+
+  assert {
+    condition     = cloudflare_d1_database.status.name == "status" && cloudflare_d1_database.status.read_replication.mode == "disabled"
+    error_message = "The database is said to have no replication, or every plan shows it changing."
+  }
+  assert {
+    condition     = cloudflare_queue.checks.queue_name == "status-checks"
+    error_message = "The Worker's queue has the name its configuration binds."
+  }
+}
+
+run "exactly_two_credentials_go_to_the_repository_of_the_worker" {
+  command = plan
+
+  assert {
+    condition     = toset(keys(github_actions_secret.worker)) == toset(["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"])
+    error_message = "The repository of the Worker holds the account and the deploy token, nothing else."
+  }
+}
+
+run "a_page_of_a_site_under_a_subdomain_is_served_in_the_zone_that_holds_it" {
+  command = plan
+
+  variables {
+    hostnames = {
+      plain-example-www = "example.org"
+      roadmap           = "roadmap.example.org"
+    }
+  }
+
+  assert {
+    condition     = cloudflare_workers_custom_domain.page["roadmap"].zone_id == "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb" && cloudflare_workers_custom_domain.page["roadmap"].hostname == "status.roadmap.example.org"
+    error_message = "A site under a subdomain is served in the zone of its parent name."
+  }
+}
+
+run "a_site_that_is_in_no_zone_of_the_dns_unit_is_refused" {
+  command = plan
+
+  variables {
+    hostnames = {
+      stranger = "elsewhere.test"
+    }
+  }
+
+  expect_failures = [var.zones]
+}
