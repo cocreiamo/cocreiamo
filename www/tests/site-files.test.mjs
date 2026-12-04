@@ -3,7 +3,6 @@
 // build, like the other tests of this folder.
 
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative } from "node:path";
@@ -152,8 +151,9 @@ test("the legal pages exist in both languages", () => {
 // ---- what the build writes -------------------------------------------------------------------------
 
 test("the stylesheet is built and not committed", () => {
-    const tracked = execFileSync("git", ["ls-files", "src/assets/css/site.css"], { encoding: "utf8" });
-    assert.equal(tracked.trim(), "");
+    // The test reads the ignore list, not the index of git: it runs in a copy of the folder that has no history.
+    const ignored = text(".gitignore").split("\n");
+    assert.ok(ignored.includes("src/assets/css/site.css"), "the .gitignore of the site lists the stylesheet");
 });
 
 test("the script bundle carries the version of the site", () => {

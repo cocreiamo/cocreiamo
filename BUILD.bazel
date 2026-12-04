@@ -1,3 +1,8 @@
+load("@npm//:defs.bzl", "npm_link_all_packages")
+
+# The virtual store of the packages of the pnpm lock, which the workspaces link their node_modules from.
+npm_link_all_packages(name = "node_modules")
+
 filegroup(
     name = "files",
     srcs = glob(
@@ -14,20 +19,6 @@ filegroup(
     visibility = ["//visibility:public"],
 )
 
-# What `npm ci` reads: the lock and the manifest of every workspace.
-filegroup(
-    name = "npm_lock",
-    srcs = [
-        "package.json",
-        "package-lock.json",
-        "//services/build-cache:package.json",
-        "//services/sites:package.json",
-        "//services/status:package.json",
-        "//www:package.json",
-    ],
-    visibility = ["//visibility:public"],
-)
-
 # What the checks of the workflows and of the tasks read from the root.
 filegroup(
     name = "workflows",
@@ -36,3 +27,4 @@ filegroup(
 )
 
 exports_files(["mise.toml"])
+exports_files(["package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml"])
