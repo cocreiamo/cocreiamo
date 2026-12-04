@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#MISE description="Write the directory of a new cell: the one terragrunt.hcl of the template (ADR-0023); its inputs are then written with sops"
+#USAGE arg "<codename>" help="The codename of the tenant, two words joined by a hyphen (ADR-0011)"
+#USAGE flag "--client" help="A client's cell: under cells/clients/"
+set -euo pipefail
+
+root="${MISE_PROJECT_ROOT:-$(cd "$(dirname "$0")/../.." && pwd)}"
+codename="${usage_codename:?}"
+if [[ ! "$codename" =~ ^[a-z]+-[a-z]+$ ]]; then
+    echo "a codename is two words of lower-case letters joined by a hyphen" >&2
+    exit 2
+fi
+directory="$root/cells/$codename"
+if [ "${usage_client:-false}" = true ]; then directory="$root/cells/clients/$codename"; fi
+if [ -e "$directory" ]; then
+    echo "the cell exists already" >&2
+    exit 2
+fi
+mkdir -p "$directory"
+cp "$root/cells/template.hcl" "$directory/terragrunt.hcl"
+echo "written: ${directory#"$root"/}/terragrunt.hcl"
+echo "next: write its inputs.enc.yaml with 'sops edit' (the shape is the variables of modules/cell)"
