@@ -1,0 +1,35 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "The repositories whose workflows may write the build cache (services/build-cache/writers.json)",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+            "repository",
+            "repository_id",
+            "repository_owner_id",
+            "workflow_refs",
+            "reusable_workflow_refs"
+        ],
+        "properties": {
+            "repository": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+            },
+            "repository_id": { "type": "string", "pattern": "^[0-9]+$" },
+            "repository_owner_id": { "type": "string", "pattern": "^[0-9]+$" },
+            "workflow_refs": {
+                "type": "array",
+                "items": {
+                    "type": "string",
+                    "pattern": "^[^/]+/[^/]+/\\.github/workflows/[^@]+@refs/heads/main$"
+                }
+            },
+            "reusable_workflow_refs": {
+                "type": "array",
+                "items": { "type": "string", "pattern": "@" }
+            }
+        }
+    }
+}

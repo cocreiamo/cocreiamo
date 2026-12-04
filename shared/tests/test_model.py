@@ -359,6 +359,10 @@ CHECKS = {
     "mise run flaky:check": ["flakyTestsAreRegisteredWithOwnerEvidenceAndExpiry"],
     "mise run metrics:series-check": ["metricsSeriesIsAppendOnly"],
     "mise run naming:check": ["R28", "R29", "R30"],
+    "mise run schemas:check": ["everyConfigurationFileThatIsNotCodeMatchesItsSchema"],
+    "mise run interfaces:check": [
+        "everyBoundaryBetweenComponentsIsDeclaredAndHasAContractTest"
+    ],
     "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
     "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
     "mise run adr:check": ["R22"],

@@ -47,6 +47,7 @@ LIVE_KINDS = (
     "gh:repos",
     "git:branches",
     "git:subjects",
+    "git:tags",
 )
 DECLARE = "declare its class in naming.toml or rename it"
 
@@ -344,6 +345,11 @@ def discover_live(root, source, organization):
         )
         names = [r.removeprefix("origin/") for r in refs]
         names = [n for n in names if n not in ("origin", "HEAD")]
+    elif source == "git:tags":
+        names = run(
+            ["git", "-C", str(root), "for-each-ref", "--format=%(refname:short)"]
+            + ["refs/tags"]
+        )
     elif source == "git:subjects":
         names = run(["git", "-C", str(root), "log", "--format=%s"])
     elif source == "gh:pr-titles":

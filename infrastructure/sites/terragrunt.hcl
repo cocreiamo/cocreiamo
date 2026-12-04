@@ -6,6 +6,16 @@ include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
+# This unit reads the zones, and the account, that the unit of the DNS
+# describes (from its inputs file): the edge is written, so the graph orders
+# the DNS first. `skip_outputs` keeps the values read as they are today; a
+# change to read them from the outputs of the DNS unit needs a real plan
+# (`architecture/runbooks/declaring-and-testing-boundaries.md`).
+dependency "dns" {
+  config_path  = "../dns"
+  skip_outputs = true
+}
+
 locals {
   # Which repository and bucket a key stands for is not public (ADR-0008).
   private = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml"))

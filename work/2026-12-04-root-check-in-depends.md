@@ -1,0 +1,25 @@
+---
+type: work-item
+state: open
+owner: platform
+assignee:
+author: platform / audit-parallelism (sonnet) from cocreiamo
+created: "2026-12-04"
+priority: normal
+scope: .
+satisfies: none
+satisfies-reason: "from the parallelism audit of 2026-12-04; the requirements it serves are proposed in the audit and not yet in the model"
+outcome: change
+links: ["architecture/strategy/parallelism-audit.md"]
+touches: ["mise.toml"]
+---
+
+# Run the checks of root:check together
+
+## Description
+
+Findings 5 and 10 of the audit. `root:check` runs twelve `mise run` lines in sequence (108 s serial, 40 s for the longest). Move them to `depends`, and give prettier a cache under `.cache/`. Done when `mise run root:check` takes the time of its longest check plus the Bazel queue, and a test shows that no check of a moment is listed after another.
+
+## Log
+
+- 2026-12-04T15:00Z opened by platform / audit-parallelism (sonnet)

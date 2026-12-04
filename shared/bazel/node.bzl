@@ -2,17 +2,18 @@
 
 load("@aspect_rules_js//js:defs.bzl", "js_test")
 
-def vitest_suite(vitest_test):
+def vitest_suite(vitest_test, data = []):
     """Declares the Vitest run of the workspace of this package.
 
     Args:
         vitest_test: the `vitest_test` macro of the workspace's `@npm//<workspace>:vitest/package_json.bzl`.
+        data: more files the tests read, of other packages.
     """
     vitest_test(
         name = "npm_test",
         args = ["run"],
         chdir = native.package_name(),
-        data = [":files", ":node_modules"],
+        data = data + [":files", ":node_modules"],
         size = "large",
     )
 

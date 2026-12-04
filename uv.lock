@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.15.*"
 
 [manifest]
@@ -145,6 +145,7 @@ source = { virtual = "shared" }
 dev = [
     { name = "pytest" },
     { name = "pytest-xdist" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -153,4 +154,5 @@ dev = [
 dev = [
     { name = "pytest" },
     { name = "pytest-xdist", specifier = ">=3.8.0" },
+    { name = "pyyaml", specifier = ">=6.0.4" },
 ]

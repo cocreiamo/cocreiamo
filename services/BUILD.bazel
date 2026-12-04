@@ -1,0 +1,11 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+
+# The helpers the tests of the Workers share (the binding tests of each Worker).
+js_library(
+    name = "bindings",
+    srcs = [
+        "bindings-config.mjs",
+        "bindings-test.js",
+    ],
+    visibility = ["//visibility:public"],
+)
