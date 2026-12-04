@@ -3,7 +3,8 @@ id: "2026-12-03-write-the-checks-of-the-reverse-extracted-requirements"
 scope: infrastructure
 title: "Checks still to write for the requirements extracted from what exists"
 type: change-request
-state: open
+state: done
+closed: "2026-12-04"
 owner: platform
 author: platform / macro-wave-2026-12-03 (opus)
 created: "2026-12-03"
@@ -24,3 +25,5 @@ Candidates not written because no source was found, or the source is a skill rul
 ## Log
 
 - 2026-12-03, platform / macro-wave-2026-12-03 (opus): created with the macro pull request.
+- 2026-12-04T09:00Z copilot / parent-session (opus): the check of anAdoptedTextKeepsItsAuthorsLicence is written (infrastructure/tests/repository/test_adopted_texts.py: an annotation declared adapted names an author outside the organization, every licence text is present) and its pending entry removed; the Environment assertions remain
+- 2026-12-04T09:20Z done by copilot / parent-session (opus): the run test_acting_credentials_live_where_only_the_default_branch_enters of source-control asserts every Environment that holds a credential which acts (updates, prepare-release, sync-forks, the agents') is entered only by a custom rule naming main; seen failing on a mutation of the rule of updates

@@ -400,7 +400,9 @@ def test_R6_every_check_is_a_requirement(model):
     # the generated files, the root files) are the two halves of the commit moment of the monorepo.
     commands = list(
         dict.fromkeys(
-            mise["tasks"]["check"]["run"] + root["tasks"]["root:check"]["run"]
+            [f"mise run {d}" for d in mise["tasks"]["check"].get("depends", [])]
+            + mise["tasks"]["check"]["run"]
+            + root["tasks"]["root:check"]["run"]
         )
     )
     assert commands, "the check task runs nothing"

@@ -26,3 +26,4 @@ To do, after the merge:
 
 - 2026-12-03, platform / macro-wave-2026-12-03 (opus): created with the macro pull request.
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Those repositories no longer exist; the remaining installation step is in bring-the-monorepo-into-service
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: those repositories are folders of the monorepo now

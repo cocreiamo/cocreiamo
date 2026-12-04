@@ -253,3 +253,52 @@ def test_workflows_checked_as_one_detects_violation():
         pins,
     )
     assert task_faults(mise, task, workflow, "[[tools.actionlint]]\n")
+
+
+def test_workflows_run_on_standard_hosted_runners():
+    passes("hostedRunner")
+
+
+def test_workflows_run_on_standard_hosted_runners_detects_violation():
+    for runner in ("ubuntu-latest-16-cores", "self-hosted", "${{ matrix.os }}"):
+        bad = GOOD.replace("runs-on: ubuntu-24.04", f"runs-on: {runner}")
+        assert faults_of("hostedRunner", "bad.yml", bad)
+    assert faults_of(
+        "hostedRunner", "bad.yml", GOOD.replace("    runs-on: ubuntu-24.04\n", "")
+    )
+
+
+REQUIRED = """name: Checks
+on:
+  pull_request:
+  merge_group:
+permissions: {}
+jobs:
+  required:
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: "true"
+"""
+
+
+def test_required_checks_run_in_the_merge_queue_and_are_never_skipped():
+    passes("mergeQueue")
+    assert faults_of("mergeQueue", "checks.yml", REQUIRED) == []
+    real = (WORKFLOWS / "ci.yml").read_text()
+    assert "\n  required:\n" in real, "the required check of the monorepo moved"
+
+
+def test_required_checks_run_in_the_merge_queue_and_are_never_skipped_detects_violation():
+    for bad in (
+        REQUIRED.replace("  merge_group:\n", ""),
+        REQUIRED.replace("  pull_request:\n", ""),
+        REQUIRED.replace("    if: always()\n", ""),
+        REQUIRED.replace("if: always()", "if: success()"),
+    ):
+        assert faults_of("mergeQueue", "checks.yml", bad)
+    real = (WORKFLOWS / "ci.yml").read_text()
+    assert faults_of("mergeQueue", "ci.yml", real.replace("  merge_group:\n", "", 1))

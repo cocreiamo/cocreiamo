@@ -30,11 +30,7 @@
 - [ISO 12207 gap: capability map and models of the target platform](2026-12-03-capability-map-and-target-models.md): owner founder, priority normal
 - [Check that a closed postmortem names its protection](2026-12-03-check-that-a-closed-postmortem-names-its-protection.md): owner platform, priority normal
 - [Check that a product repository holds no platform setting](2026-12-03-check-that-a-product-holds-no-platform-setting.md): owner platform, priority normal
-- [Check that every runs-on is a standard hosted runner](2026-12-03-check-that-every-runs-on-is-a-standard-hosted-runner.md): owner platform, priority normal
-- [Check that public text names no person](2026-12-03-check-that-public-text-names-no-person.md): owner platform, priority normal
 - [Check that public text names no real subtenant](2026-12-03-check-that-public-text-names-no-real-subtenant.md): owner platform, priority normal
-- [Check that repository text is English](2026-12-03-check-that-repository-text-is-english.md): owner platform, priority normal
-- [Check that required workflows run in the merge queue](2026-12-03-check-that-required-workflows-run-in-the-merge-queue.md): owner platform, priority normal
 - [Check that SECURITY.md states private reporting](2026-12-03-check-that-security-md-states-private-reporting.md): owner platform, priority normal
 - [Check the record of an exposed secret orders revoke first](2026-12-03-check-the-record-of-an-exposed-secret-orders-revoke-first.md): owner platform, priority normal
 - [Detect a denied action reached by another route](2026-12-03-detect-a-denied-action-reached-by-another-route.md): owner platform, priority normal
@@ -85,7 +81,6 @@
 ### Problem report
 
 - [GAP-001: The SysML v2 pilot implementation has no command-line validator](2026-11-27-gap-001-sysml-pilot-has-no-command-line-validator.md): owner platform
-- [GAP-002: The Terragrunt action prints everything it runs](2026-11-27-gap-002-terragrunt-action-prints-everything-it-runs.md): owner platform
 - [GAP-003: SysML2JSON fails on the spaces in the path of its own library](2026-11-27-gap-003-sysml2json-fails-on-spaces-in-its-library-path.md): owner platform
 - [GAP-004: SysML2JSON writes its output at the first dot of the path](2026-11-27-gap-004-sysml2json-writes-its-output-at-the-first-dot.md): owner platform
 - [GAP-005: The placeholder check of adrs matches the words describe how](2026-11-27-gap-005-adrs-placeholder-check-matches-describe-how.md): owner platform
@@ -100,7 +95,6 @@
 
 ### Change request
 
-- [naming.toml: add the role 'staging' to image namespaces](2026-11-29-naming-toml-add-the-role-staging-to-image-namespaces.md): owner platform
 - [Three facts about packages from the platform's publication gate, to enter the standards](2026-11-29-three-facts-about-packages-from-the-platforms-publication.md): owner platform
 - [Apps, secrets and a ruleset for the product's agents on the hosting platform](2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md): owner platform
 - [Require the verdict of the judge on the product's main branch, and allow auto-merge](2026-11-30-require-the-verdict-of-the-judge-on-the-products-main.md): owner platform
@@ -108,11 +102,11 @@
 - [Automatic approval of applies, 3 of 3: versioned, recoverable state](2026-12-03-approve-applies-by-the-pipeline-3-versioned-recoverable-state.md): owner platform
 - [Bring the monorepo repository into service: push its history, enforce its rule, reach it with the Apps](2026-12-03-bring-the-monorepo-repository-into-service.md): owner platform
 - [Bring back the review of the code owners when the AI author App opens the pull requests](2026-12-03-return-code-owner-review-for-the-ai-author-pull-requests.md): owner platform
-- [Checks still to write for the requirements extracted from what exists](2026-12-03-write-the-checks-of-the-reverse-extracted-requirements.md): owner platform
 
 ### Decision request
 
 - [Decision request: design continuity with the founder together](2026-12-03-design-continuity-with-the-founder-together.md): owner founder, priority high
+- [Decision request: the doubtful cases of the night backlog triage](2026-12-04-decision-request-the-doubtful-cases-of-the-night-backlog-triage.md): owner founder, priority high
 
 ### Incident
 
@@ -167,6 +161,10 @@
 - [naming.toml: drop the pending cloud-resource entry](2026-11-29-naming-toml-drop-the-pending-cloud-resource-entry.md): owner platform
 - [A standard and a reusable workflow for the repository of a site](2026-11-30-a-standard-and-a-reusable-workflow-for-the-repository-of-a.md): owner platform
 - [Add concurrency to the commit-moment workflows](2026-12-03-add-concurrency-to-the-commit-moment-workflows.md): owner platform, priority normal
+- [Check that every runs-on is a standard hosted runner](2026-12-03-check-that-every-runs-on-is-a-standard-hosted-runner.md): owner platform, priority normal
+- [Check that public text names no person](2026-12-03-check-that-public-text-names-no-person.md): owner platform, priority normal
+- [Check that repository text is English](2026-12-03-check-that-repository-text-is-english.md): owner platform, priority normal
+- [Check that required workflows run in the merge queue](2026-12-03-check-that-required-workflows-run-in-the-merge-queue.md): owner platform, priority normal
 - [Generate the measures of the way of working from the files](2026-12-03-generate-the-measures-of-the-way-of-working-from-the-files.md): owner platform, priority normal
 - [Migrate anima backlog and infrastructure gaps.toml to \`work/\`](2026-12-03-migrate-anima-backlog-and-infrastructure-gaps-toml.md): owner platform, priority normal
 - [Migrate the public repositories into one public monorepo, without anima](2026-12-03-migrate-to-the-public-monorepo.md): owner founder, priority normal
@@ -190,6 +188,7 @@
 
 - [Delete the branch of a merged pull request, on anima and as a default](2026-11-28-delete-the-branch-of-a-merged-pull-request-on-anima-and-as.md): owner platform
 - [Source control: five settings asked by the anima repository](2026-11-28-source-control-five-settings-asked-by-the-anima-repository.md): owner platform
+- [naming.toml: add the role 'staging' to image namespaces](2026-11-29-naming-toml-add-the-role-staging-to-image-namespaces.md): owner platform
 - [Publication to the product's container packages only from its default branch](2026-11-29-publication-to-the-products-container-packages-only-from.md): owner platform
 - [A build cache and a mirror of pinned downloads for the product](2026-11-30-a-build-cache-and-a-mirror-of-pinned-downloads-for-the.md): owner platform
 - [Confine the Apps of the product's AI agents to the branches agent/\*\*](2026-12-01-confine-the-apps-of-the-products-ai-agents-to-the-branches.md): owner platform
@@ -197,6 +196,7 @@
 - [Automatic approval of applies, 2 of 3: the reviewer verdict required before an apply](2026-12-03-approve-applies-by-the-pipeline-2-the-reviewer-verdict.md): owner platform
 - [Remove the state objects the moved tenant units left under their old paths (founder's approval)](2026-12-03-remove-the-unused-state-of-the-moved-tenant-units.md): owner platform
 - [Requirements: resolve the unknown sources and adopt the shared source library](2026-12-03-resolve-the-unknown-sources-and-adopt-the-source-library.md): owner platform
+- [Checks still to write for the requirements extracted from what exists](2026-12-03-write-the-checks-of-the-reverse-extracted-requirements.md): owner platform
 
 ### Decision request
 
@@ -220,6 +220,10 @@
 - [Build and test only what a change touches, with a remote cache](2026-12-03-build-and-test-only-what-a-change-touches.md): owner platform
 - [ISO 12207 gaps owned by other repositories (requests)](2026-12-03-gaps-handed-to-other-repositories.md): owner founder, priority normal
 - [Reproducible builds for the build cache: same input, same output, a shareable result](2026-12-03-reproducible-builds-for-the-build-cache.md): owner platform
+
+### Problem report
+
+- [GAP-002: The Terragrunt action prints everything it runs](2026-11-27-gap-002-terragrunt-action-prints-everything-it-runs.md): owner platform
 
 ### Change request
 

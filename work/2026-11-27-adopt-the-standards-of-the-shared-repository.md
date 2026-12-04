@@ -44,3 +44,4 @@ What this repository does not yet meet of the shared standards (cocreiamo/.githu
 Not planned: running several lots in parallel; this repository works one change at a time.
 
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Only open line is "call the shared workflows"; shared and infrastructure are one tree
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: shared and infrastructure are one tree; every folder runs the one check.yml

@@ -28,3 +28,4 @@ Backlog. Extend the `--affected` selection, which today narrows the units, to ev
 
 - 2026-12-03, platform / session (opus): created on the founder's «si». Backlog; nothing is built.
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Affected-target selection plus remote cache is Bazel steps 5-6
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: Bazel with target-determinator selects the affected targets (move-every-check-of-the-monorepo-into-bazel)

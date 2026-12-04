@@ -4,6 +4,7 @@ scope: architecture
 title: "Ticket fields, state machine and transition rights in the `work/` format; `Work:` trailer"
 type: work-item
 state: done
+closed: "2026-12-04"
 owner: platform
 author: coordinator
 priority: normal
@@ -29,3 +30,4 @@ Spike and adopter are fields of the work item (`outcome: record`; `target: <cons
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform); scope updated.
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): Fields, outcome/target, Work trailer exist
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: the fields, outcome, target and the Work trailer exist and work:check and work:trailers enforce them

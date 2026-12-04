@@ -34,3 +34,4 @@ Requested by the product's agent on 2026-11-30, with the founder's approval of t
 **To decide (founder)**: the form. A first reading by the platform, not verified: the build tool can use a storage bucket directly as its cache, with the federated identity the workflows already can get, which would need no server and no stored credential; to be checked against the tool's documentation before it is proposed.
 
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): Remote cache exists; mirror of pinned downloads now comes from Bazel fetch-by-checksum
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: the remote cache exists (services/build-cache, ADR-0015 of infrastructure) and Bazel fetches pinned downloads by checksum (decision 2026-12-04-the-whole-monorepo-builds-with-bazel-hermetically)

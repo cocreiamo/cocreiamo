@@ -37,20 +37,23 @@ run = "ruff format ."
 
 [tasks.check]
 description = "Run every check: the model, the tests, REUSE, the workflows, formatting, linting and spelling"
+# The checks run together (running-tests rule 5): the tests are the longest, the rest fit beside them.
+depends = [
+  "model:check",
+  "test",
+  "lots:check",
+  "requirements:language",
+  "flaky:check",
+  "metrics:series-check",
+]
 run = [
-  "mise run model:check",
-  "mise run test",
-  "mise run lots:check",
   "mise run requirements:trace -- --require-attributes",
-  "mise run requirements:language",
-  "mise run flaky:check",
-  "mise run metrics:series-check",
   "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote",
 ]
 
 [tasks.test]
-description = "Run the automated verifications of the requirements model"
-run = "uv run --locked pytest"
+description = "Run the tests that cannot run under Bazel; the others are Bazel targets (bazelisk test //shared:all, and the affected job of ci.yml)"
+run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && uv run --locked pytest $files'
 
 [tasks.setup]
 description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
