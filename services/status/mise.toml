@@ -43,10 +43,17 @@ description = "Check the backward trace of the requirements: a source for each, 
 run = '$SHARED/mise-tasks/requirements/trace --root {{config_root}} --model "$(mise-tasks/model/assemble)"'
 dir = "{{config_root}}"
 
+[tasks.generate]
+description = "Write every generated file (ADR index, list of pending tests)"
+depends = ["install"]
+run = 'python3 -I -B "$SHARED/mise-tasks/requirements/service_generate.py"'
+dir = "{{config_root}}"
+
 [tasks."generate:check"]
 description = "Fail if a generated file is out of date, a test verifies no requirement or a requirement has no verification; writes nothing"
 depends = ["install"]
-run = "mise-tasks/generate --check"
+run = 'python3 -I -B "$SHARED/mise-tasks/requirements/service_generate.py" --check'
+dir = "{{config_root}}"
 
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
@@ -54,9 +61,8 @@ depends = ["install"]
 run = ["npm run types"]
 
 [tasks.format]
-description = "Write the generated files, then format the repository's files"
-depends = ["generate"]
-run = ["ruff format --isolated mise-tasks/generate"]
+description = "Write the generated files; the root formats every file"
+run = "mise run generate"
 
 [tasks.check]
 description = "Run every check"

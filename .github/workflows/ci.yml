@@ -69,6 +69,26 @@ jobs:
       mise-version: 2026.11.16
       timeout-minutes: 20
 
+  links:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: .
+      task: links:check
+      mise-version: 2026.11.16
+      timeout-minutes: 10
+
+  vulnerabilities:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: .
+      task: vulnerabilities:scan
+      mise-version: 2026.11.16
+      timeout-minutes: 15
+
   architecture:
     needs: changes
     if: needs.changes.outputs.architecture == 'true'
@@ -193,6 +213,8 @@ jobs:
         changes,
         root,
         bazel,
+        links,
+        vulnerabilities,
         www-site,
         architecture,
         infrastructure,

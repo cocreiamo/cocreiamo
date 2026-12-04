@@ -1,0 +1,33 @@
+name: Weekly
+
+# The checks whose answer changes without a commit: links to the outside and newly disclosed
+# vulnerabilities (requirements linksInDocumentsResolve and
+# artefactsAndDependenciesAreScannedForKnownVulnerabilities).
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  links:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: .
+      task: links:check-external
+      mise-version: 2026.11.16
+      timeout-minutes: 20
+
+  vulnerabilities:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: .
+      task: vulnerabilities:scan
+      mise-version: 2026.11.16
+      timeout-minutes: 15

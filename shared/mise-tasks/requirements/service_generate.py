@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-# MISE description="Write every generated file (ADR index, list of pending tests)"
 """The generated files of the repository, and the traceability between the
 requirements model and the tests (shared/requirements/requirements-model.md).
 
@@ -7,7 +6,8 @@ The model is read through the JSON export of the validator, with the reader of
 the shared repository; the tests are those the test runner lists. Nothing here
 reads the text of the model or of a test.
 
-Usage: mise run generate            write the generated files
+Usage, in the folder of a service:
+       mise run generate            write the generated files
        mise run generate:check      write nothing; fail if one is out of date
 Either fails when a test verifies no requirement or a requirement has no verification.
 """
@@ -19,7 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+# The service whose files are generated: the task runs in its folder.
+ROOT = Path.cwd()
 # The shared reader and the export task it calls take the shared repository as their root.
 SHARED = Path(os.environ["SHARED"])
 os.environ["MISE_PROJECT_ROOT"] = str(SHARED)
