@@ -315,7 +315,7 @@ CHECKS = {
         "closedRecurringRecordGetsItsNextOccurrence",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
         "aChangeTouchesOnlyTheFoldersItLiesIn",
-        "sharedAndRootConfigurationTouchEveryFolder",
+        "aChangeThatCannotBeComparedTouchesEveryComponent",
         "taskNamesUseAStandardVerb",
         "workflowsCancelOnlySupersededCheckRuns",
         "taskRunnerVersionIsTheSameEverywhere",
