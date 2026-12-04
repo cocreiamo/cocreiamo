@@ -30,7 +30,6 @@
 - [ISO 12207 gap: capability map and models of the target platform](2026-12-03-capability-map-and-target-models.md): owner founder, priority normal
 - [Check that a closed postmortem names its protection](2026-12-03-check-that-a-closed-postmortem-names-its-protection.md): owner platform, priority normal
 - [Check that a product repository holds no platform setting](2026-12-03-check-that-a-product-holds-no-platform-setting.md): owner platform, priority normal
-- [Check that public text names no person](2026-12-03-check-that-public-text-names-no-person.md): owner platform, priority normal
 - [Check that public text names no real subtenant](2026-12-03-check-that-public-text-names-no-real-subtenant.md): owner platform, priority normal
 - [Check that repository text is English](2026-12-03-check-that-repository-text-is-english.md): owner platform, priority normal
 - [Check that SECURITY.md states private reporting](2026-12-03-check-that-security-md-states-private-reporting.md): owner platform, priority normal
@@ -165,6 +164,7 @@
 - [A standard and a reusable workflow for the repository of a site](2026-11-30-a-standard-and-a-reusable-workflow-for-the-repository-of-a.md): owner platform
 - [Add concurrency to the commit-moment workflows](2026-12-03-add-concurrency-to-the-commit-moment-workflows.md): owner platform, priority normal
 - [Check that every runs-on is a standard hosted runner](2026-12-03-check-that-every-runs-on-is-a-standard-hosted-runner.md): owner platform, priority normal
+- [Check that public text names no person](2026-12-03-check-that-public-text-names-no-person.md): owner platform, priority normal
 - [Check that required workflows run in the merge queue](2026-12-03-check-that-required-workflows-run-in-the-merge-queue.md): owner platform, priority normal
 - [Generate the measures of the way of working from the files](2026-12-03-generate-the-measures-of-the-way-of-working-from-the-files.md): owner platform, priority normal
 - [Migrate anima backlog and infrastructure gaps.toml to \`work/\`](2026-12-03-migrate-anima-backlog-and-infrastructure-gaps-toml.md): owner platform, priority normal

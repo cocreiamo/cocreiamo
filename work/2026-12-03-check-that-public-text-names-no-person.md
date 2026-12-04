@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-04"
 owner: platform
 assignee:
 author: platform / close-out (sonnet) from .github
@@ -25,3 +26,4 @@ Requirement: `requirements/public-text-names-no-person.sysml`, written on 2026-1
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / close-out (sonnet)
+- 2026-12-04T07:50Z done by copilot / parent-session (opus): requirement everyAddressInTheTextIsARoleOrAnExample and its check (addresses must be declared role addresses of the organization or on reserved example domains; code owners must be teams); a person's name in prose stays with the review under publicTextNamesNoPerson, still pending. The check found a personal address in the security.txt of the public site, replaced with the role address info
