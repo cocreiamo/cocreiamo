@@ -57,6 +57,7 @@
 - [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
 - [Ticket fields, state machine and transition rights in the \`work/\` format; \`Work:\` trailer](2026-12-03-ticket-fields-state-machine-and-transition-rights.md): owner platform, priority normal
+- [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
 - [ISO 12207 gap: analysis records, validation criteria and activation records](2026-12-03-analysis-assumptions-validation-criteria-and-activation.md): owner founder, priority low
 - [anima applies the decisions on the contradictions after the freeze](2026-12-03-anima-applies-the-decisions-on-the-contradictions-after-the-freeze.md): owner platform, priority low
 - [Compliance profile of ISO/IEC/IEEE 12207:2026](2026-12-03-compliance-profile-12207-2026.md): owner founder, priority low

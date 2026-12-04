@@ -24,6 +24,7 @@ jobs:
     permissions:
       contents: read
     outputs:
+      anima: ${{ steps.diff.outputs.anima }}
       architecture: ${{ steps.diff.outputs.architecture }}
       infrastructure: ${{ steps.diff.outputs.infrastructure }}
       shared: ${{ steps.diff.outputs.shared }}
@@ -53,6 +54,19 @@ jobs:
       folder: .
       task: root:check
       mise-version: 2026.11.16
+      timeout-minutes: 10
+
+  anima:
+    needs: changes
+    if: needs.changes.outputs.anima == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: anima
+      mise-version: 2026.11.16
+      cache-path: shared/.cache/sysml-pilot
+      cache-key-variable: SYSML_PILOT_VERSION
       timeout-minutes: 10
 
   architecture:
@@ -179,6 +193,7 @@ jobs:
         changes,
         root,
         www-site,
+        anima,
         architecture,
         infrastructure,
         shared,
