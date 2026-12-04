@@ -1,11 +1,11 @@
-# The redirects of a zone, adopted as found: which requests are sent
+# The redirects of a zone: which requests are sent
 # elsewhere, and where. What matches and where it goes name the tenant's
 # hosts, so both are in the encrypted inputs.
 
 resource "cloudflare_ruleset" "redirects" {
   for_each = var.redirects
 
-  zone_id = var.zones[each.key]
+  zone_id = cloudflare_zone.this[each.key].id
   name    = each.value.name
   kind    = "zone"
   phase   = "http_request_dynamic_redirect"

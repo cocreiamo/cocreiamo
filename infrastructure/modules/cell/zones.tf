@@ -1,12 +1,12 @@
-# The zones and their records, adopted as found. What a zone is called
-# and what its records hold is in the encrypted inputs; here is only what
-# every zone and every record share.
+# The zones and their records. What a zone is called and what its records
+# hold is in the encrypted inputs; here is only what every zone and every
+# record share.
 
 resource "cloudflare_zone" "this" {
   for_each = var.zones
 
   account = {
-    id = var.account_id
+    id = module.contract.account_id
   }
   name = each.value.name
   type = "full"

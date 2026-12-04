@@ -1,12 +1,18 @@
 # The project of a tenant: everything the tenant has on the cloud platform
 # lives in it, so that leaving the tenant is closing one project.
 
+locals {
+  project = var.project == null ? {} : { this = var.project }
+}
+
 resource "google_project" "this" {
-  project_id      = var.project_id
-  name            = var.project_name
-  folder_id       = var.folder
-  billing_account = var.billing_account
-  labels          = var.labels
+  for_each = local.project
+
+  project_id      = each.value.project_id
+  name            = each.value.project_name
+  folder_id       = module.contract.folder
+  billing_account = each.value.billing_account
+  labels          = each.value.labels
 
   # No network that nobody asked for.
   auto_create_network = false
@@ -24,7 +30,9 @@ resource "google_project" "this" {
 
 # Who did what in the tenant's project, reads included, is logged.
 resource "google_project_iam_audit_config" "all" {
-  project = google_project.this.project_id
+  for_each = local.project
+
+  project = google_project.this[each.key].project_id
   service = "allServices"
 
   audit_log_config {
