@@ -34,7 +34,7 @@ jobs:
       - id: diff
         env:
           BASE: ${{ github.event.before }}
-        run: mise run components:show "$BASE" >> "$GITHUB_OUTPUT"
+        run: mise run //shared:components:show "$BASE" >> "$GITHUB_OUTPUT"
 
   promote:
     needs: changes

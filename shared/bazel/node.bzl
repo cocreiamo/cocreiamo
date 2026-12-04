@@ -13,7 +13,7 @@ def node_suite(workspace, build = False):
         name = "npm_test",
         srcs = ["//shared/bazel:node_test.sh"],
         args = ["$(NODE_PATH)", workspace] + (["build"] if build else []),
-        data = [":files", "//:npm_lock", "@rules_nodejs//nodejs:current_node_toolchain"],
+        data = [":component", "//:npm_lock", "@rules_nodejs//nodejs:current_node_toolchain"],
         toolchains = ["@rules_nodejs//nodejs:current_node_toolchain"],
         # The install downloads the packages of package-lock.json; the aspect_rules_js translation of the lock replaces this.
         tags = ["requires-network"],

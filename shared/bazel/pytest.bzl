@@ -26,7 +26,7 @@ def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, directory = 
             main = "//shared/bazel:pytest_main.py",
             args = ["$(rootpath %s/%s)" % (directory, test)],
             tags = tags,
-            data = native.glob(["**"], exclude = ["BUILD.bazel"]) + data,
+            data = [":component"] + data,
             deps = [requirement("pytest"), requirement("pyyaml")],
             imports = [directory],
             size = "small",

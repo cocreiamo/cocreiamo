@@ -13,7 +13,7 @@ def tofu_suite(units):
             name = "tofu_" + unit.replace("/", "_"),
             srcs = ["//shared/bazel:tofu_test.sh"],
             args = ["$(rootpath //shared/bazel:tofu)", native.package_name() + "/" + unit],
-            data = ["//shared/bazel:tofu", ":files"],
+            data = ["//shared/bazel:tofu", ":component"],
             # `tofu init` downloads the providers the unit declares; a mirror in Bazel is a later step.
             tags = ["requires-network"],
             size = "large",
