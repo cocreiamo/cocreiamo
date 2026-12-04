@@ -26,3 +26,4 @@ After the first apply run from the monorepo succeeds, drop the id of the old inf
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus)
+- 2026-12-05 parent-session (opus) via subagent: the old repository is deleted; its id is removed from `github_repository_ids` in `infrastructure/bootstrap/variables.tf` with a test (`federation_trusts_only_the_monorepo`). It takes effect at the founder's next apply of the bootstrap.

@@ -45,13 +45,9 @@ locals {
 
   # Numeric ids of the repositories whose jobs the federation accepts, and of
   # their owner: a federation bound to them survives a rename and cannot be
-  # taken over by a new owner of the name. During the switch both are
-  # trusted: the monorepo and the repository this folder came from, which is
-  # frozen. The old id is removed in a later change, once a run of the
-  # monorepo has applied.
+  # taken over by a new owner of the name. Only the monorepo is trusted.
   github_repository_ids = [
     "1482754803", # cocreiamo/cocreiamo
-    "1474580731", # cocreiamo/infrastructure, frozen: remove after the first apply from the monorepo
   ]
   github_owner_id = "220197847"
   # The maintainer's account, the only one that approves a run that applies.
@@ -106,4 +102,9 @@ variable "pipeline_token_other_policies" {
     permission_groups = list(object({ id = string }))
   })))
   default = { plan = [], apply = [] }
+}
+
+variable "pipeline_token_held" {
+  description = "Each permission each token of the pipeline holds today, with the resources it applies to, as the task tokens:generate-inputs read it from the platform: `<resources as compact JSON>#<permission id>`. An update replaces the whole token, so the plan stops when one of them is neither declared nor in pipeline_token_other_policies."
+  type        = map(list(string))
 }
