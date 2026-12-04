@@ -9,7 +9,8 @@ scope: "cocreiamo-private, pull request 1"
 alternatives:
   - "Sign the 272 commits with the founder's key: not chosen, the signature would state that the founder verified commits the founder did not write."
   - "Squash the import into one signed commit: not chosen, the history of the sites would be lost in the private monorepo."
-applied_in: []
+applied_in:
+  - "this record"
 recorded_by: copilot
 ---
 
