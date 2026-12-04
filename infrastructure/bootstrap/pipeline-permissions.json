@@ -1,0 +1,17 @@
+{
+    "plan": [
+        "Account API Tokens Read",
+        "Workers Scripts Read",
+        "D1 Read",
+        "Queues Read",
+        "Workers KV Storage Read",
+        "Account Settings Read"
+    ],
+    "apply": [
+        "Workers R2 Storage Write",
+        "Workers Scripts Write",
+        "D1 Write",
+        "Queues Write",
+        "Workers KV Storage Write"
+    ]
+}

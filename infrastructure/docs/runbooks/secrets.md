@@ -49,12 +49,15 @@ Three tokens, each for one thing (requirement R42):
 | The one that changes tokens | Gives the two above their permissions, and creates the tokens the code declares | Touches any other resource |
 
 A permission one of the first two lacks is not added in the console: add
-its name to `pipeline_permissions` in `bootstrap/cloudflare-tokens.tf` (the
-resource `cloudflare_account_token.pipeline`) and merge it. The founder
+its name to `bootstrap/pipeline-permissions.json` (read by the resource
+`cloudflare_account_token.pipeline` of `bootstrap/cloudflare-tokens.tf`) and
+merge it. The founder
 applies the bootstrap by hand with the token that changes tokens; the plan
 of that run is read first, because an update replaces the whole token and
 what the code does not name is removed from it. A permission of a zone or of
-a bucket goes to `pipeline_token_other_policies`, with its resources.
+a bucket goes to `pipeline_token_other_policies`, with its resources; the
+task `tokens:generate-inputs` writes what the tokens hold today there, and the
+plan stops when an update would strip any of it.
 
 ## Read a file the maintainer may read
 
