@@ -291,6 +291,7 @@ CHECKS = {
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
         "aChangeTouchesOnlyTheFoldersItLiesIn",
         "sharedAndRootConfigurationTouchEveryFolder",
+        "taskNamesUseAStandardVerb",
     ],
     "mise run work:check": ["workRecordsWellFormed", "workDueAndEveryAreValid"],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
@@ -327,8 +328,7 @@ CHECKS = {
     "prettier --check .": ["R10"],
     "taplo fmt --check": ["R11"],
     "typos": ["R12"],
-    "ruff check .": ["R13"],
-    "ruff format --check .": ["R13"],
+    "mise run lint": ["R13"],
     f"shellcheck {SCRIPTS}": ["R13"],
 }
 

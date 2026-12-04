@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARED = Path(os.environ.get("SHARED") or ROOT.parent / "shared")
 sys.path.insert(0, str(SHARED / "mise-tasks" / "requirements"))
 
-import sysml_reader as reader  # noqa: E402
-import trace_tool  # noqa: E402
+import sysml_reader as reader
+import trace_tool
 
 APPLICABILITIES = ("applies", "notApplicable")
 
@@ -40,9 +40,16 @@ def marks(model, metadata):
     """{requirement identifier: fields} of every requirement marked with `@<metadata>`."""
     found = {}
     for usage in model.values():
-        if usage["@type"] == "MetadataUsage" and reader._type_name(model, usage) == metadata:
+        if (
+            usage["@type"] == "MetadataUsage"
+            and reader._type_name(model, usage) == metadata
+        ):
             owner = model.get(usage["owner"]["@id"])
-            if owner and owner["@type"] == "RequirementUsage" and reader.identifier(owner):
+            if (
+                owner
+                and owner["@type"] == "RequirementUsage"
+                and reader.identifier(owner)
+            ):
                 found[reader.identifier(owner)] = {
                     feature.get("declaredName"): value
                     for feature, value in _features(model, usage)
@@ -53,7 +60,9 @@ def marks(model, metadata):
 def _features(model, usage):
     for feature in reader.children(model, usage, "FeatureMembership"):
         redefinition = next(reader.relationships(model, feature, "Redefinition"), None)
-        redefined = model.get(redefinition["redefinedFeature"]["@id"]) if redefinition else None
+        redefined = (
+            model.get(redefinition["redefinedFeature"]["@id"]) if redefinition else None
+        )
         if redefined is not None:
             yield redefined, reader._feature_value(model, feature)
 
@@ -67,9 +76,13 @@ def source_faults(names, sources, applicabilities, verified_names, decision_ids)
             kind = source.get("kind")
             if kind == "decision" and source.get("decision") != trace_tool.UNKNOWN:
                 if source.get("decision") not in decision_ids:
-                    faults.append(f"{name}: no file decisions/{source.get('decision')}.md")
+                    faults.append(
+                        f"{name}: no file decisions/{source.get('decision')}.md"
+                    )
             elif kind == "stakeholder" and source.get("stakeholder") not in names:
-                faults.append(f"{name}: no stakeholder requirement {source.get('stakeholder')!r}")
+                faults.append(
+                    f"{name}: no stakeholder requirement {source.get('stakeholder')!r}"
+                )
             elif kind == "clause":
                 applicability = applicabilities.get(name, {})
                 if applicability.get("applicability") not in APPLICABILITIES:
@@ -92,7 +105,9 @@ def model_faults():
         marks(model, "Applicability"),
         verified,
         decision_ids,
-    ) + trace_tool.verification_faults(reader.verifications(model), reader.requirement_names(model))
+    ) + trace_tool.verification_faults(
+        reader.verifications(model), reader.requirement_names(model)
+    )
 
 
 def matrix_text(sources, applicabilities, examples):
@@ -105,7 +120,12 @@ def matrix_text(sources, applicabilities, examples):
                 rows.setdefault(source.get("standard"), []).append((name, source))
     lines = []
     for standard in sorted(rows):
-        lines += [f"## {standard}", "", "| Clause | Applies? | Requirement | Example |", "| --- | --- | --- | --- |"]
+        lines += [
+            f"## {standard}",
+            "",
+            "| Clause | Applies? | Requirement | Example |",
+            "| --- | --- | --- | --- |",
+        ]
         for name, source in sorted(rows[standard], key=lambda r: r[1].get("clause")):
             applies = applicabilities.get(name, {}).get("applicability")
             example = "yes" if name in examples else ""
@@ -120,7 +140,13 @@ def main():
         return 0
     if sys.argv[1:] == ["matrix"]:
         model = reader.export_model(combined_model(), SHARED)
-        print(matrix_text(reader.sources(model), marks(model, "Applicability"), marks(model, "Example")))
+        print(
+            matrix_text(
+                reader.sources(model),
+                marks(model, "Applicability"),
+                marks(model, "Example"),
+            )
+        )
         return 0
     faults = model_faults()
     for fault in faults:
