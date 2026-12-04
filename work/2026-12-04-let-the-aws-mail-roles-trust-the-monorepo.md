@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-04"
 owner: founder
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -33,3 +34,4 @@ Keep the audience condition `sts.amazonaws.com` as it is. Then record the change
 ## Log
 
 - 2026-12-04T05:30Z opened by copilot / parent-session (opus)
+- 2026-12-04T09:20Z copilot / parent-session (opus): done in the console on the founder's «aws loggato fai quel che devi»: infrastructure-plan accepts repo:cocreiamo@220197847/cocreiamo@1482754803:environment:plan, infrastructure accepts the same repository for apply and apply-auto (the repository emits immutable subjects, by id); the old subjects stay until the old repository is deleted. Read back from the console. The rerun apply of main passed the step that assumes the role and stopped later, on the plan calling a removed script, fixed in this change.
