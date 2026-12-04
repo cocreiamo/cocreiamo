@@ -5,6 +5,19 @@ include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
+# Mail reads the zones of the DNS unit and the account and contacts that the
+# bootstrap describes. `skip_outputs` keeps the values read as they are today
+# (see the unit of the sites).
+dependency "dns" {
+  config_path  = "../dns"
+  skip_outputs = true
+}
+
+dependency "bootstrap" {
+  config_path  = "../bootstrap"
+  skip_outputs = true
+}
+
 locals {
   # The zones are described once, in the unit of the DNS; here only their
   # identifiers are read. None is public (ADR-0008).

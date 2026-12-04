@@ -442,6 +442,12 @@ aube = { path = ".mise/locks/npm-release-please/17.11.2", digest = "sha256:e19c9
 backend = "npm:release-please"
 specifiers = ["17.11.2"]
 
+[[tools."pipx:check-jsonschema"]]
+version = "0.40.0"
+backend = "pipx:check-jsonschema"
+specifiers = ["0.40.0"]
+uv = { path = ".mise/locks/pipx-check-jsonschema/0.40.0", digest = "sha256:7b7c60107272ce697fff35dfe2db75cf03962ead4a24c97f8b1e0a9c03a21b4f" }
+
 [[tools."pipx:reuse"]]
 version = "6.3.0"
 backend = "pipx:reuse"

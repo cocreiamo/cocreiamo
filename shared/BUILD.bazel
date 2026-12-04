@@ -1,3 +1,4 @@
+load("@pypi//:requirements.bzl", "requirement")
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:pytest.bzl", "pytest_suite")
 load("//shared/bazel:python_tool.bzl", "python_tool")
@@ -24,7 +25,9 @@ pytest_suite(
         "test_workflows.py",
     ],
     sandboxed_off = {
+        "test_interfaces.py": "reads the descriptors of the whole tree",
         "test_practice.py": "reads the tracked files of the whole tree",
+        "test_schemas.py": "reads the tracked files of the whole tree and runs the validator of the machine",
         "test_public_addresses.py": "reads the tracked files of the whole tree",
         "test_security_policy.py": "reads the tracked files of the whole tree",
         "test_text_language.py": "reads the tracked files of the whole tree",
@@ -93,6 +96,18 @@ python_tool(
 python_tool(
     name = "generate_tool",
     main = "mise-tasks/generate/generate_tool.py",
+)
+
+python_tool(
+    name = "interfaces_check",
+    main = "mise-tasks/interfaces/interfaces_check.py",
+    deps = [requirement("pyyaml")],
+)
+
+python_tool(
+    name = "schemas_check",
+    main = "mise-tasks/schemas/schemas_check.py",
+    data = ["mise-tasks/tree_files.py"],
 )
 
 python_tool(
