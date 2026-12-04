@@ -49,15 +49,16 @@ resource "github_repository" "created" {
 
   # No licence file, no template, no initial commit: the content sets the
   # licence. Issues are off (decision of 2026-12-03): work is recorded as files.
-  auto_init                   = false
-  has_issues                  = false
-  has_wiki                    = false
-  has_projects                = false
-  has_discussions             = false
-  has_downloads               = false
-  vulnerability_alerts        = true
-  archive_on_destroy          = true
-  allow_forking               = true
+  auto_init            = false
+  has_issues           = false
+  has_wiki             = false
+  has_projects         = false
+  has_discussions      = false
+  has_downloads        = false
+  vulnerability_alerts = true
+  archive_on_destroy   = true
+  # The organization refuses forks of a private repository: an update asking one fails.
+  allow_forking               = each.value.visibility == "public"
   web_commit_signoff_required = false
 
   lifecycle {

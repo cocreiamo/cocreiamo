@@ -991,3 +991,36 @@ def test_a_failed_unit_says_why_without_the_detail_detects_violation():
     assert "no error diagnostic" in "\n".join(
         module.render([], [], lambda _t, _v: [], ["dns"])
     )
+
+
+SIBLING_CALL = re.compile(r'"\$\(dirname "\$0"\)/([A-Za-z0-9_.-]+)"')
+
+
+def missing_siblings(folder):
+    """The scripts a task of the folder calls beside itself that are not there."""
+    return sorted(
+        f"{task.name} calls {name}"
+        for task in folder.iterdir()
+        if task.is_file()
+        for name in SIBLING_CALL.findall(task.read_text(errors="replace"))
+        if not (folder / name).is_file()
+    )
+
+
+def test_every_script_a_pipeline_task_calls_beside_it_exists():
+    assert SIBLING_CALL.search((TASKS / "plan").read_text()), (
+        "the pattern finds no call"
+    )
+    assert missing_siblings(TASKS) == [], (
+        "a task calls a script that is not beside it: call the mise task that replaced it"
+    )
+
+
+def test_every_script_a_pipeline_task_calls_beside_it_exists_detects_violation(
+    tmp_path,
+):
+    (tmp_path / "plan").write_text(
+        '#!/bin/bash\n"$(dirname "$0")/lib.sh"\n"$(dirname "$0")/classify" x\n'
+    )
+    (tmp_path / "lib.sh").write_text("")
+    assert missing_siblings(tmp_path) == ["plan calls classify"]
