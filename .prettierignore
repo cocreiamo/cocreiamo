@@ -6,7 +6,9 @@ LICENSES/
 CODE_OF_CONDUCT.md
 third_party/
 
-# Generated, installed or encrypted.
+# Generated, installed or encrypted. A tool's cache is written while the checks run in parallel.
+.ruff_cache/
+.pytest_cache/
 .mise/
 mise.lock
 .cache/

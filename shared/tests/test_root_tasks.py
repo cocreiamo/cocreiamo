@@ -5,6 +5,7 @@ A task is read with `tomllib`, so the test runs what is written there and not a 
 """
 
 import os
+import re
 import subprocess
 import tomllib
 
@@ -439,3 +440,84 @@ def test_every_adr_of_a_folder_is_well_formed_passes_when_well_formed(stand, tmp
 
 def test_every_adr_of_a_folder_is_well_formed_runs_in_the_root_check():
     assert "adr:check" in TASKS["root:check"]["depends"]
+
+
+# ---- the tasks the workflows run ---------------------------------------------------------------
+
+WORKFLOWS = MONOREPO / ".github"
+
+
+def folder_tasks(folder, root=MONOREPO):
+    """The tasks of one folder, as `//<folder>:<task>` addresses them: its `mise.toml` and
+    the files of its `mise-tasks/`, `_default` naming the group itself."""
+    base = root / folder if folder else root
+    names = set()
+    config = base / "mise.toml"
+    if config.is_file():
+        names |= set(tomllib.loads(config.read_text()).get("tasks", {}))
+    tasks = base / "mise-tasks"
+    for path in tasks.rglob("*") if tasks.is_dir() else ():
+        if path.is_file() and not path.suffix:
+            inner = list(path.relative_to(tasks).parts)
+            if inner[-1] == "_default":
+                inner.pop()
+            names.add(":".join(inner))
+    return names
+
+
+def task_exists(name, folders, root=MONOREPO):
+    """A name with `//<folder>:` is looked up in that folder; a bare name in any folder the
+    file runs commands in (its `working-directory:` values) or at the root."""
+    if name.startswith("//"):
+        folder, _, task = name[2:].partition(":")
+        return task in folder_tasks(folder, root)
+    return any(name in folder_tasks(folder, root) for folder in folders | {""})
+
+
+def workflow_task_faults(text, root=MONOREPO, where="workflow"):
+    folders = set(re.findall(r"working-directory:\s*['\"]?([\w./-]+)", text))
+    faults = []
+    for name in re.findall(r"mise run ([^\s\"'`|;&)]+)", text):
+        if "$" not in name and not task_exists(name, folders, root):
+            faults.append(
+                f"{where}: `mise run {name}` names no task; write `//<folder>:{name}` or fix the name"
+            )
+    for block in re.split(r"\n\s*uses: \./\.github/workflows/check\.yml", text)[1:]:
+        block = re.split(r"\n  \S", block, maxsplit=1)[0]
+        folder = re.search(r"\n\s+folder:\s*['\"]?([^\s'\"]+)", block)
+        task = re.search(r"\n\s+task:\s*['\"]?([^\s'\"]+)", block)
+        if not folder or "${{" in folder.group(1):
+            continue
+        name = task.group(1) if task else "check"
+        if "${{" in name:
+            continue
+        address = name if name.startswith("//") else f"//{folder.group(1)}:{name}"
+        if not task_exists(address, set(), root):
+            faults.append(
+                f"{where}: check.yml is asked for `{address}`, which is no task"
+            )
+    return faults
+
+
+def test_every_task_a_workflow_runs_exists():
+    faults = []
+    for path in sorted(WORKFLOWS.rglob("*.yml")):
+        faults += workflow_task_faults(
+            path.read_text(), where=str(path.relative_to(MONOREPO))
+        )
+    assert not faults, "\n".join(faults)
+
+
+def test_every_task_a_workflow_runs_exists_detects_violation(tmp_path):
+    (tmp_path / "shared" / "mise-tasks" / "components").mkdir(parents=True)
+    (tmp_path / "shared" / "mise-tasks" / "components" / "promote").write_text("")
+    (tmp_path / "mise.toml").write_text('[tasks.check]\nrun = "true"\n')
+    good = "run: mise run //shared:components:promote x\nrun: mise run check\n"
+    assert workflow_task_faults(good, tmp_path) == []
+    assert workflow_task_faults('run: mise run components:promote "$C"\n', tmp_path)
+    caller = (
+        "jobs:\n  a:\n    uses: ./.github/workflows/check.yml\n"
+        "    with:\n      folder: shared\n      task: components:show\n"
+    )
+    assert workflow_task_faults(caller, tmp_path)
+    assert workflow_task_faults(caller.replace("show", "promote"), tmp_path) == []
