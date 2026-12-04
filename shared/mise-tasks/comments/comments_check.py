@@ -85,7 +85,7 @@ def is_python_code(text):
     for source in (text, text + " pass") if text.endswith(":") else (text,):
         try:
             body = ast.parse(source).body
-        except (SyntaxError, ValueError):
+        except SyntaxError, ValueError:
             continue
         if len(body) == 1 and (
             isinstance(body[0], STATEMENTS)
@@ -104,7 +104,7 @@ def comments(name, text, syntaxes):
                 if token.type == tokenize.COMMENT:
                     found.append((token.start[0], token.string.lstrip("#").strip()))
             return found
-        except (tokenize.TokenError, IndentationError, SyntaxError):
+        except tokenize.TokenError, IndentationError, SyntaxError:
             found = []
     inside = False
     for number, line in enumerate(text.splitlines(), 1):
@@ -177,7 +177,7 @@ def check_repository(root):
         path = root / relative_path
         try:
             text = path.read_text()
-        except (UnicodeDecodeError, OSError):
+        except UnicodeDecodeError, OSError:
             continue
         syntaxes = syntaxes_of(path, text)
         if syntaxes is None:

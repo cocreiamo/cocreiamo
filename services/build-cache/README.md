@@ -81,7 +81,7 @@ comments, the requirements model and its tests. The types of the runtime and
 of `wrangler.jsonc` are written by `npm run types` to `.cache/`.
 
 What the Worker must do is in `model/build-cache.sysml`; each test in
-`test/` is named like the verification it implements, and no test reaches
+`tests/` is named like the verification it implements, and no test reaches
 the network or the storage. The instructions for AI agents are in
 `AGENTS.md`.
 

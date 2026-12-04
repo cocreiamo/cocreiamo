@@ -45,6 +45,7 @@ OPTIONAL = (
     "due",
     "every",
     "source",
+    "scope",
 )
 EXPORTED = ("id", "title", "closed", "origin", "labels")
 LISTS = ("links", "touches", "labels")

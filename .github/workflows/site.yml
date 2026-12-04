@@ -16,7 +16,7 @@ on:
         type: string
         default: publish
       working-directory:
-        description: The folder of the monorepo that holds the site (its package.json, .node-version, status.toml)
+        description: The folder of the monorepo that holds the site (its package.json and status.toml)
         type: string
         default: .
       folder:
@@ -66,9 +66,9 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: ${{ inputs.working-directory }}/.node-version
+          node-version-file: .node-version
           cache: npm
-          cache-dependency-path: ${{ inputs.working-directory }}/package-lock.json
+          cache-dependency-path: "**/package-lock.json"
       - run: npm ci
         working-directory: ${{ inputs.working-directory }}
       - run: npm run build

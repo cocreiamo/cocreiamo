@@ -85,7 +85,7 @@ def moment(text):
     """The datetime of an ISO 8601 text, or None."""
     try:
         return datetime.fromisoformat(text)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 
@@ -401,7 +401,7 @@ def series_faults(root, path):
 def day_of(value):
     try:
         return date.fromisoformat(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 

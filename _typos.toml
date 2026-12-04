@@ -1,14 +1,25 @@
+# One configuration for the whole monorepo.
+# The founder's words are quoted in the language they were said: the `words` field of
+# decisions/ and the lines of the founder's profile marked [words] are not spell-checked as English.
+# A quotation between guillemets, whole and on one line, is not either; outside them text is checked.
+[default]
+extend-ignore-re = ["(?m)^words: .*$", "(?m)^- .*\\[words\\]$", "«[^»\\n]*»"]
+
 [files]
 extend-exclude = [
   ".cache/",
   ".claude/",
+  ".mise/",
   "LICENSE",
   "LICENSES/",
   "*.lock",
-  "/architecture/",
-  "/infrastructure/",
-  "/releases/",
-  "/services/",
-  "/shared/",
-  "/www/",
+  "*.enc.yaml",
+  "package-lock.json",
+  "node_modules/",
+  "third_party/",
+  # Italian pages of the site: their text is not English.
+  "www/src/it/",
+  "www/src/_data/i18n.js",
+  # Unicode ranges of the font subsets.
+  "www/src/assets/css/input.css",
 ]

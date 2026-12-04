@@ -1,0 +1,10 @@
+{
+    "name": "cocreiamo",
+    "private": true,
+    "workspaces": [
+        "services/build-cache",
+        "services/sites",
+        "services/status",
+        "www"
+    ]
+}

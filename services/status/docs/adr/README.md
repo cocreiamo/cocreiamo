@@ -5,6 +5,6 @@
 An ADR records a decision, in the MADR 4.0.0 format, with the options
 considered and why each lost. An ADR in the status "proposed" describes
 the intended system, not the present one: what is built and verified is
-told by the tests and by `test/pending.toml`.
+told by the tests and by `tests/pending.toml`.
 
 - [0001](0001-one-monitor-for-every-site-that-keeps-only-changes.md) One monitor for every site, which keeps only the changes of state (proposed)

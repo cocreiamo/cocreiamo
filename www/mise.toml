@@ -5,17 +5,6 @@
 [settings]
 lockfile = true
 
-[tools]
-node = "26.13.1"
-# Python runs the shared checks; uv installs REUSE.
-python = "3.15.2"
-uv = "0.13.10"
-"pipx:reuse" = "6.3.0"
-gitleaks = "8.30.1"
-zizmor = "1.33.1"
-actionlint = "1.7.12"
-typos = "1.52.2"
-
 [env]
 UV_PYTHON_PREFERENCE = "only-system"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
@@ -28,10 +17,6 @@ run = "$SHARED/mise-tasks/naming/check"
 description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
 run = "$SHARED/mise-tasks/comments/check"
 
-[tasks."work:check"]
-description = "Check the work records of work/ with the shared check"
-run = "$SHARED/mise-tasks/work/check"
-
 [tasks.check]
 description = "Every check of the repository that needs no build; the site is built, tested and checked by the workflow of a site"
-depends = ["naming:check", "comments:check", "work:check"]
+depends = ["naming:check", "comments:check"]

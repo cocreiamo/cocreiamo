@@ -1,0 +1,28 @@
+---
+id: "2026-12-03-charts-over-time-on-the-status-site-from-the-metrics-series"
+scope: architecture
+title: "Charts over time on the status site from the metrics series"
+type: work-item
+state: future
+owner: platform
+author: author / iso12207-gaps (opus)
+created: "2026-12-03"
+satisfies: none
+satisfies-reason: "The requirement this item serves is written when it is started: the measures of the series are the requirements of cocreiamo/.github that begin with metrics."
+links:
+  - "work/2026-12-03-epic-migration-to-the-operating-model.md"
+  - "work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md"
+  - "metrics/series.csv"
+---
+
+# Charts over time on the status site from the metrics series
+
+## Description
+
+Draw, in the status repository, the measures of the way of working over time on the status site, from the series `metrics/series.csv` of this repository, read as it is in git. Acceptance: the status site shows each measure of the series by week, with its definition version, and no value is typed by hand.
+
+When: phase 4 is done (the small repositories, among them the status repository, are in their final shape).
+
+## Log
+
+- 2026-12-03, author / iso12207-gaps (opus): opened as `future` on the founder's approval of the series («si ok»), linked from the epic.

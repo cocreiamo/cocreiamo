@@ -157,7 +157,12 @@ def test_every_verification_names_requirement_detects_violation():
 def test_every_work_item_satisfies_requirement(model):
     import work_tool
 
-    records = work_tool.read_records(ROOT)
+    # The records of this folder in the one backlog of the monorepo.
+    records = [
+        (stem, text)
+        for stem, text in work_tool.read_records(ROOT.parent)
+        if "\nscope: shared\n" in text
+    ]
     assert records, "no work record"
     assert not tt.work_faults(records, requirement_names(model))
 

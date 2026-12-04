@@ -1,17 +1,22 @@
-# Texts adopted as they are.
+# One list for the whole monorepo: `prettier --check .` at the root formats every folder.
+
+# Texts adopted or signed as they are.
 LICENSE
 LICENSES/
+CODE_OF_CONDUCT.md
+third_party/
 
-# Every folder formats itself, with its own configuration (mise run //<folder>:check).
-/architecture/
-/infrastructure/
-/releases/
-/services/
-/shared/
-/www/
-
-# Generated.
+# Generated, installed or encrypted.
 .mise/
 mise.lock
 .cache/
 .claude/
+node_modules/
+package-lock.json
+uv.lock
+.wrangler/
+*.enc.yaml
+_site/
+
+# The decision-record template: a template of the record tool, not Markdown to format.
+shared/references/templates/adr-madr.md

@@ -6,21 +6,6 @@
 # mise.lock records the download URL and checksum of every tool below.
 lockfile = true
 
-[tools]
-# Java runs the validator of the requirements model that the shared checks of
-# the records read; Python and uv run those checks; uv installs REUSE.
-java = "temurin-21.0.13+9.0.LTS"
-python = "3.13.18"
-uv = "0.13.10"
-node = "24.22.3"
-"pipx:reuse" = "6.3.0"
-"npm:prettier" = "3.10.1"
-gitleaks = "8.30.1"
-zizmor = "1.33.1"
-actionlint = "1.7.12"
-taplo = "0.10.0"
-typos = "1.52.2"
-
 [env]
 # uv must use the Python pinned above, never one it downloads itself.
 UV_PYTHON_PREFERENCE = "only-system"
@@ -41,10 +26,6 @@ description = "Check the decisions, the learnings, the authorisations and the re
 dir = "{{env.SHARED}}"
 run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26"'
 
-[tasks."work:check"]
-description = "Check the work records of work/ with the shared check"
-run = "$SHARED/mise-tasks/work/check"
-
 [tasks."naming:check"]
 description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
 run = "$SHARED/mise-tasks/naming/check"
@@ -57,23 +38,13 @@ run = "$SHARED/mise-tasks/comments/check"
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
 run = "$SHARED/mise-tasks/metrics/series-check"
 
-[tasks.lint]
-description = "Check the formatting and the spelling of the repository's files"
-run = ["prettier --check .", "taplo fmt --check", "typos"]
-
-[tasks.format]
-description = "Format the repository's files"
-run = ["prettier --write .", "taplo fmt"]
-
 [tasks.check]
 description = "Run every check"
 depends = [
   "model:check",
   "records:check",
-  "lint",
   "naming:check",
   "comments:check",
-  "work:check",
   "requirements:trace",
   "metrics:series-check",
 ]

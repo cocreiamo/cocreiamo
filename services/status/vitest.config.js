@@ -11,5 +11,5 @@ export default defineConfig({
             miniflare: { bindings: { TEST_MIGRATIONS: migrations } },
         }),
     ],
-    test: { setupFiles: ["./test/setup.js"] },
+    test: { setupFiles: ["./tests/setup.js"] },
 });

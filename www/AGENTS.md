@@ -12,7 +12,7 @@ The agent of this repository is defined once, in `shared/` at the root of the mo
 - The texts, the images and the marks are the client's: change what a page says only when asked to.
 - `mise run check`, `npm run build` and `npm test` must pass before a pull request; the workflow checks the built site against what every site must meet and, on `main`, publishes it.
 - The repository is public: no credential and no data about a person beyond what the pages themselves publish.
-- The bucket, the token, the name on the network and the status page are the platform's: request them with a work item in `infrastructure/work/` (`cocreiamo/infrastructure`).
+- The bucket, the token, the name on the network and the status page are the platform's: request them with a work item in `work/` (`cocreiamo/infrastructure`).
 - When a check blocks an action, do not work around it; report it.
 
 ## Where facts live

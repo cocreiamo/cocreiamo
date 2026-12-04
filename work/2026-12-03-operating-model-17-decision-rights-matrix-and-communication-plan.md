@@ -1,0 +1,27 @@
+---
+id: "2026-12-03-operating-model-17-decision-rights-matrix-and-communication-plan"
+scope: architecture
+title: "Decision-rights matrix and communication plan"
+type: work-item
+state: open
+owner: founder
+author: coordinator
+priority: normal
+created: "2026-12-03"
+satisfies: none
+satisfies-reason: "The requirement this item serves is not written yet; the reverse extraction (2026-12-03-reverse-extraction-of-implied-requirements) derives it."
+links:
+  - "strategy/operating-model.md"
+---
+
+# Decision-rights matrix and communication plan
+
+## Description
+
+Gap 17 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../strategy/operating-model.md)); added after gaps 1 and 2, priority 17.
+
+Decision-rights matrix and communication plan.
+
+## Log
+
+- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): checked, no change.

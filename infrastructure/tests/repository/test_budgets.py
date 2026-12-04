@@ -25,7 +25,7 @@ JOBS = {
 # their triggers and jobs, so they return with the workflows, in the round named here.
 SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
     "the pipeline workflows are disabled in the import; see "
-    "architecture/work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
+    "work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
 )
 
 

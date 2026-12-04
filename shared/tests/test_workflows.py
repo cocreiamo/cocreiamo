@@ -13,7 +13,7 @@ CHECK = WORKFLOWS / "check.yml"
 SETUP_ACTION = "jdx/mise-action@"
 # The workflows of the infrastructure pipeline install their tools with one attempt; they are
 # disabled in the import and move to the pattern of check.yml when they are enabled again
-# (architecture/work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys).
+# (work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys).
 PIPELINE_WORKFLOWS = ("apply.yml", "plan.yml", "drift.yml", "updates.yml")
 ARCHIVES = "path: ~/.cache/mise/downloads-cas"
 KEY_PARTS = (

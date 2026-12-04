@@ -1,7 +1,7 @@
 # The root of the monorepo: the one entry point of a person and of CI (`mise run <task>`).
-# Every folder keeps its own `mise.toml` and `mise.lock` (its tools, exact); this file holds what
-# spans the folders and the variables every folder reads. Tasks of a folder are named
-# `//<folder>:<task>`; from inside a folder the plain name works.
+# This file holds the one set of tool versions, the variables every folder reads and the tasks that
+# span the folders; a folder's own `mise.toml` pins only the tools only it uses. Tasks of a folder
+# are named `//<folder>:<task>`; from inside a folder the plain name works.
 
 monorepo_root = true
 
@@ -22,11 +22,14 @@ config_roots = [
 lockfile = true
 
 [tools]
-python = "3.13.18"
+# The one set of versions of the tools every folder uses; a folder's own mise.toml pins only the tools only it uses.
+python = "3.15.2"
 uv = "0.13.10"
-node = "24.22.3"
+node = "26.13.1"
+java = "temurin-21.0.13+9.0.LTS"
 "pipx:reuse" = "6.3.0"
 "npm:prettier" = "3.10.1"
+"github:joshrotenberg/adrs" = "0.13.0"
 gitleaks = "8.30.1"
 zizmor = "1.33.1"
 actionlint = "1.7.12"
@@ -34,6 +37,8 @@ taplo = "0.10.0"
 typos = "1.52.2"
 ruff = "0.17.6"
 shellcheck = "0.11.0"
+committed = "1.1.12"
+jq = "1.8.2"
 
 [env]
 # The shared standards and tasks, at any depth: every folder reads them from here.
@@ -42,16 +47,22 @@ UV_PYTHON_PREFERENCE = "only-system"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 
 [tasks."root:check"]
-description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of the root files"
+description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file"
 run = [
   "reuse lint",
   "mise run workflows:check",
   "mise run secrets:check",
   "mise run generate:check",
+  "mise run work:check",
+  "mise run work:index:check",
   "prettier --check .",
   "taplo fmt --check",
   "typos",
 ]
+
+[tasks.format]
+description = "Format every file of the monorepo with the one configuration of the root"
+run = ["prettier --write .", "taplo fmt"]
 
 [tasks."secrets:check"]
 description = "Scan the whole history of the monorepo for committed secrets"
@@ -86,3 +97,15 @@ run = [
   "mise run //www:check",
   "mise run root:check",
 ]
+
+[tasks."work:check"]
+description = "Check the work records of the one backlog, work/"
+run = "$SHARED/mise-tasks/work/check --root ."
+
+[tasks."work:index"]
+description = "Write work/INDEX.md from the records"
+run = "$SHARED/mise-tasks/work/index/_default --root ."
+
+[tasks."work:index:check"]
+description = "Fail when work/INDEX.md differs from what work:index writes"
+run = "$SHARED/mise-tasks/work/index/check --root ."

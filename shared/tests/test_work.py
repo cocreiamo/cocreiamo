@@ -98,7 +98,8 @@ def test_work_records_well_formed_detects_violation():
 
 
 def test_work_index_equals_generator_output():
-    result = run_task("index/check")
+    # The one backlog of the monorepo is work/ at its root.
+    result = run_task("index/check", "--root", str(ROOT.parent))
     assert result.returncode == 0, result.stdout + result.stderr
 
 

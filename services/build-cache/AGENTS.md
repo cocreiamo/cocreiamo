@@ -19,7 +19,7 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 - The repository is public: no credential, no data about a person, and no token of a job, not even an expired one, in a file, a test, an issue or a pull request.
 - An error in `src/` or in `writers.json` lets a stranger write what every later build reuses: a change there comes with its requirement and a test that shows the refusal.
 - A condition on the token is never loosened to make a job pass: the job changes, or the founder decides.
-- What belongs to the platform (the bucket, a token, a name, a setting, a secret) is requested with a work item in `infrastructure/work/` (`cocreiamo/infrastructure`), never done from here.
+- What belongs to the platform (the bucket, a token, a name, a setting, a secret) is requested with a work item in `work/` (`cocreiamo/infrastructure`), never done from here.
 - When a check blocks an action, do not work around it; report it.
 - A generated file is never edited by hand: change its source and run `mise run generate`.
 
@@ -30,8 +30,8 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 | Decisions and rejected alternatives                  | `docs/adr/`                                      |
 | The decision on the whole design                     | `cocreiamo/infrastructure`, ADR 0015             |
 | Requirements and their verifications                 | `model/`, one file for each requirement          |
-| Tests                                                | `test/`, each named like its verification        |
-| Tests not yet written                                | `test/pending.toml`, generated                   |
+| Tests                                                | `tests/`, each named like its verification       |
+| Tests not yet written                                | `tests/pending.toml`, generated                  |
 | Who may write: repositories and their workflow files | `writers.json`                                   |
 | What a job sends and receives                        | `README.md`                                      |
 | The settings of the Worker and their names           | `wrangler.jsonc`                                 |

@@ -18,7 +18,7 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 - Repository text is English; a requirement never names a product.
 - The repository is public: no credential, no data about a person, and nothing that tells who a client is beyond the names its site answers at.
 - An error in `src/` reaches every site at once: a change there comes with its requirement and its test.
-- What belongs to the platform (a bucket, a token, a name, a setting) is requested with a work item in `infrastructure/work/` (`cocreiamo/infrastructure`), never done from here.
+- What belongs to the platform (a bucket, a token, a name, a setting) is requested with a work item in `work/` (`cocreiamo/infrastructure`), never done from here.
 - When a check blocks an action, do not work around it; report it.
 - A generated file is never edited by hand: change its source and run `mise run generate`.
 
@@ -27,10 +27,10 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 | Kind of fact                                  | Home                                             |
 | --------------------------------------------- | ------------------------------------------------ |
 | Decisions and rejected alternatives           | `docs/adr/`                                      |
-| What the founder decided, in their words      | `docs/decisions/`                                |
+| What the founder decided, in their words      | `architecture/decisions/`                        |
 | Requirements and their verifications          | `model/`, one file for each requirement          |
-| Tests                                         | `test/`, each named like its verification        |
-| Tests not yet written                         | `test/pending.toml`, generated                   |
+| Tests                                         | `tests/`, each named like its verification       |
+| Tests not yet written                         | `tests/pending.toml`, generated                  |
 | How a site lies in its bucket, how to publish | `README.md`                                      |
 | The sites served: bucket, name, binding       | `wrangler.jsonc`                                 |
 | Tool versions                                 | `mise.toml` and `mise.lock`; `package-lock.json` |
