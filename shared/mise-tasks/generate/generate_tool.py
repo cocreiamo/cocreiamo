@@ -317,7 +317,10 @@ def folder_skill_directories(root, shared):
         for p in found
         if p.is_dir()
         and p.parent != Path(shared)
-        and not any(part.startswith(".") for part in p.relative_to(root).parts)
+        and not any(
+            part.startswith(".") or part == "third_party"
+            for part in p.relative_to(root).parts
+        )
     )
 
 

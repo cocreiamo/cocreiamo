@@ -38,7 +38,9 @@ def test_shared_and_root_configuration_touch_every_folder_detects_violation():
 
 
 def test_third_party_changes_touch_no_folder():
-    result = cf.touched(["third_party/postgres/src/backend/main.c", "third_party/loki/README.md"])
+    result = cf.touched(
+        ["third_party/postgres/src/backend/main.c", "third_party/loki/README.md"]
+    )
     assert result["root"]
     assert not any(v for k, v in result.items() if k != "root")
 

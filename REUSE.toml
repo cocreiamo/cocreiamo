@@ -17,6 +17,7 @@ path = [
   "infrastructure/**",
   "services/**",
   "shared/**",
+  "third_party/README.md",
   "work/**",
 ]
 precedence = "aggregate"
