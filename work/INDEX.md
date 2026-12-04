@@ -52,9 +52,12 @@
 - [Run the test sheriff on failed runs](2026-12-03-run-the-test-sheriff-on-failed-runs.md): owner platform, priority normal
 - [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
+- [Attest the published sites and verify the attestations at deploy](2026-12-04-attest-the-published-sites-and-verify-attestations-at-deploy.md): owner platform, priority normal
+- [Fuzz the other parsers of the monorepo](2026-12-04-fuzz-the-other-parsers-of-the-monorepo.md): owner platform, priority normal
 - [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
 - [Measure and gate test coverage](2026-12-04-measure-and-gate-test-coverage.md): owner platform, priority normal
 - [Move the client tenants to the private monorepo](2026-12-04-move-the-client-tenants-to-the-private-monorepo.md): owner platform, priority normal
+- [Move the runner hardening from audit to block](2026-12-04-move-the-runner-hardening-from-audit-to-block.md): owner platform, priority normal
 - [Property tests and a dynamic scan for the Workers and the sites](2026-12-04-property-tests-and-a-dynamic-scan-for-the-workers-and-sites.md): owner platform, priority normal
 - [Refresh third-party snapshots with Copybara](2026-12-04-refresh-third-party-snapshots-with-copybara.md): owner platform, priority normal
 - [Releases carry provenance, an SBOM and a signature](2026-12-04-releases-carry-provenance-an-sbom-and-a-signature.md): owner platform, priority normal

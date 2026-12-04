@@ -31,6 +31,9 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       # A skipped job is a component the change did not reach.
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:

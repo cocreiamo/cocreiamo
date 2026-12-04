@@ -373,6 +373,8 @@ CHECKS = {
         "everyJobHasTimeout",
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
+        "everyJobHardensItsRunnerFirst",
+        "everyActionIsOnTheOrganizationsAllowedList",
     ],
     "mise run format:check": ["R10", "R11", "R12"],
     f"shellcheck {SCRIPTS}": ["R13"],

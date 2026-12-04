@@ -26,3 +26,4 @@ A configuration scanner over `infrastructure/` and `.devcontainer`, a secret sca
 ## Log
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
+- 2026-12-04T13:00Z copilot / parent-session (opus): trivy.yml added (SARIF to code scanning) and infrastructure/.trivyignore (reason and expiry beside each entry); the folder check already ran trivy config through the root pin of the tool, so mise.toml and mise.lock of the folder are unchanged. Remaining: .devcontainer, secret scan of Worker bundles, drift schedule; left open

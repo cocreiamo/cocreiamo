@@ -26,3 +26,4 @@ Property-based tests (fast-check) on the parsers and token logic of the Workers,
 ## Log
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
+- 2026-12-04T13:00Z copilot / parent-session (opus): zap.yml added (weekly baseline scan, reports only, hostnames from the Workers' configuration and the variable ZAP_SITE_URLS, accepted findings in .github/zap/rules.tsv with a check that each has its reason) and the fuzz target of the workflow reader (fuzzing.yml). Remaining: property tests with fast-check on the Workers; left open

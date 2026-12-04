@@ -1,0 +1,54 @@
+name: Trivy
+
+# The OpenTofu and Terragrunt code of infrastructure/ against misconfiguration (`trivy config`), on a
+# change to it, on main and weekly, reported to code scanning. The folder check runs the same scan
+# through mise (`code:check`); this run adds the report to the Security tab. A finding is accepted only
+# in infrastructure/.trivyignore, beside its reason and its expiry.
+
+on:
+  pull_request:
+    paths:
+      - "infrastructure/**"
+      - ".github/workflows/trivy.yml"
+  merge_group:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "29 4 * * 3"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: trivy-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  config:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: config
+          scan-ref: infrastructure
+          version: v0.77.0
+          format: sarif
+          output: trivy.sarif
+          exit-code: "1"
+          skip-dirs: infrastructure/.cache
+          trivyignores: infrastructure/.trivyignore
+      - if: ${{ !cancelled() }}
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: trivy.sarif
+          category: trivy-config

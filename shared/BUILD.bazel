@@ -40,6 +40,7 @@ pytest_suite(
         "test_lots.py": "runs bazelisk",
         "test_model.py": "runs bazelisk",
         "test_requirement_quality.py": "runs bazelisk",
+        "test_security_scans.py": "runs the configuration scanner of the machine",
         "test_standards.py": "runs bazelisk",
         "test_trace.py": "runs bazelisk",
     },

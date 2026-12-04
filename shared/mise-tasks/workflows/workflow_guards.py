@@ -12,6 +12,7 @@ Usage: workflow_guards.py [--root DIR]
 """
 
 import argparse
+import fnmatch
 import re
 import sys
 from pathlib import Path
@@ -25,6 +26,12 @@ PULL_REQUEST_TRIGGERS = {
 }
 # The runners of decision 2026-11-28-no-own-or-larger-runners-for-now: the one place to change.
 STANDARD_RUNNERS = {"ubuntu-24.04", "ubuntu-26.04"}
+# The first step of every job that runs steps: the audit of its network use and of its process.
+HARDEN_RUNNER = "step-security/harden-runner@"
+EGRESS_POLICIES = {"audit", "block"}
+# Where the organization lists the actions its repositories may use; the owners GitHub owns need no entry.
+ALLOWED_LIST = Path("infrastructure") / "source-control" / "organization.tf"
+GITHUB_OWNED = {"actions", "github"}
 # The job that the rule of main requires (rules.tf of infrastructure names it).
 REQUIRED_JOB = "required"
 KEY = re.compile(r"""^('[^']*'|"[^"]*"|[^\s'"#\-][^:]*|-[^\s:][^:]*):(?:\s+(.*))?$""")
@@ -333,6 +340,67 @@ def merge_queue_faults(name, document):
     return faults
 
 
+def hardened_runner_faults(name, document):
+    """A job that runs steps starts with the runner hardening, its egress policy named."""
+    faults = []
+    for job_id, job in jobs_of(document).items():
+        steps = steps_of(job)
+        if not steps:
+            continue
+        first = steps[0]
+        configuration = first.get("with")
+        policy = (
+            configuration.get("egress-policy")
+            if isinstance(configuration, dict)
+            else None
+        )
+        if not str(first.get("uses", "")).startswith(HARDEN_RUNNER):
+            faults.append(
+                f"{name}: job {job_id} does not start with {HARDEN_RUNNER[:-1]}"
+            )
+        elif policy not in EGRESS_POLICIES:
+            faults.append(
+                f"{name}: job {job_id} gives the runner hardening no egress-policy of "
+                f"{sorted(EGRESS_POLICIES)}"
+            )
+    return faults
+
+
+def allowed_patterns(text):
+    """The patterns of the organization's list of allowed actions, from the text of its unit."""
+    block = re.search(r"patterns_allowed\s*=\s*\[(.*?)\]", text, re.DOTALL)
+    return re.findall(r'"([^"]+)"', block[1]) if block else []
+
+
+def used_actions(value):
+    """Every `uses` that names an action of a repository: not a local path, not an image."""
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key == "uses" and isinstance(item, str):
+                if not item.startswith(("./", "docker://")):
+                    yield item.strip()
+            else:
+                yield from used_actions(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from used_actions(item)
+
+
+def allowed_action_faults(name, document, patterns):
+    """An action that no pattern of the organization's list allows, and no GitHub-owned owner."""
+    faults = []
+    for action in sorted(set(used_actions(document))):
+        if action.split("/")[0].lower() in GITHUB_OWNED:
+            continue
+        if not any(fnmatch.fnmatchcase(action.lower(), p.lower()) for p in patterns):
+            faults.append(
+                f"{name}: {action.split('@')[0]} is not on the organization's list of "
+                f"allowed actions; add `owner/repo@*` to patterns_allowed in "
+                f"{ALLOWED_LIST.as_posix()}"
+            )
+    return faults
+
+
 GUARDS = {
     "pullRequestTarget": pull_request_target_faults,
     "shellExpression": shell_expression_faults,
@@ -342,24 +410,41 @@ GUARDS = {
     "killSwitch": kill_switch_faults,
     "hostedRunner": runner_faults,
     "mergeQueue": merge_queue_faults,
+    "hardenedRunner": hardened_runner_faults,
 }
+ALLOWED_GUARD = "allowedActions"
 
 
-def faults_of(guard, name, text):
-    """The faults of one guard in one workflow, or of every guard when none is named."""
+def faults_of(guard, name, text, patterns=None):
+    """The faults of one guard in one workflow, or of every guard when none is named. The list of
+    allowed actions is read only when its patterns are given."""
     try:
         document = load(text)
     except Unreadable as error:
         return [f"{name}: cannot be read ({error})"]
+    if guard == ALLOWED_GUARD:
+        return allowed_action_faults(name, document, patterns or [])
     guards = [guard] if guard else list(GUARDS)
-    return [fault for g in guards for fault in GUARDS[g](name, document)]
+    faults = [fault for g in guards for fault in GUARDS[g](name, document)]
+    if guard is None and patterns is not None:
+        faults += allowed_action_faults(name, document, patterns)
+    return faults
 
 
 def check_directory(root, guard=None):
-    directory = Path(root) / ".github" / "workflows"
+    base = Path(root) / ".github"
+    directory = base / "workflows"
+    listed = Path(root) / ALLOWED_LIST
+    patterns = allowed_patterns(listed.read_text()) if listed.is_file() else None
     faults = []
     for path in sorted([*directory.glob("*.yml"), *directory.glob("*.yaml")]):
-        faults += faults_of(guard, path.name, path.read_text())
+        faults += faults_of(guard, path.name, path.read_text(), patterns)
+    # A composite action runs inside the jobs that call it: its steps use actions too.
+    if guard in (None, ALLOWED_GUARD) and patterns is not None:
+        for path in sorted((base / "actions").glob("*/action.yml")):
+            faults += faults_of(
+                ALLOWED_GUARD, f"actions/{path.parent.name}", path.read_text(), patterns
+            )
     return faults
 
 
