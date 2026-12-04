@@ -1,11 +1,11 @@
 ---
 type: work-item
-state: open
+state: done
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
 created: "2026-12-04"
-closed:
+closed: "2026-12-04"
 priority: normal
 scope: shared
 satisfies: none
@@ -24,3 +24,4 @@ On run 47410092380 (pull request #35, the fix of the promotion task) the leg `af
 ## Log
 
 - 2026-12-04T20:20Z opened by copilot / parent-session (opus): both outcomes on one commit, so flaky by the triage rule; the rerun gathered the evidence and is not the fix. No `tests/flaky.toml` exists yet to register them.
+- 2026-12-04T22:00Z done by platform / test-health (sonnet): cause READ in run 47410092380 (attempt 1: every test 5 to 10 times slower than in attempt 2, which still took 99 s, 108 s and 40 s for the three) and reproduced under `bazel test` on a workstation. `test_coverage_floor` and `test_practice` use the `model` fixture, which ran a nested `bazelisk test //shared:model_check //shared:model_export`; under `bazel test` the variable `TEST_TMPDIR` makes that nested call start a second Bazel server on a second output base, which analyses the whole workspace and runs the model check (pilot JVM) again from nothing, so a slow hosted runner passed 300 s; the nested call also rewrote the `bazel-bin` link of the checkout. `test_secrets` also scanned this repository's own history with gitleaks (a second full scan under load), which `secrets:check` of the root check already runs on the whole history. Fix: the two tests receive `//shared:model_export` as data and read it from the runfiles (no nested Bazel; `mise` runs unchanged), and the own-history scan leaves `test_secrets`, the scratch-repository scans stay. Nothing raised, skipped or weakened. Unverified: the leg on a slow hosted runner; the pull request's run is the first evidence.

@@ -60,9 +60,6 @@ def test_check_task_scans_history_for_committed_secrets(tmp_path):
     clean = repository(tmp_path / "clean", ("a.txt", "nothing here\n"))
     result = scan(clean)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert scan(ROOT.parent).returncode == 0, (
-        "this repository's own history holds no secret"
-    )
 
 
 def test_check_task_scans_history_for_committed_secrets_detects_violation(tmp_path):
