@@ -81,7 +81,6 @@ pending = [
   "test_links_in_documents_resolve",
   "test_hosted_runs_restrict_outbound_traffic",
   "test_every_check_runs_hermetically",
-  "test_workflows_cancel_only_superseded_check_runs",
   # The release of a component, decided on 2026-12-04.
   "test_component_green_advances_only_on_its_own_pass",
   "test_release_comes_only_from_the_green_of_its_component",

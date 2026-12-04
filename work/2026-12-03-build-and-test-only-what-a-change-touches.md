@@ -3,7 +3,7 @@ id: "2026-12-03-build-and-test-only-what-a-change-touches"
 scope: infrastructure
 title: "Build and test only what a change touches, with a remote cache"
 type: work-item
-state: open
+state: dropped
 owner: platform
 author: platform / session (opus)
 created: "2026-12-03"
@@ -27,3 +27,4 @@ Backlog. Extend the `--affected` selection, which today narrows the units, to ev
 ## Log
 
 - 2026-12-03, platform / session (opus): created on the founder's «si». Backlog; nothing is built.
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Affected-target selection plus remote cache is Bazel steps 5-6

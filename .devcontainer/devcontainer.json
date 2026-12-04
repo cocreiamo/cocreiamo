@@ -1,9 +1,9 @@
 {
-    "name": "infrastructure",
+    "name": "cocreiamo",
     "image": "mcr.microsoft.com/devcontainers/base:debian-13@sha256:2e826a6ae92e5744cc0a471a03b4411e64f6b7cc6af3adaecddad697f0018f10",
     "features": {
         "ghcr.io/devcontainers-extra/features/mise@sha256:5c389ab1e3c8e44e5e0ff119f6868d54dbb781bc860bd8587dc66209cb8c4a8c": {
-            "version": "2026.11.10"
+            "version": "2026.11.16"
         }
     },
     "customizations": {

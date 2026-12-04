@@ -3,7 +3,7 @@ id: "2026-12-03-operating-model-01-guard-tests-and-static-workflow-analysis-as"
 scope: architecture
 title: "Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on"
 type: work-item
-state: open
+state: done
 owner: platform
 author: coordinator
 priority: high
@@ -25,3 +25,4 @@ Guard tests and static workflow analysis as shared required checks (.github), be
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
+- 2026-12-04T12:00Z done by copilot / parent-session (opus): Guards are required checks

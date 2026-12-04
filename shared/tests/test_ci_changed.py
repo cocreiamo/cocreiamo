@@ -35,3 +35,12 @@ def test_shared_and_root_configuration_touch_every_folder_detects_violation():
     assert not all(cf.touched(["README.md"]).values())
     assert cf.touched(["README.md"])["root"]
     assert not cf.touched(["README.md"])["www"]
+
+
+def test_components_lists_the_touched_folders(capsys):
+    import io
+    import sys
+
+    sys.stdin = io.StringIO("services/status/src/index.ts\n")
+    assert cf.main(["--paths-from-stdin", "--components"]) == 0
+    assert capsys.readouterr().out.strip() == 'components=["services/status"]'

@@ -3,7 +3,7 @@ id: "2026-12-03-require-the-shared-checks-on-the-repositories-that-lack-them"
 scope: infrastructure
 title: "Require the shared checks on .github, publish and the two sites, and open their merge queue"
 type: change-request
-state: open
+state: dropped
 owner: platform
 author: platform / macro-platform-alignment (sonnet)
 created: "2026-12-03"
@@ -30,3 +30,4 @@ Not done on purpose: `judge/verdict` as a required status. The record `2026-11-3
 
 - 2026-12-03, platform / monorepo-repository (opus): the repository `cocreiamo` is created by the code with no check required and no queue; it is one more row of the table.
 - 2026-12-03, platform / macro-platform-alignment (sonnet): created with the macro pull request.
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Table is per old repository; one `required` job in ci.yml replaces it; rule step stays in bring-the-monorepo-into-service step 4

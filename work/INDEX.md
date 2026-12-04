@@ -13,11 +13,8 @@
 
 ### Work item
 
-- [Consumer alignment: every repository adopts \`work/\`, the generator, the shared workflows; AGENTS.md of consumers say 'a work item in work/' instead of 'an issue'](2026-12-03-consumer-alignment-every-repository-adopts-work-the.md): owner platform, priority high
 - [Monorepo: the ADRs of the folders join the one decisions register](2026-12-03-monorepo-one-decisions-register.md): owner platform, priority high
 - [Monorepo: rebind the credentials, the pipeline and the deploys to the monorepo](2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md): owner platform, priority high
-- [Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on](2026-12-03-operating-model-01-guard-tests-and-static-workflow-analysis-as.md): owner platform, priority high
-- [Replace the hosts register and \`working-across-hosts\` with \`working-modes\` (copilot and autonomous, hand-off)](2026-12-03-operating-model-09-replace-the-hosts-register-and-working-across.md): owner platform, priority high
 - [Delete GitHub issues after export and switch issues off (platform)](2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md): owner platform, priority high
 - [The coordinator session becomes a copilot: briefs are work items in git, not temporary files](2026-12-03-the-coordinator-session-becomes-a-copilot-briefs.md): owner founder/copilot, priority high
 - [\`touches\` binding: judge check and coordinator rule](2026-12-03-touches-binding-judge-check-and-coordinator-rule.md): owner platform, priority high
@@ -27,8 +24,6 @@
 - [Wire cost and status alerts to the backlog](2026-12-04-wire-cost-and-status-alerts-to-the-backlog.md): owner platform, priority high
 - [Add a second contact for spending and suspension notices](2026-11-28-add-a-second-contact-for-spending-and-suspension-notices.md): owner platform
 - [Activate the approval of applies by the pipeline: what the founder applies, sets and accepts](2026-12-03-activate-the-approval-of-applies-by-the-pipeline.md): owner platform
-- [Add concurrency to the commit-moment workflows](2026-12-03-add-concurrency-to-the-commit-moment-workflows.md): owner platform, priority normal
-- [Build and test only what a change touches, with a remote cache](2026-12-03-build-and-test-only-what-a-change-touches.md): owner platform
 - [ISO 12207 gap: capability map and models of the target platform](2026-12-03-capability-map-and-target-models.md): owner founder, priority normal
 - [Check that a closed postmortem names its protection](2026-12-03-check-that-a-closed-postmortem-names-its-protection.md): owner platform, priority normal
 - [Check that a product repository holds no platform setting](2026-12-03-check-that-a-product-holds-no-platform-setting.md): owner platform, priority normal
@@ -41,10 +36,8 @@
 - [Check the record of an exposed secret orders revoke first](2026-12-03-check-the-record-of-an-exposed-secret-orders-revoke-first.md): owner platform, priority normal
 - [Detect a denied action reached by another route](2026-12-03-detect-a-denied-action-reached-by-another-route.md): owner platform, priority normal
 - [Effectiveness review in learnings; owner and treatment plan in risks; \`risks/\` and \`postmortems/\` in architecture](2026-12-03-effectiveness-review-in-learnings-owner-and-treatment.md): owner platform, priority normal
-- [ISO 12207 gaps owned by other repositories (requests)](2026-12-03-gaps-handed-to-other-repositories.md): owner founder, priority normal
 - [Generate a test-status page from the records](2026-12-03-generate-a-test-status-page-from-the-records.md): owner platform, priority normal
 - [Give every repository a place for design and allocate requirements to it](2026-12-03-give-every-repository-a-place-for-design.md): owner platform, priority normal
-- [Migrate anima backlog and infrastructure gaps.toml to \`work/\`](2026-12-03-migrate-anima-backlog-and-infrastructure-gaps-toml.md): owner platform, priority normal
 - [Monorepo: names for the infrastructure units that do not collide with services](2026-12-03-monorepo-infrastructure-unit-names-and-state.md): owner platform, priority normal
 - [Monorepo: one naming register](2026-12-03-monorepo-one-naming-register-and-hoisted-lint-config.md): owner platform, priority normal
 - [Monorepo: requirements in the same place and form in every folder](2026-12-03-monorepo-requirements-in-one-place.md): owner platform, priority normal
@@ -54,25 +47,23 @@
 - [ISO 12207 gap: periodic review of the processes and of the risks](2026-12-03-process-and-risk-review-cycle.md): owner founder, priority normal
 - [Protect the work branches](2026-12-03-protect-work-branches.md): owner platform, priority normal
 - [Record integration anomalies and check the interfaces across repositories](2026-12-03-record-integration-anomalies-and-interface-checks.md): owner platform, priority normal
-- [Reproducible builds for the build cache: same input, same output, a shareable result](2026-12-03-reproducible-builds-for-the-build-cache.md): owner platform
 - [Require code-owner review on the governance paths](2026-12-03-require-code-owner-review-on-the-governance-paths.md): owner platform, priority normal
 - [Require the founder's review on legal texts](2026-12-03-require-the-founders-review-on-legal-texts.md): owner platform, priority normal
 - [Require the verdict check from the reviewer identity only](2026-12-03-require-the-verdict-check-from-the-reviewer-identity-only.md): owner platform, priority normal
 - [Run the test sheriff on failed runs](2026-12-03-run-the-test-sheriff-on-failed-runs.md): owner platform, priority normal
 - [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
-- [Ticket fields, state machine and transition rights in the \`work/\` format; \`Work:\` trailer](2026-12-03-ticket-fields-state-machine-and-transition-rights.md): owner platform, priority normal
+- [Refresh third-party snapshots with Copybara](2026-12-04-refresh-third-party-snapshots-with-copybara.md): owner platform, priority normal
+- [Review the factory dispatcher](2026-12-04-review-the-factory-dispatcher.md): owner platform, priority normal
+- [Sign the contributor licence agreement with a workflow](2026-12-04-sign-the-contributor-licence-agreement-with-a-workflow.md): owner platform, priority normal
+- [Turn secret scanning alerts into work records](2026-12-04-turn-secret-scanning-alerts-into-work-records.md): owner platform, priority normal
 - [ISO 12207 gap: analysis records, validation criteria and activation records](2026-12-03-analysis-assumptions-validation-criteria-and-activation.md): owner founder, priority low
 - [anima applies the decisions on the contradictions after the freeze](2026-12-03-anima-applies-the-decisions-on-the-contradictions-after-the-freeze.md): owner platform, priority low
 - [Compliance profile of ISO/IEC/IEEE 12207:2026](2026-12-03-compliance-profile-12207-2026.md): owner founder, priority low
 - [dotgithub applies the decisions on the contradictions](2026-12-03-dotgithub-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
-- [Gate 3: what GitHub offers so that a one-way door needs the founder's second factor](2026-12-03-gate-3-second-factor-research.md): owner founder, priority low
-- [GLOSSARY.md of .github takes the terms of decision 38 and AI assistant](2026-12-03-glossary-takes-the-terms-of-decision-38-and-ai-assistant.md): owner platform, priority low
 - [infrastructure applies the decisions on the contradictions](2026-12-03-infrastructure-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
-- [Distillation plan: where each captured learning goes](2026-12-03-learning-distillation-plan.md): owner platform, priority low
 - [One trace library: @Applicability and @Example move to .github](2026-12-03-one-trace-library-applicability-moves-to-github.md): owner platform, priority low
 - [ISO 12207 gap: operation support, maintenance data and disposal records](2026-12-03-operation-maintenance-and-disposal-records.md): owner founder, priority low
-- [Comparison of what exists against the five gates of the shape at scale](2026-12-03-shape-at-scale-comparison.md): owner founder, priority low
 - [The memory of the parent session holds only preferences and pointers](2026-12-03-the-parent-sessions-memory-moves-to-git.md): owner founder, priority low
 - [The private repository rogita has no GitHub merge queue on the Team plan](2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md): owner platform, priority low
 
@@ -94,18 +85,13 @@
 
 ### Change request
 
-- [Adopt the standards of the shared repository](2026-11-27-adopt-the-standards-of-the-shared-repository.md): owner platform
 - [naming.toml: add the role 'staging' to image namespaces](2026-11-29-naming-toml-add-the-role-staging-to-image-namespaces.md): owner platform
-- [Reusable workflows: runner label and cache key as inputs](2026-11-29-reusable-workflows-runner-label-and-cache-key-as-inputs.md): owner platform
 - [Three facts about packages from the platform's publication gate, to enter the standards](2026-11-29-three-facts-about-packages-from-the-platforms-publication.md): owner platform
-- [A build cache and a mirror of pinned downloads for the product](2026-11-30-a-build-cache-and-a-mirror-of-pinned-downloads-for-the.md): owner platform
 - [Apps, secrets and a ruleset for the product's agents on the hosting platform](2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md): owner platform
 - [Require the verdict of the judge on the product's main branch, and allow auto-merge](2026-11-30-require-the-verdict-of-the-judge-on-the-products-main.md): owner platform
 - [Serve the product's plan as a static site](2026-11-30-serve-the-products-plan-as-a-static-site.md): owner platform
-- [Updates: add architecture, status and publish to the installation of the updates App](2026-12-03-add-architecture-status-and-publish-to-the-updates-installation.md): owner platform
 - [Automatic approval of applies, 3 of 3: versioned, recoverable state](2026-12-03-approve-applies-by-the-pipeline-3-versioned-recoverable-state.md): owner platform
 - [Bring the monorepo repository into service: push its history, enforce its rule, reach it with the Apps](2026-12-03-bring-the-monorepo-repository-into-service.md): owner platform
-- [Require the shared checks on .github, publish and the two sites, and open their merge queue](2026-12-03-require-the-shared-checks-on-the-repositories-that-lack-them.md): owner platform
 - [Bring back the review of the code owners when the AI author App opens the pull requests](2026-12-03-return-code-owner-review-for-the-ai-author-pull-requests.md): owner platform
 - [Checks still to write for the requirements extracted from what exists](2026-12-03-write-the-checks-of-the-reverse-extracted-requirements.md): owner platform
 
@@ -119,13 +105,7 @@
 
 ### Discussion
 
-- [Dependency Dashboard](2026-11-28-dependency-dashboard.md): owner platform
 - [Judges' notes that did not reopen a lot](2026-11-29-judges-notes-that-did-not-reopen-a-lot.md): owner platform
-- [Dependency Dashboard](2026-11-30-dependency-dashboard.md): owner platform
-- [Dependency Dashboard](2026-11-30-dependency-dashboard-build-cache.md): owner platform
-- [Dependency Dashboard](2026-11-30-dependency-dashboard-shared.md): owner platform
-- [Dependency Dashboard](2026-11-30-dependency-dashboard-sites.md): owner platform
-- [Dependency Dashboard](2026-11-30-dependency-dashboard-www.md): owner platform
 
 ## Future
 
@@ -143,7 +123,6 @@
 - [Event orchestration: cancel-in-progress per record; record-version binding; judge rejects stale deliveries](2026-12-03-event-orchestration-cancel-in-progress-per-record.md): owner platform, priority normal
 - [Full-text search over sessions, commits and records](2026-12-03-full-text-search-over-sessions-commits-and-records.md): owner platform
 - [Assistant service always available (gateway as a service, supported runtime)](2026-12-03-interface-server-as-code-with-openclaw-installed.md): owner founder, priority normal
-- [Migrate the public repositories into one public monorepo, without anima](2026-12-03-migrate-to-the-public-monorepo.md): owner founder, priority normal
 - [Tell the maintainer of a drift pull request on the AI assistant's channel](2026-12-03-notify-the-drift-pull-request-on-the-assistants-channel.md): owner platform, priority normal
 - [Organization router: routing rules in git, people and channels in the secret store, reply endpoint (the reply path is OpenClaw's, not a separate endpoint: see the interface server)](2026-12-03-operating-model-18-organization-router-routing-rules-in-git-people.md): owner platform, priority normal
 - [OpenClaw's minimal identity (a GitHub App: write \`work/\` records, send \`repository\_dispatch\`)](2026-12-03-operating-model-22-openclaw-s-minimal-identity.md): owner platform, priority normal
@@ -152,14 +131,15 @@
 - [The AI assistant sends only the measures that are out of threshold](2026-12-03-the-assistant-sends-only-out-of-threshold-measures.md): owner founder
 - [The metrics series also enters Anima's native observability](2026-12-03-the-metrics-series-also-enters-anima-observability.md): owner product
 - [Anima: a requirement and a check that the core never imports ee/](2026-12-03-anima-checks-that-the-core-never-imports-ee-after-the-freeze.md): owner product, priority low
-- [Create the private monorepo parallel to the public one](2026-12-03-create-the-private-monorepo.md): owner founder, priority low
 - [Reverse extraction of the requirements that are implied and not written](2026-12-03-reverse-extraction-of-implied-requirements.md): owner founder, priority low
 
 ## Done
 
 ### Work item
 
+- [Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on](2026-12-03-operating-model-01-guard-tests-and-static-workflow-analysis-as.md): owner platform, priority high
 - [Metrics generated from end-of-task records](2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md): owner platform, priority high
+- [Replace the hosts register and \`working-across-hosts\` with \`working-modes\` (copilot and autonomous, hand-off)](2026-12-03-operating-model-09-replace-the-hosts-register-and-working-across.md): owner platform, priority high
 - [Inventory of what exists on Google Cloud, GitHub and Cloudflare](2026-11-27-inventory-of-what-exists-on-google-cloud-github-and.md): owner platform
 - [Verify that the plan Environment can serve both pull requests and the drift check](2026-11-27-verify-that-the-plan-environment-can-serve-both-pull.md): owner platform
 - [Verify what Renovate detects on its first run](2026-11-27-verify-what-renovate-detects-on-its-first-run.md): owner platform
@@ -171,12 +151,21 @@
 - [Sending mail: give the pipeline access to the mail service, then adopt it](2026-11-28-sending-mail-give-the-pipeline-access-to-the-mail-service.md): owner platform
 - [naming.toml: drop the pending cloud-resource entry](2026-11-29-naming-toml-drop-the-pending-cloud-resource-entry.md): owner platform
 - [A standard and a reusable workflow for the repository of a site](2026-11-30-a-standard-and-a-reusable-workflow-for-the-repository-of-a.md): owner platform
+- [Add concurrency to the commit-moment workflows](2026-12-03-add-concurrency-to-the-commit-moment-workflows.md): owner platform, priority normal
 - [Generate the measures of the way of working from the files](2026-12-03-generate-the-measures-of-the-way-of-working-from-the-files.md): owner platform, priority normal
+- [Migrate anima backlog and infrastructure gaps.toml to \`work/\`](2026-12-03-migrate-anima-backlog-and-infrastructure-gaps-toml.md): owner platform, priority normal
+- [Migrate the public repositories into one public monorepo, without anima](2026-12-03-migrate-to-the-public-monorepo.md): owner founder, priority normal
 - [Phase 3 of the migration epic: what is left, who does it and why](2026-12-03-phase-3-what-is-left-for-the-founder-and-for-others.md): owner platform
 - [Rename the generator requirement named after a product](2026-12-03-rename-the-generator-requirement-named-after-a-product.md): owner platform, priority normal
 - [Scan the history for secrets in the check task](2026-12-03-scan-the-history-for-secrets-in-the-check-task.md): owner platform, priority normal
+- [Ticket fields, state machine and transition rights in the \`work/\` format; \`Work:\` trailer](2026-12-03-ticket-fields-state-machine-and-transition-rights.md): owner platform, priority normal
+- [Create the private monorepo parallel to the public one](2026-12-03-create-the-private-monorepo.md): owner founder, priority low
+- [Gate 3: what GitHub offers so that a one-way door needs the founder's second factor](2026-12-03-gate-3-second-factor-research.md): owner founder, priority low
+- [GLOSSARY.md of .github takes the terms of decision 38 and AI assistant](2026-12-03-glossary-takes-the-terms-of-decision-38-and-ai-assistant.md): owner platform, priority low
 - [ISO 12207 gap: taxonomy, retention and skills list](2026-12-03-knowledge-and-information-records.md): owner founder, priority low
+- [Distillation plan: where each captured learning goes](2026-12-03-learning-distillation-plan.md): owner platform, priority low
 - [ISO 12207 gap: allocation of resources and planning criteria](2026-12-03-portfolio-allocation-and-planning-records.md): owner founder, priority low
+- [Comparison of what exists against the five gates of the shape at scale](2026-12-03-shape-at-scale-comparison.md): owner founder, priority low
 
 ### Problem report
 
@@ -187,6 +176,7 @@
 - [Delete the branch of a merged pull request, on anima and as a default](2026-11-28-delete-the-branch-of-a-merged-pull-request-on-anima-and-as.md): owner platform
 - [Source control: five settings asked by the anima repository](2026-11-28-source-control-five-settings-asked-by-the-anima-repository.md): owner platform
 - [Publication to the product's container packages only from its default branch](2026-11-29-publication-to-the-products-container-packages-only-from.md): owner platform
+- [A build cache and a mirror of pinned downloads for the product](2026-11-30-a-build-cache-and-a-mirror-of-pinned-downloads-for-the.md): owner platform
 - [Confine the Apps of the product's AI agents to the branches agent/\*\*](2026-12-01-confine-the-apps-of-the-products-ai-agents-to-the-branches.md): owner platform
 - [Automatic approval of applies, 1 of 3: a check that reads the plan, counts destroys and recognises doors](2026-12-03-approve-applies-by-the-pipeline-1-a-check-that-reads-the-plan.md): owner platform
 - [Automatic approval of applies, 2 of 3: the reviewer verdict required before an apply](2026-12-03-approve-applies-by-the-pipeline-2-the-reviewer-verdict.md): owner platform
@@ -206,3 +196,28 @@
 
 - [Drift: the resources differ from the code](2026-11-28-drift-the-resources-differ-from-the-code.md): owner platform
 - [Drift: the resources differ from the code](2026-11-30-drift-the-resources-differ-from-the-code.md): owner platform
+
+## Dropped
+
+### Work item
+
+- [Consumer alignment: every repository adopts \`work/\`, the generator, the shared workflows; AGENTS.md of consumers say 'a work item in work/' instead of 'an issue'](2026-12-03-consumer-alignment-every-repository-adopts-work-the.md): owner platform, priority high
+- [Build and test only what a change touches, with a remote cache](2026-12-03-build-and-test-only-what-a-change-touches.md): owner platform
+- [ISO 12207 gaps owned by other repositories (requests)](2026-12-03-gaps-handed-to-other-repositories.md): owner founder, priority normal
+- [Reproducible builds for the build cache: same input, same output, a shareable result](2026-12-03-reproducible-builds-for-the-build-cache.md): owner platform
+
+### Change request
+
+- [Adopt the standards of the shared repository](2026-11-27-adopt-the-standards-of-the-shared-repository.md): owner platform
+- [Reusable workflows: runner label and cache key as inputs](2026-11-29-reusable-workflows-runner-label-and-cache-key-as-inputs.md): owner platform
+- [Updates: add architecture, status and publish to the installation of the updates App](2026-12-03-add-architecture-status-and-publish-to-the-updates-installation.md): owner platform
+- [Require the shared checks on .github, publish and the two sites, and open their merge queue](2026-12-03-require-the-shared-checks-on-the-repositories-that-lack-them.md): owner platform
+
+### Discussion
+
+- [Dependency Dashboard](2026-11-28-dependency-dashboard.md): owner platform
+- [Dependency Dashboard](2026-11-30-dependency-dashboard.md): owner platform
+- [Dependency Dashboard](2026-11-30-dependency-dashboard-build-cache.md): owner platform
+- [Dependency Dashboard](2026-11-30-dependency-dashboard-shared.md): owner platform
+- [Dependency Dashboard](2026-11-30-dependency-dashboard-sites.md): owner platform
+- [Dependency Dashboard](2026-11-30-dependency-dashboard-www.md): owner platform

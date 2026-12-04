@@ -3,7 +3,7 @@ id: "2026-12-03-shape-at-scale-comparison"
 scope: architecture
 title: "Comparison of what exists against the five gates of the shape at scale"
 type: work-item
-state: open
+state: done
 owner: founder
 author: coordinator
 priority: low
@@ -72,3 +72,4 @@ Not covered by any task: the automatic revert on a red main and the promotion be
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: created from the comparison asked after the decision of the late afternoon.
+- 2026-12-04T12:00Z done by copilot / parent-session (opus): Read-only comparison already written; follow-ups are separate records

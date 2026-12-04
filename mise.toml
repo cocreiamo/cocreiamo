@@ -62,6 +62,7 @@ run = [
   "mise run work:index:check",
   "mise run naming:check",
   "mise run comments:check",
+  "mise run adr:check",
   "mise run lint",
   "prettier --check .",
   "taplo fmt --check",
@@ -103,7 +104,6 @@ run = [
   "mise run //services/status:check",
   "mise run //releases:check",
   "mise run //www:check",
-  "mise run adr:check",
   "mise run root:check",
 ]
 

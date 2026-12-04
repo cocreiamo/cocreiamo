@@ -1,0 +1,7 @@
+{
+    "releases": "0.0.0",
+    "services/build-cache": "0.0.0",
+    "services/sites": "0.0.0",
+    "services/status": "0.0.0",
+    "www": "0.0.0"
+}
