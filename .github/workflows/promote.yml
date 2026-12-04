@@ -63,4 +63,4 @@ jobs:
       - env:
           COMPONENT: ${{ matrix.component }}
           GH_TOKEN: ${{ github.token }}
-        run: mise run components:promote "$COMPONENT"
+        run: mise run //shared:components:promote "$COMPONENT"
