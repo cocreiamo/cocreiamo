@@ -166,6 +166,9 @@ jobs:
           WRITE_OUTPUT: ${{ inputs.write-output }}
           TASK: ${{ inputs.task }}
           ARGUMENTS: ${{ inputs.arguments }}
+          # Tools that download from GitHub (the rulesets of tflint) are limited per address without a token, and
+          # the shared runners share addresses. This token only reads the repository (the job's permissions).
+          GITHUB_TOKEN: ${{ github.token }}
       # The Bazel server outlives the task; left running, the runner's cleanup of orphan processes waited on it
       # past the job's limit and the leg was cancelled after its check had passed. A folder without Bazel has
       # no server to stop, which is not a failure.

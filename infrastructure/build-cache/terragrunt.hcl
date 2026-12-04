@@ -6,20 +6,20 @@ include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
-locals {
-  # The name the bucket answers at is not public (ADR-0008).
-  private = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml"))
-  dns     = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/../dns/inputs.enc.yaml"))
+terraform {
+  source = "${get_parent_terragrunt_dir()}//build-cache"
+
+  exclude_from_copy = [".cache/**", "**/.terraform/**"]
 }
 
-inputs = {
-  account_id           = local.dns.account_id
-  hostname             = local.private.hostname
-  credentials_hostname = local.private.credentials_hostname
-  # The zones are described once, in the unit of the DNS; here the zone of
-  # the name is found by its name.
-  zones = { for zone in values(local.dns.zones) : zone.name => zone.id }
-  # Present only when the pipeline applies: a plan reads tokens with the
-  # token that reads (docs/runbooks/secrets.md).
-  token_that_changes_tokens = get_env("CLOUDFLARE_BOOTSTRAP_TOKEN", "")
-}
+# The names and the zones they are under are not public (ADR-0008). The zones
+# are the company's cell's; here the identifier of the one the names are under
+# is copied by `mise run cells:generate-inputs`, and read from no other unit.
+inputs = merge(
+  yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml")),
+  {
+    # Present only when the pipeline applies: a plan reads tokens with the
+    # token that reads (docs/runbooks/secrets.md).
+    token_that_changes_tokens = get_env("CLOUDFLARE_BOOTSTRAP_TOKEN", "")
+  }
+)

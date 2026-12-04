@@ -100,16 +100,17 @@ run "test_R20_main_branch_protected" {
   }
 }
 
-# The standard of the organization is the squash merge; no decision asks for
-# another method, so a main rule that allows the merge commit or the rebase
-# is a difference from it.
+# The standard of the organization is the squash merge; the private monorepo
+# also allows the merge commit, so that an import keeps its history (decision
+# 2026-12-04-the-private-monorepo-also-merges-with-a-merge-commit). Any other
+# main rule that allows the merge commit or the rebase is a difference.
 run "every_main_rule_merges_by_squash_only" {
   command = plan
 
   assert {
     condition = alltrue([
       for name, rule in github_repository_ruleset.this :
-      rule.rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"])
+      toset(rule.rules[0].pull_request[0].allowed_merge_methods) == toset(name == "cocreiamo-private-main" ? ["merge", "squash"] : ["squash"])
       if length(rule.rules[0].pull_request) > 0
     ])
     error_message = "A main rule allows the squash merge only."
@@ -267,10 +268,9 @@ run "the_monorepo_is_created_public_and_empty_by_the_code" {
   }
 }
 
-# The rule of the monorepo's main branch is the standard one, with no check
-# until its first workflow exists, and it is enforced only once its history is
-# pushed (a rule that asks for a pull request refuses the first push).
-run "the_monorepo_main_rule_waits_for_its_history" {
+# The rule of the monorepo's main branch is the standard one with its required
+# check and the merge queue, enforced now that its history is pushed.
+run "the_monorepo_main_rule_is_enforced" {
   command = plan
 
   assert {
@@ -280,9 +280,10 @@ run "the_monorepo_main_rule_waits_for_its_history" {
       github_repository_ruleset.this["cocreiamo-main"].rules[0].non_fast_forward,
       github_repository_ruleset.this["cocreiamo-main"].rules[0].deletion,
       github_repository_ruleset.this["cocreiamo-main"].rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"]),
-      length(github_repository_ruleset.this["cocreiamo-main"].rules[0].required_status_checks) == 0,
+      github_repository_ruleset.this["cocreiamo-main"].rules[0].required_status_checks[0].required_check[*].context == tolist(["required"]),
+      length(github_repository_ruleset.this["cocreiamo-main"].rules[0].merge_queue) == 1,
       length(github_repository_ruleset.this["cocreiamo-main"].bypass_actors) == 0,
-      github_repository_ruleset.this["cocreiamo-main"].enforcement == (contains(local.history_pending_repositories, "cocreiamo") ? "disabled" : "active"),
+      github_repository_ruleset.this["cocreiamo-main"].enforcement == "active",
     ])
     error_message = "The monorepo's main rule must be the standard one, enforced once its history is in."
   }
@@ -301,5 +302,28 @@ run "the_monorepo_main_rule_waits_for_its_history" {
   assert {
     condition     = github_repository_ruleset.work_branches["cocreiamo"].enforcement == "active" && github_team_repository.founder["cocreiamo"].permission == "push"
     error_message = "The monorepo must have the work-branch rule and the founder team on it."
+  }
+}
+
+# The green refs and the release tags of the components are never deleted or
+# moved, for everyone.
+run "green_refs_and_release_tags_are_never_moved_or_deleted" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_repository_ruleset.green_refs["cocreiamo"].enforcement == "active",
+      github_repository_ruleset.green_refs["cocreiamo"].conditions[0].ref_name[0].include == tolist(["refs/heads/green/**"]),
+      github_repository_ruleset.green_refs["cocreiamo"].rules[0].non_fast_forward,
+      github_repository_ruleset.green_refs["cocreiamo"].rules[0].deletion,
+      github_repository_ruleset.release_tags["cocreiamo"].enforcement == "active",
+      github_repository_ruleset.release_tags["cocreiamo"].target == "tag",
+      github_repository_ruleset.release_tags["cocreiamo"].conditions[0].ref_name[0].include == tolist(["refs/tags/*-v*"]),
+      github_repository_ruleset.release_tags["cocreiamo"].rules[0].non_fast_forward,
+      github_repository_ruleset.release_tags["cocreiamo"].rules[0].deletion,
+      length(github_repository_ruleset.green_refs["cocreiamo"].bypass_actors) == 0,
+      length(github_repository_ruleset.release_tags["cocreiamo"].bypass_actors) == 0,
+    ])
+    error_message = "The green refs and the release tags must be refused deletion and force push, with no bypass."
   }
 }

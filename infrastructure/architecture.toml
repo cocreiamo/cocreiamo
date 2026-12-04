@@ -31,14 +31,14 @@ host = "Hosting platform"
 "unit:bootstrap" = "bootstrap: what the pipeline needs to run"
 "unit:organization" = "organization: who administers the cloud"
 "unit:source-control" = "source-control: rules of the repositories"
-"unit:dns" = "dns: zones and records"
-"unit:email" = "email: where mail goes"
-"unit:edge" = "edge: redirects"
-"unit:sites" = "sites: bucket, token and name of each site"
+"unit:dns" = "dns: forgets the zones the cells hold; deleted when every cell is applied"
+"unit:email" = "email: the sending account, its bounce topic and budget"
+"unit:edge" = "edge: forgets the redirects the cells hold; deleted when every cell is applied"
+"unit:sites" = "sites: the deploy token of the Worker and the registry of the sites"
 "unit:build-cache" = "build-cache: the bucket and tokens of the cache"
-"unit:status" = "status: database, queue and names of the status pages"
+"unit:status" = "status: database, queue and deploy token of the monitor"
 "unit:monitoring" = "monitoring: heartbeat of the drift check"
-"unit:tenants" = "tenants: a cloud project for each tenant"
+"unit:cells" = "cells: one tenant each, with its zones, mail, sites, status pages and project"
 "edge:zones" = "Zones, records, redirects, mail routing"
 "edge:sites-worker" = "Worker: sites"
 "edge:site-buckets" = "One bucket for each site"
@@ -67,7 +67,7 @@ to = "cloud:organization"
 what = "declares"
 
 [[edges]]
-from = "unit:tenants"
+from = "unit:cells"
 to = "cloud:organization"
 what = "declares projects"
 
@@ -77,19 +77,9 @@ to = "cloud:state"
 what = "is watched from outside"
 
 [[edges]]
-from = "unit:dns"
+from = "unit:cells"
 to = "edge:zones"
-what = "declares"
-
-[[edges]]
-from = "unit:email"
-to = "edge:zones"
-what = "declares mail"
-
-[[edges]]
-from = "unit:edge"
-to = "edge:zones"
-what = "declares redirects"
+what = "declares zones, redirects and mail routing"
 
 [[edges]]
 from = "unit:source-control"
@@ -97,22 +87,22 @@ to = "repo:anima"
 what = "rules of main, of every protected repository"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "edge:site-buckets"
 what = "creates, with a token for each"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "repo:cocreiamo-www"
 what = "writes the token in an Environment"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "repo:iambilotta-www"
 what = "writes the token in an Environment"
 
 [[edges]]
-from = "unit:sites"
+from = "unit:cells"
 to = "edge:sites-worker"
 what = "attaches the names"
 
@@ -204,7 +194,7 @@ what = "proposes updates, to every repository it lists"
 [[edges]]
 from = "repo:infrastructure"
 to = "repo:cocreiamo-private"
-what = "proposes updates"
+what = "proposes updates; hands a key over, to mirror the client sites"
 
 [[edges]]
 from = "repo:infrastructure"
@@ -222,7 +212,7 @@ to = "repo:status"
 what = "writes its token"
 
 [[edges]]
-from = "unit:status"
+from = "unit:cells"
 to = "edge:status-worker"
 what = "attaches the names status.<site>"
 

@@ -6,7 +6,9 @@ load("//shared/bazel:tofu.bzl", "tofu_suite")
 
 pytest_suite(
     hermetic = [
+        "test_cells.py",
         "test_classify.py",
+        "test_dependencies.py",
         "test_units.py",
     ],
     sandboxed_off = {
@@ -14,6 +16,7 @@ pytest_suite(
     },
     mise_only = {
         "test_budgets.py": "runs bazelisk",
+        "test_cells_trial.py": "runs terragrunt and tofu on a throwaway tree",
         "test_pipeline.py": "runs tofu",
         "test_pipeline_tasks.py": "runs git in a copy of the tasks",
         "test_repository.py": "runs mise tasks that run bazelisk",
@@ -28,10 +31,9 @@ tofu_suite(
     units = [
         "bootstrap",
         "build-cache",
-        "dns",
-        "edge",
         "email",
-        "modules/tenant",
+        "modules/cell",
+        "modules/platform-contract",
         "monitoring",
         "organization",
         "sites",

@@ -52,8 +52,6 @@ pending = [
   "test_only_the_reviewer_writes_the_verdict_and_the_findings_review",
   # The naming check enforces the form of a name, not its meaning; the review of each pull request reads the meaning. The one name that did not meet it, the generator requirement, was renamed (work item rename-the-generator-requirement-named-after-a-product).
   "test_a_name_says_its_role_and_never_the_product",
-  # No postmortem exists yet; the review of the first one is the verification.
-  "test_incident_is_recorded_before_any_fix_and_closed_with_a_protection",
   # Verified by the review of each pull request of a product; a check reading the files of a product repository is designed by the platform.
   "test_platform_things_are_requested_from_the_platform",
   # Requirements written on 2026-12-03 from the decisions of the evening list (founder decision 62):

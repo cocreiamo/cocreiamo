@@ -1,0 +1,25 @@
+---
+type: work-item
+state: open
+owner: platform
+assignee:
+author: platform / audit-parallelism (sonnet) from cocreiamo
+created: "2026-12-04"
+priority: normal
+scope: .
+satisfies: none
+satisfies-reason: "from the parallelism audit of 2026-12-04; the requirements it serves are proposed in the audit and not yet in the model"
+outcome: change
+links: ["architecture/strategy/parallelism-audit.md"]
+touches: ["work/INDEX.md", "mise.toml", "shared/skills/running-a-lot/SKILL.md"]
+---
+
+# Stop committing work/INDEX.md; generate it at integration
+
+## Description
+
+Findings 4 and 8 of the audit. The index changed in 17 of 169 commits and `work:index:check` forces every branch that adds a record to commit it, against rule 2 of running-a-lot. Needs the decision of the founder: generate it at integration or print it on demand. Also derive the CHECKS register of test_model.py and the file lists of pytest_suite so that a new check edits only its own file.
+
+## Log
+
+- 2026-12-04T15:00Z opened by platform / audit-parallelism (sonnet)

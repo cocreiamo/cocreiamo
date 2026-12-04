@@ -20,7 +20,7 @@ description = "Check the decisions, the learnings, the authorisations and the re
 # where the records are. The shared tasks take shared/ as their root: the
 # validator they download is kept in shared/.cache/, which the monorepo ignores.
 dir = "{{env.SHARED}}"
-run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26"'
+run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26 or closed_with_a_protection"'
 
 [tasks."metrics:series-check"]
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"

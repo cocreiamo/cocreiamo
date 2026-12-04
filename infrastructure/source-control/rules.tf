@@ -32,8 +32,10 @@ locals {
   # rule of their main branch is described but not enforced, because it asks
   # for a pull request, and a pull request needs a main to merge into (seen on
   # 2026-12-01). When the history is in, the name is removed here, by a pull
-  # request, and the rule is enforced.
-  history_pending_repositories = ["cocreiamo"]
+  # request, and the rule is enforced. None now: the history of the monorepo
+  # is in (founder decision of 2026-12-04, work record
+  # `work/2026-12-04-protect-the-main-branch-of-the-public-monorepo.md`).
+  history_pending_repositories = []
 
   rules = merge(local.main_rules, {
     for repository, integration in local.integration_branches :
@@ -62,20 +64,18 @@ locals {
       up_to_date    = false
       queue         = true
     }
-    # The organization's monorepo, created empty by this code. It has no
-    # workflow yet, so no check is required and no queue is used until its first
-    # check exists: the names of the shared checks ("check / check",
-    # "pull-request / Conventional Commits title", "pull-request / Dependency
-    # review") and the queue are added then (work record
-    # `work/2026-12-03-require-the-shared-checks-on-the-repositories-that-lack-them.md`).
+    # The organization's monorepo: a pull request, the one required check of
+    # its CI (`required` of ci.yml, which passes when every job that ran
+    # passed), the merge queue (ci.yml runs on `merge_group`), no force push
+    # or deletion, signed commits.
     cocreiamo-main = {
       repository    = "cocreiamo"
       name          = "main"
       branches      = ["~DEFAULT_BRANCH"]
       merge_methods = ["squash"]
-      checks        = []
+      checks        = ["required"]
       up_to_date    = false
-      queue         = false
+      queue         = true
     }
     # The personal site: it calls the shared workflow of a site, which reports
     # under this name. No queue until its workflows run on `merge_group`.
@@ -94,10 +94,12 @@ locals {
     # available to a private repository on the Team plan (decision of
     # 2026-12-03; Trunk.io is on the list of allowed providers for it).
     cocreiamo-private-main = {
-      repository    = "cocreiamo-private"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
+      repository = "cocreiamo-private"
+      name       = "main"
+      branches   = ["~DEFAULT_BRANCH"]
+      # An import keeps its history only through a merge commit (decision
+      # 2026-12-04-the-private-monorepo-also-merges-with-a-merge-commit).
+      merge_methods = ["squash", "merge"]
       checks        = []
       up_to_date    = false
       queue         = false
@@ -221,6 +223,58 @@ resource "github_repository_ruleset" "work_branches" {
 
   rules {
     non_fast_forward = true
+  }
+}
+
+# The green refs of the components (`green/<folder>`, decision
+# 2026-12-04-components-are-released-independently-from-their-own-green): a
+# green ref only advances, so it is never force pushed or deleted. No pull
+# request is asked, because a promotion opens none. Who may create or move it
+# is not bound here: the platform shows who bypasses a ruleset only to an
+# identity that can write it (GAP-009), so the plan would differ at every
+# plan.
+resource "github_repository_ruleset" "green_refs" {
+  for_each = toset(["cocreiamo"])
+
+  repository  = try(github_repository.created[each.key].name, each.key)
+  name        = "green-refs"
+  target      = "branch"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["refs/heads/green/**"]
+      exclude = []
+    }
+  }
+
+  rules {
+    non_fast_forward = true
+    deletion         = true
+  }
+}
+
+# The release tags of the components (`<component>-v<semver>`, the
+# baseline of a release): never deleted or moved, for everyone, with no bypass
+# (GAP-009).
+resource "github_repository_ruleset" "release_tags" {
+  for_each = toset(["cocreiamo"])
+
+  repository  = try(github_repository.created[each.key].name, each.key)
+  name        = "release-tags"
+  target      = "tag"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["refs/tags/*-v*"]
+      exclude = []
+    }
+  }
+
+  rules {
+    non_fast_forward = true
+    deletion         = true
   }
 }
 

@@ -1,0 +1,24 @@
+# Which schema governs which configuration file that is not code
+# (`mise run schemas:check`). A file that must have one is discovered from the
+# repository, so a new Worker or a new plain file of the platform without an
+# entry here fails the check.
+
+[[schema]]
+schema = "worker-config.schema.json"
+files = ["services/*/wrangler.jsonc"]
+
+[[schema]]
+schema = "repositories.schema.json"
+files = ["infrastructure/repositories.json"]
+
+[[schema]]
+schema = "writers.schema.json"
+files = ["services/*/writers.json"]
+
+[[schema]]
+schema = "deadlines.schema.json"
+files = ["infrastructure/deadlines.yaml"]
+
+[[schema]]
+schema = "configured-by-hand.schema.json"
+files = ["infrastructure/configured-by-hand.yaml"]

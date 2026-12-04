@@ -17,4 +17,9 @@ package BuildsShareARemoteCacheAndRunOnlyAffectedTargets {
         subject tools : Toolchain;
         objective { verify buildsShareARemoteCacheAndRunOnlyAffectedTargets; }
     }
+
+    verification def test_the_comparison_is_made_once_for_components_and_tests {
+        subject tools : Toolchain;
+        objective { verify buildsShareARemoteCacheAndRunOnlyAffectedTargets; }
+    }
 }

@@ -1,7 +1,7 @@
 /* ISO/IEC/IEEE 12207:2026, clause 6.4.1, in the organization's words.
  *
  * Evidence: strategy/vision.md, business-model.md, gap-analysis.md, principles.md; decision the-vision-text-is-the-target-contradictions-are-resolved-one-by-one.
- * Gap: capabilities/ is empty (C28); the alternatives of solution classes (d, e) are in decisions and are not linked to the problem statement (g). Work: work/2026-12-03-capability-map-and-target-models.md
+ * Gap: capabilities/ holds the first nine rows, each traced to the decision that establishes it (C28); the problem statements of strategy/gap-analysis.md are linked to the decisions that answer them (g). Work: work/2026-12-03-capability-map-and-target-models.md
  */
 package Iso12207Clause641 {
     private import Traceability::*;

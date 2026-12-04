@@ -1,16 +1,24 @@
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:sysml.bzl", "model_check", "model_export")
+load("@aspect_rules_js//js:defs.bzl", "js_library")
 load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@npm//services/sites:vitest/package_json.bzl", vitest = "bin")
 load("//shared/bazel:node.bzl", "node_tests", "vitest_suite")
 
 npm_link_all_packages(name = "node_modules")
 
-vitest_suite(vitest.vitest_test)
+vitest_suite(vitest.vitest_test, data = ["//services:bindings"])
 
 node_tests(
     name = "cli_test",
     tests = ["tests/cli/site.node-test.mjs"],
+)
+
+# The contracts the consumers of other components write here (Pact), which their providers verify.
+js_library(
+    name = "contracts",
+    srcs = glob(["contracts/*.json"]),
+    visibility = ["//visibility:public"],
 )
 
 component(deps = ["//shared"])

@@ -6,8 +6,12 @@ The one reader of the organization: the tests of this repository and the task
 Standard library only.
 """
 
+import fcntl
+import functools
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -30,24 +34,42 @@ def _bazel(repository, *arguments):
     ).stdout
 
 
-_EXPORTED = {}
+def _export_key(repository, directory):
+    """A digest of every input of an export: the names and content of the files, the pinned
+    pilot, and the two sources of the tool that runs it."""
+    digest = hashlib.sha256(os.environ.get("SYSML_PILOT_SHA256", "").encode())
+    for name in ("sysml_export.py", "sysml_pilot.py"):
+        digest.update((repository / "shared" / "bazel" / name).read_bytes())
+    for file in sorted(directory.rglob("*.sysml")):
+        digest.update(str(file.relative_to(directory)).encode() + b"\0")
+        digest.update(file.read_bytes() + b"\0")
+    return digest.hexdigest()
 
 
 def _export_directory(repository, directory):
     """The export of a directory of SysML files outside any folder's target, by the same tools.
-    The pilot takes about half a minute a run, so a directory whose files have the content of one
-    already exported in this process is not exported again."""
-    key = tuple(
-        (str(file.relative_to(directory)), file.read_bytes())
-        for file in sorted(directory.rglob("*.sysml"))
-    )
-    done = _EXPORTED.get(key)
-    if done is None or not done.is_file():
-        done = _EXPORTED[key] = _export_directory_uncached(repository, directory)
+    The pilot takes about half a minute a run, so the export is kept under `.cache/` by the
+    digest of its inputs (`_export_key`): a directory with the content of one already exported,
+    by this process or another worker, is not exported again. A lock per key makes a second
+    caller of the same content wait for the first instead of running the pilot again."""
+    folder = repository / ".cache" / "model-exports"
+    folder.mkdir(parents=True, exist_ok=True)
+    key = _export_key(repository, directory)
+    done = folder / f"{key}.json"
+    with open(folder / f"{key}.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if not done.is_file():
+            produced = _export_directory_uncached(repository, directory)
+            staging = done.with_suffix(f".{os.getpid()}.tmp")
+            shutil.copyfile(produced, staging)
+            staging.replace(done)
     return done
 
 
-def _export_directory_uncached(repository, directory):
+@functools.cache
+def _pilot_tools(repository):
+    """The exporter tool, the pilot's exporter and its library, built once per process: each
+    bazelisk call waits for every other command on the Bazel server of the checkout."""
     labels = (
         "//shared/bazel:sysml_export",
         "@sysml_pilot//:to_json",
@@ -61,6 +83,11 @@ def _export_directory_uncached(repository, directory):
     library = (
         Path(_bazel(repository, "info", "output_base").strip()) / pilot / "library.tar"
     )
+    return tool, exporter, library
+
+
+def _export_directory_uncached(repository, directory):
+    tool, exporter, library = _pilot_tools(repository)
     files = [
         f"{file}={file.relative_to(directory)}"
         for file in sorted(directory.rglob("*.sysml"))
@@ -73,11 +100,12 @@ def _export_directory_uncached(repository, directory):
     return out
 
 
-def export_model(source=None, root=None):
+def export_model(source=None, root=None, build=True):
     """Elements of the model of a folder, by id: the JSON that Bazel builds as the target
     `model_export` of the folder's BUILD.bazel, which caches it by the content of the model's
     files. `root` is the folder (default: the working directory). A `source` that is a
-    directory outside `root` (a fixture of a test) is exported by the same tools instead."""
+    directory outside `root` (a fixture of a test) is exported by the same tools instead.
+    `build=False` reads the export a caller has just built with the folder's other targets."""
     root = Path(root or os.environ.get("MISE_PROJECT_ROOT") or Path.cwd()).resolve()
     repository = monorepo_root(root)
     package = root.relative_to(repository).as_posix()
@@ -92,12 +120,19 @@ def export_model(source=None, root=None):
         elements = (e.get("payload", e) for e in exported)
         return {e["@id"]: e for e in elements}
     target = f"//{'' if package == '.' else package}:model_export"
-    subprocess.run(
-        ["bazelisk", "build", "--noshow_progress", "--ui_event_filters=-info", target],
-        cwd=repository,
-        check=True,
-        stdout=subprocess.DEVNULL,
-    )
+    if build:
+        subprocess.run(
+            [
+                "bazelisk",
+                "build",
+                "--noshow_progress",
+                "--ui_event_filters=-info",
+                target,
+            ],
+            cwd=repository,
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
     name = "model_export.json"
     path = repository / "bazel-bin" / ("" if package == "." else package) / name
     exported = json.loads(path.read_text())

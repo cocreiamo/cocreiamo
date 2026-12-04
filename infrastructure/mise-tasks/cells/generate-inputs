@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+#MISE description="Write the inputs of the cells and of the platform from the encrypted files of the layers they replace (ADR-0022); prints counts and paths, never a value"
+#USAGE flag "--ref <ref>" default="origin/main" help="The commit that still holds the old encrypted files"
+#
+# Needs the maintainer's own sign-in: the identifiers only the old states hold
+# are read with `show -json` of the old units, and the files are decrypted with
+# the key of the maintainer.
+set -euo pipefail
+
+# shellcheck source=mise-tasks/pipeline/lib.sh
+source "$(dirname "$0")/../pipeline/lib.sh"
+cd "$root"
+sign_in
+credentials plan
+exec uv run --locked python "$(dirname "$0")/generate_inputs.py" --ref "${usage_ref:?}" --root "$(dirname "$root")"

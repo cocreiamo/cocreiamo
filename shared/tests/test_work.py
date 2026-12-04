@@ -100,6 +100,31 @@ def test_work_records_well_formed_detects_violation():
     )
 
 
+# ---- anIntegrationAnomalyNamesItsInterface -----------------------------------------
+
+ANOMALY = (
+    GOOD.replace("work-item", "problem-report")
+    .replace("touches: []", "touches: []\nintegration: sites/page-contract")
+    .replace(
+        "## Log",
+        "## Evidence\n\nx\n\n## Interface\n\nSites expected a page, got none.\n\n## Log",
+    )
+)
+
+
+def test_an_integration_anomaly_names_its_interface():
+    assert wt.record_faults(STEM, ANOMALY) == []
+
+
+def test_an_integration_anomaly_names_its_interface_detects_violation():
+    assert wt.record_faults(STEM, ANOMALY.replace("## Interface", "## Other"))
+    assert wt.record_faults(STEM, ANOMALY.replace("sites/page-contract", "Sites"))
+    assert wt.record_faults(STEM, ANOMALY.replace("problem-report", "work-item"))
+    assert wt.record_faults(
+        STEM, ANOMALY.replace("Sites expected a page, got none.\n\n", "")
+    )
+
+
 # ---- workIndexEqualsGeneratorOutput ------------------------------------------------
 
 

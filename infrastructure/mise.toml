@@ -27,15 +27,22 @@ RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
 TG_DOWNLOAD_DIR = "{{config_root}}/.cache/terragrunt"
 # OpenTofu keeps each provider it downloads here, so a unit that needs one already fetched does not download it again; the checksums of the lock file still guard it.
 TF_PLUGIN_CACHE_DIR = "{{config_root}}/.cache/plugins"
+# The rulesets of tflint (.tflint.hcl) are installed here, never beside the code.
+TFLINT_PLUGIN_DIR = "{{config_root}}/.cache/tflint-plugins"
 
 [tasks."code:check"]
 description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
 run = [
   "tofu fmt -check -recursive",
   "terragrunt hcl fmt --check",
+  "tflint --init",
   "tflint --recursive",
   "trivy config --quiet --exit-code 1 --skip-dirs .cache .",
 ]
+
+[tasks."dag:show"]
+description = "Print the graph of the units, in DOT: which unit applies after which (the dependency blocks of the units)"
+run = "terragrunt dag graph --no-tips"
 
 [tasks."model:check"]
 description = "Validate the SysML v2 requirements model"
@@ -60,7 +67,7 @@ run = "uv run --locked pytest"
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [
-  "shellcheck -x mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/pipeline/merge-settings mise-tasks/pipeline/token-permissions",
+  "shellcheck -x mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/pipeline/merge-settings mise-tasks/pipeline/token-permissions mise-tasks/cells/generate-inputs mise-tasks/cells/generate-scaffold",
 ]
 
 [tasks.format]
@@ -78,6 +85,10 @@ depends = [
   "requirements:trace",
   "test",
 ]
+
+[tasks."cells:test-trial"]
+description = "Try the migration to cells on a throwaway tree: what a change selects, the action of a removed block, and whether a failed cell stops the others"
+run = "uv run --locked pytest tests/repository/test_cells_trial.py"
 
 [tasks."pipeline:classify"]
 description = "Classify the saved plans: no destroy, replace, import or one-way door lets the pipeline approve the apply (ADR-0021)"

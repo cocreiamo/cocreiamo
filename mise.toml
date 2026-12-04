@@ -34,6 +34,7 @@ trivy = "0.77.0"
 "npm:release-please" = "17.11.2"
 java = "temurin-21.0.13+9.0.LTS"
 "pipx:reuse" = "6.3.0"
+"pipx:check-jsonschema" = "0.40.0"
 "npm:prettier" = "3.10.1"
 "github:joshrotenberg/adrs" = "0.13.0"
 gitleaks = "8.30.1"
@@ -70,6 +71,8 @@ depends = [
   "work:check",
   "work:index:check",
   "naming:check",
+  "schemas:check",
+  "interfaces:check",
   "comments:check",
   "adr:check",
   "lint",
@@ -150,6 +153,18 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --root 
 [tasks."work:index:check"]
 description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check --root .'
+
+[tasks."schemas:check"]
+description = "Check that every configuration file that is not code has a schema (shared/schemas/map.toml) and matches it"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:schemas_check -- --root .'
+
+[tasks."interfaces:check"]
+description = "Check the map of the interfaces: every component declares its descriptor, every consumer names a declared provider, every interface has a contract test"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:interfaces_check -- check --root .'
+
+[tasks."interfaces:test"]
+description = "Run the contract test of every provider against its consumers, across the folders (the scheduled check)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:interfaces_check -- test --root .'
 
 [tasks."naming:check"]
 description = "Check the names of every folder against the organization's register and the folder's own"
@@ -299,6 +314,10 @@ run = 'python3 -I -B "$SHARED/mise-tasks/ci/critical_path.py"'
 [tasks."links:check"]
 description = "Check that every link of the documents to a file of the repository resolves, without the network"
 run = "lychee --no-progress --offline --exclude-path third_party --exclude-path node_modules --exclude-path .cache --exclude-path .worktrees --exclude-path www/src '**/*.md'"
+
+[tasks."branches:check-age"]
+description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:branches_check -- --root .'
 
 [tasks."links:check-external"]
 description = "Check that every link of the documents resolves, those to the outside included"

@@ -1,23 +1,20 @@
-# What a site served by the organization's Worker has on the platforms: its
-# bucket, the token its repository publishes with, and that token in the
-# repository (requirement R43). The Worker itself is the repository `sites`.
+# What the platform of the sites has: the token and the Environment the
+# repository of the Worker deploys with, and the one list of the sites
+# (requirement R43, R47). What a site has is in its tenant's cell (ADR-0022).
 
 include "root" {
   path = find_in_parent_folders("root.hcl")
 }
 
-locals {
-  # Which repository and bucket a key stands for is not public (ADR-0008).
-  private = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml"))
-  dns     = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/../dns/inputs.enc.yaml"))
+# The unit calls the contract module, which is outside its directory: the
+# whole tree is copied, and the unit runs from its own folder.
+terraform {
+  source = "${get_parent_terragrunt_dir()}//sites"
+
+  exclude_from_copy = [".cache/**", "**/.terraform/**"]
 }
 
 inputs = {
-  account_id = local.dns.account_id
-  sites      = local.private.sites
-  # The zones are described once, in the unit of the DNS; here a name is
-  # matched to the identifier of its zone.
-  zones = { for zone in values(local.dns.zones) : zone.name => zone.id }
   # Present only when the pipeline applies: a plan reads tokens with the
   # token that reads (docs/runbooks/secrets.md).
   token_that_changes_tokens = get_env("CLOUDFLARE_BOOTSTRAP_TOKEN", "")
