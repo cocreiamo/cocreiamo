@@ -1,6 +1,9 @@
 # The founder team owns the paths that govern the organization and the platform, including this
 # file (the founder's decision of 2026-12-03: a team, not a personal account; continuity is
-# changing who is in the team). One section per folder; a path not named here has no owner.
+# changing who is in the team). One section per top-level folder, each owned as a whole, then the paths
+# inside it that govern the platform; the team is the one that infrastructure/source-control declares. The
+# platform asks for the code owner's review only where a rule lists the repository
+# (`code_owner_review_repositories` in rules.tf: none for now).
 
 # The root: the workflows, the rules, the configuration of the tools.
 /CODEOWNERS @cocreiamo/founder
@@ -11,10 +14,12 @@
 # shared: the standards, the roles, the hooks and the generator every folder obeys.
 /shared/ @cocreiamo/founder
 
+/anima/ @cocreiamo/founder
 # anima: the requirements of the product, written before any code.
 /anima/requirements/ @cocreiamo/founder
 /anima/ee/ @cocreiamo/founder
 
+/architecture/ @cocreiamo/founder
 # architecture: the strategy, the decisions and the portfolio.
 /architecture/strategy/ @cocreiamo/founder
 /architecture/decisions/ @cocreiamo/founder
@@ -23,12 +28,20 @@
 # infrastructure: everything that changes the platform.
 /infrastructure/ @cocreiamo/founder
 
+/releases/ @cocreiamo/founder
 # releases: what decides which image is released.
 /releases/routes @cocreiamo/founder
 /releases/copy @cocreiamo/founder
 
+/services/ @cocreiamo/founder
 # services: the decisions of each service.
 /services/build-cache/docs/adr/ @cocreiamo/founder
 /services/build-cache/writers.json @cocreiamo/founder
 /services/sites/docs/adr/ @cocreiamo/founder
 /services/status/docs/adr/ @cocreiamo/founder
+
+# The folders that hold no governing path of their own: owned as a whole all the same.
+/www/ @cocreiamo/founder
+/work/ @cocreiamo/founder
+/third_party/ @cocreiamo/founder
+/LICENSES/ @cocreiamo/founder

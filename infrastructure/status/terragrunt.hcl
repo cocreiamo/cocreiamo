@@ -14,9 +14,18 @@ locals {
 }
 
 # A name status.<site> held by a record of the DNS unit cannot be given to
-# the Worker: that unit applies first.
-dependencies {
-  paths = ["../dns"]
+# the Worker: that unit applies first. It also reads the zones and the
+# account of that unit. `skip_outputs` keeps the values read as they are
+# today (see the unit of the sites).
+dependency "dns" {
+  config_path  = "../dns"
+  skip_outputs = true
+}
+
+# It also reads the list of the sites that the unit of the sites holds.
+dependency "sites" {
+  config_path  = "../sites"
+  skip_outputs = true
 }
 
 inputs = {

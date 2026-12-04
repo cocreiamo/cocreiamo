@@ -6,7 +6,7 @@
     "site": "bin/site.mjs"
   },
   "scripts": {
-    "test": "vitest run && node --test tests/cli/site.node-test.mjs",
+    "test": "vitest run && node --test tests/cli/site.node-test.mjs tests/contract/status-configuration.node-test.mjs",
     "coverage": "vitest run --coverage",
     "types": "mkdir -p .cache && wrangler types .cache/worker-configuration.d.ts && tsc",
     "deploy": "wrangler deploy"
@@ -19,6 +19,7 @@
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.10.1",
     "@cloudflare/workers-types": "^5.20261129.1",
+    "@pact-foundation/pact": "17.1.4",
     "@types/node": "^26.6.11",
     "@vitest/coverage-istanbul": "^5.1.2",
     "fast-check": "^4.11.0",

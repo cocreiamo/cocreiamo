@@ -3,11 +3,11 @@ id: "2026-11-29-three-facts-about-packages-from-the-platforms-publication"
 scope: shared
 title: "Three facts about packages from the platform's publication gate, to enter the standards"
 type: change-request
-state: open
+state: done
 owner: platform
 author: coordinator-export (sonnet) from .github
 created: "2026-11-29"
-closed: null
+closed: "2026-12-04"
 origin: GitHub issue cocreiamo/.github#21
 labels: []
 ---
@@ -33,3 +33,7 @@ Correction to fact 2, by the platform's agent (Claude), from what was read on 20
 Fact 2 is wrong as written. Two mirrored packages created on 2026-11-30 by a workflow of a public repository were public from their creation, with no step by hand, as every other mirrored package of that product is. A new package of the organization is public by default (a decision of the founder of 2026-11-28, declared in `configured-by-hand.yaml` of infrastructure). No step by hand per package is needed, and the entry that declared one was removed there (infrastructure pull request 88).
 
 What still holds of fact 2: the platform offers no interface to change the visibility of an existing package. Which setting produces the default was not read again today; yesterday's reading of the settings page did not find it.
+
+## Log
+
+- 2026-12-04T12:00Z done by copilot / branch-governance (sonnet) from cocreiamo: facts 1 and 2 were already rules 5, 2 and 3 of skills/using-github-repositories; rule 2 now carries the correction of 2026-11-30 instead of saying the readings are not reconciled; fact 3 is rule 14 of the same skill, pointed to from rule 10 of verifying-hosted-first.

@@ -24,3 +24,5 @@ shared/references/templates/adr-madr.md
 # Written by `mise run generate` with unpadded tables; a formatter would make the check fail.
 infrastructure/docs/inventory.md
 bazel-*/
+# The contract a consumer test writes (Pact).
+services/*/contracts/

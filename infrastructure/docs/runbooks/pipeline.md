@@ -87,7 +87,8 @@ it is pushed as it is. The rule of its main branch asks for a pull request, and
 a pull request needs a main to merge into: a repository protected while empty
 cannot receive its first commit (seen on 2026-12-01). So the name of the
 repository stays in `history_pending_repositories` (the rule is described and
-not enforced) until the history is pushed; a pull request then removes it.
+not enforced) until the history is pushed; a pull request then removes it
+(the list is empty since 2026-12-04: the history of the monorepo is in).
 A repository that already exists is not created by the code: it is adopted as
 found and configured by hand (GAP-007). Which repositories an App's
 installation reaches is a person's step (GAP-010).

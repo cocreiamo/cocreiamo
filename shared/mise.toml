@@ -75,6 +75,10 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:comments_check --'
 description = "Turn the dates written in files into work records: deadlines, rotations, dispensations, flaky-test expiries, due and future records"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:due_scan --'
 
+[tasks."branches:check-age"]
+description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none (skills/working-modes/SKILL.md, rule 10)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:branches_check --'
+
 [tasks."flaky:check"]
 description = "Check the register of flaky tests: each entry has its evidence, an owner work item and an expiry that has not passed"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:flaky_check --'
