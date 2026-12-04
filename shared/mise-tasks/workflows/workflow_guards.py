@@ -23,6 +23,10 @@ PULL_REQUEST_TRIGGERS = {
     "pull_request_review",
     "pull_request_review_comment",
 }
+# The runners of decision 2026-11-28-no-own-or-larger-runners-for-now: the one place to change.
+STANDARD_RUNNERS = {"ubuntu-24.04", "ubuntu-26.04"}
+# The job that the rule of main requires (rules.tf of infrastructure names it).
+REQUIRED_JOB = "required"
 KEY = re.compile(r"""^('[^']*'|"[^"]*"|[^\s'"#\-][^:]*|-[^\s:][^:]*):(?:\s+(.*))?$""")
 
 
@@ -297,6 +301,38 @@ def kill_switch_faults(name, document):
     ]
 
 
+def runner_faults(name, document):
+    """A job that runs a machine names a standard hosted runner; a reusable call has none."""
+    faults = []
+    for job_id, job in jobs_of(document).items():
+        if not isinstance(job, dict) or "uses" in job:
+            continue
+        if job.get("runs-on") not in STANDARD_RUNNERS:
+            faults.append(
+                f"{name}: job {job_id} runs on {job.get('runs-on')!r}, not one of "
+                f"{sorted(STANDARD_RUNNERS)}; a larger or own runner needs a decision"
+            )
+    return faults
+
+
+def merge_queue_faults(name, document):
+    """The workflow of the required check runs for pull requests and the merge queue, and its
+    required job runs whatever the jobs it needs did."""
+    job = jobs_of(document).get(REQUIRED_JOB)
+    if not isinstance(job, dict):
+        return []
+    faults = [
+        f"{name}: the required check does not run on {event}"
+        for event in ("pull_request", "merge_group")
+        if event not in triggers(document)
+    ]
+    if str(job.get("if", "")).strip() != "always()":
+        faults.append(
+            f"{name}: job {REQUIRED_JOB} can be skipped; give it if: always()"
+        )
+    return faults
+
+
 GUARDS = {
     "pullRequestTarget": pull_request_target_faults,
     "shellExpression": shell_expression_faults,
@@ -304,6 +340,8 @@ GUARDS = {
     "timeout": timeout_faults,
     "agentCheckout": agent_checkout_faults,
     "killSwitch": kill_switch_faults,
+    "hostedRunner": runner_faults,
+    "mergeQueue": merge_queue_faults,
 }
 
 
