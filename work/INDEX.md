@@ -29,7 +29,6 @@
 - [Wire cost and status alerts to the backlog](2026-12-04-wire-cost-and-status-alerts-to-the-backlog.md): owner platform, priority high
 - [Add a second contact for spending and suspension notices](2026-11-28-add-a-second-contact-for-spending-and-suspension-notices.md): owner platform
 - [Activate the approval of applies by the pipeline: what the founder applies, sets and accepts](2026-12-03-activate-the-approval-of-applies-by-the-pipeline.md): owner platform
-- [ISO 12207 gap: capability map and models of the target platform](2026-12-03-capability-map-and-target-models.md): owner founder, priority normal
 - [Check that a product repository holds no platform setting](2026-12-03-check-that-a-product-holds-no-platform-setting.md): owner platform, priority normal
 - [Check that public text names no real subtenant](2026-12-03-check-that-public-text-names-no-real-subtenant.md): owner platform, priority normal
 - [Check that SECURITY.md states private reporting](2026-12-03-check-that-security-md-states-private-reporting.md): owner platform, priority normal
@@ -51,8 +50,6 @@
 - [Require the founder's review on legal texts](2026-12-03-require-the-founders-review-on-legal-texts.md): owner platform, priority normal
 - [Require the verdict check from the reviewer identity only](2026-12-03-require-the-verdict-check-from-the-reviewer-identity-only.md): owner platform, priority normal
 - [Run the test sheriff on failed runs](2026-12-03-run-the-test-sheriff-on-failed-runs.md): owner platform, priority normal
-- [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
-- [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
 - [Attest the published sites and verify the attestations at deploy](2026-12-04-attest-the-published-sites-and-verify-attestations-at-deploy.md): owner platform, priority normal
 - [Start Bazel from one environment and release idle servers](2026-12-04-bazel-one-environment.md): owner platform, priority normal
 - [Decide on the tenant as the unit of infrastructure](2026-12-04-decide-on-the-tenant-as-the-unit-of-infrastructure.md): owner platform, priority normal
@@ -76,9 +73,7 @@
 - [Write the security case and the test policy](2026-12-04-write-the-security-case-and-the-test-policy.md): owner platform, priority normal
 - [ISO 12207 gap: analysis records, validation criteria and activation records](2026-12-03-analysis-assumptions-validation-criteria-and-activation.md): owner founder, priority low
 - [anima applies the decisions on the contradictions after the freeze](2026-12-03-anima-applies-the-decisions-on-the-contradictions-after-the-freeze.md): owner platform, priority low
-- [Compliance profile of ISO/IEC/IEEE 12207:2026](2026-12-03-compliance-profile-12207-2026.md): owner founder, priority low
 - [infrastructure applies the decisions on the contradictions](2026-12-03-infrastructure-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
-- [One trace library: @Applicability and @Example move to .github](2026-12-03-one-trace-library-applicability-moves-to-github.md): owner platform, priority low
 - [ISO 12207 gap: operation support, maintenance data and disposal records](2026-12-03-operation-maintenance-and-disposal-records.md): owner founder, priority low
 - [The memory of the parent session holds only preferences and pointers](2026-12-03-the-parent-sessions-memory-moves-to-git.md): owner founder, priority low
 - [The private repository rogita has no GitHub merge queue on the Team plan](2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md): owner platform, priority low
@@ -162,6 +157,7 @@
 - [naming.toml: drop the pending cloud-resource entry](2026-11-29-naming-toml-drop-the-pending-cloud-resource-entry.md): owner platform
 - [A standard and a reusable workflow for the repository of a site](2026-11-30-a-standard-and-a-reusable-workflow-for-the-repository-of-a.md): owner platform
 - [Add concurrency to the commit-moment workflows](2026-12-03-add-concurrency-to-the-commit-moment-workflows.md): owner platform, priority normal
+- [ISO 12207 gap: capability map and models of the target platform](2026-12-03-capability-map-and-target-models.md): owner founder, priority normal
 - [Check that a closed postmortem names its protection](2026-12-03-check-that-a-closed-postmortem-names-its-protection.md): owner platform, priority normal
 - [Check that every runs-on is a standard hosted runner](2026-12-03-check-that-every-runs-on-is-a-standard-hosted-runner.md): owner platform, priority normal
 - [Check that public text names no person](2026-12-03-check-that-public-text-names-no-person.md): owner platform, priority normal
@@ -173,16 +169,21 @@
 - [Phase 3 of the migration epic: what is left, who does it and why](2026-12-03-phase-3-what-is-left-for-the-founder-and-for-others.md): owner platform
 - [Rename the generator requirement named after a product](2026-12-03-rename-the-generator-requirement-named-after-a-product.md): owner platform, priority normal
 - [Scan the history for secrets in the check task](2026-12-03-scan-the-history-for-secrets-in-the-check-task.md): owner platform, priority normal
+- [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
+- [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
 - [Ticket fields, state machine and transition rights in the \`work/\` format; \`Work:\` trailer](2026-12-03-ticket-fields-state-machine-and-transition-rights.md): owner platform, priority normal
+- [Compliance profile of ISO/IEC/IEEE 12207:2026](2026-12-03-compliance-profile-12207-2026.md): owner founder, priority low
 - [Create the private monorepo parallel to the public one](2026-12-03-create-the-private-monorepo.md): owner founder, priority low
 - [dotgithub applies the decisions on the contradictions](2026-12-03-dotgithub-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
 - [Gate 3: what GitHub offers so that a one-way door needs the founder's second factor](2026-12-03-gate-3-second-factor-research.md): owner founder, priority low
 - [GLOSSARY.md of .github takes the terms of decision 38 and AI assistant](2026-12-03-glossary-takes-the-terms-of-decision-38-and-ai-assistant.md): owner platform, priority low
 - [ISO 12207 gap: taxonomy, retention and skills list](2026-12-03-knowledge-and-information-records.md): owner founder, priority low
 - [Distillation plan: where each captured learning goes](2026-12-03-learning-distillation-plan.md): owner platform, priority low
+- [One trace library: @Applicability and @Example move to .github](2026-12-03-one-trace-library-applicability-moves-to-github.md): owner platform, priority low
 - [ISO 12207 gap: allocation of resources and planning criteria](2026-12-03-portfolio-allocation-and-planning-records.md): owner founder, priority low
 - [Comparison of what exists against the five gates of the shape at scale](2026-12-03-shape-at-scale-comparison.md): owner founder, priority low
 - [Decide on a second reviewer whose approval counts](2026-12-04-decide-on-a-second-reviewer-whose-approval-counts.md): owner platform, priority low
+- [Disposal of the five old repositories deleted on 2026-12-04](2026-12-04-disposal-of-five-old-repositories.md): owner founder, priority low
 
 ### Problem report
 
