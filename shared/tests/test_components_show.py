@@ -86,6 +86,44 @@ def third_party_faults(ignored, folders):
     ]
 
 
+def show_tests(
+    tmp_path, affected, history=True, tests="//www:t\\n//services/status:t\\n"
+):
+    stand = StandIns(tmp_path / "fake")
+    stand.add(
+        "bazelisk",
+        f"case \"$*\" in *query_file*) printf '{tests}';; *) printf '{COMPONENTS}';; esac",
+    )
+    stand.add("target-determinator", f"printf '{affected}'")
+    result = stand.run(
+        [TASK], cwd=repository(tmp_path, history), usage_base="base", usage_tests="true"
+    )
+    return result, stand
+
+
+def test_the_comparison_is_made_once_for_components_and_tests(tmp_path):
+    result, stand = show_tests(tmp_path, "//www:site\n//services/status:test\n")
+    assert result.returncode == 0, result.stderr
+    lines = result.stdout.strip().splitlines()
+    assert lines == [
+        'components=["services/status","www"]',
+        "tests=//www:t //services/status:t",
+    ]
+    assert len(stand.calls("target-determinator")) == 1
+
+
+def test_the_comparison_is_made_once_for_components_and_tests_detects_violation(
+    tmp_path,
+):
+    # No test affected: the word the next job reads as "nothing to test"; no comparison: every test.
+    result, _ = show_tests(tmp_path, "//www:site\n", tests="")
+    assert result.stdout.strip().splitlines()[-1] == "tests=none"
+    (tmp_path / "b").mkdir()
+    result, stand = show_tests(tmp_path / "b", "//www:site\n", history=False)
+    assert result.stdout.strip().splitlines()[-1] == "tests=//..."
+    assert stand.calls("target-determinator") == []
+
+
 def test_third_party_changes_touch_no_folder():
     folders = [f for f in (ROOT.parent / "third_party").iterdir() if f.is_dir()]
     assert folders

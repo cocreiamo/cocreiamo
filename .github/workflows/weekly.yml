@@ -2,7 +2,8 @@ name: Weekly
 
 # The checks whose answer changes without a commit: links to the outside and newly disclosed
 # vulnerabilities (requirements linksInDocumentsResolve and
-# artefactsAndDependenciesAreScannedForKnownVulnerabilities).
+# artefactsAndDependenciesAreScannedForKnownVulnerabilities), and the time the commit moment takes
+# (requirement criticalPathOfTheCommitMomentWithinBudget).
 
 on:
   schedule:
@@ -31,3 +32,23 @@ jobs:
       task: vulnerabilities:scan
       mise-version: 2026.11.16
       timeout-minutes: 15
+
+  critical-path:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        env:
+          MISE_LOCKED: "1"
+        with:
+          version: 2026.11.16
+          cache: false
+      - run: mise run ci:check-critical-path
+        env:
+          GH_TOKEN: ${{ github.token }}

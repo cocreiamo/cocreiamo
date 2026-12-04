@@ -3,12 +3,12 @@ package WorkIndexEqualsGeneratorOutput {
     private import Traceability::*;
 
     requirement workIndexEqualsGeneratorOutput {
-        doc /* The index of the work records shall equal what the generator
-             * writes from the records, and the check fails on an index
-             * edited by hand, missing or left from a record that is gone. */
+        doc /* The index of the work records shall be generated from the records
+             * where it is read and never committed, and the check fails on a
+             * committed index and on a record that is not well formed. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-records-are-markdown-in-git-tools-are-adapters"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "An index edited by hand drifts from the records."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A committed index is a file that every change to a record rewrites, so parallel changes conflict on it."; }
         subject tools : Toolchain;
     }
 

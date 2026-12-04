@@ -51,6 +51,8 @@ jq = "1.8.2"
 # The shared standards and tasks, at any depth: every folder reads them from here.
 SHARED = "{{config_root}}/shared"
 UV_PYTHON_PREFERENCE = "only-system"
+# Bazel starts from the Java the tools pin, whatever the shell of the person or the agent exports.
+JAVA_HOME = { value = "{{ tools.java.path }}", tools = true }
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 FOLDERS = "architecture infrastructure releases services/build-cache services/sites services/status shared www"
 SYSML_PILOT_RELEASE = "2026-09.1"
@@ -58,20 +60,20 @@ SYSML_PILOT_VERSION = "0.63.1"
 SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
 
 [tasks."root:check"]
-description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file"
-run = [
-  "mise run licenses:check",
-  "mise run third_party:check",
-  "mise run workflows:check",
-  "mise run secrets:check",
-  "mise run generate:check",
-  "mise run work:check",
-  "mise run work:index:check",
-  "mise run naming:check",
-  "mise run comments:check",
-  "mise run adr:check",
-  "mise run lint",
-  "mise run format:check",
+description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file (they share no file they write, so they run together)"
+depends = [
+  "licenses:check",
+  "third_party:check",
+  "workflows:check",
+  "secrets:check",
+  "generate:check",
+  "work:check",
+  "work:index:check",
+  "naming:check",
+  "comments:check",
+  "adr:check",
+  "lint",
+  "format:check",
 ]
 
 [tasks.format]
@@ -80,7 +82,11 @@ run = ["prettier --write .", "taplo fmt", "ruff format .", "ruff check --fix ."]
 
 [tasks."format:check"]
 description = "Check the formatting and the spelling of every file of the monorepo"
-run = ["prettier --check .", "taplo fmt --check", "typos"]
+run = [
+  "prettier --check --cache --cache-location=.cache/prettier .",
+  "taplo fmt --check",
+  "typos",
+]
 
 [tasks."licenses:check"]
 description = "Check that every file states its licence and copyright"
@@ -119,18 +125,18 @@ run = [
 ]
 
 [tasks.check]
-description = "Every check of every folder, then the checks that span the folders (`//...:check` would run this task again)"
-run = [
-  "mise run //shared:check",
-  "mise run //anima:check",
-  "mise run //architecture:check",
-  "mise run //infrastructure:check",
-  "mise run //services/build-cache:check",
-  "mise run //services/sites:check",
-  "mise run //services/status:check",
-  "mise run //releases:check",
-  "mise run //www:check",
-  "mise run root:check",
+description = "Every check of every folder and the checks that span the folders; none waits for another (`//...:check` would run this task again)"
+depends = [
+  "//shared:check",
+  "//anima:check",
+  "//architecture:check",
+  "//infrastructure:check",
+  "//services/build-cache:check",
+  "//services/sites:check",
+  "//services/status:check",
+  "//releases:check",
+  "//www:check",
+  "root:check",
 ]
 
 [tasks."work:check"]
@@ -138,11 +144,11 @@ description = "Check the work records of the one backlog, work/"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- check --root .'
 
 [tasks."work:index"]
-description = "Write work/INDEX.md from the records"
+description = "Write work/INDEX.md from the records (generated where it is read, never committed)"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --root .'
 
 [tasks."work:index:check"]
-description = "Fail when work/INDEX.md differs from what work:index writes"
+description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check --root .'
 
 [tasks."naming:check"]
@@ -180,10 +186,20 @@ description = "Lint the Python of the monorepo"
 run = ["ruff check .", "ruff format --check ."]
 
 [tasks."affected:test"]
-description = "Test, in the sandbox, the Bazel test targets a change affects between its merge base with a revision and HEAD"
-usage = 'arg "<base>" help="The revision to compare with, for example origin/main" default="origin/main"'
+description = "Test, in the sandbox, the Bazel test targets a change affects: the ones given (from `components:show --tests`, computed once by CI), or those found between its merge base with a revision and HEAD"
+usage = '''
+arg "<base>" help="The revision to compare with, for example origin/main" default="origin/main"
+arg "[targets]" help="The affected test targets, already computed: none for no test, //... for every one" var=#true required=#false
+'''
 run = '''
-if base=$(git merge-base "${usage_base}" HEAD 2> /dev/null); then
+if [ -n "${usage_targets:-}" ]; then
+  read -ra given <<< "$usage_targets"
+  if [ "${given[0]}" = none ]; then
+    echo "No test target is affected."
+    exit 0
+  fi
+  bazelisk test "${given[@]}"
+elif base=$(git merge-base "${usage_base}" HEAD 2> /dev/null); then
   affected=$(target-determinator -bazel bazelisk -targets 'tests(//...)' -delete-cached-worktree "$base")
   if [ -z "$affected" ]; then
     echo "No test target is affected."
@@ -274,6 +290,10 @@ run = [
   "bazelisk clean",
   "git clean -f -d -x -- ':(glob)**/.cache/**' ':(glob)**/.ruff_cache/**' ':(glob)**/.pytest_cache/**' ':(exclude,glob)third_party/**' ':(exclude,glob).worktrees/**' ':(exclude,glob)**/node_modules/**'",
 ]
+
+[tasks."ci:check-critical-path"]
+description = "Fail when the median time from the start of a run of ci.yml on the default branch to the end of its last job is above the budget of the commit moment"
+run = 'python3 -I -B "$SHARED/mise-tasks/ci/critical_path.py"'
 
 [tasks."links:check"]
 description = "Check that every link of the documents to a file of the repository resolves, without the network"

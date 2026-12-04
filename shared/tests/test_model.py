@@ -339,6 +339,10 @@ CHECKS = {
         "theSecretScanUsesTheWholeDefaultRuleSet",
         "aSecretFindingNeverPrintsItsValue",
         "everyTextFileHasTheOneEncodingAndLineEnding",
+        "criticalPathOfTheCommitMomentWithinBudget",
+        "checkTasksNeedNoOrder",
+        "aGeneratedFileIsNotEditedByTwoChanges",
+        "aBazelCallStartsFromOneEnvironment",
     ],
     "mise run work:check": ["workRecordsWellFormed", "workDueAndEveryAreValid"],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
@@ -402,7 +406,7 @@ def test_R6_every_check_is_a_requirement(model):
         dict.fromkeys(
             [f"mise run {d}" for d in mise["tasks"]["check"].get("depends", [])]
             + mise["tasks"]["check"]["run"]
-            + root["tasks"]["root:check"]["run"]
+            + [f"mise run {d}" for d in root["tasks"]["root:check"]["depends"]]
         )
     )
     assert commands, "the check task runs nothing"

@@ -34,6 +34,7 @@ pytest_suite(
         "test_root_tasks.py": "runs mise and pnpm",
     },
     mise_only = {
+        "test_ci_parallelism.py": "runs bazelisk and reads the whole tree",
         "test_comments.py": "runs mise tasks, which run bazelisk",
         "test_files.py": "runs mise tasks that run bazelisk",
         "test_hooks.py": "runs the hooks with the machine shell and its temporary root",

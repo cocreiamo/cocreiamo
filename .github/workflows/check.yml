@@ -21,6 +21,9 @@ on:
       components:
         description: The components the task named, when it writes them
         value: ${{ jobs.check.outputs.components }}
+      tests:
+        description: The affected test targets the task named, when it writes them
+        value: ${{ jobs.check.outputs.tests }}
     inputs:
       folder:
         description: The folder of the monorepo to check, for example `services/status`
@@ -68,6 +71,7 @@ jobs:
     timeout-minutes: ${{ inputs.timeout-minutes }}
     outputs:
       components: ${{ steps.task.outputs.components }}
+      tests: ${{ steps.task.outputs.tests }}
     permissions:
       contents: read
     steps:
@@ -138,6 +142,17 @@ jobs:
           path: ~/.cache/bazel-repo
           key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock') }}
           restore-keys: bazel-repo-${{ runner.os }}-${{ runner.arch }}-
+      # What Bazel built, kept by content: the disk cache of `.bazelrc` and the Bazel that bazelisk fetched. A key per job and per commit of the default branch, the newest one restored.
+      - id: bazel-disk-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-${{ github.sha }}
+          restore-keys: |
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-
       - id: task
         run: |
           read -ra arguments <<< "$ARGUMENTS"
@@ -157,3 +172,11 @@ jobs:
         with:
           path: ~/.cache/bazel-repo
           key: ${{ steps.bazel-restore.outputs.cache-primary-key }}
+      - id: bazel-disk-save
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: ${{ steps.bazel-disk-restore.outputs.cache-primary-key }}

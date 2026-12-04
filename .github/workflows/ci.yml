@@ -1,10 +1,10 @@
 name: ci
 
 # The one CI of the monorepo. GitHub reads workflows only from this directory, so every folder is
-# checked from here. Bazel says what a change affects: the `affected` job tests exactly the test
-# targets the change reaches, between the merge base and the head (target-determinator), and the
-# `changes` job names the components with an affected target, whose own checks the `folders` jobs
-# run. The `root` job runs the checks that span the folders, and `required` is the one job the
+# checked from here. Bazel says what a change affects, and the comparison with the merge base
+# (target-determinator) is made once, in the `changes` job: it names the components with an
+# affected target, whose own checks the `folders` jobs run, and the test targets, which the
+# `affected` job tests in the sandbox of Bazel. The `root` job runs the checks that span the folders, and `required` is the one job the
 # ruleset requires: it passes when every job that ran passed, so a folder is added or renamed
 # without touching the ruleset. It holds no secret and no cloud credential, so it is safe for
 # pull requests from forks.
@@ -37,8 +37,8 @@ jobs:
           jobs: ${{ toJSON(needs) }}
           allowed-skips: folders, www-site
 
-  # The components with a target the change affects; a change that cannot be compared (the first
-  # push) affects every component.
+  # The components and the test targets the change affects, from one comparison; a change that
+  # cannot be compared (the first push) affects every component and every test.
   changes:
     permissions:
       contents: read
@@ -46,20 +46,21 @@ jobs:
     with:
       folder: .
       task: //shared:components:show
-      arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+      arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} --tests
       write-output: true
       mise-version: 2026.11.16
       timeout-minutes: 15
 
-  # The test targets the change affects, run in the sandbox of Bazel.
+  # The test targets the change affects, as `changes` found them, run in the sandbox of Bazel.
   affected:
+    needs: changes
     permissions:
       contents: read
     uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
     with:
       folder: .
       task: affected:test
-      arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+      arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} ${{ needs.changes.outputs.tests }}
       mise-version: 2026.11.16
       timeout-minutes: 30
 
