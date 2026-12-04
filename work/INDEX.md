@@ -18,6 +18,7 @@
 - [Delete GitHub issues after export and switch issues off (platform)](2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md): owner platform, priority high
 - [The coordinator session becomes a copilot: briefs are work items in git, not temporary files](2026-12-03-the-coordinator-session-becomes-a-copilot-briefs.md): owner founder/copilot, priority high
 - [\`touches\` binding: judge check and coordinator rule](2026-12-03-touches-binding-judge-check-and-coordinator-rule.md): owner platform, priority high
+- [An update of a created repository sends merge settings it cannot read](2026-12-04-an-update-of-a-created-repository-sends-merge-settings-it-cannot-read.md): owner founder, priority high
 - [Shorten the critical path of CI: compute the affected targets once](2026-12-04-ci-critical-path.md): owner platform, priority high
 - [Make the slow tests of shared splittable, and find why one takes 140 s](2026-12-04-hook-tests-and-trace-fixture.md): owner platform, priority high
 - [Protect the main branch of the public monorepo](2026-12-04-protect-the-main-branch-of-the-public-monorepo.md): owner platform, priority high
@@ -54,6 +55,7 @@
 - [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
 - [Start Bazel from one environment and release idle servers](2026-12-04-bazel-one-environment.md): owner platform, priority normal
+- [Decide on the tenant as the unit of infrastructure](2026-12-04-decide-on-the-tenant-as-the-unit-of-infrastructure.md): owner platform, priority normal
 - [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
 - [Measure and gate test coverage](2026-12-04-measure-and-gate-test-coverage.md): owner platform, priority normal
 - [Move the client tenants to the private monorepo](2026-12-04-move-the-client-tenants-to-the-private-monorepo.md): owner platform, priority normal
