@@ -10,7 +10,10 @@ alternatives:
 authorises: []
 scope: ""
 class: ""
-applied_in: []
+applied_in:
+  - "infrastructure/repositories.json"
+  - "infrastructure/source-control/rules.tf"
+  - ".github/workflows/updates.yml"
 recorded_by: copilot
 ---
 
