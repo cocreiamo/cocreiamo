@@ -85,7 +85,6 @@
 ### Problem report
 
 - [GAP-001: The SysML v2 pilot implementation has no command-line validator](2026-11-27-gap-001-sysml-pilot-has-no-command-line-validator.md): owner platform
-- [GAP-002: The Terragrunt action prints everything it runs](2026-11-27-gap-002-terragrunt-action-prints-everything-it-runs.md): owner platform
 - [GAP-003: SysML2JSON fails on the spaces in the path of its own library](2026-11-27-gap-003-sysml2json-fails-on-spaces-in-its-library-path.md): owner platform
 - [GAP-004: SysML2JSON writes its output at the first dot of the path](2026-11-27-gap-004-sysml2json-writes-its-output-at-the-first-dot.md): owner platform
 - [GAP-005: The placeholder check of adrs matches the words describe how](2026-11-27-gap-005-adrs-placeholder-check-matches-describe-how.md): owner platform
@@ -220,6 +219,10 @@
 - [Build and test only what a change touches, with a remote cache](2026-12-03-build-and-test-only-what-a-change-touches.md): owner platform
 - [ISO 12207 gaps owned by other repositories (requests)](2026-12-03-gaps-handed-to-other-repositories.md): owner founder, priority normal
 - [Reproducible builds for the build cache: same input, same output, a shareable result](2026-12-03-reproducible-builds-for-the-build-cache.md): owner platform
+
+### Problem report
+
+- [GAP-002: The Terragrunt action prints everything it runs](2026-11-27-gap-002-terragrunt-action-prints-everything-it-runs.md): owner platform
 
 ### Change request
 
