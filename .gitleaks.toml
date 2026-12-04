@@ -5,3 +5,7 @@ useDefault = true
 [[allowlists]]
 description = "A generated list of the names of tests: a test name read as an API key"
 paths = ['''infrastructure/tests/pending\.toml''']
+
+[[allowlists]]
+description = "Our checks never run on third-party code (decision 2026-12-04-our-checks-never-run-on-third-party-code)"
+paths = ['''third_party/.*''']

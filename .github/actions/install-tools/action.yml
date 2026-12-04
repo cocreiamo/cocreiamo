@@ -1,4 +1,5 @@
 name: Install the tools of a folder
+description: Sets up the task runner and installs the tools the lock file of a folder pins, with retries
 
 # The install of check.yml, for the jobs of the infrastructure pipeline: sets up the tool runner at the given
 # version and installs the tools the lock file of the folder pins. The install is locked, so it fails for a tool
