@@ -5,7 +5,7 @@ owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
 created: "2026-12-04"
-priority: medium
+priority: normal
 scope: infrastructure
 satisfies: none
 satisfies-reason: "a step of the platform; the decision it carries out is linked"
