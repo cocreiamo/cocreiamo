@@ -21,7 +21,7 @@ recorded_by: copilot
 
 - One public monorepo holds the public repositories of the organization: `.github`, `architecture`, `infrastructure`, `sites`, both websites, `status`, `publish` and `build-cache`.
 - One parallel private monorepo holds the private repositories, the private client repositories among them.
-- Order: phases 3 and 4 of [the epic](../work/2026-12-03-epic-migration-to-the-operating-model.md) close first; then the public monorepo is built without anima; anima is imported only when the monorepo is mature and the founder says so, and Copybara publishes it back as its own public repository. The criteria of "mature" are the founder's to set and are not written yet.
+- Order: phases 3 and 4 of [the epic](../../work/2026-12-03-epic-migration-to-the-operating-model.md) close first; then the public monorepo is built without anima; anima is imported only when the monorepo is mature and the founder says so, and Copybara publishes it back as its own public repository. The criteria of "mature" are the founder's to set and are not written yet.
 
 ## Releases and Copybara
 

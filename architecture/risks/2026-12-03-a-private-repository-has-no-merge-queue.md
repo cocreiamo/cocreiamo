@@ -22,7 +22,7 @@ Impact low, likelihood high: Trunk.io is the decided queue for private repositor
 
 ## Treatment plan
 
-Set up the queue that the decision allows for that repository when it needs one, and re-read the plan page first ([`the work item`](../work/2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md)); the founder approves any purchase.
+Set up the queue that the decision allows for that repository when it needs one, and re-read the plan page first ([`the work item`](../../work/2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md)); the founder approves any purchase.
 
 ## Review
 

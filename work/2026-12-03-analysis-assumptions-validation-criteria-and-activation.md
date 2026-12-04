@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.6 (b, e), 6.4.10 (d, g) and 6.4.11 (a): [`compliance/README.md`](../compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.6 (b, e), 6.4.10 (d, g) and 6.4.11 (a): [`compliance/README.md`](../architecture/compliance/README.md).
 
 Analyses are made inside decisions but their assumptions and results are not recorded as such, and an analysis does not trace to the need it serves. A release shows that the pipeline succeeded but no record says that the installed system was activated and could do its job. Validation is done by the users, informally and never per client (founder, 2026-12-03): the evidence is the founder's short summary of the feedback received, aggregated and without names, written in the work item or the release that it validates.
 
@@ -31,4 +31,4 @@ Done when a decision with an analysis carries its assumptions, a deploy leaves a
 ## Log
 
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
-- 2026-12-03, author / iso12207-gaps (opus): partly done. The forms are written without a new record type in [`strategy/life-cycle-records.md`](../strategy/life-cycle-records.md): an `## Analysis` section for assumptions and results, the founder's aggregated summary as a line of the Log for validation, and a line of the closing Log with the run, the digest and the first check for activation. Left open for two reasons: the decision template belongs to `cocreiamo/.github` and does not yet carry the section, and the first activation line appears at the first deploy that follows.
+- 2026-12-03, author / iso12207-gaps (opus): partly done. The forms are written without a new record type in [`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md): an `## Analysis` section for assumptions and results, the founder's aggregated summary as a line of the Log for validation, and a line of the closing Log with the run, the digest and the first check for activation. Left open for two reasons: the decision template belongs to `cocreiamo/.github` and does not yet carry the section, and the first activation line appears at the first deploy that follows.

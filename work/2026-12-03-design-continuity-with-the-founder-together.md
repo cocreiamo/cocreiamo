@@ -18,7 +18,7 @@ links:
 
 ## Description
 
-The founder approved one-person continuity as a risk record and a work item on 2026-12-03 ([`the six inferences and six additions`](../decisions/2026-12-03-the-six-inferences-and-six-additions-are-approved.md)). The risk is in [`the organization depends on one person`](../risks/2026-12-03-the-organization-depends-on-one-person.md).
+The founder approved one-person continuity as a risk record and a work item on 2026-12-03 ([`the six inferences and six additions`](../architecture/decisions/2026-12-03-the-six-inferences-and-six-additions-are-approved.md)). The risk is in [`the organization depends on one person`](../architecture/risks/2026-12-03-the-organization-depends-on-one-person.md).
 
 The question for the founder: what happens if the founder is unavailable for a month? The answer is designed with the founder, together with the copilot. This record does not propose one: whatever is written here would be a guess about things only the founder knows (what must keep running, who may act, which credentials and approvals are reachable by whom, what the agents may do alone in that time).
 

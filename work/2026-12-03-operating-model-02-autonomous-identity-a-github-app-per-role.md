@@ -17,17 +17,17 @@ links:
 
 ## Description
 
-Gap 2 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../strategy/operating-model.md)); priority 2, in the order of that section.
+Gap 2 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 2, in the order of that section.
 
 Autonomous identity: a GitHub App per role with least privilege, installed per repository (platform); the founder installs credentials.
 
 ## Scope after the simplification of 2026-12-03
 
-Two autonomous Apps, author and reviewer, each with least privilege and installed per repository; plus the OpenClaw App (gap 22). There is no coordinator App: coordination is a deterministic workflow. The founder installs the credentials. See [`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md).
+Two autonomous Apps, author and reviewer, each with least privilege and installed per repository; plus the OpenClaw App (gap 22). There is no coordinator App: coordination is a deterministic workflow. The founder installs the credentials. See [`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md).
 
-When: after the public monorepo exists ([decision](../decisions/2026-12-03-the-factory-and-the-assistant-wait-for-the-public-monorepo.md)).
+When: after the public monorepo exists ([decision](../architecture/decisions/2026-12-03-the-factory-and-the-assistant-wait-for-the-public-monorepo.md)).
 
 ## Log
 
-- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): scope updated.
+- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): scope updated.
 - 2026-12-03, author / iso12207-gaps (opus): parked as `future` until the public monorepo exists, by the founder's decision 65 (the factory and the OpenClaw and router work wait); the record is kept as written.

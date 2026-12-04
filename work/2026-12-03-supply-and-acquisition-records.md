@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.1.1 (a, d, e) and 6.1.2 (a to f): [`compliance/README.md`](../compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.1.1 (a, d, e) and 6.1.2 (a to f): [`compliance/README.md`](../architecture/compliance/README.md).
 
 No provider has an acceptance record (what was requested, how the provider was accepted, where its terms are kept), and no client or tenant has an agreement or a delivery record. Today a provider is admitted by an entry of `strategy/allowed-providers.md` and a decision record, and the agreement is the provider's own terms of service.
 
@@ -31,4 +31,4 @@ Done when every provider of the register names its acceptance and the form of a 
 ## Log
 
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
-- 2026-12-03, author / iso12207-gaps (opus): partly done. The register of [`strategy/allowed-providers.md`](../strategy/allowed-providers.md) now names, for each provider, its acceptance (decision record and date) and where its terms are kept; the supply record is three lines of the Log of the delivery work item, with codenames only ([`strategy/life-cycle-records.md`](../strategy/life-cycle-records.md)). Left open for one reason: the item's own acceptance asks for the founder's confirmation of what counts as a client agreement, which only the founder can give.
+- 2026-12-03, author / iso12207-gaps (opus): partly done. The register of [`strategy/allowed-providers.md`](../architecture/strategy/allowed-providers.md) now names, for each provider, its acceptance (decision record and date) and where its terms are kept; the supply record is three lines of the Log of the delivery work item, with codenames only ([`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md)). Left open for one reason: the item's own acceptance asks for the founder's confirmation of what counts as a client agreement, which only the founder can give.

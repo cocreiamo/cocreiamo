@@ -21,7 +21,7 @@ links:
 
 ## Description
 
-The organization keeps one trace library, `requirements/traceability.sysml` of `cocreiamo/.github`. The architecture model needs two markers that it lacks, so for now they live in [`model/structure.sysml`](../model/structure.sysml): `@Applicability` (whether a clause applies, with the rationale) and `@Example`, with the enumeration `ApplicabilityKind`. The subject `Organization` stays local.
+The organization keeps one trace library, `requirements/traceability.sysml` of `cocreiamo/.github`. The architecture model needs two markers that it lacks, so for now they live in [`model/structure.sysml`](../architecture/model/structure.sysml): `@Applicability` (whether a clause applies, with the rationale) and `@Example`, with the enumeration `ApplicabilityKind`. The subject `Organization` stays local.
 
 Move `@Applicability`, `ApplicabilityKind` and `@Example` into `requirements/traceability.sysml` of `.github`, then delete them from `model/structure.sysml` and adapt `mise-tasks/model/model_sources.py` to read them from the shared package.
 

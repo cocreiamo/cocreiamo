@@ -22,7 +22,7 @@ Impact high, likelihood medium: it is exposed, and prompt injection is possible.
 
 ## Treatment plan
 
-The boundary is its identity, not its machine: it holds only its own minimal App, never organization credentials with administrator power; one-way doors are approved by the founder inside GitHub with the second factor; only the organization's own tool and a first channel without the unofficial route are used; the version is pinned and updated deliberately after reading the advisories. The minimal identity is [`operating-model-22`](../work/2026-12-03-operating-model-22-openclaw-s-minimal-identity.md).
+The boundary is its identity, not its machine: it holds only its own minimal App, never organization credentials with administrator power; one-way doors are approved by the founder inside GitHub with the second factor; only the organization's own tool and a first channel without the unofficial route are used; the version is pinned and updated deliberately after reading the advisories. The minimal identity is [`operating-model-22`](../../work/2026-12-03-operating-model-22-openclaw-s-minimal-identity.md).
 
 ## Review
 

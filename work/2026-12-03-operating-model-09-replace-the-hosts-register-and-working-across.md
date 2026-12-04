@@ -18,15 +18,15 @@ links:
 
 ## Description
 
-Gap 9 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../strategy/operating-model.md)); priority 9, in the order of that section.
+Gap 9 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 9, in the order of that section.
 
 Replace the hosts register and `working-across-hosts` with `working-modes` (copilot and autonomous, hand-off).
 
 ## Scope after the simplification of 2026-12-03
 
-The two modes are copilot (the founder with the copilot, local) and autonomous (deterministic workflows with the author and reviewer identities). See [`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md).
+The two modes are copilot (the founder with the copilot, local) and autonomous (deterministic workflows with the author and reviewer identities). See [`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md).
 
 ## Log
 
-- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform); scope updated.
+- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform); scope updated.
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): working-modes exists, working-across-hosts and hosts register are gone

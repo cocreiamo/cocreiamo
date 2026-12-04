@@ -33,14 +33,14 @@ The table of clause, applicability and requirement is generated from the model, 
 
 ## Measuring the level
 
-The requirements that the organization already meets without having written them are derived backward from what exists (skill rules, checks, tests, records) and compared with the profile: [`work/2026-12-03-reverse-extraction-of-implied-requirements.md`](../work/2026-12-03-reverse-extraction-of-implied-requirements.md), owned by the founder with the copilot.
+The requirements that the organization already meets without having written them are derived backward from what exists (skill rules, checks, tests, records) and compared with the profile: [`work/2026-12-03-reverse-extraction-of-implied-requirements.md`](../../work/2026-12-03-reverse-extraction-of-implied-requirements.md), owned by the founder with the copilot.
 
 [`dotgithub.md`](dotgithub.md) is an older review of one repository against the to-be, not a profile of a standard.
 
 ## Profiles
 
-| Standard                | Profile                            | Work item                                                                                         |
-| ----------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
-| ISO/IEC/IEEE 12207:2026 | written, to be read by the founder | [`2026-12-03-compliance-profile-12207-2026`](../work/2026-12-03-compliance-profile-12207-2026.md) |
-| ISO/IEC/IEEE 29148      | not yet                            | after 12207:2026                                                                                  |
-| ISO/IEC 42001           | not yet                            | after 29148                                                                                       |
+| Standard                | Profile                            | Work item                                                                                            |
+| ----------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ISO/IEC/IEEE 12207:2026 | written, to be read by the founder | [`2026-12-03-compliance-profile-12207-2026`](../../work/2026-12-03-compliance-profile-12207-2026.md) |
+| ISO/IEC/IEEE 29148      | not yet                            | after 12207:2026                                                                                     |
+| ISO/IEC 42001           | not yet                            | after 29148                                                                                          |

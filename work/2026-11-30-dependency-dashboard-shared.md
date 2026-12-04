@@ -33,18 +33,18 @@ The following updates are currently rate-limited. To force their creation now, c
 
 The following updates have been manually edited so Renovate will no longer make changes. To discard all commits and start over, click on a checkbox below.
 
-- [ ] <!-- rebase-branch=renovate/python-3.x -->[chore(deps): update python to v3.15.2](../pull/41)
-- [ ] <!-- rebase-branch=renovate/ubuntu-26.x -->[chore(deps): update dependency ubuntu to v26](../pull/43)
-- [ ] <!-- rebase-branch=renovate/node-26.x -->[chore(deps): update node.js to v26](../pull/44)
+- [ ] <!-- rebase-branch=renovate/python-3.x -->chore(deps): update python to v3.15.2
+- [ ] <!-- rebase-branch=renovate/ubuntu-26.x -->chore(deps): update dependency ubuntu to v26
+- [ ] <!-- rebase-branch=renovate/node-26.x -->chore(deps): update node.js to v26
 
 ## Open
 
 The following updates have all been created. To force a retry/rebase of any, click on a checkbox below.
 
-- [ ] <!-- rebase-branch=renovate/cocreiamo-sites-digest -->[chore(deps): update cocreiamo/sites digest to de20cbc](../pull/47)
-- [ ] <!-- rebase-branch=renovate/uv-0.x -->[chore(deps): update dependency uv to v0.13.12](../pull/48)
-- [ ] <!-- rebase-branch=renovate/actions-setup-node-7.x -->[chore(deps): update actions/setup-node action to v7.2.0](../pull/49)
-- [ ] <!-- rebase-branch=renovate/shfmt-3.x -->[chore(deps): update dependency shfmt to v3.15.0](../pull/50)
+- [ ] <!-- rebase-branch=renovate/cocreiamo-sites-digest -->chore(deps): update cocreiamo/sites digest to de20cbc
+- [ ] <!-- rebase-branch=renovate/uv-0.x -->chore(deps): update dependency uv to v0.13.12
+- [ ] <!-- rebase-branch=renovate/actions-setup-node-7.x -->chore(deps): update actions/setup-node action to v7.2.0
+- [ ] <!-- rebase-branch=renovate/shfmt-3.x -->chore(deps): update dependency shfmt to v3.15.0
 - [ ] <!-- rebase-all-open-prs -->**Click on this checkbox to rebase all open PRs at once**
 
 ## Detected Dependencies

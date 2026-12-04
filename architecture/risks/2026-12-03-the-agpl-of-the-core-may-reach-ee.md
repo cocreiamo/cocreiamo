@@ -22,7 +22,7 @@ Impact high, likelihood low: the boundary rule exists and the check is in the ba
 
 ## Treatment plan
 
-A check that the core never imports ee/ and that the core builds and passes its tests with ee/ deleted, a requirement to build ([`anima-checks-that-the-core-never-imports-ee-after-the-freeze`](../work/2026-12-03-anima-checks-that-the-core-never-imports-ee-after-the-freeze.md)); it waits for the end of the freeze of Anima.
+A check that the core never imports ee/ and that the core builds and passes its tests with ee/ deleted, a requirement to build ([`anima-checks-that-the-core-never-imports-ee-after-the-freeze`](../../work/2026-12-03-anima-checks-that-the-core-never-imports-ee-after-the-freeze.md)); it waits for the end of the freeze of Anima.
 
 ## Review
 

@@ -21,7 +21,7 @@ One file per risk, each with an owner (a role) and a treatment plan, and a revie
 - The review is recorded in the Review section of each risk, with the date, and opens a work item for each treatment that is missing.
 - A new risk is added to the register when it is recorded; the owner is a role, never a person.
 
-The cycle is the one proposed with the profile of ISO/IEC/IEEE 12207:2026 (process 6.3.4); the first review is part of [`process-and-risk-review-cycle`](../work/2026-12-03-process-and-risk-review-cycle.md).
+The cycle is the one proposed with the profile of ISO/IEC/IEEE 12207:2026 (process 6.3.4); the first review is part of [`process-and-risk-review-cycle`](../../work/2026-12-03-process-and-risk-review-cycle.md).
 
 ## The quarterly review is also the review of the processes
 

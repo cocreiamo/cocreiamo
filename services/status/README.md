@@ -69,4 +69,4 @@ The instructions for AI agents are in `AGENTS.md`.
 
 ## Licence
 
-GNU Affero General Public License, version 3: see [LICENSE](LICENSE).
+GNU Affero General Public License, version 3: see [LICENSE](../../LICENSE).

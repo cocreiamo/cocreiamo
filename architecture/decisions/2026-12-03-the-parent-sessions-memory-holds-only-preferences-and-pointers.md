@@ -22,7 +22,7 @@ The memory outside git of the parent session holds only preferences (how the fou
 
 ## Consequences
 
-The dispensation ends when the session reads its preferences and pointers from git ([`the-parent-sessions-memory-moves-to-git`](../work/2026-12-03-the-parent-sessions-memory-moves-to-git.md)).
+The dispensation ends when the session reads its preferences and pointers from git ([`the-parent-sessions-memory-moves-to-git`](../../work/2026-12-03-the-parent-sessions-memory-moves-to-git.md)).
 
 ## Undo
 

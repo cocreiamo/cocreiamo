@@ -55,10 +55,10 @@ The following updates encountered an error and will be retried. To force a retry
 
 The following updates have all been created. To force a retry/rebase of any, click on a checkbox below.
 
-- [ ] <!-- rebase-branch=renovate/aws-actions-configure-aws-credentials-6.x -->[chore(deps): update aws-actions/configure-aws-credentials action to v6.3.2](../pull/132)
-- [ ] <!-- rebase-branch=renovate/uv-0.x -->[chore(deps): update dependency uv to v0.13.12](../pull/133)
-- [ ] <!-- rebase-branch=renovate/jdx-mise-2026.x -->[chore(deps): update dependency jdx/mise to v2026.12.1](../pull/136)
-- [ ] <!-- rebase-branch=renovate/typos-1.x -->[chore(deps): update dependency typos to v1.53.0](../pull/137)
+- [ ] <!-- rebase-branch=renovate/aws-actions-configure-aws-credentials-6.x -->chore(deps): update aws-actions/configure-aws-credentials action to v6.3.2
+- [ ] <!-- rebase-branch=renovate/uv-0.x -->chore(deps): update dependency uv to v0.13.12
+- [ ] <!-- rebase-branch=renovate/jdx-mise-2026.x -->chore(deps): update dependency jdx/mise to v2026.12.1
+- [ ] <!-- rebase-branch=renovate/typos-1.x -->chore(deps): update dependency typos to v1.53.0
 - [ ] <!-- rebase-all-open-prs -->**Click on this checkbox to rebase all open PRs at once**
 
 ## Detected Dependencies

@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.12 (e, f), 6.4.13 (d, e) and 6.4.14 (a, e): [`compliance/README.md`](../compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.12 (e, f), 6.4.13 (d, e) and 6.4.14 (a, e): [`compliance/README.md`](../architecture/compliance/README.md).
 
 Monitoring of performance exists only for the sites and the support to the users is not stated; failure and lifetime data with their cost are not collected, and the needs of maintenance are not reported as records; no constraint of disposal reaches the requirements (what happens to a tenant's data, to a decommissioned repository, to a destroyed resource), and no disposal leaves a record.
 
@@ -31,4 +31,4 @@ Done when the three are written; the disposal part is due before the first tenan
 ## Log
 
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
-- 2026-12-03, author / iso12207-gaps (opus): partly done. Maintenance data: the recovery time and the cost of a problem report are read by `mise run metrics:report`, not typed; disposal: a checklist in the work item of each disposal; both in [`strategy/life-cycle-records.md`](../strategy/life-cycle-records.md). Left open for two reasons: the support route to the users cannot be written while no vertical is live, and the disposal constraints (export, erasure, retention) become stakeholder requirements only when the founder asks for them (`strategy/stakeholders.md`); the count of Renovate updates is read on the platform and is not generated.
+- 2026-12-03, author / iso12207-gaps (opus): partly done. Maintenance data: the recovery time and the cost of a problem report are read by `mise run metrics:report`, not typed; disposal: a checklist in the work item of each disposal; both in [`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md). Left open for two reasons: the support route to the users cannot be written while no vertical is live, and the disposal constraints (export, erasure, retention) become stakeholder requirements only when the founder asks for them (`strategy/stakeholders.md`); the count of Renovate updates is read on the platform and is not generated.

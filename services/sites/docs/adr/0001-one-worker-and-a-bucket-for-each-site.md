@@ -134,6 +134,6 @@ What was read in Cloudflare's documentation on 2026-11-30:
 
 How a site lies in its bucket and how it is published is in the
 [README](../../README.md). The founder's words are in
-[`architecture/decisions/`](../decisions/). The pointer in Workers KV was set aside
+`architecture/decisions/`. The pointer in Workers KV was set aside
 with the reasons above: a second credential for the repository of a site,
 and a delay R2 does not have.

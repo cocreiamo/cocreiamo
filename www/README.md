@@ -27,6 +27,6 @@ Going back to an earlier version: run the workflow `CI` by hand with
 ## Licence
 
 The code is under the GNU Affero General Public License, version 3
-([LICENSE](LICENSE)). The texts, the images and the marks are not licensed
-for reuse ([LICENSES/LicenseRef-AllRightsReserved.txt](LICENSES/LicenseRef-AllRightsReserved.txt)).
+([LICENSE](../LICENSE)). The texts, the images and the marks are not licensed
+for reuse ([LICENSES/LicenseRef-AllRightsReserved.txt](../LICENSES/LicenseRef-AllRightsReserved.txt)).
 Which file is which is declared in `REUSE.toml`.
