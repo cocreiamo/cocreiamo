@@ -12,7 +12,7 @@ The author's report is an account; the judge reads the work. `roles/reviewer.md`
 ## Use this when
 
 - A pull request that is a lot is marked ready for review.
-- The integrated wave goes to the default branch.
+- The last lot of a wave goes to the default branch.
 - Findings of a judge are to be fixed.
 - A lot has a judged head, findings were fixed and the judge is asked again.
 - Deciding how many judge passes a lot gets, or where the notes of a pass that ended with success go.
@@ -21,7 +21,7 @@ The author's report is an account; the judge reads the work. `roles/reviewer.md`
 ## Rules
 
 1. **The judge has fresh context, did not write the lot and does not read the author's pull request body before judging.** It reads the tasks (the acceptance) and the diff. Its model is Sonnet like every agent's, never a stronger one (`skills/composing-agents/SKILL.md`, rule 8); that it is a different agent with a fresh context is the founder's decision ([decision](https://github.com/cocreiamo/architecture/blob/main/decisions/2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader.md)). Enforcer: the brief of the judge.
-2. **Two passes.** Per lot, on its pull request; per wave, on the pull request that carries the integrated wave to the default branch. The questions are fixed in `references/templates/judge-review.md`. A machine's job is not asked: names, paths and dead code are the checks'.
+2. **Two passes.** Per lot, on its pull request; per wave, on the pull request of its last lot to the default branch. The questions are fixed in `references/templates/judge-review.md`. A machine's job is not asked: names, paths and dead code are the checks'.
 3. **A finding is typed `blocking`, `question` or `note`**, with file, line and the concrete scenario in which it breaks, written as one inline review comment, one thread each (form checked: `lots:check`). A first pass blocks on the kinds of harm the lot's brief names: for a standard, what makes an agent act wrongly; for code, what loses data, lets through what must be refused, or calls tested what was not.
 4. **The verdict is a commit status on the exact head commit**, context `judge/verdict` (declared once, in the template and the tool): `pending`, `failure` while a blocking finding is open, `success` when each is fixed, or rejected with a written reason in its thread that the driver has accepted (rule 6). A new push voids it by construction; what changed is judged again.
 5. **The judge never fixes.** A finding is the brief of the fix: an author, the one resumed or another, answers thread by thread and resolves the threads it fixed; a thread it rejected stays open with its reason, for the driver.

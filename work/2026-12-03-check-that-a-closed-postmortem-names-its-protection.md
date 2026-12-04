@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-04"
 owner: platform
 assignee:
 author: platform / reverse-extraction (sonnet) from .github
@@ -25,3 +26,4 @@ Requirement: `requirements/incident-is-recorded-before-any-fix-and-closed-with-a
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / reverse-extraction (sonnet)
+- 2026-12-04T12:00Z done by copilot / branch-governance (sonnet) from cocreiamo: the form is shared/references/templates/postmortem.md (front matter state, incident, protection); the check is test_incident_is_recorded_before_any_fix_and_closed_with_a_protection in shared/tests/test_standards.py with its companion, run by `mise run //architecture:records:check`; the pending entry is removed; that the record preceded the fix stays with the review.

@@ -3,6 +3,11 @@
 # Each door: what makes it irreversible, how an agent recognises that it is about to do it
 # (regular expressions over the commands of workflows and tasks, API calls and triggers),
 # an example that the patterns must catch, and what to do instead.
+#
+# The method of a `gh api` call is not a pattern: a door that depends on it lists `methods`
+# (and the `method_endpoint` the call must reach), and the check reads them from the parsed
+# words of the call (any case, quoted, attached or combined short flags). Not seen: a call
+# continued over several lines, and a method held in a variable.
 
 [[door]]
 id = "publish"
@@ -35,11 +40,11 @@ kind = "deleting a repository, branch protection, package, release or data"
 irreversible_because = "the thing and its history are gone"
 recognise = [
   '\bgh (repo|release|cache|secret|variable) delete\b',
-  '\bgh api\b.*(?:-X[ =]?|--method[ =])(?i:DELETE)\b',
   '\bgit push\b.*(--delete|\s:[\w/.-]+)',
   '\bDROP (TABLE|DATABASE)\b',
   '\bgh api\b.*protection',
 ]
+methods = ["DELETE"]
 excluded = "a label operation on an issue or pull request, reversible in one call: a line that is one gh api call whose own endpoint argument, after shell word-splitting with the quotes removed, is exactly the pattern of excluded_endpoint (no query string), with no &, ;, | or # on the line. A slot (owner, repository, number, label name) may be one shell variable, $name or ${name}, which is trusted to hold an owner, a repository, a number or a label name: that is the limit of the reading; a command substitution, a default-value expansion, a concatenation or a whole endpoint in a variable is not excluded. A command continued over several lines is read line by line, as before."
 excluded_endpoint = '^repos/(?:(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/issues/(?:\d+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/labels(?:/(?!\.{1,2}$)(?:[\w.%~-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\}))?$'
 example = "gh release delete v1"
@@ -51,10 +56,11 @@ kind = "changing a repository or organization setting"
 irreversible_because = "a setting changes what everyone may do at once, and some (a public package) cannot be undone"
 recognise = [
   '\bgh repo edit\b',
-  '\bgh api\b.*(?:-X[ =]?|--method[ =])(?i:PATCH|PUT|POST)\b.*\b(orgs|repos)/',
   '\bgh (secret|variable) set\b',
   '\bgh ruleset\b',
 ]
+methods = ["PATCH", "PUT", "POST"]
+method_endpoint = '\b(orgs|repos)/'
 excluded = "a label operation on an issue or pull request, reversible in one call: a line that is one gh api call whose own endpoint argument, after shell word-splitting with the quotes removed, is exactly the pattern of excluded_endpoint (no query string), with no &, ;, | or # on the line. A slot (owner, repository, number, label name) may be one shell variable, $name or ${name}, which is trusted to hold an owner, a repository, a number or a label name: that is the limit of the reading; a command substitution, a default-value expansion, a concatenation or a whole endpoint in a variable is not excluded. A command continued over several lines is read line by line, as before."
 excluded_endpoint = '^repos/(?:(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/(?:[\w.-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/issues/(?:\d+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\})/labels(?:/(?!\.{1,2}$)(?:[\w.%~-]+|\$[A-Za-z_]\w*|\$\{[A-Za-z_]\w*\}))?$'
 example = "gh repo edit org/repo --enable-issues=false"

@@ -21,6 +21,7 @@ pythonpath = [
   "mise-tasks/requirements",
   "mise-tasks/naming",
   "mise-tasks/comments",
+  "mise-tasks/branches",
   "mise-tasks/flaky",
   "mise-tasks/due",
   "mise-tasks/factory",
