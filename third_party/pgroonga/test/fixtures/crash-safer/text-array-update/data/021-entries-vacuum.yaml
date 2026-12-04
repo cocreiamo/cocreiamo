@@ -1,0 +1,7 @@
+source: sql
+sql:
+  crash_delay: 5.0
+  sqls:
+    - |
+      VACUUM entries;
+
