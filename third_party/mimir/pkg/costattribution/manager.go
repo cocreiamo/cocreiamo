@@ -1,0 +1,306 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+package costattribution
+
+import (
+	"context"
+	"fmt"
+	"maps"
+	"sync"
+	"time"
+
+	"github.com/go-kit/log"
+	"github.com/grafana/dskit/services"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/promauto"
+
+	"github.com/grafana/mimir/pkg/costattribution/costattributionmodel"
+	"github.com/grafana/mimir/pkg/util/validation"
+)
+
+const (
+	trackerLabel            = "tracker"
+	tenantLabel             = "tenant"
+	reasonLabel             = "reason"
+	missingValue            = "__missing__"
+	overflowValue           = "__overflow__"
+	activeSeriesTrackerType = "active-series"
+	samplesTrackerType      = "samples"
+)
+
+type Manager struct {
+	services.Service
+	logger log.Logger
+	limits *validation.Overrides
+
+	inactiveTimeout time.Duration
+
+	sampleTrackers       *managerTrackers[*SampleTracker, *sampleTracker]
+	activeSeriesTrackers *managerTrackers[*ActiveSeriesTracker, *activeSeriesTracker]
+}
+
+type managerTrackers[CT compositeTracker[CT, IT], IT individualTracker] struct {
+	sync.RWMutex
+	composite map[string]CT
+
+	creationErrors *prometheus.CounterVec
+
+	cardinalityDesc *descriptor
+	overflowDesc    *descriptor
+}
+
+type compositeTracker[CT any, IT individualTracker] interface {
+	getTrackers() []IT
+	getConfigHash() uint64
+	rebuild(userID string, cfg validation.CostAttributionConfig, configHash uint64, logger log.Logger, creationErrors *prometheus.CounterVec) CT
+
+	collectInternalCostAttribution(out chan<- prometheus.Metric)
+	collectCostAttribution(out chan<- prometheus.Metric)
+	purge(now, deadline time.Time) (cardinality int, shouldRecreate bool)
+}
+
+type individualTracker interface {
+	trackerName() string
+	config() (labels costattributionmodel.Labels, internal bool, maxCardinality int, cooldown time.Duration)
+	cardinality() (cardinality int, overflown bool)
+	collectCostAttribution(out chan<- prometheus.Metric)
+}
+
+func NewManager(cleanupInterval, inactiveTimeout time.Duration, logger log.Logger, limits *validation.Overrides, reg, costAttributionReg prometheus.Registerer) (*Manager, error) {
+	allTrackerCreationErrors := promauto.With(reg).NewCounterVec(prometheus.CounterOpts{
+		Name: "cortex_cost_attribution_tracker_creation_errors_total",
+		Help: "The total number of errors creating cost attribution trackers for each user.",
+	}, []string{"user", "tracker_type", "tracker_name"})
+
+	m := &Manager{
+		sampleTrackers: &managerTrackers[*SampleTracker, *sampleTracker]{
+			composite: make(map[string]*SampleTracker),
+
+			creationErrors: allTrackerCreationErrors.MustCurryWith(prometheus.Labels{"tracker_type": samplesTrackerType}),
+		},
+		activeSeriesTrackers: &managerTrackers[*ActiveSeriesTracker, *activeSeriesTracker]{
+			composite: make(map[string]*ActiveSeriesTracker),
+
+			creationErrors: allTrackerCreationErrors.MustCurryWith(prometheus.Labels{"tracker_type": activeSeriesTrackerType}),
+		},
+
+		limits:          limits,
+		inactiveTimeout: inactiveTimeout,
+		logger:          logger,
+	}
+
+	if err := m.createAndValidateDescriptors(); err != nil {
+		return nil, err
+	}
+
+	m.Service = services.NewTimerService(cleanupInterval, nil, m.iteration, nil).WithName("cost attribution manager")
+	if err := reg.Register(m); err != nil {
+		return nil, fmt.Errorf("can't register operational metrics: %w", err)
+	}
+	if err := costAttributionReg.Register(costAttributionCollector{m}); err != nil {
+		return nil, fmt.Errorf("can't register cost attribution metrics: %w", err)
+	}
+	return m, nil
+}
+
+func (m *Manager) createAndValidateDescriptors() error {
+	var err error
+	if m.sampleTrackers.cardinalityDesc, err = newDescriptor("cortex_cost_attribution_sample_tracker_cardinality",
+		"The cardinality of a cost attribution sample tracker for each user.",
+		[]string{"user", trackerLabel},
+		nil); err != nil {
+		return err
+	}
+	if m.sampleTrackers.overflowDesc, err = newDescriptor("cortex_cost_attribution_sample_tracker_overflown",
+		"This metric is exported with value 1 when a sample tracker for a user is overflown. It's not exported otherwise.",
+		[]string{"user", trackerLabel},
+		nil); err != nil {
+		return err
+	}
+	if m.activeSeriesTrackers.cardinalityDesc, err = newDescriptor("cortex_cost_attribution_active_series_tracker_cardinality",
+		"The cardinality of a cost attribution active series tracker for each user.",
+		[]string{"user", trackerLabel},
+		nil); err != nil {
+		return err
+	}
+	if m.activeSeriesTrackers.overflowDesc, err = newDescriptor("cortex_cost_attribution_active_series_tracker_overflown",
+		"This metric is exported with value 1 when an active series tracker for a user is overflown. It's not exported otherwise.",
+		[]string{"user", trackerLabel},
+		nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *Manager) iteration(_ context.Context) error {
+	m.purgeInactiveAttributionsUntil(time.Now())
+	return nil
+}
+
+func (m *Manager) ActiveSeriesTracker(userID string) *ActiveSeriesTracker {
+	if m == nil {
+		return nil
+	}
+	if at, ok := m.activeSeriesTrackers.get(userID, m.limits, m.logger, false); ok {
+		return at
+	}
+	return nil
+}
+
+func (m *Manager) SampleTracker(userID string) *SampleTracker {
+	if m == nil {
+		return nil
+	}
+	if st, ok := m.sampleTrackers.get(userID, m.limits, m.logger, false); ok {
+		return st
+	}
+	return nil
+}
+
+// get() will retrieve a tracker, rebuilding it if config has changed.
+func (mt *managerTrackers[CT, IT]) get(userID string, limits *validation.Overrides, logger log.Logger, cleanupIfNoConfig bool) (CT, bool) {
+	configHash, has := limits.CostAttributionConfigHash(userID)
+	if !has {
+		if cleanupIfNoConfig {
+			// When purging, also check if this user _had_ trackers before.
+			mt.Lock()
+			delete(mt.composite, userID)
+			mt.Unlock()
+		}
+		var zero CT
+		return zero, false
+	}
+
+	mt.RLock()
+	if tracker, ok := mt.composite[userID]; ok && tracker.getConfigHash() == configHash {
+		mt.RUnlock()
+		return tracker, true
+	}
+	mt.RUnlock()
+
+	return mt.rebuild(userID, limits, logger)
+}
+
+// rebuild will rebuild the tracker for the userID, checking first if maybe a different call has rebuilt it.
+func (mt *managerTrackers[CT, IT]) rebuild(userID string, limits *validation.Overrides, logger log.Logger) (CT, bool) {
+	mt.Lock()
+	defer mt.Unlock()
+
+	configHash, has := limits.CostAttributionConfigHash(userID)
+	if !has {
+		delete(mt.composite, userID)
+		var zero CT
+		return zero, false
+	}
+
+	if tracker, ok := mt.composite[userID]; ok && tracker.getConfigHash() == configHash {
+		return tracker, true
+	}
+
+	cfg := limits.CostAttributionConfig(userID)
+	// mt.composite[userID] is the zero value (a nil composite) when absent, and rebuild() handles a nil receiver.
+	composite := mt.composite[userID].rebuild(userID, cfg, configHash, logger, mt.creationErrors)
+	mt.composite[userID] = composite
+	return composite, true
+}
+
+func (m *Manager) Collect(out chan<- prometheus.Metric) {
+	m.activeSeriesTrackers.collect(out)
+	m.sampleTrackers.collect(out)
+}
+
+func (mt *managerTrackers[CT, IT]) collect(out chan<- prometheus.Metric) {
+	mt.RLock()
+	trackersByUserID := maps.Clone(mt.composite)
+	mt.RUnlock()
+
+	for userID, composite := range trackersByUserID {
+		for _, tracker := range composite.getTrackers() {
+			cardinality, overflown := tracker.cardinality()
+			out <- mt.cardinalityDesc.gauge(float64(cardinality), userID, tracker.trackerName())
+			if overflown {
+				out <- mt.overflowDesc.gauge(1, userID, tracker.trackerName())
+			}
+		}
+		composite.collectInternalCostAttribution(out)
+	}
+}
+
+func (m *Manager) Describe(chan<- *prometheus.Desc) {
+	// Describe is not implemented because the metrics include dynamic labels. The Manager functions as an unchecked exporter.
+	// For more details, refer to the documentation: https://pkg.go.dev/github.com/prometheus/client_golang/prometheus#hdr-Custom_Collectors_and_constant_Metrics
+}
+
+func (m *Manager) collectCostAttribution(out chan<- prometheus.Metric) {
+	m.activeSeriesTrackers.collectCostAttribution(out)
+	m.sampleTrackers.collectCostAttribution(out)
+}
+
+func (mt *managerTrackers[CT, IT]) collectCostAttribution(out chan<- prometheus.Metric) {
+	mt.RLock()
+	trackersByUserID := maps.Clone(mt.composite)
+	mt.RUnlock()
+
+	for _, composite := range trackersByUserID {
+		composite.collectCostAttribution(out)
+	}
+}
+
+func (m *Manager) describeCostAttribution(chan<- *prometheus.Desc) {
+	// Describe is not implemented because the metrics include dynamic labels. The Manager functions as an unchecked exporter.
+	// For more details, refer to the documentation: https://pkg.go.dev/github.com/prometheus/client_golang/prometheus#hdr-Custom_Collectors_and_constant_Metrics
+}
+
+func (m *Manager) purgeInactiveAttributionsUntil(now time.Time) {
+	deadline := now.Add(-m.inactiveTimeout)
+	m.activeSeriesTrackers.purge(now, deadline, m.limits, m.logger)
+	m.sampleTrackers.purge(now, deadline, m.limits, m.logger)
+}
+
+func (mt *managerTrackers[CT, IT]) purge(now, deadline time.Time, limits *validation.Overrides, logger log.Logger) {
+	mt.RLock()
+	trackersByUserID := maps.Clone(mt.composite)
+	mt.RUnlock()
+
+	for userID := range trackersByUserID {
+		composite, ok := mt.get(userID, limits, logger, true)
+		if !ok {
+			// get() might have deleted it if the user doesn't have configs anymore.
+			continue
+		}
+
+		cardinality, shouldRecreate := composite.purge(now, deadline)
+		if cardinality == 0 || shouldRecreate {
+			mt.Lock()
+			// If CT==SampleTracker, then it's safe to just remove the tracker here:
+			// in the worst case we'll lose track of an inflight caller who retrieved a SampleTracker but didn't track any samples yet.
+			// It's not worth to implement a more complex logic for that corner case
+			// (note that this inflight call should happen 20 minutes after the receival of the last sapmle)
+			//
+			// If CT==ActiveSeriesTracker, then next active series tracking will see that ActiveSeriesTracker
+			// was re-created and will re-track all series.
+			delete(mt.composite, userID)
+			mt.Unlock()
+		}
+	}
+}
+
+var _ prometheus.Collector = (*costAttributionCollector)(nil)
+
+// costAttributionCollector is a prometheus collector that collects cost attribution metrics.
+// It collects metrics from methods that are explicit on their purpose: they are cost attribution metrics.
+// This way it's clear which are the usual operational metrics and which ones are the cost attribution metrics.
+type costAttributionCollector struct {
+	ca interface {
+		describeCostAttribution(chan<- *prometheus.Desc)
+		collectCostAttribution(chan<- prometheus.Metric)
+	}
+}
+
+func (c costAttributionCollector) Describe(descs chan<- *prometheus.Desc) {
+	c.ca.describeCostAttribution(descs)
+}
+
+func (c costAttributionCollector) Collect(metrics chan<- prometheus.Metric) {
+	c.ca.collectCostAttribution(metrics)
+}

@@ -13,7 +13,10 @@ authorises:
 scope: "the move of cocreiamo to the monorepo: the repositories cocreiamo, infrastructure, sites, build-cache, status, publish and cocreiamo-www of the organization"
 class: "merges of green pull requests, applies of the pipeline and of the bootstrap with no destroy beyond the agreed list, moving Renovate and its secrets, turning on secret scanning, deleting the listed repositories"
 end: "event: the old infrastructure repository is deleted"
-applied_in: []
+applied_in:
+  - "infrastructure/repositories.json"
+  - "infrastructure/source-control/rules.tf"
+  - "infrastructure/source-control/organization.tf"
 recorded_by: copilot
 ---
 

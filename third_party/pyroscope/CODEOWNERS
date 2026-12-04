@@ -1,0 +1,63 @@
+# Default owners for everything in the repo, unless a later match takes precedence.
+* @grafana/pyroscope-team
+
+# Documentation.
+/.github/workflows/publish-technical-documentation-next.yml     @jdbaldry
+/.github/workflows/publish-technical-documentation-release.yml  @jdbaldry
+/.github/workflows/update-make-docs.yml                         @jdbaldry
+/docs/                                                          @grafana/docs-profiles @grafana/pyroscope-team
+/docs/docs.mk                                                   @jdbaldry
+/docs/make-docs                                                 @jdbaldry
+/docs/variables.mk                                              @jdbaldry
+
+# eBPF collector
+/ebpf/ @korniltsev-grafanista
+
+# LIDIA debug symbols format
+/lidia/ @korniltsev-grafanista @marcsanmi
+
+# area/read-path
+/pkg/querybackend/ @marcsanmi @aleks-p
+/pkg/symbolizer/ @marcsanmi @korniltsev-grafanista
+/pkg/storegateway/ @aleks-p
+/pkg/scheduler/ @korniltsev-grafanista @bryanhuhta
+/pkg/phlaredb/symdb/ @simonswine @korniltsev-grafanista
+/pkg/phlaredb/tsdb/ @simonswine @korniltsev-grafanista
+/pkg/querier/ @marcsanmi
+/pkg/frontend/ @marcsanmi @bryanhuhta
+/pkg/block/ @simonswine @marcsanmi @alsoba13
+/pkg/phlaredb/block @simonswine
+
+# area/write-path
+/pkg/distributor/ @aleks-p @alsoba13
+/pkg/segmentwriter/ @alsoba13 @korniltsev-grafanista
+/pkg/og/convert/ @korniltsev-grafanista @bryanhuhta
+/pkg/pprof/ @korniltsev-grafanista @bryanhuhta
+/pkg/model/relabel/ @korniltsev-grafanista @bryanhuhta
+/pkg/model/ @korniltsev-grafanista @bryanhuhta
+/pkg/model/pprofsplit/ @korniltsev-grafanista @bryanhuhta
+/pkg/validation/ @marcsanmi @aleks-p
+/pkg/ingester/otlp @marcsanmi @korniltsev-grafanista
+/pkg/ingester/ @alsoba13 @korniltsev-grafanista
+/pkg/phlaredb/shipper/ @korniltsev-grafanista @bryanhuhta
+
+# area/compactor
+/pkg/compactor/ @alsoba13
+/pkg/compactionworker/ @alsoba13
+/pkg/phlaredb/bucketindex/ @aleks-p
+/pkg/phlaredb/downsample/ @aleks-p
+
+# area/metastore
+/pkg/metastore/ @aleks-p
+
+# parquet
+/pkg/objstore/parquet/ @simonswine
+/pkg/phlaredb/query/ @simonswine
+/pkg/phlaredb/schemas/v1/ @simonswine @aleks-p
+/pkg/parquet/ @simonswine
+
+# api
+/api/ @simonswine @marcsanmi @aleks-p
+
+# objstore
+/pkg/objstore/ @simonswine

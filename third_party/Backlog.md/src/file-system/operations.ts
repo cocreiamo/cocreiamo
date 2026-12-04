@@ -1,0 +1,2583 @@
+import type { Dirent } from "node:fs";
+import { lstat, mkdir, readdir, readFile, realpath, rename, stat, unlink, writeFile } from "node:fs/promises";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import lockfile from "proper-lockfile";
+import {
+	ARCHIVED_TASK_DIRECTORIES,
+	DEFAULT_DIRECTORIES,
+	DEFAULT_FILES,
+	DEFAULT_STATUSES,
+	FALLBACK_STATUS,
+} from "../constants/index.ts";
+import { parseFrontmatter } from "../markdown/frontmatter.ts";
+import {
+	parseDecision,
+	parseDocument,
+	parseMilestone,
+	parseTask,
+	TaskDependenciesParseError,
+} from "../markdown/parser.ts";
+import { serializeDecision, serializeDocument, serializeTask } from "../markdown/serializer.ts";
+import type {
+	BacklogConfig,
+	ContentRecord,
+	ContentRecordKind,
+	Decision,
+	Document,
+	Milestone,
+	Task,
+	TaskListFilter,
+} from "../types/index.ts";
+import type { BacklogConfigSource } from "../utils/backlog-directory.ts";
+import {
+	normalizeProjectBacklogDirectory,
+	resolveBacklogDirectory,
+	resolveBacklogDirectoryFromRootConfig,
+} from "../utils/backlog-directory.ts";
+import { decisionIdKey, decisionIdsEqual, findDecisionById } from "../utils/decision-id.ts";
+import {
+	documentIdKey,
+	documentIdsEqual,
+	documentNotFoundMessage,
+	findDocumentById,
+	normalizeDocumentId,
+} from "../utils/document-id.ts";
+import { normalizeDocumentRelativePath, normalizeDocumentSubPath } from "../utils/document-path.ts";
+import { normalizeDueDate } from "../utils/due-date.ts";
+import type { DraftIdentityFindings } from "../utils/duplicate-detection.ts";
+import { AmbiguousIdError, isAmbiguousIdError } from "../utils/entity-id.ts";
+import {
+	buildGlobPattern,
+	extractAnyPrefix,
+	extractIdBody,
+	filenameMatchesId,
+	generateNextId,
+	idForFilename,
+	normalizeId,
+} from "../utils/prefix-config.ts";
+import { matchesProjectFilter } from "../utils/project-config.ts";
+import { normalizeStatusSet, statusMatchesSet } from "../utils/status-filter.ts";
+import { withoutVacatedTaskLinks } from "../utils/task-links.ts";
+import {
+	AmbiguousTaskIdError,
+	draftIdsMatchLoosely,
+	extractDraftIdFromFilename,
+	findDuplicateDraftFilenameGroups,
+	getTaskPath,
+	isAmbiguousTaskIdError,
+	normalizeTaskIdentity,
+	taskIdsEqual,
+} from "../utils/task-path.ts";
+import { sortByTaskId } from "../utils/task-sorting.ts";
+import { matchesTaskTypeFilter } from "../utils/task-type-config.ts";
+
+// Interface for task path resolution context
+interface TaskPathContext {
+	filesystem: {
+		tasksDir: string;
+		archivedTaskDirs?: string[];
+	};
+}
+
+interface CreateLockOptions {
+	timeoutMs?: number;
+	retryDelayMs?: number;
+	staleMs?: number;
+}
+
+interface CreateLockTarget {
+	targetPath: string;
+	locksDir: string;
+}
+
+interface LockAttemptSettings {
+	staleMs: number;
+	retries: number;
+	retryDelayMs: number;
+}
+
+/** Config keys stored as YAML lists. `default_assignee` also accepts a single scalar. */
+type ConfigListKey = "statuses" | "labels" | "types" | "priorities" | "projects" | "default_assignee";
+
+/**
+ * A mapping key line, whatever characters the name uses. Keys Backlog does not read still end the
+ * previous key's block, so an unrelated `custom-setting:` cannot fold its value into the block being
+ * extracted. A sequence item is not a key even when its text contains a colon.
+ */
+const CONFIG_KEY_LINE_PATTERN = /^\s*(?!-\s)[^\s#][^:]*:/;
+
+/**
+ * Extract the YAML block that carries one config key's value: its `key:` line plus the lines that
+ * continue it, stopping at the next key written at the same or lower indentation. Returns nothing
+ * when the key is absent. The last occurrence wins, which is what YAML does with a repeated key.
+ *
+ * A config key belongs at column 0, so an unindented line always outranks an indented look-alike:
+ * without that rule a `statuses:` line nested inside another key's mapping or block scalar would
+ * hijack the real key. Indented matches are used only when the key appears nowhere at column 0.
+ */
+function extractConfigKeyYaml(content: string, key: string): string | undefined {
+	const lines = content.split(/\r?\n/);
+	const keyPattern = new RegExp(`^(\\s*)${key}\\s*:`);
+	const keyIndent = (line: string) => line.match(keyPattern)?.[1]?.length;
+	const startIndex = lines.some((line) => keyIndent(line) === 0)
+		? lines.findLastIndex((line) => keyIndent(line) === 0)
+		: lines.findLastIndex((line) => keyIndent(line) !== undefined);
+	if (startIndex === -1) {
+		return undefined;
+	}
+
+	const startIndent = keyIndent(lines[startIndex] ?? "") ?? 0;
+	const collected: string[] = [];
+
+	for (let index = startIndex; index < lines.length; index++) {
+		const line = lines[index] ?? "";
+		const trimmed = line.trim();
+		const indent = line.length - line.trimStart().length;
+		const isNextKey =
+			index > startIndex && trimmed.length > 0 && indent <= startIndent && CONFIG_KEY_LINE_PATTERN.test(line);
+
+		if (isNextKey) {
+			break;
+		}
+
+		// Keep legacy indented keys readable with Bun's stricter YAML parser.
+		collected.push(line.slice(Math.min(startIndent, indent)));
+	}
+
+	return collected.join("\n");
+}
+
+const CONFIG_VALUE_ERROR_NAME = "ConfigValueError";
+
+/** Reports a config value Backlog refuses to guess at, naming the file and the offending key. */
+function configValueError(configPath: string, key: string, problem: string, remedy: string): Error {
+	const error = new Error(
+		`Backlog could not start because ${configPath} has an invalid value for "${key}"${problem ? `: ${problem}` : ""}. ${remedy}`,
+	);
+	error.name = CONFIG_VALUE_ERROR_NAME;
+	return error;
+}
+
+/** Reports a value YAML could not read at all. */
+function configSyntaxError(configPath: string, key: string, reason: unknown): Error {
+	const detail = (reason instanceof Error ? reason.message : String(reason)).split("\n")[0]?.trim();
+	return configValueError(
+		configPath,
+		key,
+		detail ?? "",
+		"Edit that key so its value is valid YAML, then run the command again.",
+	);
+}
+
+/** Names the shape a rejected value turned out to have, for an error a person has to act on. */
+function describeConfigValue(value: unknown): string {
+	if (value === undefined) return "no value Backlog could read";
+	switch (typeof value) {
+		case "string":
+			return "a scalar";
+		case "number":
+			return "a number";
+		case "boolean":
+			return "a boolean";
+		default:
+			return "a mapping";
+	}
+}
+
+/** Reports a value YAML read fine but the key cannot hold, such as a scalar where a list belongs. */
+function configTypeError(configPath: string, key: ConfigListKey, value: unknown): Error {
+	const expected = key === "default_assignee" ? "a list or a single name" : "a list";
+	return configValueError(
+		configPath,
+		key,
+		`expected ${expected}, got ${describeConfigValue(value)}`,
+		`Edit that key so its value is ${expected}, then run the command again.`,
+	);
+}
+
+/** True when an error already explains an unreadable config value, so it needs no extra framing. */
+export function isConfigValueError(error: unknown): error is Error {
+	return error instanceof Error && error.name === CONFIG_VALUE_ERROR_NAME;
+}
+
+/** Read one key from a YAML document, reporting the parse error instead of a value when invalid. */
+function readYamlKey(document: string, key: string): { value: unknown } | { error: unknown } {
+	try {
+		return { value: (Bun.YAML.parse(document) as Record<string, unknown> | null)?.[key] };
+	} catch (error) {
+		return { error };
+	}
+}
+
+/**
+ * Parse one list-valued config key as YAML, so quoting, escapes, block sequences, and trailing
+ * comments are handled by the parser instead of by hand. The key's own block is what gets parsed, so a
+ * malformed value for one key cannot change how another key reads; only a block YAML rejects outright
+ * is reread in document context, where aliases resolve. Throws when neither read succeeds, and when the
+ * value YAML read is not a shape the key can hold, so callers fail fast rather than proceed with a
+ * guessed value. Returns nothing when the key is absent or carries no value; `default_assignee` also
+ * accepts a single scalar name.
+ */
+function parseConfigListValue(content: string, key: ConfigListKey, configPath: string): string[] | undefined {
+	const block = extractConfigKeyYaml(content, key);
+	if (block === undefined) {
+		return undefined;
+	}
+
+	const fromBlock = readYamlKey(block, key);
+	let parsed: unknown;
+	if ("value" in fromBlock) {
+		parsed = fromBlock.value;
+	} else {
+		// An alias resolves only against the anchors defined elsewhere in the file, so a block YAML
+		// rejects on its own gets one more read in document context before it counts as broken. The
+		// document is never read first: doing that is what let one broken key change how another reads.
+		const fromDocument = readYamlKey(content, key);
+		if (!("value" in fromDocument)) {
+			throw configSyntaxError(configPath, key, fromBlock.error);
+		}
+		parsed = fromDocument.value;
+	}
+
+	// `key:` with no value, including the first line of a block sequence.
+	if (parsed === null) {
+		return key === "default_assignee" ? [] : undefined;
+	}
+	if (Array.isArray(parsed)) {
+		return parsed.map((item) => String(item).trim()).filter((item) => item.length > 0);
+	}
+	// A single name is the legacy spelling of a one-entry default_assignee.
+	if (typeof parsed === "string" && key === "default_assignee") {
+		const assignee = parsed.trim();
+		return assignee ? [assignee] : [];
+	}
+	throw configTypeError(configPath, key, parsed);
+}
+
+const DEFAULT_CREATE_LOCK_TIMEOUT_MS = 30_000;
+const DEFAULT_CREATE_LOCK_RETRY_DELAY_MS = 100;
+const DEFAULT_CREATE_LOCK_STALE_MS = 10_000;
+const TASK_FILE_READ_CONCURRENCY = 32;
+
+interface ParsedTaskFile {
+	content: string;
+	task: Task;
+}
+
+export const CREATE_LOCK_ERROR_CODE = "ECREATELOCK";
+export const CREATE_LOCK_ERROR_MESSAGE =
+	"Another task create/promote/demote operation is already in progress. Please try again.";
+
+const CREATE_LOCK_ERROR_NAME = "CreateLockError";
+const TASK_LOCK_ERROR_NAME = "TaskLockError";
+const TASK_LOCK_ERROR_CODE = "ETASKLOCK";
+
+function lockError(name: string, code: string, message: string, cause?: unknown): Error {
+	const error = new Error(message, cause === undefined ? undefined : { cause }) as Error & { code?: string };
+	error.name = name;
+	error.code = code;
+	return error;
+}
+
+function isLockError(error: unknown, name: string, code: string): error is Error {
+	return error instanceof Error && error.name === name && (error as Error & { code?: string }).code === code;
+}
+
+function createLockError(message: string, cause?: unknown): Error {
+	return lockError(CREATE_LOCK_ERROR_NAME, CREATE_LOCK_ERROR_CODE, message, cause);
+}
+
+function taskLockError(message: string, cause?: unknown): Error {
+	return lockError(TASK_LOCK_ERROR_NAME, TASK_LOCK_ERROR_CODE, message, cause);
+}
+
+/**
+ * Records a directory-level listing failure so callers can report it instead of treating an
+ * unreadable directory as an empty one. A directory that does not exist yet is normal and is
+ * reported as empty; anything else means the contents could not be inspected. The empty string
+ * denotes the content directory itself.
+ */
+function recordUnreadableDirectory(error: unknown, unreadable?: string[]): void {
+	if ((error as NodeJS.ErrnoException | undefined)?.code === "ENOENT") return;
+	unreadable?.push("");
+}
+
+/**
+ * A decision's file name. Decisions are stored flat, so a path with a folder in it, or one that
+ * leaves the folder, is refused.
+ */
+function decisionFileName(decision: ContentRecord): string {
+	const name = decision.path ?? `${decision.id}.md`;
+	if (name === "" || name === "." || name === ".." || /[\\/]/.test(name)) {
+		throw new Error(`Decision path must be one file name in its folder: ${name}`);
+	}
+	return name;
+}
+
+/** Whether `path` is `directory` itself or lies inside it. Both are real paths, with links resolved. */
+function isWithinDirectory(directory: string, path: string): boolean {
+	return path === directory || path.startsWith(`${directory}${sep}`);
+}
+
+/**
+ * The failure a save reports when the file it would write is taken by another file. The message
+ * speaks only about that file: a command that saves several records may have saved others before
+ * this save was refused.
+ */
+function pathTakenError(path: string): Error {
+	return new Error(
+		`Cannot write ${path}: another file already exists at that path and was left unchanged. Move or rename the existing file, then try again.`,
+	);
+}
+
+/**
+ * Whether `path` holds a file other than the one at `ownPath`. Two different paths can name one
+ * file, for example when they differ only in letter case on a case-insensitive file system, so
+ * the files are compared by identity and not by name. Links are compared as links, not followed.
+ */
+async function isTakenByAnotherFile(path: string, ownPath: string): Promise<boolean> {
+	const identify = async (filePath: string) => {
+		try {
+			return await lstat(filePath, { bigint: true });
+		} catch (error) {
+			if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+			throw error;
+		}
+	};
+	const [taken, own] = await Promise.all([identify(path), identify(ownPath)]);
+	if (!taken) return false;
+	return !own || taken.dev !== own.dev || taken.ino !== own.ino;
+}
+
+export function isCreateLockError(error: unknown): error is Error {
+	return isLockError(error, CREATE_LOCK_ERROR_NAME, CREATE_LOCK_ERROR_CODE);
+}
+
+export function isTaskLockError(error: unknown): error is Error {
+	return isLockError(error, TASK_LOCK_ERROR_NAME, TASK_LOCK_ERROR_CODE);
+}
+
+/** Raises the shared fail-fast lock failure for contention detected outside an acquisition. */
+export function newTaskLockError(taskId: string): Error {
+	return taskLockError(taskLockErrorMessage(taskId));
+}
+
+export function taskLockErrorMessage(taskId: string): string {
+	return `Edit failed: ${taskId} is being modified by another process; retry if appropriate.`;
+}
+
+/**
+ * The only handle through which a draft may be read or mutated: the exact file plus the id
+ * derived from that file's name. Nothing may re-resolve a draft id to a different path.
+ */
+export interface DraftFileReference {
+	filePath: string;
+	canonicalId: string;
+}
+
+export class DraftParseError extends Error {
+	constructor(filename: string) {
+		super(`Draft file ${filename} could not be parsed. Repair or remove the file, then rerun the edit.`);
+		this.name = "DraftParseError";
+	}
+}
+
+export class DraftIdentityError extends Error {
+	constructor(filename: string, frontmatterId: string, filenameId: string | null) {
+		super(
+			`Draft file ${filename} declares frontmatter id ${frontmatterId}, which does not match its filename id ${filenameId ?? "(unreadable)"}. Fix the frontmatter id or rename the file so they agree, then rerun the edit.`,
+		);
+		this.name = "DraftIdentityError";
+	}
+}
+
+export class FileSystem {
+	private resolvedBacklogDir: string;
+	private resolvedBacklogDirName: string;
+	private resolvedConfigPath: string;
+	private configSource: BacklogConfigSource;
+	private readonly projectRoot: string;
+	private cachedConfig: BacklogConfig | null = null;
+	private cachedConfigSnapshot: { path: string; content: string } | null = null;
+	private readonly parsedTaskFiles = new Map<string, ParsedTaskFile>();
+	private taskParseCacheEpoch = 0;
+	private taskFileReadGeneration = 0;
+	private readonly taskFileReadGenerations = new Map<string, number>();
+	private activeTaskFileReads = 0;
+	private readonly pendingTaskFileReads: Array<() => void> = [];
+
+	constructor(projectRoot: string) {
+		this.projectRoot = projectRoot;
+		const resolution = resolveBacklogDirectory(projectRoot);
+		this.resolvedBacklogDirName = resolution.backlogDir ?? DEFAULT_DIRECTORIES.BACKLOG;
+		this.resolvedBacklogDir = resolution.backlogPath ?? join(projectRoot, DEFAULT_DIRECTORIES.BACKLOG);
+		this.resolvedConfigPath = resolution.configPath ?? join(this.resolvedBacklogDir, DEFAULT_FILES.CONFIG);
+		this.configSource = resolution.configSource ?? "folder";
+	}
+
+	private async getBacklogDir(): Promise<string> {
+		return this.resolvedBacklogDir;
+	}
+
+	// Public accessors for directory paths
+	get backlogDir(): string {
+		return this.resolvedBacklogDir;
+	}
+	get backlogDirName(): string {
+		return this.resolvedBacklogDirName;
+	}
+	get tasksDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.TASKS);
+	}
+	get archiveTasksDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.ARCHIVE_TASKS);
+	}
+	get archiveMilestonesDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.ARCHIVE_MILESTONES);
+	}
+	get decisionsDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.DECISIONS);
+	}
+
+	get docsDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.DOCS);
+	}
+
+	get archiveDocsDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.ARCHIVE_DOCS);
+	}
+
+	get archiveDecisionsDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.ARCHIVE_DECISIONS);
+	}
+
+	get milestonesDir(): string {
+		return join(this.resolvedBacklogDir, DEFAULT_DIRECTORIES.MILESTONES);
+	}
+
+	get configFilePath(): string {
+		return this.resolvedConfigPath;
+	}
+
+	/** Get the project root directory */
+	get rootDir(): string {
+		return this.projectRoot;
+	}
+
+	invalidateConfigCache(): void {
+		this.cachedConfig = null;
+		this.cachedConfigSnapshot = null;
+		this.refreshConfigResolution();
+	}
+
+	getCachedConfigContent(sourceConfigPath: string): string | null {
+		return this.cachedConfigSnapshot && resolve(this.cachedConfigSnapshot.path) === resolve(sourceConfigPath)
+			? this.cachedConfigSnapshot.content
+			: null;
+	}
+
+	publishConfig(config: BacklogConfig, sourceConfigPath: string, content: string): boolean {
+		const rootConfigPath = join(this.projectRoot, DEFAULT_FILES.ROOT_CONFIG);
+		if (resolve(sourceConfigPath) === resolve(rootConfigPath)) {
+			if (config.backlogDirectory !== undefined && normalizeProjectBacklogDirectory(config.backlogDirectory) === null) {
+				return false;
+			}
+			const resolution = resolveBacklogDirectoryFromRootConfig(this.projectRoot, config.backlogDirectory);
+			if (!resolution.backlogDir || !resolution.backlogPath || resolution.configSource !== "root") {
+				return false;
+			}
+			this.applyConfigResolution(resolution);
+		}
+		this.cachedConfig = config;
+		this.cachedConfigSnapshot = { path: sourceConfigPath, content };
+		return true;
+	}
+
+	private refreshConfigResolution(): void {
+		this.applyConfigResolution(resolveBacklogDirectory(this.projectRoot));
+	}
+
+	private applyConfigResolution(resolution: ReturnType<typeof resolveBacklogDirectory>): void {
+		const backlogDirName = resolution.backlogDir ?? DEFAULT_DIRECTORIES.BACKLOG;
+		const backlogDir = resolution.backlogPath ?? join(this.projectRoot, DEFAULT_DIRECTORIES.BACKLOG);
+		if (resolve(backlogDir) !== resolve(this.resolvedBacklogDir)) {
+			this.invalidateTaskParseCache();
+		}
+		this.resolvedBacklogDirName = backlogDirName;
+		this.resolvedBacklogDir = backlogDir;
+		this.resolvedConfigPath = resolution.configPath ?? join(this.resolvedBacklogDir, DEFAULT_FILES.CONFIG);
+		this.configSource = resolution.configSource ?? "folder";
+	}
+
+	setBacklogDirectory(backlogDir: string): void {
+		const normalized = normalizeProjectBacklogDirectory(backlogDir);
+		if (!normalized) {
+			throw new Error("Backlog directory must be a project-relative path.");
+		}
+		const nextBacklogDir = join(this.projectRoot, normalized);
+		if (resolve(nextBacklogDir) !== resolve(this.resolvedBacklogDir)) {
+			this.invalidateTaskParseCache();
+		}
+		this.resolvedBacklogDirName = normalized;
+		this.resolvedBacklogDir = nextBacklogDir;
+		if (this.configSource === "folder") {
+			this.resolvedConfigPath = join(this.resolvedBacklogDir, DEFAULT_FILES.CONFIG);
+		}
+	}
+
+	private invalidateTaskParseCache(): void {
+		this.taskParseCacheEpoch++;
+		this.parsedTaskFiles.clear();
+		this.taskFileReadGenerations.clear();
+	}
+
+	setConfigLocation(configSource: BacklogConfigSource): void {
+		this.configSource = configSource;
+		this.resolvedConfigPath =
+			configSource === "root"
+				? join(this.projectRoot, DEFAULT_FILES.ROOT_CONFIG)
+				: join(this.resolvedBacklogDir, DEFAULT_FILES.CONFIG);
+	}
+
+	resolveBacklogDirectoryInfo() {
+		return resolveBacklogDirectory(this.projectRoot);
+	}
+
+	private async getTasksDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.TASKS);
+	}
+
+	async getDraftsDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.DRAFTS);
+	}
+
+	async getArchiveTasksDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.ARCHIVE_TASKS);
+	}
+
+	private async getArchiveMilestonesDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.ARCHIVE_MILESTONES);
+	}
+
+	private async getArchiveDraftsDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.ARCHIVE_DRAFTS);
+	}
+
+	private async getDecisionsDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.DECISIONS);
+	}
+
+	private async getDocsDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.DOCS);
+	}
+
+	private async getMilestonesDir(): Promise<string> {
+		const backlogDir = await this.getBacklogDir();
+		return join(backlogDir, DEFAULT_DIRECTORIES.MILESTONES);
+	}
+
+	/**
+	 * The directories archived tasks are read from, each real directory once, together with the
+	 * real directory each one resolves to.
+	 *
+	 * A directory that does not exist has nothing to read. Two entries that resolve to the same
+	 * real directory (one linked to the other) are read once, so a link between them can neither
+	 * report every archived task as a duplicate nor send a reader around a symlink cycle.
+	 */
+	async getArchivedTaskLocations(): Promise<Array<{ directory: string; realDirectory: string }>> {
+		const backlogDir = await this.getBacklogDir();
+		const locations: Array<{ directory: string; realDirectory: string }> = [];
+		const realDirectories = new Set<string>();
+		for (const relativeDirectory of ARCHIVED_TASK_DIRECTORIES) {
+			const directory = join(backlogDir, relativeDirectory);
+			const realDirectory = await realpath(directory).catch(() => null);
+			if (realDirectory === null || realDirectories.has(realDirectory)) continue;
+			realDirectories.add(realDirectory);
+			locations.push({ directory, realDirectory });
+		}
+		return locations;
+	}
+
+	/** The directories of {@link getArchivedTaskLocations}, for readers that only need the paths. */
+	async getArchivedTaskDirs(): Promise<string[]> {
+		return (await this.getArchivedTaskLocations()).map((location) => location.directory);
+	}
+
+	async ensureBacklogStructure(): Promise<void> {
+		const backlogDir = await this.getBacklogDir();
+		const directories = [
+			backlogDir,
+			join(backlogDir, DEFAULT_DIRECTORIES.TASKS),
+			join(backlogDir, DEFAULT_DIRECTORIES.DRAFTS),
+			join(backlogDir, DEFAULT_DIRECTORIES.ARCHIVE_TASKS),
+			join(backlogDir, DEFAULT_DIRECTORIES.ARCHIVE_DRAFTS),
+			join(backlogDir, DEFAULT_DIRECTORIES.MILESTONES),
+			join(backlogDir, DEFAULT_DIRECTORIES.ARCHIVE_MILESTONES),
+			join(backlogDir, DEFAULT_DIRECTORIES.DOCS),
+			join(backlogDir, DEFAULT_DIRECTORIES.DECISIONS),
+		];
+
+		for (const dir of directories) {
+			try {
+				await mkdir(dir, { recursive: true });
+			} catch (error) {
+				if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+				if (!(await stat(dir)).isDirectory()) throw error;
+			}
+		}
+	}
+
+	private toCreateLockError(error: unknown): Error {
+		if (isCreateLockError(error)) {
+			return error;
+		}
+
+		const code = (error as NodeJS.ErrnoException | undefined)?.code;
+		if (code === "ELOCKED") {
+			return createLockError(CREATE_LOCK_ERROR_MESSAGE, error);
+		}
+		if (code === "ECOMPROMISED") {
+			return createLockError("Task creation lock was interrupted. Please try again.", error);
+		}
+		return error instanceof Error ? error : new Error(String(error));
+	}
+
+	private toTaskLockError(error: unknown, taskId: string): Error {
+		if (isTaskLockError(error)) {
+			return error;
+		}
+
+		const code = (error as NodeJS.ErrnoException | undefined)?.code;
+		if (code === "ELOCKED") {
+			return taskLockError(taskLockErrorMessage(taskId), error);
+		}
+		if (code === "ENOENT") {
+			// The file was moved or removed between loading the snapshot and locking it.
+			return taskLockError(`Edit failed: ${taskId} was moved or removed by another process.`, error);
+		}
+		if (code === "ECOMPROMISED") {
+			return taskLockError(`Edit failed: the lock on ${taskId} was interrupted; retry if appropriate.`, error);
+		}
+		return error instanceof Error ? error : new Error(String(error));
+	}
+
+	private async getGitCommonDir(): Promise<string | null> {
+		try {
+			const config = await this.loadConfig();
+			if (config?.filesystemOnly) {
+				return null;
+			}
+		} catch {
+			// If config cannot be read, still try git and fall back to the backlog directory on failure.
+		}
+
+		try {
+			const subprocess = Bun.spawn(["git", "rev-parse", "--git-common-dir"], {
+				cwd: this.projectRoot,
+				stdin: "ignore",
+				stdout: "pipe",
+				stderr: "ignore",
+				env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } as Record<string, string>,
+			});
+			const stdoutPromise = subprocess.stdout ? new Response(subprocess.stdout).text() : Promise.resolve("");
+			const [exitCode, stdout] = await Promise.all([subprocess.exited, stdoutPromise]);
+			if (exitCode !== 0) return null;
+			const commonDir = stdout.trim();
+			if (!commonDir) return null;
+			return isAbsolute(commonDir) ? commonDir : resolve(this.projectRoot, commonDir);
+		} catch {
+			return null;
+		}
+	}
+
+	private async getCreateLockTarget(backlogDir: string): Promise<CreateLockTarget> {
+		const commonGitDir = await this.getGitCommonDir();
+		if (commonGitDir) {
+			return {
+				targetPath: commonGitDir,
+				locksDir: join(commonGitDir, "backlog.md", "locks"),
+			};
+		}
+
+		return {
+			targetPath: backlogDir,
+			locksDir: join(backlogDir, ".locks"),
+		};
+	}
+
+	// Uses a maintained lockfile with stale-lock recovery; USE_GLOBAL_TASK_ID_LOCK=false restores legacy behavior.
+	async withCreateLock<T>(fn: () => Promise<T>, options: CreateLockOptions = {}): Promise<T> {
+		if (process.env.USE_GLOBAL_TASK_ID_LOCK?.toLowerCase() === "false") {
+			return await fn();
+		}
+
+		const backlogDir = await this.getBacklogDir();
+		const lockTarget = await this.getCreateLockTarget(backlogDir);
+		const timeoutMs = options.timeoutMs ?? DEFAULT_CREATE_LOCK_TIMEOUT_MS;
+		const retryDelayMs = options.retryDelayMs ?? DEFAULT_CREATE_LOCK_RETRY_DELAY_MS;
+		return await this.withLockTarget(
+			lockTarget.targetPath,
+			join(lockTarget.locksDir, "create"),
+			{
+				staleMs: options.staleMs ?? DEFAULT_CREATE_LOCK_STALE_MS,
+				retryDelayMs,
+				retries: Math.max(Math.ceil(timeoutMs / retryDelayMs) - 1, 0),
+			},
+			(error) => this.toCreateLockError(error),
+			fn,
+		);
+	}
+
+	/**
+	 * Per-task counterpart of the create lock, used to serialize a task's read-modify-write.
+	 * It fails fast instead of waiting: on contention the caller (human or agent) decides
+	 * whether to retry, and nothing is merged or overwritten behind their back.
+	 *
+	 * The lock target is the task file itself because proper-lockfile keys its in-process
+	 * lock registry by target path: a shared target with per-task lockfile paths would
+	 * clobber concurrent locks held by one process. Unlike the create lock, the lockfile
+	 * lives under this project's backlog directory rather than the shared git common dir:
+	 * an edit protects one file, so sibling worktrees editing their own copy of a task must
+	 * not fail each other. USE_GLOBAL_TASK_ID_LOCK=false bypasses it like the create lock.
+	 */
+	async withTaskLock<T>(task: Pick<Task, "id" | "filePath">, fn: () => Promise<T>): Promise<T> {
+		if (process.env.USE_GLOBAL_TASK_ID_LOCK?.toLowerCase() === "false") {
+			return await fn();
+		}
+
+		const filePath = task.filePath?.trim();
+		if (!filePath) {
+			throw new Error(`Cannot lock task ${task.id} for editing without its file path.`);
+		}
+		return await this.withEntityFileLock("task", task.id, filePath, fn);
+	}
+
+	/**
+	 * Draft counterpart of the per-task lock. The lock key is namespaced by store so a project
+	 * whose task prefix is "draft" does not make an unrelated task contend with its draft twin,
+	 * while two editors of the same draft file still fail fast against each other.
+	 */
+	async withDraftLock<T>(reference: DraftFileReference, fn: () => Promise<T>): Promise<T> {
+		if (process.env.USE_GLOBAL_TASK_ID_LOCK?.toLowerCase() === "false") {
+			return await fn();
+		}
+		return await this.withEntityFileLock("draft", reference.canonicalId, reference.filePath, fn);
+	}
+
+	/** Updates and archive operations share one lock for each document or decision identity. */
+	async withContentRecordLock<T>(kind: ContentRecordKind, record: ContentRecord, fn: () => Promise<T>): Promise<T> {
+		if (process.env.USE_GLOBAL_TASK_ID_LOCK?.toLowerCase() === "false") return await fn();
+		const key = kind === "document" ? documentIdKey(record.id) : decisionIdKey(record.id);
+		if (!key || !record.path) throw new Error(`Cannot lock ${kind} ${record.id}: its identity or path is missing.`);
+		return await this.withEntityFileLock(kind, key, this.contentRecordFilePath(kind, record), fn);
+	}
+
+	private async withEntityFileLock<T>(
+		scope: "task" | "draft" | ContentRecordKind,
+		entityId: string,
+		filePath: string,
+		fn: () => Promise<T>,
+	): Promise<T> {
+		const lockKey = entityId
+			.trim()
+			.toLowerCase()
+			.replace(/[^a-z0-9._-]+/g, "-")
+			.replace(/^\.+/, "");
+		return await this.withLockTarget(
+			filePath,
+			join(await this.getBacklogDir(), ".locks", `${scope}-${lockKey || "unknown"}`),
+			{ staleMs: DEFAULT_CREATE_LOCK_STALE_MS, retries: 0, retryDelayMs: 0 },
+			(error) => this.toTaskLockError(error, entityId),
+			fn,
+		);
+	}
+
+	/**
+	 * Hold a stable set of task locks for one operation. The callback runs only after every
+	 * lock is acquired, so a contended task cannot leave an earlier write from a bulk operation
+	 * on disk. Sorting also keeps multi-task operations from acquiring the same locks in opposite
+	 * orders and deadlocking each other.
+	 */
+	async withTaskLocks<T>(tasks: Array<Pick<Task, "id" | "filePath">>, fn: () => Promise<T>): Promise<T> {
+		const uniqueTasks = Array.from(new Map(tasks.map((task) => [task.id.trim().toLowerCase(), task])).values()).sort(
+			(left, right) => left.id.localeCompare(right.id),
+		);
+
+		const acquire = async (index: number): Promise<T> => {
+			const task = uniqueTasks[index];
+			if (!task) return await fn();
+			return await this.withTaskLock(task, async () => await acquire(index + 1));
+		};
+
+		return await acquire(0);
+	}
+
+	/** Draft counterpart of {@link withTaskLocks}: every draft lock is held, in a stable order, before `fn` runs. */
+	async withDraftLocks<T>(references: DraftFileReference[], fn: () => Promise<T>): Promise<T> {
+		const ordered = Array.from(new Map(references.map((reference) => [reference.filePath, reference])).values()).sort(
+			(left, right) => left.canonicalId.localeCompare(right.canonicalId),
+		);
+
+		const acquire = async (index: number): Promise<T> => {
+			const reference = ordered[index];
+			if (!reference) return await fn();
+			return await this.withDraftLock(reference, async () => await acquire(index + 1));
+		};
+
+		return await acquire(0);
+	}
+
+	private async withLockTarget<T>(
+		targetPath: string,
+		lockDir: string,
+		settings: LockAttemptSettings,
+		toError: (error: unknown) => Error,
+		fn: () => Promise<T>,
+	): Promise<T> {
+		await mkdir(dirname(lockDir), { recursive: true });
+
+		let release: (() => Promise<void>) | undefined;
+		try {
+			release = await lockfile.lock(targetPath, {
+				lockfilePath: lockDir,
+				realpath: true,
+				stale: Math.max(settings.staleMs, 2_000),
+				retries: {
+					retries: settings.retries,
+					factor: 1,
+					minTimeout: settings.retryDelayMs,
+					maxTimeout: settings.retryDelayMs,
+					randomize: false,
+				},
+			});
+		} catch (error) {
+			throw toError(error);
+		}
+
+		try {
+			const result = await fn();
+			try {
+				await release?.();
+			} catch (error) {
+				throw toError(error);
+			}
+			return result;
+		} catch (error) {
+			if (release) {
+				try {
+					await release();
+				} catch {
+					// Preserve the original operation error if lock cleanup also fails.
+				}
+			}
+			throw error;
+		}
+	}
+
+	// Task operations
+	/**
+	 * Where a task or draft is written. `loadedFromPath` is the file the record was loaded from,
+	 * if any. A task stays at that path. A draft is always named after its ID and title, so a
+	 * title change gives it a new path.
+	 */
+	private async resolveTaskWriteTarget(
+		task: Task,
+		isDraft = false,
+	): Promise<{ id: string; filePath: string; loadedFromPath: string | undefined }> {
+		let prefix = isDraft ? "draft" : extractAnyPrefix(task.id);
+		if (!prefix) prefix = (await this.loadConfig())?.prefixes?.task ?? "task";
+		const id = normalizeId(task.id, prefix);
+		const filename = `${idForFilename(id)} - ${this.sanitizeFilename(task.title)}.md`;
+		const directory = isDraft ? await this.getDraftsDir() : await this.getTasksDir();
+		const namedPath = join(directory, filename);
+		const loadedFromPath = task.filePath?.trim() ? task.filePath : undefined;
+		return { id, filePath: isDraft ? namedPath : (loadedFromPath ?? namedPath), loadedFromPath };
+	}
+
+	async getTaskWritePath(task: Task, isDraft = false): Promise<string> {
+		return (await this.resolveTaskWriteTarget(task, isDraft)).filePath;
+	}
+
+	// Transitions supply source content separately because their destination must be created as new.
+	async saveTask(task: Task, sourceContent?: string): Promise<string> {
+		const { id: taskId, filePath: filepath, loadedFromPath } = await this.resolveTaskWriteTarget(task);
+		const prefix = extractAnyPrefix(taskId) ?? "task";
+		let existingTask: Task | null = null;
+		let originalContent = sourceContent;
+
+		if (loadedFromPath) {
+			try {
+				originalContent ??= await Bun.file(loadedFromPath).text();
+				existingTask = parseTask(originalContent);
+			} catch (error) {
+				if (error instanceof TaskDependenciesParseError) throw error;
+				existingTask = null;
+			}
+		}
+
+		const persistedTaskId = existingTask?.id && taskIdsEqual(existingTask.id, task.id) ? existingTask.id : taskId;
+		const normalizedParentTaskId = task.parentTaskId
+			? normalizeId(task.parentTaskId, extractAnyPrefix(task.parentTaskId) ?? prefix)
+			: undefined;
+		const persistedParentTaskId =
+			existingTask?.parentTaskId && task.parentTaskId && taskIdsEqual(existingTask.parentTaskId, task.parentTaskId)
+				? existingTask.parentTaskId
+				: normalizedParentTaskId;
+
+		// Normalize new task IDs before serialization, but preserve existing file identity on updates.
+		const normalizedTask = {
+			...task,
+			id: persistedTaskId,
+			parentTaskId: persistedParentTaskId,
+		};
+		const content = serializeTask(normalizedTask, originalContent);
+
+		await this.writeRecordFile(filepath, content, loadedFromPath);
+		return filepath;
+	}
+
+	/**
+	 * Writes the file for `saveTask`, `saveDraft`, `saveDocument` and `saveDecision`: every save of
+	 * a record ends here. The only existing file it may replace is the one the record was loaded
+	 * from. No other file is removed, renamed or overwritten, whatever its name or its frontmatter
+	 * says.
+	 *
+	 * - Loaded from `targetPath`: the file is rewritten in place.
+	 * - Loaded from another path: the file moves to `targetPath`, as after a title change. The
+	 *   previous path is returned.
+	 * - Not loaded from a file (`loadedFromPath` undefined): the record is new and gets a new file.
+	 *
+	 * In the last two cases the target must be free. If another file is there the save fails and
+	 * changes nothing.
+	 */
+	private async writeRecordFile(
+		targetPath: string,
+		content: string,
+		loadedFromPath: string | undefined,
+	): Promise<string | undefined> {
+		await this.ensureDirectoryExists(dirname(targetPath));
+
+		if (!loadedFromPath) {
+			try {
+				// "wx" fails when anything exists at the path, so checking and writing are one step.
+				await writeFile(targetPath, content, { flag: "wx" });
+			} catch (error) {
+				if ((error as NodeJS.ErrnoException).code === "EEXIST") throw pathTakenError(targetPath);
+				throw error;
+			}
+			return undefined;
+		}
+
+		let movedFrom: string | undefined;
+		if (loadedFromPath !== targetPath) {
+			if (await isTakenByAnotherFile(targetPath, loadedFromPath)) throw pathTakenError(targetPath);
+			try {
+				await rename(loadedFromPath, targetPath);
+				movedFrom = loadedFromPath;
+			} catch (error) {
+				// The record's file is already gone, so there is nothing to move and the target is free.
+				if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+			}
+		}
+		await Bun.write(targetPath, content);
+		return movedFrom;
+	}
+
+	async loadTask(taskId: string): Promise<Task | null> {
+		try {
+			const tasksDir = await this.getTasksDir();
+			const [activeTasks, archivedTasks] = await Promise.all([this.listTasks(), this.listArchivedTasks()]);
+			const identityMatches = [...activeTasks, ...archivedTasks].filter((task) => taskIdsEqual(taskId, task.id));
+			if (identityMatches.length > 1) {
+				throw new AmbiguousTaskIdError(
+					taskId,
+					identityMatches.map((task) => task.filePath ?? task.id),
+				);
+			}
+			const activeMatch = activeTasks.find((task) => taskIdsEqual(taskId, task.id));
+			if (activeMatch?.filePath) return activeMatch;
+			if (identityMatches.length === 1) return null;
+
+			const core = { filesystem: { tasksDir, archivedTaskDirs: await this.getArchivedTaskDirs() } };
+			const filepath = await getTaskPath(taskId, core as TaskPathContext);
+
+			if (!filepath) return null;
+
+			const content = await Bun.file(filepath).text();
+			const task = normalizeTaskIdentity(parseTask(content));
+			return { ...task, filePath: filepath };
+		} catch (error) {
+			if (isAmbiguousTaskIdError(error) || error instanceof TaskDependenciesParseError) throw error;
+			return null;
+		}
+	}
+
+	private async withTaskFileReadSlot<T>(read: () => Promise<T>): Promise<T> {
+		if (this.activeTaskFileReads < TASK_FILE_READ_CONCURRENCY) {
+			this.activeTaskFileReads++;
+		} else {
+			await new Promise<void>((resolve) => this.pendingTaskFileReads.push(resolve));
+		}
+
+		try {
+			return await read();
+		} finally {
+			const next = this.pendingTaskFileReads.shift();
+			if (next) {
+				// Transfer this slot directly to the next reader before it resumes.
+				next();
+			} else {
+				this.activeTaskFileReads--;
+			}
+		}
+	}
+
+	/** Re-read for freshness, but only reparse when the exact text changed. */
+	private async readParsedTaskFile(filepath: string, cacheEpoch = this.taskParseCacheEpoch): Promise<Task> {
+		const cacheKey = resolve(filepath);
+		const generation = ++this.taskFileReadGeneration;
+		if (cacheEpoch === this.taskParseCacheEpoch) {
+			this.taskFileReadGenerations.set(cacheKey, generation);
+		}
+		const content = await this.withTaskFileReadSlot(async () => await Bun.file(filepath).text());
+		const cached = this.parsedTaskFiles.get(cacheKey);
+		if (cached?.content === content) {
+			return structuredClone(cached.task);
+		}
+
+		const parsed = parseTask(content);
+		if (cacheEpoch === this.taskParseCacheEpoch && this.taskFileReadGenerations.get(cacheKey) === generation) {
+			this.parsedTaskFiles.set(cacheKey, { content, task: parsed });
+		}
+		// Task consumers mutate nested lists while preparing edits and branch metadata.
+		return structuredClone(parsed);
+	}
+
+	private async readTaskFiles(
+		directory: string,
+		files: string[],
+		options: { normalizeIdentity: boolean; debugLabel: string },
+		cacheEpoch = this.taskParseCacheEpoch,
+	): Promise<Task[]> {
+		const directoryPath = resolve(directory);
+		const livePaths = new Set(files.map((file) => resolve(directory, file)));
+		if (cacheEpoch === this.taskParseCacheEpoch) {
+			const trackedPaths = new Set([...this.parsedTaskFiles.keys(), ...this.taskFileReadGenerations.keys()]);
+			for (const trackedPath of trackedPaths) {
+				if (dirname(trackedPath) === directoryPath && !livePaths.has(trackedPath)) {
+					this.parsedTaskFiles.delete(trackedPath);
+					this.taskFileReadGenerations.delete(trackedPath);
+				}
+			}
+		}
+
+		const tasks = new Array<Task | undefined>(files.length);
+		let nextIndex = 0;
+		const worker = async () => {
+			while (nextIndex < files.length) {
+				const index = nextIndex++;
+				const file = files[index];
+				if (!file) continue;
+				const filepath = join(directory, file);
+				try {
+					const parsed = await this.readParsedTaskFile(filepath, cacheEpoch);
+					const task = options.normalizeIdentity ? normalizeTaskIdentity(parsed) : parsed;
+					tasks[index] = { ...task, filePath: filepath };
+				} catch (error) {
+					if (process.env.DEBUG) {
+						console.error(`Failed to parse ${options.debugLabel} ${filepath}`, error);
+					}
+				}
+			}
+		};
+
+		await Promise.all(Array.from({ length: Math.min(TASK_FILE_READ_CONCURRENCY, files.length) }, () => worker()));
+		return tasks.filter((task): task is Task => task !== undefined);
+	}
+
+	async listTasks(filter?: TaskListFilter): Promise<Task[]> {
+		const cacheEpoch = this.taskParseCacheEpoch;
+		let tasksDir: string;
+		try {
+			tasksDir = await this.getTasksDir();
+		} catch (_error) {
+			return [];
+		}
+
+		// Get configured task prefix
+		const config = await this.loadConfig();
+		const taskPrefix = (config?.prefixes?.task ?? "task").toLowerCase();
+		const globPattern = buildGlobPattern(taskPrefix);
+
+		let taskFiles: string[];
+		try {
+			taskFiles = await Array.fromAsync(new Bun.Glob(globPattern).scan({ cwd: tasksDir, followSymlinks: true }));
+		} catch (_error) {
+			return [];
+		}
+
+		let tasks = await this.readTaskFiles(
+			tasksDir,
+			taskFiles,
+			{
+				normalizeIdentity: true,
+				debugLabel: "task file",
+			},
+			cacheEpoch,
+		);
+
+		if (filter?.status) {
+			// Any of the given statuses, matching the content store.
+			const wanted = normalizeStatusSet(filter.status);
+			if (wanted.size > 0) {
+				tasks = tasks.filter((t) => statusMatchesSet(wanted, t.status));
+			}
+		}
+		if (filter?.excludeStatus) {
+			const excluded = normalizeStatusSet(filter.excludeStatus);
+			if (excluded.size > 0) {
+				tasks = tasks.filter((t) => !statusMatchesSet(excluded, t.status));
+			}
+		}
+		if (filter?.type) {
+			tasks = tasks.filter((task) => matchesTaskTypeFilter(task.type, filter.type));
+		}
+		if (filter?.project) {
+			tasks = tasks.filter((task) => matchesProjectFilter(task.project, filter.project));
+		}
+
+		if (filter?.assignee) {
+			const assignee = filter.assignee;
+			tasks = tasks.filter((t) => t.assignee.includes(assignee));
+		}
+
+		return sortByTaskId(tasks);
+	}
+
+	/**
+	 * Every archived task in the working copy. This is the one place archived tasks are loaded:
+	 * whatever needs archived tasks calls it, so they all see the same directories. Code that needs
+	 * only the file names, such as the task ID step, lists those directories itself and loads nothing.
+	 */
+	async listArchivedTasks(): Promise<Task[]> {
+		const cacheEpoch = this.taskParseCacheEpoch;
+		let archivedTaskDirs: string[];
+		try {
+			archivedTaskDirs = await this.getArchivedTaskDirs();
+		} catch (_error) {
+			return [];
+		}
+
+		// Get configured task prefix
+		const config = await this.loadConfig();
+		const taskPrefix = (config?.prefixes?.task ?? "task").toLowerCase();
+		const globPattern = buildGlobPattern(taskPrefix);
+
+		const tasks: Task[] = [];
+		for (const directory of archivedTaskDirs) {
+			let taskFiles: string[];
+			try {
+				taskFiles = await Array.fromAsync(new Bun.Glob(globPattern).scan({ cwd: directory, followSymlinks: true }));
+			} catch (_error) {
+				continue;
+			}
+			tasks.push(
+				...(await this.readTaskFiles(
+					directory,
+					taskFiles,
+					{ normalizeIdentity: false, debugLabel: "archived task file" },
+					cacheEpoch,
+				)),
+			);
+		}
+
+		return sortByTaskId(tasks);
+	}
+
+	async archiveDraft(draftId: string): Promise<{ sourcePath: string; targetPath: string } | null> {
+		// Whole-file operation: the argument names the file to move, so filename binding is the
+		// identity that matters and frontmatter equivalence is not required. The draft lock spans
+		// read-copy-unlink so a concurrent edit cannot be archived in pre-edit form or lost.
+		const sourcePath = await this.resolveDraftFilePath(draftId);
+		if (!sourcePath) return null;
+		const canonicalId = extractDraftIdFromFilename(basename(sourcePath));
+		if (!canonicalId) return null;
+		const archiveDraftsDir = await this.getArchiveDraftsDir();
+
+		return await this.withDraftLock({ filePath: sourcePath, canonicalId }, async () => {
+			const filename = basename(sourcePath);
+			const targetPath = join(archiveDraftsDir, filename);
+
+			const content = await Bun.file(sourcePath).text();
+			await this.ensureDirectoryExists(dirname(targetPath));
+			await Bun.write(targetPath, content);
+
+			await unlink(sourcePath);
+
+			return { sourcePath, targetPath };
+		});
+	}
+
+	/**
+	 * Parses one exact draft file path without identity validation; whole-file operations
+	 * (archive/promote) are bound by filename and must tolerate frontmatter drift.
+	 */
+	async loadDraftFromFile(filePath: string): Promise<Task | null> {
+		try {
+			const task = normalizeTaskIdentity(parseTask(await Bun.file(filePath).text()));
+			return { ...task, filePath };
+		} catch {
+			return null;
+		}
+	}
+
+	async promoteDraft(draftId: string): Promise<boolean> {
+		// Whole-file operation: filename binding decides which file is promoted; frontmatter
+		// equivalence is not required. Duplicate numeric identities still fail closed.
+		const sourcePath = await this.resolveDraftFilePath(draftId);
+		if (!sourcePath) return false;
+
+		try {
+			return await this.withCreateLock(async () => {
+				const draft = await this.loadDraftFromFile(sourcePath);
+				if (!draft) return false;
+
+				// Get task prefix from config (default: "task")
+				const config = await this.loadConfig();
+				const taskPrefix = config?.prefixes?.task ?? "task";
+
+				// Get existing task IDs to generate next ID
+				// Include both active and archived tasks to prevent ID collisions
+				const existingTasks = await this.listTasks();
+				const archivedTasks = await this.listArchivedTasks();
+				const existingIds = [...existingTasks, ...archivedTasks].map((t) => t.id);
+
+				// Generate new task ID
+				const newTaskId = generateNextId(existingIds, taskPrefix, config?.zeroPaddedIds);
+
+				const promotedStatus =
+					!draft.status || draft.status.trim().toLowerCase() === "draft"
+						? config?.defaultStatus || FALLBACK_STATUS
+						: draft.status;
+
+				// Draft-only statuses should enter the normal task workflow.
+				const promotedTask: Task = {
+					...draft,
+					id: newTaskId,
+					status: promotedStatus,
+					// The path must be cleared so the save writes a new file. Left set, the save would take
+					// over the source file, and removing the source afterwards would delete the only copy.
+					filePath: undefined,
+				};
+
+				await this.saveTask(promotedTask, await Bun.file(sourcePath).text());
+
+				// Delete old draft file
+				await unlink(sourcePath);
+
+				return true;
+			});
+		} catch (error) {
+			if (isCreateLockError(error) || isAmbiguousTaskIdError(error)) {
+				throw error;
+			}
+			return false;
+		}
+	}
+
+	// Core's vacated-ID cleanup owns the task, draft and allocator locks for this move and its cleanup.
+	async demoteTask(taskId: string, onMoved?: (fromPath: string, toPath: string) => void): Promise<boolean> {
+		// Load the task. A missing task is the only false result; filesystem failures must reach
+		// callers so the Web API can distinguish an operational failure from a 404.
+		const task = await this.loadTask(taskId);
+		if (!task?.filePath) return false;
+
+		// Generate new draft ID
+		// Draft prefix is always "draft" (not configurable like task prefix)
+		const config = await this.loadConfig();
+		const newDraftId = generateNextId(await this.listOccupiedDraftIds(), "draft", config?.zeroPaddedIds);
+
+		// Update task with new draft ID and save as draft. The record's own links are cleaned of
+		// the task ID it vacates here: carried into the draft, such a link would rebind to
+		// whatever task is allocated that ID next.
+		const demotedDraft: Task = {
+			...(withoutVacatedTaskLinks(task, task.id) ?? task),
+			id: newDraftId,
+			// The path must be cleared so the save writes a new file. Left set, the save would take
+			// over the source file, and removing the source afterwards would delete the only copy.
+			filePath: undefined,
+		};
+
+		const savedPath = await this.saveDraft(demotedDraft, await Bun.file(task.filePath).text());
+
+		// Delete old task file. If that fails, remove the newly written draft so a retry cannot
+		// encounter two copies of the task.
+		try {
+			await unlink(task.filePath);
+		} catch (error) {
+			try {
+				await unlink(savedPath);
+			} catch (cleanupError) {
+				const failure = error instanceof Error ? error : new Error(String(error));
+				(failure as Error & { demotionState?: string }).demotionState = "partial";
+				failure.cause = cleanupError;
+				throw failure;
+			}
+			throw error;
+		}
+		onMoved?.(task.filePath, savedPath);
+
+		return true;
+	}
+
+	// Draft operations
+	async saveDraft(task: Task, sourceContent?: string): Promise<string> {
+		const { id: draftId, filePath: filepath, loadedFromPath } = await this.resolveTaskWriteTarget(task, true);
+		const originalFile = loadedFromPath ? Bun.file(loadedFromPath) : undefined;
+		const originalContent = sourceContent ?? ((await originalFile?.exists()) ? await originalFile?.text() : undefined);
+		// Normalize the draft ID to uppercase before serialization
+		const content = serializeTask({ ...task, id: draftId }, originalContent);
+
+		await this.writeRecordFile(filepath, content, loadedFromPath);
+		return filepath;
+	}
+
+	async loadDraft(draftId: string): Promise<Task | null> {
+		try {
+			const filePath = await this.resolveDraftFilePath(draftId);
+			if (!filePath) return null;
+			return await this.loadDraftFromFile(filePath);
+		} catch (error) {
+			if (isAmbiguousIdError(error)) throw error;
+			return null;
+		}
+	}
+
+	async listDrafts(): Promise<Task[]> {
+		try {
+			const draftsDir = await this.getDraftsDir();
+			const taskFiles = await Array.fromAsync(
+				new Bun.Glob(buildGlobPattern("draft")).scan({ cwd: draftsDir, followSymlinks: true }),
+			);
+
+			const tasks: Task[] = [];
+			for (const file of taskFiles) {
+				const filepath = join(draftsDir, file);
+				const content = await Bun.file(filepath).text();
+				const task = normalizeTaskIdentity(parseTask(content));
+				tasks.push({ ...task, filePath: filepath });
+			}
+
+			return sortByTaskId(tasks);
+		} catch {
+			return [];
+		}
+	}
+
+	/**
+	 * Lists drafts while skipping individual files that fail to parse, so one damaged
+	 * file cannot hide the healthy drafts from interactive selection.
+	 */
+	async listHealthyDrafts(): Promise<Task[]> {
+		try {
+			const draftsDir = await this.getDraftsDir();
+			const taskFiles = (
+				await Array.fromAsync(new Bun.Glob(buildGlobPattern("draft")).scan({ cwd: draftsDir, followSymlinks: true }))
+			).sort();
+
+			const tasks: Task[] = [];
+			for (const file of taskFiles) {
+				try {
+					const filepath = join(draftsDir, file);
+					const content = await Bun.file(filepath).text();
+					const task = normalizeTaskIdentity(parseTask(content));
+					tasks.push({ ...task, filePath: filepath });
+				} catch {}
+			}
+
+			return sortByTaskId(tasks);
+		} catch {
+			return [];
+		}
+	}
+
+	/**
+	 * The single validation authority for one draft file: parse it and require its frontmatter
+	 * id to agree with its filename under the loose matching rules. Throws with actionable
+	 * context when the file is damaged or its identity drifted.
+	 */
+	async draftReferenceFromPath(filePath: string): Promise<DraftFileReference & { task: Task }> {
+		const filename = basename(filePath);
+		let task: Task;
+		try {
+			task = normalizeTaskIdentity(parseTask(await Bun.file(filePath).text()));
+		} catch {
+			throw new DraftParseError(filename);
+		}
+		const canonicalId = extractDraftIdFromFilename(filename);
+		if (!canonicalId || !draftIdsMatchLoosely(task.id, filename)) {
+			throw new DraftIdentityError(filename, task.id, canonicalId);
+		}
+		return { filePath, canonicalId, task: { ...task, filePath } };
+	}
+
+	/**
+	 * Resolve a user-supplied draft id to a validated reference. Candidate filenames are matched
+	 * by exact prefix and loose numeric rules together, so duplicate numeric identities fail
+	 * closed; only the matched file is parsed.
+	 */
+	async resolveDraftReference(draftId: string): Promise<(DraftFileReference & { task: Task }) | null> {
+		const filePath = await this.resolveDraftFilePath(draftId);
+		if (!filePath) return null;
+		return await this.draftReferenceFromPath(filePath);
+	}
+
+	/**
+	 * Filename-bound resolution for whole-file operations (archive, promote). These move or
+	 * delete the matched file itself, so frontmatter equivalence does not apply; duplicate
+	 * numeric identities still fail closed.
+	 */
+	async resolveDraftFilePath(draftId: string): Promise<string | null> {
+		const draftsDir = await this.getDraftsDir();
+		let files: string[] = [];
+		try {
+			files = await Array.fromAsync(
+				new Bun.Glob(buildGlobPattern("draft")).scan({ cwd: draftsDir, followSymlinks: true }),
+			);
+		} catch {
+			return null;
+		}
+		const normalizedId = normalizeId(draftId, "draft");
+		const candidates = new Set(
+			files
+				.filter((f) => filenameMatchesId(f, idForFilename(normalizedId)))
+				.concat(files.filter((f) => draftIdsMatchLoosely(draftId, f))),
+		);
+		const matches = [...candidates].sort();
+		if (matches.length > 1) {
+			throw new AmbiguousIdError(
+				"Draft",
+				normalizedId,
+				matches,
+				"Rename one file to a distinct numeric id, then make its frontmatter agree.",
+			);
+		}
+		const filename = matches.at(0);
+		return filename ? join(draftsDir, filename) : null;
+	}
+
+	/**
+	 * Every draft ID in use: the stored ID of each draft that can be read and the ID each draft
+	 * file claims through its name. A file that cannot be parsed still reserves the number in its
+	 * name, and does not hide the stored IDs of the files that can be read.
+	 */
+	async listOccupiedDraftIds(): Promise<string[]> {
+		const [drafts, filenames] = await Promise.all([this.listHealthyDrafts(), this.listDraftFilenames()]);
+		const idsFromFileNames = filenames.map(extractDraftIdFromFilename).filter((id): id is string => id !== null);
+		return [...drafts.map((draft) => draft.id), ...idsFromFileNames];
+	}
+
+	async listDraftFilenames(unreadable?: string[]): Promise<string[]> {
+		const draftsDir = await this.getDraftsDir();
+		try {
+			return (
+				await Array.fromAsync(new Bun.Glob(buildGlobPattern("draft")).scan({ cwd: draftsDir, followSymlinks: true }))
+			).sort();
+		} catch {
+			// A directory that cannot be scanned is a finding, not an empty store: surface it so
+			// doctor never reports draft identities as healthy without having checked them.
+			unreadable?.push(draftsDir);
+			return [];
+		}
+	}
+
+	/**
+	 * Draft identity findings for doctor: duplicate numeric identities (filename-derived, so
+	 * unparsable files count), drifted frontmatter-vs-filename records, and unreadable files.
+	 */
+	async diagnoseDraftIdentity(): Promise<DraftIdentityFindings> {
+		const unreadableDirectories: string[] = [];
+		const filenames = await this.listDraftFilenames(unreadableDirectories);
+		const duplicates = findDuplicateDraftFilenameGroups(filenames).map((paths) => ({
+			id: extractDraftIdFromFilename(paths[0] ?? "") ?? "",
+			paths,
+		}));
+		const draftsDir = await this.getDraftsDir();
+		const unreadable: string[] = [...unreadableDirectories];
+		const drifted: Array<{ path: string; frontmatterId: string; filenameId: string }> = [];
+		for (const filename of filenames) {
+			let parsed: Task | null;
+			try {
+				parsed = normalizeTaskIdentity(parseTask(await Bun.file(join(draftsDir, filename)).text()));
+			} catch {
+				unreadable.push(filename);
+				continue;
+			}
+			const declaredId = extractDraftIdFromFilename(filename);
+			if (!declaredId || !draftIdsMatchLoosely(parsed.id, filename)) {
+				drifted.push({ path: filename, frontmatterId: parsed.id, filenameId: declaredId ?? "(unreadable)" });
+			}
+		}
+		return { duplicates, unreadable, drifted };
+	}
+
+	// Decision log operations
+	/**
+	 * Saves a decision in the decisions folder. `movedFrom` is the previous path of its file when the
+	 * save renamed it.
+	 *
+	 * An archived decision is refused here as well as by core, which answers the user. This save
+	 * writes in the decisions folder only, so it would leave the archived file where it is and write a
+	 * second file for the same ID.
+	 */
+	async saveDecision(decision: Decision): Promise<{ filepath: string; movedFrom: string | undefined }> {
+		if (decision.archived) {
+			throw new Error(`Cannot save decision ${decision.id}: it is archived, and archived decisions are read-only.`);
+		}
+		// The file name always starts with a lower-case "decision-", whatever letter case the stored ID uses.
+		const filename = `decision-${extractIdBody(decision.id, "decision")} - ${this.sanitizeFilename(decision.title)}.md`;
+		const decisionsDir = await this.getDecisionsDir();
+		const filepath = join(decisionsDir, filename);
+		const loadedFromPath = decision.path ? this.contentRecordFilePath("decision", decision) : undefined;
+		// Keep a BOM and refuse invalid UTF-8 rather than silently replacing bytes during a save.
+		const bytes = loadedFromPath ? await readFile(loadedFromPath) : undefined;
+		const originalContent = bytes?.toString("utf8");
+		if (bytes && !bytes.equals(Buffer.from(originalContent ?? "", "utf8"))) {
+			throw new Error(`Cannot save ${decision.id}: its file is not valid UTF-8 text.`);
+		}
+
+		const movedFrom = await this.writeRecordFile(
+			filepath,
+			serializeDecision(decision, originalContent),
+			loadedFromPath,
+		);
+
+		return { filepath, movedFrom };
+	}
+
+	/**
+	 * Loads a decision from the decisions folder by ID. The content store uses it to read back a
+	 * decision that changed. It does not look at the archive: to resolve an ID a user gave, call
+	 * `Core.getDecision`, which fails closed when an archived file claims the same ID.
+	 */
+	async loadDecision(decisionId: string): Promise<Decision | null> {
+		return findDecisionById(await this.listDecisions(), decisionId, (candidate) =>
+			this.contentRecordProjectPath("decision", candidate),
+		);
+	}
+
+	// Document operations
+	/**
+	 * Saves a document under the docs folder. `movedFrom` is the previous path of its file when the
+	 * save renamed or moved it.
+	 *
+	 * An archived document is refused here as well as by core, which answers the user. This save
+	 * writes under the docs folder only, so it would leave the archived file where it is and write a
+	 * second file for the same ID.
+	 */
+	async saveDocument(
+		document: Document,
+		subPath = "",
+	): Promise<{ relativePath: string; movedFrom: string | undefined }> {
+		if (document.archived) {
+			throw new Error(`Cannot save document ${document.id}: it is archived, and archived documents are read-only.`);
+		}
+		const docsDir = await this.getDocsDir();
+		const canonicalId = normalizeDocumentId(document.id);
+		document.id = canonicalId;
+		const filename = `${canonicalId} - ${this.sanitizeFilename(document.title)}.md`;
+		const normalizedSubPath = normalizeDocumentSubPath(subPath);
+		const relativePath = normalizedSubPath ? `${normalizedSubPath}/${filename}` : filename;
+		const filepath = join(docsDir, ...relativePath.split("/"));
+		const loadedFromPath = document.path ? this.contentRecordFilePath("document", document) : undefined;
+		const originalFile = loadedFromPath ? Bun.file(loadedFromPath) : undefined;
+		const originalContent = (await originalFile?.exists()) ? await originalFile?.text() : undefined;
+
+		const movedFrom = await this.writeRecordFile(
+			filepath,
+			serializeDocument(document, originalContent),
+			loadedFromPath,
+		);
+
+		document.path = relativePath;
+		return { relativePath, movedFrom };
+	}
+
+	/**
+	 * Lists the decisions in the decisions folder, skipping files that cannot be read or parsed and
+	 * collecting their file names in `unreadable`. Archived decisions are not part of this list; see
+	 * {@link listArchivedDecisions}.
+	 */
+	async listDecisions(unreadable?: string[]): Promise<Decision[]> {
+		return await this.readDecisionsIn(this.decisionsDir, unreadable);
+	}
+
+	/** Lists the archived decisions, each marked `archived`. Their `path` is a file name in the archive. */
+	async listArchivedDecisions(unreadable?: string[]): Promise<Decision[]> {
+		const decisions = await this.readDecisionsIn(this.archiveDecisionsDir, unreadable);
+		return decisions.map((decision) => ({ ...decision, archived: true }));
+	}
+
+	/**
+	 * Reads the decision files directly inside `directory`. Decisions are stored flat, so no subfolder
+	 * is read. `path` on each decision is its file name.
+	 */
+	private async readDecisionsIn(directory: string, unreadable?: string[]): Promise<Decision[]> {
+		try {
+			const decisionFiles = await Array.fromAsync(
+				new Bun.Glob("decision-*.md").scan({ cwd: directory, followSymlinks: true }),
+			);
+			const decisions: Decision[] = [];
+			for (const file of decisionFiles) {
+				try {
+					const content = await Bun.file(join(directory, file)).text();
+					decisions.push({ ...parseDecision(content), path: file });
+				} catch {
+					// One malformed file must not hide every other decision from lookups.
+					unreadable?.push(file);
+				}
+			}
+			return sortByTaskId(decisions);
+		} catch (error) {
+			recordUnreadableDirectory(error, unreadable);
+			return [];
+		}
+	}
+
+	/**
+	 * Lists the documents in the docs folder, skipping files that cannot be read or parsed and
+	 * collecting their paths in `unreadable`. Archived documents are not part of this list; see
+	 * {@link listArchivedDocuments}.
+	 */
+	async listDocuments(unreadable?: string[]): Promise<Document[]> {
+		return await this.readDocumentsUnder(this.docsDir, this.archiveDocsDir, unreadable);
+	}
+
+	/**
+	 * Lists the archived documents, each marked `archived`. `path` on a document and the paths
+	 * collected in `unreadable` are relative to the archive folder for documents.
+	 */
+	async listArchivedDocuments(unreadable?: string[]): Promise<Document[]> {
+		const documents = await this.readDocumentsUnder(this.archiveDocsDir, this.docsDir, unreadable);
+		return documents.map((document) => ({ ...document, archived: true }));
+	}
+
+	/**
+	 * Reads the documents stored under one of the two document folders. `path` on each document is
+	 * relative to `directory`. README files are instructions, not documents, and are left out.
+	 */
+	private async readDocumentsUnder(
+		directory: string,
+		otherDocumentsDir: string,
+		unreadable?: string[],
+	): Promise<Document[]> {
+		const docs: Document[] = [];
+		for (const relativePath of await this.findDocumentFiles(directory, otherDocumentsDir, unreadable)) {
+			if (basename(relativePath).toLowerCase() === "readme.md") continue;
+			try {
+				const content = await Bun.file(join(directory, ...relativePath.split("/"))).text();
+				docs.push({ ...parseDocument(content), path: relativePath });
+			} catch {
+				// One malformed file must not hide every other document from lookups.
+				unreadable?.push(relativePath);
+			}
+		}
+
+		// Sort by title for UI/CLI listing; the path breaks title ties so paged CLI windows never overlap.
+		return docs.sort((a, b) => a.title.localeCompare(b.title) || (a.path ?? "").localeCompare(b.path ?? ""));
+	}
+
+	/**
+	 * Finds the Markdown files under one of the two document folders, as paths relative to
+	 * `directory` with forward slashes. Hidden files and folders (a name that starts with a dot) are
+	 * not documents. A folder that cannot be read is collected in `unreadable`, as its relative path.
+	 *
+	 * The rule for folder links: a folder inside `directory` is read under its own path and never
+	 * through a link, and a folder outside it is read once.
+	 * - A link to a folder inside `directory` is not walked. This covers a shortcut such as
+	 *   `shortcut -> a/b/c` and a link that points back at `directory` or at one of its subfolders.
+	 *   The document keeps the path of the folder it is really in, which is the path its archive
+	 *   destination and a task's `documentation` entry are built from.
+	 * - A link to a folder outside `directory` is walked, because that is the only path to the files
+	 *   in it. When several links lead to one such folder it is read once, under the shortest path.
+	 *   The same set of folders already read ends a link to a folder above `directory`: the walk
+	 *   comes back to `directory` itself and does not read it again.
+	 * Two different files stay two files, also when both are links to the same target.
+	 *
+	 * A recursive glob with `followSymlinks` is not used for this, because it returns a file once for
+	 * every path that leads to it. One folder link back into the docs folder then lists every
+	 * document several times, each ID looks claimed by several files, and every lookup fails as
+	 * ambiguous. (While this walk was written, such a glob was also seen to keep following a loop of
+	 * two links until a test timed out, but only inside the full test suite. In a fresh process the
+	 * same scan returns at once, so that is not the reason given here.)
+	 *
+	 * A file or folder inside `otherDocumentsDir` is left to the listing of that folder. A link that leads
+	 * from one document folder into the other therefore changes nothing about which documents are
+	 * archived. No file is dropped from both listings this way: when the two folders are one folder,
+	 * or `directory` lies inside the other one, nothing is left out here.
+	 */
+	private async findDocumentFiles(
+		directory: string,
+		otherDocumentsDir: string,
+		unreadable?: string[],
+	): Promise<string[]> {
+		const realDirectory = await realpath(directory).catch(() => null);
+		const otherRealDirectory = await realpath(otherDocumentsDir).catch(() => null);
+		const foreignDirectory =
+			realDirectory && otherRealDirectory && !isWithinDirectory(otherRealDirectory, realDirectory)
+				? otherRealDirectory
+				: null;
+
+		const files: string[] = [];
+		const foldersRead = new Set<string>();
+		// A queue, so folders are read level by level and the shortest path to a folder comes first.
+		const foldersToRead = [""];
+		for (let next = 0; next < foldersToRead.length; next += 1) {
+			const relativeFolder = foldersToRead[next] ?? "";
+			const folder = join(directory, ...relativeFolder.split("/"));
+			let entries: Dirent[];
+			try {
+				const realFolder = await realpath(folder);
+				if (foldersRead.has(realFolder)) continue;
+				if (foreignDirectory && isWithinDirectory(foreignDirectory, realFolder)) continue;
+				foldersRead.add(realFolder);
+				entries = await readdir(folder, { withFileTypes: true });
+			} catch (error) {
+				// A folder that cannot be read is reported and never taken for an empty one. A folder
+				// that does not exist has nothing in it. The empty path stands for `directory` itself.
+				if ((error as NodeJS.ErrnoException).code !== "ENOENT") unreadable?.push(relativeFolder);
+				continue;
+			}
+			// Sorted, so that of two equally short paths to one folder the same one is taken every time.
+			for (const entry of entries.sort((left, right) => left.name.localeCompare(right.name))) {
+				if (entry.name.startsWith(".")) continue;
+				const relativePath = relativeFolder ? `${relativeFolder}/${entry.name}` : entry.name;
+				const path = join(folder, entry.name);
+				const linkTarget = entry.isSymbolicLink() ? await realpath(path).catch(() => null) : null;
+				if (linkTarget && foreignDirectory && isWithinDirectory(foreignDirectory, linkTarget)) continue;
+				// A link counts as what it points to. A link whose target is missing is neither a file
+				// nor a folder.
+				const kind = entry.isSymbolicLink() ? await stat(path).catch(() => null) : entry;
+				if (kind?.isFile()) {
+					if (entry.name.endsWith(".md")) files.push(relativePath);
+				} else if (kind?.isDirectory()) {
+					const leadsInside =
+						entry.isSymbolicLink() && realDirectory !== null && isWithinDirectory(realDirectory, linkTarget ?? path);
+					if (!leadsInside) foldersToRead.push(relativePath);
+				}
+			}
+		}
+		return files;
+	}
+
+	/**
+	 * Where the files of one content record kind are stored and how a file is read back. This is the
+	 * one place that knows the folders of documents and decisions; a new kind is one more case here.
+	 * - `folder` and `archiveFolder`: where the record is, depending on `archived`.
+	 * - `relativePath`: the record's path under that folder. A document keeps its subfolders; a
+	 *   decision is stored flat, so its path is one file name.
+	 * - `storedId` and `idsEqual`: the ID a file of this kind claims, to check a file before removal.
+	 */
+	private contentRecordStorage(kind: ContentRecordKind) {
+		switch (kind) {
+			case "document":
+				return {
+					folder: this.docsDir,
+					archiveFolder: this.archiveDocsDir,
+					relativePath: (record: ContentRecord) => normalizeDocumentRelativePath(record.path ?? `${record.id}.md`),
+					storedId: (content: string) => parseDocument(content).id,
+					idsEqual: documentIdsEqual,
+				};
+			case "decision":
+				return {
+					folder: this.decisionsDir,
+					archiveFolder: this.archiveDecisionsDir,
+					relativePath: decisionFileName,
+					storedId: (content: string) => parseDecision(content).id,
+					idsEqual: decisionIdsEqual,
+				};
+		}
+	}
+
+	/**
+	 * The file of a listed document or decision: in the folder of its kind, or in the archive folder
+	 * of its kind when it is archived. This is the one place that maps `archived` to a folder.
+	 */
+	contentRecordFilePath(kind: ContentRecordKind, record: ContentRecord): string {
+		const storage = this.contentRecordStorage(kind);
+		const folder = record.archived ? storage.archiveFolder : storage.folder;
+		return join(folder, ...storage.relativePath(record).split("/"));
+	}
+
+	/**
+	 * The file of a listed document or decision as a path from the project root with forward slashes,
+	 * for example `backlog/docs/guides/doc-3 - API-Guidelines.md`. Messages name a record's file this
+	 * way, and a task's `documentation` entry that names the file is written this way.
+	 */
+	contentRecordProjectPath(kind: ContentRecordKind, record: ContentRecord): string {
+		return relative(this.projectRoot, this.contentRecordFilePath(kind, record)).split(sep).join("/");
+	}
+
+	/**
+	 * Removes the file of an archived document or decision for `Core.deleteContentRecord`, and returns
+	 * its path. A file that is a symbolic link is removed as a link; the file it points to stays.
+	 *
+	 * Nothing but that file can be removed through this. It refuses, and removes nothing, when the
+	 * record is not archived and when the file at its path does not claim the record's ID, for
+	 * example because another file took its place after the record was listed. A path that leaves the
+	 * archive folder (`..`, an absolute path, or a decision path with a folder in it) is refused by
+	 * `contentRecordFilePath` already.
+	 */
+	async removeArchivedContentRecordFile(kind: ContentRecordKind, record: ContentRecord): Promise<string> {
+		const refuse = (reason: string) => new Error(`The file of ${kind} ${record.id} was not removed: ${reason}`);
+		if (!record.archived) throw refuse(`the ${kind} is not archived.`);
+		const storage = this.contentRecordStorage(kind);
+		const filePath = this.contentRecordFilePath(kind, record);
+		const projectPath = this.contentRecordProjectPath(kind, record);
+		let storedId: string;
+		try {
+			storedId = storage.storedId(await Bun.file(filePath).text());
+		} catch {
+			throw refuse(`${projectPath} cannot be read as a ${kind}.`);
+		}
+		if (!storage.idsEqual(storedId, record.id)) {
+			throw refuse(`${projectPath} is the file of ${storedId}.`);
+		}
+		await unlink(filePath);
+		return filePath;
+	}
+
+	/**
+	 * Loads a document from the docs folder by ID. The content store uses it to read back a document
+	 * that was just saved. It does not look at the archive: to resolve an ID a user gave, call
+	 * `Core.getDocument`, which fails closed when an archived file claims the same ID.
+	 */
+	async loadDocument(id: string): Promise<Document> {
+		const document = findDocumentById(await this.listDocuments(), id, (candidate) =>
+			this.contentRecordProjectPath("document", candidate),
+		);
+		if (!document) {
+			throw new Error(documentNotFoundMessage(id));
+		}
+		return document;
+	}
+
+	private buildMilestoneIdentifierKeys(identifier: string): Set<string> {
+		const normalized = identifier.trim().toLowerCase();
+		const keys = new Set<string>();
+		if (!normalized) {
+			return keys;
+		}
+
+		keys.add(normalized);
+
+		if (/^\d+$/.test(normalized)) {
+			const numeric = String(Number.parseInt(normalized, 10));
+			keys.add(numeric);
+			keys.add(`m-${numeric}`);
+			return keys;
+		}
+
+		const milestoneIdMatch = normalized.match(/^m-(\d+)$/);
+		if (milestoneIdMatch?.[1]) {
+			const numeric = String(Number.parseInt(milestoneIdMatch[1], 10));
+			keys.add(numeric);
+			keys.add(`m-${numeric}`);
+		}
+
+		return keys;
+	}
+
+	private buildMilestoneFilename(id: string, title: string): string {
+		const safeTitle = title
+			.replace(/[<>:"/\\|?*]/g, "")
+			.replace(/\s+/g, "-")
+			.toLowerCase()
+			.slice(0, 50);
+		return `${id} - ${safeTitle}.md`;
+	}
+
+	private serializeMilestoneContent(id: string, title: string, rawContent: string, dueDate?: string): string {
+		return `---
+id: ${id}
+title: "${title.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"
+${dueDate ? `due_date: "${dueDate}"\n` : ""}---
+
+${rawContent.trim()}
+`;
+	}
+
+	private rewriteDefaultMilestoneDescription(rawContent: string, previousTitle: string, nextTitle: string): string {
+		const defaultDescription = `Milestone: ${previousTitle}`;
+		const descriptionSectionPattern = /(##\s+Description\s*(?:\r?\n)+)([\s\S]*?)(?=(?:\r?\n)##\s+|$)/i;
+
+		return rawContent.replace(descriptionSectionPattern, (fullSection, heading: string, body: string) => {
+			if (body.trim() !== defaultDescription) {
+				return fullSection;
+			}
+			const trailingWhitespace = body.match(/\s*$/)?.[0] ?? "";
+			return `${heading}Milestone: ${nextTitle}${trailingWhitespace}`;
+		});
+	}
+
+	private async findMilestoneFile(
+		identifier: string,
+		scope: "active" | "archived" = "active",
+	): Promise<{
+		file: string;
+		filepath: string;
+		content: string;
+		milestone: Milestone;
+	} | null> {
+		const normalizedInput = identifier.trim().toLowerCase();
+		const candidateKeys = this.buildMilestoneIdentifierKeys(identifier);
+		if (candidateKeys.size === 0) {
+			return null;
+		}
+		const variantKeys = new Set<string>(candidateKeys);
+		variantKeys.delete(normalizedInput);
+		const canonicalInputId =
+			/^\d+$/.test(normalizedInput) || /^m-\d+$/.test(normalizedInput)
+				? `m-${String(Number.parseInt(normalizedInput.replace(/^m-/, ""), 10))}`
+				: null;
+
+		const milestonesDir = scope === "archived" ? await this.getArchiveMilestonesDir() : await this.getMilestonesDir();
+		const milestoneFiles = await Array.fromAsync(
+			new Bun.Glob("m-*.md").scan({ cwd: milestonesDir, followSymlinks: true }),
+		);
+
+		const rawExactIdMatches: Array<{ file: string; filepath: string; content: string; milestone: Milestone }> = [];
+		const canonicalRawIdMatches: Array<{ file: string; filepath: string; content: string; milestone: Milestone }> = [];
+		const exactAliasIdMatches: Array<{ file: string; filepath: string; content: string; milestone: Milestone }> = [];
+		const exactTitleMatches: Array<{ file: string; filepath: string; content: string; milestone: Milestone }> = [];
+		const variantIdMatches: Array<{ file: string; filepath: string; content: string; milestone: Milestone }> = [];
+		const variantTitleMatches: Array<{ file: string; filepath: string; content: string; milestone: Milestone }> = [];
+
+		for (const file of milestoneFiles) {
+			if (file.toLowerCase() === "readme.md") {
+				continue;
+			}
+			const filepath = join(milestonesDir, file);
+			const content = await Bun.file(filepath).text();
+			let milestone: Milestone;
+			try {
+				milestone = parseMilestone(content);
+			} catch {
+				continue;
+			}
+			const idKey = milestone.id.trim().toLowerCase();
+			const idKeys = this.buildMilestoneIdentifierKeys(milestone.id);
+			const titleKey = milestone.title.trim().toLowerCase();
+
+			if (idKey === normalizedInput) {
+				rawExactIdMatches.push({ file, filepath, content, milestone });
+				continue;
+			}
+			if (canonicalInputId && idKey === canonicalInputId) {
+				canonicalRawIdMatches.push({ file, filepath, content, milestone });
+				continue;
+			}
+			if (idKeys.has(normalizedInput)) {
+				exactAliasIdMatches.push({ file, filepath, content, milestone });
+				continue;
+			}
+			if (titleKey === normalizedInput) {
+				exactTitleMatches.push({ file, filepath, content, milestone });
+				continue;
+			}
+			if (Array.from(idKeys).some((key) => variantKeys.has(key))) {
+				variantIdMatches.push({ file, filepath, content, milestone });
+				continue;
+			}
+			if (variantKeys.has(titleKey)) {
+				variantTitleMatches.push({ file, filepath, content, milestone });
+			}
+		}
+
+		const preferIdMatches = /^\d+$/.test(normalizedInput) || /^m-\d+$/.test(normalizedInput);
+		const exactTitleMatch = exactTitleMatches.length === 1 ? exactTitleMatches[0] : null;
+		const variantTitleMatch = variantTitleMatches.length === 1 ? variantTitleMatches[0] : null;
+		const exactAliasIdMatch = exactAliasIdMatches.length === 1 ? exactAliasIdMatches[0] : null;
+		const variantIdMatch = variantIdMatches.length === 1 ? variantIdMatches[0] : null;
+		if (preferIdMatches) {
+			return (
+				rawExactIdMatches[0] ??
+				canonicalRawIdMatches[0] ??
+				exactAliasIdMatch ??
+				variantIdMatch ??
+				exactTitleMatch ??
+				variantTitleMatch ??
+				null
+			);
+		}
+		return (
+			rawExactIdMatches[0] ?? exactTitleMatch ?? canonicalRawIdMatches[0] ?? variantIdMatch ?? variantTitleMatch ?? null
+		);
+	}
+
+	// Milestone operations
+	private async listMilestonesInDirectory(milestonesDir: string): Promise<Milestone[]> {
+		const milestoneFiles = await Array.fromAsync(
+			new Bun.Glob("m-*.md").scan({ cwd: milestonesDir, followSymlinks: true }),
+		);
+		const milestones: Milestone[] = [];
+		for (const file of milestoneFiles) {
+			if (file.toLowerCase() === "readme.md") continue;
+			try {
+				const content = await Bun.file(join(milestonesDir, file)).text();
+				milestones.push(parseMilestone(content));
+			} catch {
+				// Match task loading: one malformed file must not hide every valid item.
+			}
+		}
+		return milestones.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+	}
+
+	async listMilestones(): Promise<Milestone[]> {
+		try {
+			return await this.listMilestonesInDirectory(await this.getMilestonesDir());
+		} catch {
+			return [];
+		}
+	}
+
+	async listArchivedMilestones(): Promise<Milestone[]> {
+		try {
+			return await this.listMilestonesInDirectory(await this.getArchiveMilestonesDir());
+		} catch {
+			return [];
+		}
+	}
+
+	async getMilestoneFilePath(identifier: string): Promise<string | null> {
+		const match = await this.findMilestoneFile(identifier, "active");
+		return match?.filepath ?? null;
+	}
+
+	async loadMilestone(id: string): Promise<Milestone | null> {
+		try {
+			const milestoneMatch = await this.findMilestoneFile(id, "active");
+			return milestoneMatch?.milestone ?? null;
+		} catch (_error) {
+			return null;
+		}
+	}
+
+	async createMilestone(title: string, description?: string, dueDate?: string): Promise<Milestone> {
+		const normalizedDueDate = normalizeDueDate(dueDate, "Due date");
+		return await this.withCreateLock(async () => {
+			const milestonesDir = await this.getMilestonesDir();
+
+			// Ensure milestones directory exists
+			await mkdir(milestonesDir, { recursive: true });
+
+			// Find next available milestone ID
+			const archiveMilestonesDir = await this.getArchiveMilestonesDir();
+			await mkdir(archiveMilestonesDir, { recursive: true });
+			const [existingFiles, archivedFiles] = await Promise.all([
+				Array.fromAsync(new Bun.Glob("m-*.md").scan({ cwd: milestonesDir, followSymlinks: true })),
+				Array.fromAsync(new Bun.Glob("m-*.md").scan({ cwd: archiveMilestonesDir, followSymlinks: true })),
+			]);
+			const parseMilestoneId = async (dir: string, file: string): Promise<number | null> => {
+				if (file.toLowerCase() === "readme.md") {
+					return null;
+				}
+				const filepath = join(dir, file);
+				try {
+					const content = await Bun.file(filepath).text();
+					const parsed = parseMilestone(content);
+					const parsedIdMatch = parsed.id.match(/^m-(\d+)$/i);
+					if (parsedIdMatch?.[1]) {
+						return Number.parseInt(parsedIdMatch[1], 10);
+					}
+				} catch {
+					// Fall through to filename-based fallback.
+				}
+				const filenameIdMatch = file.match(/^m-(\d+)/i);
+				if (filenameIdMatch?.[1]) {
+					return Number.parseInt(filenameIdMatch[1], 10);
+				}
+				return null;
+			};
+			const existingIds = (
+				await Promise.all([
+					...existingFiles.map((file) => parseMilestoneId(milestonesDir, file)),
+					...archivedFiles.map((file) => parseMilestoneId(archiveMilestonesDir, file)),
+				])
+			).filter((id): id is number => typeof id === "number" && id >= 0);
+
+			const nextId = existingIds.length > 0 ? Math.max(...existingIds) + 1 : 0;
+			const id = `m-${nextId}`;
+
+			const filename = this.buildMilestoneFilename(id, title);
+			const content = this.serializeMilestoneContent(
+				id,
+				title,
+				`## Description
+
+${description || `Milestone: ${title}`}`,
+				normalizedDueDate,
+			);
+
+			const filepath = join(milestonesDir, filename);
+			await Bun.write(filepath, content);
+
+			return parseMilestone(content);
+		});
+	}
+
+	async renameMilestone(
+		identifier: string,
+		title: string,
+		dueDate?: string | null,
+	): Promise<{
+		success: boolean;
+		sourcePath?: string;
+		targetPath?: string;
+		milestone?: Milestone;
+		previousTitle?: string;
+		previousDueDate?: string;
+	}> {
+		const normalizedTitle = title.trim();
+		if (!normalizedTitle) {
+			return { success: false };
+		}
+
+		const normalizedDueDate = dueDate === null ? undefined : normalizeDueDate(dueDate, "Due date");
+		let sourcePath: string | undefined;
+		let targetPath: string | undefined;
+		let movedFile = false;
+		let originalContent: string | undefined;
+
+		try {
+			const milestoneMatch = await this.findMilestoneFile(identifier, "active");
+			if (!milestoneMatch) {
+				return { success: false };
+			}
+
+			const { milestone } = milestoneMatch;
+			const milestonesDir = await this.getMilestonesDir();
+			const targetFilename = this.buildMilestoneFilename(milestone.id, normalizedTitle);
+			targetPath = join(milestonesDir, targetFilename);
+			sourcePath = milestoneMatch.filepath;
+			originalContent = milestoneMatch.content;
+			const nextRawContent = this.rewriteDefaultMilestoneDescription(
+				milestone.rawContent,
+				milestone.title,
+				normalizedTitle,
+			);
+			const nextDueDate = dueDate === undefined ? milestone.dueDate : normalizedDueDate;
+			const updatedContent = this.serializeMilestoneContent(milestone.id, normalizedTitle, nextRawContent, nextDueDate);
+
+			if (sourcePath !== targetPath) {
+				if (await Bun.file(targetPath).exists()) {
+					return { success: false };
+				}
+				await rename(sourcePath, targetPath);
+				movedFile = true;
+			}
+			await Bun.write(targetPath, updatedContent);
+
+			return {
+				success: true,
+				sourcePath,
+				targetPath,
+				milestone: parseMilestone(updatedContent),
+				previousTitle: milestone.title,
+				previousDueDate: milestone.dueDate,
+			};
+		} catch {
+			try {
+				if (movedFile && sourcePath && targetPath && sourcePath !== targetPath) {
+					await rename(targetPath, sourcePath);
+					if (originalContent) {
+						await Bun.write(sourcePath, originalContent);
+					}
+				} else if (originalContent) {
+					const restorePath = sourcePath ?? targetPath;
+					if (restorePath) {
+						await Bun.write(restorePath, originalContent);
+					}
+				}
+			} catch {
+				// Ignore rollback failures and surface operation failure to caller.
+			}
+			return { success: false };
+		}
+	}
+
+	async archiveMilestone(identifier: string): Promise<{
+		success: boolean;
+		sourcePath?: string;
+		targetPath?: string;
+		milestone?: Milestone;
+	}> {
+		const normalized = identifier.trim();
+		if (!normalized) {
+			return { success: false };
+		}
+
+		try {
+			const milestoneMatch = await this.findMilestoneFile(normalized, "active");
+			if (!milestoneMatch) {
+				return { success: false };
+			}
+
+			const archiveDir = await this.getArchiveMilestonesDir();
+			const targetPath = join(archiveDir, milestoneMatch.file);
+			await this.ensureDirectoryExists(dirname(targetPath));
+			await rename(milestoneMatch.filepath, targetPath);
+
+			return {
+				success: true,
+				sourcePath: milestoneMatch.filepath,
+				targetPath,
+				milestone: milestoneMatch.milestone,
+			};
+		} catch (_error) {
+			return { success: false };
+		}
+	}
+
+	// Config operations
+	async loadConfig(): Promise<BacklogConfig | null> {
+		// Return cached config if available
+		if (this.cachedConfig !== null) {
+			return this.cachedConfig;
+		}
+
+		const configPath = this.resolvedConfigPath;
+		let content: string;
+		try {
+			// Check if file exists first to avoid hanging on Windows
+			const file = Bun.file(configPath);
+			if (!(await file.exists())) {
+				return null;
+			}
+			content = await file.text();
+		} catch (_error) {
+			return null;
+		}
+
+		// A value Backlog cannot read is reported, not swallowed: callers must not silently
+		// fall back to defaults while the config file says something else.
+		const config = this.parseConfig(content);
+		this.cachedConfig = config;
+		this.cachedConfigSnapshot = { path: configPath, content };
+		return config;
+	}
+
+	async saveConfig(config: BacklogConfig): Promise<void> {
+		const normalizedConfig: BacklogConfig = {
+			...config,
+			...(this.configSource === "root" ? { backlogDirectory: this.resolvedBacklogDirName } : {}),
+			definitionOfDone: this.normalizeDefinitionOfDone(config.definitionOfDone),
+		};
+		if (this.configSource === "folder") {
+			delete normalizedConfig.backlogDirectory;
+		}
+		const configPath = this.resolvedConfigPath;
+		const content = this.serializeConfig(normalizedConfig);
+		await Bun.write(configPath, content);
+		this.cachedConfig = normalizedConfig;
+		this.cachedConfigSnapshot = { path: configPath, content };
+	}
+
+	// Utility methods
+	private sanitizeFilename(filename: string): string {
+		// Remove path-unsafe characters, then strip noisy punctuation before normalizing whitespace
+		const sanitized = filename
+			.replace(/[<>:"/\\|?*]/g, "-")
+			// biome-ignore lint/complexity/noUselessEscapeInRegex: we need explicit escapes inside the character class
+			.replace(/['(),!@#$%^&+=\[\]{};]/g, "")
+			.replace(/\s+/g, "-")
+			.replace(/-+/g, "-")
+			.replace(/^-|-$/g, "");
+		// A punctuation-only title sanitizes to nothing; fall back so filenames keep the "<id> - <title>.md" shape
+		return sanitized || "untitled";
+	}
+
+	private async ensureDirectoryExists(dirPath: string): Promise<void> {
+		try {
+			await mkdir(dirPath, { recursive: true });
+		} catch (_error) {
+			// Directory creation failed, ignore
+		}
+	}
+
+	parseConfig(content: string): BacklogConfig {
+		const config: Partial<BacklogConfig> = {};
+		const parsedDefinitionOfDone = this.parseDefinitionOfDone(content);
+		// Every list key goes through the same strict parse, which throws rather than guess.
+		const parseListValue = (key: ConfigListKey) => parseConfigListValue(content, key, this.resolvedConfigPath);
+		config.statuses = parseListValue("statuses");
+		config.labels = parseListValue("labels");
+		config.types = parseListValue("types");
+		config.priorities = parseListValue("priorities");
+		config.projects = parseListValue("projects");
+		config.defaultAssignee = parseListValue("default_assignee");
+		const lines = content.split("\n");
+
+		for (const line of lines) {
+			const trimmed = line.trim();
+			if (!trimmed || trimmed.startsWith("#")) continue;
+
+			const colonIndex = trimmed.indexOf(":");
+			if (colonIndex === -1) continue;
+
+			const key = trimmed.substring(0, colonIndex).trim();
+			const value = trimmed.substring(colonIndex + 1).trim();
+
+			switch (key) {
+				case "project_name":
+					config.projectName = value.replace(/['"]/g, "");
+					break;
+				case "default_reporter":
+					config.defaultReporter = value.replace(/['"]/g, "");
+					break;
+				case "default_status":
+					config.defaultStatus = value.replace(/['"]/g, "");
+					break;
+				case "definition_of_done":
+					if (parsedDefinitionOfDone !== undefined) {
+						config.definitionOfDone = parsedDefinitionOfDone;
+					}
+					break;
+				case "date_format":
+					config.dateFormat = value.replace(/['"]/g, "");
+					break;
+				case "max_column_width":
+					config.maxColumnWidth = Number.parseInt(value, 10);
+					break;
+				case "default_editor":
+					config.defaultEditor = value.replace(/["']/g, "");
+					break;
+				case "auto_open_browser":
+					config.autoOpenBrowser = value.toLowerCase() === "true";
+					break;
+				case "hide_empty_columns":
+					config.hideEmptyColumns = value.toLowerCase() === "true";
+					break;
+				case "default_port":
+					config.defaultPort = Number.parseInt(value, 10);
+					break;
+				case "remote_operations":
+					config.remoteOperations = value.toLowerCase() === "true";
+					break;
+				case "auto_commit":
+					config.autoCommit = value.toLowerCase() === "true";
+					break;
+				case "filesystem_only":
+				case "filesystemOnly":
+					config.filesystemOnly = value.toLowerCase() === "true";
+					break;
+				case "zero_padded_ids":
+					config.zeroPaddedIds = Number.parseInt(value, 10);
+					break;
+				case "bypass_git_hooks":
+					config.bypassGitHooks = value.toLowerCase() === "true";
+					break;
+				case "check_active_branches":
+					config.checkActiveBranches = value.toLowerCase() === "true";
+					break;
+				case "active_branch_days":
+					config.activeBranchDays = Number.parseInt(value, 10);
+					break;
+				case "onStatusChange":
+				case "on_status_change":
+					// Remove surrounding quotes if present, but preserve inner content
+					config.onStatusChange = value.replace(/^['"]|['"]$/g, "");
+					break;
+				case "task_prefix":
+					config.prefixes = { task: value.replace(/['"]/g, "") };
+					break;
+				case "backlog_directory":
+				case "backlogDirectory":
+					config.backlogDirectory = value.replace(/['"]/g, "");
+					break;
+			}
+		}
+
+		return {
+			projectName: config.projectName || "",
+			defaultAssignee: config.defaultAssignee,
+			defaultReporter: config.defaultReporter,
+			statuses: config.statuses || [...DEFAULT_STATUSES],
+			labels: config.labels || [],
+			types: config.types,
+			priorities: config.priorities,
+			projects: config.projects,
+			definitionOfDone: config.definitionOfDone,
+			defaultStatus: config.defaultStatus,
+			dateFormat: config.dateFormat || "yyyy-mm-dd",
+			maxColumnWidth: config.maxColumnWidth,
+			defaultEditor: config.defaultEditor,
+			autoOpenBrowser: config.autoOpenBrowser,
+			hideEmptyColumns: config.hideEmptyColumns,
+			defaultPort: config.defaultPort,
+			remoteOperations: config.remoteOperations,
+			autoCommit: config.autoCommit,
+			filesystemOnly: config.filesystemOnly,
+			zeroPaddedIds: config.zeroPaddedIds,
+			bypassGitHooks: config.bypassGitHooks,
+			checkActiveBranches: config.checkActiveBranches,
+			activeBranchDays: config.activeBranchDays,
+			onStatusChange: config.onStatusChange,
+			prefixes: config.prefixes,
+			backlogDirectory: config.backlogDirectory,
+		};
+	}
+
+	private serializeConfig(config: BacklogConfig): string {
+		const normalizedDefinitionOfDone = this.normalizeDefinitionOfDone(config.definitionOfDone);
+		const lines = [
+			`project_name: "${config.projectName}"`,
+			...(config.defaultAssignee?.length
+				? [`default_assignee: [${config.defaultAssignee.map((assignee) => JSON.stringify(assignee)).join(", ")}]`]
+				: []),
+			...(config.defaultReporter ? [`default_reporter: "${config.defaultReporter}"`] : []),
+			...(config.defaultStatus ? [`default_status: "${config.defaultStatus}"`] : []),
+			`statuses: [${config.statuses.map((s) => `"${s}"`).join(", ")}]`,
+			`labels: [${config.labels.map((l) => `"${l}"`).join(", ")}]`,
+			...(config.types && config.types.length > 0 ? [`types: [${config.types.map((t) => `"${t}"`).join(", ")}]`] : []),
+			...(config.priorities && config.priorities.length > 0
+				? [`priorities: [${config.priorities.map((p) => `"${p}"`).join(", ")}]`]
+				: []),
+			...(config.projects && config.projects.length > 0
+				? [`projects: [${config.projects.map((p) => `"${p}"`).join(", ")}]`]
+				: []),
+			...(Array.isArray(normalizedDefinitionOfDone)
+				? [`definition_of_done: [${normalizedDefinitionOfDone.map((item) => JSON.stringify(item)).join(", ")}]`]
+				: []),
+			`date_format: ${config.dateFormat}`,
+			...(config.maxColumnWidth ? [`max_column_width: ${config.maxColumnWidth}`] : []),
+			...(config.defaultEditor ? [`default_editor: "${config.defaultEditor}"`] : []),
+			...(typeof config.autoOpenBrowser === "boolean" ? [`auto_open_browser: ${config.autoOpenBrowser}`] : []),
+			...(typeof config.hideEmptyColumns === "boolean" ? [`hide_empty_columns: ${config.hideEmptyColumns}`] : []),
+			...(config.defaultPort ? [`default_port: ${config.defaultPort}`] : []),
+			...(typeof config.remoteOperations === "boolean" ? [`remote_operations: ${config.remoteOperations}`] : []),
+			...(typeof config.autoCommit === "boolean" ? [`auto_commit: ${config.autoCommit}`] : []),
+			...(typeof config.filesystemOnly === "boolean" ? [`filesystem_only: ${config.filesystemOnly}`] : []),
+			...(typeof config.zeroPaddedIds === "number" ? [`zero_padded_ids: ${config.zeroPaddedIds}`] : []),
+			...(typeof config.bypassGitHooks === "boolean" ? [`bypass_git_hooks: ${config.bypassGitHooks}`] : []),
+			...(typeof config.checkActiveBranches === "boolean"
+				? [`check_active_branches: ${config.checkActiveBranches}`]
+				: []),
+			...(typeof config.activeBranchDays === "number" ? [`active_branch_days: ${config.activeBranchDays}`] : []),
+			...(config.onStatusChange ? [`onStatusChange: '${config.onStatusChange}'`] : []),
+			...(config.prefixes?.task ? [`task_prefix: "${config.prefixes.task}"`] : []),
+			...(config.backlogDirectory ? [`backlog_directory: "${config.backlogDirectory}"`] : []),
+		];
+
+		return `${lines.join("\n")}\n`;
+	}
+
+	private parseDefinitionOfDone(content: string): string[] | undefined {
+		const definitionOfDoneYaml = extractConfigKeyYaml(content, "definition_of_done");
+		const legacyEscapedDefinitionOfDoneYaml = definitionOfDoneYaml
+			? this.escapeLegacyDefinitionOfDoneBackslashes(definitionOfDoneYaml)
+			: undefined;
+		if (legacyEscapedDefinitionOfDoneYaml) {
+			const parsedLegacyDefinitionOfDone = this.parseDefinitionOfDoneFromYaml(legacyEscapedDefinitionOfDoneYaml);
+			if (parsedLegacyDefinitionOfDone !== undefined) {
+				return parsedLegacyDefinitionOfDone;
+			}
+		}
+
+		const parsedFromDocument = this.parseDefinitionOfDoneFromYaml(content);
+		if (parsedFromDocument !== undefined) {
+			return parsedFromDocument;
+		}
+
+		// Some legacy config values are accepted by the line parser but are not valid YAML.
+		return definitionOfDoneYaml ? this.parseDefinitionOfDoneFromYaml(definitionOfDoneYaml) : undefined;
+	}
+
+	private parseDefinitionOfDoneFromYaml(content: string): string[] | undefined {
+		try {
+			const { data } = parseFrontmatter(`---\n${content.trimEnd()}\n---\n`);
+			if (!Object.hasOwn(data, "definition_of_done")) {
+				return undefined;
+			}
+
+			const definitionOfDone = data.definition_of_done;
+			if (definitionOfDone === null) {
+				return [];
+			}
+
+			return this.normalizeDefinitionOfDone(definitionOfDone);
+		} catch {
+			return undefined;
+		}
+	}
+
+	private escapeLegacyDefinitionOfDoneBackslashes(content: string): string | undefined {
+		let escaped = "";
+		let quote: "'" | '"' | undefined;
+		let changed = false;
+
+		for (let index = 0; index < content.length; index++) {
+			const char = content[index];
+
+			if (quote) {
+				if (quote === '"' && char === "\\") {
+					let slashCount = 1;
+					while (content[index + slashCount] === "\\") {
+						slashCount++;
+					}
+
+					const nextChar = content[index + slashCount];
+					if (nextChar === '"' && slashCount % 2 === 1) {
+						escaped += "\\".repeat(slashCount);
+						escaped += nextChar;
+						index += slashCount;
+						continue;
+					}
+
+					const escapedSlashCount = slashCount % 2 === 1 ? slashCount + 1 : slashCount;
+					escaped += "\\".repeat(escapedSlashCount);
+					changed ||= escapedSlashCount !== slashCount;
+					index += slashCount - 1;
+					continue;
+				}
+
+				if (char === quote) {
+					escaped += char;
+					quote = undefined;
+					continue;
+				}
+
+				escaped += char;
+				continue;
+			}
+
+			if (char === "'" || char === '"') {
+				escaped += char;
+				quote = char;
+				continue;
+			}
+
+			escaped += char;
+		}
+
+		return changed ? escaped : undefined;
+	}
+
+	private normalizeDefinitionOfDone(definitionOfDone: unknown): string[] | undefined {
+		if (!Array.isArray(definitionOfDone)) {
+			return undefined;
+		}
+
+		return definitionOfDone
+			.filter((item): item is string => typeof item === "string")
+			.map((item) => item.trim())
+			.filter((item) => item.length > 0);
+	}
+}

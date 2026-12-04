@@ -1,0 +1,566 @@
+-- shows common query parameters
+select *
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key in ('select', 'order', 'limit', 'offset', 'on_conflict', 'columns', 'or', 'and', 'not.or', 'not.and');
+     key     |                                                                                     value                                                                                     
+-------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ or          | {"in": "query", "name": "or", "schema": {"type": "string"}, "explode": false, "description": "Logical operator to combine filters using OR"}
+ and         | {"in": "query", "name": "and", "schema": {"type": "string"}, "explode": false, "description": "Logical operator to combine filters using AND (the default for query params)"}
+ limit       | {"in": "query", "name": "limit", "schema": {"type": "integer"}, "explode": false, "description": "Limit the number of rows returned"}
+ order       | {"in": "query", "name": "order", "schema": {"type": "array", "items": {"type": "string"}}, "explode": false, "description": "Ordering by column"}
+ not.or      | {"in": "query", "name": "not.or", "schema": {"type": "string"}, "explode": false, "description": "Negate the logical operator to combine filters using OR"}
+ offset      | {"in": "query", "name": "offset", "schema": {"type": "integer"}, "explode": false, "description": "Skip a certain number of rows"}
+ select      | {"in": "query", "name": "select", "schema": {"type": "array", "items": {"type": "string"}}, "explode": false, "description": "Vertical filtering of columns"}
+ columns     | {"in": "query", "name": "columns", "schema": {"type": "string"}, "explode": false, "description": "Specify which keys from the payload will be inserted"}
+ not.and     | {"in": "query", "name": "not.and", "schema": {"type": "string"}, "explode": false, "description": "Negate the logical operator to combine filters using AND"}
+ on_conflict | {"in": "query", "name": "on_conflict", "schema": {"type": "string"}, "explode": false, "description": "Columns that resolve the upsert conflict"}
+(10 rows)
+
+-- shows common headers
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key in ('preferGet', 'preferPost', 'preferPut', 'preferPatch', 'preferDelete', 'preferPostRpc', 'range');
+      key      |                                 jsonb_pretty                                 
+---------------+------------------------------------------------------------------------------
+ range         | {                                                                           +
+               |     "in": "header",                                                         +
+               |     "name": "Range",                                                        +
+               |     "schema": {                                                             +
+               |         "type": "string"                                                    +
+               |     },                                                                      +
+               |     "example": "0-4",                                                       +
+               |     "description": "For limits and pagination"                              +
+               | }
+ preferGet     | {                                                                           +
+               |     "in": "header",                                                         +
+               |     "name": "Prefer",                                                       +
+               |     "schema": {                                                             +
+               |         "allOf": [                                                          +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferHandling"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTimezone"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferCount"           +
+               |             }                                                               +
+               |         ]                                                                   +
+               |     },                                                                      +
+               |     "explode": true,                                                        +
+               |     "examples": {                                                           +
+               |         "all": {                                                            +
+               |             "value": {                                                      +
+               |                 "count": "",                                                +
+               |                 "handling": "lenient",                                      +
+               |                 "timezone": ""                                              +
+               |             },                                                              +
+               |             "summary": "All default preferences"                            +
+               |         },                                                                  +
+               |         "nothing": {                                                        +
+               |             "summary": "No preferences"                                     +
+               |         }                                                                   +
+               |     },                                                                      +
+               |     "description": "Specify a required or optional behavior for the request"+
+               | }
+ preferPut     | {                                                                           +
+               |     "in": "header",                                                         +
+               |     "name": "Prefer",                                                       +
+               |     "schema": {                                                             +
+               |         "allOf": [                                                          +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferHandling"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTimezone"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferReturn"          +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferCount"           +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTx"              +
+               |             }                                                               +
+               |         ]                                                                   +
+               |     },                                                                      +
+               |     "explode": true,                                                        +
+               |     "examples": {                                                           +
+               |         "all": {                                                            +
+               |             "value": {                                                      +
+               |                 "tx": "commit",                                             +
+               |                 "count": "",                                                +
+               |                 "return": "minimal",                                        +
+               |                 "handling": "lenient",                                      +
+               |                 "timezone": ""                                              +
+               |             },                                                              +
+               |             "summary": "All default preferences"                            +
+               |         },                                                                  +
+               |         "nothing": {                                                        +
+               |             "summary": "No preferences"                                     +
+               |         }                                                                   +
+               |     },                                                                      +
+               |     "description": "Specify a required or optional behavior for the request"+
+               | }
+ preferPost    | {                                                                           +
+               |     "in": "header",                                                         +
+               |     "name": "Prefer",                                                       +
+               |     "schema": {                                                             +
+               |         "allOf": [                                                          +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferHandling"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTimezone"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferReturn"          +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferCount"           +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferResolution"      +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferMissing"         +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTx"              +
+               |             }                                                               +
+               |         ]                                                                   +
+               |     },                                                                      +
+               |     "explode": true,                                                        +
+               |     "examples": {                                                           +
+               |         "all": {                                                            +
+               |             "value": {                                                      +
+               |                 "tx": "commit",                                             +
+               |                 "count": "",                                                +
+               |                 "return": "minimal",                                        +
+               |                 "missing": "null",                                          +
+               |                 "handling": "lenient",                                      +
+               |                 "timezone": "",                                             +
+               |                 "resolution": ""                                            +
+               |             },                                                              +
+               |             "summary": "All default preferences"                            +
+               |         },                                                                  +
+               |         "nothing": {                                                        +
+               |             "summary": "No preferences"                                     +
+               |         }                                                                   +
+               |     },                                                                      +
+               |     "description": "Specify a required or optional behavior for the request"+
+               | }
+ preferPatch   | {                                                                           +
+               |     "in": "header",                                                         +
+               |     "name": "Prefer",                                                       +
+               |     "schema": {                                                             +
+               |         "allOf": [                                                          +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferHandling"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTimezone"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferReturn"          +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferCount"           +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTx"              +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferMaxAffected"     +
+               |             }                                                               +
+               |         ]                                                                   +
+               |     },                                                                      +
+               |     "explode": true,                                                        +
+               |     "examples": {                                                           +
+               |         "all": {                                                            +
+               |             "value": {                                                      +
+               |                 "tx": "commit",                                             +
+               |                 "count": "",                                                +
+               |                 "return": "minimal",                                        +
+               |                 "handling": "lenient",                                      +
+               |                 "timezone": "",                                             +
+               |                 "max-affected": ""                                          +
+               |             },                                                              +
+               |             "summary": "All default preferences"                            +
+               |         },                                                                  +
+               |         "nothing": {                                                        +
+               |             "summary": "No preferences"                                     +
+               |         }                                                                   +
+               |     },                                                                      +
+               |     "description": "Specify a required or optional behavior for the request"+
+               | }
+ preferDelete  | {                                                                           +
+               |     "in": "header",                                                         +
+               |     "name": "Prefer",                                                       +
+               |     "schema": {                                                             +
+               |         "allOf": [                                                          +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferHandling"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTimezone"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferReturn"          +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferCount"           +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTx"              +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferMaxAffected"     +
+               |             }                                                               +
+               |         ]                                                                   +
+               |     },                                                                      +
+               |     "explode": true,                                                        +
+               |     "examples": {                                                           +
+               |         "all": {                                                            +
+               |             "value": {                                                      +
+               |                 "tx": "commit",                                             +
+               |                 "count": "",                                                +
+               |                 "return": "minimal",                                        +
+               |                 "handling": "lenient",                                      +
+               |                 "timezone": "",                                             +
+               |                 "max-affected": ""                                          +
+               |             },                                                              +
+               |             "summary": "All default preferences"                            +
+               |         },                                                                  +
+               |         "nothing": {                                                        +
+               |             "summary": "No preferences"                                     +
+               |         }                                                                   +
+               |     },                                                                      +
+               |     "description": "Specify a required or optional behavior for the request"+
+               | }
+ preferPostRpc | {                                                                           +
+               |     "in": "header",                                                         +
+               |     "name": "Prefer",                                                       +
+               |     "schema": {                                                             +
+               |         "allOf": [                                                          +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferHandling"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTimezone"        +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferCount"           +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferTx"              +
+               |             },                                                              +
+               |             {                                                               +
+               |                 "$ref": "#/components/schemas/header.preferParams"          +
+               |             }                                                               +
+               |         ]                                                                   +
+               |     },                                                                      +
+               |     "explode": true,                                                        +
+               |     "examples": {                                                           +
+               |         "all": {                                                            +
+               |             "value": {                                                      +
+               |                 "tx": "commit",                                             +
+               |                 "count": "",                                                +
+               |                 "params": "",                                               +
+               |                 "handling": "lenient",                                      +
+               |                 "timezone": ""                                              +
+               |             },                                                              +
+               |             "summary": "All default preferences"                            +
+               |         },                                                                  +
+               |         "nothing": {                                                        +
+               |             "summary": "No preferences"                                     +
+               |         }                                                                   +
+               |     },                                                                      +
+               |     "description": "Specify a required or optional behavior for the request"+
+               | }
+(7 rows)
+
+-- shows table columns as parameters
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rowFilter.products.%';
+              key               |        jsonb_pretty        
+--------------------------------+----------------------------
+ rowFilter.products.id          | {                         +
+                                |     "in": "query",        +
+                                |     "name": "id",         +
+                                |     "schema": {           +
+                                |         "type": "string"  +
+                                |     }                     +
+                                | }
+ rowFilter.products.attr        | {                         +
+                                |     "in": "query",        +
+                                |     "name": "attr",       +
+                                |     "schema": {           +
+                                |         "type": "string"  +
+                                |     }                     +
+                                | }
+ rowFilter.products.code        | {                         +
+                                |     "in": "query",        +
+                                |     "name": "code",       +
+                                |     "schema": {           +
+                                |         "type": "string"  +
+                                |     }                     +
+                                | }
+ rowFilter.products.name        | {                         +
+                                |     "in": "query",        +
+                                |     "name": "name",       +
+                                |     "schema": {           +
+                                |         "type": "string"  +
+                                |     }                     +
+                                | }
+ rowFilter.products.size        | {                         +
+                                |     "in": "query",        +
+                                |     "name": "size",       +
+                                |     "schema": {           +
+                                |         "type": "string"  +
+                                |     }                     +
+                                | }
+ rowFilter.products.description | {                         +
+                                |     "in": "query",        +
+                                |     "name": "description",+
+                                |     "schema": {           +
+                                |         "type": "string"  +
+                                |     }                     +
+                                | }
+(6 rows)
+
+-- shows view columns as parameters
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rowFilter.big_products.%';
+             key             |       jsonb_pretty       
+-----------------------------+--------------------------
+ rowFilter.big_products.id   | {                       +
+                             |     "in": "query",      +
+                             |     "name": "id",       +
+                             |     "schema": {         +
+                             |         "type": "string"+
+                             |     }                   +
+                             | }
+ rowFilter.big_products.code | {                       +
+                             |     "in": "query",      +
+                             |     "name": "code",     +
+                             |     "schema": {         +
+                             |         "type": "string"+
+                             |     }                   +
+                             | }
+ rowFilter.big_products.name | {                       +
+                             |     "in": "query",      +
+                             |     "name": "name",     +
+                             |     "schema": {         +
+                             |         "type": "string"+
+                             |     }                   +
+                             | }
+ rowFilter.big_products.size | {                       +
+                             |     "in": "query",      +
+                             |     "name": "size",     +
+                             |     "schema": {         +
+                             |         "type": "string"+
+                             |     }                   +
+                             | }
+(4 rows)
+
+-- shows composite type columns as parameters on `RETURNS <composite type>` functions
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rowFilter.types.attribute_ret.%';
+                 key                  |       jsonb_pretty       
+--------------------------------------+--------------------------
+ rowFilter.types.attribute_ret.dim    | {                       +
+                                      |     "in": "query",      +
+                                      |     "name": "dim",      +
+                                      |     "schema": {         +
+                                      |         "type": "string"+
+                                      |     }                   +
+                                      | }
+ rowFilter.types.attribute_ret.other  | {                       +
+                                      |     "in": "query",      +
+                                      |     "name": "other",    +
+                                      |     "schema": {         +
+                                      |         "type": "string"+
+                                      |     }                   +
+                                      | }
+ rowFilter.types.attribute_ret.colors | {                       +
+                                      |     "in": "query",      +
+                                      |     "name": "colors",   +
+                                      |     "schema": {         +
+                                      |         "type": "string"+
+                                      |     }                   +
+                                      | }
+(3 rows)
+
+-- shows table arguments as parameters on `RETURNS TABLE` functions
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rowFilter.rpc.returns_table.%';
+               key                |       jsonb_pretty       
+----------------------------------+--------------------------
+ rowFilter.rpc.returns_table.num  | {                       +
+                                  |     "in": "query",      +
+                                  |     "name": "num",      +
+                                  |     "schema": {         +
+                                  |         "type": "string"+
+                                  |     }                   +
+                                  | }
+ rowFilter.rpc.returns_table.val  | {                       +
+                                  |     "in": "query",      +
+                                  |     "name": "val",      +
+                                  |     "schema": {         +
+                                  |         "type": "string"+
+                                  |     }                   +
+                                  | }
+ rowFilter.rpc.returns_table.comp | {                       +
+                                  |     "in": "query",      +
+                                  |     "name": "comp",     +
+                                  |     "schema": {         +
+                                  |         "type": "string"+
+                                  |     }                   +
+                                  | }
+(3 rows)
+
+-- shows inout/out arguments as parameters on functions with INOUT/OUT parameters
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rowFilter.rpc.returns_inout_out.%';
+                key                |       jsonb_pretty       
+-----------------------------------+--------------------------
+ rowFilter.rpc.returns_inout_out.y | {                       +
+                                   |     "in": "query",      +
+                                   |     "name": "y",        +
+                                   |     "schema": {         +
+                                   |         "type": "string"+
+                                   |     }                   +
+                                   | }
+ rowFilter.rpc.returns_inout_out.z | {                       +
+                                   |     "in": "query",      +
+                                   |     "name": "z",        +
+                                   |     "schema": {         +
+                                   |         "type": "string"+
+                                   |     }                   +
+                                   | }
+(2 rows)
+
+-- shows `IN` function arguments as RPC parameters
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rpcParam.has_in_parameters.%';
+             key              |              jsonb_pretty               
+------------------------------+-----------------------------------------
+ rpcParam.has_in_parameters.o | {                                      +
+                              |     "in": "query",                     +
+                              |     "name": "o",                       +
+                              |     "schema": {                        +
+                              |         "type": "integer",             +
+                              |         "format": "integer"            +
+                              |     },                                 +
+                              |     "required": false                  +
+                              | }
+ rpcParam.has_in_parameters.x | {                                      +
+                              |     "in": "query",                     +
+                              |     "name": "x",                       +
+                              |     "schema": {                        +
+                              |         "type": "integer",             +
+                              |         "format": "integer"            +
+                              |     },                                 +
+                              |     "required": true                   +
+                              | }
+ rpcParam.has_in_parameters.y | {                                      +
+                              |     "in": "query",                     +
+                              |     "name": "y",                       +
+                              |     "schema": {                        +
+                              |         "type": "string",              +
+                              |         "format": "text[]"             +
+                              |     },                                 +
+                              |     "required": true                   +
+                              | }
+ rpcParam.has_in_parameters.z | {                                      +
+                              |     "in": "query",                     +
+                              |     "name": "z",                       +
+                              |     "schema": {                        +
+                              |         "type": "string",              +
+                              |         "format": "types.attribute_ref"+
+                              |     },                                 +
+                              |     "required": true                   +
+                              | }
+(4 rows)
+
+-- shows `INOUT` function arguments as RPC parameters
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rpcParam.has_inout_parameters.%';
+               key               |              jsonb_pretty               
+---------------------------------+-----------------------------------------
+ rpcParam.has_inout_parameters.o | {                                      +
+                                 |     "in": "query",                     +
+                                 |     "name": "o",                       +
+                                 |     "schema": {                        +
+                                 |         "type": "integer",             +
+                                 |         "format": "integer"            +
+                                 |     },                                 +
+                                 |     "required": false                  +
+                                 | }
+ rpcParam.has_inout_parameters.x | {                                      +
+                                 |     "in": "query",                     +
+                                 |     "name": "x",                       +
+                                 |     "schema": {                        +
+                                 |         "type": "integer",             +
+                                 |         "format": "integer"            +
+                                 |     },                                 +
+                                 |     "required": true                   +
+                                 | }
+ rpcParam.has_inout_parameters.y | {                                      +
+                                 |     "in": "query",                     +
+                                 |     "name": "y",                       +
+                                 |     "schema": {                        +
+                                 |         "type": "string",              +
+                                 |         "format": "text[]"             +
+                                 |     },                                 +
+                                 |     "required": true                   +
+                                 | }
+ rpcParam.has_inout_parameters.z | {                                      +
+                                 |     "in": "query",                     +
+                                 |     "name": "z",                       +
+                                 |     "schema": {                        +
+                                 |         "type": "string",              +
+                                 |         "format": "types.attribute_ref"+
+                                 |     },                                 +
+                                 |     "required": true                   +
+                                 | }
+(4 rows)
+
+-- shows `VARIADIC` function arguments as RPC parameters
+select key, jsonb_pretty(value)
+from jsonb_each(get_openapi_document('{test}')->'components'->'parameters')
+where key like 'rpcParam.has_variadic_parameter.%';
+                key                |           jsonb_pretty            
+-----------------------------------+-----------------------------------
+ rpcParam.has_variadic_parameter.x | {                                +
+                                   |     "in": "query",               +
+                                   |     "name": "x",                 +
+                                   |     "schema": {                  +
+                                   |         "type": "integer",       +
+                                   |         "format": "integer"      +
+                                   |     },                           +
+                                   |     "required": true             +
+                                   | }
+ rpcParam.has_variadic_parameter.y | {                                +
+                                   |     "in": "query",               +
+                                   |     "name": "y",                 +
+                                   |     "schema": {                  +
+                                   |         "type": "array",         +
+                                   |         "items": {               +
+                                   |             "type": "string",    +
+                                   |             "format": "integer[]"+
+                                   |         }                        +
+                                   |     },                           +
+                                   |     "required": true             +
+                                   | }
+(2 rows)
+

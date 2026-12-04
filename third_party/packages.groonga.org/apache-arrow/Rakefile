@@ -1,0 +1,120 @@
+# -*- ruby -*-
+
+require_relative "../packages-groonga-org-package-task"
+
+class ApacheArrowPackageTask < PackagesGroongaOrgPackageTask
+  def initialize
+    super("apache-arrow", "26.0.0", Time.new(2026, 10, 9))
+    major, minor, patch = @version.split(".").collect(&:to_i)
+    @so_version = ((major * 100) + minor).to_s
+  end
+
+  private
+  def define_archive_task
+    file @archive_name do
+      touch(@archive_name)
+    end
+  end
+
+  def download_files(base_directory,
+                     repositories_directory,
+                     *patterns)
+    base_url = "https://apache.jfrog.io/artifactory/arrow/#{base_directory}"
+    URI.open(base_url) do |index|
+      index.read.scan(/<a href="(.*?)"/) do |href,|
+        next if href.end_with?(".asc")
+        next if href.end_with?(".sha512")
+        next unless patterns.any? {|pattern| pattern.match?(href)}
+        download("#{base_url}/#{href}",
+                 "#{repositories_directory}/#{base_directory}/#{href}")
+      end
+    end
+  end
+
+  def apt_targets
+    [
+      "debian-bookworm",
+      "debian-trixie",
+      "ubuntu-jammy",
+      "ubuntu-noble",
+      "ubuntu-resolute",
+    ]
+  end
+
+  def apt_build
+    apt_targets.each do |target|
+      distribution, code_name = target.split("-", 2)
+      base_directory = "#{distribution}/pool/#{code_name}/main/"
+      base_directory << "#{@package[0]}/"
+      download_files(base_directory + @package,
+                     "#{apt_dir}/repositories",
+                     /\A#{Regexp.escape(@package)}_#{Regexp.escape(@version)}/,
+                     /\Alibarrow#{Regexp.escape(@so_version)}_
+                        #{Regexp.escape(@version)}-\d+_(?:amd64|arm64)\.deb\z/x,
+                     /\Alibarrow-compute#{Regexp.escape(@so_version)}_
+                        #{Regexp.escape(@version)}-\d+_(?:amd64|arm64)\.deb\z/x)
+
+      apt_source_package = "#{@package}-apt-source"
+      download_files(base_directory + apt_source_package,
+                     "#{apt_dir}/repositories",
+                     /\A#{Regexp.escape(apt_source_package)}_
+                        #{Regexp.escape(@version)}/x)
+
+      if target.start_with?("ubuntu-")
+        code_name = target.split("-", 2)[1]
+        mv("#{apt_dir}/repositories/ubuntu/pool/#{code_name}/main",
+           "#{apt_dir}/repositories/ubuntu/pool/#{code_name}/universe")
+      end
+    end
+  end
+
+  def enable_ubuntu?
+    false
+  end
+
+  def yum_targets
+    [
+      "almalinux-8",
+    ]
+  end
+
+  def yum_build
+    yum_targets.each do |target|
+      components = target.split("-")
+      distribution = components[0..-2].join("-")
+      version = components.last
+
+      rpm_base_directory = "#{distribution}/#{version}/x86_64/Packages"
+      download_files(rpm_base_directory,
+                     "#{yum_dir}/repositories",
+                     /\A(?:arrow#{Regexp.escape(@so_version)}-libs|
+                           arrow#{Regexp.escape(@so_version)}-compute-libs|
+                           apache-arrow-release)-
+                        #{Regexp.escape(@version)}-\d+\.[^.]+\.
+                          (?:x86_64|noarch)\.rpm\z/x)
+
+      rpm_base_directory = "#{distribution}/#{version}/aarch64/Packages"
+      download_files(rpm_base_directory,
+                     "#{yum_dir}/repositories",
+                     /\A(?:arrow#{Regexp.escape(@so_version)}-libs|
+                           arrow#{Regexp.escape(@so_version)}-compute-libs|
+                           apache-arrow-release)-
+                        #{Regexp.escape(@version)}-\d+\.[^.]+\.
+                          (?:aarch64|noarch)\.rpm\z/x)
+
+      srpm_base_directory = "#{distribution}/#{version}/Source/SPackages"
+      download_files(srpm_base_directory,
+                     "#{yum_dir}/repositories",
+                     /\A(?:arrow|apache-arrow-release)-
+                        #{Regexp.escape(@version)}-\d+\.[^.]+\.src\.rpm\z/x)
+      rm_rf("#{yum_dir}/repositories/#{distribution}/#{version}/source")
+      mv("#{yum_dir}/repositories/#{distribution}/#{version}/Source",
+         "#{yum_dir}/repositories/#{distribution}/#{version}/source")
+      mv("#{yum_dir}/repositories/#{distribution}/#{version}/source/SPackages",
+         "#{yum_dir}/repositories/#{distribution}/#{version}/source/SRPMS")
+    end
+  end
+end
+
+task = ApacheArrowPackageTask.new
+task.define

@@ -1,0 +1,483 @@
+-- defines a default error response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'defaultError');
+                jsonb_pretty                
+--------------------------------------------
+ {                                         +
+     "content": {                          +
+         "application/json": {             +
+             "schema": {                   +
+                 "type": "object",         +
+                 "properties": {           +
+                     "code": {             +
+                         "type": "string"  +
+                     },                    +
+                     "hint": {             +
+                         "type": "string"  +
+                     },                    +
+                     "details": {          +
+                         "type": "string"  +
+                     },                    +
+                     "message": {          +
+                         "type": "string"  +
+                     }                     +
+                 }                         +
+             }                             +
+         }                                 +
+     },                                    +
+     "description": "Default error reponse"+
+ }
+(1 row)
+
+-- defines an empty response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'empty');
+                          jsonb_pretty                           
+-----------------------------------------------------------------
+ {                                                              +
+     "description": "No media types when response body is empty"+
+ }
+(1 row)
+
+-- Tables
+-- Non-empty response body
+-- defines an application/json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.products'->'content'->'application/json');
+                    jsonb_pretty                     
+-----------------------------------------------------
+ {                                                  +
+     "schema": {                                    +
+         "type": "array",                           +
+         "items": {                                 +
+             "$ref": "#/components/schemas/products"+
+         }                                          +
+     }                                              +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.products'->'content'->'application/vnd.pgrst.object+json');
+                  jsonb_pretty                   
+-------------------------------------------------
+ {                                              +
+     "schema": {                                +
+         "$ref": "#/components/schemas/products"+
+     }                                          +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.products'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                  jsonb_pretty                   
+-------------------------------------------------
+ {                                              +
+     "schema": {                                +
+         "$ref": "#/components/schemas/products"+
+     }                                          +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.products'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+
+-- Empty or non-empty response body
+-- defines an application/json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.products'->'content'->'application/json');
+                        jsonb_pretty                         
+-------------------------------------------------------------
+ {                                                          +
+     "schema": {                                            +
+         "oneOf": [                                         +
+             {                                              +
+                 "type": "array",                           +
+                 "items": {                                 +
+                     "$ref": "#/components/schemas/products"+
+                 }                                          +
+             },                                             +
+             {                                              +
+                 "type": "string"                           +
+             }                                              +
+         ]                                                  +
+     }                                                      +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.products'->'content'->'application/vnd.pgrst.object+json');
+                      jsonb_pretty                       
+---------------------------------------------------------
+ {                                                      +
+     "schema": {                                        +
+         "oneOf": [                                     +
+             {                                          +
+                 "$ref": "#/components/schemas/products"+
+             },                                         +
+             {                                          +
+                 "type": "string"                       +
+             }                                          +
+         ]                                              +
+     }                                                  +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.products'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                      jsonb_pretty                       
+---------------------------------------------------------
+ {                                                      +
+     "schema": {                                        +
+         "oneOf": [                                     +
+             {                                          +
+                 "$ref": "#/components/schemas/products"+
+             },                                         +
+             {                                          +
+                 "type": "string"                       +
+             }                                          +
+         ]                                              +
+     }                                                  +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.products'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+
+-- Views
+-- Non-empty response body
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.big_products'->'content'->'application/json');
+                      jsonb_pretty                       
+---------------------------------------------------------
+ {                                                      +
+     "schema": {                                        +
+         "type": "array",                               +
+         "items": {                                     +
+             "$ref": "#/components/schemas/big_products"+
+         }                                              +
+     }                                                  +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.big_products'->'content'->'application/vnd.pgrst.object+json');
+                    jsonb_pretty                     
+-----------------------------------------------------
+ {                                                  +
+     "schema": {                                    +
+         "$ref": "#/components/schemas/big_products"+
+     }                                              +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.big_products'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                    jsonb_pretty                     
+-----------------------------------------------------
+ {                                                  +
+     "schema": {                                    +
+         "$ref": "#/components/schemas/big_products"+
+     }                                              +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'notEmpty.big_products'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+
+-- defines a non-empty response body for non auto-updatable views
+select get_openapi_document('{test}')->'components'->'responses' ? 'notEmpty.non_auto_updatable' as value;
+ value 
+-------
+ t
+(1 row)
+
+-- Empty or non-empty response body
+-- defines an application/json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.big_products'->'content'->'application/json');
+                          jsonb_pretty                           
+-----------------------------------------------------------------
+ {                                                              +
+     "schema": {                                                +
+         "oneOf": [                                             +
+             {                                                  +
+                 "type": "array",                               +
+                 "items": {                                     +
+                     "$ref": "#/components/schemas/big_products"+
+                 }                                              +
+             },                                                 +
+             {                                                  +
+                 "type": "string"                               +
+             }                                                  +
+         ]                                                      +
+     }                                                          +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.big_products'->'content'->'application/vnd.pgrst.object+json');
+                        jsonb_pretty                         
+-------------------------------------------------------------
+ {                                                          +
+     "schema": {                                            +
+         "oneOf": [                                         +
+             {                                              +
+                 "$ref": "#/components/schemas/big_products"+
+             },                                             +
+             {                                              +
+                 "type": "string"                           +
+             }                                              +
+         ]                                                  +
+     }                                                      +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.big_products'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                        jsonb_pretty                         
+-------------------------------------------------------------
+ {                                                          +
+     "schema": {                                            +
+         "oneOf": [                                         +
+             {                                              +
+                 "$ref": "#/components/schemas/big_products"+
+             },                                             +
+             {                                              +
+                 "type": "string"                           +
+             }                                              +
+         ]                                                  +
+     }                                                      +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'mayBeEmpty.big_products'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+
+-- does not define an empty or non-empty response body for non auto-updatable views
+select get_openapi_document('{test}')->'components'->'responses' ? 'mayBeEmpty.non_auto_updatable' as value;
+ value 
+-------
+ f
+(1 row)
+
+-- Functions
+-- Returning composite types
+-- defines an application/json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_attribute'->'content'->'application/json');
+                        jsonb_pretty                        
+------------------------------------------------------------
+ {                                                         +
+     "schema": {                                           +
+         "$ref": "#/components/schemas/types.attribute_ret"+
+     }                                                     +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_attribute'->'content'->'application/vnd.pgrst.object+json');
+                        jsonb_pretty                        
+------------------------------------------------------------
+ {                                                         +
+     "schema": {                                           +
+         "$ref": "#/components/schemas/types.attribute_ret"+
+     }                                                     +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_attribute'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                        jsonb_pretty                        
+------------------------------------------------------------
+ {                                                         +
+     "schema": {                                           +
+         "$ref": "#/components/schemas/types.attribute_ret"+
+     }                                                     +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_attribute'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+
+-- Returning SET OF composite types
+-- defines an application/json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_products_by_size'->'content'->'application/json');
+                    jsonb_pretty                     
+-----------------------------------------------------
+ {                                                  +
+     "schema": {                                    +
+         "type": "array",                           +
+         "items": {                                 +
+             "$ref": "#/components/schemas/products"+
+         }                                          +
+     }                                              +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_products_by_size'->'content'->'application/vnd.pgrst.object+json');
+                  jsonb_pretty                   
+-------------------------------------------------
+ {                                              +
+     "schema": {                                +
+         "$ref": "#/components/schemas/products"+
+     }                                          +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_products_by_size'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                  jsonb_pretty                   
+-------------------------------------------------
+ {                                              +
+     "schema": {                                +
+         "$ref": "#/components/schemas/products"+
+     }                                          +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.get_products_by_size'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+
+-- Returning non-composite types
+-- defines an application/json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_inout_out'->'content'->'application/json');
+                         jsonb_pretty                         
+--------------------------------------------------------------
+ {                                                           +
+     "schema": {                                             +
+         "$ref": "#/components/schemas/rpc.returns_inout_out"+
+     }                                                       +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_inout_out'->'content'->'application/vnd.pgrst.object+json');
+                         jsonb_pretty                         
+--------------------------------------------------------------
+ {                                                           +
+     "schema": {                                             +
+         "$ref": "#/components/schemas/rpc.returns_inout_out"+
+     }                                                       +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_inout_out'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                         jsonb_pretty                         
+--------------------------------------------------------------
+ {                                                           +
+     "schema": {                                             +
+         "$ref": "#/components/schemas/rpc.returns_inout_out"+
+     }                                                       +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_inout_out'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+
+-- Returning SET OF non-composite types
+-- defines an application/json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_table'->'content'->'application/json');
+                         jsonb_pretty                         
+--------------------------------------------------------------
+ {                                                           +
+     "schema": {                                             +
+         "type": "array",                                    +
+         "items": {                                          +
+             "$ref": "#/components/schemas/rpc.returns_table"+
+         }                                                   +
+     }                                                       +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_table'->'content'->'application/vnd.pgrst.object+json');
+                       jsonb_pretty                       
+----------------------------------------------------------
+ {                                                       +
+     "schema": {                                         +
+         "$ref": "#/components/schemas/rpc.returns_table"+
+     }                                                   +
+ }
+(1 row)
+
+-- defines an application/vnd.pgrst.object+json;nulls=stripped response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_table'->'content'->'application/vnd.pgrst.object+json;nulls=stripped');
+                       jsonb_pretty                       
+----------------------------------------------------------
+ {                                                       +
+     "schema": {                                         +
+         "$ref": "#/components/schemas/rpc.returns_table"+
+     }                                                   +
+ }
+(1 row)
+
+-- defines a text/csv response
+select jsonb_pretty(get_openapi_document('{test}')->'components'->'responses'->'rpc.returns_table'->'content'->'text/csv');
+       jsonb_pretty        
+---------------------------
+ {                        +
+     "schema": {          +
+         "type": "string",+
+         "format": "csv"  +
+     }                    +
+ }
+(1 row)
+

@@ -1,0 +1,47 @@
+# Binaries for programs and plugins
+/phlare
+/pyroscope
+/profilecli
+/playground
+# Test binary, built with `go test -c`
+*.test
+# Output of the go coverage tool, specifically when used with LiteIDE
+*.out
+# Debug binaries
+__debug_bin*
+
+/cmd/phlare/data
+/cmd/pyroscope/data
+pyroscope-sync/
+data/
+data-shared/
+data-compactor/
+data-metastore/
+.DS_Store
+
+# IDE
+.idea
+.vscode
+.zed
+pyroscope.sln
+.cursor/*
+!.cursor/rules/
+
+# Contains the docker image digest for pyroscope
+/.docker-image-digest-pyroscope
+# Contains the docker image digest for frontend
+/.docker-image-digest-frontend
+# Contains the docker image name for pyroscope
+/.docker-image-name-pyroscope
+
+/.tmp
+tools/k6/.env
+.claude/worktrees/
+
+# grafana/shared-workflows composite action dockerhub-login check itself out
+# into the working tree, which trips goreleaser's dirty-state check.
+/_shared-workflows-dockerhub-login/
+
+# Local Go workspace files — the repo builds in plain module mode
+/go.work
+/go.work.sum

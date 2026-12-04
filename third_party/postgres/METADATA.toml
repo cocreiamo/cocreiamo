@@ -1,0 +1,12 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/postgres/postgres"
+upstream_ref = "master"
+upstream_commit = "f68727292ae2e5dcce7d439a897b5dd96c4414c0"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/anima-postgres"
+fork_ref = "master"
+fork_commit = "f68727292ae2e5dcce7d439a897b5dd96c4414c0"
+license = "PostgreSQL"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream master
+behind_by = 11  # upstream commits the fork does not have yet
+imported = "2026-12-04"

@@ -1,0 +1,14 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/IvorySQL/IvorySQL"
+upstream_ref = "master"
+upstream_commit = "83594b3f4663f07508e212559a3b12d18823d685"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/IvorySQL"
+fork_ref = "master"
+fork_commit = "83594b3f4663f07508e212559a3b12d18823d685"
+license = "Apache-2.0 AND PostgreSQL"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream master
+behind_by = 38  # upstream commits the fork does not have yet
+imported = "2026-12-04"
+
+note = "Our default branch anima/ci is an orphan branch holding one workflow and a README (one commit, 35a7eac57); the source is our master, which is imported."

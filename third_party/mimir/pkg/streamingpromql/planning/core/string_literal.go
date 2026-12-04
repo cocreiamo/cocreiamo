@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+package core
+
+import (
+	"context"
+	"strconv"
+	"time"
+
+	"github.com/gogo/protobuf/proto"
+	"github.com/prometheus/prometheus/promql/parser"
+	"github.com/prometheus/prometheus/promql/parser/posrange"
+
+	"github.com/grafana/mimir/pkg/streamingpromql/operators"
+	"github.com/grafana/mimir/pkg/streamingpromql/planning"
+	"github.com/grafana/mimir/pkg/streamingpromql/types"
+)
+
+//node:generate
+type StringLiteral struct {
+	NodeIdentifier
+	*StringLiteralDetails
+}
+
+func (s *StringLiteral) Describe() string {
+	return strconv.QuoteToASCII(s.Value)
+}
+
+func (s *StringLiteral) ChildrenTimeRange(timeRange types.QueryTimeRange) types.QueryTimeRange {
+	return timeRange
+}
+
+func (s *StringLiteral) Details() proto.Message {
+	return s.StringLiteralDetails
+}
+
+func (s *StringLiteral) NodeType() planning.NodeType {
+	return planning.NODE_TYPE_STRING_LITERAL
+}
+
+func (s *StringLiteral) MergeHints(_ planning.Node) error {
+	// Nothing to do.
+	return nil
+}
+
+func MaterializeStringLiteral(_ context.Context, s *StringLiteral, _ *planning.Materializer, timeRange types.QueryTimeRange, params *planning.OperatorParameters) (planning.OperatorFactory, error) {
+	o := operators.NewStringLiteral(s.Value, timeRange, params.MemoryConsumptionTracker, s.GetExpressionPosition().ToPrometheusType())
+
+	return planning.NewSingleUseOperatorFactory(o), nil
+}
+
+func (s *StringLiteral) ResultType() (parser.ValueType, error) {
+	return parser.ValueTypeString, nil
+}
+
+func (s *StringLiteral) QueriedTimeRange(queryTimeRange types.QueryTimeRange, lookbackDelta time.Duration) (planning.QueriedTimeRange, error) {
+	return planning.NoDataQueried(), nil
+}
+
+func (s *StringLiteral) ExpressionPosition() (posrange.PositionRange, error) {
+	return s.GetExpressionPosition().ToPrometheusType(), nil
+}
+
+func (s *StringLiteral) MinimumRequiredPlanVersion(types.QueryTimeRange) (planning.QueryPlanVersion, error) {
+	return planning.QueryPlanVersionZero, nil
+}

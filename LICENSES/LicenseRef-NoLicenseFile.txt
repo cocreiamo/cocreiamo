@@ -1,0 +1,4 @@
+The upstream project publishes no licence file with this code. No licence is granted by it,
+and none is asserted here: the snapshot is kept as the fork of the upstream, and the question of
+its licence stays with the upstream. Do not reuse it before the upstream says under which licence
+it is published.

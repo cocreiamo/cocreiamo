@@ -11,7 +11,8 @@ alternatives:
 authorises: []
 scope: ""
 class: ""
-applied_in: []
+applied_in:
+  - "work/2026-12-04-move-the-client-tenants-to-the-private-monorepo.md"
 recorded_by: copilot
 ---
 
