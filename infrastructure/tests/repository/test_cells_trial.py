@@ -9,7 +9,6 @@ applies, which the founder approves.
 
 import json
 import subprocess
-from pathlib import Path
 
 ROOT_HCL = (
     'generate "backend" {\n  path      = "backend.tf"\n  if_exists = "overwrite"\n'

@@ -271,8 +271,8 @@ def main(argv=None):
         text=True,
     ).stdout.split()
     client_inputs = [p for p in listing if p.endswith("inputs.enc.yaml")]
-    reader = lambda ref, path: run_git_sops(ref, path, args.root)  # noqa: E731
-    state = lambda unit: read_state(f"infrastructure/{unit}", args.root)  # noqa: E731
+    reader = lambda ref, path: run_git_sops(ref, path, args.root)
+    state = lambda unit: read_state(f"infrastructure/{unit}", args.root)
     written = run(args.root, args.ref, client_inputs, reader, encrypt_to, state)
     print(f"{len(written)} files written")
     for path in written:
