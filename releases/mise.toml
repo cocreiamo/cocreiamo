@@ -1,5 +1,5 @@
 # Single entry point for the maintainer and CI: `mise run check`. Every
-# version is exact; where cocreiamo/infrastructure pins the same tool, the
+# version is exact; where infrastructure/ pins the same tool, the
 # version is the same.
 
 [settings]

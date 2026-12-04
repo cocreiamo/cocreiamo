@@ -1,6 +1,6 @@
 ---
 name: responding-to-an-incident
-description: "Use when something in production, the pipeline or an agent job is broken, anomalous or exposed: record it, contain it, restore service, then write the postmortem in cocreiamo/architecture."
+description: "Use when something in production, the pipeline or an agent job is broken, anomalous or exposed: record it, contain it, restore service, then write the postmortem in architecture/."
 metadata:
   family: organization
   paths: "work/**, postmortems/**"
@@ -23,7 +23,7 @@ An incident is an unplanned interruption or degradation of a service, or an anom
 4. **Escalate by severity.** A major incident (service down, data or secret exposed, one-way door crossed by mistake) is raised to the founder at once through a decision request or the router; the organization names who manages it (ISO/IEC 20000-1:2018 8.6.1 c and the paragraph on major incidents).
 5. **A secret that may have been exposed is revoked first and explained after.** Rotation is part of containment, not of the postmortem.
 6. **Close only with the service restored and the record updated** with the actions taken (ISO/IEC 20000-1:2018 8.6.1 d, e).
-7. **A major incident, and any incident whose class recurred, gets a postmortem** in `postmortems/` of `cocreiamo/architecture`, file `<date>-<slug>.md` (naming class `postmortem`) from `references/templates/postmortem.md` (front matter `state`, `incident`, `protection`; a closed one names its protection, `mise run records:check`), opened within two working days and closed only when a protection exists. It holds: what happened (timeline from the record's Log), impact, the cause with each link marked READ or ASSUMED (`skills/designing/SKILL.md`, rule 15), what was contained and restored, the corrective action (a mechanism, not a reminder) as a work item, and its effectiveness review with a date (ISO 9001 10.2 as reproduced by ISO 90003:2018; `skills/learning-cycle/SKILL.md`, rule 7). Blame no person; name roles.
+7. **A major incident, and any incident whose class recurred, gets a postmortem** in `postmortems/` of `architecture/`, file `<date>-<slug>.md` (naming class `postmortem`) from `references/templates/postmortem.md` (front matter `state`, `incident`, `protection`; a closed one names its protection, `mise run records:check`), opened within two working days and closed only when a protection exists. It holds: what happened (timeline from the record's Log), impact, the cause with each link marked READ or ASSUMED (`skills/designing/SKILL.md`, rule 15), what was contained and restored, the corrective action (a mechanism, not a reminder) as a work item, and its effectiveness review with a date (ISO 9001 10.2 as reproduced by ISO 90003:2018; `skills/learning-cycle/SKILL.md`, rule 7). Blame no person; name roles.
 8. **The postmortem is public text:** no secret, no subtenant's real name, no name or address of a person (`principles/secret-if-it-fails-when-known.md`).
 
 ## Questions to answer before proposing
@@ -34,4 +34,4 @@ An incident is an unplanned interruption or degradation of a service, or an anom
 
 ## Where the result goes
 
-The incident record in `work/`; the postmortem in [`postmortems/`](https://github.com/cocreiamo/architecture/tree/main/postmortems); the class counted in the next wave close.
+The incident record in `work/`; the postmortem in [`postmortems/`](../../../architecture/postmortems); the class counted in the next wave close.

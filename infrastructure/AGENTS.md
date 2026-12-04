@@ -1,10 +1,10 @@
 # Infrastructure: instructions for AI agents
 
-This repository will hold the infrastructure of Cocreiamo as code, in the open: the Google Cloud, GitHub and Cloudflare resources of the company, described with OpenTofu and Terragrunt and changed only through pull requests. Today it holds the decisions, the requirements, the bootstrap, the pipeline that plans and applies, and the units it runs: the Google Cloud organization, the GitHub organization with the rules of its protected branches, the DNS zones, the routing of received mail, the redirects, the cloud projects of the tenants, the storage and the tokens of the sites, the store the builds of a product share, and the heartbeat of the drift check.
+This folder will hold the infrastructure of Cocreiamo as code, in the open: the Google Cloud, GitHub and Cloudflare resources of the company, described with OpenTofu and Terragrunt and changed only through pull requests. Today it holds the decisions, the requirements, the bootstrap, the pipeline that plans and applies, and the units it runs: the Google Cloud organization, the GitHub organization with the rules of its protected branches, the DNS zones, the routing of received mail, the redirects, the cloud projects of the tenants, the storage and the tokens of the sites, the store the builds of a product share, and the heartbeat of the drift check.
 
 ## Start here
 
-This repository is the platform's. Its agent is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md` and `agents/platform.md` (what the platform owns and how a request reaches it). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
+This folder is the platform's. Its agent is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md` and `agents/platform.md` (what the platform owns and how a request reaches it). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
 
 Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything. The records hold decisions already taken, each with the alternatives that were rejected and why: follow them rather than reopening them. the principles gives the criteria that decide between options.
 
@@ -15,7 +15,7 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything. The 
 - Verify before claiming; say what was run, what was read and what comes from memory; report failures and denials plainly.
 - Never commit, push, create a repository or change a repository or cloud setting without explicit approval.
 - Repository text is English; a requirement never names a product.
-- The repository is public: no credential, no data about a person, nothing that tells who a tenant is, and no plan detail or resource value in a file, a commit message, an issue or a pull request. An identifier of a platform that grants nothing and names nobody may appear (ADR 0008).
+- The monorepo is public: no credential, no data about a person, nothing that tells who a tenant is, and no plan detail or resource value in a file, a commit message, an issue or a pull request. An identifier of a platform that grants nothing and names nobody may appear (ADR 0008).
 - When a check blocks an action, do not work around it; report it.
 - A generated file is never edited by hand: change its source and run `mise run generate`.
 

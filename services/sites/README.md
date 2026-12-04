@@ -44,7 +44,7 @@ requirements are in `model/sites.sysml` (package `SiteStandards`); a site
 carries no model of its own. From a workflow:
 
 ```yaml
-- uses: cocreiamo/sites/check@<commit>
+- uses: cocreiamo/cocreiamo/services/sites/check@<commit>
   with:
     folder: _site
     headers: headers.json
@@ -57,7 +57,7 @@ concurrency:
   group: publish
   cancel-in-progress: false
 steps:
-  - uses: cocreiamo/sites@<commit>
+  - uses: cocreiamo/cocreiamo/services/sites@<commit>
     with:
       folder: _site
       headers: headers.json
@@ -68,14 +68,14 @@ steps:
 ```
 
 The variable and the secrets are written in the repository of the site by
-cocreiamo/infrastructure. Two publications of one site never run together:
+infrastructure/. Two publications of one site never run together:
 the `concurrency` group queues them. A file is read whole before it is
 uploaded, which suits pages and images and not videos.
 
 ## Rolling back from a workflow
 
 ```yaml
-- uses: cocreiamo/sites/rollback@<commit>
+- uses: cocreiamo/cocreiamo/services/sites/rollback@<commit>
   with:
     version: "" # empty: the version before the live one
     bucket: ${{ vars.SITE_BUCKET }}
@@ -91,7 +91,7 @@ It rewrites the pointer, uploads nothing, and prints the versions kept.
 In `wrangler.jsonc`, the bucket in `r2_buckets`. Then the Worker is deployed.
 The bucket, the token of the site, the name attached to the Worker and the
 site's entry in the one list of the sites (KV, read as `SITES`) are declared
-in cocreiamo/infrastructure (unit `sites`). The limit is the number of
+in infrastructure/ (unit `sites`). The limit is the number of
 bindings of one Worker, about five thousand.
 
 ## What every site gets

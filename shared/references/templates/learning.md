@@ -11,7 +11,7 @@ status: captured
 ---
 
 <!--
-Copy to learnings/<id>.md of cocreiamo/architecture; the id is the date and a slug, and equals the file name.
+Copy to learnings/<id>.md of architecture/; the id is the date and a slug, and equals the file name.
 observed_by: a role, never a person.
 class: the kind of mistake, shared by every learning of the same cause; the recurrences after the date of a rule are counted per class (`skills/learning-cycle/SKILL.md`, rule 7).
 proposed_home: skill, charter, template, check, gap, register (what is configured by hand), postmortem or core, then what.

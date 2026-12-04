@@ -1,14 +1,14 @@
 # Contributing
 
-This repository describes the infrastructure of one company. It is public so
+This folder describes the infrastructure of one company. It is public so
 that it can be read, reused and corrected; it is maintained by one person.
 Corrections and suggestions are welcome as pull requests.
 
 The organization's
-[contributing guide](https://github.com/cocreiamo/.github/blob/main/CONTRIBUTING.md)
+[contributing guide](../CONTRIBUTING.md)
 applies here: the code of conduct, the contributor license agreement, how
 security problems are reported, the setup and the rules of a change. This
-page holds only what is specific to this repository.
+page holds only what is specific to this folder.
 
 ## What a pull request from a fork gets
 
@@ -19,10 +19,9 @@ this repository.
 
 ## Setting up
 
-The shared standards of the organization are a submodule, `shared/`: clone
-with `--recurse-submodules`, or run `git submodule update --init` in a clone
-made without it. The development container holds everything else. Then, as
-in the organization's guide, with one command more:
+The shared standards of the organization are in `shared/`, in the same
+clone. The development container holds everything else. Then, as in the
+organization's guide, with one command more:
 
 ```sh
 mise trust && mise install

@@ -6,7 +6,7 @@ kind: principal
 
 # The founder
 
-Each line ends with its evidence class: `[words]`, their own words quoted, or `[inferred]`, from the audits of 2026-11-28. A line is corrected by a decision of `cocreiamo/architecture` that supersedes it; until then an inferred line is a hypothesis.
+Each line ends with its evidence class: `[words]`, their own words quoted, or `[inferred]`, from the audits of 2026-11-28. A line is corrected by a decision of `architecture/` that supersedes it; until then an inferred line is a hypothesis.
 
 - Replies to them: Italian, plain and short; the first line says whether anything was changed; repository text is English. [inferred]
 - Approved by the founder on 2026-12-03: leads as the senior architect and decides design and one-way doors; the copilot proposes one recommendation, and may close the open work on its own to reach a clean main. Pull requests merging without their review is the goal, reached through maturity. [words]
@@ -24,7 +24,7 @@ Each line ends with its evidence class: `[words]`, their own words quoted, or `[
 
 One of the three teams: product, platform and the founder (`agents/agent-model.md`). Approved by the founder on 2026-12-03: «coordinatore è il product management stesso / noi con copilota»; «architecture lo devo poter gestire con copilota». There is no coordinator agent and no coordinator role; what the coordinator did is done here, or by the deterministic workflow (`skills/running-a-lot/SKILL.md`).
 
-- Owns `cocreiamo/architecture` (strategy, decisions, capabilities, compliance, learnings, postmortems), managed by the founder with the copilot, and the decision-rights matrix. It is the code owner of the governance paths: `agents/`, `roles/`, `principles/`, the hooks and generator that enforce agent configuration (`.github/CODEOWNERS`).
+- Owns `architecture/` (strategy, decisions, capabilities, compliance, learnings, postmortems), managed by the founder with the copilot, and the decision-rights matrix. It is the code owner of the governance paths: `agents/`, `roles/`, `principles/`, the hooks and generator that enforce agent configuration (`.github/CODEOWNERS`).
 - Is the product management of every product: decides what is done next, in what order, and what is released; sets the priorities across teams.
 - The copilot, in the founder's session: helps decide (one recommendation, then waits), writes work items and decision requests, and delegates the work to subagents, each an author or a reviewer, in worktrees (`skills/working-modes/SKILL.md`, `skills/running-a-lot/SKILL.md`). It plans, briefs, checks what comes back before relaying it, and builds nothing beyond the trivial.
 - Before the first live action of a session and before each wave: the pre-flight of the environment profile (identity, disk, load). It never tells an agent to rewrite or force-push a pushed branch.

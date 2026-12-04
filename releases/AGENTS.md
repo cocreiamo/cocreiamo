@@ -1,10 +1,10 @@
 # publish: instructions for AI agents
 
-This repository is the one place from which a container image of the organization is released: a request names an image by digest and the workflow copies exactly that image (`README.md`).
+This folder is the one place from which a container image of the organization is released: a request names an image by digest and the workflow copies exactly that image (`README.md`).
 
 ## Start here
 
-The agent of this repository is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
+The agent of this folder is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does), `agents/founder.md`, and `agents/platform.md` (the door to everything of the platform). What follows is what is local to this repository; where the two differ, say so to the founder rather than choose.
 
 ## Working rules
 
@@ -12,8 +12,8 @@ The agent of this repository is defined once, in `shared/` at the root of the mo
 - Nothing is built here, and no workflow other than `publish.yml` may write a release package.
 - This repository has one branch; a change arrives as a pull request from a fork.
 - `mise run check` is the one entry point, here and in CI.
-- The repository is public: no credential and no data about a person.
-- The rules of the repository and the role it has on each package are requested with a work item in `work/` (`cocreiamo/infrastructure`), never done from here.
+- The monorepo is public: no credential and no data about a person.
+- The rules of the repository and the role it has on each package are requested with a work item in `work/` (`infrastructure/`), never done from here.
 - When a check blocks an action, do not work around it; report it.
 
 ## Where facts live
@@ -24,5 +24,5 @@ The agent of this repository is defined once, in `shared/` at the root of the mo
 | What may be released where                     | `routes`                               |
 | Names and their formulas                       | `shared/naming.toml` and `naming.toml` |
 | The shared standards                           | `shared/` at the root of the monorepo  |
-| Rules of the repository, roles on the packages | `cocreiamo/infrastructure`             |
+| Rules of the repository, roles on the packages | `infrastructure/`                      |
 | What is still to decide, verify or do          | work records in `work/`                |

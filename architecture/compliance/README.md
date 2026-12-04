@@ -11,7 +11,7 @@ A profile is a directory of requirements, `model/compliance/<standard>/`, one fi
 - carries its applicability, `@Applicability { applicability = ApplicabilityKind::applies; rationale = "..."; }`, with `notApplicable` and the reason for a clause that does not apply (that clause is a file too, so that nothing is silently left out);
 - has a verification, which is the founder's validation until a system requirement in a repository that derives from it has its own.
 
-`@Source` is the organization's one trace library, `shared/requirements/traceability.sysml` (package `Traceability`, from `cocreiamo/.github`). `@Applicability` and `@Example`, which that library lacks, are in [`model/structure.sysml`](../model/structure.sysml).
+`@Source` is the organization's one trace library, `shared/requirements/traceability.sysml` (package `Traceability`, from `shared/`). `@Applicability` and `@Example`, which that library lacks, are in [`model/structure.sysml`](../model/structure.sysml).
 
 ## Traceability
 

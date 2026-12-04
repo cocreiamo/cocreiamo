@@ -29,4 +29,4 @@ Moved whole from rule 10 of `skills/recording-decisions/SKILL.md`, which keeps a
 
 ## Where the result goes
 
-The record of the apply, or a decision in [`decisions/`](https://github.com/cocreiamo/architecture/tree/main/decisions).
+The record of the apply, or a decision in [`decisions/`](../../../architecture/decisions).

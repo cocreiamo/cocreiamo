@@ -8,7 +8,7 @@ Copy to the register of waves or the task; the plan lives in the repository, nev
 
 ## Decided
 
-- What was decided, and where it is recorded ([`decisions/`](https://github.com/cocreiamo/architecture/tree/main/decisions), an ADR, a task).
+- What was decided, and where it is recorded ([`decisions/`](../../../architecture/decisions), an ADR, a task).
 
 ## Next
 

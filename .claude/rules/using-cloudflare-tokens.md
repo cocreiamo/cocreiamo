@@ -24,7 +24,7 @@ How tokens owned by an account behave, which token does what on the platform and
 4. **The forms of a resource in a policy of a Cloudflare token.** One account: `{"com.cloudflare.api.account.<ACCOUNT>": "*"}`. All zones of an account: `{"com.cloudflare.api.account.<ACCOUNT>": {"com.cloudflare.api.account.zone.*": "*"}}`. One bucket: `{"com.cloudflare.edge.r2.bucket.<ACCOUNT>_default_<BUCKET>": "*"}`. Read in the vendor's documentation on 2026-11-30 (https://developers.cloudflare.com/fundamentals/api/how-to/create-via-api/); the account and bucket forms were observed working. Unverified: the all-zones form, used in a token whose zone permission then did not suffice to attach custom domains (`skills/using-cloudflare-workers/SKILL.md`, rule 3).
 5. **A permission group of Cloudflare is found by its name as the interface lists it**: "Account API Tokens Read", "Workers R2 Storage Write", "Workers R2 Storage Bucket Item Write", "Workers Scripts Read", "Workers Scripts Write", "Workers Routes Write", "Account Settings Read" were each found by name. Observed. The dashboard says "Edit" where the interface says "Write" (read in the vendor's documentation).
 6. **Reading Cloudflare tokens or permission groups needs "Account API Tokens Read"**; without it the answer is "Unauthorized to access requested resource". Observed.
-7. **The platform holds three Cloudflare tokens**: one that reads, one that applies and never creates or changes a token, and one that changes tokens and nothing else. So the token that changes resources cannot widen itself. The rule is requirement R42 of `cocreiamo/infrastructure`, with its procedure in `docs/runbooks/secrets.md` there.
+7. **The platform holds three Cloudflare tokens**: one that reads, one that applies and never creates or changes a token, and one that changes tokens and nothing else. So the token that changes resources cannot widen itself. The rule is requirement R42 of `infrastructure/`, with its procedure in `docs/runbooks/secrets.md` there.
 8. **A missing permission of the reading or the applying Cloudflare token is a name in `pipeline_permissions` of `bootstrap/cloudflare-tokens.tf`** (resource `cloudflare_account_token.pipeline`), applied by the founder with the token that changes tokens, never added in the console. Same requirement and runbook as rule 7.
 9. Unverified: **a Cloudflare token created by another token may not manage tokens.** Verified on 2026-11-01 in a previous repository, recorded earlier, and to verify again before a design rests on it.
 10. **In `cloudflare_account_token`, `policies[].resources` is a JSON-encoded string**, not a map: encode the forms of rule 4. Observed on 2026-11-30.
@@ -43,6 +43,6 @@ How tokens owned by an account behave, which token does what on the platform and
 
 ## Where the result goes
 
-The permissions of the platform's tokens in `bootstrap/cloudflare-tokens.tf` of `cocreiamo/infrastructure`; a token of a product in a unit there, asked for with an issue (`agents/platform.md`).
+The permissions of the platform's tokens in `bootstrap/cloudflare-tokens.tf` of `infrastructure/`; a token of a product in a unit there, asked for with an issue (`agents/platform.md`).
 
-`bootstrap/cloudflare-tokens.tf` and the units of `cocreiamo/infrastructure`; a request from a product is an issue there (`agents/platform.md`).
+`bootstrap/cloudflare-tokens.tf` and the units of `infrastructure/`; a request from a product is an issue there (`agents/platform.md`).

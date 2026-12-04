@@ -1,4 +1,4 @@
-/* The structure that the requirements of the shared repository refer to.
+/* The structure that the requirements of the shared folder refer to.
  *
  * Conventions (requirements/requirements-model.md)
  * - Each requirement is a file of its own in requirements/, named like it in kebab

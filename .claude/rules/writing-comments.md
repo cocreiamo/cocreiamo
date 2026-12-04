@@ -40,4 +40,4 @@ A comment says what the code or configuration beside it cannot say. Documentatio
 
 ## Where the result goes
 
-The check and its tests in `mise-tasks/comments/` and `tests/`; the review question in `skills/reviewing-standards/SKILL.md`; the line in the author and reviewer roles and the pointer in the core; a decision in [`decisions/`](https://github.com/cocreiamo/architecture/tree/main/decisions).
+The check and its tests in `mise-tasks/comments/` and `tests/`; the review question in `skills/reviewing-standards/SKILL.md`; the line in the author and reviewer roles and the pointer in the core; a decision in [`decisions/`](../../../architecture/decisions).

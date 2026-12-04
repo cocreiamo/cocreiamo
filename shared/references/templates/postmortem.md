@@ -5,7 +5,7 @@ protection: ""
 ---
 
 <!--
-Copy to postmortems/<date>-<slug>.md of cocreiamo/architecture (`skills/responding-to-an-incident/SKILL.md`, rule 7).
+Copy to postmortems/<date>-<slug>.md of architecture/ (`skills/responding-to-an-incident/SKILL.md`, rule 7).
 state: `open`, or `closed` once a protection exists. A closed postmortem names its protection (`incidentIsRecordedBeforeAnyFixAndClosedWithAProtection`).
 incident: the file stem of the incident record in `work/`, written before any fix.
 protection: what keeps the incident from recurring and is not a reminder: the stem of a work item that builds it, the path of a rule, or the name of a check. Empty while open; required when closed.

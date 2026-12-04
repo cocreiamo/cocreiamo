@@ -3,7 +3,7 @@
 One Worker that gives a job of a product's default branch credentials to
 write the organization's build cache. Anyone reads the cache; only such a
 job writes it, with credentials that last an hour. The design is decided in
-cocreiamo/infrastructure (ADR 0015); what is local is in
+infrastructure/ (ADR 0015); what is local is in
 [`docs/adr/`](docs/adr/README.md).
 
 ## What a job sends
@@ -63,7 +63,7 @@ Adding a workflow file is a pull request here.
 `wrangler.jsonc` holds the two that are public, `AUDIENCE` and `BUCKET`. The
 three of the storage (`R2_ACCOUNT_ID`, `R2_PARENT_ACCESS_KEY_ID`,
 `R2_PARENT_SECRET_ACCESS_KEY`) are secrets of this repository, written by
-cocreiamo/infrastructure and given to the Worker at each deploy. The name
+infrastructure/ and given to the Worker at each deploy. The name
 the Worker answers at is attached there too.
 
 ## Working here

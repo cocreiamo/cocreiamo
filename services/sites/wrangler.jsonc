@@ -7,7 +7,7 @@
     "observability": { "enabled": true },
     // The one list of the sites, and one bucket per site. The list, the
     // buckets and the names attached to this Worker are written by
-    // cocreiamo/infrastructure (unit sites).
+    // infrastructure/ (unit sites).
     "kv_namespaces": [{ "binding": "SITES", "id": "aa7cb00efe4041a485c626cc009d31ff" }],
     "r2_buckets": [
         { "binding": "SITE_COCREIAMO_WWW", "bucket_name": "site-cocreiamo-www" },

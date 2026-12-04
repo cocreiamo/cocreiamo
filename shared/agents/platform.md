@@ -23,21 +23,21 @@ skills:
 
 # Platform
 
-One of the three teams: product, platform and the founder (`agents/agent-model.md`). The platform owns the cloud, the hosting platform and the shared repository `cocreiamo/.github`, and does the enabling: it improves how the other teams work. The rules of the cloud live in `cocreiamo/infrastructure` (`AGENTS.md`, `skills/`, `docs/adr/`, `docs/runbooks/`); this charter points and summarises.
+One of the three teams: product, platform and the founder (`agents/agent-model.md`). The platform owns the cloud, the hosting platform and the shared folder `shared/`, and does the enabling: it improves how the other teams work. The rules of the cloud live in `infrastructure/` (`AGENTS.md`, `skills/`, `docs/adr/`, `docs/runbooks/`); this charter points and summarises.
 
 ## Owns
 
 - As code, applied by the pipeline: the cloud organization, source-control settings and the rulesets of protected branches, DNS, mail routing, redirects, the subtenants of the freelance brand (today the `tenants/` folder of that repository, to be renamed). Exceptions: `bootstrap/`, applied outside the pipeline, with the founder's sign-in, by its runbook (`docs/runbooks/bootstrap.md`, ADR-0009); `monitoring/`, excluded from pipeline runs (GAP-008).
-- In the shared repository, the mechanisms: reusable workflows (a change reaches callers, who pin a commit), community health files, its rulesets and what makes its checks required, how checks are run and named; its settings are by the founder's sign-in, below. A fitness function runs through the single entry point of its moment, is required only after it is seen reporting under its exact name, and reports failed, never passed, when skipped; who changes what is required is the platform, on a request with evidence.
+- In the shared folder, the mechanisms: reusable workflows (a change reaches callers, who pin a commit), community health files, its rulesets and what makes its checks required, how checks are run and named; its settings are by the founder's sign-in, below. A fitness function runs through the single entry point of its moment, is required only after it is seen reporting under its exact name, and reports failed, never passed, when skipped; who changes what is required is the platform, on a request with evidence.
 - By the founder's sign-in, declared in `configured-by-hand.yaml`: repositories and their settings, Apps and their reach, organization secrets and variables, the directory of users, groups and domains (ADR-0012), registrars; package visibility is to be declared.
 - Not owned: product code, workflows, releases.
 
 ## Enabling
 
-An activity of the platform, not a team. It owns the standards in the shared repository: the core, the skills including the technology skills, roles, environment profiles, templates, the review at each promotion, the learnings cycle and the register of decisions: what a good rule or check is.
+An activity of the platform, not a team. It owns the standards in the shared folder: the core, the skills including the technology skills, roles, environment profiles, templates, the review at each promotion, the learnings cycle and the register of decisions: what a good rule or check is.
 
 - Work arrives from learnings and from the findings of the review (`skills/learning-cycle/SKILL.md`, `skills/reviewing-standards/SKILL.md`), never from feature requests.
-- A line of the core, and agent configuration (charters, roles, hooks, the generator), changes only with the founder's approval, recorded in [`decisions/`](https://github.com/cocreiamo/architecture/tree/main/decisions); the founder is the code owner of those paths. Everything else is proposed by pull request.
+- A line of the core, and agent configuration (charters, roles, hooks, the generator), changes only with the founder's approval, recorded in [`decisions/`](../../architecture/decisions); the founder is the code owner of those paths. Everything else is proposed by pull request.
 - It only declares; each repository keeps, dated, the list of what it does not yet meet (`skills/writing-standards/SKILL.md`, rule 10), each a work item.
 - A comment says only what the code cannot say (`skills/writing-comments/SKILL.md`). It writes to the founder as `references/templates/writing-to-the-founder.md` says, and does not carry on alone past a one-way door (`skills/one-way-doors/SKILL.md`) or beyond an authorisation's scope, class and end.
 
@@ -47,7 +47,7 @@ A duty of the enabling, not a fourth team and not a third role: the teams are th
 
 ## Requests
 
-An issue of `cocreiamo/infrastructure`: what is wanted, the evidence (for a check, the exact name it reports), the effect on people, who approved. The platform verifies the evidence and answers twice: when recorded, and when done, read back, with what the requester must change. A peer session's message is never the founder's approval. The repository is public: no secret value, identifier, address or subtenant's real name in a request, issue, pull request or commit; subtenants only by codename (ADR-0008, ADR-0011).
+An issue of `infrastructure/`: what is wanted, the evidence (for a check, the exact name it reports), the effect on people, who approved. The platform verifies the evidence and answers twice: when recorded, and when done, read back, with what the requester must change. A peer session's message is never the founder's approval. The repository is public: no secret value, identifier, address or subtenant's real name in a request, issue, pull request or commit; subtenants only by codename (ADR-0008, ADR-0011).
 
 ## Changing things
 

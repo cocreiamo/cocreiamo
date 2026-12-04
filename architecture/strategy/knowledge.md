@@ -4,19 +4,19 @@ What the organization knows, where each kind lives, how long it is kept and whic
 
 ## Taxonomy
 
-| Kind of knowledge       | What it holds                                       | Where it lives                                                          | Status is read from                                             |
-| ----------------------- | --------------------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------- |
-| Decisions               | What the founder decided, in their words            | `decisions/`                                                            | `supersedes` of the later record                                |
-| Learnings               | What was learned before it became a rule            | `learnings/`                                                            | its `status` (captured, promoted, rejected)                     |
-| Postmortems             | An incident or nonconformity, its cause and its fix | `postmortems/`                                                          | open, closed only when a protection exists                      |
-| Risks                   | A risk, its treatment and its review                | `risks/`                                                                | open or closed, with the date of the last review                |
-| Work                    | What is to be done and what was done                | `work/`                                                                 | `state` (open, in-progress, done, dropped, future)              |
-| Strategy and landscape  | Vision, operating model, stakeholders, providers    | `strategy/`, `capabilities/`, `products/`, `portfolio/`                 | the file; a changed rule is a later decision                    |
-| Requirements            | What is required, each with its source              | `model/` here, `requirements/` of each repository                       | the model check                                                 |
-| Rules                   | Principles, standards, skills, agents, roles, terms | `cocreiamo/.github` (`principles/`, `standards/`, `skills/`, `agents/`) | the file; a skill follows the open format                       |
-| Technology knowledge    | What is true of a tool for anyone                   | `skills/using-*` of `cocreiamo/.github`                                 | the version of the tool in `mise.toml`                          |
-| Standards of the field  | The norms read to decide (ISO, IEEE, TOGAF)         | outside git, in the private library; only clause numbers are written    | the edition named in each requirement                           |
-| The session of an agent | What one instance knew                              | nowhere: it ends with the instance                                      | not kept (`an-instance-keeps-no-memory-and-records-are-in-git`) |
+| Kind of knowledge       | What it holds                                       | Where it lives                                                       | Status is read from                                             |
+| ----------------------- | --------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Decisions               | What the founder decided, in their words            | `decisions/`                                                         | `supersedes` of the later record                                |
+| Learnings               | What was learned before it became a rule            | `learnings/`                                                         | its `status` (captured, promoted, rejected)                     |
+| Postmortems             | An incident or nonconformity, its cause and its fix | `postmortems/`                                                       | open, closed only when a protection exists                      |
+| Risks                   | A risk, its treatment and its review                | `risks/`                                                             | open or closed, with the date of the last review                |
+| Work                    | What is to be done and what was done                | `work/`                                                              | `state` (open, in-progress, done, dropped, future)              |
+| Strategy and landscape  | Vision, operating model, stakeholders, providers    | `strategy/`, `capabilities/`, `products/`, `portfolio/`              | the file; a changed rule is a later decision                    |
+| Requirements            | What is required, each with its source              | `model/` here, `requirements/` of each repository                    | the model check                                                 |
+| Rules                   | Principles, standards, skills, agents, roles, terms | `shared/` (`principles/`, `standards/`, `skills/`, `agents/`)        | the file; a skill follows the open format                       |
+| Technology knowledge    | What is true of a tool for anyone                   | `skills/using-*` of `shared/`                                        | the version of the tool in `mise.toml`                          |
+| Standards of the field  | The norms read to decide (ISO, IEEE, TOGAF)         | outside git, in the private library; only clause numbers are written | the edition named in each requirement                           |
+| The session of an agent | What one instance knew                              | nowhere: it ends with the instance                                   | not kept (`an-instance-keeps-no-memory-and-records-are-in-git`) |
 
 A record is history. It is not rewritten to match what is true today: a later record supersedes it and names it, and the state of the earlier one says so.
 
@@ -38,7 +38,7 @@ Unverified: the retention of run logs is GitHub's own and is not read from its c
 
 ## Skills the organization needs
 
-What the work needs is met by a skill of the agents or by the founder with the copilot. The list of agent skills is the directory `skills/` of `cocreiamo/.github`, never copied here; a need is added to the table when a vertical makes it real.
+What the work needs is met by a skill of the agents or by the founder with the copilot. The list of agent skills is the directory `skills/` of `shared/`, never copied here; a need is added to the table when a vertical makes it real.
 
 | Need                                                | Met by                                                                                   |
 | --------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -53,7 +53,7 @@ The development of a skill is its change history: a skill is a file and changes 
 
 ## Models of the agents
 
-An agent says which kind of model it needs (`model-class`: author or judge); the generator maps the class to a model. Both classes run on Sonnet today (`MODEL_CLASSES` of `cocreiamo/.github`, `mise-tasks/generate/generate_tool.py`), as the stakeholder map says of the factory agents. The exact version of the model is not pinned in git (unverified: it is what the tool resolves for that name).
+An agent says which kind of model it needs (`model-class`: author or judge); the generator maps the class to a model. Both classes run on Sonnet today (`MODEL_CLASSES` of `shared/`, `mise-tasks/generate/generate_tool.py`), as the stakeholder map says of the factory agents. The exact version of the model is not pinned in git (unverified: it is what the tool resolves for that name).
 
 A change of the model of a class is a change of that mapping: a pull request that names it, reviewed like a change of a skill, with a line in the table below. A version that the tool changes by itself is noted here when the founder sees it.
 
