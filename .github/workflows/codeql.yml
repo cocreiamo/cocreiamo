@@ -1,16 +1,18 @@
 name: CodeQL
 
-# Reusable: code scanning of the languages the caller names.
-
 on:
-  workflow_call:
-    inputs:
-      languages:
-        description: 'JSON list of CodeQL languages, for example ["actions", "python"]'
-        type: string
-        required: true
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
 
 permissions: {}
+
+concurrency:
+  group: codeql-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   analyze:
@@ -22,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: ${{ fromJSON(inputs.languages) }}
+        language: ["actions", "python", "javascript-typescript"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

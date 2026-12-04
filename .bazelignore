@@ -1,0 +1,5 @@
+.cache
+.git
+.worktrees
+node_modules
+third_party

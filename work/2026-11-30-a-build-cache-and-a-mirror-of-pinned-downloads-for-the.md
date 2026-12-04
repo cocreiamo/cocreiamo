@@ -3,7 +3,7 @@ id: "2026-11-30-a-build-cache-and-a-mirror-of-pinned-downloads-for-the"
 scope: infrastructure
 title: "A build cache and a mirror of pinned downloads for the product"
 type: change-request
-state: open
+state: done
 owner: platform
 author: coordinator-export (sonnet) from infrastructure
 created: "2026-11-30"
@@ -32,3 +32,5 @@ Requested by the product's agent on 2026-11-30, with the founder's approval of t
 **Evidence of the need**: two failures of external archives on 2026-11-30 and the gap the product tracks for unpinned downloads. Until this exists the product uses the workflow cache of the hosting platform, written only from the default branch.
 
 **To decide (founder)**: the form. A first reading by the platform, not verified: the build tool can use a storage bucket directly as its cache, with the federated identity the workflows already can get, which would need no server and no stored credential; to be checked against the tool's documentation before it is proposed.
+
+- 2026-12-04T12:00Z done by copilot / parent-session (opus): Remote cache exists; mirror of pinned downloads now comes from Bazel fetch-by-checksum

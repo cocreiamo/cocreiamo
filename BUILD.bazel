@@ -1,0 +1,15 @@
+filegroup(
+    name = "files",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            ".cache/**",
+            ".git/**",
+            ".worktrees/**",
+            "**/node_modules/**",
+            "third_party/**",
+            "bazel-*/**",
+        ],
+    ),
+    visibility = ["//visibility:public"],
+)

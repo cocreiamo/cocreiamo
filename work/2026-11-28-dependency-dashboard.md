@@ -3,7 +3,7 @@ id: "2026-11-28-dependency-dashboard"
 scope: infrastructure
 title: "Dependency Dashboard"
 type: discussion
-state: open
+state: dropped
 owner: platform
 author: coordinator-export (sonnet) from infrastructure
 created: "2026-11-28"
@@ -269,3 +269,4 @@ The following updates have all been created. To force a retry/rebase of any, cli
 ---
 
 - [ ] <!-- manual job -->Check this box to trigger a request for Renovate to run again on this repository
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Bot export of a dashboard of a merged repository; dashboard is off

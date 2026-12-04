@@ -1,0 +1,27 @@
+---
+type: work-item
+state: open
+owner: platform
+assignee:
+author: copilot / parent-session (opus) from cocreiamo
+created: "2026-12-04"
+priority: normal
+satisfies: none
+satisfies-reason: "the requirement it serves is named in the description"
+outcome: change
+links:
+  [
+    "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
+  ]
+touches: [".github/workflows/**", "CLA.md"]
+---
+
+# Sign the contributor licence agreement with a workflow
+
+## Description
+
+`CLA.md` is at the root. A workflow asks every outside contributor of a pull request to sign it once, keeps the signatures in the repository, and is a required check. The texts point at the issue tracker of this repository.
+
+## Log
+
+- 2026-12-04T12:00Z opened by copilot / parent-session (opus)

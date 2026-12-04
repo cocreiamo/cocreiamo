@@ -12,3 +12,6 @@ _site/
 
 # Local worktrees, one per branch in progress; `mise run git:tidy` removes the merged ones.
 .worktrees/
+
+# Bazel output links.
+/bazel-*

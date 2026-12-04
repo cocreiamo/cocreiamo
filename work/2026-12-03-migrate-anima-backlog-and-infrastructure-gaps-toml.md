@@ -3,7 +3,7 @@ id: "2026-12-03-migrate-anima-backlog-and-infrastructure-gaps-toml"
 scope: architecture
 title: "Migrate anima backlog and infrastructure gaps.toml to `work/`"
 type: work-item
-state: open
+state: done
 owner: platform
 author: coordinator
 priority: normal
@@ -30,3 +30,4 @@ The migration is to the one backlog format, `work/`, for every repository. See [
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): scope updated.
+- 2026-12-04T12:00Z done by copilot / parent-session (opus): Infrastructure gaps are work records; anima part is out of scope

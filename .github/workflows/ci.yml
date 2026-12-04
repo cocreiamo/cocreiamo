@@ -17,6 +17,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   changes:
     runs-on: ubuntu-24.04
@@ -55,6 +59,16 @@ jobs:
       task: root:check
       mise-version: 2026.11.16
       timeout-minutes: 10
+
+  bazel:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: .
+      task: test
+      mise-version: 2026.11.16
+      timeout-minutes: 20
 
   anima:
     needs: changes
@@ -192,6 +206,7 @@ jobs:
       [
         changes,
         root,
+        bazel,
         www-site,
         anima,
         architecture,

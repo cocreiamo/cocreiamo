@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+# MISE description="Run the local dispatcher of the factory: it wakes one agent for each event of the observer's local state, under a memory limit and with no credential, only while the founder has turned it on"
+#
+# Usage: mise run factory:dispatch -- on | off | once | loop
+#   on     turn the dispatcher on (the mark `.cache/factory/on`); it is off by default
+#   off    turn it off: the kill switch is set and no agent is started
+#   once   read the state of the observer once, start the agents it calls for, and end
+#   loop   do that every `poll_seconds` of the policy until turned off or interrupted
+# Reads `policy/factory.toml` and the state file of the observer (`agents:observe`, which the
+# agent keeps by `AGENTS_GH_CACHE`, else `.cache/gh/state.json`). It reads nothing else and
+# never the platform; it prints event ids and pids, never an environment or a credential.
+# Agents of one event are started at most once; the ledger is `.cache/factory/handled.json`,
+# their logs `.cache/factory/logs/`.
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import dispatcher as d
+
+ROOT = Path(__file__).resolve().parents[2]
+CACHE = Path(os.environ.get("FACTORY_CACHE") or ROOT / ".cache" / "factory")
+STATE = Path(
+    os.environ.get("AGENTS_GH_CACHE") or ROOT / ".cache" / "gh"
+) / "state.json"
+
+
+def read_state():
+    """The state of the observer, or None when there is none or it cannot be read."""
+    try:
+        return json.loads(STATE.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def main(argv):
+    if len(argv) != 1 or argv[0] not in ("on", "off", "once", "loop"):
+        print("usage: mise run factory:dispatch -- on | off | once | loop")
+        return 2
+    command = argv[0]
+    if command == "on":
+        d.turn_on(CACHE)
+        print("the dispatcher is on: it starts agents until it is turned off")
+        return 0
+    if command == "off":
+        d.turn_off(CACHE)
+        print("the dispatcher is off: no agent will be started")
+        return 0
+    policy = d.load_policy(ROOT / "policy" / "factory.toml")
+    while True:
+        if d.kill_switch_set(CACHE):
+            print("the kill switch is set (`factory:dispatch -- on` turns it off)")
+            if command == "loop":
+                return 0
+        else:
+            d.tick(policy, read_state(), CACHE)
+        if command == "once":
+            return 0
+        time.sleep(policy["local"]["poll_seconds"])
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

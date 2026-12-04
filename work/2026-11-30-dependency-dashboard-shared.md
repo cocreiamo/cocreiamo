@@ -3,7 +3,7 @@ id: "2026-11-30-dependency-dashboard-shared"
 scope: shared
 title: "Dependency Dashboard"
 type: discussion
-state: open
+state: dropped
 owner: platform
 author: coordinator-export (sonnet) from .github
 created: "2026-11-30"
@@ -157,3 +157,4 @@ The following updates have all been created. To force a retry/rebase of any, cli
 
 </blockquote>
 </details>
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): same

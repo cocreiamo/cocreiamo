@@ -1,0 +1,34 @@
+# The policy of the factory. This is its first table, the one that the local dispatcher
+# reads (`mise run factory:dispatch`); the tables of the factory in CI belong to TASK-352
+# and join this file. A cost lives here; a limit that protects the product is a threshold
+# of the model (`dispatcherWakesOneRunPerEvent`, `agentIsLaunchedUnderMemoryCap`), and the
+# values below stay within it.
+
+[local]
+# Where the agents of the factory run, and with which runtime. The runtime is a port:
+# the table `[runtime.<name>]` below is its adapter, and a second runtime is a second table
+# and this name.
+where = "local"
+runtime = "claude-code"
+# Agents at once on the founder's machine, each in its own systemd user scope.
+concurrency = 6
+# The memory cap of each agent scope (`MemoryMax`). Unverified: a first value, not a
+# measurement; the peak memory of one agent is to be measured once per wave (TASK-372).
+memory_max_megabytes = 1536
+# How long after its entry in the ledger an agent counts as running whether or not its
+# scope is active yet.
+start_grace_seconds = 30
+# How often the dispatcher reads the local state of the observer, never the platform.
+poll_seconds = 15
+
+[local.roles]
+# The kind of event that wakes an agent, and the role it wakes. A kind that is not here
+# wakes none.
+checks-failed = "writer"
+agent-ready = "writer"
+
+[runtime.claude-code]
+# The command of the adapter. The prompt is written to its standard input, never to its
+# arguments, and its environment holds no credential: the login of the runtime is the
+# founder's own, kept by the runtime in the home directory.
+command = ["claude", "-p", "--output-format", "json"]

@@ -3,7 +3,7 @@ id: "2026-11-29-reusable-workflows-runner-label-and-cache-key-as-inputs"
 scope: shared
 title: "Reusable workflows: runner label and cache key as inputs"
 type: change-request
-state: open
+state: dropped
 owner: platform
 author: coordinator-export (sonnet) from .github
 created: "2026-11-29"
@@ -28,3 +28,5 @@ Asked:
 Related request from the product repository (its backlog task about running the light check inside a tools image): an input for a container image reference, passed as the job's container, with the tool-install steps skipped when it is set.
 
 Priority: low.
+
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Cross-repository request; one check.yml, one runner policy
