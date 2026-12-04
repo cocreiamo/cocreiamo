@@ -65,7 +65,7 @@ run = "uv run --locked pytest"
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [
-  "shellcheck -x mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/pipeline/merge-settings mise-tasks/pipeline/token-permissions",
+  "shellcheck -x mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/pipeline/merge-settings mise-tasks/pipeline/token-permissions mise-tasks/cells/generate-inputs mise-tasks/cells/generate-scaffold",
 ]
 
 [tasks.format]
@@ -83,6 +83,10 @@ depends = [
   "requirements:trace",
   "test",
 ]
+
+[tasks."cells:test-trial"]
+description = "Try the migration to cells on a throwaway tree: what a change selects, the action of a removed block, and whether a failed cell stops the others"
+run = "uv run --locked pytest tests/repository/test_cells_trial.py"
 
 [tasks."pipeline:classify"]
 description = "Classify the saved plans: no destroy, replace, import or one-way door lets the pipeline approve the apply (ADR-0021)"

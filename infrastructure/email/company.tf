@@ -1,21 +1,9 @@
-# The mail the company itself sends, adopted as found: a domain that is
-# allowed to send, signed, with its own return address; bounces and
-# complaints kept; and a limit on what the sending account may spend.
-
-variable "company_sending" {
-  description = "How the company sends its own mail: the zone it sends from, the account that sends, and who is told about what it spends."
-  type = object({
-    zone            = string
-    domain          = string
-    mail_from_label = string
-    account         = string
-    budget_name     = string
-    contacts        = list(string)
-  })
-}
+# What the sending account holds, whoever sends through it: the configuration
+# set, bounces and complaints kept, and a limit on what the account may spend.
+# The domain a tenant sends from is in its cell (ADR-0022).
 
 locals {
-  feedback_topic = "arn:aws:sns:eu-central-1:${var.company_sending.account}:ses-feedback"
+  feedback_topic = "arn:aws:sns:eu-central-1:${module.contract.sending_account}:ses-feedback"
 }
 
 resource "aws_sesv2_configuration_set" "default" {
@@ -33,25 +21,6 @@ resource "aws_sesv2_configuration_set" "default" {
   sending_options {
     sending_enabled = true
   }
-}
-
-# The domain mail is sent from. The platform signs every message; the
-# records that publish the keys are with the zone.
-resource "aws_sesv2_email_identity" "company" {
-  email_identity         = var.company_sending.domain
-  configuration_set_name = aws_sesv2_configuration_set.default.configuration_set_name
-
-  dkim_signing_attributes {
-    next_signing_key_length = "RSA_2048_BIT"
-  }
-}
-
-# The return address is a name of the same domain, so that a receiver sees
-# sender and return address agree.
-resource "aws_sesv2_email_identity_mail_from_attributes" "company" {
-  email_identity         = aws_sesv2_email_identity.company.email_identity
-  mail_from_domain       = "${var.company_sending.mail_from_label}.${var.company_sending.domain}"
-  behavior_on_mx_failure = "USE_DEFAULT_VALUE"
 }
 
 # Bounces and complaints are published to a topic only the sending service
@@ -79,7 +48,7 @@ resource "aws_sns_topic_policy" "feedback" {
       Principal = { Service = "ses.amazonaws.com" }
       Action    = "sns:Publish"
       Resource  = local.feedback_topic
-      Condition = { StringEquals = { "AWS:SourceAccount" = var.company_sending.account } }
+      Condition = { StringEquals = { "AWS:SourceAccount" = module.contract.sending_account } }
     }]
   })
 
@@ -107,14 +76,14 @@ resource "aws_sesv2_configuration_set_event_destination" "feedback" {
 resource "aws_budgets_budget" "monthly" {
   provider = aws.billing
 
-  name              = var.company_sending.budget_name
+  name              = var.budget_name
   budget_type       = "COST"
   limit_amount      = "2.0"
   limit_unit        = "USD"
   time_unit         = "MONTHLY"
   time_period_start = "2026-10-01_00:00"
   time_period_end   = "2087-06-15_00:00"
-  billing_view_arn  = "arn:aws:billing::${var.company_sending.account}:billingview/primary"
+  billing_view_arn  = "arn:aws:billing::${module.contract.sending_account}:billingview/primary"
   metrics           = ["UnblendedCost"]
 
   filter_expression {
@@ -138,7 +107,20 @@ resource "aws_budgets_budget" "monthly" {
       comparison_operator        = "GREATER_THAN"
       threshold                  = notification.value.threshold
       threshold_type             = "PERCENTAGE"
-      subscriber_email_addresses = var.company_sending.contacts
+      subscriber_email_addresses = var.contacts
+    }
+  }
+}
+
+# What the contract says is read back from the platform: the account the
+# role of the job holds must be the sending account the cells are told of,
+# or the plan fails.
+# tflint-ignore: terraform_unused_declarations
+data "aws_caller_identity" "contract" {
+  lifecycle {
+    postcondition {
+      condition     = self.account_id == module.contract.sending_account
+      error_message = "The sending account of the platform contract is not the account this plan runs in."
     }
   }
 }

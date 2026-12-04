@@ -50,6 +50,7 @@
 - [Require the founder's review on legal texts](2026-12-03-require-the-founders-review-on-legal-texts.md): owner platform, priority normal
 - [Require the verdict check from the reviewer identity only](2026-12-03-require-the-verdict-check-from-the-reviewer-identity-only.md): owner platform, priority normal
 - [Run the test sheriff on failed runs](2026-12-03-run-the-test-sheriff-on-failed-runs.md): owner platform, priority normal
+- [Apply the cells and delete the empty units](2026-12-04-apply-the-cells-and-delete-the-empty-units.md): owner platform, priority normal
 - [Start Bazel from one environment and release idle servers](2026-12-04-bazel-one-environment.md): owner platform, priority normal
 - [Compliance profile of OWASP DSOMM 5.1.0](2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md): owner founder, priority normal
 - [Decide on the tenant as the unit of infrastructure](2026-12-04-decide-on-the-tenant-as-the-unit-of-infrastructure.md): owner platform, priority normal

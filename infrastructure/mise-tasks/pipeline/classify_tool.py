@@ -5,7 +5,7 @@
   classify_tool.py gate --repository OWNER/NAME --sha SHA [--doors FILE]
 
 `classify` reads the plans of the units, as data (`tofu show -json`), and says whether the
-apply may go on without the maintainer: only when no plan has a destroy, a replace, an import
+apply may go on without the maintainer: only when no plan has a destroy, a replace, a forget, an import
 or a resource that is a door (doors.toml), and nothing the apply runs from was changed by the
 commit. `gate` adds the verdict of the reviewer and the switch of doors.toml, and writes
 `auto=true|false` to $GITHUB_OUTPUT.
@@ -59,15 +59,19 @@ def path_matches(path, pattern):
 
 
 def kinds_of(change):
-    """The reasons, among destroy, replace, import, move, unknown-action, why a change of
+    """The reasons, among destroy, replace, forget, import, move, unknown-action, why a change of
     a resource is not one the pipeline approves; none for a create or an update."""
     actions = change.get("change", {}).get("actions")
     if not isinstance(actions, list) or not actions:
         return ["unreadable"]
     kinds = []
+    if "forget" in actions:
+        # A removed block that destroys nothing: the state lets an object go and the
+        # platform keeps it (a cell took it over). It is never approved by the pipeline.
+        kinds.append("forget")
     if "delete" in actions:
         kinds.append("replace" if "create" in actions else "destroy")
-    elif not set(actions) <= SAFE_ACTIONS:
+    elif not set(actions) <= SAFE_ACTIONS | {"forget"}:
         kinds.append("unknown-action")
     if change.get("change", {}).get("importing") is not None:
         kinds.append("import")
