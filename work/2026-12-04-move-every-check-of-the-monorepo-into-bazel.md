@@ -34,3 +34,4 @@ Done when `ci.yml` runs only Bazel and no check reads a tool outside the sandbox
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus), with the foundation
+- 2026-12-04T18:00Z the folder fan-out of `ci.yml` became the affected targets (target-determinator, `mise run affected:test`); `components:show` names the components with an affected target for the folder checks, the site and the promotion. Node suites (`npm_test`) and OpenTofu units (`tofu_*`) are Bazel targets with `requires-network`, until aspect_rules_js and a provider mirror replace them. Still under mise only: the pytest files that call tools of the machine (mise, reuse, git, shellcheck, the pilot) in `shared/`, `architecture/` and `infrastructure/`.

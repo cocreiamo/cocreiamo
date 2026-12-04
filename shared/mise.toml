@@ -45,7 +45,7 @@ run = [
   "mise run requirements:language",
   "mise run flaky:check",
   "mise run metrics:series-check",
-  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash",
+  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show",
 ]
 
 [tasks.test]
@@ -55,10 +55,6 @@ run = "uv run --locked pytest"
 [tasks.setup]
 description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
 run = "mise run setup:install"
-
-[tasks."ci:changed"]
-description = "Print which folders of the monorepo a change touches, as name=true|false lines for $GITHUB_OUTPUT"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:changed_folders --'
 
 [tasks."comments:check"]
 description = "Check that no comment is commented-out code or a to-do without an id (skills/writing-comments/SKILL.md)"

@@ -14,6 +14,7 @@ def component(deps = []):
         ),
         visibility = ["//visibility:public"],
     )
+    native.exports_files(native.glob(["package.json"], allow_empty = True), visibility = ["//visibility:public"])
     native.filegroup(
         name = "component",
         srcs = [":files"] + [dep + ":component" for dep in deps],

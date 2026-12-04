@@ -5,15 +5,17 @@ load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
 pytest_suite(
     hermetic = [
-        "test_ci_changed.py",
         "test_citations.py",
         "test_dispatcher.py",
         "test_promote.py",
+        "test_review.py",
+        "test_secrets.py",
         "test_task_names.py",
         "test_workflow_guards.py",
         "test_workflow_moments.py",
         "test_workflows.py",
     ],
+    data = ["//:mise.toml", "//:workflows"],
 )
 
 component()
@@ -35,11 +37,6 @@ model_export(
 )
 
 # The tools the mise tasks run (`bazelisk run //shared:<tool> -- <arguments>`).
-python_tool(
-    name = "changed_folders",
-    main = "mise-tasks/ci/changed_folders.py",
-)
-
 python_tool(
     name = "comments_check",
     main = "mise-tasks/comments/comments_check.py",

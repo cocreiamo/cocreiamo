@@ -1,3 +1,9 @@
 load("//shared/bazel:component.bzl", "component")
+load("//shared/bazel:node.bzl", "node_suite")
+
+node_suite(
+    workspace = "www",
+    build = True,
+)
 
 component(deps = ["//shared"])

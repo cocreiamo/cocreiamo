@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Print components=<JSON list> of the components with a Bazel target a change affects, between its merge base with a revision and HEAD"
+#USAGE arg "<base>" help="The revision to compare with, for example origin/main"
+#
+# A change that cannot be compared (no common ancestor, as in the first push) affects every component.
+set -euo pipefail
+base="${usage_base:?}"
+components=$(bazelisk query 'attr(name, "^component$", //...)' --output package | sort)
+if merge=$(git merge-base "$base" HEAD 2> /dev/null); then
+  affected=$(target-determinator -bazel bazelisk -targets '//...' -delete-cached-worktree "$merge" | sed -n 's|^//\([^:]*\):.*|\1|p' | sort -u)
+  components=$(comm -12 <(echo "$components") <(echo "$affected"))
+fi
+echo "components=$(echo "$components" | jq -R . | jq -sc 'map(select(length > 0))')"

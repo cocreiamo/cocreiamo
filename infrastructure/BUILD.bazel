@@ -1,6 +1,33 @@
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:python_tool.bzl", "python_tool")
 load("//shared/bazel:sysml.bzl", "model_check", "model_export")
+load("//shared/bazel:pytest.bzl", "pytest_suite")
+load("//shared/bazel:tofu.bzl", "tofu_suite")
+
+pytest_suite(
+    hermetic = [
+        "test_budgets.py",
+        "test_classify.py",
+    ],
+    data = ["//:mise.toml", "//:workflows", "//shared:files"],
+    directory = "tests/repository",
+)
+
+tofu_suite(
+    units = [
+        "bootstrap",
+        "build-cache",
+        "dns",
+        "edge",
+        "email",
+        "modules/tenant",
+        "monitoring",
+        "organization",
+        "sites",
+        "source-control",
+        "status",
+    ],
+)
 
 component(deps = ["//shared"])
 

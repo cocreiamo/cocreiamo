@@ -1,6 +1,6 @@
 name: Promote
 
-# After a merge, the green ref of each touched component advances when its tests and those of
+# After a merge, the green ref of each component with an affected Bazel target advances when its tests and those of
 # the components it depends on pass (decision 2026-12-04-components-are-released-independently-from-their-own-green).
 # A red component stays where it was and stops no other. Promotion never cancels a run.
 
@@ -27,11 +27,14 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: 2026.11.16
+          cache: false
       - id: diff
         env:
           BASE: ${{ github.event.before }}
-          HEAD: ${{ github.sha }}
-        run: python3 -I -B shared/mise-tasks/ci/changed_folders.py --base "$BASE" --head "$HEAD" --components >> "$GITHUB_OUTPUT"
+        run: mise run //shared:components:show "$BASE" >> "$GITHUB_OUTPUT"
 
   promote:
     needs: changes

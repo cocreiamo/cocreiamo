@@ -17,6 +17,10 @@ name: Check
 
 on:
   workflow_call:
+    outputs:
+      components:
+        description: The components the task named, when it writes them
+        value: ${{ jobs.check.outputs.components }}
     inputs:
       folder:
         description: The folder of the monorepo to check, for example `services/status`
@@ -26,6 +30,14 @@ on:
         description: The task to run in the folder
         type: string
         default: check
+      arguments:
+        description: Arguments of the task, separated by spaces
+        type: string
+        default: ""
+      write-output:
+        description: Whether the lines the task prints, as name=value, are the outputs of this workflow
+        type: boolean
+        default: false
       mise-version:
         description: Exact version of mise to set up
         type: string
@@ -54,6 +66,8 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.timeout-minutes }}
+    outputs:
+      components: ${{ steps.task.outputs.components }}
     permissions:
       contents: read
     steps:
@@ -117,7 +131,16 @@ jobs:
         with:
           path: ${{ inputs.cache-path }}
           key: cache-${{ inputs.cache-key-variable }}-${{ steps.key.outputs.value }}
-      - run: mise run "$TASK"
+      - id: task
+        run: |
+          read -ra arguments <<< "$ARGUMENTS"
+          if [ "$WRITE_OUTPUT" = true ]; then
+            mise run "$TASK" "${arguments[@]}" | tee -a "$GITHUB_OUTPUT"
+          else
+            mise run "$TASK" "${arguments[@]}"
+          fi
         working-directory: ${{ inputs.folder }}
         env:
+          WRITE_OUTPUT: ${{ inputs.write-output }}
           TASK: ${{ inputs.task }}
+          ARGUMENTS: ${{ inputs.arguments }}

@@ -13,3 +13,26 @@ filegroup(
     ),
     visibility = ["//visibility:public"],
 )
+
+# What `npm ci` reads: the lock and the manifest of every workspace.
+filegroup(
+    name = "npm_lock",
+    srcs = [
+        "package.json",
+        "package-lock.json",
+        "//services/build-cache:package.json",
+        "//services/sites:package.json",
+        "//services/status:package.json",
+        "//www:package.json",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# What the checks of the workflows and of the tasks read from the root.
+filegroup(
+    name = "workflows",
+    srcs = glob([".github/workflows/**"]),
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["mise.toml"])
