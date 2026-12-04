@@ -17,4 +17,4 @@ seal edge-audit
 # The durable copy, still encrypted: one object a day that cannot be replaced (the identity may only
 # add), in the bucket of bootstrap/audit-log.tf that keeps it 400 days in Europe.
 gcloud storage cp --no-clobber "$out/artifact/edge-audit.log.enc.json" \
-    "gs://cocreiamo-infrastructure-audit-archive/edge/$(date -u +%F).log.enc.json"
+    "gs://cocreiamo-audit-archive/edge/$(date -u +%F).log.enc.json"

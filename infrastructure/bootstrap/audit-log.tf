@@ -68,7 +68,7 @@ resource "google_logging_project_sink" "audit" {
 # trivy:ignore:GCP-0077
 resource "google_storage_bucket" "audit_archive" {
   project  = google_project.this.project_id
-  name     = "cocreiamo-infrastructure-audit-archive"
+  name     = "cocreiamo-audit-archive"
   location = upper(var.audit_log_location)
 
   uniform_bucket_level_access = true
