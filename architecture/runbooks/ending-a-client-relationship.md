@@ -19,7 +19,7 @@ The relationship ends (the engagement is accepted and closed, or the client leav
 
 The data of the client that the organization still holds (the archive, the copies in its backups, the credentials it used) is kept only for the retention period declared to the client.
 
-Proposal, to be confirmed by the founder: 90 days after the end of the engagement, long enough to answer a question about the delivery, and no longer. The period is written in the engagement record at its start. Until the founder confirms it, no default applies and each engagement states its own.
+The default is 90 days after the end of the engagement, unless the client agreed a different period ([decision](../decisions/2026-12-04-a-clients-data-is-kept-90-days-after-the-engagement-unless-agreed-otherwise.md)): long enough to answer a question about the delivery, and no longer. The period is written in the engagement record at its start.
 
 ## 3. Erasure
 
