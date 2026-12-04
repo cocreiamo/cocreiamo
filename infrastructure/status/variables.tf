@@ -31,9 +31,15 @@ variable "worker_name" {
 }
 
 variable "worker_repository" {
-  description = "The repository of the Worker that checks the sites and serves their pages."
+  description = "The repository of the Worker (the monorepo, which holds the Worker in services/status) that checks the sites and serves their pages."
   type        = string
-  default     = "status"
+  default     = "cocreiamo"
+}
+
+variable "worker_environment" {
+  description = "The Environment of that repository the deploy of the Worker enters, which only the default branch enters and which holds the credentials of the deploy."
+  type        = string
+  default     = "deploy-status"
 }
 
 variable "token_that_changes_tokens" {

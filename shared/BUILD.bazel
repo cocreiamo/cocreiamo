@@ -1,0 +1,15 @@
+load("//shared/bazel:component.bzl", "component")
+load("//shared/bazel:pytest.bzl", "pytest_suite")
+
+pytest_suite(
+    hermetic = [
+        "test_ci_changed.py",
+        "test_citations.py",
+        "test_task_names.py",
+        "test_workflow_guards.py",
+        "test_workflow_moments.py",
+        "test_workflows.py",
+    ],
+)
+
+component()

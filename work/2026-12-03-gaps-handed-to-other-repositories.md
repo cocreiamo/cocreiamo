@@ -3,7 +3,7 @@ id: "2026-12-03-gaps-handed-to-other-repositories"
 scope: architecture
 title: "ISO 12207 gaps owned by other repositories (requests)"
 type: work-item
-state: open
+state: dropped
 owner: founder
 author: author / architecture-profile-12207 (sonnet)
 priority: normal
@@ -32,3 +32,4 @@ Done when each request has a work item in its repository and this one links them
 ## Log
 
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Requests to `.github`/other repositories; no other repository (items live on as give-every-repository-a-place-for-design and record-integration-anomalies)

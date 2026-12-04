@@ -11,21 +11,12 @@ import re
 import subprocess
 from pathlib import Path
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT.parent / ".github" / "workflows"
 TASKS = ROOT / "mise-tasks" / "pipeline"
 MARKER = "marker-7f3a9c-never-public"
-
-# The workflows of the infrastructure pipeline are moved to the root `.github/workflows/` and
-# disabled in the import of the monorepo (no trigger, no job of the old shape); these checks read
-# their triggers and jobs, so they return with the workflows, in the round named here.
-SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
-    "the pipeline workflows are disabled in the import; see "
-    "work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
-)
 
 
 def workflow(name):
@@ -263,7 +254,6 @@ def without_command(job, fragment):
     job["steps"] = [s for s in job["steps"] if fragment not in s.get("run", "")]
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_every_change_planned():
     assert not planned_faults(workflow("plan.yml"), workflow_texts())
 
@@ -477,12 +467,10 @@ def drift_faults(drift):
     return faults
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported():
     assert not drift_faults(workflow("drift.yml"))
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported_detects_violation():
     drift = workflow("drift.yml")
 
@@ -832,3 +820,174 @@ def test_drift_reported_in_one_pull_request_detects_violation():
     assert drift_calls_faults(created[1:], already_open=False)
     assert drift_calls_faults([*created, "gh issue create"], already_open=False)
     assert drift_calls_faults(created[:1], already_open=False)
+
+
+# The merge settings of a repository that the same apply is about to create: the
+# platform answers with an error and no data for it, and the command fails.
+
+SETTINGS = {
+    "allow_squash_merge": True,
+    "delete_branch_on_merge": True,
+}
+
+GRAPHQL_FIELDS = {
+    "allow_squash_merge": "squashMergeAllowed",
+    "delete_branch_on_merge": "deleteBranchOnMerge",
+}
+
+MERGE_STAND_IN = """#!/usr/bin/env bash
+echo "gh $*" >> "$CALLS"
+case "$*" in
+    "api graphql"*)
+        cat "$ANSWER"
+        echo "gh: Could not resolve to a Repository with the name 'cocreiamo/b'." >&2
+        exit 1 ;;
+    *"-X PATCH"*) cat >/dev/null ;;
+esac
+"""
+
+
+def run_merge_settings(tmp_path, *arguments):
+    """Run the task over two repositories: "a" exists with settings that differ,
+    "b" does not exist yet."""
+    bin_directory = tmp_path / "bin"
+    bin_directory.mkdir(parents=True)
+    gh = bin_directory / "gh"
+    gh.write_text(MERGE_STAND_IN)
+    gh.chmod(0o755)
+    tree = tmp_path / "tree"
+    tree.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=tree, check=True)
+    (tree / "repositories.json").write_text(json.dumps({"a": SETTINGS, "b": SETTINGS}))
+    (tmp_path / "answer").write_text(
+        json.dumps(
+            {
+                "data": {
+                    "r0": {GRAPHQL_FIELDS[k]: False for k in SETTINGS},
+                    "r1": None,
+                },
+                "errors": [{"type": "NOT_FOUND", "path": ["r1"]}],
+            }
+        )
+    )
+    calls = tmp_path / "calls"
+    calls.write_text("")
+    done = subprocess.run(
+        [str(TASKS / "merge-settings"), *arguments],
+        check=False,
+        cwd=tree,
+        env={
+            "PATH": f"{bin_directory}:/usr/bin:/bin",
+            "CALLS": str(calls),
+            "ANSWER": str(tmp_path / "answer"),
+        },
+        capture_output=True,
+        text=True,
+    )
+    return done, calls.read_text().splitlines()
+
+
+def test_merge_settings_of_a_repository_not_created_yet(tmp_path):
+    # Before the units: "b" is to be set after creation, "a" is set.
+    done, calls = run_merge_settings(tmp_path / "before", "--apply")
+    assert done.returncode == 0, done.stderr
+    assert "b: not created yet" in done.stdout
+    assert "a: set " in done.stdout
+    assert any("-X PATCH repos/cocreiamo/a" in c for c in calls)
+    assert not any("repos/cocreiamo/b" in c for c in calls)
+
+    # The plan only compares: the missing repository is not an error.
+    done, _ = run_merge_settings(tmp_path / "plan")
+    assert "b: not created yet" in done.stdout
+    assert "a: " in done.stdout and "differ" in done.stdout
+    assert "no such repository" not in done.stdout
+
+    # After the units: a repository that is still missing is a failure.
+    done, calls = run_merge_settings(tmp_path / "after", "--apply", "--exists")
+    assert done.returncode == 1
+    assert "b: no such repository" in done.stderr
+
+
+def test_merge_settings_of_a_repository_not_created_yet_detects_violation(tmp_path):
+    # An answer without data at all is a failure, never "nothing to do".
+    run_merge_settings(tmp_path)
+    (tmp_path / "answer").write_text('{"errors": []}')
+    again = subprocess.run(
+        [str(TASKS / "merge-settings")],
+        check=False,
+        cwd=tmp_path / "tree",
+        env={
+            "PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin",
+            "CALLS": str(tmp_path / "calls"),
+            "ANSWER": str(tmp_path / "answer"),
+        },
+        capture_output=True,
+        text=True,
+    )
+    assert again.returncode == 1
+    assert "could not be read" in again.stderr
+
+
+# What a failed run says: the summary, the address and the place of each error, and never its detail.
+
+
+def load_diagnostics():
+    from importlib.machinery import SourceFileLoader
+    from importlib.util import module_from_spec, spec_from_loader
+
+    loader = SourceFileLoader("diagnostics", str(TASKS / "show-diagnostics"))
+    module = module_from_spec(spec_from_loader("diagnostics", loader))
+    loader.exec_module(module)
+    return module
+
+
+FAILED_LOG = f"""[source-control] Initializing the backend...
+[source-control] ╷
+[source-control] │ Error: PUT https://api.example.invalid/environments: 403 Resource not accessible
+[source-control] │
+[source-control] │   with github_repository_environment.updates,
+[source-control] │   on environments.tf line 38, in resource "github_repository_environment" "updates":
+[source-control] │   38: resource "github_repository_environment" "updates" {{
+[source-control] │
+[source-control] │ the detail holds {MARKER} and ::add-mask::x
+[source-control] ╵
+"""
+
+
+def test_a_failed_unit_says_why_without_the_detail():
+    module = load_diagnostics()
+    found = module.diagnostics(FAILED_LOG.splitlines())
+    assert [(unit, kind) for unit, kind, _ in found] == [
+        ("source-control", "error"),
+        ("source-control", "at"),
+        ("source-control", "in"),
+    ]
+    text = "\n".join(
+        module.render(found, [], lambda _text, _values: [], ["source-control"])
+    )
+    assert "failed: source-control" in text
+    assert "403 Resource not accessible" in text
+    assert "github_repository_environment.updates" in text
+    assert "environments.tf line 38" in text
+    assert MARKER not in text
+    assert "::" not in text
+
+
+def test_a_failed_unit_says_why_without_the_detail_detects_violation():
+    module = load_diagnostics()
+    found = module.diagnostics(FAILED_LOG.splitlines())
+    # A summary that holds a private value is not printed, and its place is said.
+    text = "\n".join(
+        module.render(
+            found,
+            [("x/inputs.enc.yaml: k", "403")],
+            module.load_leak_check().findings,
+            [],
+        )
+    )
+    assert "403 Resource" not in text
+    assert "x/inputs.enc.yaml: k" in text
+    # A failure with no diagnostic at all is said, not hidden.
+    assert "no error diagnostic" in "\n".join(
+        module.render([], [], lambda _t, _v: [], ["dns"])
+    )

@@ -3,7 +3,7 @@ id: "2026-11-30-dependency-dashboard-www"
 scope: www
 title: "Dependency Dashboard"
 type: discussion
-state: open
+state: dropped
 owner: platform
 author: coordinator-export (sonnet) from cocreiamo-www
 created: "2026-11-30"
@@ -95,3 +95,4 @@ The following updates have all been created. To force a retry/rebase of any, cli
 
 </blockquote>
 </details>
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): same

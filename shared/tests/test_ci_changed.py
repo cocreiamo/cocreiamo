@@ -47,3 +47,12 @@ def test_third_party_changes_touch_no_folder():
 
 def test_third_party_changes_touch_no_folder_detects_violation():
     assert cf.touched(["third_party/postgres/METADATA.toml", "www/index.html"])["www"]
+
+
+def test_components_lists_the_touched_folders(capsys):
+    import io
+    import sys
+
+    sys.stdin = io.StringIO("services/status/src/index.ts\n")
+    assert cf.main(["--paths-from-stdin", "--components"]) == 0
+    assert capsys.readouterr().out.strip() == 'components=["services/status"]'

@@ -26,8 +26,8 @@ module "federation" {
   pool_description  = "Jobs of the infrastructure repository"
   provider_id       = "github"
 
-  # Only a token of this repository, under this owner, is accepted at all.
-  attribute_condition = "assertion.repository_id == '${local.github_repository_id}' && assertion.repository_owner_id == '${local.github_owner_id}'"
+  # Only a token of these repositories, under this owner, is accepted at all.
+  attribute_condition = "assertion.repository_id in [${join(", ", [for id in local.github_repository_ids : "'${id}'"])}] && assertion.repository_owner_id == '${local.github_owner_id}'"
 
   attribute_mapping = {
     "google.subject"       = "assertion.sub"

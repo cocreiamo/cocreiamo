@@ -7,6 +7,9 @@ variables {
   owner_username = "someone"
   billing_email  = "billing@example.org"
   contact_email  = "contact@example.org"
+
+  # A simulated provider cannot import.
+  adopted_repositories = []
 }
 
 # Part of R21: a job gets no more than it asks for.
@@ -73,7 +76,7 @@ run "test_R20_main_branch_protected" {
 
   assert {
     condition = alltrue([
-      for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "rogita-main"] : alltrue([
+      for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "cocreiamo-private-main"] : alltrue([
         github_repository_ruleset.this[name].enforcement == "active",
         github_repository_ruleset.this[name].conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
         github_repository_ruleset.this[name].rules[0].required_signatures,
@@ -85,7 +88,7 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "rogita-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
+    condition     = alltrue([for name in ["infrastructure-main", "anima-main", "publish-main", "sites-main", "build-cache-main", "cocreiamo-www-main", "iambilotta-www-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
     error_message = "Nobody bypasses the rules of a main branch."
   }
   assert {
@@ -211,13 +214,13 @@ run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
 
   assert {
     condition = alltrue([
-      for name in ["infrastructure-main", "anima-main", "sites-main", "build-cache-main", "status-main", "architecture-main", "dotgithub-main"] :
+      for name in ["infrastructure-main", "anima-main", "sites-main", "build-cache-main", "status-main"] :
       length(github_repository_ruleset.this[name].rules[0].merge_queue) == 1
     ])
     error_message = "The main rule of a public repository whose checks report in the queue must use the merge queue."
   }
   assert {
-    condition     = length(github_repository_ruleset.this["rogita-main"].rules[0].merge_queue) == 0
+    condition     = length(github_repository_ruleset.this["cocreiamo-private-main"].rules[0].merge_queue) == 0
     error_message = "A private repository on the Team plan has no merge queue."
   }
 }
@@ -276,6 +279,18 @@ run "the_monorepo_main_rule_waits_for_its_history" {
       github_repository_ruleset.this["cocreiamo-main"].enforcement == (contains(local.history_pending_repositories, "cocreiamo") ? "disabled" : "active"),
     ])
     error_message = "The monorepo's main rule must be the standard one, enforced once its history is in."
+  }
+  assert {
+    condition = alltrue([
+      github_repository_ruleset.this["cocreiamo-private-main"].repository == "cocreiamo-private",
+      github_repository_ruleset.this["cocreiamo-private-main"].enforcement == "active",
+      github_repository.created["cocreiamo-private"].visibility == "private",
+      github_repository.created["cocreiamo-private"].has_issues == false,
+      github_repository.created["cocreiamo-private"].has_wiki == false,
+      github_repository_ruleset.work_branches["cocreiamo-private"].enforcement == "active",
+      github_team_repository.founder["cocreiamo-private"].permission == "push",
+    ])
+    error_message = "The private monorepo must be private, enforced at once, with the work-branch rule and the founder team on it."
   }
   assert {
     condition     = github_repository_ruleset.work_branches["cocreiamo"].enforcement == "active" && github_team_repository.founder["cocreiamo"].permission == "push"

@@ -1,0 +1,57 @@
+name: Promote
+
+# After a merge, the green ref of each touched component advances when its tests and those of
+# the components it depends on pass (decision 2026-12-04-components-are-released-independently-from-their-own-green).
+# A red component stays where it was and stops no other. Promotion never cancels a run.
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: promote-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      components: ${{ steps.diff.outputs.components }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: diff
+        env:
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: python3 -I -B shared/mise-tasks/ci/changed_folders.py --base "$BASE" --head "$HEAD" --components >> "$GITHUB_OUTPUT"
+
+  promote:
+    needs: changes
+    if: needs.changes.outputs.components != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        component: ${{ fromJSON(needs.changes.outputs.components) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: 2026.11.16
+      - env:
+          COMPONENT: ${{ matrix.component }}
+          GH_TOKEN: ${{ github.token }}
+        run: mise run components:promote "$COMPONENT"

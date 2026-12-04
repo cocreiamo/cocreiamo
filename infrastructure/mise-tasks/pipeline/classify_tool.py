@@ -26,6 +26,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DOORS = ROOT / "doors.toml"
+# The folder of the monorepo this tool belongs to: git names the files of a commit from the
+# root of the repository.
+REPOSITORY_FOLDER = ROOT.name
 
 SAFE_ACTIONS = {"no-op", "create", "update", "read"}
 
@@ -115,15 +118,25 @@ def plan_findings(unit, plan, doors):
 
 def control_findings(changed, doors):
     """[(unit, address, reason)] for the files the commit changed that the apply runs from;
-    `changed` is None when what the commit touches could not be read."""
+    `changed` is None when what the commit touches could not be read. The files are named
+    from the root of the repository, which this folder is a part of: the paths of
+    [control] are read from this folder (a file outside it never matches them), the paths
+    of [control_root] from the root."""
     if changed is None:
         return [("-", "-", "the files of the commit could not be read")]
     patterns = doors["control"]["paths"]
-    return [
-        ("-", path, "control file")
-        for path in sorted(changed)
-        if any(path_matches(path, pattern) for pattern in patterns)
-    ]
+    root_patterns = doors["control"].get("root_paths", [])
+    folder = REPOSITORY_FOLDER + "/"
+
+    def controlled(path):
+        if any(path_matches(path, pattern) for pattern in root_patterns):
+            return True
+        # A path outside this folder is read as it is: it fails closed on a name that
+        # looks like one of the folder's, and a file of another folder never matches.
+        inside = path.removeprefix(folder) if path.startswith(folder) else path
+        return any(path_matches(inside, pattern) for pattern in patterns)
+
+    return [("-", path, "control file") for path in sorted(changed) if controlled(path)]
 
 
 def classify(plans, units, doors, changed, apps_differ=False, merge_differ=False):

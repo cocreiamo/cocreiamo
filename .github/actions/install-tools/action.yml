@@ -1,0 +1,71 @@
+name: Install the tools of a folder
+description: Sets up the task runner and installs the tools the lock file of a folder pins, with retries
+
+# The install of check.yml, for the jobs of the infrastructure pipeline: sets up the tool runner at the given
+# version and installs the tools the lock file of the folder pins. The install is locked, so it fails for a tool
+# the lock file does not pin. A download sometimes arrives wrong: the install then fails on the checksum of the
+# lock file, the task runner never fetches it again and the setup action has no input to try again. So the
+# install makes up to three attempts, each after the first only when the one before failed and after a pause of
+# 15 seconds. The downloaded archives (never an installed tool) are kept under a key of the system, the task
+# runner and the lock file: a locked install hands back a kept archive only once it hashes to the checksum of
+# the lock file of the run that reads it, so a corrupt or foreign entry is refused and downloaded again. Only a
+# push to the default branch, or a start by hand from it, saves them. The repository is checked out before.
+
+inputs:
+  folder:
+    description: The folder of the monorepo whose `mise.lock` pins the tools, for example `infrastructure`
+    required: true
+  mise-version:
+    description: Exact version of mise to set up
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - id: restore
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/mise/downloads-cas
+        key: tool-downloads-${{ runner.os }}-${{ runner.arch }}-${{ inputs.mise-version }}-${{ hashFiles(format('{0}/mise.lock', inputs.folder)) }}
+    - id: first
+      continue-on-error: true
+      uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      env:
+        MISE_LOCKED: "1"
+      with:
+        version: ${{ inputs.mise-version }}
+        working_directory: ${{ inputs.folder }}
+        cache: false
+    - id: pause-second
+      if: steps.first.outcome == 'failure'
+      shell: bash
+      run: sleep 15
+    - id: second
+      if: steps.first.outcome == 'failure'
+      continue-on-error: true
+      uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      env:
+        MISE_LOCKED: "1"
+      with:
+        version: ${{ inputs.mise-version }}
+        working_directory: ${{ inputs.folder }}
+        cache: false
+    - id: pause-third
+      if: steps.second.outcome == 'failure'
+      shell: bash
+      run: sleep 15
+    - id: third
+      if: steps.second.outcome == 'failure'
+      uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      env:
+        MISE_LOCKED: "1"
+      with:
+        version: ${{ inputs.mise-version }}
+        working_directory: ${{ inputs.folder }}
+        cache: false
+    - id: save
+      if: success() && steps.restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/mise/downloads-cas
+        key: ${{ steps.restore.outputs.cache-primary-key }}
