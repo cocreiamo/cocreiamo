@@ -7,7 +7,6 @@ package EveryResourceTypeOfTheCodeIsClassifiedOnce {
              * every resource type that the code declares, each once. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A type in no list would be unknown to the classifier, and a type in two would be ambiguous."; }
         subject repo : Repository;
     }
 

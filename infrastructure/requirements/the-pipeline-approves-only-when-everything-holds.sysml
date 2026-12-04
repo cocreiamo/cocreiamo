@@ -7,7 +7,6 @@ package ThePipelineApprovesOnlyWhenEverythingHolds {
              * on, the verdict holds and no reason to refuse remains. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "The gate must fail closed when any of its inputs is missing or failing."; }
         subject repo : Repository;
     }
 

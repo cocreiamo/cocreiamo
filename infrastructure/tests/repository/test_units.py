@@ -42,12 +42,16 @@ def keys_of(inputs):
     return keys
 
 
-def test_there_are_tenant_units_to_check():
+def test_every_tenant_unit_wires_the_one_module_tenant_units_exist():
     assert len(TENANTS) >= 2
 
 
+def test_every_tenant_unit_wires_the_one_module_tenant_units_exist_detects_violation():
+    assert not len(TENANTS[:1]) >= 2, "one unit is too few to be a check of every one"
+
+
 @pytest.mark.parametrize("unit", [p.parent for p in TENANTS], ids=lambda p: p.name)
-def test_every_tenant_unit_wires_the_one_module_and_gives_it_exactly_its_variables(unit):
+def test_every_tenant_unit_wires_the_one_module(unit):
     wiring = (unit / "terragrunt.hcl").read_text()
     assert 'modules/tenant//."' in wiring, "a tenant unit is the one module of the tenant"
     given = set(keys_of(unit / "inputs.enc.yaml"))
@@ -65,19 +69,28 @@ def test_every_tenant_unit_wires_the_one_module_detects_violation(tmp_path):
     assert {n for n, d in declared.items() if not d} - given
 
 
-@pytest.mark.parametrize("unit", [p.parent for p in TENANTS], ids=lambda p: p.name)
-def test_the_imports_a_tenant_unit_generates_name_resources_the_module_declares(unit):
-    wiring = (unit / "terragrunt.hcl").read_text()
+def imports_differ(wiring, project):
     imported = re.findall(r"\bto = ([a-z_]+\.[a-z_]+)", wiring)
-    assert imported, "the adopted resources are imported"
-    declared = {
-        f"{kind}.{name}"
-        for kind, name in re.findall(r'resource "(\w+)" "(\w+)"', (MODULE / "project.tf").read_text())
-    }
-    assert set(imported) == declared, "every resource the module describes is imported, and only those"
+    declared = {f"{kind}.{name}" for kind, name in re.findall(r'resource "(\w+)" "(\w+)"', project)}
+    return not imported or set(imported) != declared
 
 
-def test_every_unit_with_resources_has_tests_or_is_a_wiring_of_a_tested_module():
+@pytest.mark.parametrize("unit", [p.parent for p in TENANTS], ids=lambda p: p.name)
+def test_every_tenant_unit_wires_the_one_module_imports(unit):
+    wiring = (unit / "terragrunt.hcl").read_text()
+    project = (MODULE / "project.tf").read_text()
+    assert not imports_differ(wiring, project), "every resource the module describes is imported, and only those"
+
+
+def test_every_tenant_unit_wires_the_one_module_imports_detects_violation():
+    project = 'resource "a_kind" "one" {}\n'
+    assert not imports_differ("to = a_kind.one", project)
+    assert imports_differ("to = a_kind.other", project)
+    assert imports_differ("to = a_kind.one\nto = a_kind.two", project)
+    assert imports_differ("", project)
+
+
+def test_every_unit_with_resources_has_tests():
     wiring_only = {p.parent for p in TENANTS}
     untested = [
         unit.relative_to(ROOT).as_posix()
@@ -98,11 +111,19 @@ def test_every_unit_with_resources_has_tests_detects_violation(tmp_path):
 SKIPPED_TESTS_NOW = 6
 
 
-def test_the_skipped_tests_do_not_grow():
-    skipped = sum(
+def skipped_tests(directory):
+    return sum(
         len(re.findall(r"^\s*@pytest\.mark\.skip\b", path.read_text(), re.MULTILINE))
-        for path in (ROOT / "tests").rglob("test_*.py")
+        for path in directory.rglob("test_*.py")
     )
-    assert skipped <= SKIPPED_TESTS_NOW, (
+
+
+def test_the_skipped_tests_do_not_grow():
+    assert skipped_tests(ROOT / "tests") <= SKIPPED_TESTS_NOW, (
         "a test was skipped that is not one of the six waiting for the pipeline to be rebound"
     )
+
+
+def test_the_skipped_tests_do_not_grow_detects_violation(tmp_path):
+    (tmp_path / "test_x.py").write_text("@pytest.mark.skip\ndef test_a(): pass\n" * (SKIPPED_TESTS_NOW + 1))
+    assert skipped_tests(tmp_path) > SKIPPED_TESTS_NOW

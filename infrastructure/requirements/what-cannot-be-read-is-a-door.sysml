@@ -6,7 +6,6 @@ package WhatCannotBeReadIsADoor {
         doc /* A plan that cannot be read shall need the maintainer. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A plan that nobody could read cannot be called safe."; }
         subject repo : Repository;
     }
 

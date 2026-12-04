@@ -7,7 +7,6 @@ package TheFilesTheApplyRunsFromMakeADoorOfTheCommit {
              * list or the approval switch shall need the maintainer. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "The pipeline must not approve a change to its own rules."; }
         subject repo : Repository;
     }
 

@@ -7,7 +7,6 @@ package DriftReportedInOnePullRequest {
              * no second. */
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "One open report per drift keeps the maintainer from reading the same difference twice."; }
         subject repo : Repository;
     }
 
