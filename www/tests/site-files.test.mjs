@@ -32,7 +32,10 @@ export function daysToExpiry(securityTxt, now) {
 test("security.txt does not expire within sixty days (RFC 9116 asks for a renewal before it lapses)", () => {
     const body = text(join(site, ".well-known", "security.txt"));
     const days = daysToExpiry(body, Date.now());
-    assert.ok(days > 60, `security.txt expires in ${Math.floor(days)} days: renew the Expires line of src/security.njk`);
+    assert.ok(
+        days > 60,
+        `security.txt expires in ${Math.floor(days)} days: renew the Expires line of src/security.njk`,
+    );
 });
 
 test("security.txt does not expire within sixty days detects a lapsed or missing date", () => {
@@ -46,7 +49,10 @@ test("security.txt does not expire within sixty days detects a lapsed or missing
 test("security.txt names a contact and its own canonical address", () => {
     const body = text(join(site, ".well-known", "security.txt"));
     assert.match(body, /^Contact: mailto:\S+@\S+$/m);
-    assert.match(body, /^Canonical: https:\/\/\S+\/\.well-known\/security\.txt$/m);
+    assert.match(
+        body,
+        /^Canonical: https:\/\/\S+\/\.well-known\/security\.txt$/m,
+    );
 });
 
 // ---- robots, sitemap, 404 -----------------------------------------------------------------------
@@ -54,23 +60,34 @@ test("security.txt names a contact and its own canonical address", () => {
 const origin = () => JSON.parse(text("src/_data/site.json")).url;
 
 test("robots.txt names the sitemap of the site", () => {
-    assert.match(text(join(site, "robots.txt")), new RegExp(`^Sitemap: ${origin()}/sitemap\\.xml$`, "m"));
+    assert.match(
+        text(join(site, "robots.txt")),
+        new RegExp(`^Sitemap: ${origin()}/sitemap\\.xml$`, "m"),
+    );
 });
 
 /** Faults of a sitemap: a page listed twice, a page missing, an address that is no page. */
 export function sitemapFaults(listed, pages) {
     const faults = [];
-    if (new Set(listed).size !== listed.length) faults.push("a page is listed twice");
-    for (const page of pages) if (!listed.includes(page)) faults.push(`${page} is not listed`);
-    for (const address of listed) if (!pages.includes(address)) faults.push(`${address} is no page`);
+    if (new Set(listed).size !== listed.length)
+        faults.push("a page is listed twice");
+    for (const page of pages)
+        if (!listed.includes(page)) faults.push(`${page} is not listed`);
+    for (const address of listed)
+        if (!pages.includes(address)) faults.push(`${address} is no page`);
     return faults;
 }
 
 test("the sitemap lists every page once and nothing that is not a page", () => {
-    const listed = [...text(join(site, "sitemap.xml")).matchAll(/<loc>(.+?)<\/loc>/g)].map((match) => match[1]);
+    const listed = [
+        ...text(join(site, "sitemap.xml")).matchAll(/<loc>(.+?)<\/loc>/g),
+    ].map((match) => match[1]);
     const urls = htmlPages()
         .filter((path) => basename(path) !== "404.html")
-        .map((path) => `${origin()}/${relative(site, path).replace(/index\.html$/, "")}`);
+        .map(
+            (path) =>
+                `${origin()}/${relative(site, path).replace(/index\.html$/, "")}`,
+        );
     assert.ok(urls.length > 1);
     assert.deepEqual(sitemapFaults(listed, urls), []);
 });
@@ -78,7 +95,9 @@ test("the sitemap lists every page once and nothing that is not a page", () => {
 test("the sitemap check detects a page left out, a page twice and an address that is no page", () => {
     assert.deepEqual(sitemapFaults(["a", "b"], ["a", "b"]), []);
     assert.deepEqual(sitemapFaults(["a"], ["a", "b"]), ["b is not listed"]);
-    assert.deepEqual(sitemapFaults(["a", "a"], ["a"]), ["a page is listed twice"]);
+    assert.deepEqual(sitemapFaults(["a", "a"], ["a"]), [
+        "a page is listed twice",
+    ]);
     assert.deepEqual(sitemapFaults(["a", "z"], ["a"]), ["z is no page"]);
 });
 
@@ -92,14 +111,24 @@ test("the page the Worker serves for a missing path exists and says so", () => {
 /** The pages of the source with the address each is built to and the `alt` it declares. */
 function sources() {
     const pages = [];
-    for (const path of files("src").filter((file) => /\.(md|njk)$/.test(file) && !file.startsWith("src/_"))) {
+    for (const path of files("src").filter(
+        (file) => /\.(md|njk)$/.test(file) && !file.startsWith("src/_"),
+    )) {
         const head = /^---\n([\s\S]*?)\n---/.exec(text(path));
-        if (!head || /^eleventyExcludeFromCollections: true$/m.test(head[1])) continue;
+        if (!head || /^eleventyExcludeFromCollections: true$/m.test(head[1]))
+            continue;
         const permalink = /^permalink: (\S+)$/m.exec(head[1])?.[1];
         const alt = /^alt: (\S+)$/m.exec(head[1])?.[1];
         const rel = relative("src", path).replace(/\.(md|njk)$/, "");
-        const url = permalink ?? `/${rel.replace(/(^|\/)index$/, "$1")}${rel.endsWith("index") ? "" : "/"}`;
-        pages.push({ path, url: url.replace(/\/\/+/g, "/"), alt, italian: path.startsWith(join("src", "it") + "/") });
+        const url =
+            permalink ??
+            `/${rel.replace(/(^|\/)index$/, "$1")}${rel.endsWith("index") ? "" : "/"}`;
+        pages.push({
+            path,
+            url: url.replace(/\/\/+/g, "/"),
+            alt,
+            italian: path.startsWith(join("src", "it") + "/"),
+        });
     }
     return pages;
 }
@@ -110,16 +139,22 @@ export function twinFaults(pages) {
     const faults = [];
     for (const page of pages) {
         if (!page.alt) faults.push(`${page.path} names no twin`);
-        else if (!byUrl.has(page.alt)) faults.push(`${page.path}: its twin ${page.alt} does not exist`);
-        else if (byUrl.get(page.alt).alt !== page.url) faults.push(`${page.path}: its twin does not name it back`);
-        else if (byUrl.get(page.alt).italian === page.italian) faults.push(`${page.path}: its twin is in the same language`);
+        else if (!byUrl.has(page.alt))
+            faults.push(`${page.path}: its twin ${page.alt} does not exist`);
+        else if (byUrl.get(page.alt).alt !== page.url)
+            faults.push(`${page.path}: its twin does not name it back`);
+        else if (byUrl.get(page.alt).italian === page.italian)
+            faults.push(`${page.path}: its twin is in the same language`);
     }
     return faults;
 }
 
 test("every page has a twin in the other language, and the twin names it back", () => {
     const pages = sources();
-    assert.ok(pages.some((page) => page.italian) && pages.some((page) => !page.italian));
+    assert.ok(
+        pages.some((page) => page.italian) &&
+            pages.some((page) => !page.italian),
+    );
     assert.deepEqual(twinFaults(pages), []);
 });
 
@@ -144,8 +179,10 @@ test("every built page declares its language, and an Italian page sits under /it
 test("the legal pages exist in both languages", () => {
     const legal = ["whistleblowing", "legal-notice", "accessibility"];
     const italian = ["whistleblowing", "note-legali", "accessibilita"];
-    for (const slug of legal) assert.ok(existsSync(join(site, slug, "index.html")), slug);
-    for (const slug of italian) assert.ok(existsSync(join(site, "it", slug, "index.html")), slug);
+    for (const slug of legal)
+        assert.ok(existsSync(join(site, slug, "index.html")), slug);
+    for (const slug of italian)
+        assert.ok(existsSync(join(site, "it", slug, "index.html")), slug);
 });
 
 // ---- what the build writes -------------------------------------------------------------------------
@@ -153,7 +190,10 @@ test("the legal pages exist in both languages", () => {
 test("the stylesheet is built and not committed", () => {
     // The test reads the ignore list, not the index of git: it runs in a copy of the folder that has no history.
     const ignored = text(".gitignore").split("\n");
-    assert.ok(ignored.includes("src/assets/css/site.css"), "the .gitignore of the site lists the stylesheet");
+    assert.ok(
+        ignored.includes("src/assets/css/site.css"),
+        "the .gitignore of the site lists the stylesheet",
+    );
 });
 
 test("the script bundle carries the version of the site", () => {
@@ -165,5 +205,11 @@ test("the stylesheet link names a hash that changes with the stylesheet", () => 
     const page = text(join(site, "index.html"));
     const hash = /assets\/css\/site\.css\?v=([0-9a-f]{8})/.exec(page)?.[1];
     assert.ok(hash, "the page links the stylesheet with its hash");
-    assert.equal(createHash("sha256").update(readFileSync("src/assets/css/site.css")).digest("hex").slice(0, 8), hash);
+    assert.equal(
+        createHash("sha256")
+            .update(readFileSync("src/assets/css/site.css"))
+            .digest("hex")
+            .slice(0, 8),
+        hash,
+    );
 });
