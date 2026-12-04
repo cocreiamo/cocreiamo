@@ -3,7 +3,7 @@ id: "2026-12-03-add-architecture-status-and-publish-to-the-updates-installation"
 scope: infrastructure
 title: "Updates: add architecture, status and publish to the installation of the updates App"
 type: change-request
-state: open
+state: dropped
 owner: platform
 author: platform / macro-wave-2026-12-03 (opus)
 created: "2026-12-03"
@@ -25,3 +25,4 @@ To do, after the merge:
 ## Log
 
 - 2026-12-03, platform / macro-wave-2026-12-03 (opus): created with the macro pull request.
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Those repositories no longer exist; the remaining installation step is in bring-the-monorepo-into-service

@@ -12,7 +12,7 @@ import work_tool as wt
 from sysml_model import ROOT
 
 TODAY = date(2026, 12, 3)
-WORKFLOW = ROOT.parent / ".github" / "workflows" / "due-scan.yml"
+WORKFLOW = ROOT.parent / ".github" / "workflows" / "due.yml"
 
 DEADLINES = """\
 # Deadlines. A comment line.
@@ -272,11 +272,9 @@ def test_work_due_and_every_are_valid_detects_violation():
 
 
 def workflow_faults(text):
-    """The faults of the reusable workflow: text analysis, so that no parser is needed."""
+    """The faults of the workflow: text analysis, so that no parser is needed."""
     faults = []
-    if "workflow_call:" not in text:
-        faults.append("not reusable")
-    if "secrets.token || github.token" not in text:
+    if "secrets.DUE_SCAN_TOKEN || github.token" not in text:
         faults.append("the caller's token is not used")
     if "git push" in text or "git commit" in text:
         faults.append("a commit made on the runner is not signed: use the API")
@@ -311,7 +309,7 @@ def test_due_scan_workflow_opens_one_pull_request_only_when_records_are_written(
 def test_due_scan_workflow_opens_one_pull_request_only_when_records_are_written_detects_violation():
     good = WORKFLOW.read_text()
     assert workflow_faults(good) == []
-    assert workflow_faults(good.replace("secrets.token || ", ""))
+    assert workflow_faults(good.replace("secrets.DUE_SCAN_TOKEN || ", ""))
     assert workflow_faults(good.replace("gh api ", "git push # "))
     assert workflow_faults(good.replace("-eq 0 ]; then", "-eq 99 ]; then"))
     assert workflow_faults(good.replace("gh pr edit", "gh pr comment"))

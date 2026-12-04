@@ -17,6 +17,7 @@ extend-exclude = [
   "package-lock.json",
   "node_modules/",
   "third_party/",
+  "bazel-*",
   # Italian pages of the site: their text is not English.
   "www/src/it/",
   "www/src/_data/i18n.js",

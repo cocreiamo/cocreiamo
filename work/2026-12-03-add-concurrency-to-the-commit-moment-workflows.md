@@ -1,6 +1,6 @@
 ---
 type: work-item
-state: open
+state: done
 owner: platform
 assignee:
 author: platform / reverse-extraction (sonnet) from .github
@@ -25,3 +25,4 @@ Requirement: `requirements/push-cancels-superseded-run-and-never-a-promotion.sys
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / reverse-extraction (sonnet)
+- 2026-12-04T12:00Z done by copilot / parent-session (opus): ci.yml and pull-request.yml cancel superseded runs; checked by workflowsCancelOnlySupersededCheckRuns

@@ -20,3 +20,4 @@ _site/
 
 # The decision-record template: a template of the record tool, not Markdown to format.
 shared/references/templates/adr-madr.md
+bazel-*/

@@ -3,7 +3,7 @@ id: "2026-11-27-adopt-the-standards-of-the-shared-repository"
 scope: infrastructure
 title: "Adopt the standards of the shared repository"
 type: change-request
-state: open
+state: dropped
 owner: platform
 author: coordinator-export (sonnet) from infrastructure
 created: "2026-11-27"
@@ -42,3 +42,5 @@ What this repository does not yet meet of the shared standards (cocreiamo/.githu
 1. [ ] The reusable workflows of the shared repository replace this repository's copies. Waits on the shared repository: its workflows run on an older runner image and cannot key a cache on the files of the model, so calling them today would undo two things this repository has. Asked of it on 2026-11-29. Changing the names of the required checks then takes three changes in order (both names reported, the rule changed, the old jobs removed).
 
 Not planned: running several lots in parallel; this repository works one change at a time.
+
+- 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Only open line is "call the shared workflows"; shared and infrastructure are one tree

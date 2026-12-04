@@ -10,6 +10,7 @@ Usage: changed_folders.py [--base SHA --head SHA] [--paths-from-stdin]
 """
 
 import argparse
+import json
 import subprocess
 import sys
 
@@ -74,12 +75,20 @@ def main(argv):
     parser.add_argument("--base", default="")
     parser.add_argument("--head", default="HEAD")
     parser.add_argument("--paths-from-stdin", action="store_true")
+    parser.add_argument(
+        "--components",
+        action="store_true",
+        help="print one line components=<JSON list of the touched folders>",
+    )
     args = parser.parse_args(argv)
     if args.paths_from_stdin:
         paths = sys.stdin.read().splitlines()
     else:
         paths = changed_paths(args.base, args.head)
     result = touched(paths or [], everything=paths is None)
+    if args.components:
+        print("components=" + json.dumps([f for f in FOLDERS if result.get(f)]))
+        return 0
     for name, value in result.items():
         print(f"{output_name(name)}={'true' if value else 'false'}")
     return 0

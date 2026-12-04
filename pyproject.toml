@@ -3,5 +3,5 @@
 members = ["infrastructure", "shared"]
 
 [tool.ruff]
-extend-exclude = [".cache", "node_modules", "third_party"]
+extend-exclude = [".cache", "node_modules", "third_party", "bazel-*"]
 extend-include = ["services/*/mise-tasks/generate"]

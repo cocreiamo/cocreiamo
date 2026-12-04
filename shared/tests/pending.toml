@@ -70,4 +70,27 @@ pending = [
   "test_public_text_names_no_person",
   # Held by the judge of each pull request that changes a legal text; the work item require-the-founders-review-on-legal-texts makes the platform enforce it.
   "test_legal_text_is_merged_only_after_the_founder_reads_it",
+  # Practices of mature monorepos adopted on 2026-12-04; each test comes with the change that builds it.
+  "test_code_scanning_runs_on_every_change_and_weekly",
+  "test_whole_history_is_scanned_for_secrets_on_schedule",
+  "test_released_artefacts_carry_provenance_and_bill_of_materials",
+  "test_artefacts_and_dependencies_are_scanned_for_known_vulnerabilities",
+  "test_builds_share_a_remote_cache_and_run_only_affected_targets",
+  "test_third_party_snapshots_are_refreshed_from_upstream",
+  "test_dependency_updates_are_proposed_automatically",
+  "test_links_in_documents_resolve",
+  "test_hosted_runs_restrict_outbound_traffic",
+  "test_every_check_runs_hermetically",
+  # The release of a component, decided on 2026-12-04.
+  "test_component_green_advances_only_on_its_own_pass",
+  "test_release_comes_only_from_the_green_of_its_component",
+  "test_components_are_versioned_independently",
+  "test_release_is_proposed_only_for_touched_components",
+  "test_release_pull_request_is_merged_only_by_the_founder",
+  "test_released_artefacts_are_referenced_by_digest",
+  "test_component_interfaces_have_contract_tests",
+  "test_rollback_restores_the_previous_digest",
+  "test_public_mirrors_start_from_green_or_release_tags",
+  "test_commit_scope_names_the_components_it_touches",
+  "test_cost_and_status_alerts_become_work_records",
 ]

@@ -292,6 +292,8 @@ CHECKS = {
         "aChangeTouchesOnlyTheFoldersItLiesIn",
         "sharedAndRootConfigurationTouchEveryFolder",
         "taskNamesUseAStandardVerb",
+        "workflowsCancelOnlySupersededCheckRuns",
+        "taskRunnerVersionIsTheSameEverywhere",
     ],
     "mise run work:check": ["workRecordsWellFormed", "workDueAndEveryAreValid"],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
@@ -308,12 +310,14 @@ CHECKS = {
     "mise run naming:check": ["R28", "R29", "R30"],
     "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
     "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
+    "mise run adr:check": ["R22"],
+    "mise run lint": ["R13"],
     "mise run lots:check": [
         "lotTemplatesCarryRequiredFields",
         "lotCloseCommentWellFormed",
         "findingsCarryTypeLocationAndScenario",
     ],
-    "reuse lint": ["R7"],
+    "mise run licenses:check": ["R7"],
     "mise run workflows:check": [
         "R8",
         "R9",
@@ -325,10 +329,7 @@ CHECKS = {
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
     ],
-    "prettier --check .": ["R10"],
-    "taplo fmt --check": ["R11"],
-    "typos": ["R12"],
-    "mise run lint": ["R13"],
+    "mise run format:check": ["R10", "R11", "R12"],
     f"shellcheck {SCRIPTS}": ["R13"],
 }
 

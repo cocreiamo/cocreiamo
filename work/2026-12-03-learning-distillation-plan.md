@@ -3,7 +3,7 @@ id: "2026-12-03-learning-distillation-plan"
 scope: architecture
 title: "Distillation plan: where each captured learning goes"
 type: work-item
-state: open
+state: done
 owner: platform
 author: coordinator
 priority: low
@@ -123,3 +123,4 @@ Counts: covered 28, rule 25, check 11, obsolete 18. Each new rule is a one-way d
 - Left `captured` for the next pass: `2026-11-28-correction-answered-with-its-rule` (agents/founder.md); `2026-11-28-drift-check-after-creation`, `2026-11-28-credential-inside-a-task`, `2026-11-28-the-door-works-one-way`, `2026-11-29-a-destroy-of-several-things-is-not-atomic` (agents/platform.md); `2026-11-28-research-brief-form` (roles/spike.md); `2026-11-29-text-removed-to-meet-a-size-limit-again` and `2026-11-28-release-tool-skip-option-blocks-next-release` (product repository anima).
 - The six checks that are pending requirements (staged file over a size, recurrence count per class, script carrying a denied command, record ids across branches, formula examples creatable, session hook for one-way doors) are promoted to `requirements/shared.sysml`; their tests are written when the listed owner builds them. The record id scheme needs the founder's yes (work item operating-model-13).
 - Nothing in the plan depended on a coordinator agent; the rows marked obsolete are decided by the operating model (no coordinator agent, coordination is a deterministic workflow and the founder with the copilot).
+- 2026-12-04T12:00Z done by copilot / parent-session (opus): Plan applied in wave 2

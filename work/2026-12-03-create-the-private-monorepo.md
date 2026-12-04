@@ -3,7 +3,7 @@ id: "2026-12-03-create-the-private-monorepo"
 scope: architecture
 title: "Create the private monorepo parallel to the public one"
 type: work-item
-state: future
+state: done
 owner: founder
 author: copilot / architecture-monorepos (opus)
 priority: low
@@ -36,3 +36,4 @@ Done when the private repositories run as one private monorepo with a merge queu
 ## Log
 
 - 2026-12-03, copilot / architecture-monorepos (opus) from architecture: created from the founder's decision 64.
+- 2026-12-04T12:00Z done by copilot / parent-session (opus): cocreiamo-private exists (not verifiable from this tree)

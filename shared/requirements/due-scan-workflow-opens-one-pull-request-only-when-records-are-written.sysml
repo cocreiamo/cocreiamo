@@ -3,7 +3,7 @@ package DueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten {
     private import Traceability::*;
 
     requirement dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten {
-        doc /* The reusable due scan workflow shall open or update one pull request that adds the
+        doc /* The due scan workflow shall open or update one pull request that adds the
              * records it wrote, committed through the API so that the commit is signed, and it
              * opens none, commits none and comments nowhere when it wrote nothing new. */
         @FitnessFunction { trigger = Trigger::commit; }
