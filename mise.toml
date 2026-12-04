@@ -43,6 +43,7 @@ ruff = "0.17.6"
 shellcheck = "0.11.0"
 committed = "1.1.12"
 jq = "1.8.2"
+"github:bazel-contrib/target-determinator" = { version = "0.34.1", rename_exe = "target-determinator" }
 
 [env]
 # The shared standards and tasks, at any depth: every folder reads them from here.
@@ -104,10 +105,6 @@ run = [
   "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header | diff -u requirements.lock -",
 ]
 
-[tasks."ci:changed"]
-description = "Print which folders a change touches (for $GITHUB_OUTPUT)"
-run = "$SHARED/mise-tasks/ci/changed"
-
 [tasks.check]
 description = "Every check of every folder, then the checks that span the folders (`//...:check` would run this task again)"
 run = [
@@ -168,15 +165,20 @@ exit $status
 description = "Lint the Python of the monorepo"
 run = ["ruff check .", "ruff format --check ."]
 
-[tasks.ci]
-description = "Run the checks of the folders a change touches, against the default branch, then the checks that span the folders"
+[tasks."affected:test"]
+description = "Test, in the sandbox, the Bazel test targets a change affects between its merge base with a revision and HEAD"
+usage = 'arg "<base>" help="The revision to compare with, for example origin/main" default="origin/main"'
 run = '''
-base=$(git merge-base origin/main HEAD)
-"$SHARED/mise-tasks/ci/changed" --base "$base" --head HEAD | while IFS== read -r name touched; do
-  [ "$touched" = true ] || continue
-  if [ "$name" = root ]; then mise run root:check; continue; fi
-  for d in $FOLDERS; do [ "${d//\//-}" = "$name" ] && mise run "//$d:check"; done
-done
+if base=$(git merge-base "${usage_base}" HEAD 2> /dev/null); then
+  affected=$(target-determinator -bazel bazelisk -targets 'tests(//...)' -delete-cached-worktree "$base")
+  if [ -z "$affected" ]; then
+    echo "No test target is affected."
+    exit 0
+  fi
+  echo "$affected" | xargs bazelisk test
+else
+  bazelisk test //...
+fi
 '''
 
 [tasks."git:tidy"]

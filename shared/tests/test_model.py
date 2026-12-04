@@ -239,7 +239,7 @@ SCRIPTS = (
     " mise-tasks/generate/_default mise-tasks/generate/check"
     " mise-tasks/work/check mise-tasks/work/index/_default mise-tasks/work/index/check"
     " mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/work/next"
-    " mise-tasks/ci/changed mise-tasks/due/scan mise-tasks/requirements/trace"
+    " mise-tasks/components/show mise-tasks/due/scan mise-tasks/requirements/trace"
     " mise-tasks/requirements/language mise-tasks/requirements/view"
     " mise-tasks/secrets/check mise-tasks/flaky/check mise-tasks/metrics/report mise-tasks/metrics/series mise-tasks/metrics/series-check mise-tasks/workflows/check"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"

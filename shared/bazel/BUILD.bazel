@@ -1,1 +1,33 @@
-exports_files(["pytest_main.py"])
+exports_files([
+    "node_test.sh",
+    "pytest_main.py",
+    "tofu_test.sh",
+])
+
+[
+    config_setting(
+        name = platform,
+        constraint_values = [
+            "@platforms//os:" + os,
+            "@platforms//cpu:" + cpu,
+        ],
+    )
+    for platform, os, cpu in [
+        ("darwin_amd64", "macos", "x86_64"),
+        ("darwin_arm64", "macos", "arm64"),
+        ("linux_amd64", "linux", "x86_64"),
+        ("linux_arm64", "linux", "aarch64"),
+    ]
+]
+
+# The OpenTofu of the platform the test runs on.
+alias(
+    name = "tofu",
+    actual = select({
+        ":darwin_amd64": "@tofu_darwin_amd64//:tofu",
+        ":darwin_arm64": "@tofu_darwin_arm64//:tofu",
+        ":linux_amd64": "@tofu_linux_amd64//:tofu",
+        ":linux_arm64": "@tofu_linux_arm64//:tofu",
+    }),
+    visibility = ["//visibility:public"],
+)

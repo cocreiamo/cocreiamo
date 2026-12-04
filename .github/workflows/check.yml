@@ -26,6 +26,10 @@ on:
         description: The task to run in the folder
         type: string
         default: check
+      arguments:
+        description: Arguments of the task, separated by spaces
+        type: string
+        default: ""
       mise-version:
         description: Exact version of mise to set up
         type: string
@@ -117,7 +121,10 @@ jobs:
         with:
           path: ${{ inputs.cache-path }}
           key: cache-${{ inputs.cache-key-variable }}-${{ steps.key.outputs.value }}
-      - run: mise run "$TASK"
+      - run: |
+          read -ra arguments <<< "$ARGUMENTS"
+          mise run "$TASK" "${arguments[@]}"
         working-directory: ${{ inputs.folder }}
         env:
           TASK: ${{ inputs.task }}
+          ARGUMENTS: ${{ inputs.arguments }}

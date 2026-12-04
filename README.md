@@ -19,7 +19,7 @@ The public monorepo of the cocreiamo organization: the platform as code, the arc
 ## Working
 
 - Tools come from `mise.toml`: the root one for what spans the folders, each folder's own for what only it needs. `mise run check` at the root runs every folder's check and then the checks that span them; `mise run //<folder>:check` runs one (`mise run check` inside a folder does the same). `mise run generate` writes `.claude/`.
-- One CI (`.github/workflows/ci.yml`): it checks only the folders a change touches, and its job `required` is the one the ruleset requires.
+- One CI (`.github/workflows/ci.yml`): it tests the Bazel targets a change affects, checks the components they belong to, and its job `required` is the one the ruleset requires.
 - Every change reaches `main` through a pull request; commits are signed and follow Conventional Commits.
 - `AGENTS.md` carries the rules for agents; each folder has its own `AGENTS.md` for what is local to it.
 

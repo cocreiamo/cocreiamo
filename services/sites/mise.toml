@@ -72,5 +72,4 @@ depends = [
   "lint",
   "worker:check",
   "requirements:trace",
-  "test",
 ]

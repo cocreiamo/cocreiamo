@@ -3,13 +3,15 @@ load("//shared/bazel:pytest.bzl", "pytest_suite")
 
 pytest_suite(
     hermetic = [
-        "test_ci_changed.py",
         "test_citations.py",
+        "test_review.py",
+        "test_secrets.py",
         "test_task_names.py",
         "test_workflow_guards.py",
         "test_workflow_moments.py",
         "test_workflows.py",
     ],
+    data = ["//:mise.toml", "//:workflows"],
 )
 
 component()

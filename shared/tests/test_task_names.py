@@ -12,7 +12,6 @@ VERBS = {
     "bootstrap",
     "build",
     "check",
-    "ci",
     "claim",
     "classify",
     "clean",
@@ -48,7 +47,6 @@ VERBS = {
 GIT_HOOKS = {"pre-commit", "commit-msg", "pre-push", "post-merge"}
 # Names given before the rule, each renamed in a later change; the list only shrinks.
 LEGACY = {
-    "ci:changed",
     "lots:cost",
     "lots:status",
     "metrics:series",

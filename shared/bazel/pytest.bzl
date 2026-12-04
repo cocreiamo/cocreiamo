@@ -1,23 +1,33 @@
-"""One py_test per test file of a folder, run by pytest over the files of the whole monorepo."""
+"""One py_test per test file of a folder, run by pytest over the files of the whole monorepo.
+
+A test that cannot run in the sandbox is listed with the reason, never tagged silently.
+"""
 
 load("@pypi//:requirements.bzl", "requirement")
 load("@rules_python//python:defs.bzl", "py_test")
 
-def pytest_suite(hermetic, data = []):
+def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, directory = "tests", data = []):
     """Declares one test per file in `hermetic`; the files not yet hermetic stay under mise until converted.
 
     Args:
         hermetic: the test files that need nothing outside the sandbox.
+        sandboxed_off: test file to the reason it needs tools of the machine; run without the sandbox.
+        networked: test file to the reason it needs the network; run in the sandbox with the network.
+        directory: the folder of the test files, relative to the package.
         data: more files the tests read.
     """
-    for test in hermetic:
+    tests = {t: [] for t in hermetic}
+    tests.update({t: ["no-sandbox", "local"] for t in sandboxed_off})
+    tests.update({t: ["requires-network"] for t in networked})
+    for test, tags in tests.items():
         py_test(
             name = test.removesuffix(".py"),
-            srcs = ["tests/" + test, "//shared/bazel:pytest_main.py"],
+            srcs = [directory + "/" + test, "//shared/bazel:pytest_main.py"],
             main = "//shared/bazel:pytest_main.py",
-            args = ["$(rootpath tests/%s)" % test],
-            data = ["//:files"] + native.glob(["**"], exclude = ["BUILD.bazel"]) + data,
+            args = ["$(rootpath %s/%s)" % (directory, test)],
+            tags = tags,
+            data = native.glob(["**"], exclude = ["BUILD.bazel"]) + data,
             deps = [requirement("pytest"), requirement("pyyaml")],
-            imports = ["tests"],
+            imports = [directory],
             size = "small",
         )

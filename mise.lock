@@ -130,6 +130,52 @@ checksum_source = "mise-versions"
 url = "https://github.com/crate-ci/committed/releases/download/v1.1.12/committed-v1.1.12-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/crate-ci/committed/releases/assets/711177042"
 
+[[tools."github:bazel-contrib/target-determinator"]]
+version = "0.34.1"
+backend = "github:bazel-contrib/target-determinator"
+specifiers = ["0.34.1"]
+
+[tools."github:bazel-contrib/target-determinator"."platforms.linux-arm64"]
+checksum = "sha256:55d362d87b1c8d946b50ccc483d32ef48620ad1dd95eebd14e2ad41baf1baa2c"
+checksum_source = "mise-versions"
+url = "https://github.com/bazel-contrib/target-determinator/releases/download/v0.34.1/target-determinator.linux.arm64"
+url_api = "https://api.github.com/repos/bazel-contrib/target-determinator/releases/assets/767142227"
+
+[tools."github:bazel-contrib/target-determinator"."platforms.linux-arm64-musl"]
+checksum = "sha256:55d362d87b1c8d946b50ccc483d32ef48620ad1dd95eebd14e2ad41baf1baa2c"
+checksum_source = "mise-versions"
+url = "https://github.com/bazel-contrib/target-determinator/releases/download/v0.34.1/target-determinator.linux.arm64"
+url_api = "https://api.github.com/repos/bazel-contrib/target-determinator/releases/assets/767142227"
+
+[tools."github:bazel-contrib/target-determinator"."platforms.linux-x64"]
+checksum = "sha256:7f3360cf38d43d4d106440e8ce9d394d4b16bde52af11cd010e897394cec439b"
+url = "https://github.com/bazel-contrib/target-determinator/releases/download/v0.34.1/target-determinator.linux.amd64"
+url_api = "https://api.github.com/repos/bazel-contrib/target-determinator/releases/assets/767142225"
+
+[tools."github:bazel-contrib/target-determinator"."platforms.linux-x64-musl"]
+checksum = "sha256:7f3360cf38d43d4d106440e8ce9d394d4b16bde52af11cd010e897394cec439b"
+checksum_source = "mise-versions"
+url = "https://github.com/bazel-contrib/target-determinator/releases/download/v0.34.1/target-determinator.linux.amd64"
+url_api = "https://api.github.com/repos/bazel-contrib/target-determinator/releases/assets/767142225"
+
+[tools."github:bazel-contrib/target-determinator"."platforms.macos-arm64"]
+checksum = "sha256:f36157a1389e30ca93a2a0fa1a648f2e29f5107dc7c320ea0da3951f3ea61d9b"
+checksum_source = "mise-versions"
+url = "https://github.com/bazel-contrib/target-determinator/releases/download/v0.34.1/target-determinator.darwin.arm64"
+url_api = "https://api.github.com/repos/bazel-contrib/target-determinator/releases/assets/767142230"
+
+[tools."github:bazel-contrib/target-determinator"."platforms.macos-x64"]
+checksum = "sha256:b2421425e35add8e89d61e1588437aeb6210b01c9b09f4bb920e78b7d0d9311f"
+checksum_source = "mise-versions"
+url = "https://github.com/bazel-contrib/target-determinator/releases/download/v0.34.1/target-determinator.darwin.amd64"
+url_api = "https://api.github.com/repos/bazel-contrib/target-determinator/releases/assets/767142233"
+
+[tools."github:bazel-contrib/target-determinator"."platforms.windows-x64"]
+checksum = "sha256:89e356af14c6e06e207202a21d8de8bc67c92629fa311e062556e518e1a2ac29"
+checksum_source = "mise-versions"
+url = "https://github.com/bazel-contrib/target-determinator/releases/download/v0.34.1/target-determinator.windows.amd64.exe"
+url_api = "https://api.github.com/repos/bazel-contrib/target-determinator/releases/assets/767142228"
+
 [[tools."github:joshrotenberg/adrs"]]
 version = "0.13.0"
 backend = "github:joshrotenberg/adrs"

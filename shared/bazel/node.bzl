@@ -1,0 +1,20 @@
+"""One test per npm workspace: a clean install of the lock, then the workspace's own `npm test`."""
+
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+def node_suite(workspace):
+    """Declares the test of the workspace of this package, run with the Node of the Bazel toolchain.
+
+    Args:
+        workspace: the folder of the workspace, relative to the root, as the root package.json lists it.
+    """
+    sh_test(
+        name = "npm_test",
+        srcs = ["//shared/bazel:node_test.sh"],
+        args = ["$(NODE_PATH)", workspace],
+        data = [":files", "//:npm_lock", "@rules_nodejs//nodejs:current_node_toolchain"],
+        toolchains = ["@rules_nodejs//nodejs:current_node_toolchain"],
+        # The install downloads the packages of package-lock.json; the aspect_rules_js translation of the lock replaces this.
+        tags = ["requires-network"],
+        size = "large",
+    )

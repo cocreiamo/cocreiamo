@@ -65,7 +65,6 @@ depends = [
   "generate:check",
   "lint",
   "code:check",
-  "code:test",
   "requirements:trace",
   "test",
 ]
