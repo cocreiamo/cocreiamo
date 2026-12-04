@@ -1,7 +1,7 @@
 /* ISO/IEC/IEEE 12207:2026, clause 6.1.1, in the organization's words.
  *
  * Evidence: strategy/allowed-providers.md; strategy/dispensations.md; decisions licence-wording-and-the-admission-of-components, hostinger-is-admitted-for-now-the-first-dispensation, allowed-providers-include-fingerprintjs-and-ses; skill licensing-repositories; the acceptance and terms columns of the register of providers.
- * Gap: The register names the acceptance (decision and date) and where the terms are kept (a, d); the agreement is the provider's own terms, not copied (e). The server provider has no acceptance until it is chosen. Work: work/2026-12-03-supply-and-acquisition-records.md (open)
+ * Gap: The register names the acceptance (decision and date) and where the terms are kept (a, d); the agreement is the provider's own terms, not copied (e). The server provider has no acceptance until it is chosen. Work: work/2026-12-03-supply-and-acquisition-records.md (done)
  */
 package Iso12207Clause611 {
     private import Traceability::*;
