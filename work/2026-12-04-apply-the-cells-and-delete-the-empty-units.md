@@ -14,11 +14,23 @@ links:
   [
     "architecture/decisions/2026-12-04-the-tenant-is-the-unit-of-infrastructure-and-the-migration-is-one-pull-request.md",
   ]
-touches: ["infrastructure/cells/**", "infrastructure/dns/**", "infrastructure/edge/**", "infrastructure/tenants/**"]
+touches:
+  [
+    "infrastructure/cells/**",
+    "infrastructure/dns/**",
+    "infrastructure/edge/**",
+    "infrastructure/tenants/**",
+  ]
 ---
 
 # Apply the cells and delete the empty units
 
+## Description
+
 Run `mise run cells:generate-inputs`, commit the inputs, and have the founder approve the plan of each tenant, the company's own first (runbook `infrastructure/docs/runbooks/cells.md`). When every cell is applied and plans clean: delete the units `dns`, `edge` and `tenants/` and their state objects, and the per-tenant `removed` blocks of `sites`, `status` and `email`.
 
 Open points the first real plans decide: the import identifiers of the GitHub and Cloudflare resources; the condition on an object name for a key of the clients' state; the check that a client cell holds no platform permission (requirement `a-client-cell-holds-no-platform-permission`).
+
+## Log
+
+- 2026-12-04T00:00Z created with the pull request of the cells

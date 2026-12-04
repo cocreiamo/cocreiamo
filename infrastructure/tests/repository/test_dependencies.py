@@ -23,7 +23,11 @@ def test_a_unit_that_reads_another_units_file_declares_a_dependency():
     """Cells and platform units: a cell reads the contract and declares none (ADR-0022)."""
     units = sorted(
         p
-        for pattern in ("*/terragrunt.hcl", "cells/*/terragrunt.hcl", "cells/clients/*/terragrunt.hcl")
+        for pattern in (
+            "*/terragrunt.hcl",
+            "cells/*/terragrunt.hcl",
+            "cells/clients/*/terragrunt.hcl",
+        )
         for p in ROOT.glob(pattern)
     )
     assert len(units) >= 10

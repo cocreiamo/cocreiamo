@@ -7,8 +7,6 @@ to the module and what it imports must match that module.
 import re
 from pathlib import Path
 
-import pytest
-
 ROOT = Path(__file__).resolve().parents[2]
 CELLS = ROOT / "cells"
 
@@ -54,7 +52,7 @@ def test_every_unit_with_resources_has_tests_detects_violation(tmp_path):
     assert not list(unit.glob("tests/*.tftest.hcl")), (
         "a unit with no tests directory is seen"
     )
-    (unit / "main.tf").write_text('removed {\n  from = a.b\n}\n')
+    (unit / "main.tf").write_text("removed {\n  from = a.b\n}\n")
     assert not declares_anything(unit), "a unit that only forgets declares nothing"
 
 

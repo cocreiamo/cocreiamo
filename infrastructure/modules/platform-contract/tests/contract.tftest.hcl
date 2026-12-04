@@ -39,5 +39,8 @@ run "the_shipped_file_has_every_key" {
     constants_file = "contract.json"
   }
 
-  expect_failures = [output.account_id, output.registry_namespace_id, output.sending_account, output.folder]
+  assert {
+    condition     = length(output.unfilled) == 0
+    error_message = "The shipped contract has every value written: run `mise run cells:generate-inputs` and commit it."
+  }
 }
