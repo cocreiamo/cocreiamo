@@ -43,7 +43,7 @@ terragrunt run --all --non-interactive "${filter[@]}" \
 "$(dirname "$0")/merge-settings" --apply --exists || status=$?
 rm -rf "$out/artifact"
 # What failed, without the detail OpenTofu printed (ADR-0008).
-if [ "$status" != 0 ]; then "$(dirname "$0")/diagnostics" "$out/log/apply.log" "$out/report.json"; fi
+if [ "$status" != 0 ]; then "$(dirname "$0")/show-diagnostics" "$out/log/apply.log" "$out/report.json"; fi
 seal apply
 results
 exit "$status"

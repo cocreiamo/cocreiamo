@@ -935,7 +935,7 @@ def load_diagnostics():
     from importlib.machinery import SourceFileLoader
     from importlib.util import module_from_spec, spec_from_loader
 
-    loader = SourceFileLoader("diagnostics", str(TASKS / "diagnostics"))
+    loader = SourceFileLoader("diagnostics", str(TASKS / "show-diagnostics"))
     module = module_from_spec(spec_from_loader("diagnostics", loader))
     loader.exec_module(module)
     return module
