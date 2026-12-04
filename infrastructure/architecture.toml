@@ -260,3 +260,18 @@ what = "reads which bucket to serve"
 from = "edge:status-worker"
 to = "edge:site-list"
 what = "reads which sites to check"
+
+# The inventory (docs/inventory.md) lists these beside the components of the nodes above. An account is
+# a kind of account, never its identifier, and never a person; an artefact is a kind of thing that
+# production runs or serves.
+[accounts]
+"hosting-platform-organization" = "The organization that owns the repositories and the apps of the pipeline; administered by the founder."
+"edge-platform-account" = "The account that holds the zones, the Workers, the buckets and the database of the sites; administered by the founder, changed by the pipeline."
+"cloud-platform-organization" = "The organization, the project of the state and the keys, and one project for each tenant; administered by the founder, changed by the pipeline."
+"container-registry" = "The registry that holds the released images; written by the release workflow only."
+
+[artefacts]
+"released-images" = "The images of the products, released by digest from the monorepo and copied to the registry."
+"worker-bundles" = "The three Workers, deployed by the pipeline after their tests pass."
+"site-versions" = "The versions of each site in its own bucket, five kept, one live."
+"state-objects" = "The state of each unit, encrypted, with its earlier versions kept."

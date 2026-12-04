@@ -74,7 +74,6 @@
 - [The memory of the parent session holds only preferences and pointers](2026-12-03-the-parent-sessions-memory-moves-to-git.md): owner founder, priority low
 - [The private repository rogita has no GitHub merge queue on the Team plan](2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md): owner platform, priority low
 - [Decide on a second reviewer whose approval counts](2026-12-04-decide-on-a-second-reviewer-whose-approval-counts.md): owner platform, priority low
-- [Inventories and a decommissioning process](2026-12-04-inventories-and-a-decommissioning-process.md): owner platform, priority low
 - [Register the OpenSSF Best Practices badge](2026-12-04-register-the-openssf-best-practices-badge.md): owner platform, priority low
 - [Security metrics and central audit logs](2026-12-04-security-metrics-and-central-audit-logs.md): owner platform, priority low
 
@@ -179,6 +178,7 @@
 - [Distillation plan: where each captured learning goes](2026-12-03-learning-distillation-plan.md): owner platform, priority low
 - [ISO 12207 gap: allocation of resources and planning criteria](2026-12-03-portfolio-allocation-and-planning-records.md): owner founder, priority low
 - [Comparison of what exists against the five gates of the shape at scale](2026-12-03-shape-at-scale-comparison.md): owner founder, priority low
+- [Inventories and a decommissioning process](2026-12-04-inventories-and-a-decommissioning-process.md): owner platform, priority low
 
 ### Problem report
 

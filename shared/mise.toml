@@ -55,6 +55,10 @@ run = [
 description = "Run the tests that cannot run under Bazel; the others are Bazel targets (bazelisk test //shared:all, and the affected job of ci.yml)"
 run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && uv run --locked pytest $files'
 
+[tasks.test-coverage]
+description = "Run every test of this folder, the ones Bazel runs too, with the coverage of the statements of mise-tasks/; fails below the floor of pyproject.toml. Slow (8 minutes on 16 vCPU): not part of check"
+run = 'uv run --locked pytest --cov --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider tests'
+
 [tasks.setup]
 description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
 run = "mise run setup:install"

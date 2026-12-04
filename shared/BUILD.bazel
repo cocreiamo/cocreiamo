@@ -25,6 +25,7 @@ pytest_suite(
     ],
     sandboxed_off = {
         "test_practice.py": "reads the tracked files of the whole tree",
+        "test_coverage_floor.py": "reads the configuration of every Worker in the tree",
         "test_public_addresses.py": "reads the tracked files of the whole tree",
         "test_security_policy.py": "reads the tracked files of the whole tree",
         "test_text_language.py": "reads the tracked files of the whole tree",

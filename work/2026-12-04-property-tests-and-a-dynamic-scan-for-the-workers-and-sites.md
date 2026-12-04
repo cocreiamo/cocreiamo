@@ -26,3 +26,5 @@ Property-based tests (fast-check) on the parsers and token logic of the Workers,
 ## Log
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
+- 2026-12-04T11:00Z progress by copilot / subagent (opus): property tests (fast-check) in `services/sites/tests/sites-properties.test.js`, `services/build-cache/tests/build-cache-properties.test.js` and `services/status/tests/status-properties.test.js`: the resolver of a request path, the reader of the pointer, the verdict of the token claims of both writers' Workers and the daily uptime, each with a companion that runs a deliberately wrong version and must fail. The first run found a real defect, fixed in the same change: a path with an empty segment such as `//host` resolved to a redirect that began with two slashes, and `//` to a file with a leading slash; `resolve` now refuses an empty segment.
+- 2026-12-04T11:00Z hypothesis for the Python parsers: not added, because the tools are tested through the commands they serve and no parser takes text from outside the repository. The dynamic scan is left to the agent that owns it; this record stays open for it.

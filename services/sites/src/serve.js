@@ -44,7 +44,8 @@ export function resolve(pathname) {
     } catch {
         return null;
     }
-    if (!path.startsWith("/") || path.includes("\0") || path.includes("\\")) return null;
+    // An empty segment is never a path of the site, and a redirect that began with two slashes would name another host.
+    if (!path.startsWith("/") || path.includes("//") || path.includes("\0") || path.includes("\\")) return null;
     const parts = path.split("/").slice(1);
     // A hidden file of the build (for example its configuration) is never public,
     // except what the web expects under /.well-known/.

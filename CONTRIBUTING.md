@@ -42,3 +42,14 @@ used.
 - Every commit is signed.
 - Every dependency is pinned to an exact version, and every GitHub Action to
   the full commit SHA of a release.
+
+## Tests
+
+The test policy of the repository. Each point names what proves it.
+
+- A change that changes behaviour comes with a test that fails without it. A fix comes with the test that would have caught the defect; the reviewer reads this, and no check proves it.
+- A check of the repository is a requirement of the folder's model, with a test named like its verification and a `_detects_violation` companion that feeds it a wrong input (`shared/requirements/requirements-model.md`, rules 5 to 7; checked by `mise run //shared:check`).
+- Every test file is run by a target of its package (`shared/tests/test_test_coverage.py`).
+- Coverage of statements is measured for the Workers and the Python tools and may not fall below the floor held by the requirement `statementCoverageHasAFloor` (`shared/requirements/statement-coverage-has-a-floor.sysml`); a floor is raised when a measurement is higher, and never lowered to pass.
+- The parsers and the token logic of the Workers also have property tests (fast-check) in `services/*/tests/*-properties.test.js`.
+- `mise run check` runs what CI runs; a test that passes only on a second run has failed (`shared/skills/running-tests/SKILL.md`, rule 14).
