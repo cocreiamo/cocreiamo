@@ -94,10 +94,12 @@ locals {
     # available to a private repository on the Team plan (decision of
     # 2026-12-03; Trunk.io is on the list of allowed providers for it).
     cocreiamo-private-main = {
-      repository    = "cocreiamo-private"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
+      repository = "cocreiamo-private"
+      name       = "main"
+      branches   = ["~DEFAULT_BRANCH"]
+      # An import keeps its history only through a merge commit (decision
+      # 2026-12-04-the-private-monorepo-also-merges-with-a-merge-commit).
+      merge_methods = ["squash", "merge"]
       checks        = []
       up_to_date    = false
       queue         = false
