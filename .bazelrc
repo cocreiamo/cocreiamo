@@ -11,3 +11,4 @@ build --java_language_version=21
 build --tool_java_language_version=21
 run --noshow_progress
 run --ui_event_filters=-info
+run --show_result=0
