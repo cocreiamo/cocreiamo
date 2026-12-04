@@ -3,7 +3,8 @@ id: "2026-12-03-dotgithub-applies-the-decisions-on-the-contradictions"
 scope: architecture
 title: "dotgithub applies the decisions on the contradictions"
 type: work-item
-state: open
+state: done
+closed: "2026-12-04"
 owner: platform
 author: author / architecture-contradictions (sonnet)
 priority: low
@@ -32,3 +33,4 @@ Done when each is merged in `.github` and `mise run check` passes there.
 ## Log
 
 - 2026-12-03, author / architecture-contradictions (sonnet) from architecture: created from the resolution of the contradictions (strategy/gap-analysis.md).
+- 2026-12-04T12:00Z done by copilot / branch-governance (sonnet) from cocreiamo: the pointer to the list of allowed providers is rule 17 of skills/designing (open technology first, principle P7); using-upptime is gone from the skills; the rule of verifying-in-the-merge-queue follows C06 and now speaks of the green refs; the glossary item is its own record.

@@ -26,3 +26,4 @@ The main ruleset of cocreiamo is written in `infrastructure/source-control/rules
 ## Log
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
+- 2026-12-04T12:00Z copilot / branch-governance (sonnet) from cocreiamo: the code is changed (decision architecture/decisions/2026-12-04-branch-governance-and-the-doubtful-cases-of-the-night.md): `cocreiamo` leaves `history_pending_repositories`, its main rule requires the check `required`, the merge queue, squash only, signed commits, no force push or deletion; rulesets `green-refs` and `release-tags` added. Left: the pipeline applies after the merge, then read the rule back from the platform and close this record.

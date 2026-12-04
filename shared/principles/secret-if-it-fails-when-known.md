@@ -12,7 +12,7 @@ The founder's analogy: in war, what stays secret is what stops working if the en
 
 - Public, because it attracts contributors and aligns agents: strategy, plans, decisions, architecture, principles, standards, requirements, learnings and postmortems (written without values, identifiers or tenant names).
 - Secret, because it stops working if known: credentials, keys, tokens, recovery codes, and the real names of subtenants, the customers of a brand (a subtenant is named by a codename in public text).
-- Out of every repository, whatever its visibility: the names and addresses of persons; the one exception is the legal name of the copyright holder in licence texts.
+- Out of every repository, whatever its visibility: the names and addresses of persons; two exceptions: the legal name of the copyright holder in licence texts, and the legal name of the controller in the legal pages of the site, which the law requires.
 
 ## Where secret things live
 

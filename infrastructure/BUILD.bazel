@@ -7,6 +7,7 @@ load("//shared/bazel:tofu.bzl", "tofu_suite")
 pytest_suite(
     hermetic = [
         "test_classify.py",
+        "test_dependencies.py",
         "test_units.py",
     ],
     sandboxed_off = {

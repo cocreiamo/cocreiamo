@@ -1,0 +1,34 @@
+# The boundaries of this component, in the Backstage descriptor format
+# (architecture/runbooks/declaring-and-testing-boundaries.md).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sites
+  description: The Worker that serves the sites, and the workflow and action that publish them.
+  annotations:
+    cocreiamo.com/consumer-test: services/sites/tests/bindings.test.js,services/sites/tests/contract/status-configuration.node-test.mjs
+spec:
+  type: service
+  lifecycle: production
+  owner: platform
+  providesApis:
+    - site-serving
+  consumesApis:
+    - platform-bindings
+    - status-configuration
+  dependsOn:
+    - component:default/infrastructure
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: site-serving
+  description: The Worker answers a request at the name of a site from the bucket of that site.
+  annotations:
+    cocreiamo.com/contract-test: services/sites/tests/sites.test.js
+    cocreiamo.com/contract-command: npx vitest run tests/sites.test.js
+spec:
+  type: http
+  lifecycle: production
+  owner: platform
+  definition: GET and HEAD at a name of the list of the sites.

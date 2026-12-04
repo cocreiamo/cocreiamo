@@ -1,6 +1,7 @@
 ---
 type: decision-request
-state: open
+state: done
+closed: "2026-12-04"
 owner: founder
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -42,3 +43,4 @@ The night of 2026-12-04 closed what was done or obsolete and built what needed n
 - 2026-12-04T08:30Z opened by copilot / parent-session (opus)
 - 2026-12-04T07:20Z copilot / parent-session (opus): line 9 added: the shared leg of ci.yml went past its budget twice (316 s, cancelled) with the checks of pull request 11; the language check was made to read only the files it judges, which was not enough.
 - 2026-12-04T08:15Z copilot / parent-session (opus): line 9 withdrawn, nothing left to decide: the test task of shared now runs only the files Bazel cannot run, as pytest.bzl declares, and the checks run together; the shared leg passed in 250 s and pull request 11 merged.
+- 2026-12-04T12:00Z done by copilot / branch-governance (sonnet) from cocreiamo: resolved: the founder answered «ok tutto» on 2026-12-04, and later «si fai tutto» to the branch taxonomy. Lines 1 to 8 are applied by one pull request (branch chore/branch-governance) and recorded in architecture/decisions/2026-12-04-branch-governance-and-the-doubtful-cases-of-the-night.md: 1 the main rule enabled in code (applies after the merge); 2 no resource for private vulnerability reporting, so configured-by-hand.yaml and the work item; 3 the second exception to the rule on person names; 4 the branch-wave class dropped; 5 the postmortem template and its check; 6 the five skill-text records closed; 7 the accepted gap recorded; 8 Renovate in two steps.

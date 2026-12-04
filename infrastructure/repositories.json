@@ -2,7 +2,7 @@
     "anima": {
         "allow_auto_merge": true,
         "allow_merge_commit": true,
-        "allow_rebase_merge": true,
+        "allow_rebase_merge": false,
         "allow_squash_merge": true,
         "allow_update_branch": false,
         "delete_branch_on_merge": true,
@@ -15,7 +15,7 @@
     "cocreiamo": {
         "allow_auto_merge": true,
         "allow_merge_commit": true,
-        "allow_rebase_merge": true,
+        "allow_rebase_merge": false,
         "allow_squash_merge": true,
         "allow_update_branch": false,
         "delete_branch_on_merge": true,
@@ -28,7 +28,7 @@
     "cocreiamo-private": {
         "allow_auto_merge": true,
         "allow_merge_commit": true,
-        "allow_rebase_merge": true,
+        "allow_rebase_merge": false,
         "allow_squash_merge": true,
         "allow_update_branch": false,
         "delete_branch_on_merge": true,
@@ -41,7 +41,7 @@
     "iambilotta-www": {
         "allow_auto_merge": true,
         "allow_merge_commit": true,
-        "allow_rebase_merge": true,
+        "allow_rebase_merge": false,
         "allow_squash_merge": true,
         "allow_update_branch": false,
         "delete_branch_on_merge": true,

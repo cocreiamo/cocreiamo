@@ -1,3 +1,4 @@
+load("@pypi//:requirements.bzl", "requirement")
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:pytest.bzl", "pytest_suite")
 load("//shared/bazel:python_tool.bzl", "python_tool")
@@ -24,7 +25,9 @@ pytest_suite(
         "test_workflows.py",
     ],
     sandboxed_off = {
+        "test_interfaces.py": "reads the descriptors of the whole tree",
         "test_practice.py": "reads the tracked files of the whole tree",
+        "test_schemas.py": "reads the tracked files of the whole tree and runs the validator of the machine",
         "test_public_addresses.py": "reads the tracked files of the whole tree",
         "test_security_policy.py": "reads the tracked files of the whole tree",
         "test_text_language.py": "reads the tracked files of the whole tree",
@@ -34,6 +37,7 @@ pytest_suite(
         "test_root_tasks.py": "runs mise and pnpm",
     },
     mise_only = {
+        "test_branches.py": "reads the model exported by bazelisk",
         "test_comments.py": "runs mise tasks, which run bazelisk",
         "test_files.py": "runs mise tasks that run bazelisk",
         "test_hooks.py": "runs the hooks with the machine shell and its temporary root",
@@ -80,6 +84,11 @@ python_tool(
 )
 
 python_tool(
+    name = "branches_check",
+    main = "mise-tasks/branches/branches_check.py",
+)
+
+python_tool(
     name = "flaky_check",
     main = "mise-tasks/flaky/flaky_check.py",
     data = ["mise-tasks/work/work_tool.py"],
@@ -88,6 +97,18 @@ python_tool(
 python_tool(
     name = "generate_tool",
     main = "mise-tasks/generate/generate_tool.py",
+)
+
+python_tool(
+    name = "interfaces_check",
+    main = "mise-tasks/interfaces/interfaces_check.py",
+    deps = [requirement("pyyaml")],
+)
+
+python_tool(
+    name = "schemas_check",
+    main = "mise-tasks/schemas/schemas_check.py",
+    data = ["mise-tasks/tree_files.py"],
 )
 
 python_tool(

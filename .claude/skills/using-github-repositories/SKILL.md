@@ -22,7 +22,7 @@ How repositories and what hangs from them behave, each rule with how it is known
 ## Rules
 
 1. **Making a repository public publishes every commit reachable from any ref**, the head refs of closed pull requests included, which a rewrite of the default branch does not remove. To publish with a clean history we deleted the repository and created it again with one commit (done on 2026-11-30). Unverified: that the refs of pull requests survive a rewrite was not checked against the vendor's documentation.
-2. **A new container package of the organization is public from its creation**, by the organization's default, so what is pushed as a new package is public at once. Observed on 2026-11-29 and 2026-11-30. The record `work/2026-11-29-three-facts-about-packages-from-the-platforms-publication.md` of this repository records the opposite, a new package private, read on the settings page on 2026-11-29: the two are not reconciled, so look at the package after its first push.
+2. **A new container package of the organization is public from its creation**, by the organization's default, so what is pushed as a new package is public at once. Observed on 2026-11-29 and 2026-11-30. The first reading, of 2026-11-29 on the settings page, said a new package is private; it was corrected on 2026-11-30 after two mirrored packages were public from their creation (a decision of the founder of 2026-11-28 sets the default). Which setting produces the default was not read again: look at the package after its first push.
 3. **No interface changes the visibility of a GitHub package by API.** Observed on 2026-11-29 and 2026-11-30.
 4. **Which repository's workflows may read or write a GitHub package is a role set on the package's page, and can be set only once the package exists**, so the first push comes before the access. Observed on 2026-11-29 and 2026-11-30.
 5. **An App's installation token can sign in to the registry but cannot push a package of the organization.** Observed on 2026-11-29 ([learning](https://github.com/cocreiamo/architecture/blob/main/learnings/2026-11-29-an-app-token-cannot-write-an-organization-package.md) of `cocreiamo/infrastructure`).
@@ -34,6 +34,7 @@ How repositories and what hangs from them behave, each rule with how it is known
 11. **Fork with the command line and update with `gh repo sync`.** Not: expecting a fork to be small, because it copies all branches and tags; or workflows to run in it, because they are disabled by default.
 12. **A shallow clone of a submodule fetches only the default branch**: fetch the release tag explicitly.
 13. **A commit made through the API by a workflow is signed by GitHub**, which satisfies a signed-commits rule; to move a branch, `gh api --method PATCH repos/<owner>/<repo>/git/refs/heads/<branch>`.
+14. **The right to write a released package belongs to a repository with one branch that only copies a digest**: the product sends it an event from an Environment that only its default branch enters, and the credentials reach that Environment from the platform's pipeline, never from a person (the pattern of rule 10 of `skills/verifying-hosted-first/SKILL.md`). Observed on 2026-11-29 (infrastructure ADR 0013, requirement R41 there).
 
 ## Questions to answer before proposing
 
