@@ -191,6 +191,7 @@ usage = '''
 arg "<base>" help="The revision to compare with, for example origin/main" default="origin/main"
 arg "[targets]" help="The affected test targets, already computed: none for no test, //... for every one" var=#true required=#false
 '''
+shell = "bash -c"
 run = '''
 if [ -n "${usage_targets:-}" ]; then
   read -ra given <<< "$usage_targets"

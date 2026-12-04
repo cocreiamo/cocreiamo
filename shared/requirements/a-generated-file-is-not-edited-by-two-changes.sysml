@@ -3,11 +3,11 @@ package AGeneratedFileIsNotEditedByTwoChanges {
     private import Traceability::*;
 
     requirement aGeneratedFileIsNotEditedByTwoChanges {
-        doc /* A file that a generator writes from other files and that is only
-             * read shall be generated where it is read and not committed, so
-             * that two changes never edit it. A committed file that carries a
-             * generated marker in its first two lines shall be named in a
-             * register that may only become shorter. */
+        doc /* The toolchain shall write a file that a generator makes from other
+             * files, and that is only read, where it is read, and never commit
+             * it, so that two changes never edit it; the register of the
+             * committed files that carry a generated marker in their first two
+             * lines only becomes shorter. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-ci-and-checks-run-in-parallel-and-generated-files-are-not-committed"; }
         @Characteristics { type = RequirementType::quality; rationale = "Every change that adds a record rewrote the same index, so parallel changes conflicted on it."; }
