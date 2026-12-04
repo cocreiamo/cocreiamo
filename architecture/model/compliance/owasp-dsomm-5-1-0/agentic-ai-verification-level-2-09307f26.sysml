@@ -1,0 +1,21 @@
+/* OWASP DSOMM 5.1.0 (data release v5.1.0), Agentic AI / Verification / level 2, activity 09307f26-bf34-49c2-828e-649130876978, in the organization's words.
+ *
+ * Evidence: architecture stakeholder: founder-decides-design, autonomy-by-risk-class; shared: legal-text-is-merged-only-after-the-founder-reads-it
+ * Gap: None.
+ */
+package OwaspDsomm09307f26 {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement specificationsAreReadByTheFounderBeforeBuilding {
+        doc /* The organization shall have the founder decide a design on one recommendation before an agent builds it. */
+        @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "09307f26-bf34-49c2-828e-649130876978"; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "The founder owns architecture and decides design before work starts."; }
+        subject organization : Organization;
+    }
+
+    verification def validateSpecificationsAreReadByTheFounderBeforeBuilding {
+        subject organization : Organization;
+        objective { verify specificationsAreReadByTheFounderBeforeBuilding; }
+    }
+}

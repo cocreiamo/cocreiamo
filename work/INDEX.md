@@ -52,17 +52,22 @@
 - [Run the test sheriff on failed runs](2026-12-03-run-the-test-sheriff-on-failed-runs.md): owner platform, priority normal
 - [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
+- [Compliance profile of OWASP DSOMM 5.1.0](2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md): owner founder, priority normal
+- [DSOMM gap: evaluate a component before adopting it](2026-12-04-evaluate-a-component-before-adopting-it.md): owner platform, priority normal
+- [DSOMM gap: harden and probe the Workers and the sites](2026-12-04-harden-and-probe-the-workers-and-the-sites.md): owner platform, priority normal
 - [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
 - [Measure and gate test coverage](2026-12-04-measure-and-gate-test-coverage.md): owner platform, priority normal
 - [Move the client tenants to the private monorepo](2026-12-04-move-the-client-tenants-to-the-private-monorepo.md): owner platform, priority normal
 - [Property tests and a dynamic scan for the Workers and the sites](2026-12-04-property-tests-and-a-dynamic-scan-for-the-workers-and-sites.md): owner platform, priority normal
 - [Refresh third-party snapshots with Copybara](2026-12-04-refresh-third-party-snapshots-with-copybara.md): owner platform, priority normal
 - [Releases carry provenance, an SBOM and a signature](2026-12-04-releases-carry-provenance-an-sbom-and-a-signature.md): owner platform, priority normal
+- [DSOMM gap: require and check sign-in with more than one factor](2026-12-04-require-and-check-multi-factor-sign-in.md): owner platform, priority normal
 - [Review the factory dispatcher](2026-12-04-review-the-factory-dispatcher.md): owner platform, priority normal
 - [Scan the cloud and environment configuration](2026-12-04-scan-the-cloud-and-environment-configuration.md): owner platform, priority normal
 - [Sign the contributor licence agreement with a workflow](2026-12-04-sign-the-contributor-licence-agreement-with-a-workflow.md): owner platform, priority normal
 - [Triage scanner findings with suppressions and exploit likelihood](2026-12-04-triage-scanner-findings-with-suppressions-and-exploit-likelihood.md): owner platform, priority normal
 - [Turn secret scanning alerts into work records](2026-12-04-turn-secret-scanning-alerts-into-work-records.md): owner platform, priority normal
+- [DSOMM gap: security rules and a register for the AI agents](2026-12-04-write-security-rules-and-a-register-for-ai-agents.md): owner platform, priority normal
 - [Write the security case and the test policy](2026-12-04-write-the-security-case-and-the-test-policy.md): owner platform, priority normal
 - [ISO 12207 gap: analysis records, validation criteria and activation records](2026-12-03-analysis-assumptions-validation-criteria-and-activation.md): owner founder, priority low
 - [anima applies the decisions on the contradictions after the freeze](2026-12-03-anima-applies-the-decisions-on-the-contradictions-after-the-freeze.md): owner platform, priority low
@@ -73,10 +78,13 @@
 - [ISO 12207 gap: operation support, maintenance data and disposal records](2026-12-03-operation-maintenance-and-disposal-records.md): owner founder, priority low
 - [The memory of the parent session holds only preferences and pointers](2026-12-03-the-parent-sessions-memory-moves-to-git.md): owner founder, priority low
 - [The private repository rogita has no GitHub merge queue on the Team plan](2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md): owner platform, priority low
+- [DSOMM gap: logs and metrics of the Workers](2026-12-04-collect-logs-and-metrics-of-the-workers.md): owner platform, priority low
 - [Decide on a second reviewer whose approval counts](2026-12-04-decide-on-a-second-reviewer-whose-approval-counts.md): owner platform, priority low
+- [DSOMM gap: the people practices for an organization of one person](2026-12-04-decide-the-people-practices-of-dsomm-for-one-person.md): owner founder, priority low
 - [Inventories and a decommissioning process](2026-12-04-inventories-and-a-decommissioning-process.md): owner platform, priority low
 - [Register the OpenSSF Best Practices badge](2026-12-04-register-the-openssf-best-practices-badge.md): owner platform, priority low
 - [Security metrics and central audit logs](2026-12-04-security-metrics-and-central-audit-logs.md): owner platform, priority low
+- [DSOMM gap: a recovery plan for the critical components](2026-12-04-write-a-recovery-plan-for-the-critical-components.md): owner founder, priority low
 
 ### Problem report
 

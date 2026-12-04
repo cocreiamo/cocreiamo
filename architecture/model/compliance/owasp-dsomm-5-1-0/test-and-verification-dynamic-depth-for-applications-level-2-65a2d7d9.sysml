@@ -1,0 +1,21 @@
+/* OWASP DSOMM 5.1.0 (data release v5.1.0), Test and Verification / Dynamic depth for applications / level 2, activity 65a2d7d9-5441-46bf-a4e3-f76919857750, in the organization's words.
+ *
+ * Evidence: None needed; the activity does not apply.
+ * Gap: None: not applicable.
+ */
+package OwaspDsomm65a2d7d9 {
+    private import Traceability::*;
+    private import Structure::*;
+
+    requirement dynamicScanCoversEveryRoleOfTheService {
+        doc /* The organization shall run the dynamic scan signed in as each role that the service has. */
+        @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "65a2d7d9-5441-46bf-a4e3-f76919857750"; }
+        @Applicability { applicability = ApplicabilityKind::notApplicable; rationale = "The services have no user roles: the sites are public and the writing services know a job token only."; }
+        subject organization : Organization;
+    }
+
+    verification def validateDynamicScanCoversEveryRoleOfTheService {
+        subject organization : Organization;
+        objective { verify dynamicScanCoversEveryRoleOfTheService; }
+    }
+}
