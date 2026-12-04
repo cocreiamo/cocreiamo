@@ -11,4 +11,4 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 
 [tasks.check]
 description = "Run every check"
-run = "true"
+run = "uv run --locked --project $SHARED pytest -q --rootdir . tests"
