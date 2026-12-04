@@ -11,6 +11,10 @@
 # shared: the standards, the roles, the hooks and the generator every folder obeys.
 /shared/ @cocreiamo/founder
 
+# anima: the requirements of the product, written before any code.
+/anima/requirements/ @cocreiamo/founder
+/anima/ee/ @cocreiamo/founder
+
 # architecture: the strategy, the decisions and the portfolio.
 /architecture/strategy/ @cocreiamo/founder
 /architecture/decisions/ @cocreiamo/founder

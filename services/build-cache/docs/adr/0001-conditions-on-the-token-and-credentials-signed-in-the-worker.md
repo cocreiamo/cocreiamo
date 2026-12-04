@@ -1,10 +1,13 @@
 ---
 number: 1
 title: A job proves what it is with its token, and the Worker signs the credentials itself
-status: superseded by ADR-0002
+status: superseded
 date: 2026-11-30
 decision-makers:
   - founder
+links:
+  - target: 2
+    kind: supersededby
 ---
 
 # A job proves what it is with its token, and the Worker signs the credentials itself
