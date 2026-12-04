@@ -252,7 +252,7 @@ resource "github_repository_ruleset" "green_refs" {
   }
 }
 
-# The release tags of the components (`<component path>/v<semver>`, the
+# The release tags of the components (`<component>-v<semver>`, the
 # baseline of a release): never deleted or moved, for everyone, with no bypass
 # (GAP-009).
 resource "github_repository_ruleset" "release_tags" {
@@ -265,7 +265,7 @@ resource "github_repository_ruleset" "release_tags" {
 
   conditions {
     ref_name {
-      include = ["refs/tags/**/v*"]
+      include = ["refs/tags/*-v*"]
       exclude = []
     }
   }

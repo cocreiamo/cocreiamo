@@ -21,7 +21,7 @@ touches: ["infrastructure/configured-by-hand.yaml"]
 
 ## Description
 
-The founder asked that the tags `<component path>/v*` and the green refs `green/*` of the public monorepo be created only by the pipeline. The rulesets `release-tags` and `green-refs` of `infrastructure/source-control/rules.tf` forbid deletion and force push for everyone. Restricting creation needs the App that promotes as the only bypass actor, and the platform shows who bypasses a ruleset only to an identity that can write it (GAP-009), so the code would differ at every plan. Do it as the rule `agent-tags` of the product was done: set by the pipeline, then listed in `infrastructure/configured-by-hand.yaml` (the entry exists and says it is not set yet). Read the rule back from the platform and update the entry.
+The founder asked that the tags `<component>-v*` and the green refs `green/*` of the public monorepo be created only by the pipeline. The rulesets `release-tags` and `green-refs` of `infrastructure/source-control/rules.tf` forbid deletion and force push for everyone. Restricting creation needs the App that promotes as the only bypass actor, and the platform shows who bypasses a ruleset only to an identity that can write it (GAP-009), so the code would differ at every plan. Do it as the rule `agent-tags` of the product was done: set by the pipeline, then listed in `infrastructure/configured-by-hand.yaml` (the entry exists and says it is not set yet). Read the rule back from the platform and update the entry.
 
 ## Log
 

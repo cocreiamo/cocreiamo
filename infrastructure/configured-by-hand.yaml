@@ -77,7 +77,7 @@ github:
     why: who bypasses a ruleset is shown only to an identity that can write it (GAP-009); set on 2026-12-01. Its companion on every branch, agent-branches, stopped the merge queue and was deleted that day (architecture/learnings/2026-12-01-a-ruleset-on-every-branch-stops-the-merge-queue.md)
   - what: private vulnerability reporting of the public monorepo (the Security tab takes reports in private), turned on
     why: the provider (integrations/github 6.13.0) has no resource or attribute for it; SECURITY.md sends reporters to it; decided by the founder on 2026-12-04, work record `work/2026-12-04-turn-on-private-vulnerability-reporting.md`; to be done by a person with the sign-in of an administrator (`gh api -X PUT repos/cocreiamo/cocreiamo/private-vulnerability-reporting`) and read back
-  - what: the restriction of who may create a release tag (`<component>/v*`) or a green ref (`green/*`) of the public monorepo, to the App that promotes
+  - what: the restriction of who may create a release tag (`<component>-v*`) or a green ref (`green/*`) of the public monorepo, to the App that promotes
     why: who bypasses a ruleset is shown only to an identity that can write it (GAP-009), so the code cannot declare the bypass without a difference at every plan; the code holds the rules that forbid deletion and force push (rulesets green-refs and release-tags), the creation rule is set by the pipeline like agent-tags of the product; decided by the founder on 2026-12-04, not set yet
   - what: the repositories each of those two Apps is installed on
     why: the platform lets only a person's sign-in change them, not an App, so the pipeline cannot (GAP-010); set on 2026-11-28

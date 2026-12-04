@@ -312,7 +312,7 @@ run "green_refs_and_release_tags_are_never_moved_or_deleted" {
       github_repository_ruleset.green_refs["cocreiamo"].rules[0].deletion,
       github_repository_ruleset.release_tags["cocreiamo"].enforcement == "active",
       github_repository_ruleset.release_tags["cocreiamo"].target == "tag",
-      github_repository_ruleset.release_tags["cocreiamo"].conditions[0].ref_name[0].include == tolist(["refs/tags/**/v*"]),
+      github_repository_ruleset.release_tags["cocreiamo"].conditions[0].ref_name[0].include == tolist(["refs/tags/*-v*"]),
       github_repository_ruleset.release_tags["cocreiamo"].rules[0].non_fast_forward,
       github_repository_ruleset.release_tags["cocreiamo"].rules[0].deletion,
       length(github_repository_ruleset.green_refs["cocreiamo"].bypass_actors) == 0,
