@@ -101,6 +101,8 @@ github:
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)
     why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`
+  - what: the installations of the Apps cocreiamo-infrastructure and cocreiamo-infrastructure-plan on the repository cocreiamo (the monorepo)
+    why: the platform lets only a person's sign-in change which repositories an installation reaches, not an App (GAP-010); done on 2026-12-04 so that the pipeline, which now runs from the monorepo, can plan and apply to GitHub
   - what: the role each repository holds on a released package for its workflows (the repository that publishes writes it, the product reads it)
     why: the access of a package is a setting of its page, with no description in the code; set on 2026-11-29 and, for the product, lowered to reading on 2026-11-30 after a release was seen published through the repository that publishes (ADR-0013)
   - what: a new package of the organization is public by default
@@ -132,6 +134,8 @@ google_workspace:
     why: no interface
 
 google_cloud:
+  - what: the first widening of the attribute condition of the provider `github` of the federation pool, by `gcloud`, to accept the repository id of the monorepo besides the old one (the same condition `bootstrap/identity.tf` now describes)
+    why: the pipeline cannot sign in from the monorepo before it is trusted, and the unit that describes the trust is applied by hand, from the same monorepo; done on 2026-12-04 and then confirmed by the first apply of the bootstrap, which reports no difference on it. The old repository id leaves the condition in a later change
   - what: the billing account and its payment profile
     why: no interface; the roles on it are described by the code
   - what: the consent screen and the client of the Google sign-in used by Cloudflare Access
@@ -139,7 +143,7 @@ google_cloud:
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline
-    why: no change to what the pipeline may do is applied by the pipeline (ADR-0009), and the bootstrap cannot reach this platform by hand without a stored credential; their trust was pointed at this repository and its two Environments on 2026-11-28
+    why: no change to what the pipeline may do is applied by the pipeline (ADR-0009), and the bootstrap cannot reach this platform by hand without a stored credential; their trust was pointed at the repository cocreiamo/infrastructure and its two Environments on 2026-11-28; on 2026-12-04, for the clean cut to the monorepo, it was widened by hand to also accept the subjects of cocreiamo/cocreiamo for the Environments plan, apply and apply-auto, and the subjects of the old repository are removed by hand once a run of the monorepo has applied
   - what: who receives the bounces and complaints of sent mail
     why: a person's address, confirmed from that person's mailbox
   - what: the root user and its passkey

@@ -14,8 +14,6 @@ flowchart LR
     end
     subgraph repo["Repositories"]
         repo_infrastructure["infrastructure: the platform as code"]
-        repo__github[".github: shared standards and workflows"]
-        repo_architecture["architecture: the organization's architecture repository"]
         repo_cocreiamo["cocreiamo: the organization's monorepo"]
         repo_cocreiamo_private["cocreiamo-private: the organization's private monorepo"]
         repo_sites["sites: the Worker that serves the sites"]
@@ -73,9 +71,9 @@ flowchart LR
     unit_build_cache -->|"writes its tokens"| repo_build_cache
     repo_sites -->|"deploys"| edge_sites_worker
     repo_build_cache -->|"deploys"| edge_cache_worker
-    repo_cocreiamo_www -->|"calls the workflow of a site"| repo__github
-    repo_iambilotta_www -->|"calls the workflow of a site"| repo__github
-    repo__github -->|"uses its actions"| repo_sites
+    repo_cocreiamo_www -->|"calls the workflow of a site"| repo_cocreiamo
+    repo_iambilotta_www -->|"calls the workflow of a site"| repo_cocreiamo
+    repo_cocreiamo -->|"uses its actions"| repo_sites
     repo_cocreiamo_www -->|"publishes, from main"| edge_site_buckets
     repo_iambilotta_www -->|"publishes, from main"| edge_site_buckets
     edge_sites_worker -->|"reads the live version"| edge_site_buckets
@@ -84,7 +82,7 @@ flowchart LR
     repo_anima -->|"reads, anyone; writes, with those credentials"| edge_cache_bucket
     repo_anima -->|"asks a copy, from main"| repo_publish
     repo_publish -->|"writes the released image"| host_registry
-    repo_infrastructure -->|"hands a key over, to propose updates"| repo_infrastructure
+    repo_infrastructure -->|"hands a key over, to propose updates"| repo_cocreiamo
     repo_infrastructure -->|"proposes updates, to every repository it lists"| repo_sites
     repo_infrastructure -->|"proposes updates"| repo_cocreiamo_private
     repo_infrastructure -->|"hands a key over"| repo_anima
@@ -93,7 +91,7 @@ flowchart LR
     unit_status -->|"attaches the names status.<site>"| edge_status_worker
     repo_status -->|"deploys"| edge_status_worker
     edge_status_worker -->|"queues the checks, keeps what changes"| edge_status_store
-    repo__github -->|"sends a site's configuration, with a token of the run"| edge_status_worker
+    repo_cocreiamo -->|"sends a site's configuration, with a token of the run"| edge_status_worker
     person_visitor -->|"reads a status page"| edge_status_worker
     unit_sites -->|"writes"| edge_site_list
     edge_sites_worker -->|"reads which bucket to serve"| edge_site_list

@@ -214,7 +214,7 @@ run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
 
   assert {
     condition = alltrue([
-      for name in ["infrastructure-main", "anima-main", "sites-main", "build-cache-main", "status-main", "architecture-main", "dotgithub-main"] :
+      for name in ["infrastructure-main", "anima-main", "sites-main", "build-cache-main", "status-main"] :
       length(github_repository_ruleset.this[name].rules[0].merge_queue) == 1
     ])
     error_message = "The main rule of a public repository whose checks report in the queue must use the merge queue."

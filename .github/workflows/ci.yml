@@ -79,7 +79,7 @@ jobs:
       mise-version: 2026.11.16
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
-      timeout-minutes: 10
+      timeout-minutes: 5
 
   shared:
     needs: changes

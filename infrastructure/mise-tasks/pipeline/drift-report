@@ -11,7 +11,9 @@
 # the token of the App that proposes updates, so that the platform signs them.
 #
 # Needs GH_TOKEN (that token), GITHUB_REPOSITORY, and `mise run work:index`
-# (the index of the records is part of the change).
+# (the index of the records is part of the change). It runs in the folder
+# `infrastructure/` of the monorepo: the files are written there, and the
+# platform is told their paths from the root of the repository.
 set -euo pipefail
 
 summary="${1:?the summary file}"
@@ -30,12 +32,14 @@ if [ -n "$open" ]; then
     branch="$(jq -r .headRefName <<<"$open")"
     day="${branch#drift/}"
 fi
+# The path of this folder from the root of the repository; empty outside one.
+prefix="$(git rev-parse --show-prefix 2>/dev/null || true)"
 record="work/$day-drift-the-resources-differ-from-the-code.md"
 
 # What the record already says of the earlier days, to which today's line is added.
 log="- $now, $who: opened by the daily drift check, $run."
 if [ -n "$number" ]; then
-    before="$(gh api "repos/$repo/contents/$record?ref=$branch" --jq .content | base64 -d)"
+    before="$(gh api "repos/$repo/contents/$prefix$record?ref=$branch" --jq .content | base64 -d)"
     log="$(sed -n '/^## Log$/,$p' <<<"$before" | tail -n +3)"
     log="$log"$'\n'"- $now, $who: still different, $run."
 fi
@@ -74,8 +78,8 @@ fi
 
 put() {
     local file="$1" sha args
-    sha="$(gh api "repos/$repo/contents/$file?ref=$branch" --jq .sha 2>/dev/null || true)"
-    args=(-X PUT "repos/$repo/contents/$file" -f branch="$branch"
+    sha="$(gh api "repos/$repo/contents/$prefix$file?ref=$branch" --jq .sha 2>/dev/null || true)"
+    args=(-X PUT "repos/$repo/contents/$prefix$file" -f branch="$branch"
         -f message="chore: record the drift seen on $day"$'\n\n'"Authored-By: $who"
         -f content="$(base64 -w0 "$file")")
     if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi

@@ -5,8 +5,8 @@ name: Updates
 # It applies nothing: a pull request is merged by a person, after its checks.
 
 on:
-  # DISABLED in the import (the daily schedule is off): the Environment `updates` and its App
-  # key do not exist in this repository yet.
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions: {}

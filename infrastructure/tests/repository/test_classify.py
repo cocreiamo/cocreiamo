@@ -174,6 +174,36 @@ def test_the_files_the_apply_runs_from_make_a_door_of_the_commit_detects_violati
     )
 
 
+def test_a_commit_of_the_monorepo_names_its_files_from_the_root():
+    # Git names the files of a commit from the root of the repository: this folder's
+    # control files carry its name, the workflows and the tool runner's are at the root.
+    for path in (
+        "infrastructure/doors.toml",
+        "infrastructure/mise-tasks/pipeline/classify_tool.py",
+        "infrastructure/secrets/handovers",
+        "infrastructure/bootstrap/identity.tf",
+        ".github/workflows/apply.yml",
+        ".github/actions/install-tools/action.yml",
+        "mise.toml",
+        "mise.lock",
+    ):
+        assert reasons({"dns": one(["update"])}, changed=[path]) == ["control file"], (
+            path
+        )
+
+
+def test_a_commit_of_the_monorepo_names_its_files_from_the_root_detects_violation():
+    # What is not a control file of this folder, or of the root, is no door.
+    for path in (
+        "infrastructure/dns/zones.tf",
+        "infrastructure/work/x.md",
+        "services/status/mise.toml",
+        "www/bootstrap/page.html",
+        "architecture/doors.toml",
+    ):
+        assert reasons({"dns": one(["update"])}, changed=[path]) == [], path
+
+
 def test_the_apps_and_the_merge_settings_that_differ_are_doors():
     assert reasons({"u": one(["update"])}, apps_differ=True) == [
         "the Apps differ from their files"

@@ -11,21 +11,12 @@ import re
 import subprocess
 from pathlib import Path
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = ROOT.parent / ".github" / "workflows"
 TASKS = ROOT / "mise-tasks" / "pipeline"
 MARKER = "marker-7f3a9c-never-public"
-
-# The workflows of the infrastructure pipeline are moved to the root `.github/workflows/` and
-# disabled in the import of the monorepo (no trigger, no job of the old shape); these checks read
-# their triggers and jobs, so they return with the workflows, in the round named here.
-SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
-    "the pipeline workflows are disabled in the import; see "
-    "work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
-)
 
 
 def workflow(name):
@@ -263,7 +254,6 @@ def without_command(job, fragment):
     job["steps"] = [s for s in job["steps"] if fragment not in s.get("run", "")]
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_every_change_planned():
     assert not planned_faults(workflow("plan.yml"), workflow_texts())
 
@@ -477,12 +467,10 @@ def drift_faults(drift):
     return faults
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported():
     assert not drift_faults(workflow("drift.yml"))
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_drift_reported_detects_violation():
     drift = workflow("drift.yml")
 
@@ -938,3 +926,68 @@ def test_merge_settings_of_a_repository_not_created_yet_detects_violation(tmp_pa
     )
     assert again.returncode == 1
     assert "could not be read" in again.stderr
+
+
+# What a failed run says: the summary, the address and the place of each error, and never its detail.
+
+
+def load_diagnostics():
+    from importlib.machinery import SourceFileLoader
+    from importlib.util import module_from_spec, spec_from_loader
+
+    loader = SourceFileLoader("diagnostics", str(TASKS / "diagnostics"))
+    module = module_from_spec(spec_from_loader("diagnostics", loader))
+    loader.exec_module(module)
+    return module
+
+
+FAILED_LOG = f"""[source-control] Initializing the backend...
+[source-control] ╷
+[source-control] │ Error: PUT https://api.example.invalid/environments: 403 Resource not accessible
+[source-control] │
+[source-control] │   with github_repository_environment.updates,
+[source-control] │   on environments.tf line 38, in resource "github_repository_environment" "updates":
+[source-control] │   38: resource "github_repository_environment" "updates" {{
+[source-control] │
+[source-control] │ the detail holds {MARKER} and ::add-mask::x
+[source-control] ╵
+"""
+
+
+def test_a_failed_unit_says_why_without_the_detail():
+    module = load_diagnostics()
+    found = module.diagnostics(FAILED_LOG.splitlines())
+    assert [(unit, kind) for unit, kind, _ in found] == [
+        ("source-control", "error"),
+        ("source-control", "at"),
+        ("source-control", "in"),
+    ]
+    text = "\n".join(
+        module.render(found, [], lambda _text, _values: [], ["source-control"])
+    )
+    assert "failed: source-control" in text
+    assert "403 Resource not accessible" in text
+    assert "github_repository_environment.updates" in text
+    assert "environments.tf line 38" in text
+    assert MARKER not in text
+    assert "::" not in text
+
+
+def test_a_failed_unit_says_why_without_the_detail_detects_violation():
+    module = load_diagnostics()
+    found = module.diagnostics(FAILED_LOG.splitlines())
+    # A summary that holds a private value is not printed, and its place is said.
+    text = "\n".join(
+        module.render(
+            found,
+            [("x/inputs.enc.yaml: k", "403")],
+            module.load_leak_check().findings,
+            [],
+        )
+    )
+    assert "403 Resource" not in text
+    assert "x/inputs.enc.yaml: k" in text
+    # A failure with no diagnostic at all is said, not hidden.
+    assert "no error diagnostic" in "\n".join(
+        module.render([], [], lambda _t, _v: [], ["dns"])
+    )

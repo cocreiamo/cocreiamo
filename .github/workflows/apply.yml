@@ -8,8 +8,23 @@ name: Apply
 # cancelled or refused leaves nothing behind that a later run would miss.
 
 on:
-  # DISABLED in the import: the pipeline of the old repository stays the live one until the
-  # round that switches it (bound to the repository id of the identity federation).
+  push:
+    branches: [main]
+    # A merge that touches no unit and nothing the pipeline runs has nothing
+    # to plan; the drift check plans everything every day besides. The folder
+    # of the pipeline is one folder of the monorepo: a merge elsewhere has
+    # nothing to plan either.
+    paths:
+      - "infrastructure/**"
+      - "!infrastructure/docs/**"
+      - "!infrastructure/skills/**"
+      - "!infrastructure/model/**"
+      - "!infrastructure/tests/**"
+      - "!infrastructure/**/*.md"
+      - "!infrastructure/configured-by-hand.yaml"
+      - "!infrastructure/deadlines.yaml"
+      - ".github/workflows/apply.yml"
+      - ".github/actions/install-tools/**"
   workflow_dispatch:
 
 permissions: {}
@@ -49,10 +64,10 @@ jobs:
           fetch-depth: 2
       - id: handover
         run: git diff --quiet HEAD~1 -- secrets/handovers secrets/token-permissions secrets/apply || echo "changed=true" >> "$GITHUB_OUTPUT"
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: ./.github/actions/install-tools
         with:
-          version: 2026.11.16
-          working_directory: infrastructure
+          folder: infrastructure
+          mise-version: 2026.11.16
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           workload_identity_provider: ${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
@@ -105,10 +120,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: ./.github/actions/install-tools
         with:
-          version: 2026.11.16
-          working_directory: infrastructure
+          folder: infrastructure
+          mise-version: 2026.11.16
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           workload_identity_provider: ${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
