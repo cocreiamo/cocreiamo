@@ -36,6 +36,10 @@ variables {
 
   cloudflare_account_id = "cccccccccccccccccccccccccccccccc"
   pipeline_token_ids    = { plan = "dddddddddddddddddddddddddddddddd", apply = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" }
+  pipeline_token_held = {
+    plan  = ["{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6"]
+    apply = ["{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb4", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5"]
+  }
   merge_settings = {
     squash-only = {
       allow_auto_merge            = true
@@ -351,5 +355,65 @@ run "pipeline_tokens_hold_their_permissions" {
       token.policies[0].effect == "allow" && keys(jsondecode(token.policies[0].resources)) == ["com.cloudflare.api.account.cccccccccccccccccccccccccccccccc"]
     ])
     error_message = "The permissions are those of the account and nothing narrower or wider."
+  }
+}
+
+# What each token holds today, read from the platform by the task that writes
+# the inputs, is kept by the update: the permissions declared plus the policies
+# of pipeline_token_other_policies cover it.
+run "pipeline_tokens_keep_what_the_platform_holds" {
+  command = plan
+
+  variables {
+    pipeline_token_held = {
+      plan  = ["{\"com.cloudflare.api.zone.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa7", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1"]
+      apply = ["{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1"]
+    }
+    pipeline_token_other_policies = {
+      plan = [{
+        effect            = "allow"
+        resources         = "{\"com.cloudflare.api.zone.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\":\"*\"}"
+        permission_groups = [{ id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa7" }]
+      }]
+      apply = []
+    }
+  }
+
+  assert {
+    condition     = length(cloudflare_account_token.pipeline["plan"].policies) == 2
+    error_message = "A policy the platform holds and the code does not declare must stay on the token."
+  }
+}
+
+run "pipeline_tokens_keep_what_the_platform_holds_detects_violation" {
+  command = plan
+
+  variables {
+    pipeline_token_held = {
+      plan  = ["{\"com.cloudflare.api.zone.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa7"]
+      apply = []
+    }
+  }
+
+  expect_failures = [cloudflare_account_token.pipeline["plan"]]
+}
+
+run "pipeline_tokens_keep_what_the_platform_holds_refuses_a_missing_reading" {
+  command = plan
+
+  variables {
+    pipeline_token_held = { plan = [] }
+  }
+
+  expect_failures = [cloudflare_account_token.pipeline["apply"]]
+}
+
+# The old repository is deleted: its jobs are no longer accepted.
+run "federation_trusts_only_the_monorepo" {
+  command = plan
+
+  assert {
+    condition     = local.github_repository_ids == ["1482754803"]
+    error_message = "Only the monorepo's jobs may be accepted by the federation."
   }
 }
