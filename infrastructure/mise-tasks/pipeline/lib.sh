@@ -5,7 +5,10 @@
 # output goes to a file, the file is encrypted with the key of the state, and
 # what is printed is the result of each unit and nothing else.
 
-root="${MISE_PROJECT_ROOT:-$(git rev-parse --show-toplevel)/infrastructure}"
+top="$(git rev-parse --show-toplevel)"
+# The folder of the monorepo, or the top of a throwaway tree of the tests.
+if [ -f "$top/infrastructure/root.hcl" ]; then top="$top/infrastructure"; fi
+root="${MISE_PROJECT_ROOT:-$top}"
 out="$root/.cache/pipeline"
 
 # On a runner the sign-in is the federated identity of the job (ADR-0006). On

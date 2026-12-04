@@ -29,12 +29,12 @@ resource "github_repository_environment_deployment_policy" "promote_from_main" {
   branch_pattern = "main"
 }
 
-# Where this repository proposes updates to the others (ADR-0016): the job
+# Where the monorepo proposes updates to the others (ADR-0016): the job
 # that runs the tool enters this Environment only from the default branch,
 # and finds there the App that opens the pull requests. Its key is handed
 # over by the pipeline (secrets/handovers); its identifier grants nothing.
 resource "github_repository_environment" "updates" {
-  repository  = "infrastructure"
+  repository  = "cocreiamo"
   environment = "updates"
 
   deployment_branch_policy {
@@ -44,13 +44,13 @@ resource "github_repository_environment" "updates" {
 }
 
 resource "github_repository_environment_deployment_policy" "updates_from_main" {
-  repository     = "infrastructure"
+  repository     = "cocreiamo"
   environment    = github_repository_environment.updates.environment
   branch_pattern = "main"
 }
 
 resource "github_actions_environment_variable" "updates_app" {
-  repository    = "infrastructure"
+  repository    = "cocreiamo"
   environment   = github_repository_environment.updates.environment
   variable_name = "BOT_APP_CLIENT_ID"
   value         = "Iv23lilczWQ3Po0SKHjh"

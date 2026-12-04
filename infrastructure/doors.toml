@@ -51,8 +51,11 @@ enabled = false
 # Paths whose change in the commit being applied makes the whole apply a door:
 # the gate, its list, the credentials and what they are handed to.
 [control]
+#
+# The paths are read from this folder, `infrastructure/`; a commit of the monorepo names its
+# files from the root, so `root_paths` are read from there: the workflows, which GitHub reads
+# only from the root, and the tool runner's own files.
 paths = [
-  ".github/workflows/**",
   ".sops.yaml",
   "apps/**",
   "bootstrap/**",
@@ -62,6 +65,12 @@ paths = [
   "mise.toml",
   "root.hcl",
   "secrets/**",
+]
+root_paths = [
+  ".github/actions/**",
+  ".github/workflows/**",
+  "mise.lock",
+  "mise.toml",
 ]
 
 # The verdict of the reviewer: the commit status the judge writes on the head of

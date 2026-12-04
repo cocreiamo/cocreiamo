@@ -45,8 +45,12 @@ run "test_R44_build_cache_written_only_with_short_credentials" {
     error_message = "The token that deploys the Worker holds no permission on the objects of a bucket."
   }
   assert {
-    condition     = alltrue([for secret in github_actions_secret.worker : secret.repository == "build-cache"])
-    error_message = "Every credential goes to the repository of the Worker, none to a product's."
+    condition     = alltrue([for secret in github_actions_environment_secret.worker : secret.repository == "cocreiamo" && secret.environment == "deploy-build-cache"])
+    error_message = "Every credential goes to the Environment of the deploy in the monorepo, none to a product's."
+  }
+  assert {
+    condition     = github_repository_environment_deployment_policy.deploy_from_main.branch_pattern == "main"
+    error_message = "Only the main branch enters the Environment of the deploy."
   }
 }
 

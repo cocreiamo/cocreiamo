@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+# MISE description="Print what failed in a run of the units: for each failed unit, the errors OpenTofu reported, without their detail (ADR-0008)"
+#
+# A failed run used to say only `source-control: failed (run error)`, and the reason was in the
+# encrypted log. What OpenTofu prints stays out of the public log (ADR-0008): its detail may carry
+# a value. What is printed here is the part of each error diagnostic that does not: the summary
+# line (`Error: ...`, cut at 200 characters), the address of the resource (`with ...`) and the
+# place in the code (`on file line N`), which are already public in the code. A line that holds a
+# value of an encrypted file this identity can read is not printed; its kind is said instead. The
+# detail stays in the encrypted log of the artifact.
+#
+# Usage: diagnostics <log of the run> [<report of the run>]
+# Always exits 0: it explains a failure, and does not decide one.
+import json
+import re
+import sys
+from importlib.machinery import SourceFileLoader
+from importlib.util import module_from_spec, spec_from_loader
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+MOST_LINES = 60
+LONGEST = 200
+
+BOX = "│╷╵┌└|"
+# The unit is the prefix Terragrunt puts before a line of a unit, when it puts one.
+PREFIX = re.compile(r"^\s*\[(?P<unit>[A-Za-z0-9_./@-]+)\]\s*(?P<rest>.*)$")
+ERROR = re.compile(r"Error: (?P<text>.*)$")
+ADDRESS = re.compile(r"^\s*with (?P<text>[^\s,][^,]*?),?\s*$")
+PLACE = re.compile(r"^\s*on (?P<text>\S+ line \d+)\b")
+
+
+def load_leak_check():
+    loader = SourceFileLoader("leak_check", str(HERE / "leak-check"))
+    module = module_from_spec(spec_from_loader("leak_check", loader))
+    loader.exec_module(module)
+    return module
+
+
+def failed_units(report):
+    try:
+        return [e["Name"] for e in json.loads(report.read_text()) if e.get("Result") == "failed"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+
+
+def diagnostics(lines):
+    """[(unit or None, kind, text)] of the error diagnostics in `lines`: the summary, the address
+    and the place of each; nothing else of what OpenTofu printed."""
+    found = []
+    unit = None
+    for line in lines:
+        prefixed = PREFIX.match(line)
+        if prefixed:
+            unit, line = prefixed.group("unit"), prefixed.group("rest")
+        line = line.strip().lstrip(BOX).strip()
+        for kind, pattern in (("error", ERROR), ("at", ADDRESS), ("in", PLACE)):
+            matched = pattern.search(line) if kind == "error" else pattern.match(line)
+            if matched:
+                found.append((unit, kind, matched.group("text")[:LONGEST]))
+                break
+    return found
+
+
+def safe(text):
+    """A line that cannot give a command to the runner, and fits on one line."""
+    return text.replace("::", ": :").replace("\r", " ").replace("\n", " ")
+
+
+def render(found, values, findings, failed):
+    out = []
+    if failed:
+        out.append("failed: " + ", ".join(failed))
+    unit = object()
+    for owner, kind, text in found[:MOST_LINES]:
+        if owner != unit:
+            unit = owner
+            out.append(f"{owner or 'a unit'}:")
+        where = findings(text, values)
+        if where:
+            out.append(f"  {kind}: (not printed: it holds a value kept at {', '.join(where)})")
+        else:
+            out.append(f"  {kind}: {safe(text)}")
+    if len(found) > MOST_LINES:
+        out.append(f"  ... and {len(found) - MOST_LINES} more lines in the encrypted log")
+    if failed and not found:
+        out.append("no error diagnostic in the log: the failure is before OpenTofu, or in the encrypted log")
+    return out
+
+
+def main(argv):
+    if not argv:
+        print("usage: diagnostics <log> [<report>]", file=sys.stderr)
+        return 0
+    log = Path(argv[0])
+    failed = failed_units(Path(argv[1])) if len(argv) > 1 else []
+    try:
+        lines = log.read_text(errors="replace").splitlines()
+    except OSError:
+        lines = []
+    found = diagnostics(lines)
+    if not found and not failed:
+        return 0
+    leak_check = load_leak_check()
+    try:
+        values = list(leak_check.private_values())
+    except Exception:  # fail closed: without the list nothing of the diagnostics is printed
+        print("diagnostics: the values that must stay private could not be read: nothing is printed")
+        return 0
+    print("### Diagnostics")
+    print("\n".join(render(found, values, leak_check.findings, failed)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

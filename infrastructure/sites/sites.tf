@@ -177,14 +177,36 @@ resource "cloudflare_account_token" "deploy" {
   ]
 }
 
-resource "github_actions_secret" "deploy_account" {
+# The Environment the deploy of the Worker enters: only the default branch
+# enters it, because a workflow run on any ref runs that ref's own file and a
+# condition written in it cannot keep a credential from a branch. The
+# credentials of the deploy are its secrets.
+resource "github_repository_environment" "deploy" {
   repository  = var.worker_repository
+  environment = var.worker_environment
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "deploy_from_main" {
+  repository     = var.worker_repository
+  environment    = github_repository_environment.deploy.environment
+  branch_pattern = "main"
+}
+
+resource "github_actions_environment_secret" "deploy_account" {
+  repository  = var.worker_repository
+  environment = github_repository_environment.deploy.environment
   secret_name = "CLOUDFLARE_ACCOUNT_ID"
   value       = var.account_id
 }
 
-resource "github_actions_secret" "deploy_token" {
+resource "github_actions_environment_secret" "deploy_token" {
   repository  = var.worker_repository
+  environment = github_repository_environment.deploy.environment
   secret_name = "CLOUDFLARE_API_TOKEN"
   value       = cloudflare_account_token.deploy.value
 }

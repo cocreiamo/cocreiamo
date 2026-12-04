@@ -65,8 +65,12 @@ run "the_token_that_deploys_reaches_no_bucket" {
     error_message = "The token that deploys the Worker holds no permission on the objects of a bucket."
   }
   assert {
-    condition     = github_actions_secret.deploy_token.repository == "sites"
-    error_message = "The token that deploys goes to the repository of the Worker."
+    condition     = github_actions_environment_secret.deploy_token.repository == "cocreiamo" && github_actions_environment_secret.deploy_token.environment == "deploy-sites"
+    error_message = "The token that deploys goes to the Environment of the deploy in the monorepo."
+  }
+  assert {
+    condition     = github_repository_environment_deployment_policy.deploy_from_main.branch_pattern == "main"
+    error_message = "Only the main branch enters the Environment of the deploy."
   }
 }
 

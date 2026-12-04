@@ -1,9 +1,14 @@
 name: Deploy sites
 
 on:
-  # DISABLED in the import: no trigger but `workflow_dispatch`. The Cloudflare token is a repository
-  # secret of the old repository; the deploy returns on push to main (paths services/sites/**) when
-  # infrastructure writes it into the Environment `deploy-sites` of this repository.
+  # A change of the Worker reaches the platform once it is on main. The credentials are secrets of
+  # the Environment `deploy-sites`, which only the main branch enters (written by the unit `sites` of
+  # infrastructure/).
+  push:
+    branches: [main]
+    paths:
+      - "services/sites/**"
+      - ".github/workflows/deploy-sites.yml"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +41,7 @@ jobs:
           cache-dependency-path: package-lock.json
       - run: npm ci
       - run: npm test
-      # The token is written here by cocreiamo/infrastructure (unit sites).
+      # The token is written here by the unit sites of infrastructure/.
       - run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
