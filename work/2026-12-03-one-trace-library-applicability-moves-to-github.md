@@ -3,11 +3,12 @@ id: "2026-12-03-one-trace-library-applicability-moves-to-github"
 scope: architecture
 title: "One trace library: @Applicability and @Example move to .github"
 type: work-item
-state: open
+state: done
 owner: platform
 author: author / epic-8 (sonnet)
 priority: low
 created: "2026-12-03"
+closed: "2026-12-04"
 satisfies: none
 satisfies-reason: "The requirement this item serves is not written yet; the reverse extraction (2026-12-03-reverse-extraction-of-implied-requirements) derives it."
 links:
@@ -32,3 +33,4 @@ Done when `model/structure.sysml` holds only what is local, `mise run model:chec
 ## Log
 
 - 2026-12-03, author / epic-8 (sonnet) from architecture: created while moving the model of pull request 8 onto the library of `.github`. The work-record format has the type `work-item`; this is the founder copilot's «task».
+- 2026-12-04, author / close-the-12207-profile (sonnet): done, verified from the files: `@Applicability`, `ApplicabilityKind` and `@Example` are in `shared/requirements/traceability.sysml`; `architecture/model/structure.sysml` holds only the subject `Organization`; `model_sources.py` reads the markers of the shared library; `trace_tool` takes the directory of the model with `--model`, and `requirements:trace` runs over `model/` (task of `architecture/mise.toml`). `mise run //architecture:check` is the proof.

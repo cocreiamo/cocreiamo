@@ -31,3 +31,4 @@ Acceptance: the founder decided the proposal or changed it; the metamodel has a 
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / test-health (sonnet)
+- 2026-12-04, author / close-the-12207-profile (sonnet): left open: the item itself asks for the founder's decision on the proposal (the `integration` field and the section `Interface` of a problem report, the declaration of an interface in the model, the scheduled cross-repository check). The confirmation of the profile of 2026-12-04 does not cover it. Also note: the clause 6.4.8 of the profile now says that integration is the merge queue on main, not an integration branch of a wave.

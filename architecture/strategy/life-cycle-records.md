@@ -1,6 +1,6 @@
 # Records of the life cycle, without new record types
 
-What each life cycle process leaves as a record, using the records that exist: the decision, the work record, the problem report and the entries of the Log. No new record type is made here. Where a record has no place for a fact, the fact becomes a section or a line of the record that already carries the work, and the reason is given. It answers the clauses of the [12207 profile](../compliance/README.md) named in each section. Nothing here names a client, a contract or a person: a client is a codename, and the real name is encrypted where the infrastructure keeps it (ADR 0011 of the infrastructure).
+What each life cycle process leaves as a record, using the records that exist: the decision, the work record, the problem report and the entries of the Log. No new record type is made here. Where a record has no place for a fact, the fact becomes a section or a line of the record that already carries the work, and the reason is given. It answers the clauses of the [12207 profile](../compliance/README.md) named in each section. Nothing here names a client, a contract or a person: the records of real clients are in the private monorepo.
 
 ## Acquisition (6.1.1)
 
@@ -8,9 +8,34 @@ The register of [`allowed-providers.md`](allowed-providers.md) is the acquisitio
 
 ## Supply (6.1.2)
 
-A delivery to a client or a tenant is a work item of the repository that delivers it, and its Log is the supply record, in three lines: the scope (what was agreed, one sentence), the delivery (the link of the pull request or the release) and the acceptance (the date and the founder's one-line summary). The client is a codename. An agreement is not kept in git: what is kept is the scope line, and the contract, if any, is outside this repository. For a tenant the same three lines apply when the first one exists.
+For now the contract of a freelance client is a consulting engagement, each case on its own, not a standard supply agreement (the founder, 2026-12-04: [record](../decisions/2026-12-04-the-12207-profile-is-confirmed-and-freelance-supply-is-consulting.md)). The rule has four parts:
 
-Unverified: what counts as the agreement of a client, in the founder's freelance work, is the founder's to confirm.
+1. **One record per engagement.** It is a work item of the engagement, opened when the engagement starts and closed when it ends. Its Log is the history of the delivery.
+2. **Real clients are recorded only in the private monorepo** (`cocreiamo-private`), in the folder of the client, `freelance/<client>/`. This repository never holds the record of a real client, and never a real client name; it holds only this template and this rule.
+3. **The signed document, if any, is kept outside git** (where the founder keeps contracts), and the record says only where, not what it says.
+4. **A tenant** has the same record when the first one exists; a tenant's agreement is then a decision of the founder and is stated here.
+
+The template of the record, the sections of the work item that carries it:
+
+```markdown
+## Engagement
+
+- Scope: what was agreed, in one sentence.
+- Agreement: a consulting engagement; where the signed document is kept outside git (or: none, agreed by message on <date>).
+- Started: <date>. Ended: <date>.
+
+## Deliveries
+
+- <date>: <link of the pull request or the release>, one line on what was delivered.
+
+## Acceptance
+
+- <date>: how the client accepted it, in one line.
+
+## Closing
+
+- What was handed over, and the disposal of what is switched off (the checklist of Disposal below).
+```
 
 ## Analysis (6.4.6)
 
@@ -34,7 +59,7 @@ A problem report is the record of a failure. Its cost and its time are read, not
 
 ## Disposal (6.4.14)
 
-A disposal is a work item (the destroy that is approved, the repository that is archived, the tenant that ends) whose Description carries this checklist, filled in:
+A disposal is a work item (the destroy that is approved, the repository that is deleted or archived, the tenant that ends) whose Description carries this checklist, filled in. The first entry is [`the disposal of the five old repositories`](../../work/2026-12-04-disposal-of-five-old-repositories.md), 2026-12-04:
 
 - What was removed or switched off, and where it was.
 - What data was deleted, what was kept, and why each choice.

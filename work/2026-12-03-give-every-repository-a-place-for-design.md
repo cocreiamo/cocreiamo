@@ -31,3 +31,4 @@ Acceptance: the founder decided the proposal or changed it; the metamodel (`META
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / test-health (sonnet)
+- 2026-12-04, author / close-the-12207-profile (sonnet): left open: the proposal (a `model/design/` in each repository, `satisfy` relations, three checks, adoption one by one) awaits the founder's decision; the confirmation of the profile of 2026-12-04 does not cover it.
