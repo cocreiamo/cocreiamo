@@ -6,5 +6,5 @@ observed: "A job log shows every input a workflow passes to an action, variables
 evidence:
   - "the run of 2026-11-28 after pull request 56; docs/adr/0008-plan-visibility.md point 6"
 proposed_home: "check: mise-tasks/pipeline/leak-check"
-status: "promoted to docs/adr/0008-plan-visibility.md"
+status: "promoted to infrastructure/docs/adr/0008-plan-visibility.md at 1034732"
 ---

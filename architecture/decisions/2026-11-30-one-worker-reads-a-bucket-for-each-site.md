@@ -7,7 +7,7 @@ supersedes: none
 applied_in:
   - "docs/adr/0001-one-worker-and-a-bucket-for-each-site.md"
   - "wrangler.jsonc"
-recorded_by: implementer
+recorded_by: copilot
 authorises: []
 scope: ""
 class: ""

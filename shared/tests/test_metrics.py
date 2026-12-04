@@ -268,7 +268,7 @@ def test_metrics_are_generated_from_records_and_history(repository):
     assert not [p for p in repository.iterdir() if p.name not in ("work", ".git")], (
         "the task writes no file"
     )
-    assert run_task(ROOT).returncode == 0, "it runs on this repository"
+    assert run_task(ROOT.parent).returncode == 0, "it runs on the monorepo"
 
 
 def test_metrics_are_generated_from_records_and_history_detects_violation(

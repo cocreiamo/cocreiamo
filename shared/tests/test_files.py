@@ -77,7 +77,8 @@ def test_R9_workflows_secure_detects_violation(tmp_path):
 
 
 def test_R10_text_files_formatted():
-    passes(run(["prettier", "--check", "."]))
+    # One configuration for the whole monorepo: the check runs at its root.
+    passes(run(["prettier", "--check", "."], cwd=ROOT.parent))
 
 
 def test_R10_text_files_formatted_detects_violation(tmp_path):
@@ -86,7 +87,7 @@ def test_R10_text_files_formatted_detects_violation(tmp_path):
 
 
 def test_R11_toml_files_formatted():
-    passes(run(["taplo", "fmt", "--check"]))
+    passes(run(["taplo", "fmt", "--check"], cwd=ROOT.parent))
 
 
 def test_R11_toml_files_formatted_detects_violation(tmp_path):
@@ -98,7 +99,7 @@ def test_R11_toml_files_formatted_detects_violation(tmp_path):
 
 
 def test_R12_spelling_checked():
-    passes(run(["typos"]))
+    passes(run(["typos"], cwd=ROOT.parent))
 
 
 def test_R12_spelling_checked_detects_violation(tmp_path):
@@ -107,7 +108,7 @@ def test_R12_spelling_checked_detects_violation(tmp_path):
     (tmp_path / "bad.md").write_text(f"We {misspelt} the list.\n")
     assert run(["typos", str(tmp_path / "bad.md")]).returncode != 0
     # A quotation between guillemets is let through; the same misspelling outside it is not.
-    config = ["--config", str(ROOT / "_typos.toml")]
+    config = ["--config", str(ROOT.parent / "_typos.toml")]
     quoted = "«Irrevers" + "ibile»"
     (tmp_path / "good.md").write_text(f"Said: {quoted}.\n")
     assert run(["typos", *config, str(tmp_path / "good.md")]).returncode == 0

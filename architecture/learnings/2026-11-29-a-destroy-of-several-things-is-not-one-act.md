@@ -6,5 +6,5 @@ observed: "A destruction of several things can succeed in part: the platform ref
 evidence:
   - "pull requests 60 and 61; the platform's message that a zone of its own registrar cannot be deleted"
 proposed_home: "skill: the pipeline runbook"
-status: "promoted to docs/runbooks/pipeline.md"
+status: "promoted to infrastructure/docs/runbooks/pipeline.md at 1034732"
 ---

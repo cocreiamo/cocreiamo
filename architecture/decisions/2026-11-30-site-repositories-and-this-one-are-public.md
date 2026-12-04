@@ -6,7 +6,7 @@ words: "voglio i repo -www pubblici onestamente, anche sites pubblico"
 supersedes: none
 applied_in:
   - "The visibility of this repository, set by the platform."
-recorded_by: implementer
+recorded_by: copilot
 authorises: []
 scope: ""
 class: ""

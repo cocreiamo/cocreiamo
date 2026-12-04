@@ -285,7 +285,7 @@ def discover_static(root, source, entries):
                 continue
             try:
                 text = file.read_text()
-            except (UnicodeDecodeError, OSError):
+            except UnicodeDecodeError, OSError:
                 continue
             for match in compiled.finditer(text):
                 groups = [g for g in match.groups() if g is not None]

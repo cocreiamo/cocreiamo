@@ -7,7 +7,7 @@ supersedes: none
 applied_in:
   - "REUSE.toml"
   - "LICENSE"
-recorded_by: implementer
+recorded_by: copilot
 authorises: []
 scope: ""
 class: ""

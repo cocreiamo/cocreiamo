@@ -53,6 +53,12 @@ def texts():
             found[name] = path.read_text()
         except UnicodeDecodeError:
             continue
+    # The work records of this folder live in the one backlog of the monorepo, work/ at the
+    # root, marked `scope: infrastructure`; they are read here under their name in work/.
+    for path in sorted((ROOT.parent / "work").glob("*.md")):
+        text = path.read_text()
+        if "\nscope: infrastructure\n" in text:
+            found[f"work/{path.name}"] = text
     return found
 
 

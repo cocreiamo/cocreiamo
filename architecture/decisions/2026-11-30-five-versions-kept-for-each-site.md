@@ -6,7 +6,7 @@ words: "limite 5 versioni sito per cliente con auto-clean"
 supersedes: none
 applied_in:
   - "src/publish.js"
-recorded_by: implementer
+recorded_by: copilot
 authorises: []
 scope: ""
 class: ""

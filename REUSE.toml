@@ -17,6 +17,7 @@ path = [
   "infrastructure/**",
   "services/**",
   "shared/**",
+  "work/**",
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
