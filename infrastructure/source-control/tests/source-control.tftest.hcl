@@ -260,6 +260,11 @@ run "the_monorepo_is_created_public_and_empty_by_the_code" {
     ])
     error_message = "The monorepo must be created public, empty, with issues off and the dependency alerts on."
   }
+
+  assert {
+    condition     = github_repository.created["cocreiamo"].allow_forking && !github_repository.created["cocreiamo-private"].allow_forking
+    error_message = "Only a public repository allows forks: the organization refuses forking of a private one, and an update that asks it fails."
+  }
 }
 
 # The rule of the monorepo's main branch is the standard one with its required
