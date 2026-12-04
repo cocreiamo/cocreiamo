@@ -13,7 +13,7 @@ At each promotion a model reads all standards and the learnings register and wri
 ## Use this when
 
 - A promotion is prepared in a repository that holds standards.
-- Writing the review report (`references/templates/review-report.md`, to [`compliance/reviews/<promotion>.md`](../../../architecture/compliance/reviews)).
+- Writing the review report (`references/templates/review-report.md`, to `architecture/compliance/reviews/<promotion>.md`).
 
 ## Rules
 
@@ -30,4 +30,4 @@ The prompt:
 
 ## Where the result goes
 
-[`compliance/reviews/<promotion>.md`](../../../architecture/compliance/reviews); findings go to the backlog as tasks.
+`architecture/compliance/reviews/<promotion>.md`; findings go to the backlog as tasks.
