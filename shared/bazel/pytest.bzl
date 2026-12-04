@@ -32,5 +32,6 @@ def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, mise_only = 
             data = [":component"] + data,
             deps = [requirement("pytest"), requirement("pyyaml")],
             imports = [directory],
-            size = "small",
+            # A test that runs the tools of the machine or reads the whole tree takes longer.
+            size = "small" if not tags else "medium",
         )

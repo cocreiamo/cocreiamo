@@ -15,7 +15,6 @@ pytest_suite(
         "test_naming.py",
         "test_promote.py",
         "test_review.py",
-        "test_secrets.py",
         "test_task_names.py",
         "test_tree_files.py",
         "test_work.py",
@@ -26,6 +25,7 @@ pytest_suite(
     ],
     sandboxed_off = {
         "test_practice.py": "reads the tracked files of the whole tree",
+        "test_secrets.py": "runs the secret scanner of the machine",
         "test_test_coverage.py": "reads the whole tree to find the test files",
         "test_records.py": "runs adrs",
         "test_root_tasks.py": "runs mise and pnpm",

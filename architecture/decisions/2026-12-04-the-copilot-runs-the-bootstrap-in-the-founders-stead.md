@@ -12,7 +12,8 @@ authorises:
 scope: "the unit infrastructure/bootstrap of this repository, from the founder's session on their machine"
 class: "plan and apply of the bootstrap unit that rebinds the pipeline to the monorepo, with no destroy"
 end: "event: the first apply of the pipeline from the monorepo has been verified"
-applied_in: []
+applied_in:
+  - "infrastructure/bootstrap"
 recorded_by: copilot
 ---
 

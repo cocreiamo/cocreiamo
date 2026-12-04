@@ -8,11 +8,10 @@ shows as "the tool was called" and nothing real ever starts. No network.
 """
 
 import json
-import os
 import shutil
-import sys
 import stat
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest

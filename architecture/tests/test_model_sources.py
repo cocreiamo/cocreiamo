@@ -3,6 +3,7 @@
 import sys
 import unittest
 from pathlib import Path
+from typing import ClassVar
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mise-tasks" / "model"))
 import model_sources as ms
@@ -73,18 +74,14 @@ class SourcesTest(unittest.TestCase):
         self.assertNotIn("| b |", text)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class MatrixTest(unittest.TestCase):
-    CLAUSES = {
+    CLAUSES: ClassVar[dict] = {
         "b": [{"kind": "clause", "standard": "ISO 27001", "clause": "A.5.2"}],
         "a": [{"kind": "clause", "standard": "ISO 27001", "clause": "A.5.1"}],
         "c": [{"kind": "clause", "standard": "GDPR", "clause": "Art. 5"}],
         "d": [{"kind": "decision", "decision": "2026-01-01-d1"}],
     }
-    APPLICABILITIES = {n: {"applicability": "applies"} for n in "abc"}
+    APPLICABILITIES: ClassVar[dict] = {n: {"applicability": "applies"} for n in "abc"}
 
     def test_the_matrix_has_one_table_per_standard_and_one_row_per_clause(self):
         text = ms.matrix_text(self.CLAUSES, self.APPLICABILITIES, {"a": {}})
@@ -135,3 +132,7 @@ class MatrixTest(unittest.TestCase):
                 ms.matrix_text(self.CLAUSES, self.APPLICABILITIES, {})
             )
             self.assertEqual(len(self.copies_in(folder)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
