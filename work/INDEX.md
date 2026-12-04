@@ -107,6 +107,7 @@
 ### Decision request
 
 - [Decision request: design continuity with the founder together](2026-12-03-design-continuity-with-the-founder-together.md): owner founder, priority high
+- [Decision request: the doubtful cases of the night backlog triage](2026-12-04-decision-request-the-doubtful-cases-of-the-night-backlog-triage.md): owner founder, priority high
 
 ### Incident
 
