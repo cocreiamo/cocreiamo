@@ -12,19 +12,6 @@
         "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
         "web_commit_signoff_required": false
     },
-    "build-cache": {
-        "allow_auto_merge": true,
-        "allow_merge_commit": true,
-        "allow_rebase_merge": true,
-        "allow_squash_merge": true,
-        "allow_update_branch": false,
-        "delete_branch_on_merge": true,
-        "merge_commit_message": "PR_TITLE",
-        "merge_commit_title": "MERGE_MESSAGE",
-        "squash_merge_commit_message": "COMMIT_MESSAGES",
-        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
-        "web_commit_signoff_required": false
-    },
     "cocreiamo": {
         "allow_auto_merge": true,
         "allow_merge_commit": true,
@@ -39,19 +26,6 @@
         "web_commit_signoff_required": false
     },
     "cocreiamo-private": {
-        "allow_auto_merge": true,
-        "allow_merge_commit": true,
-        "allow_rebase_merge": true,
-        "allow_squash_merge": true,
-        "allow_update_branch": false,
-        "delete_branch_on_merge": true,
-        "merge_commit_message": "PR_TITLE",
-        "merge_commit_title": "MERGE_MESSAGE",
-        "squash_merge_commit_message": "COMMIT_MESSAGES",
-        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
-        "web_commit_signoff_required": false
-    },
-    "cocreiamo-www": {
         "allow_auto_merge": true,
         "allow_merge_commit": true,
         "allow_rebase_merge": true,
@@ -85,45 +59,6 @@
         "allow_update_branch": false,
         "delete_branch_on_merge": true,
         "has_issues": false,
-        "merge_commit_message": "PR_TITLE",
-        "merge_commit_title": "MERGE_MESSAGE",
-        "squash_merge_commit_message": "COMMIT_MESSAGES",
-        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
-        "web_commit_signoff_required": false
-    },
-    "publish": {
-        "allow_auto_merge": true,
-        "allow_merge_commit": true,
-        "allow_rebase_merge": true,
-        "allow_squash_merge": true,
-        "allow_update_branch": false,
-        "delete_branch_on_merge": true,
-        "merge_commit_message": "PR_TITLE",
-        "merge_commit_title": "MERGE_MESSAGE",
-        "squash_merge_commit_message": "COMMIT_MESSAGES",
-        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
-        "web_commit_signoff_required": false
-    },
-    "sites": {
-        "allow_auto_merge": true,
-        "allow_merge_commit": true,
-        "allow_rebase_merge": true,
-        "allow_squash_merge": true,
-        "allow_update_branch": false,
-        "delete_branch_on_merge": true,
-        "merge_commit_message": "PR_TITLE",
-        "merge_commit_title": "MERGE_MESSAGE",
-        "squash_merge_commit_message": "COMMIT_MESSAGES",
-        "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
-        "web_commit_signoff_required": false
-    },
-    "status": {
-        "allow_auto_merge": true,
-        "allow_merge_commit": true,
-        "allow_rebase_merge": true,
-        "allow_squash_merge": true,
-        "allow_update_branch": false,
-        "delete_branch_on_merge": true,
         "merge_commit_message": "PR_TITLE",
         "merge_commit_title": "MERGE_MESSAGE",
         "squash_merge_commit_message": "COMMIT_MESSAGES",
