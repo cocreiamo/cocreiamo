@@ -2,10 +2,10 @@
 // Worker: the last job of the shared site workflow sends the configuration of
 // the status page with curl. The test runs that request, as the workflow
 // words it, against a Pact mock server, and writes the contract to
-// contracts/ where the provider verifies it (services/status/tests/contract.test.js).
+// contracts/ where the provider verifies it (services/status/tests/contract/provider.node-test.mjs).
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -62,4 +62,6 @@ test("the publication sends the configuration of the status page", async () => {
             ]);
             assert.equal(stdout, "");
         });
+    // Pact writes the file without a final newline; the repository keeps one.
+    appendFileSync(resolve(here, "../../contracts/sites-workflow-status.json"), "\n");
 });
