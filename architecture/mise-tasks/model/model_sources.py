@@ -23,19 +23,6 @@ import trace_tool
 APPLICABILITIES = ("applies", "notApplicable")
 
 
-def combined_model():
-    """One file holding the trace library and every file of model/, the library and
-    structure.sysml first: the pilot exports one file, and a package of one file is
-    visible from the next."""
-    files = sorted((ROOT / "model").rglob("*.sysml"))
-    files.sort(key=lambda f: f.name != "structure.sysml")
-    files.insert(0, SHARED / "requirements" / "traceability.sysml")
-    target = ROOT / ".cache" / "model-all.sysml"
-    target.parent.mkdir(exist_ok=True)
-    target.write_text("\n".join(f.read_text() for f in files))
-    return target
-
-
 def marks(model, metadata):
     """{requirement identifier: fields} of every requirement marked with `@<metadata>`."""
     found = {}
@@ -95,7 +82,7 @@ def source_faults(names, sources, applicabilities, verified_names, decision_ids)
 
 
 def model_faults():
-    model = reader.export_model(combined_model(), SHARED)
+    model = reader.export_model(root=ROOT)
     decision_ids = {p.stem for p in (ROOT / "decisions").glob("*.md")}
     names = set(reader.requirement_docs(model))
     verified = set().union(*reader.verifications(model).values())
@@ -135,11 +122,8 @@ def matrix_text(sources, applicabilities, examples):
 
 
 def main():
-    if sys.argv[1:] == ["combine"]:
-        print(combined_model())
-        return 0
     if sys.argv[1:] == ["matrix"]:
-        model = reader.export_model(combined_model(), SHARED)
+        model = reader.export_model(root=ROOT)
         print(
             matrix_text(
                 reader.sources(model),

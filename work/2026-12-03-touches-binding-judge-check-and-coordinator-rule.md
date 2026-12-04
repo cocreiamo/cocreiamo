@@ -18,14 +18,14 @@ links:
 
 ## Description
 
-Gap 4 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../strategy/operating-model.md)); priority 4, in the order of that section.
+Gap 4 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 4, in the order of that section.
 
 `touches` binding: judge check and coordinator rule.
 
 ## Scope after the simplification of 2026-12-03
 
-The rule that no two work items with overlapping `touches` run in parallel is enforced by the deterministic dispatch workflow, not by a coordinator agent. See [`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md).
+The rule that no two work items with overlapping `touches` run in parallel is enforced by the deterministic dispatch workflow, not by a coordinator agent. See [`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md).
 
 ## Log
 
-- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform); scope updated.
+- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform); scope updated.

@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="Decide whether the pipeline approves this apply itself: switch on, plan clear, reviewer's verdict positive (ADR-0021)"
-#
-# Usage: mise run pipeline:gate -- --repository OWNER/NAME --sha SHA
-# Reads the switch of doors.toml and PLAN_CLEAR from the environment and gh's token;
-# writes auto=true|false to $GITHUB_OUTPUT. Any failure is auto=false.
-set -euo pipefail
-
-exec python -I "$(dirname "$0")/classify_tool.py" gate "$@"

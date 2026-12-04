@@ -120,7 +120,7 @@ The workflow refuses what it must not do rather than trusting its caller:
 - Bad: it does not work. The registry accepts the sign-in of an App's
   installation token and refuses its push to a package of the organization,
   whatever the package grants
-  ([learning](../learnings/2026-11-29-an-app-token-cannot-write-an-organization-package.md)).
+  ([learning](../../../architecture/learnings/2026-11-29-an-app-token-cannot-write-an-organization-package.md)).
 
 ### A personal token, held in the same Environment
 

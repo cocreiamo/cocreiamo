@@ -1,3 +1,18 @@
+load("@aspect_rules_js//js:defs.bzl", "js_test")
+load("@npm//:defs.bzl", "npm_link_all_packages")
 load("//shared/bazel:component.bzl", "component")
+
+npm_link_all_packages(name = "node_modules")
+
+js_test(
+    name = "npm_test",
+    chdir = package_name(),
+    data = [
+        ":files",
+        ":node_modules",
+    ],
+    entry_point = "test_main.mjs",
+    size = "large",
+)
 
 component(deps = ["//shared"])

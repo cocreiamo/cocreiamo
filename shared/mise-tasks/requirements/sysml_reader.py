@@ -11,32 +11,80 @@ import os
 import subprocess
 from pathlib import Path
 
-EXPORT = Path(__file__).resolve().parents[1] / "model" / "export"
+
+def monorepo_root(folder):
+    """The directory with MODULE.bazel that holds `folder`."""
+    for candidate in (folder, *folder.parents):
+        if (candidate / "MODULE.bazel").is_file():
+            return candidate
+    raise FileNotFoundError(f"no MODULE.bazel above {folder}")
 
 
-def export_model(source="requirements", root=None):
-    """Elements of a SysML file or of a directory of them (default: the model, read as
-    one), by id. `root` is the repository whose cache holds the export."""
-    root = Path(root or os.environ.get("MISE_PROJECT_ROOT") or Path.cwd())
-    env = {**os.environ, "MISE_PROJECT_ROOT": str(root)}
-    path = (
-        subprocess.run(
-            [
-                str(EXPORT),
-                str(Path(source) if Path(source).is_absolute() else root / source),
-            ],
-            cwd=root,
-            check=True,
-            capture_output=True,
-            text=True,
-            env=env,
-        )
-        .stdout.strip()
-        .splitlines()[-1]
+def _bazel(repository, *arguments):
+    return subprocess.run(
+        ["bazelisk", *arguments],
+        cwd=repository,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+
+
+def _export_directory(repository, directory):
+    """The export of a directory of SysML files outside any folder's target, by the same tools."""
+    labels = (
+        "//shared/bazel:sysml_export",
+        "@sysml_pilot//:to_json",
+        "@sysml_pilot//:library.tar",
     )
-    # The path is in the export cache, keyed by the hash of the model: never
-    # remove it.
-    exported = json.loads(Path(path).read_text())
+    quiet = ["--noshow_progress", "--ui_event_filters=-info"]
+    _bazel(repository, "build", *quiet, labels[0], labels[1])
+    pilot = "external/+http_archive+sysml_pilot"
+    tool = repository / "bazel-bin" / "shared" / "bazel" / "sysml_export"
+    exporter = repository / "bazel-bin" / pilot / "to_json"
+    library = (
+        Path(_bazel(repository, "info", "output_base").strip()) / pilot / "library.tar"
+    )
+    files = [
+        f"{file}={file.relative_to(directory)}"
+        for file in sorted(directory.rglob("*.sysml"))
+    ]
+    out = directory.parent / f"{directory.name}-export.json"
+    subprocess.run(
+        [tool, "--exporter", exporter, "--library", library, "--out", out, *files],
+        check=True,
+    )
+    return out
+
+
+def export_model(source=None, root=None):
+    """Elements of the model of a folder, by id: the JSON that Bazel builds as the target
+    `model_export` of the folder's BUILD.bazel, which caches it by the content of the model's
+    files. `root` is the folder (default: the working directory). A `source` that is a
+    directory outside `root` (a fixture of a test) is exported by the same tools instead."""
+    root = Path(root or os.environ.get("MISE_PROJECT_ROOT") or Path.cwd()).resolve()
+    repository = monorepo_root(root)
+    package = root.relative_to(repository).as_posix()
+    outside = (
+        source is not None
+        and Path(source).is_absolute()
+        and not Path(source).resolve().is_relative_to(root)
+    )
+    if outside:
+        path = _export_directory(repository, Path(source))
+        exported = json.loads(path.read_text())
+        elements = (e.get("payload", e) for e in exported)
+        return {e["@id"]: e for e in elements}
+    target = f"//{'' if package == '.' else package}:model_export"
+    subprocess.run(
+        ["bazelisk", "build", "--noshow_progress", "--ui_event_filters=-info", target],
+        cwd=repository,
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    name = "model_export.json"
+    path = repository / "bazel-bin" / ("" if package == "." else package) / name
+    exported = json.loads(path.read_text())
     elements = (e.get("payload", e) for e in exported)
     return {e["@id"]: e for e in elements}
 

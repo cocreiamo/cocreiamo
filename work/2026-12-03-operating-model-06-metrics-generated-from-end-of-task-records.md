@@ -17,13 +17,13 @@ links:
 
 ## Description
 
-Gap 6 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../strategy/operating-model.md)); priority 6, in the order of that section.
+Gap 6 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 6, in the order of that section.
 
 Metrics generated from end-of-task records.
 
 ## Log
 
-- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
+- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
 
 ## Log
 

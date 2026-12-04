@@ -66,7 +66,7 @@ links:
 
 ## Description
 
-The plan approved by the founder on 2026-12-03 to bring every repository to the operating model of [`strategy/operating-model.md`](../strategy/operating-model.md), in the order of [`decisions/2026-12-03-order-of-the-simplification-migration.md`](../decisions/2026-12-03-order-of-the-simplification-migration.md). Its children are the work items in the `links` of this record: the operating-model items and the other open work items of 2026-12-03, and the one of the reverse extraction.
+The plan approved by the founder on 2026-12-03 to bring every repository to the operating model of [`strategy/operating-model.md`](../architecture/strategy/operating-model.md), in the order of [`decisions/2026-12-03-order-of-the-simplification-migration.md`](../architecture/decisions/2026-12-03-order-of-the-simplification-migration.md). Its children are the work items in the `links` of this record: the operating-model items and the other open work items of 2026-12-03, and the one of the reverse extraction.
 
 The founder's words: «si» to the plan; «fermati e chiariamo piano senza che cambia in corsa»; «bisogna scrivere i requisiti sysml per il rispetto delle norme iso e tracciabilità a ritroso»; «e poi potremo estrapolare requisiti sysml a ritroso non esistenti da ciò che è stato fatto per vedere livello compliance».
 
@@ -86,7 +86,7 @@ The plan changes only by a founder decision. An agent that finds a reason to cha
 
 ## Shape at scale and the five gates (applies to every phase)
 
-The target is one person and about 600 pull requests a day, compliant with the ISO standards followed ([`the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day`](../decisions/2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day.md), section "Shape at scale" of [`strategy/operating-model.md`](../strategy/operating-model.md)). Merge never waits for a person; human friction stays only where harm is irreversible; the founder supervises the system, not the changes. Each phase is read against the five gates, and its exit criteria include the gates it touches:
+The target is one person and about 600 pull requests a day, compliant with the ISO standards followed ([`the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day`](../architecture/decisions/2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day.md), section "Shape at scale" of [`strategy/operating-model.md`](../architecture/strategy/operating-model.md)). Merge never waits for a person; human friction stays only where harm is irreversible; the founder supervises the system, not the changes. Each phase is read against the five gates, and its exit criteria include the gates it touches:
 
 1. Main green: required checks in the merge queue (tests, guard tests, requirements trace, signatures, secret scan, licences), under 10 to 15 minutes, on every repository that takes volume.
 2. Independent review: a verdict by another identity (the reviewer App); the judge rejects changes outside `touches`.
@@ -98,8 +98,8 @@ The comparison of what exists against the gates is [`work/2026-12-03-shape-at-sc
 
 ## Applies and the founder's stead (decisions 60 and 61)
 
-- Decision 60 ([`the-pipeline-approves-applies-by-itself-when-nothing-is-destroyed`](../decisions/2026-12-03-the-pipeline-approves-applies-by-itself-when-nothing-is-destroyed.md), founder: «si per tutto»): the pipeline approves an apply by itself when a check that reads the plan finds no destroy and no one-way door (failing closed) and the independent reviewer's verdict is positive, three checks in all with versioned, recoverable state. An apply that destroys something or touches a door (Apps, organization permissions, secrets) is approved by the founder with the passkey. To build in phase 3; until then the founder, through the session below, approves every apply, and the first macro apply stays with the founder.
-- Decision 61 ([`the-parent-session-acts-in-the-founders-stead`](../decisions/2026-12-03-the-parent-session-acts-in-the-founders-stead.md)): the parent session acts in the founder's stead, App installations and apply approvals included, after showing the founder what it does (a destruction is shown first, and the approval comment says that the session acts on the founder's approval). Only the passkey, the second factor and sudo mode stay with the founder. Gate 3 option A applies to the AI assistant, OpenClaw, not to the session.
+- Decision 60 ([`the-pipeline-approves-applies-by-itself-when-nothing-is-destroyed`](../architecture/decisions/2026-12-03-the-pipeline-approves-applies-by-itself-when-nothing-is-destroyed.md), founder: «si per tutto»): the pipeline approves an apply by itself when a check that reads the plan finds no destroy and no one-way door (failing closed) and the independent reviewer's verdict is positive, three checks in all with versioned, recoverable state. An apply that destroys something or touches a door (Apps, organization permissions, secrets) is approved by the founder with the passkey. To build in phase 3; until then the founder, through the session below, approves every apply, and the first macro apply stays with the founder.
+- Decision 61 ([`the-parent-session-acts-in-the-founders-stead`](../architecture/decisions/2026-12-03-the-parent-session-acts-in-the-founders-stead.md)): the parent session acts in the founder's stead, App installations and apply approvals included, after showing the founder what it does (a destruction is shown first, and the approval comment says that the session acts on the founder's approval). Only the passkey, the second factor and sudo mode stay with the founder. Gate 3 option A applies to the AI assistant, OpenClaw, not to the session.
 
 ## Phases
 
@@ -148,7 +148,7 @@ Exit: the 46 issues are gone, requirements trace to a stakeholder requirement or
 
 ### Phase 6: the public monorepo (founder's decision 64)
 
-Blocked by phases 3 and 4. The public repositories of the organization (not anima) become one public monorepo, and the private repositories one parallel private monorepo ([`decisions/2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo.md`](../decisions/2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo.md)). Children: [`work/2026-12-03-migrate-to-the-public-monorepo.md`](2026-12-03-migrate-to-the-public-monorepo.md) and [`work/2026-12-03-create-the-private-monorepo.md`](2026-12-03-create-the-private-monorepo.md).
+Blocked by phases 3 and 4. The public repositories of the organization (not anima) become one public monorepo, and the private repositories one parallel private monorepo ([`decisions/2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo.md`](../architecture/decisions/2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo.md)). Children: [`work/2026-12-03-migrate-to-the-public-monorepo.md`](2026-12-03-migrate-to-the-public-monorepo.md) and [`work/2026-12-03-create-the-private-monorepo.md`](2026-12-03-create-the-private-monorepo.md).
 
 Exit: the public repositories run as one monorepo with the shared checks green; the founder has set the criteria of "mature".
 

@@ -30,23 +30,32 @@ depends = ["install"]
 run = "npx wrangler deploy --dry-run"
 
 [tasks."model:check"]
-sources = ["model/**/*.sysml", "../../shared/requirements/**"]
-outputs = { auto = true }
 description = "Validate the SysML v2 requirements model"
-# The shared tasks take their own repository as the root: the validator they
-# download is kept in shared/.cache/, which the monorepo ignores.
-run = "MISE_PROJECT_ROOT=$SHARED $SHARED/mise-tasks/model/check $SHARED/requirements/traceability.sysml {{config_root}}/model/sites.sysml {{config_root}}/model/requirements"
+run = "bazelisk test //services/sites:model_check"
+
+[tasks."model:export"]
+description = "Export the model to JSON (Bazel caches it by the content of the files) and print the path of the JSON file"
+run = [
+  "bazelisk build --noshow_progress --ui_event_filters=-info //services/sites:model_export",
+  'echo "$(bazelisk info bazel-bin)/services/sites/model_export.json"',
+]
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source for each, a requirement for each verification, and the requirements each work item satisfies"
-# The trace library of shared/ and the model are assembled in one directory, which the shared check reads.
-run = '$SHARED/mise-tasks/requirements/trace --root {{config_root}} --model "$(mise-tasks/model/assemble)"'
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}} --model model'
+dir = "{{config_root}}"
+
+[tasks.generate]
+description = "Write every generated file (ADR index, list of pending tests)"
+depends = ["install"]
+run = 'python3 -I -B "$SHARED/mise-tasks/requirements/service_generate.py"'
 dir = "{{config_root}}"
 
 [tasks."generate:check"]
 description = "Fail if a generated file is out of date, a test verifies no requirement or a requirement has no verification; writes nothing"
 depends = ["install"]
-run = "mise-tasks/generate --check"
+run = 'python3 -I -B "$SHARED/mise-tasks/requirements/service_generate.py" --check'
+dir = "{{config_root}}"
 
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
@@ -54,9 +63,8 @@ depends = ["install"]
 run = ["npm run types"]
 
 [tasks.format]
-description = "Write the generated files, then format the repository's files"
-depends = ["generate"]
-run = ["ruff format --isolated mise-tasks/generate"]
+description = "Write the generated files; the root formats every file"
+run = "mise run generate"
 
 [tasks.check]
 description = "Run every check"
@@ -66,5 +74,4 @@ depends = [
   "lint",
   "worker:check",
   "requirements:trace",
-  "test",
 ]

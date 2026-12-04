@@ -7,6 +7,7 @@ feeds it a deliberately wrong input.
 """
 
 import subprocess
+import sys
 
 import language_tool as lt
 import trace_tool as tt
@@ -19,7 +20,12 @@ GOOD = "A tool shall fault a text that a test cannot decide."
 
 def task(name, *args):
     return subprocess.run(
-        [str(ROOT / "mise-tasks" / "requirements" / name), *args],
+        [
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks" / "requirements" / f"{name}_tool.py"),
+            *args,
+        ],
         cwd=ROOT,
         check=False,
         capture_output=True,

@@ -1,0 +1,23 @@
+load("@rules_java//java:java_binary.bzl", "java_binary")
+load("@rules_java//java:java_import.bzl", "java_import")
+
+package(default_visibility = ["//visibility:public"])
+
+java_import(
+    name = "jar",
+    jars = ["jupyter-sysml-kernel-0.63.1-all.jar"],
+)
+
+java_binary(
+    name = "shell",
+    main_class = "org.omg.sysml.interactive.SysMLInteractive",
+    runtime_deps = [":jar"],
+)
+
+java_binary(
+    name = "to_json",
+    main_class = "org.omg.sysml.xtext.util.SysML2JSON",
+    runtime_deps = [":jar"],
+)
+
+exports_files(["library.tar"])

@@ -19,4 +19,9 @@ package OnlySiteRepositoryConfigures {
         subject monitor : Monitor;
         objective { verify onlySiteRepositoryConfigures; }
     }
+
+    verification def test_a_repository_that_two_sites_name_configures_none {
+        subject monitor : Monitor;
+        objective { verify onlySiteRepositoryConfigures; }
+    }
 }

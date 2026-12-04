@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="Print which folders of the monorepo a change touches, as name=true|false lines for $GITHUB_OUTPUT"
-#
-# Usage: mise run ci:changed -- --base SHA --head SHA
-set -euo pipefail
-
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python -I -B "$here/changed_folders.py" "$@"

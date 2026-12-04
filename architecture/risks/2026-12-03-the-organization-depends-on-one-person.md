@@ -24,7 +24,7 @@ Impact high, likelihood medium. Confirmed by the founder, 2026-12-03 evening.
 
 ## Treatment plan
 
-Design continuity with the founder, together: [`design-continuity-with-the-founder-together`](../work/2026-12-03-design-continuity-with-the-founder-together.md). The answer is not written here.
+Design continuity with the founder, together: [`design-continuity-with-the-founder-together`](../../work/2026-12-03-design-continuity-with-the-founder-together.md). The answer is not written here.
 
 Treatment: accepted. The founder: «beh quando si inizia si è sempre cosi, è rischio accettato». The design work item above stays open as the way to reduce the exposure; the acceptance does not close the risk.
 

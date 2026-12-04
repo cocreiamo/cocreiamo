@@ -28,7 +28,7 @@ Scope: `.github`, `architecture`, `infrastructure`, `sites`, both websites, `sta
 
 To decide first, in a design note for the founder: layout of the folders, history import, how consumers that include `shared/` change, merge queue and required checks, release and publishing paths that must keep working, and what happens to the old repositories.
 
-Founder's words, [decision 64](../decisions/2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo.md): «prima avremo il monorepo, senza anima, e poi quando monorepo maturo importeremo anima lavorandoci solo dopo che te lo dico.»
+Founder's words, [decision 64](../architecture/decisions/2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo.md): «prima avremo il monorepo, senza anima, e poi quando monorepo maturo importeremo anima lavorandoci solo dopo che te lo dico.»
 
 Criteria of "mature": left for the founder to set; none is written here. Until the founder sets them, the import of anima (phase 7 of the epic) cannot be judged ready.
 

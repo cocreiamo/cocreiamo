@@ -19,7 +19,17 @@ UV_PROJECT_ENVIRONMENT = "{{config_root}}/.cache/venv"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
 
-# model:check and model:export are file tasks in mise-tasks/model/.
+
+[tasks."model:check"]
+description = "Validate the SysML v2 requirements model"
+run = "bazelisk test //shared:model_check"
+
+[tasks."model:export"]
+description = "Export the model to JSON (Bazel caches it by the content of the files) and print the path of the JSON file"
+run = [
+  "bazelisk build --noshow_progress --ui_event_filters=-info //shared:model_export",
+  'echo "$(bazelisk info bazel-bin)/shared/model_export.json"',
+]
 
 [tasks.format]
 description = "Format our own files"
@@ -35,7 +45,7 @@ run = [
   "mise run requirements:language",
   "mise run flaky:check",
   "mise run metrics:series-check",
-  "shellcheck mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch mise-tasks/naming/check mise-tasks/comments/check mise-tasks/lots/check mise-tasks/lots/status mise-tasks/lots/cost mise-tasks/lots/close mise-tasks/review/post-findings mise-tasks/review/set-verdict mise-tasks/setup/install mise-tasks/setup/check mise-tasks/generate/_default mise-tasks/generate/check mise-tasks/work/check mise-tasks/work/index/_default mise-tasks/work/index/check mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/work/next mise-tasks/ci/changed mise-tasks/due/scan mise-tasks/requirements/trace mise-tasks/requirements/language mise-tasks/requirements/view mise-tasks/secrets/check mise-tasks/flaky/check mise-tasks/metrics/report mise-tasks/metrics/series mise-tasks/metrics/series-check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash",
+  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote",
 ]
 
 [tasks.test]
@@ -45,3 +55,107 @@ run = "uv run --locked pytest"
 [tasks.setup]
 description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
 run = "mise run setup:install"
+
+[tasks."comments:check"]
+description = "Check that no comment is commented-out code or a to-do without an id (skills/writing-comments/SKILL.md)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:comments_check --'
+
+[tasks."due:scan"]
+description = "Turn the dates written in files into work records: deadlines, rotations, dispensations, flaky-test expiries, due and future records"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:due_scan --'
+
+[tasks."flaky:check"]
+description = "Check the register of flaky tests: each entry has its evidence, an owner work item and an expiry that has not passed"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:flaky_check --'
+
+[tasks.generate]
+description = "Generate the files Claude Code reads (.claude/skills, .claude/rules, .claude/agents, CLAUDE.md) from the neutral skills, agents and roles"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- write'
+
+[tasks."generate:check"]
+description = "Generate again in a temporary directory and fail on any difference with the committed generated files"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- check'
+
+[tasks."lots:check"]
+description = "Check the form of the brief and hand-back templates and of the register of lots in flight (skills/running-a-lot/SKILL.md)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- check'
+
+[tasks."lots:close"]
+description = "Post the close comment of a lot from a file of numbers, refusing anything that is not a known key with a whole number (references/templates/lot-close-comment.md)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- close'
+
+[tasks."lots:cost"]
+description = "Sum the close comments of the merged lots: tokens, seconds, rounds and findings; reads only"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- cost'
+
+[tasks."lots:status"]
+description = "List the open pull requests that are lots: state, checks, failing checks with links, verdict, files shared with another, the pull rule; reads only"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- status'
+
+[tasks."metrics:report"]
+description = "Print the measures of the way of working, read from the work records and the git history"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report --'
+
+[tasks."metrics:series"]
+description = "Append the last complete week of the measures to the time series of the repository (metrics/series.csv)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report -- --series metrics/series.csv'
+
+[tasks."metrics:series-check"]
+description = "Fail when the history of the time series ever deleted or changed a line"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report -- --check-series metrics/series.csv'
+
+[tasks."naming:check"]
+description = "Check that every name of the repository belongs to its class and matches its formula (naming.toml of the organization and of the repository)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:naming_check --'
+
+[tasks."requirements:language"]
+description = "Check the language of requirement text: vague terms, escape clauses, one shall, passive without an actor"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:language_tool --'
+
+[tasks."requirements:trace"]
+description = "Check the backward trace of the requirements: sources, verifications and work items"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool --'
+
+[tasks."requirements:view"]
+description = "Render the requirements of a repository into one Markdown view (SyRS, or StRS with --item strs), grouped by type"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:view_tool --'
+
+[tasks."review:post-findings"]
+description = "Post the findings of a judge as one review of type comment on the head commit of a pull request (skills/judging-a-lot/SKILL.md)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- post-findings'
+
+[tasks."review:set-verdict"]
+description = "Set the verdict of the judge, the commit status judge/verdict, on the full head commit of a pull request (skills/judging-a-lot/SKILL.md)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- set-verdict'
+
+[tasks."setup:check"]
+description = "Check that the installed adapters of the neutral hooks still match their source: the git hooks and the entry of Claude Code's Bash hook; fails naming what drifted"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:setup_tool -- check'
+
+[tasks."setup:install"]
+description = "Install the adapters of the neutral hooks in this project: the git hooks (lefthook) and the entry of Claude Code's Bash hook in .claude/settings.json; running it again changes nothing"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:setup_tool -- install'
+
+[tasks."work:check"]
+description = "Check the work records of work/ (memory/README.md)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- check'
+
+[tasks."work:claim"]
+description = "Claim an open work record by creating and pushing its branch work/<record>; never forces; fails when the branch exists"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- claim'
+
+[tasks."work:index"]
+description = "Write work/INDEX.md from the work records, grouped by state and type"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index'
+
+[tasks."work:index:check"]
+description = "Fail when work/INDEX.md differs from what work:index writes"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check'
+
+[tasks."work:next"]
+description = "Create the next occurrence of each closed work record that has `every`"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- next'
+
+[tasks."work:trailers"]
+description = "Check the Authored-By trailer of the commits of a pull request; warns, fails only with --strict"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- trailers'

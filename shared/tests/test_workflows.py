@@ -43,8 +43,9 @@ def step_with(steps, marker):
 def tool_install_faults(text):
     steps = steps_of(text)
     installs = step_with(steps, SETUP_ACTION)
-    restores = step_with(steps, "actions/cache/restore@")
-    saves = step_with(steps, "actions/cache/save@")
+    # The cache of the tool archives; the repository cache of Bazel has its own restore and save.
+    restores = step_with(step_with(steps, "actions/cache/restore@"), ARCHIVES)
+    saves = step_with(step_with(steps, "actions/cache/save@"), ARCHIVES)
     if len(installs) != 3 or len(restores) != 1 or len(saves) != 1:
         return ["not three installs, one restore and one save"]
     faults = []

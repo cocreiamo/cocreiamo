@@ -1,0 +1,28 @@
+---
+type: work-item
+state: open
+owner: platform
+assignee:
+author: copilot / parent-session (opus) from cocreiamo
+created: "2026-12-04"
+priority: high
+scope: infrastructure
+satisfies: none
+satisfies-reason: "from the gap report against OpenSSF Scorecard, Best Practices, SLSA and OWASP DSOMM of 2026-12-04; the requirements it serves are named in the description"
+outcome: change
+links:
+  [
+    "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
+  ]
+touches: ["infrastructure/source-control/**"]
+---
+
+# Protect the main branch of the public monorepo
+
+## Description
+
+The main ruleset of cocreiamo is written in `infrastructure/source-control/rules.tf` but disabled while the repository is in `history_pending_repositories`; read on 2026-12-04, the repository has no ruleset and no branch protection on main. Remove it from that list and give its rule the required check `required`, the merge queue, no force push or deletion and signed commits; apply. Closes Scorecard Branch-Protection and the DSOMM activity of a pull request before merging; serves `required-checks-run-in-the-merge-queue-and-are-never-skipped` and `pushed-branch-is-never-rewritten`.
+
+## Log
+
+- 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report

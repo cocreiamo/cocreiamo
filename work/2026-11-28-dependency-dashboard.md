@@ -36,8 +36,8 @@ The following updates encountered an error and will be retried. To force a retry
 
 The following updates have all been created. To force a retry/rebase of any, click on a checkbox below.
 
-- [ ] <!-- rebase-branch=renovate/jdx-mise-2026.x -->[chore(deps): update dependency jdx/mise to v2026.11.16](../pull/81)
-- [ ] <!-- rebase-branch=renovate/opentofu-1.x -->[chore(deps): update dependency opentofu to v1.13.11](../pull/103)
+- [ ] <!-- rebase-branch=renovate/jdx-mise-2026.x -->chore(deps): update dependency jdx/mise to v2026.11.16
+- [ ] <!-- rebase-branch=renovate/opentofu-1.x -->chore(deps): update dependency opentofu to v1.13.11
 - [ ] <!-- rebase-all-open-prs -->**Click on this checkbox to rebase all open PRs at once**
 
 ## Detected Dependencies

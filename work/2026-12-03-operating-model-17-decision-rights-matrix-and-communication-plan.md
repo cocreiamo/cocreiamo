@@ -18,10 +18,10 @@ links:
 
 ## Description
 
-Gap 17 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../strategy/operating-model.md)); added after gaps 1 and 2, priority 17.
+Gap 17 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); added after gaps 1 and 2, priority 17.
 
 Decision-rights matrix and communication plan.
 
 ## Log
 
-- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): checked, no change.
+- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): checked, no change.

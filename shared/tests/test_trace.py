@@ -6,6 +6,7 @@ companion test feeds it a deliberately wrong input.
 
 import shutil
 import subprocess
+import sys
 
 import trace_tool as tt
 from sysml_model import ROOT, requirement_docs, sources, verifications
@@ -37,7 +38,12 @@ NAMES = {"modelValid", "R1"}
 
 def run_trace(*args):
     return subprocess.run(
-        [str(ROOT / "mise-tasks" / "requirements" / "trace"), *args],
+        [
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/requirements/trace_tool.py"),
+            *args,
+        ],
         cwd=ROOT,
         check=False,
         capture_output=True,

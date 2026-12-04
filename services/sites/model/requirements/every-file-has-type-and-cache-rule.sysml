@@ -18,4 +18,9 @@ package EveryFileHasTypeAndCacheRule {
         subject server : Server;
         objective { verify everyFileHasTypeAndCacheRule; }
     }
+
+    verification def test_an_svg_is_not_given_a_charset {
+        subject server : Server;
+        objective { verify everyFileHasTypeAndCacheRule; }
+    }
 }

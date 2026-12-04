@@ -9,4 +9,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-The founder gave the words in answer to contradiction C04 of [`work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md`](../work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md). It agrees with [`2026-12-03-cozystack-is-the-target-and-comes-later`](2026-12-03-cozystack-is-the-target-and-comes-later.md): the engine image is the same on the lean server and on Cozystack.
+The founder gave the words in answer to contradiction C04 of [`work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md`](../../work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md). It agrees with [`2026-12-03-cozystack-is-the-target-and-comes-later`](2026-12-03-cozystack-is-the-target-and-comes-later.md): the engine image is the same on the lean server and on Cozystack.

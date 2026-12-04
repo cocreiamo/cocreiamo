@@ -53,7 +53,7 @@ what each thing gives to another; it is generated from `architecture.toml`.
 Copyright 2026 Cocreiamo di Bilotta Francesco.
 
 Licensed under the GNU Affero General Public License, version 3: see
-[LICENSE](LICENSE). What was adapted from other projects keeps their licence
+[LICENSE](../LICENSE). What was adapted from other projects keeps their licence
 (`REUSE.toml`).
 COCREIAMO is a trademark of Cocreiamo di Bilotta Francesco; the licence does
 not grant rights to use it.

@@ -119,10 +119,8 @@ def test_R12_spelling_checked_detects_violation(tmp_path):
 # ---- R13: Python and shell code ----------------------------------------------------
 
 SCRIPTS = [
-    "mise-tasks/model/check",
-    "mise-tasks/model/export",
-    "mise-tasks/model/fetch",
-    "mise-tasks/naming/check",
+    "mise-tasks/secrets/check",
+    "mise-tasks/workflows/check",
 ]
 
 

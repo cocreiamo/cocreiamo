@@ -42,4 +42,4 @@ The rules of this repository and the role it has on each package are kept in
 
 ## Licence
 
-Apache-2.0, see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](../LICENSE).

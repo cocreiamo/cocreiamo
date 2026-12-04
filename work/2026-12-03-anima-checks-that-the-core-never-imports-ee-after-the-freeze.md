@@ -32,7 +32,7 @@ requirement coreIndependentOfEe {
 }
 ```
 
-Source: [`the ee/ boundary is enforced by a check`](../decisions/2026-12-03-the-ee-boundary-is-enforced-by-a-check.md). The wording of `subject` and the verification follows the conventions of anima's model when it is written there.
+Source: [`the ee/ boundary is enforced by a check`](../architecture/decisions/2026-12-03-the-ee-boundary-is-enforced-by-a-check.md). The wording of `subject` and the verification follows the conventions of anima's model when it is written there.
 
 Verification, a check that runs in CI:
 

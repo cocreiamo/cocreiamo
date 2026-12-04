@@ -155,7 +155,7 @@ Founder, 2026-12-03, late afternoon: «pensa come sarebbe un'organizzazione comp
 2. Human friction only where harm is irreversible; elsewhere it is waste.
 3. The founder supervises the system, not the changes: states what to do, decides one-way doors, reads metrics, corrects rules.
 
-The standards require a defined process, verification evidence, independent review proportionate to risk, records and traceability, an accountable person and a periodic management review. They do not require a person per change. The exact clauses are fixed in the 12207 profile ([`work/2026-12-03-compliance-profile-12207-2026.md`](../work/2026-12-03-compliance-profile-12207-2026.md)); none is cited here.
+The standards require a defined process, verification evidence, independent review proportionate to risk, records and traceability, an accountable person and a periodic management review. They do not require a person per change. The exact clauses are fixed in the 12207 profile ([`work/2026-12-03-compliance-profile-12207-2026.md`](../../work/2026-12-03-compliance-profile-12207-2026.md)); none is cited here.
 
 **Five gates.**
 
@@ -167,9 +167,9 @@ The standards require a defined process, verification evidence, independent revi
 | 4. After merge        | Main red: automatic revert; promotion before release; kill switch                                                                 | machine                                                       | 0               |
 | 5. System supervision | A sample of pull requests re-read; metrics from the records (reverts, escaped defects); monthly review; learnings become rules    | the founder; it never blocks; daily digest and monthly review | digest          |
 
-Gate 3, reinforced: a one-way door closes only through an act that passes the founder's second factor in GitHub's interface, which a token alone cannot do. Reason: the copilot runs with the founder's identity and token, so it has the same powers, and API calls do not ask for the second factor. What GitHub offers for this, and where it falls short, is in [`work/2026-12-03-gate-3-second-factor-research.md`](../work/2026-12-03-gate-3-second-factor-research.md).
+Gate 3, reinforced: a one-way door closes only through an act that passes the founder's second factor in GitHub's interface, which a token alone cannot do. Reason: the copilot runs with the founder's identity and token, so it has the same powers, and API calls do not ask for the second factor. What GitHub offers for this, and where it falls short, is in [`work/2026-12-03-gate-3-second-factor-research.md`](../../work/2026-12-03-gate-3-second-factor-research.md).
 
-**Consequences of the scale.** Checks run in under 10 to 15 minutes; flaky tests are the main enemy (a flaky check is fixed or removed, never retried by hand); the merge queue batches. The comparison of the open pull requests and of the rulesets against these gates is in [`work/2026-12-03-shape-at-scale-comparison.md`](../work/2026-12-03-shape-at-scale-comparison.md).
+**Consequences of the scale.** Checks run in under 10 to 15 minutes; flaky tests are the main enemy (a flaky check is fixed or removed, never retried by hand); the merge queue batches. The comparison of the open pull requests and of the rulesets against these gates is in [`work/2026-12-03-shape-at-scale-comparison.md`](../../work/2026-12-03-shape-at-scale-comparison.md).
 
 ## Weaknesses (accepted, with mitigation)
 
@@ -188,27 +188,27 @@ Gate 3, reinforced: a one-way door closes only through an act that passes the fo
 
 After the simplification of 2026-12-03 the owner `enabling` reads `platform`; the work items carry the change in their Log. Each gap is a work item in `work/`, state `open`, in this order (priority = the number).
 
-1. [Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on](../work/2026-12-03-operating-model-01-guard-tests-and-static-workflow-analysis-as.md) (owner: platform)
-2. [Autonomous identity: two GitHub Apps, author and reviewer, plus the OpenClaw App, with least privilege, installed per repository (platform); the founder installs credentials](../work/2026-12-03-operating-model-02-autonomous-identity-a-github-app-per-role.md) (owner: platform)
-3. [Shared reusable workflows for dispatch, author, reviewer in .github, from anima's design (event-driven, concurrency, timeout, kill switch, egress firewall, transcript artifact)](../work/2026-12-03-operating-model-03-shared-reusable-workflows-for-coordinator-writer-reviewer.md) (owner: platform)
-4. [`touches` binding: judge check and dispatch rule](../work/2026-12-03-operating-model-04-touches-binding-judge-check-and-coordinator-rule.md) (owner: platform)
-5. [Autonomy levels by risk class in `.github` (standard + check of which classes may merge alone)](../work/2026-12-03-operating-model-05-autonomy-levels-by-risk-class-in-github.md) (owner: platform)
-6. [Metrics generated from end-of-task records](../work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md) (owner: platform)
-7. [Self-modification gate (agent configuration paths require the founder)](../work/2026-12-03-operating-model-07-self-modification-gate.md) (owner: platform)
-8. [Attack-case suite for agent configuration changes](../work/2026-12-03-operating-model-08-attack-case-suite-for-agent-configuration-changes.md) (owner: platform)
-9. [Replace the hosts register and `working-across-hosts` with `working-modes` (copilot and autonomous, hand-off)](../work/2026-12-03-operating-model-09-replace-the-hosts-register-and-working-across.md) (owner: platform)
-10. [The founder's session is the copilot (product management): briefs are work items in git, not temporary files](../work/2026-12-03-operating-model-10-the-coordinator-session-becomes-a-copilot-briefs.md) (owner: founder with the copilot)
-11. [Consumer alignment: every repository adopts `work/`, the generator, the shared workflows; AGENTS.md of consumers say "a work item in work/" instead of "an issue"](../work/2026-12-03-operating-model-11-consumer-alignment-every-repository-adopts-work-the.md) (owner: platform)
-12. [Delete GitHub issues after export and switch issues off (platform)](../work/2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md) (owner: platform)
-13. [Ticket fields, state machine and transition rights in the `work/` format; `Work:` trailer](../work/2026-12-03-operating-model-13-ticket-fields-state-machine-and-transition-rights.md) (owner: platform)
-14. [Migrate anima backlog and infrastructure gaps.toml to `work/`](../work/2026-12-03-operating-model-14-migrate-anima-backlog-and-infrastructure-gaps-toml.md) (owner: platform)
-15. [Fast lane for `work/`-only pull requests](../work/2026-12-03-operating-model-15-fast-lane-for-work-only-pull-requests.md) (owner: platform)
-16. [Event orchestration: cancel-in-progress per record; record-version binding; judge rejects stale deliveries](../work/2026-12-03-operating-model-16-event-orchestration-cancel-in-progress-per-record.md) (owner: platform)
-17. [Decision-rights matrix and communication plan](../work/2026-12-03-operating-model-17-decision-rights-matrix-and-communication-plan.md) (owner: founder)
-18. [Organization router: routing rules in git, people and channels in the secret store, reply endpoint (the reply path is OpenClaw's, not a separate endpoint: see the interface server)](../work/2026-12-03-operating-model-18-organization-router-routing-rules-in-git-people.md) (owner: platform)
-19. [Portfolio folder in architecture (epics with scope agreement) and the feature level in each product backlog; link checks (every product work item has a parent; every epic links a strategic theme)](../work/2026-12-03-operating-model-19-portfolio-folder-in-architecture-and-the-feature.md) (owner: platform)
-20. [Effectiveness review in learnings; owner and treatment plan in risks; `risks/` and `postmortems/` in architecture](../work/2026-12-03-operating-model-20-effectiveness-review-in-learnings-owner-and-treatment.md) (owner: platform)
-21. [Assistant service always available (gateway as a service, supported runtime)](../work/2026-12-03-operating-model-21-interface-server-as-code-with-openclaw-installed.md) (owner: founder)
-22. [OpenClaw's minimal identity (a GitHub App: write `work/` records, send `repository_dispatch`)](../work/2026-12-03-operating-model-22-openclaw-s-minimal-identity.md) (owner: platform)
-23. [Router in Actions delivering to OpenClaw](../work/2026-12-03-operating-model-23-router-in-actions-delivering-to-openclaw.md) (owner: platform)
-24. [Approval links for one-way doors in notifications](../work/2026-12-03-operating-model-24-approval-links-for-one-way-doors-in.md) (owner: platform)
+1. [Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on](../../work/2026-12-03-operating-model-01-guard-tests-and-static-workflow-analysis-as.md) (owner: platform)
+2. [Autonomous identity: two GitHub Apps, author and reviewer, plus the OpenClaw App, with least privilege, installed per repository (platform); the founder installs credentials](../../work/2026-12-03-operating-model-02-autonomous-identity-a-github-app-per-role.md) (owner: platform)
+3. Shared reusable workflows for dispatch, author, reviewer in .github, from anima's design (event-driven, concurrency, timeout, kill switch, egress firewall, transcript artifact) (owner: platform)
+4. `touches` binding: judge check and dispatch rule (owner: platform)
+5. [Autonomy levels by risk class in `.github` (standard + check of which classes may merge alone)](../../work/2026-12-03-operating-model-05-autonomy-levels-by-risk-class-in-github.md) (owner: platform)
+6. [Metrics generated from end-of-task records](../../work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md) (owner: platform)
+7. [Self-modification gate (agent configuration paths require the founder)](../../work/2026-12-03-operating-model-07-self-modification-gate.md) (owner: platform)
+8. Attack-case suite for agent configuration changes (owner: platform)
+9. [Replace the hosts register and `working-across-hosts` with `working-modes` (copilot and autonomous, hand-off)](../../work/2026-12-03-operating-model-09-replace-the-hosts-register-and-working-across.md) (owner: platform)
+10. The founder's session is the copilot (product management): briefs are work items in git, not temporary files (owner: founder with the copilot)
+11. Consumer alignment: every repository adopts `work/`, the generator, the shared workflows; AGENTS.md of consumers say "a work item in work/" instead of "an issue" (owner: platform)
+12. [Delete GitHub issues after export and switch issues off (platform)](../../work/2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md) (owner: platform)
+13. Ticket fields, state machine and transition rights in the `work/` format; `Work:` trailer (owner: platform)
+14. Migrate anima backlog and infrastructure gaps.toml to `work/` (owner: platform)
+15. [Fast lane for `work/`-only pull requests](../../work/2026-12-03-operating-model-15-fast-lane-for-work-only-pull-requests.md) (owner: platform)
+16. Event orchestration: cancel-in-progress per record; record-version binding; judge rejects stale deliveries (owner: platform)
+17. [Decision-rights matrix and communication plan](../../work/2026-12-03-operating-model-17-decision-rights-matrix-and-communication-plan.md) (owner: founder)
+18. [Organization router: routing rules in git, people and channels in the secret store, reply endpoint (the reply path is OpenClaw's, not a separate endpoint: see the interface server)](../../work/2026-12-03-operating-model-18-organization-router-routing-rules-in-git-people.md) (owner: platform)
+19. Portfolio folder in architecture (epics with scope agreement) and the feature level in each product backlog; link checks (every product work item has a parent; every epic links a strategic theme) (owner: platform)
+20. Effectiveness review in learnings; owner and treatment plan in risks; `risks/` and `postmortems/` in architecture (owner: platform)
+21. Assistant service always available (gateway as a service, supported runtime) (owner: founder)
+22. [OpenClaw's minimal identity (a GitHub App: write `work/` records, send `repository_dispatch`)](../../work/2026-12-03-operating-model-22-openclaw-s-minimal-identity.md) (owner: platform)
+23. [Router in Actions delivering to OpenClaw](../../work/2026-12-03-operating-model-23-router-in-actions-delivering-to-openclaw.md) (owner: platform)
+24. [Approval links for one-way doors in notifications](../../work/2026-12-03-operating-model-24-approval-links-for-one-way-doors-in.md) (owner: platform)

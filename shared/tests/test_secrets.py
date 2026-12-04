@@ -91,3 +91,14 @@ def test_check_task_scans_history_for_committed_secrets_detects_violation(tmp_pa
     empty.mkdir()
     git(empty, "init", "--quiet")
     assert scan(empty).returncode != 0, "an empty history was not scanned"
+
+
+def test_a_secret_finding_never_prints_its_value_scan(tmp_path):
+    value = secret_value()
+    leaked = repository(tmp_path / "leaked", ("token.txt", f"token = {value}\n"))
+    result = scan(leaked)
+    output = result.stdout + result.stderr
+    assert result.returncode != 0
+    assert "leaks found: 1" in output
+    assert value not in output
+    assert value[:12] not in output, "not even a part of it"

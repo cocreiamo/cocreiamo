@@ -125,4 +125,4 @@ in `docs/adr/`, and the instructions for AI agents in `AGENTS.md`.
 
 ## Licence
 
-GNU Affero General Public License, version 3: see [LICENSE](LICENSE).
+GNU Affero General Public License, version 3: see [LICENSE](../../LICENSE).

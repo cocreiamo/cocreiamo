@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "types": "wrangler types .cache/worker-configuration.d.ts && tsc",
+    "types": "mkdir -p .cache && wrangler types .cache/worker-configuration.d.ts && tsc",
     "deploy": "wrangler deploy"
   },
   "dependencies": {

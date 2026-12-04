@@ -10,4 +10,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-The founder also stated the likely direction on the first contradiction, the platform's runtime and hardware: «forse cozystack viene in futuro e parto snello con un server a 10€ al mese». It is a direction, not a decision: nothing is settled until the contradiction is resolved with the founder. The list is in [`work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md`](../work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md).
+The founder also stated the likely direction on the first contradiction, the platform's runtime and hardware: «forse cozystack viene in futuro e parto snello con un server a 10€ al mese». It is a direction, not a decision: nothing is settled until the contradiction is resolved with the founder. The list is in [`work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md`](../../work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md).

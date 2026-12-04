@@ -24,16 +24,16 @@ This issue lists Renovate updates and detected dependencies. Read the [Dependenc
 
 The following updates have been manually edited so Renovate will no longer make changes. To discard all commits and start over, click on a checkbox below.
 
-- [ ] <!-- rebase-branch=renovate/faro-web-sdk-monorepo -->[chore(deps): update faro-web-sdk monorepo to v2.16.0](../pull/9) (`@grafana/faro-web-sdk`, `@grafana/faro-web-tracing`)
+- [ ] <!-- rebase-branch=renovate/faro-web-sdk-monorepo -->chore(deps): update faro-web-sdk monorepo to v2.16.0 (`@grafana/faro-web-sdk`, `@grafana/faro-web-tracing`)
 
 ## Open
 
 The following updates have all been created. To force a retry/rebase of any, click on a checkbox below.
 
-- [ ] <!-- rebase-branch=renovate/uv-0.x -->[chore(deps): update dependency uv to v0.13.12](../pull/11)
-- [ ] <!-- rebase-branch=renovate/typos-1.x -->[chore(deps): update dependency typos to v1.53.0](../pull/12)
-- [ ] <!-- rebase-branch=renovate/major-tailwindcss-monorepo -->[chore(deps): update dependency tailwindcss to v4](../pull/13)
-- [ ] <!-- rebase-branch=renovate/node-26.x -->[chore(deps): update node.js to v26.14.0](../pull/14)
+- [ ] <!-- rebase-branch=renovate/uv-0.x -->chore(deps): update dependency uv to v0.13.12
+- [ ] <!-- rebase-branch=renovate/typos-1.x -->chore(deps): update dependency typos to v1.53.0
+- [ ] <!-- rebase-branch=renovate/major-tailwindcss-monorepo -->chore(deps): update dependency tailwindcss to v4
+- [ ] <!-- rebase-branch=renovate/node-26.x -->chore(deps): update node.js to v26.14.0
 - [ ] <!-- rebase-all-open-prs -->**Click on this checkbox to rebase all open PRs at once**
 
 ## Detected Dependencies

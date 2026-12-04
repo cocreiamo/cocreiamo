@@ -5,6 +5,7 @@ deliberately wrong entries.
 """
 
 import subprocess
+import sys
 from datetime import date
 
 import flaky_check as fc
@@ -50,7 +51,7 @@ def test_flaky_tests_are_registered_with_owner_evidence_and_expiry(tmp_path):
     assert fc.register_faults([GOOD], TODAY, None) == [], "no work/ to look in"
     assert faults(expires="2026-12-10") == [], "the last day still holds"
     result = subprocess.run(
-        [str(ROOT / "mise-tasks" / "flaky" / "check")],
+        [sys.executable, "-I", str(ROOT / "mise-tasks/flaky/flaky_check.py")],
         cwd=ROOT,
         check=False,
         capture_output=True,

@@ -17,7 +17,7 @@ links:
 
 ## Description
 
-Gap 14 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../strategy/operating-model.md)); added after gaps 1 and 2, priority 14.
+Gap 14 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); added after gaps 1 and 2, priority 14.
 
 Migrate anima backlog and infrastructure gaps.toml to `work/`.
 
@@ -25,9 +25,9 @@ The infrastructure part (the gaps.toml of infrastructure and the repository sett
 
 ## Scope after the simplification of 2026-12-03
 
-The migration is to the one backlog format, `work/`, for every repository. See [`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md).
+The migration is to the one backlog format, `work/`, for every repository. See [`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md).
 
 ## Log
 
-- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../decisions/2026-12-03-simplification-of-the-agent-system.md)): scope updated.
+- 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): scope updated.
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): Infrastructure gaps are work records; anima part is out of scope

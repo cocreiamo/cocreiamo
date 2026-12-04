@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-`GLOSSARY.md` of `cocreiamo/.github` must take the terms of [decision 38](../decisions/2026-12-03-control-plane-platform-tenant-subtenant-organization.md): control plane, platform, tenant (a brand), subtenant (a customer of a brand) and Organization (only Cocreiamo as a company and its GitHub organization). It must also define "AI assistant", with "copilot" as a synonym, and take from [the tenancy record](../decisions/2026-12-03-tenancy-form-organization-tenants-and-tenant-zero.md) the term tenant zero (`cocreiamo`) and the rule that the subtenants of a brand are never public.
+`GLOSSARY.md` of `cocreiamo/.github` must take the terms of [decision 38](../architecture/decisions/2026-12-03-control-plane-platform-tenant-subtenant-organization.md): control plane, platform, tenant (a brand), subtenant (a customer of a brand) and Organization (only Cocreiamo as a company and its GitHub organization). It must also define "AI assistant", with "copilot" as a synonym, and take from [the tenancy record](../architecture/decisions/2026-12-03-tenancy-form-organization-tenants-and-tenant-zero.md) the term tenant zero (`cocreiamo`) and the rule that the subtenants of a brand are never public.
 
 Done when the glossary of `.github` has those entries, in the cleanup pass of `.github`, and no file of the organization uses Organization for a brand.
 

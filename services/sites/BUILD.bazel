@@ -1,3 +1,29 @@
 load("//shared/bazel:component.bzl", "component")
+load("//shared/bazel:sysml.bzl", "model_check", "model_export")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//services/sites:vitest/package_json.bzl", vitest = "bin")
+load("//shared/bazel:node.bzl", "node_tests", "vitest_suite")
+
+npm_link_all_packages(name = "node_modules")
+
+vitest_suite(vitest.vitest_test)
+
+node_tests(
+    name = "cli_test",
+    tests = ["tests/cli/site.node-test.mjs"],
+)
 
 component(deps = ["//shared"])
+
+model_check(
+    first = [
+        "//shared:requirements/traceability.sysml",
+        "model/sites.sysml",
+    ],
+    srcs = glob(["model/**/*.sysml"]),
+)
+
+model_export(
+    name = "model_export",
+    srcs = ["//shared:requirements/traceability.sysml"] + glob(["model/**/*.sysml"]),
+)

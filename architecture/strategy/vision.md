@@ -2,7 +2,7 @@
 
 Phase A of TOGAF (Architecture Vision), written on 2026-12-03 from the founder's vision text (kept outside git, read-only) and the founder's decisions of the night of that day. It is distilled, not copied. A statement marked **[Inference]** is the writer's, not a source; the founder confirms or strikes it. Statements marked with a decision link are the founder's.
 
-Read next: [`principles.md`](principles.md), [`business-model.md`](business-model.md). The operating model of agentic work is [`operating-model.md`](operating-model.md); the contradictions between the vision text and today's state are a work item: [`work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md`](../work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md).
+Read next: [`principles.md`](principles.md), [`business-model.md`](business-model.md). The operating model of agentic work is [`operating-model.md`](operating-model.md); the contradictions between the vision text and today's state are a work item: [`work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md`](../../work/2026-12-03-contradictions-between-the-vision-text-and-todays-state.md).
 
 ## Mission
 

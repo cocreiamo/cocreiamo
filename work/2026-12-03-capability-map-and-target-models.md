@@ -20,9 +20,9 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.1 (d, e, g) and 6.4.4 (e, f, g): [`compliance/README.md`](../compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.1 (d, e, g) and 6.4.4 (e, f, g): [`compliance/README.md`](../architecture/compliance/README.md).
 
-`capabilities/` has only a README. The decision on the capability map ([`the vision text is the target`](../decisions/2026-12-03-the-vision-text-is-the-target-contradictions-are-resolved-one-by-one.md), contradiction C28) asks for one map, one row per capability with a neutral name, the provider today and the provider tomorrow. Without it the alternatives considered for a solution class are not linked to the problem they answer, and the views and models of the target platform are prose.
+`capabilities/` has only a README. The decision on the capability map ([`the vision text is the target`](../architecture/decisions/2026-12-03-the-vision-text-is-the-target-contradictions-are-resolved-one-by-one.md), contradiction C28) asks for one map, one row per capability with a neutral name, the provider today and the provider tomorrow. Without it the alternatives considered for a solution class are not linked to the problem they answer, and the views and models of the target platform are prose.
 
 Do: write the map in the order Rogita needs the capabilities; link each row to the decision that chose its provider; link the problem statements of `strategy/gap-analysis.md` to the decisions that answer them; add the first view of the target platform as a model.
 
