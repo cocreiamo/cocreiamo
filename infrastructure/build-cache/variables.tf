@@ -55,9 +55,15 @@ variable "worker_name" {
 }
 
 variable "worker_repository" {
-  description = "The repository of the Worker that gives the credentials."
+  description = "The repository of the Worker (the monorepo, which holds the Worker in services/build-cache) that gives the credentials."
   type        = string
-  default     = "build-cache"
+  default     = "cocreiamo"
+}
+
+variable "worker_environment" {
+  description = "The Environment of that repository the deploy of the Worker enters, which only the default branch enters and which holds the credentials of the deploy."
+  type        = string
+  default     = "deploy-build-cache"
 }
 
 variable "token_that_changes_tokens" {

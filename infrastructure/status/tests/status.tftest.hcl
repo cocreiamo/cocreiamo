@@ -40,8 +40,12 @@ run "test_R46_status_pages_without_a_repository_each" {
     error_message = "Every page is served by the one Worker of the status pages."
   }
   assert {
-    condition     = alltrue([for secret in github_actions_secret.worker : secret.repository == "status"])
-    error_message = "The credentials go to the repository of the Worker alone: no site's repository holds one."
+    condition     = alltrue([for secret in github_actions_environment_secret.worker : secret.repository == "cocreiamo" && secret.environment == "deploy-status"])
+    error_message = "The credentials go to the Environment of the deploy in the monorepo alone: no site's repository holds one."
+  }
+  assert {
+    condition     = github_repository_environment_deployment_policy.deploy_from_main.branch_pattern == "main"
+    error_message = "Only the main branch enters the Environment of the deploy."
   }
   assert {
     condition     = keys(jsondecode(cloudflare_account_token.deploy.policies[0].resources)) == ["com.cloudflare.api.account.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] && length(cloudflare_account_token.deploy.policies[0].permission_groups) == 4

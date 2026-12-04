@@ -5,8 +5,8 @@ name: Updates
 # It applies nothing: a pull request is merged by a person, after its checks.
 
 on:
-  # DISABLED in the import (the daily schedule is off): the Environment `updates` and its App
-  # key do not exist in this repository yet.
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -38,7 +38,7 @@ jobs:
           owner: ${{ github.repository_owner }}
           # The repositories the tool covers: its token reaches these and no
           # other, and only to read and propose. A repository is added here.
-          repositories: .github,anima,architecture,build-cache,cocreiamo,cocreiamo-www,iambilotta-www,infrastructure,publish,rogita,sites,status
+          repositories: anima,build-cache,cocreiamo,cocreiamo-private,cocreiamo-www,iambilotta-www,infrastructure,publish,sites,status
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write

@@ -18,6 +18,7 @@
 - [Delete GitHub issues after export and switch issues off (platform)](2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md): owner platform, priority high
 - [The coordinator session becomes a copilot: briefs are work items in git, not temporary files](2026-12-03-the-coordinator-session-becomes-a-copilot-briefs.md): owner founder/copilot, priority high
 - [\`touches\` binding: judge check and coordinator rule](2026-12-03-touches-binding-judge-check-and-coordinator-rule.md): owner platform, priority high
+- [Let the AWS mail roles trust the monorepo](2026-12-04-let-the-aws-mail-roles-trust-the-monorepo.md): owner founder, priority high
 - [Release each component from its own green](2026-12-04-release-each-component-from-its-own-green.md): owner platform, priority high
 - [Remove the old repository from the federation](2026-12-04-remove-the-old-repository-from-the-federation.md): owner platform, priority high
 - [Serve the Bazel remote cache from the build cache](2026-12-04-serve-the-bazel-remote-cache-from-the-build-cache.md): owner platform, priority high

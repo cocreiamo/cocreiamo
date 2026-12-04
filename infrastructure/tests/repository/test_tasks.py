@@ -9,20 +9,11 @@ import stat
 import subprocess
 from pathlib import Path
 
-import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 TASKS = ROOT / "mise-tasks"
 MARKER = "marker-4c1e77-never-public"
-
-# The workflows of the infrastructure pipeline are moved to the root `.github/workflows/` and
-# disabled in the import of the monorepo (no trigger, no job of the old shape); these checks read
-# their triggers and jobs, so they return with the workflows, in the round named here.
-SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
-    "the pipeline workflows are disabled in the import; see "
-    "work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
-)
 
 
 def script(path, text):
@@ -192,10 +183,9 @@ def test_required_check_never_skipped():
     assert not skippable_faults(required, workflows())
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_required_check_never_skipped_detects_violation():
     required = required_checks()
     found = workflows()
-    found["ci.yml"]["jobs"]["check"]["if"] = "github.event_name == 'push'"
+    found["check.yml"]["jobs"]["check"]["if"] = "github.event_name == 'push'"
     assert skippable_faults(required, found)
     assert skippable_faults(required | {"A check nobody runs"}, workflows())

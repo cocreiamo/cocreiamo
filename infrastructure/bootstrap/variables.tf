@@ -39,12 +39,21 @@ variable "monthly_budget" {
 locals {
   project             = "cocreiamo-infrastructure"
   github_organization = "cocreiamo"
-  github_repository   = "infrastructure"
+  # The repository whose jobs run the pipeline: the monorepo, of which this
+  # folder is a part (decision of 2026-12-03, one public monorepo).
+  github_repository = "cocreiamo"
 
-  # Numeric ids of the repository and of its owner: a federation bound to
-  # them survives a rename and cannot be taken over by a new owner of the name.
-  github_repository_id = "1474580731"
-  github_owner_id      = "220197847"
+  # Numeric ids of the repositories whose jobs the federation accepts, and of
+  # their owner: a federation bound to them survives a rename and cannot be
+  # taken over by a new owner of the name. During the switch both are
+  # trusted: the monorepo and the repository this folder came from, which is
+  # frozen. The old id is removed in a later change, once a run of the
+  # monorepo has applied.
+  github_repository_ids = [
+    "1482754803", # cocreiamo/cocreiamo
+    "1474580731", # cocreiamo/infrastructure, frozen: remove after the first apply from the monorepo
+  ]
+  github_owner_id = "220197847"
   # The maintainer's account, the only one that approves a run that applies.
   github_maintainer_id = 81918410
 

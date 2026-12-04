@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 #MISE description="Compare the merge settings of the repositories with repositories.json, or set them (ADR-0019, R49)"
 #USAGE flag "--apply" help="Set the settings that differ, with the identity that applies"
+#USAGE flag "--exists" help="Fail for a repository that does not exist (after the units are applied)"
+#
+# A repository that does not exist yet is one the units are about to create: it
+# is reported as "to be set after creation" and skipped, until --exists says the
+# units have been applied, when its absence is a failure.
 #
 # The platform shows a repository's merge settings through REST only to a
 # caller that can write it (GAP-007), and through GraphQL to one that reads:
@@ -17,7 +22,13 @@ if [ ! -f repositories.json ]; then echo "No repository is described here." && e
 
 # The flag, whether through mise or from another task of the pipeline.
 apply="${usage_apply:-false}"
-if [ "${1:-}" = --apply ]; then apply=true; fi
+exists="${usage_exists:-false}"
+for argument in "$@"; do
+    case "$argument" in
+        --apply) apply=true ;;
+        --exists) exists=true ;;
+    esac
+done
 
 github_token
 
@@ -42,7 +53,15 @@ selection="$(jq -r '[.[]] | join(" ")' <<<"$fields")"
 query="$(jq -r --arg org "$org" --arg selection "$selection" \
     '[keys | to_entries[] | "r\(.key): repository(owner: \"\($org)\", name: \"\(.value)\") { \($selection) }"] | "{ " + join(" ") + " }"' \
     repositories.json)"
-live="$(gh api graphql -f query="$query" --jq .data)"
+# A missing repository makes the platform answer with an error next to the data
+# of the others, and the command fails: the answer is kept, and a repository
+# without data is the one that is missing. An answer without data is a failure.
+answer="$(gh api graphql -f query="$query" 2>/dev/null || true)"
+live="$(jq -c '.data // empty' <<<"$answer")"
+if [ -z "$live" ]; then
+    echo "The merge settings could not be read." >&2
+    exit 1
+fi
 
 # Per repository, the settings whose value differs from the file. A setting the
 # file does not declare for a repository (has_issues, for one that keeps its
@@ -57,6 +76,14 @@ differences="$(jq -c --argjson live "$live" --argjson fields "$fields" '
       | select(.settings | length > 0)
     end
   ]' repositories.json)"
+
+# A repository that does not exist is to be set after its creation, unless the
+# units are applied already.
+missing="$(jq -r '[.[] | select(.missing) | .repository] | join(", ")' <<<"$differences")"
+if [ "$exists" != true ]; then
+    differences="$(jq -c '[.[] | select(.missing | not)]' <<<"$differences")"
+    if [ -n "$missing" ]; then echo "$missing: not created yet, the settings are set after creation"; fi
+fi
 
 if [ "$apply" = true ]; then
     jq -c '.[]' <<<"$differences" | while read -r difference; do

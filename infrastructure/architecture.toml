@@ -19,9 +19,8 @@ host = "Hosting platform"
 "person:visitor" = "A visitor of a site"
 "person:founder" = "The founder"
 "repo:infrastructure" = "infrastructure: the platform as code"
-"repo:.github" = ".github: shared standards and workflows"
-"repo:architecture" = "architecture: the organization's architecture repository"
 "repo:cocreiamo" = "cocreiamo: the organization's monorepo"
+"repo:cocreiamo-private" = "cocreiamo-private: the organization's private monorepo"
 "repo:sites" = "sites: the Worker that serves the sites"
 "repo:build-cache" = "build-cache: the Worker that gives credentials"
 "repo:publish" = "publish: copies a released image"
@@ -29,7 +28,6 @@ host = "Hosting platform"
 "repo:cocreiamo-www" = "cocreiamo-www: a site"
 "repo:iambilotta-www" = "iambilotta-www: a site"
 "repo:status" = "status: the Worker of the status pages"
-"repo:rogita" = "rogita: the private repository of the Rogita brand"
 "unit:bootstrap" = "bootstrap: what the pipeline needs to run"
 "unit:organization" = "organization: who administers the cloud"
 "unit:source-control" = "source-control: rules of the repositories"
@@ -140,16 +138,16 @@ what = "deploys"
 
 [[edges]]
 from = "repo:cocreiamo-www"
-to = "repo:.github"
+to = "repo:cocreiamo"
 what = "calls the workflow of a site"
 
 [[edges]]
 from = "repo:iambilotta-www"
-to = "repo:.github"
+to = "repo:cocreiamo"
 what = "calls the workflow of a site"
 
 [[edges]]
-from = "repo:.github"
+from = "repo:cocreiamo"
 to = "repo:sites"
 what = "uses its actions"
 
@@ -195,7 +193,7 @@ what = "writes the released image"
 
 [[edges]]
 from = "repo:infrastructure"
-to = "repo:infrastructure"
+to = "repo:cocreiamo"
 what = "hands a key over, to propose updates"
 
 [[edges]]
@@ -205,7 +203,7 @@ what = "proposes updates, to every repository it lists"
 
 [[edges]]
 from = "repo:infrastructure"
-to = "repo:rogita"
+to = "repo:cocreiamo-private"
 what = "proposes updates"
 
 [[edges]]
@@ -239,7 +237,7 @@ to = "edge:status-store"
 what = "queues the checks, keeps what changes"
 
 [[edges]]
-from = "repo:.github"
+from = "repo:cocreiamo"
 to = "edge:status-worker"
 what = "sends a site's configuration, with a token of the run"
 

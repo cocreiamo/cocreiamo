@@ -5,28 +5,21 @@ the model, held by the limits the workflows declare.
 import importlib.util
 import sys
 
-import pytest
 import yaml
 from sysml_model import ROOT, export_model
 
-WORKFLOWS = ROOT / ".github" / "workflows"
+# GitHub reads the workflows only from the root of the monorepo, which this folder is a part of.
+WORKFLOWS = ROOT.parent / ".github" / "workflows"
 
-# The job that runs each moment, and the threshold that bounds it.
+# The job that runs each moment, and the threshold that bounds it. The commit moment is the job
+# of this folder in the one CI of the monorepo; it calls the reusable check, whose limit it gives.
 JOBS = {
-    ("ci.yml", "check"): "maxCommitMomentSeconds",
+    ("ci.yml", "infrastructure"): "maxCommitMomentSeconds",
     ("plan.yml", "plan"): "maxReviewMomentSeconds",
     ("apply.yml", "plan"): "maxPromotionPlanSeconds",
     ("apply.yml", "apply"): "maxPromotionApplySeconds",
     ("drift.yml", "drift"): "maxRuntimeMomentSeconds",
 }
-
-# The workflows of the infrastructure pipeline are moved to the root `.github/workflows/` and
-# disabled in the import of the monorepo (no trigger, no job of the old shape); these checks read
-# their triggers and jobs, so they return with the workflows, in the round named here.
-SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND = (
-    "the pipeline workflows are disabled in the import; see "
-    "work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"
-)
 
 
 def thresholds():
@@ -47,6 +40,11 @@ def workflows():
     }
 
 
+def limit(job):
+    """The limit of a job in minutes: its own, or the one it gives the reusable workflow it calls."""
+    return job.get("timeout-minutes", job.get("with", {}).get("timeout-minutes"))
+
+
 def time_faults(found, budgets):
     """`found` is {(workflow, job): the job}; `budgets` {(workflow, job): seconds}."""
     faults = []
@@ -54,11 +52,30 @@ def time_faults(found, budgets):
         job = found.get(key)
         if job is None:
             faults.append(f"{key}: no such job")
-        elif "timeout-minutes" not in job:
+        elif limit(job) is None:
             faults.append(f"{key}: no time limit")
-        elif job["timeout-minutes"] * 60 > seconds:
+        elif limit(job) * 60 > seconds:
             faults.append(f"{key}: its limit exceeds the budget of {seconds} s")
     return faults
+
+
+# What a change of this folder starts, among the workflows of the monorepo: the workflows of the
+# pipeline, and the one job of the CI that checks this folder. The jobs the CI starts for the other
+# folders and for the whole tree are the monorepo's, not this folder's.
+PIPELINE_WORKFLOWS = ("plan.yml", "apply.yml", "drift.yml", "updates.yml")
+CHECK_JOB = ("ci.yml", "infrastructure")
+
+
+def started_by_this_folder(found):
+    """{workflow name: workflow} of `found`, reduced to what a change of this folder starts."""
+    kept = {name: found[name] for name in PIPELINE_WORKFLOWS if name in found}
+    name, identifier = CHECK_JOB
+    if name in found and identifier in found[name]["jobs"]:
+        kept[name] = {
+            **found[name],
+            "jobs": {identifier: found[name]["jobs"][identifier]},
+        }
+    return kept
 
 
 def jobs_per_event(found):
@@ -72,7 +89,6 @@ def jobs_per_event(found):
     return count
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_moments_within_budget():
     declared = thresholds()["R39"]
     assert set(declared) == set(JOBS.values())
@@ -95,14 +111,18 @@ def test_moments_within_budget_detects_violation():
     assert time_faults({("a.yml", "job"): {"timeout-minutes": 6}}, budgets)
     assert time_faults({("a.yml", "job"): {}}, budgets)
     assert time_faults({}, budgets)
+    # A job that calls a reusable workflow gives it its limit.
+    called = {"uses": "./x.yml", "with": {"timeout-minutes": 5}}
+    assert time_faults({("a.yml", "job"): called}, budgets) == []
+    called["with"]["timeout-minutes"] = 6
+    assert time_faults({("a.yml", "job"): called}, budgets)
 
 
-@pytest.mark.skip(reason=SKIPPED_UNTIL_THE_PIPELINE_IS_REBOUND)
 def test_hosted_jobs_within_budget():
     declared = thresholds()["R40"]
     per_push, _ = declared["maxJobsPerPush"]
     at_once, _ = declared["maxConcurrentHostedJobs"]
-    started = jobs_per_event(workflows())
+    started = jobs_per_event(started_by_this_folder(workflows()))
     for event in ("pull_request", "push"):
         assert started[event] <= per_push, f"{event} starts {started[event]} jobs"
     # Three changes pushed at the same time do not queue.
@@ -113,3 +133,8 @@ def test_hosted_jobs_within_budget_detects_violation():
     one = {"on": {"push": None}, "jobs": {"a": {}, "b": {}}}
     two = {True: "push", "jobs": {"c": {}}}
     assert jobs_per_event({"one.yml": one, "two.yml": two}) == {"push": 3}
+    # The jobs the CI starts for the other folders are not this folder's.
+    ci = {"on": ["push"], "jobs": {"infrastructure": {}, "www": {}, "required": {}}}
+    deploy = {"on": ["push"], "jobs": {"deploy": {}}}
+    kept = started_by_this_folder({"ci.yml": ci, "deploy-sites.yml": deploy})
+    assert jobs_per_event(kept) == {"push": 1}
