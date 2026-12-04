@@ -51,7 +51,14 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{con
 
 [tasks.test]
 description = "Run the tests of the model sources and of the compliance matrix"
-run = "uv run --locked --project $SHARED pytest -q --rootdir . tests"
+run = "uv run --locked --project $SHARED pytest -q --rootdir . -p no:cacheprovider tests"
+
+[tasks.test-coverage]
+description = "Run the tests with the coverage of the statements of mise-tasks/; fails below the floor of coverage.toml or more than a point above it"
+run = [
+  'uv run --locked --project $SHARED pytest -q --rootdir . --cov --cov-config=coverage.toml --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider tests',
+  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" python .cache/coverage.json coverage.toml',
+]
 
 [tasks.check]
 description = "Run every check"

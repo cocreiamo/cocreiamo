@@ -158,3 +158,35 @@ run "pull_request_identity_only_reads_the_organization" {
     error_message = "A role that reads must be a viewer role."
   }
 }
+
+run "test_cloud_audit_log_is_kept_four_hundred_days_in_europe" {
+  command = plan
+
+  assert {
+    condition     = google_logging_project_bucket_config.audit.location == "eu"
+    error_message = "The audit log must be kept in Europe."
+  }
+  assert {
+    condition     = google_logging_project_bucket_config.audit.retention_days == 400
+    error_message = "The audit log must be kept 400 days."
+  }
+  assert {
+    condition     = google_logging_project_sink.audit.destination == "logging.googleapis.com/${google_logging_project_bucket_config.audit.id}"
+    error_message = "The sink must write to the bucket that keeps the log."
+  }
+  assert {
+    condition     = strcontains(google_logging_project_sink.audit.filter, "cloudaudit.googleapis.com")
+    error_message = "The sink must take the audit entries."
+  }
+}
+
+run "test_cloud_audit_log_is_kept_four_hundred_days_in_europe_detects_violation" {
+  command = plan
+
+  variables {
+    audit_log_location       = "us"
+    audit_log_retention_days = 30
+  }
+
+  expect_failures = [var.audit_log_location, var.audit_log_retention_days]
+}

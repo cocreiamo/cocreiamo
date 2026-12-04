@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="Read the audit log of the edge platform account of the last day through its API with the token that only reads, and keep it only encrypted"
+#
+# The entries name people and addresses: they are written to a file that is
+# encrypted with the key of the state before it leaves the job, and only the
+# count of each kind of action is printed (edge_log.py).
+set -euo pipefail
+
+# shellcheck source=mise-tasks/pipeline/lib.sh
+source "$(dirname "$0")/../pipeline/lib.sh"
+cd "$root"
+sign_in
+credentials plan
+mkdir -p "$out/log"
+python3 -I -B "$(dirname "$0")/edge_log.py" "$out/log/edge-audit.log"
+seal edge-audit

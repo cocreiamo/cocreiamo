@@ -55,6 +55,14 @@ description = "Run the automated verifications"
 depends = ["generate:check"]
 run = "uv run --locked pytest"
 
+[tasks.test-coverage]
+description = "Run the automated verifications with the coverage of the statements of mise-tasks/; fails below the floor of pyproject.toml or more than a point above it"
+depends = ["generate:check"]
+run = [
+  'uv run --locked pytest --cov --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider',
+  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" python .cache/coverage.json pyproject.toml',
+]
+
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [

@@ -5,3 +5,4 @@ import sys
 from sysml_model import ROOT
 
 sys.path.insert(0, str(ROOT / "mise-tasks" / "generate"))
+sys.path.insert(0, str(ROOT / "mise-tasks" / "audit"))

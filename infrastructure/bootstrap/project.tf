@@ -34,6 +34,7 @@ locals {
     "essentialcontacts.googleapis.com",
     "iam.googleapis.com",
     "iamcredentials.googleapis.com",
+    "logging.googleapis.com",
     "monitoring.googleapis.com",
     "orgpolicy.googleapis.com",
     "serviceusage.googleapis.com",

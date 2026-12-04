@@ -21,7 +21,7 @@ export default defineConfig({
             include: ["src/**"],
             reportsDirectory: ".cache/coverage",
             reporter: ["text-summary", "json-summary"],
-            thresholds: { statements: 94 },
+            thresholds: { statements: 100 },
         },
     },
 });

@@ -1,85 +1,142 @@
-"""The floors of statement coverage (requirement `statementCoverageHasAFloor`).
+"""The floors of statement coverage (requirements `statementCoverageHasAFloor` and `coverageFloorsFollowTheMeasure`).
 
-The floor is a threshold of the model; the tools that fail below it (vitest of a Worker, coverage.py of
-the Python tools) hold the same number in their own configuration, and this check compares the two. It
-discovers the components from the tree. It does not run a measurement: the coverage tasks do.
+Each floor is a threshold of the model; the tool that fails below it (vitest of a Worker, coverage.py of a
+folder's tools) holds the same number in its own configuration, and this check compares the two for every
+component. It does not run a measurement: the coverage tasks do, and the ratchet reads their report.
 """
 
-import re
 import tomllib
 
+import pytest
+import ratchet
 from sysml_model import ROOT, thresholds
 
 MONOREPO = ROOT.parent
-SKIPPED = {"node_modules", ".cache", ".worktrees", ".git", ".claude", "third_party"}
-FLOOR = re.compile(r"thresholds:\s*\{\s*statements:\s*(\d+)\s*\}")
+
+# attribute of the model -> (kind, folder, file that holds the tool's floor)
+COMPONENTS = {
+    "sitesWorkerStatementCoveragePercent": (
+        "vitest",
+        "services/sites",
+        "vitest.config.js",
+    ),
+    "statusWorkerStatementCoveragePercent": (
+        "vitest",
+        "services/status",
+        "vitest.config.js",
+    ),
+    "buildCacheWorkerStatementCoveragePercent": (
+        "vitest",
+        "services/build-cache",
+        "vitest.config.js",
+    ),
+    "sharedToolsStatementCoveragePercent": ("python", "shared", "pyproject.toml"),
+    "infrastructureToolsStatementCoveragePercent": (
+        "python",
+        "infrastructure",
+        "pyproject.toml",
+    ),
+    "architectureToolsStatementCoveragePercent": (
+        "python",
+        "architecture",
+        "coverage.toml",
+    ),
+}
 
 
-def workers():
-    return sorted(
-        p.parent
-        for p in (MONOREPO / "services").glob("*/vitest.config.js")
-        if not SKIPPED & set(p.parts)
-    )
-
-
-def worker_faults(config_text, mise_text, floor):
-    """The faults of one Worker: no floor, a floor other than the model's, or a check that never runs coverage."""
+def component_faults(kind, config_text, mise_text, floor, runs_in_check):
+    """The faults of one component: no floor, a floor other than the model's, or a task that does not run the ratchet."""
     faults = []
-    found = FLOOR.search(config_text)
-    if not found:
-        faults.append("vitest.config.js declares no statements threshold")
-    elif int(found.group(1)) != floor:
-        faults.append(f"vitest threshold {found.group(1)} is not the model's {floor}")
-    check = tomllib.loads(mise_text)["tasks"]["check"].get("depends", [])
-    if "test-coverage" not in check:
+    found = ratchet.floor_of(kind, config_text)
+    if found is None:
+        faults.append("the configuration declares no statements floor")
+    elif found != floor:
+        faults.append(f"the configuration floor {found} is not the model's {floor}")
+    tasks = tomllib.loads(mise_text)["tasks"]
+    if "ratchet.py" not in str(tasks.get("test-coverage", {}).get("run", "")):
+        faults.append("the test-coverage task does not run the ratchet")
+    if runs_in_check and "test-coverage" not in tasks["check"].get("depends", []):
         faults.append("the check task does not depend on test-coverage")
     return faults
 
 
-def tool_faults(pyproject_text, floor):
-    report = (
-        tomllib.loads(pyproject_text)
-        .get("tool", {})
-        .get("coverage", {})
-        .get("report", {})
-    )
-    if report.get("fail_under") != floor:
-        return [
-            f"coverage fail_under {report.get('fail_under')} is not the model's {floor}"
-        ]
-    return []
-
-
 def values(model):
     held = thresholds(model)["statementCoverageHasAFloor"]
-    worker, unit = held["minWorkerStatementCoveragePercent"]
-    tool, tool_unit = held["minToolStatementCoveragePercent"]
-    assert unit is None and tool_unit is None, "a count of percent has no unit here"
-    return int(worker), int(tool)
+    found = {}
+    for name in COMPONENTS:
+        value, unit = held[name]
+        assert unit is None, "a percent has no unit here"
+        found[name] = int(value)
+    return found
 
 
 def test_statement_coverage_has_a_floor(model):
-    worker, tool = values(model)
-    assert workers(), "no Worker found: the root is wrong"
-    faults = [
-        f"{w.name}: {fault}"
-        for w in workers()
-        for fault in worker_faults(
-            (w / "vitest.config.js").read_text(), (w / "mise.toml").read_text(), worker
-        )
-    ]
-    faults += tool_faults((ROOT / "pyproject.toml").read_text(), tool)
+    floors = values(model)
+    faults = []
+    for name, (kind, folder, config) in COMPONENTS.items():
+        base = MONOREPO / folder
+        faults += [
+            f"{folder}: {fault}"
+            for fault in component_faults(
+                kind,
+                (base / config).read_text(),
+                (base / "mise.toml").read_text(),
+                floors[name],
+                runs_in_check=kind == "vitest",
+            )
+        ]
     assert not faults, faults
 
 
 def test_statement_coverage_has_a_floor_detects_violation():
-    mise = '[tasks.check]\ndepends = ["test-coverage"]\n'
+    mise = '[tasks.check]\ndepends = ["test-coverage"]\n[tasks.test-coverage]\nrun = "x ratchet.py y"\n'
     config = "coverage: { thresholds: { statements: 94 } }"
-    assert worker_faults(config, mise, 94) == []
-    assert worker_faults("test: {}", mise, 94)
-    assert worker_faults(config, mise, 95)
-    assert worker_faults(config, '[tasks.check]\ndepends = ["lint"]\n', 94)
-    assert tool_faults("[tool.coverage.report]\nfail_under = 50\n", 50) == []
-    assert tool_faults("[tool.coverage.report]\nfail_under = 40\n", 50)
-    assert tool_faults("", 50)
+    assert component_faults("vitest", config, mise, 94, True) == []
+    assert component_faults("vitest", "test: {}", mise, 94, True)
+    assert component_faults("vitest", config, mise, 95, True)
+    assert component_faults(
+        "vitest",
+        config,
+        '[tasks.check]\ndepends = ["lint"]\n[tasks.test-coverage]\nrun = "ratchet.py"\n',
+        94,
+        True,
+    )
+    assert component_faults(
+        "vitest",
+        config,
+        '[tasks.check]\ndepends = ["test-coverage"]\n[tasks.test-coverage]\nrun = "npm"\n',
+        94,
+        True,
+    )
+    python = "[tool.coverage.report]\nfail_under = 50\n"
+    assert component_faults("python", python, mise, 50, False) == []
+    assert component_faults("python", python, mise, 51, False)
+    assert component_faults("python", "", mise, 50, False)
+
+
+def test_coverage_floors_follow_the_measure(model):
+    held = thresholds(model)["coverageFloorsFollowTheMeasure"]
+    points, unit = held["maxPointsAboveFloor"]
+    assert unit is None and int(points) == int(ratchet.SLACK)
+    assert not ratchet.ratchet_faults(98.41, 98)
+    assert not ratchet.ratchet_faults(98.0, 98)
+    assert not ratchet.ratchet_faults(99.0, 98)
+
+
+def test_coverage_floors_follow_the_measure_detects_violation(tmp_path):
+    assert ratchet.ratchet_faults(97.9, 98), "below the floor"
+    assert ratchet.ratchet_faults(99.1, 98), "a floor left behind"
+    assert ratchet.ratchet_faults(90.0, None), "no floor"
+    summary = '{"total": {"statements": {"pct": 94.05}}}'
+    assert ratchet.measured_of("vitest", summary) == pytest.approx(94.05)
+    assert (
+        ratchet.measured_of("python", '{"totals": {"percent_covered": 78.4}}') == 78.4
+    )
+    report = tmp_path / "r.json"
+    report.write_text(summary)
+    config = tmp_path / "c.js"
+    config.write_text("coverage: { thresholds: { statements: 90 } }")
+    assert ratchet.main(["ratchet.py", "vitest", str(report), str(config)]) == 1
+    config.write_text("coverage: { thresholds: { statements: 94 } }")
+    assert ratchet.main(["ratchet.py", "vitest", str(report), str(config)]) == 0
+    assert ratchet.main(["ratchet.py"]) == 2
