@@ -62,63 +62,6 @@ locals {
       up_to_date    = false
       queue         = true
     }
-    # The repository that publishes: it has no check of its own yet (a
-    # workflow that checks a pull request, reporting in the merge queue too, is
-    # to be written there, and its name added here: work record
-    # `work/2026-12-03-require-the-shared-checks-on-the-repositories-that-lack-them.md`),
-    # and a change reaches it from a fork (the rule below). No queue until its
-    # workflows report there.
-    publish-main = {
-      repository    = "publish"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks        = []
-      up_to_date    = false
-      queue         = false
-    }
-    # The Worker that serves the sites.
-    sites-main = {
-      repository    = "sites"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks = [
-        "check / check",
-        "pull-request / Conventional Commits title",
-        "pull-request / Dependency review",
-      ]
-      up_to_date = false
-      queue      = true
-    }
-    # The Worker that gives a build the credentials to write the cache.
-    build-cache-main = {
-      repository    = "build-cache"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks = [
-        "check / check",
-        "pull-request / Conventional Commits title",
-        "pull-request / Dependency review",
-      ]
-      up_to_date = false
-      queue      = true
-    }
-    # The Worker that checks the sites and serves their status pages.
-    status-main = {
-      repository    = "status"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks = [
-        "check / check",
-        "pull-request / Conventional Commits title",
-        "pull-request / Dependency review",
-      ]
-      up_to_date = false
-      queue      = true
-    }
     # The organization's monorepo, created empty by this code. It has no
     # workflow yet, so no check is required and no queue is used until its first
     # check exists: the names of the shared checks ("check / check",
@@ -134,18 +77,8 @@ locals {
       up_to_date    = false
       queue         = false
     }
-    # The sites it serves: each calls the shared workflow of a site, which
-    # reports under this name. No queue until their workflows run on
-    # `merge_group` (same work record as the publisher's).
-    cocreiamo-www-main = {
-      repository    = "cocreiamo-www"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks        = ["check / check", "site / site"]
-      up_to_date    = false
-      queue         = false
-    }
+    # The personal site: it calls the shared workflow of a site, which reports
+    # under this name. No queue until its workflows run on `merge_group`.
     iambilotta-www-main = {
       repository    = "iambilotta-www"
       name          = "main"
@@ -260,29 +193,6 @@ resource "github_repository_ruleset" "this" {
   }
 }
 
-# A repository whose workflows may write what is released has one branch: a
-# workflow run on a branch runs that branch's own file, with the right the
-# repository has. No branch but the default one can be created, and nobody
-# bypasses this (record `work/2026-11-29-publication-to-the-products-container-packages-only-from.md`).
-resource "github_repository_ruleset" "single_branch" {
-  for_each = toset(["publish"])
-
-  repository  = each.key
-  name        = "single-branch"
-  target      = "branch"
-  enforcement = "active"
-
-  conditions {
-    ref_name {
-      include = ["~ALL"]
-      exclude = ["~DEFAULT_BRANCH"]
-    }
-  }
-
-  rules {
-    creation = true
-  }
-}
 
 # The branch that claims a work record is `work/<record>` and stays as visible
 # proof of the claim (work item `2026-12-03-protect-work-branches` of .github):

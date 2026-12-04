@@ -38,7 +38,7 @@ jobs:
           owner: ${{ github.repository_owner }}
           # The repositories the tool covers: its token reaches these and no
           # other, and only to read and propose. A repository is added here.
-          repositories: anima,build-cache,cocreiamo,cocreiamo-private,cocreiamo-www,iambilotta-www,infrastructure,publish,sites,status
+          repositories: anima,cocreiamo,cocreiamo-private,iambilotta-www,infrastructure
           permission-contents: write
           permission-pull-requests: write
           permission-workflows: write
