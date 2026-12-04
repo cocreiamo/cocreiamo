@@ -7,10 +7,8 @@ real credential: every identifier and credential is built at run time.
 
 import json
 import secrets
-import subprocess
 
 import pytest
-from standins import StandIns
 from test_pipeline_tasks import ROOT, Tree
 
 PLAN_NAME = "the pipeline reads the edge platform"
@@ -77,7 +75,7 @@ class World:
                 }
             ),
         )
-        for role, token in self.tokens.items():
+        for token in self.tokens.values():
             stand.file(
                 f"token-{token['id']}.json",
                 json.dumps({"success": True, "result": token}),
