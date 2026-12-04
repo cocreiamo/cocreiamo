@@ -80,7 +80,9 @@ exit 1
         MISE_PROJECT_ROOT=str(tree),
         TG_DOWNLOAD_DIR=str(tree / ".cache" / "terragrunt"),
     )
-    for name in ("GITHUB_OUTPUT", "GOOGLE_APPLICATION_CREDENTIALS"):
+    # A run of the workflow on a push to main sets the event; the plan of main
+    # then classifies through a mise task, which the throwaway tree does not have.
+    for name in ("GITHUB_OUTPUT", "GITHUB_EVENT_NAME", "GOOGLE_APPLICATION_CREDENTIALS"):
         env.pop(name, None)
     return tree, env
 
