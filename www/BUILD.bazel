@@ -1,0 +1,3 @@
+load("//shared/bazel:component.bzl", "component")
+
+component(deps = ["//shared"])

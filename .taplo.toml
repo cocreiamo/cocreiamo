@@ -6,5 +6,6 @@ exclude = [
   "**/.mise/**",
   "**/node_modules/**",
   "third_party/**",
+  "bazel-*/**",
   ".claude/**",
 ]

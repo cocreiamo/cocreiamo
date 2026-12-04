@@ -26,6 +26,7 @@ lockfile = true
 python = "3.15.2"
 uv = "0.13.10"
 node = "26.13.1"
+"aqua:bazelbuild/bazelisk" = "1.31.0"
 java = "temurin-21.0.13+9.0.LTS"
 "pipx:reuse" = "6.3.0"
 "npm:prettier" = "3.10.1"
@@ -207,3 +208,7 @@ run = [
   "mise generate git-pre-commit --write --hook pre-push --task pre-push",
   "mise generate git-pre-commit --write --hook post-merge --task post-merge",
 ]
+
+[tasks.test]
+description = "Build and test every Bazel target of the monorepo, in the sandbox"
+run = "bazelisk test //..."

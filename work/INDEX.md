@@ -7,6 +7,7 @@
 ### Work item
 
 - [Migration of every repository to the operating model](2026-12-03-epic-migration-to-the-operating-model.md): owner founder, priority high, assignee copilot / architecture (sonnet)
+- [Move every check of the monorepo into Bazel](2026-12-04-move-every-check-of-the-monorepo-into-bazel.md): owner platform, priority high, assignee copilot / parent-session (opus)
 
 ## Open
 
@@ -20,6 +21,10 @@
 - [Delete GitHub issues after export and switch issues off (platform)](2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md): owner platform, priority high
 - [The coordinator session becomes a copilot: briefs are work items in git, not temporary files](2026-12-03-the-coordinator-session-becomes-a-copilot-briefs.md): owner founder/copilot, priority high
 - [\`touches\` binding: judge check and coordinator rule](2026-12-03-touches-binding-judge-check-and-coordinator-rule.md): owner platform, priority high
+- [Release each component from its own green](2026-12-04-release-each-component-from-its-own-green.md): owner platform, priority high
+- [Remove the old repository from the federation](2026-12-04-remove-the-old-repository-from-the-federation.md): owner platform, priority high
+- [Serve the Bazel remote cache from the build cache](2026-12-04-serve-the-bazel-remote-cache-from-the-build-cache.md): owner platform, priority high
+- [Wire cost and status alerts to the backlog](2026-12-04-wire-cost-and-status-alerts-to-the-backlog.md): owner platform, priority high
 - [Add a second contact for spending and suspension notices](2026-11-28-add-a-second-contact-for-spending-and-suspension-notices.md): owner platform
 - [Activate the approval of applies by the pipeline: what the founder applies, sets and accepts](2026-12-03-activate-the-approval-of-applies-by-the-pipeline.md): owner platform
 - [Add concurrency to the commit-moment workflows](2026-12-03-add-concurrency-to-the-commit-moment-workflows.md): owner platform, priority normal
