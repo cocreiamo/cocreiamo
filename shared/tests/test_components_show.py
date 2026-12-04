@@ -92,7 +92,7 @@ def show_tests(
     stand = StandIns(tmp_path / "fake")
     stand.add(
         "bazelisk",
-        f"case \"$*\" in *query_file*) printf '{tests}';; *) printf '{COMPONENTS}';; esac",
+        f"""case "$*" in *query_file*) cp "${{2#--query_file=}}" "{tmp_path}/query"; printf '{tests}';; *) printf '{COMPONENTS}';; esac""",
     )
     stand.add("target-determinator", f"printf '{affected}'")
     result = stand.run(
@@ -102,8 +102,13 @@ def show_tests(
 
 
 def test_the_comparison_is_made_once_for_components_and_tests(tmp_path):
-    result, stand = show_tests(tmp_path, "//www:site\n//services/status:test\n")
+    label = "//:.aspect_rules_js/node_modules/@babel+parser@7.29.17/dir"
+    result, stand = show_tests(
+        tmp_path, f"//www:site\n//services/status:test\n{label}\n"
+    )
     assert result.returncode == 0, result.stderr
+    # A name with a plus is no word of the query language: each label is quoted.
+    assert f'"{label}"' in (tmp_path / "query").read_text()
     lines = result.stdout.strip().splitlines()
     assert lines == [
         'components=["services/status","www"]',
