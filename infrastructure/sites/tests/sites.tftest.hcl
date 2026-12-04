@@ -58,7 +58,7 @@ run "the_registry_is_the_one_the_contract_names" {
 
 # The contract is checked against the platform: a registry that is not the one
 # the contract names fails the plan (requirement R-C5).
-run "a_registry_that_differs_from_the_contract_fails_the_plan" {
+run "test_the_platform_contract_matches_the_platform" {
   command = plan
 
   override_data {

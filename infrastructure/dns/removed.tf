@@ -1,4 +1,4 @@
-# What the cells took over (ADR-0023): each block makes this state forget an
+# What the cells took over (ADR-0022): each block makes this state forget an
 # object without removing it. The zone keeps prevent_destroy in its cell.
 
 removed {

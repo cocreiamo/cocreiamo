@@ -1,4 +1,4 @@
-# What the cells took over (ADR-0023): the catch-all of each zone, the domains
+# What the cells took over (ADR-0022): the catch-all of each zone, the domains
 # of the sending service and the identity of the company's domain. Each block
 # makes this state forget an object without removing it.
 

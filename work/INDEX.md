@@ -54,6 +54,7 @@
 - [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
 - [Measure and gate test coverage](2026-12-04-measure-and-gate-test-coverage.md): owner platform, priority normal
 - [Move the client tenants to the private monorepo](2026-12-04-move-the-client-tenants-to-the-private-monorepo.md): owner platform, priority normal
+- [Apply the cells and delete the empty units](2026-12-04-apply-the-cells-and-delete-the-empty-units.md): owner platform, priority normal
 - [Property tests and a dynamic scan for the Workers and the sites](2026-12-04-property-tests-and-a-dynamic-scan-for-the-workers-and-sites.md): owner platform, priority normal
 - [Refresh third-party snapshots with Copybara](2026-12-04-refresh-third-party-snapshots-with-copybara.md): owner platform, priority normal
 - [Releases carry provenance, an SBOM and a signature](2026-12-04-releases-carry-provenance-an-sbom-and-a-signature.md): owner platform, priority normal

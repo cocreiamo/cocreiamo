@@ -1,7 +1,7 @@
 # The platform of the sites: the token and the Environment the repository of
 # the Worker deploys with, and the one list of the sites. What a site has (its
 # bucket, its token, its name, its entry in the list) is in its tenant's cell
-# (ADR-0023).
+# (ADR-0022).
 
 locals {
   # The names of the permissions as the platform lists them.

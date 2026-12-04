@@ -1,6 +1,6 @@
 # What the platform of the sites has: the token and the Environment the
 # repository of the Worker deploys with, and the one list of the sites
-# (requirement R43, R47). What a site has is in its tenant's cell (ADR-0023).
+# (requirement R43, R47). What a site has is in its tenant's cell (ADR-0022).
 
 include "root" {
   path = find_in_parent_folders("root.hcl")

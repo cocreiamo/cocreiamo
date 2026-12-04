@@ -1,6 +1,6 @@
 # What the sending account holds, whoever sends through it: the configuration
 # set, the topic of bounces and complaints and the budget (ADR-0003). What a
-# tenant sends from and receives at is in its cell (ADR-0023).
+# tenant sends from and receives at is in its cell (ADR-0022).
 
 include "root" {
   path = find_in_parent_folders("root.hcl")

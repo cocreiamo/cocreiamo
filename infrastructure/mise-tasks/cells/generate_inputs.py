@@ -1,4 +1,4 @@
-"""Writes the inputs of the cells from the encrypted files of the layers they replace (ADR-0023).
+"""Writes the inputs of the cells from the encrypted files of the layers they replace (ADR-0022).
 
   generate_inputs.py [--ref REF] [--root DIR]
 
@@ -92,7 +92,10 @@ def build(old, clients, ids):
             "billing_account": project["billing_account"],
             "labels": project.get("labels", {}),
         }
-    hostnames = [old["build_cache"]["hostname"], old["build_cache"]["credentials_hostname"]]
+    hostnames = [
+        old["build_cache"]["hostname"],
+        old["build_cache"]["credentials_hostname"],
+    ]
     zones = {z["name"]: z["id"] for z in old["dns"]["zones"].values()}
     under = {
         name: zid
@@ -155,7 +158,15 @@ def run_git_sops(ref, path, root):
         ["git", "show", f"{ref}:{path}"], cwd=root, check=True, capture_output=True
     ).stdout
     clear = subprocess.run(
-        ["sops", "decrypt", "--input-type", "yaml", "--output-type", "yaml", "/dev/stdin"],
+        [
+            "sops",
+            "decrypt",
+            "--input-type",
+            "yaml",
+            "--output-type",
+            "yaml",
+            "/dev/stdin",
+        ],
         input=shown,
         check=True,
         capture_output=True,
@@ -169,8 +180,15 @@ def encrypt_to(path, data, root):
     clear = yaml.safe_dump(data, sort_keys=True).encode()
     encrypted = subprocess.run(
         [
-            "sops", "encrypt", "--filename-override", str(target),
-            "--input-type", "yaml", "--output-type", "yaml", "/dev/stdin",
+            "sops",
+            "encrypt",
+            "--filename-override",
+            str(target),
+            "--input-type",
+            "yaml",
+            "--output-type",
+            "yaml",
+            "/dev/stdin",
         ],
         input=clear,
         cwd=Path(root) / "infrastructure",
@@ -182,10 +200,22 @@ def encrypt_to(path, data, root):
 
 def read_state(unit, root):
     shown = subprocess.run(
-        ["terragrunt", "run", "--working-dir", unit, "--non-interactive", "--", "show", "-json"],
-        cwd=root, check=True, capture_output=True, text=True,
+        [
+            "terragrunt",
+            "run",
+            "--working-dir",
+            unit,
+            "--non-interactive",
+            "--",
+            "show",
+            "-json",
+        ],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
     ).stdout
-    return json.loads(shown[shown.index("{"):])
+    return json.loads(shown[shown.index("{") :])
 
 
 def run(root, ref, client_inputs, read, write, state):
@@ -213,7 +243,9 @@ def run(root, ref, client_inputs, read, write, state):
     for unit, data in sorted(platform.items()):
         write(f"infrastructure/{unit}/inputs.enc.yaml", data, root)
         written.append(f"{unit}/inputs.enc.yaml")
-    contract_file = Path(root) / "infrastructure/modules/platform-contract/contract.json"
+    contract_file = (
+        Path(root) / "infrastructure/modules/platform-contract/contract.json"
+    )
     contract_file.write_text(json.dumps(contract, indent=2) + "\n")
     written.append("modules/platform-contract/contract.json")
     return written
@@ -225,8 +257,18 @@ def main(argv=None):
     parser.add_argument("--root", default=str(ROOT.parent))
     args = parser.parse_args(argv)
     listing = subprocess.run(
-        ["git", "ls-tree", "-r", "--name-only", args.ref, f"infrastructure/{CLIENT_UNITS}"],
-        cwd=args.root, check=True, capture_output=True, text=True,
+        [
+            "git",
+            "ls-tree",
+            "-r",
+            "--name-only",
+            args.ref,
+            f"infrastructure/{CLIENT_UNITS}",
+        ],
+        cwd=args.root,
+        check=True,
+        capture_output=True,
+        text=True,
     ).stdout.split()
     client_inputs = [p for p in listing if p.endswith("inputs.enc.yaml")]
     reader = lambda ref, path: run_git_sops(ref, path, args.root)  # noqa: E731

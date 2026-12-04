@@ -39,7 +39,7 @@ run "spending_of_the_sending_account_is_reported" {
   }
 }
 
-run "a_sending_account_that_is_not_the_contracts_fails_the_plan" {
+run "test_the_platform_contract_matches_the_platform" {
   command = plan
 
   override_data {

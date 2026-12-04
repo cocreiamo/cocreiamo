@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Write the directory of a new cell: the one terragrunt.hcl of the template (ADR-0023); its inputs are then written with sops"
+#MISE description="Write the directory of a new cell: the one terragrunt.hcl of the template (ADR-0022); its inputs are then written with sops"
 #USAGE arg "<codename>" help="The codename of the tenant, two words joined by a hyphen (ADR-0011)"
 #USAGE flag "--client" help="A client's cell: under cells/clients/"
 set -euo pipefail

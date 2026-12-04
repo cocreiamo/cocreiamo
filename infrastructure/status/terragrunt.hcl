@@ -1,6 +1,6 @@
 # The status monitor of the platform (ADR-0017, requirement R46): the database
 # and the queue of the one monitor and the token its Worker deploys with. The
-# page of a site is in its tenant's cell (ADR-0023).
+# page of a site is in its tenant's cell (ADR-0022).
 
 include "root" {
   path = find_in_parent_folders("root.hcl")

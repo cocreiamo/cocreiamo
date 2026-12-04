@@ -1,5 +1,5 @@
 # One monitor for every site (ADR-0017); the page of a site at status.<site> is
-# in its tenant's cell (ADR-0023): a scheduled Worker puts the checks
+# in its tenant's cell (ADR-0022): a scheduled Worker puts the checks
 # in a queue, keeps in a database only what changes, and serves each site's
 # page at status.<site>. No data of the checks is kept in a repository.
 

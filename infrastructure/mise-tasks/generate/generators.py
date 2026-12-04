@@ -99,10 +99,10 @@ MAP = ROOT / "architecture.toml"
 
 
 def units():
-    """The units of the repository; the tenants are one, whoever they are."""
+    """The units of the repository; the cells are one, whoever the tenants are."""
     found = {path.parent.name for path in ROOT.glob("*/terragrunt.hcl")}
     return sorted(
-        found | ({"tenants"} if any(ROOT.glob("tenants/**/terragrunt.hcl")) else set())
+        found | ({"cells"} if any(ROOT.glob("cells/**/terragrunt.hcl")) else set())
     )
 
 

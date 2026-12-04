@@ -1,5 +1,5 @@
 # What the platform gives every cell: a handful of values that change rarely
-# (ADR-0023). They are constants of the code, not the output of another unit's
+# (ADR-0022). They are constants of the code, not the output of another unit's
 # state, so that a cell reads nothing from a peer, needs no order and a client's
 # pipeline needs no permission on the platform's state.
 #

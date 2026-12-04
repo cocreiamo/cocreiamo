@@ -1,6 +1,6 @@
 # What the sending account holds, whoever sends through it: the configuration
 # set, bounces and complaints kept, and a limit on what the account may spend.
-# The domain a tenant sends from is in its cell (ADR-0023).
+# The domain a tenant sends from is in its cell (ADR-0022).
 
 locals {
   feedback_topic = "arn:aws:sns:eu-central-1:${module.contract.sending_account}:ses-feedback"

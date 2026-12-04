@@ -1,4 +1,4 @@
-# What the cells took over (ADR-0023). Each block makes this state forget an
+# What the cells took over (ADR-0022). Each block makes this state forget an
 # object the cell of its tenant now holds; none destroys what it forgets,
 # except the token each site published with, which the cell replaces with one
 # of its own: that deletion is a destroy the founder approves for its plan.

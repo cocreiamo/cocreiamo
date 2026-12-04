@@ -1,4 +1,4 @@
-# One tenant's presence on the platforms, in one state (ADR-0023). Every cell
+# One tenant's presence on the platforms, in one state (ADR-0022). Every cell
 # has this file, byte for byte; what differs is its inputs. What the code
 # describes is in modules/cell, which reads the platform only through the
 # contract.
