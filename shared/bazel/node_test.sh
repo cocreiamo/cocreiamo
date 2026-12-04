@@ -17,4 +17,7 @@ done
 cp -RL "$workspace/." "$work/$workspace/"
 cd "$work"
 npm ci --no-audit --no-fund --ignore-scripts
+if [ "${3:-}" = build ]; then
+  COMMIT_COUNT=0 npm run build --workspace "$workspace"
+fi
 npm test --workspace "$workspace"

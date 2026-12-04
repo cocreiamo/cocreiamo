@@ -3,9 +3,12 @@ import { execFileSync } from "node:child_process";
 import { build } from "esbuild";
 
 // The version the site reports is 0.0.<commits of the repository>.
-const commits = execFileSync("git", ["rev-list", "--count", "HEAD"], {
-    encoding: "utf8",
-}).trim();
+// A build without the history (the sandbox of Bazel) gives the count in COMMIT_COUNT.
+const commits =
+    process.env.COMMIT_COUNT ??
+    execFileSync("git", ["rev-list", "--count", "HEAD"], {
+        encoding: "utf8",
+    }).trim();
 
 await build({
     entryPoints: ["faro/entry.js"],
