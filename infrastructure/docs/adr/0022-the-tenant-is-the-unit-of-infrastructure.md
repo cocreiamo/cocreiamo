@@ -40,7 +40,7 @@ Chosen: one cell per tenant.
 
 ### Consequences
 
-- Good: a tenant is one plan; no unit reads another's file; adding a tenant is `mise run cells:scaffold` and one inputs file.
+- Good: a tenant is one plan; no unit reads another's file; adding a tenant is `mise run cells:generate-scaffold` and one inputs file.
 - Bad: a change to the template is a wide change (every cell is planned); every cell holds the credentials of every provider during its run; until the founder has run the inputs task and approved each tenant's plan, the pipeline is red on the check that every cell has its inputs.
 - Not tried: the import identifiers of the GitHub and Cloudflare resources and the condition on an object name of a key for the clients' state need a real provider; a wrong identifier fails the plan of that cell and changes nothing on a platform.
 

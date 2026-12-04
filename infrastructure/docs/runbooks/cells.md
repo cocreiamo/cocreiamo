@@ -23,7 +23,7 @@ An import identifier that is wrong fails the plan of that cell and changes nothi
 
 ## Add a tenant
 
-1. `mise run cells:scaffold -- <codename>` (`--client` for a client).
+1. `mise run cells:generate-scaffold -- <codename>` (`--client` for a client).
 2. `sops edit cells/<codename>/inputs.enc.yaml` with the variables of `modules/cell/variables.tf`.
 3. A site's repository must exist in `source-control` first; the cell only names it.
 
