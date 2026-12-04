@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xmlns="http://maven.apache.org/POM/4.0.0"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cc.coopersoft</groupId>
+    <artifactId>keycloak-phone-provider-parent</artifactId>
+    <packaging>pom</packaging>
+    <version>2.4.1-cocreiamo.1</version>
+
+    <name>keycloak-phone-provider</name>
+    <description>keycloak phone support.</description>
+    <url>https://github.com/cocreiamo/keycloak-phone-provider</url>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://www.opensource.org/licenses/mit-license.php</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <scm>
+        <tag>${project.version}</tag>
+        <connection>scm:git@github.com:cocreiamo/keycloak-phone-provider.git</connection>
+        <developerConnection>scm:git@github.com:cocreiamo/keycloak-phone-provider.git</developerConnection>
+        <url>https://github.com/cocreiamo/keycloak-phone-provider</url>
+    </scm>
+
+    <developers>
+        <developer>
+            <id>cooperlyt</id>
+            <name>cooper lee</name>
+            <email>lyt3131@163.com</email>
+            <organization>https://cooperlyt.github.io</organization>
+            <timezone>+8</timezone>
+            <roles>
+                <role>Developer</role>
+            </roles>
+        </developer>
+    </developers>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <java.version>21</java.version>
+        <version.keycloak>26.7.4</version.keycloak>
+        <version.lombok>1.18.34</version.lombok>
+    </properties>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub cocreiamo Apache Maven Packages</name>
+            <url>https://maven.pkg.github.com/cocreiamo/keycloak-phone-provider</url>
+        </repository>
+    </distributionManagement>
+
+    <modules>
+        <module>keycloak-phone-provider</module>
+        <module>keycloak-phone-provider.resources</module>
+        <module>keycloak-sms-provider-aws-sns</module>
+        <module>keycloak-sms-provider-bulksms</module>
+        <module>keycloak-sms-provider-dummy</module>
+        <!-- SMS sender for Italian numbers (openapi.it). -->
+        <module>keycloak-sms-provider-openapi</module>
+        <module>keycloak-sms-provider-totalvoice</module>
+        <module>keycloak-sms-provider-twilio</module>
+        <module>keycloak-sms-provider-cloopen</module>
+        <module>keycloak-sms-provider-yunxin</module>
+        <module>keycloak-sms-provider-aliyun</module>
+        <module>keycloak-sms-provider-tencent</module>
+        <module>keycloak-sms-provider-twofactor</module>
+        <module>keycloak-wx-provider-app</module>
+        <module>keycloak-sms-provider-whatsapp</module>
+    </modules>
+
+    <!-- resteasy-jaxrs 3.15.6 brings in commons-io 2.10, affected by CVE-2024-47554: pin a
+         fixed version instead of inheriting it. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>commons-io</groupId>
+                <artifactId>commons-io</artifactId>
+                <version>2.22.0</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>${version.lombok}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-core</artifactId>
+            <version>${version.keycloak}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-services</artifactId>
+            <version>${version.keycloak}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-server-spi</artifactId>
+            <version>${version.keycloak}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.keycloak</groupId>
+            <artifactId>keycloak-server-spi-private</artifactId>
+            <version>${version.keycloak}</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>versions-maven-plugin</artifactId>
+                <version>2.17.1</version>
+                <configuration>
+                    <generateBackupPoms>false</generateBackupPoms>
+                </configuration>
+            </plugin>
+            <plugin>
+                <inherited>false</inherited>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-resources</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${basedir}/target</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>docker</directory>
+                                    <filtering>true</filtering>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

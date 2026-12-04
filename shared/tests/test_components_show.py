@@ -71,3 +71,29 @@ def test_a_change_that_cannot_be_compared_touches_every_component_detects_violat
 ):
     compared, _ = show(tmp_path, "//www:site\n", history=True)
     assert compared.stdout.strip() == 'components=["www"]'
+
+
+def third_party_faults(ignored, folders):
+    """Why a change under third_party could name a component: the build tool reads the
+    folder, or a fork has no METADATA.toml that says what it is."""
+    faults = (
+        [] if "third_party" in ignored.split() else ["the build tool reads third_party"]
+    )
+    return faults + [
+        f"{f.name} has no METADATA.toml"
+        for f in folders
+        if not (f / "METADATA.toml").exists()
+    ]
+
+
+def test_third_party_changes_touch_no_folder():
+    folders = [f for f in (ROOT.parent / "third_party").iterdir() if f.is_dir()]
+    assert folders
+    assert third_party_faults((ROOT.parent / ".bazelignore").read_text(), folders) == []
+
+
+def test_third_party_changes_touch_no_folder_detects_violation(tmp_path):
+    ignored = (ROOT.parent / ".bazelignore").read_text()
+    assert third_party_faults(ignored.replace("third_party", ""), [])
+    (tmp_path / "fork").mkdir()
+    assert third_party_faults(ignored, [tmp_path / "fork"])

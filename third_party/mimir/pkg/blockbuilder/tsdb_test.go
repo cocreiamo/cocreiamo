@@ -1,0 +1,1467 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+package blockbuilder
+
+import (
+	"cmp"
+	"context"
+	"fmt"
+	"math"
+	"os"
+	"path"
+	"slices"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/go-kit/log"
+	"github.com/grafana/dskit/flagext"
+	"github.com/grafana/dskit/user"
+	"github.com/oklog/ulid/v2"
+	"github.com/prometheus/client_golang/prometheus"
+	"github.com/prometheus/client_golang/prometheus/testutil"
+	"github.com/prometheus/common/model"
+	"github.com/prometheus/common/promslog"
+	"github.com/prometheus/prometheus/model/histogram"
+	"github.com/prometheus/prometheus/model/labels"
+	"github.com/prometheus/prometheus/tsdb"
+	"github.com/prometheus/prometheus/tsdb/chunkenc"
+	"github.com/stretchr/testify/require"
+
+	"github.com/grafana/mimir/pkg/mimirpb"
+	"github.com/grafana/mimir/pkg/storage/indexheader"
+	mimir_tsdb "github.com/grafana/mimir/pkg/storage/tsdb"
+	"github.com/grafana/mimir/pkg/storage/tsdb/block"
+	"github.com/grafana/mimir/pkg/util/test"
+	"github.com/grafana/mimir/pkg/util/validation"
+)
+
+func createWriteRequest(suffix string, samples []mimirpb.Sample, histograms []mimirpb.Histogram) mimirpb.WriteRequest {
+	var req mimirpb.WriteRequest
+
+	var seriesValue string
+	if len(histograms) > 0 {
+		seriesValue = "histogram"
+	} else {
+		seriesValue = "float"
+	}
+	req.Timeseries = append(req.Timeseries, mimirpb.PreallocTimeseries{
+		TimeSeries: &mimirpb.TimeSeries{
+			Labels: []mimirpb.LabelAdapter{
+				{Name: "foo", Value: fmt.Sprintf("%s%s", seriesValue, suffix)},
+			},
+			Samples:    samples,
+			Histograms: histograms,
+		},
+	})
+
+	return req
+}
+
+func floatSample(ts int64, val float64) []mimirpb.Sample {
+	return []mimirpb.Sample{{TimestampMs: ts, Value: val}}
+}
+
+func histogramSample(ts int64) []mimirpb.Histogram {
+	return []mimirpb.Histogram{
+		mimirpb.FromHistogramToHistogramProto(ts, test.GenerateTestHistogram(int(ts))),
+	}
+}
+
+func TestTSDBBuilder(t *testing.T) {
+	ctx := t.Context()
+
+	processingRange := time.Hour.Milliseconds()
+	blockRange := 2 * time.Hour.Milliseconds()
+
+	testCases := []struct {
+		name                        string
+		limits                      *validation.Limits
+		samples                     []testSample
+		histograms                  []testHistogram
+		verifyBlocksAfterCompaction func(blocks []*tsdb.Block)
+	}{
+		{
+			name: "current start is at even hour",
+			limits: &validation.Limits{
+				OutOfOrderTimeWindow:             model.Duration(30 * time.Minute),
+				NativeHistogramsIngestionEnabled: true,
+			},
+			samples: []testSample{
+				{ts: 2*processingRange + 100, val: 1},
+				{ts: 3*processingRange + 1, val: 1},
+				{ts: 3*processingRange + 2, val: 1},
+			},
+			histograms: []testHistogram{
+				{ts: 2*processingRange + 100},
+				{ts: 3*processingRange + 1},
+				{ts: 3*processingRange + 2},
+			},
+			verifyBlocksAfterCompaction: func(blocks []*tsdb.Block) {
+				require.Len(t, blocks, 1) // 1 block for main userID
+
+				lastEnd := 2 * processingRange
+				// One block for the current range
+				require.Equal(t, lastEnd, blocks[0].MinTime())
+				require.Equal(t, lastEnd+blockRange, blocks[0].MaxTime())
+			},
+		},
+		{
+			name: "current start is at odd hour",
+			limits: &validation.Limits{
+				OutOfOrderTimeWindow:             model.Duration(30 * time.Minute),
+				NativeHistogramsIngestionEnabled: true,
+			},
+			samples: []testSample{
+				{ts: 3*processingRange + 100, val: 1},
+				{ts: 4*processingRange + 1, val: 1},
+				{ts: 4*processingRange + 2, val: 1},
+			},
+			histograms: []testHistogram{
+				{ts: 3*processingRange + 100},
+				{ts: 4*processingRange + 1},
+				{ts: 4*processingRange + 2},
+			},
+			verifyBlocksAfterCompaction: func(blocks []*tsdb.Block) {
+				require.Len(t, blocks, 2) // 2 blocks due to spanning across 2 block ranges
+
+				currEnd := 4 * processingRange
+				// Two blocks spanning different 2-hour ranges
+				require.Equal(t, currEnd-blockRange, blocks[0].MinTime())
+				require.Equal(t, currEnd, blocks[0].MaxTime())
+				require.Equal(t, currEnd, blocks[1].MinTime())
+				require.Equal(t, currEnd+blockRange, blocks[1].MaxTime())
+			},
+		},
+		{
+			name: "out-of-order samples within OOO window",
+			limits: &validation.Limits{
+				OutOfOrderTimeWindow:             model.Duration(30 * time.Minute),
+				NativeHistogramsIngestionEnabled: true,
+			},
+			samples: []testSample{
+				{ts: 2*processingRange + 1000, val: 1.0},
+				{ts: 2*processingRange + 200, val: 2.0}, // 800ms before the in-order sample
+			},
+			histograms: []testHistogram{
+				{ts: 2*processingRange + 1000},
+				{ts: 2*processingRange + 200}, // 800ms before the in-order histogram
+			},
+			verifyBlocksAfterCompaction: func(blocks []*tsdb.Block) {
+				// OOO samples may create multiple blocks (in-order + out-of-order)
+				require.GreaterOrEqual(t, len(blocks), 1) // At least 1 block
+			},
+		},
+		{
+			name: "out-of-order samples beyond OOO window",
+			limits: &validation.Limits{
+				OutOfOrderTimeWindow:             model.Duration(30 * time.Minute),
+				NativeHistogramsIngestionEnabled: true,
+			},
+			samples: []testSample{
+				{ts: 2*processingRange + 1000, val: 1.0},
+				{ts: 2*processingRange + 1000 - 1900000, val: 2.0, shouldDiscard: true}, // More than 30 minutes before
+			},
+			histograms: []testHistogram{
+				{ts: 2*processingRange + 1000},
+				{ts: 2*processingRange + 1000 - 1900000, shouldDiscard: true}, // More than 30 minutes before
+			},
+			verifyBlocksAfterCompaction: func(blocks []*tsdb.Block) {
+				require.GreaterOrEqual(t, len(blocks), 1) // At least 1 block
+			},
+		},
+		{
+			name: "out-of-order samples for tenant without OOO window",
+			limits: &validation.Limits{
+				OutOfOrderTimeWindow:             model.Duration(0), // No OOO window
+				NativeHistogramsIngestionEnabled: true,
+			},
+			samples: []testSample{
+				{ts: 2*processingRange + 1000, val: 1.0},
+				{ts: 2*processingRange + 500, val: 2.0, shouldDiscard: true}, // Before the in-order sample
+			},
+			histograms: []testHistogram{
+				{ts: 2*processingRange + 1000},
+				{ts: 2*processingRange + 500, shouldDiscard: true}, // Before the in-order histogram
+			},
+			verifyBlocksAfterCompaction: func(blocks []*tsdb.Block) {
+				require.GreaterOrEqual(t, len(blocks), 1) // At least 1 block
+			},
+		},
+		{
+			name: "duplicate samples with different values",
+			limits: &validation.Limits{
+				OutOfOrderTimeWindow:             model.Duration(30 * time.Minute),
+				NativeHistogramsIngestionEnabled: true,
+			},
+			samples: []testSample{
+				{ts: 2*processingRange + 1000, val: 1.0},
+				{ts: 2*processingRange + 1000, val: 2.0, shouldDiscard: true}, // Same timestamp, different value
+			},
+			verifyBlocksAfterCompaction: func(blocks []*tsdb.Block) {
+				require.GreaterOrEqual(t, len(blocks), 1) // At least 1 block
+			},
+		},
+		{
+			name: "samples too old beyond retention",
+			limits: &validation.Limits{
+				OutOfOrderTimeWindow:             model.Duration(30 * time.Minute),
+				NativeHistogramsIngestionEnabled: true,
+			},
+			samples: []testSample{
+				{ts: 2*processingRange + 1000, val: 1.0},
+				{ts: 0, val: 2.0, shouldDiscard: true}, // Very old sample
+			},
+			verifyBlocksAfterCompaction: func(blocks []*tsdb.Block) {
+				require.GreaterOrEqual(t, len(blocks), 1) // At least 1 block
+			},
+		},
+	}
+
+	for _, tc := range testCases {
+		for _, genSparseHeaders := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/GenSparseHeaders=%t", tc.name, genSparseHeaders), func(t *testing.T) {
+				const partitionID = int32(0)
+				userID := "user1"
+				limits := map[string]*validation.Limits{
+					userID: tc.limits,
+				}
+
+				config, overrides := blockBuilderConfig(t, "kafka:9092", validation.NewMockTenantLimits(limits))
+				config.GenerateSparseIndexHeaders = genSparseHeaders
+
+				logger := log.NewNopLogger()
+				registry := prometheus.NewPedanticRegistry()
+				tsdbBuilderMetrics := newTSDBBuilderMetrics(prometheus.NewPedanticRegistry())
+				tsdbMetrics := mimir_tsdb.NewTSDBMetrics(registry, logger)
+				builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+
+				ctx := user.InjectOrgID(ctx, userID)
+
+				// Hold samples for all cases and check for the correctness.
+				var (
+					expSamples    []mimirpb.Sample
+					expHistograms []mimirpb.Histogram
+				)
+
+				// Add float samples
+				for _, s := range tc.samples {
+					samples := floatSample(s.ts, s.val)
+					if !s.shouldDiscard {
+						expSamples = append(expSamples, samples...)
+					}
+					req := createWriteRequest(userID, samples, nil)
+					err := builder.PushToStorageAndReleaseRequest(ctx, &req)
+					require.NoError(t, err)
+				}
+
+				// Add histogram samples
+				for _, h := range tc.histograms {
+					histograms := histogramSample(h.ts)
+					if !h.shouldDiscard {
+						for i := range histograms {
+							histograms[i].ResetHint = 0
+							expHistograms = append(expHistograms, histograms[i])
+						}
+					}
+					req := createWriteRequest(userID, nil, histograms)
+					err := builder.PushToStorageAndReleaseRequest(ctx, &req)
+					require.NoError(t, err)
+				}
+
+				// Query the TSDB for the expected samples.
+				tenant := tsdbTenant{
+					partitionID: partitionID,
+					tenantID:    userID,
+				}
+				db, err := builder.getOrCreateTSDB(tenant)
+				require.NoError(t, err)
+
+				// Check the samples in the DB.
+				compareQuery(t, db.DB, expSamples, expHistograms, labels.MustNewMatcher(labels.MatchRegexp, "foo", ".*"))
+
+				// This should create the appropriate blocks and close the DB.
+				shipperDir := t.TempDir()
+				_, err = builder.CompactAndUpload(ctx, mockUploaderFunc(t, shipperDir))
+				require.NoError(t, err)
+				require.Nil(t, builder.tsdbs[tenant])
+
+				newDB, err := tsdb.Open(shipperDir, promslog.NewNopLogger(), nil, nil, nil)
+				require.NoError(t, err)
+
+				blocks := newDB.Blocks()
+				tc.verifyBlocksAfterCompaction(blocks)
+
+				if builder.cfg.GenerateSparseIndexHeaders {
+					blockIDsWithSparseHeader := validateSparseIndexHeadersInDir(t, ctx, shipperDir, config)
+					require.Equal(t, len(blocks), len(blockIDsWithSparseHeader))
+					for _, b := range blocks {
+						require.Contains(t, blockIDsWithSparseHeader, b.Meta().ULID)
+					}
+				}
+
+				// Check correctness of samples in the blocks.
+				compareQuery(t, newDB, expSamples, expHistograms, labels.MustNewMatcher(labels.MatchRegexp, "foo", ".*"))
+				require.NoError(t, newDB.Close())
+			})
+		}
+
+	}
+}
+
+type testSample struct {
+	ts            int64
+	val           float64
+	shouldDiscard bool
+}
+
+type testHistogram struct {
+	ts            int64
+	shouldDiscard bool
+}
+
+func TestTSDBBuilder_BiggerOOOBlocksForOldSamples(t *testing.T) {
+	const (
+		partitionID = int32(0)
+		userID      = "user1"
+	)
+
+	day := 24 * time.Hour.Milliseconds()
+	blockRange := 2 * time.Hour.Milliseconds()
+
+	// "now" is day 10 at 03:00.
+	now := 10*day + 3*time.Hour.Milliseconds()
+
+	for _, tc := range []struct {
+		name           string
+		enableFlag     bool
+		expBlockRanges []int64 // expected (maxT - minT) for each block, sorted by minT
+	}{
+		{
+			name:       "disabled produces 2h blocks",
+			enableFlag: false,
+			// All 4 samples each land in their own 2h block.
+			expBlockRanges: []int64{blockRange, blockRange, blockRange, blockRange},
+		},
+		{
+			name:       "enabled produces 24h blocks for previous days",
+			enableFlag: true,
+			// Day 7 and day 8 OOO samples each get a 24h block;
+			// day 10 OOO sample (current day) and in-order sample each get a 2h block.
+			expBlockRanges: []int64{day, day, blockRange, blockRange},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			limits := map[string]*validation.Limits{
+				userID: {
+					OutOfOrderTimeWindow: model.Duration(30 * 24 * time.Hour),
+				},
+			}
+			config, overrides := blockBuilderConfig(t, "kafka:9092", validation.NewMockTenantLimits(limits))
+			config.BlocksStorage.TSDB.BiggerOutOfOrderBlocksForOldSamples = tc.enableFlag
+
+			builder := NewTSDBBuilder(
+				partitionID, config, overrides, log.NewNopLogger(),
+				newTSDBBuilderMetrics(prometheus.NewPedanticRegistry()),
+				mimir_tsdb.NewTSDBMetrics(prometheus.NewPedanticRegistry(), log.NewNopLogger()),
+			)
+
+			ctx := user.InjectOrgID(t.Context(), userID)
+
+			// Push an in-order sample at "now" first, then OOO samples on previous days.
+			for _, ts := range []int64{
+				now,                                 // in-order, day 10 03:00
+				7*day + 5*time.Hour.Milliseconds(),  // OOO, day 7
+				8*day + 11*time.Hour.Milliseconds(), // OOO, day 8
+				10*day + 1*time.Hour.Milliseconds(), // OOO, day 10 (current day)
+			} {
+				req := createWriteRequest(userID, floatSample(ts, float64(ts)), nil)
+				require.NoError(t, builder.PushToStorageAndReleaseRequest(ctx, &req))
+			}
+
+			shipperDir := t.TempDir()
+			_, err := builder.CompactAndUpload(ctx, mockUploaderFunc(t, shipperDir))
+			require.NoError(t, err)
+
+			newDB, err := tsdb.Open(shipperDir, promslog.NewNopLogger(), nil, nil, nil)
+			require.NoError(t, err)
+			t.Cleanup(func() { require.NoError(t, newDB.Close()) })
+
+			blocks := newDB.Blocks()
+			slices.SortFunc(blocks, func(a, b *tsdb.Block) int {
+				return cmp.Compare(a.Meta().MinTime, b.Meta().MinTime)
+			})
+
+			require.Len(t, blocks, len(tc.expBlockRanges), "unexpected number of blocks")
+			for i, b := range blocks {
+				got := b.Meta().MaxTime - b.Meta().MinTime
+				require.Equal(t, got, tc.expBlockRanges[i],
+					"block %d: minT=%d maxT=%d range=%d", i, b.Meta().MinTime, b.Meta().MaxTime, got)
+			}
+		})
+	}
+}
+
+func TestTSDBBuilder_CompactToReduceInMemorySeries(t *testing.T) {
+	const (
+		user1       = "user1"
+		user2       = "user2"
+		user3       = "user3"
+		partitionID = int32(0)
+	)
+
+	config, overrides := blockBuilderConfig(t, "kafka:9092", nil)
+	config.BlocksStorage.TSDB.EarlyHeadCompactionMinInMemorySeries = 8
+
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(prometheus.NewPedanticRegistry())
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(registry, logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() { require.NoError(t, builder.Close()) })
+
+	// Push testSeriesPerTenant distinct series for each test tenants (15 total, above the threshold).
+	const testSeriesPerTenant = 5
+	processingRange := time.Hour.Milliseconds()
+	lastEnd := 2 * processingRange
+	ts := lastEnd + (processingRange / 2)
+	for seriesID := range testSeriesPerTenant {
+		for _, userID := range []string{user1, user2, user3} {
+			ctx := user.InjectOrgID(t.Context(), userID)
+			req := createWriteRequest(strconv.Itoa(seriesID), floatSample(ts, float64(seriesID)), nil)
+			require.NoError(t, builder.PushToStorageAndReleaseRequest(ctx, &req))
+		}
+	}
+
+	for _, userID := range []string{user1, user2, user3} {
+		db, err := builder.getOrCreateTSDB(tsdbTenant{partitionID: partitionID, tenantID: userID})
+		require.NoError(t, err)
+		require.Equal(t, uint64(testSeriesPerTenant), db.Head().NumSeries())
+		require.Empty(t, db.Blocks())
+	}
+
+	require.NoError(t, builder.CompactToReduceInMemorySeries(t.Context()))
+
+	// Early compaction compacts tenants with the most series first and stops once series count drops below the threshold.
+	// At least two tenant must have been compacted.
+	var compacted int
+	for _, userID := range []string{user1, user2, user3} {
+		db, err := builder.getOrCreateTSDB(tsdbTenant{partitionID: partitionID, tenantID: userID})
+		require.NoError(t, err)
+		if db.Head().NumSeries() == 0 {
+			require.NotEmpty(t, db.Blocks())
+			compacted++
+		}
+	}
+	require.Equal(t, 2, compacted)
+}
+
+func TestTSDBBuilder_CompactAndUpload_fail(t *testing.T) {
+	partitionID := int32(0)
+	userID := "user1"
+
+	config, overrides := blockBuilderConfig(t, "kafka:9092", nil)
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(prometheus.NewPedanticRegistry())
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(registry, logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() {
+		require.NoError(t, builder.Close())
+	})
+
+	tenant := tsdbTenant{
+		partitionID: partitionID,
+		tenantID:    userID,
+	}
+	_, err := builder.getOrCreateTSDB(tenant)
+	require.NoError(t, err)
+
+	errUploadFailed := fmt.Errorf("upload failed")
+	_, err = builder.CompactAndUpload(context.Background(), func(_ context.Context, _, _ string, _ []tsdb.BlockMeta) error {
+		return errUploadFailed
+	})
+	require.ErrorIs(t, err, errUploadFailed)
+}
+
+func TestTSDBBuilder_CompactAndUpload_verificationFail(t *testing.T) {
+	partitionID := int32(0)
+	userID := "user1"
+
+	config, overrides := blockBuilderConfig(t, "kafka:9092", nil)
+	config.VerifyBlocksBeforeUpload = true
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(registry)
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(prometheus.NewPedanticRegistry(), logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() {
+		require.NoError(t, builder.Close())
+	})
+
+	errVerificationFailed := fmt.Errorf("verification failed")
+	builder.verifyBlock = func(_ context.Context, _ log.Logger, _ string, _, _ int64, _ bool) error {
+		return errVerificationFailed
+	}
+
+	ctx := user.InjectOrgID(context.Background(), userID)
+	req := createWriteRequest(userID, floatSample(1000, 1), nil)
+	require.NoError(t, builder.PushToStorageAndReleaseRequest(ctx, &req))
+
+	uploaderCalled := false
+	_, err := builder.CompactAndUpload(ctx, func(_ context.Context, _, _ string, _ []tsdb.BlockMeta) error {
+		uploaderCalled = true
+		return nil
+	})
+	require.ErrorIs(t, err, errVerificationFailed)
+	require.False(t, uploaderCalled, "the uploader must not be called when block verification fails")
+
+	require.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(`
+		# HELP cortex_blockbuilder_tsdb_block_verification_failed_total Total number of blocks that failed verification before upload.
+		# TYPE cortex_blockbuilder_tsdb_block_verification_failed_total counter
+		cortex_blockbuilder_tsdb_block_verification_failed_total{partition="0"} 1
+	`), "cortex_blockbuilder_tsdb_block_verification_failed_total"))
+	require.Equal(t, 1, testutil.CollectAndCount(tsdbBuilderMetrics.blockVerificationDuration), "verification duration should still be observed on failure")
+}
+
+func TestTSDBBuilder_CompactAndUpload_verificationCanceled(t *testing.T) {
+	partitionID := int32(0)
+	userID := "user1"
+
+	config, overrides := blockBuilderConfig(t, "kafka:9092", nil)
+	config.VerifyBlocksBeforeUpload = true
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(registry)
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(prometheus.NewPedanticRegistry(), logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() {
+		require.NoError(t, builder.Close())
+	})
+
+	// The index reader wraps the context error, as happens when a sibling tenant fails and the errgroup cancels the job.
+	builder.verifyBlock = func(_ context.Context, _ log.Logger, _ string, _, _ int64, _ bool) error {
+		return fmt.Errorf("get postings offset entry: %w", context.Canceled)
+	}
+
+	ctx := user.InjectOrgID(context.Background(), userID)
+	req := createWriteRequest(userID, floatSample(1000, 1), nil)
+	require.NoError(t, builder.PushToStorageAndReleaseRequest(ctx, &req))
+
+	uploaderCalled := false
+	_, err := builder.CompactAndUpload(ctx, func(_ context.Context, _, _ string, _ []tsdb.BlockMeta) error {
+		uploaderCalled = true
+		return nil
+	})
+	require.ErrorIs(t, err, context.Canceled)
+	require.False(t, uploaderCalled, "the uploader must not be called when block verification is cancelled")
+
+	require.Equal(t, 0, testutil.CollectAndCount(tsdbBuilderMetrics.blockVerificationFailed), "a cancelled verification must not be counted as a corrupt block")
+	require.Equal(t, 0, testutil.CollectAndCount(tsdbBuilderMetrics.blockVerificationDuration), "a cancelled verification must not observe a partial duration")
+}
+
+func TestTSDBBuilder_CompactAndUpload_verificationDisabled(t *testing.T) {
+	partitionID := int32(0)
+	userID := "user1"
+
+	config, overrides := blockBuilderConfig(t, "kafka:9092", nil)
+	config.VerifyBlocksBeforeUpload = false
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(registry)
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(prometheus.NewPedanticRegistry(), logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() {
+		require.NoError(t, builder.Close())
+	})
+
+	builder.verifyBlock = func(_ context.Context, _ log.Logger, _ string, _, _ int64, _ bool) error {
+		t.Fatal("verifyBlock must not be called when verification is disabled")
+		return nil
+	}
+
+	ctx := user.InjectOrgID(context.Background(), userID)
+	req := createWriteRequest(userID, floatSample(1000, 1), nil)
+	require.NoError(t, builder.PushToStorageAndReleaseRequest(ctx, &req))
+
+	shipperDir := t.TempDir()
+	_, err := builder.CompactAndUpload(ctx, mockUploaderFunc(t, shipperDir))
+	require.NoError(t, err)
+
+	require.Equal(t, 0, testutil.CollectAndCount(tsdbBuilderMetrics.blockVerificationFailed))
+	require.Equal(t, 0, testutil.CollectAndCount(tsdbBuilderMetrics.blockVerificationDuration))
+}
+
+func validateSparseIndexHeadersInDir(t *testing.T, ctx context.Context, dbDir string, cfg Config) []ulid.ULID {
+	ll := log.NewNopLogger()
+
+	var blockIDs []ulid.ULID
+	dbDirItems, _ := os.ReadDir(dbDir)
+	for _, dbDirItem := range dbDirItems {
+		if blockID, ok := block.IsBlockDir(dbDirItem.Name()); !ok {
+			continue
+		} else {
+			blockIDs = append(blockIDs, blockID)
+			sparseHeadersPath := path.Join(blockID.String(), block.SparseIndexHeaderFilename)
+
+			allSymbolsCount, sparseSymbolsOffsets, sparsePostingsOffsets, err := indexheader.LoadSparseIndexHeaderFromDisk(
+				ctx, blockID, dbDir, cfg.BlocksStorage.BucketStore.PostingOffsetsInMemSampling, ll,
+			)
+
+			require.NoErrorf(t, err, "expected sparse index headers not found %s", sparseHeadersPath)
+
+			// Different tests will have different number of symbols, but we can check some basic correctness:
+			// 1. At least one symbol is sampled
+			// 2. The total symbol count recorded for the block is greater than the sampled symbols;
+			//   this is always true even with only one symbol written because the block includes the empty string symbol.
+			require.NotEmpty(t, len(sparseSymbolsOffsets))
+			require.Greater(t, allSymbolsCount, len(sparseSymbolsOffsets))
+
+			require.NoError(t, err)
+			require.NotZero(t, len(sparsePostingsOffsets))
+		}
+	}
+
+	return blockIDs
+}
+
+func compareQueryWithDir(t *testing.T, bucketDir string, expSamples []mimirpb.Sample, expHistograms []mimirpb.Histogram, matchers ...*labels.Matcher) *tsdb.DB {
+	db, err := tsdb.Open(bucketDir, promslog.NewNopLogger(), nil, nil, nil)
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, db.Close()) })
+
+	compareQuery(t, db, expSamples, expHistograms, matchers...)
+
+	return db
+}
+
+func compareQuery(t *testing.T, db *tsdb.DB, expSamples []mimirpb.Sample, expHistograms []mimirpb.Histogram, matchers ...*labels.Matcher) {
+	querier, err := db.Querier(math.MinInt64, math.MaxInt64)
+	require.NoError(t, err)
+	ss := querier.Select(
+		context.Background(), true, nil,
+		matchers...,
+	)
+
+	var actSamples []mimirpb.Sample
+	var actHistograms []mimirpb.Histogram
+	for ss.Next() {
+		series := ss.At()
+
+		fooVal := series.Labels().Get("foo")
+		require.True(t, strings.HasPrefix(fooVal, "float") ||
+			strings.HasPrefix(fooVal, "histogram"))
+
+		it := series.Iterator(nil)
+		for typ := it.Next(); typ != chunkenc.ValNone; typ = it.Next() {
+			switch typ {
+			case chunkenc.ValFloat:
+				ts, val := it.At()
+				actSamples = append(actSamples, mimirpb.Sample{TimestampMs: ts, Value: val})
+			case chunkenc.ValHistogram:
+				ts, h := it.AtHistogram(nil)
+				hp := mimirpb.FromHistogramToHistogramProto(ts, h)
+				hp.ResetHint = 0
+				actHistograms = append(actHistograms, hp)
+			default:
+				t.Fatalf("unexpected sample type %v", typ)
+			}
+		}
+		require.NoError(t, it.Err())
+	}
+
+	require.NoError(t, ss.Err())
+	require.NoError(t, querier.Close())
+
+	slices.SortFunc(expSamples, func(a, b mimirpb.Sample) int {
+		return cmp.Compare(a.TimestampMs, b.TimestampMs)
+	})
+	slices.SortFunc(expHistograms, func(a, b mimirpb.Histogram) int {
+		return cmp.Compare(a.Timestamp, b.Timestamp)
+	})
+	require.Equal(t, expSamples, actSamples)
+	require.Equal(t, expHistograms, actHistograms)
+}
+
+func mockUploaderFunc(t testing.TB, destDir string) blockUploader {
+	return func(_ context.Context, _, dbDir string, metas []tsdb.BlockMeta) error {
+		for _, meta := range metas {
+			blockDir := path.Join(dbDir, meta.ULID.String())
+			err := os.Rename(blockDir, path.Join(destDir, path.Base(blockDir)))
+			require.NoError(t, err)
+		}
+		return nil
+	}
+}
+
+// It is important that processing empty request is a success, as in says all samples were processed,
+// so that checkpointing can be done correctly.
+func TestProcessingEmptyRequest(t *testing.T) {
+	partitionID := int32(0)
+	userID := "1"
+
+	config, overrides := blockBuilderConfig(t, "kafka:9092", nil)
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(prometheus.NewPedanticRegistry())
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(registry, logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+
+	ctx := user.InjectOrgID(t.Context(), userID)
+
+	// Has a timeseries with no samples.
+	req1 := mimirpb.WriteRequest{}
+	req1.Timeseries = append(req1.Timeseries, mimirpb.PreallocTimeseries{
+		TimeSeries: &mimirpb.TimeSeries{
+			Labels:  []mimirpb.LabelAdapter{{Name: "foo", Value: "bar"}},
+			Samples: []mimirpb.Sample{},
+		},
+	})
+	err := builder.PushToStorageAndReleaseRequest(ctx, &req1)
+	require.NoError(t, err)
+
+	// Has no timeseries.
+	req2 := mimirpb.WriteRequest{}
+	req2.Timeseries = make([]mimirpb.PreallocTimeseries, 0)
+	err = builder.PushToStorageAndReleaseRequest(ctx, &req2)
+	require.NoError(t, err)
+
+	require.NoError(t, builder.tsdbs[tsdbTenant{0, userID}].Close())
+}
+
+// TestTSDBBuilderLimits tests the correct enforcements of series limits and also
+// that series limit error does not cause the processing to fail (i.e. do not error out).
+func TestTSDBBuilderLimits(t *testing.T) {
+	var (
+		user1       = "user1"
+		user2       = "user2"
+		partitionID = int32(0)
+		// Limits should be applied only if the limits is under 50
+		applyMaxGlobalSeriesPerUserBelow = 50
+	)
+
+	limits := map[string]*validation.Limits{
+		user1: {
+			MaxGlobalSeriesPerUser:           30,
+			NativeHistogramsIngestionEnabled: true,
+		},
+		user2: {
+			MaxGlobalSeriesPerUser:           150,
+			NativeHistogramsIngestionEnabled: true,
+		},
+	}
+	config, overrides := blockBuilderConfig(t, "kafka:9092", validation.NewMockTenantLimits(limits))
+	config.ApplyMaxGlobalSeriesPerUserBelow = applyMaxGlobalSeriesPerUserBelow
+
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(prometheus.NewPedanticRegistry())
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(registry, logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() {
+		require.NoError(t, builder.Close())
+	})
+
+	var (
+		processingRange = time.Hour.Milliseconds()
+		lastEnd         = 2 * processingRange
+		ts              = lastEnd + (processingRange / 2)
+	)
+	createRequest := func(seriesID int) mimirpb.WriteRequest {
+		var (
+			samples    []mimirpb.Sample
+			histograms []mimirpb.Histogram
+		)
+		if seriesID%2 == 0 {
+			samples = floatSample(ts, float64(seriesID))
+		} else {
+			histograms = histogramSample(ts)
+		}
+		return createWriteRequest(strconv.Itoa(seriesID), samples, histograms)
+	}
+
+	for seriesID := 1; seriesID <= 100; seriesID++ {
+		for userID := range limits {
+			ctx := user.InjectOrgID(t.Context(), userID)
+			req := createRequest(seriesID)
+			err := builder.PushToStorageAndReleaseRequest(ctx, &req)
+			require.NoError(t, err)
+		}
+	}
+
+	// user1 had a limit of 30, which is less than applyMaxGlobalSeriesPerUserBelow.
+	// So the limit must be applied.
+	db, err := builder.getOrCreateTSDB(tsdbTenant{tenantID: user1})
+	require.NoError(t, err)
+	require.Equal(t, uint64(30), db.Head().NumSeries())
+
+	// user2 had a limit of 100, which is greather than applyMaxGlobalSeriesPerUserBelow.
+	// So the limit must not be applied.
+	db, err = builder.getOrCreateTSDB(tsdbTenant{tenantID: user2})
+	require.NoError(t, err)
+	require.Equal(t, uint64(100), db.Head().NumSeries())
+}
+
+// TestTSDBBuilderNativeHistogramEnabledError tests that when native histograms are disabled for a tenant,
+// the TSDB builder does not error out when trying to ingest native histogram for that tenant.
+func TestTSDBBuilderNativeHistogramEnabledError(t *testing.T) {
+	var (
+		user1       = "user1"
+		user2       = "user2"
+		partitionID = int32(0)
+	)
+
+	limits := map[string]*validation.Limits{
+		user1: {
+			NativeHistogramsIngestionEnabled: true,
+		},
+		user2: {
+			NativeHistogramsIngestionEnabled: false,
+		},
+	}
+	config, overrides := blockBuilderConfig(t, "kafka:9092", validation.NewMockTenantLimits(limits))
+
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(prometheus.NewPedanticRegistry())
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(registry, logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() {
+		require.NoError(t, builder.Close())
+	})
+
+	var (
+		processingRange = time.Hour.Milliseconds()
+		lastEnd         = 2 * processingRange
+		ts              = lastEnd + (processingRange / 2)
+	)
+	for seriesID := 1; seriesID <= 100; seriesID++ {
+		for userID := range limits {
+			ctx := user.InjectOrgID(t.Context(), userID)
+			req := createWriteRequest(strconv.Itoa(seriesID), nil, histogramSample(ts))
+			err := builder.PushToStorageAndReleaseRequest(ctx, &req)
+			require.NoError(t, err)
+		}
+	}
+
+	// user1 had native histograms enabled. We should see it in the TSDB.
+	db, err := builder.getOrCreateTSDB(tsdbTenant{tenantID: user1})
+	require.NoError(t, err)
+	require.Equal(t, uint64(100), db.Head().NumSeries())
+
+	// user2 had native histograms disabled. Nothing should be in the TSDB.
+	db, err = builder.getOrCreateTSDB(tsdbTenant{tenantID: user2})
+	require.NoError(t, err)
+	require.Equal(t, uint64(0), db.Head().NumSeries())
+}
+
+func defaultLimitsTestConfig() validation.Limits {
+	limits := validation.Limits{}
+	flagext.DefaultValues(&limits)
+	return limits
+}
+
+// TestBuilderCreatedTimestamp tests the Remote Write protocol Created timestamp field is correctly handled.
+// The Created timestamp injects extra zero samples at the specified timestamp - if it's before the next sample.
+func TestBuilderCreatedTimestamp(t *testing.T) {
+	var (
+		user1       = "user_ooo_disabled"
+		user2       = "user_all_enabled"
+		partitionID = int32(0)
+	)
+
+	limits := map[string]*validation.Limits{
+		user1: {
+			NativeHistogramsIngestionEnabled:         true,
+			OTelCreatedTimestampZeroIngestionEnabled: true,
+			OutOfOrderTimeWindow:                     0,
+		},
+		user2: {
+			NativeHistogramsIngestionEnabled:         true,
+			OTelCreatedTimestampZeroIngestionEnabled: true,
+			OutOfOrderTimeWindow:                     model.Duration(time.Hour),
+		},
+	}
+	config, overrides := blockBuilderConfig(t, "kafka:9092", validation.NewMockTenantLimits(limits))
+
+	processingRange := int64(100000)
+	lastEnd := 2 * processingRange
+	currEnd := 3 * processingRange
+
+	// testSchema is deliberately not the zero value, so that the expectations below pin the
+	// schema of the injected zero samples as well as their timestamps.
+	const testSchema = int32(3)
+
+	simpleTestHistogram := func(ts int64, count uint64) mimirpb.Histogram {
+		return mimirpb.Histogram{
+			Schema:        testSchema,
+			Count:         &mimirpb.Histogram_CountInt{CountInt: count},
+			ZeroThreshold: 1e-128,
+			ZeroCount:     &mimirpb.Histogram_ZeroCountInt{ZeroCountInt: count},
+			Timestamp:     ts,
+		}
+	}
+	expectedHistogram := func(ts int64, count uint64) test.Sample {
+		return test.Sample{
+			TS: ts,
+			Hist: &histogram.Histogram{
+				Schema:        testSchema,
+				Count:         count,
+				ZeroThreshold: 1e-128,
+				ZeroCount:     count,
+			},
+		}
+	}
+	// The injected zero sample has to carry the series' own Schema and ZeroThreshold,
+	// otherwise it lands in a chunk of its own and coarsens any query range covering it.
+	expectedZeroHistogram := func(ts int64) test.Sample {
+		return test.Sample{
+			TS: ts,
+			Hist: &histogram.Histogram{
+				Schema:        testSchema,
+				ZeroThreshold: 1e-128,
+			},
+		}
+	}
+	expectedZeroFloatHistogram := func(ts int64) test.Sample {
+		return test.Sample{
+			TS: ts,
+			FloatHist: &histogram.FloatHistogram{
+				Schema:        testSchema,
+				ZeroThreshold: 1e-128,
+			},
+		}
+	}
+	simpleTestFloatHistogram := func(ts int64, count float64) mimirpb.Histogram {
+		return mimirpb.Histogram{
+			Schema:        testSchema,
+			Count:         &mimirpb.Histogram_CountFloat{CountFloat: count},
+			ZeroThreshold: 1e-128,
+			ZeroCount:     &mimirpb.Histogram_ZeroCountFloat{ZeroCountFloat: count},
+			Timestamp:     ts,
+		}
+	}
+	expectedFloatHistogram := func(ts int64, count float64) test.Sample {
+		return test.Sample{
+			TS: ts,
+			FloatHist: &histogram.FloatHistogram{
+				Schema:        testSchema,
+				Count:         count,
+				ZeroThreshold: 1e-128,
+				ZeroCount:     count,
+			},
+		}
+	}
+
+	testCases := map[string]struct {
+		input           []mimirpb.TimeSeries // We'll generate the Labels, just set the samples and created timestamp.
+		expectSamples   []test.Sample
+		expectDiscarded int
+	}{
+		"float samples": {
+			input: []mimirpb.TimeSeries{
+				{
+					// Samples and Created timestamp (CT) outside the current block.
+					Samples: []mimirpb.Sample{
+						{TimestampMs: lastEnd - 50000 + 100, Value: 1},
+						{TimestampMs: lastEnd - 50000 + 300, Value: 2},
+					},
+					CreatedTimestamp: lastEnd - 50000 + 200,
+				},
+				{
+					// Sample inside the current block, but CT outside.
+					Samples: []mimirpb.Sample{
+						{TimestampMs: lastEnd + 100, Value: 3},
+					},
+					CreatedTimestamp: lastEnd - 50000 + 200,
+				},
+				{
+					// Samples and CT inside the current block.
+					Samples: []mimirpb.Sample{
+						{TimestampMs: lastEnd + 300, Value: 4},
+						{TimestampMs: lastEnd + 400, Value: 5},
+					},
+					CreatedTimestamp: lastEnd + 200,
+				},
+				{
+					// Repeated CT.
+					Samples: []mimirpb.Sample{
+						{TimestampMs: lastEnd + 500, Value: 6},
+					},
+					CreatedTimestamp: lastEnd + 200,
+				},
+				{
+					// Samples and CT mixed in in the current block.
+					Samples: []mimirpb.Sample{
+						{TimestampMs: lastEnd + 600, Value: 7},
+						{TimestampMs: lastEnd + 800, Value: 8},
+					},
+					CreatedTimestamp: lastEnd + 700,
+				},
+				{
+					// CT alone is ignored.
+					Samples:          []mimirpb.Sample{},
+					CreatedTimestamp: lastEnd + 1000,
+				},
+				{
+					// CT inside current block but some samples in the next block.
+					Samples: []mimirpb.Sample{
+						{TimestampMs: currEnd - 200, Value: 9},
+						{TimestampMs: currEnd + 200, Value: 10},
+					},
+					CreatedTimestamp: currEnd - 100,
+				},
+			},
+			expectSamples: []test.Sample{
+				{TS: lastEnd - 50000 + 100, Val: 1},
+				{TS: lastEnd - 50000 + 200, Val: 0},
+				{TS: lastEnd - 50000 + 300, Val: 2},
+				{TS: lastEnd + 100, Val: 3},
+				{TS: lastEnd + 200, Val: 0},
+				{TS: lastEnd + 300, Val: 4},
+				{TS: lastEnd + 400, Val: 5},
+				{TS: lastEnd + 500, Val: 6},
+				{TS: lastEnd + 600, Val: 7},
+				{TS: lastEnd + 700, Val: 0},
+				{TS: lastEnd + 800, Val: 8},
+				{TS: currEnd - 200, Val: 9},
+				{TS: currEnd - 100, Val: 0},
+				{TS: currEnd + 200, Val: 10},
+			},
+		},
+		"histogram samples": {
+			input: []mimirpb.TimeSeries{
+				{
+					// Samples and Created timestamp (CT) outside the current block.
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(lastEnd-50000+100, 1),
+						simpleTestHistogram(lastEnd-50000+300, 2),
+					},
+					CreatedTimestamp: lastEnd - 50000 + 200,
+				},
+				{
+					// Sample inside the current block, but CT outside.
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(lastEnd+100, 3),
+					},
+					CreatedTimestamp: lastEnd - 50000 + 200,
+				},
+				{
+					// Samples and CT inside the current block.
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(lastEnd+300, 4),
+						simpleTestHistogram(lastEnd+400, 5),
+					},
+					CreatedTimestamp: lastEnd + 200,
+				},
+				{
+					// Repeated CT.
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(lastEnd+500, 6),
+					},
+					CreatedTimestamp: lastEnd + 200,
+				},
+				{
+					// Samples and CT mixed in in the current block.
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(lastEnd+600, 7),
+						simpleTestHistogram(lastEnd+800, 8),
+					},
+					CreatedTimestamp: lastEnd + 700,
+				},
+				{
+					// CT alone is ignored.
+					Histograms:       []mimirpb.Histogram{},
+					CreatedTimestamp: lastEnd + 900,
+				},
+				{
+					// Test float histogram produces the correct zero sample.
+					Histograms: []mimirpb.Histogram{
+						simpleTestFloatHistogram(lastEnd+1100, 8.5),
+					},
+					CreatedTimestamp: lastEnd + 1000,
+				},
+				{
+					// CT inside current block but some samples in the next block.
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(currEnd-200, 9),
+						simpleTestHistogram(currEnd+200, 10),
+					},
+					CreatedTimestamp: currEnd - 100,
+				},
+			},
+			expectSamples: []test.Sample{
+				expectedHistogram(lastEnd-50000+100, 1),
+				expectedZeroHistogram(lastEnd - 50000 + 200),
+				expectedHistogram(lastEnd-50000+300, 2),
+				expectedHistogram(lastEnd+100, 3),
+				expectedZeroHistogram(lastEnd + 200),
+				expectedHistogram(lastEnd+300, 4),
+				expectedHistogram(lastEnd+400, 5),
+				expectedHistogram(lastEnd+500, 6),
+				expectedHistogram(lastEnd+600, 7),
+				expectedZeroHistogram(lastEnd + 700),
+				expectedHistogram(lastEnd+800, 8),
+				expectedZeroFloatHistogram(lastEnd + 1000),
+				expectedFloatHistogram(lastEnd+1100, 8.5),
+				expectedHistogram(currEnd-200, 9),
+				expectedZeroHistogram(currEnd - 100),
+				expectedHistogram(currEnd+200, 10),
+			},
+		},
+		"float created sample duplicates previous sample": {
+			input: []mimirpb.TimeSeries{
+				{
+					Samples: []mimirpb.Sample{
+						{TimestampMs: lastEnd + 100, Value: 7},
+					},
+				},
+				{
+					Samples: []mimirpb.Sample{
+						{TimestampMs: lastEnd + 200, Value: 8},
+					},
+					CreatedTimestamp: lastEnd + 100, // Duplicate the previous sample.
+				},
+			},
+			expectSamples: []test.Sample{
+				{TS: lastEnd + 100, Val: 7},
+				{TS: lastEnd + 200, Val: 8},
+			},
+		},
+		"histogram created sample duplicates previous sample": {
+			input: []mimirpb.TimeSeries{
+				{
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(lastEnd+100, 7),
+					},
+				},
+				{
+					Histograms: []mimirpb.Histogram{
+						simpleTestHistogram(lastEnd+200, 8),
+					},
+					CreatedTimestamp: lastEnd + 100, // Duplicate the previous sample.
+				},
+			},
+			expectSamples: []test.Sample{
+				expectedHistogram(lastEnd+100, 7),
+				expectedHistogram(lastEnd+200, 8),
+			},
+		},
+	}
+
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	tsdbBuilderMetrics := newTSDBBuilderMetrics(prometheus.NewPedanticRegistry())
+	tsdbMetrics := mimir_tsdb.NewTSDBMetrics(registry, logger)
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, tsdbBuilderMetrics, tsdbMetrics)
+	t.Cleanup(func() {
+		require.NoError(t, builder.Close())
+	})
+
+	tcNumber := 0
+	discarded := 0
+	for name, tc := range testCases {
+		for _, userID := range []string{user1, user2} {
+			tcName := fmt.Sprintf("number=%d tc=%s user=%s", tcNumber, name, userID)
+			t.Run(tcName, func(t *testing.T) {
+				metricName := fmt.Sprintf("test_%s_%d", userID, tcNumber)
+				// Process the write requests.
+				for _, input := range tc.input {
+					ts := &mimirpb.TimeSeries{
+						Labels:           mimirpb.FromLabelsToLabelAdapters(labels.FromStrings(model.MetricNameLabel, metricName)),
+						Samples:          make([]mimirpb.Sample, len(input.Samples)),
+						Histograms:       make([]mimirpb.Histogram, len(input.Histograms)),
+						CreatedTimestamp: input.CreatedTimestamp,
+					}
+					copy(ts.Samples, input.Samples)
+					copy(ts.Histograms, input.Histograms)
+					writeReq := mimirpb.WriteRequest{
+						Timeseries: []mimirpb.PreallocTimeseries{
+							{
+								TimeSeries: ts,
+							},
+						},
+					}
+
+					ctx := user.InjectOrgID(t.Context(), userID)
+
+					err := builder.PushToStorageAndReleaseRequest(ctx, &writeReq)
+					require.NoError(t, err)
+				}
+
+				// Verify.
+				db, err := builder.getOrCreateTSDB(tsdbTenant{partitionID: partitionID, tenantID: userID})
+				require.NoError(t, err)
+
+				querier, err := db.Querier(math.MinInt64, math.MaxInt64)
+				require.NoError(t, err)
+				ss := querier.Select(
+					context.Background(), true, nil,
+					labels.MustNewMatcher(labels.MatchEqual, model.MetricNameLabel, metricName),
+				)
+
+				require.True(t, ss.Next(), "DB has a series matching %s{}", metricName)
+				series := ss.At()
+
+				it := series.Iterator(nil)
+				actual := []test.Sample{}
+				for typ := it.Next(); typ != chunkenc.ValNone; typ = it.Next() {
+					switch typ {
+					case chunkenc.ValFloat:
+						ts, val := it.At()
+						actual = append(actual, test.Sample{
+							TS:  ts,
+							Val: val,
+						})
+					case chunkenc.ValHistogram:
+						ts, h := it.AtHistogram(nil)
+						h.CounterResetHint = histogram.UnknownCounterReset // Don't care.
+						actual = append(actual, test.Sample{
+							TS:   ts,
+							Hist: h,
+						})
+					case chunkenc.ValFloatHistogram:
+						ts, fh := it.AtFloatHistogram(nil)
+						fh.CounterResetHint = histogram.UnknownCounterReset // Don't care.
+						actual = append(actual, test.Sample{
+							TS:        ts,
+							FloatHist: fh,
+						})
+					default:
+						t.Fatalf("unexpected sample type %v", typ)
+					}
+				}
+				require.NoError(t, it.Err())
+				require.Equal(t, tc.expectSamples, actual)
+				discarded += tc.expectDiscarded
+				expectMetrics := ""
+				if discarded > 0 {
+					expectMetrics = fmt.Sprintf(`# HELP cortex_blockbuilder_tsdb_process_samples_discarded_total The total number of samples that were discarded while processing records in one partition.
+					# TYPE cortex_blockbuilder_tsdb_process_samples_discarded_total counter
+					cortex_blockbuilder_tsdb_process_samples_discarded_total{partition="0"} %d
+				`, discarded)
+				}
+				require.NoError(t, testutil.GatherAndCompare(registry, strings.NewReader(expectMetrics), "cortex_blockbuilder_tsdb_process_samples_discarded_total"))
+			})
+		}
+		tcNumber++
+	}
+}
+
+// TestTSDBBuilderChunkEncoding verifies that the block builder honors the
+// per-tenant float_chunk_encoding and histogram_chunk_encoding limits when
+// building blocks: "xor2" produces EncXOR2 float chunks and the default ("" or
+// "xor") produces EncXOR; "histogram_st" produces EncHistogramST and
+// EncFloatHistogramST histogram chunks and the default ("" or "histogram")
+// produces EncHistogram and EncFloatHistogram.
+// It also checks that created timestamps produce zero samples without storing start timestamps in float chunks,
+// which would switch XOR2 to the costlier per-sample start timestamp encoding.
+func TestTSDBBuilderChunkEncoding(t *testing.T) {
+	const (
+		partitionID = int32(0)
+		userID      = "user1"
+	)
+
+	for _, tc := range []struct {
+		name                      string
+		floatEncoding             string
+		histogramEncoding         string
+		withCreatedTimestamp      bool
+		expectedFloatEnc          chunkenc.Encoding
+		expectedHistogramEnc      chunkenc.Encoding
+		expectedFloatHistogramEnc chunkenc.Encoding
+	}{
+		{name: "defaults", expectedFloatEnc: chunkenc.EncXOR, expectedHistogramEnc: chunkenc.EncHistogram, expectedFloatHistogramEnc: chunkenc.EncFloatHistogram},
+		{name: "xor", floatEncoding: "xor", expectedFloatEnc: chunkenc.EncXOR, expectedHistogramEnc: chunkenc.EncHistogram, expectedFloatHistogramEnc: chunkenc.EncFloatHistogram},
+		{name: "xor2", floatEncoding: "xor2", expectedFloatEnc: chunkenc.EncXOR2, expectedHistogramEnc: chunkenc.EncHistogram, expectedFloatHistogramEnc: chunkenc.EncFloatHistogram},
+		{name: "histogram", histogramEncoding: "histogram", expectedFloatEnc: chunkenc.EncXOR, expectedHistogramEnc: chunkenc.EncHistogram, expectedFloatHistogramEnc: chunkenc.EncFloatHistogram},
+		{name: "histogram_st", histogramEncoding: "histogram_st", expectedFloatEnc: chunkenc.EncXOR, expectedHistogramEnc: chunkenc.EncHistogramST, expectedFloatHistogramEnc: chunkenc.EncFloatHistogramST},
+		// The two limits are independent: both new encodings can be written side by side in one block.
+		{name: "xor2 and histogram_st", floatEncoding: "xor2", histogramEncoding: "histogram_st", expectedFloatEnc: chunkenc.EncXOR2, expectedHistogramEnc: chunkenc.EncHistogramST, expectedFloatHistogramEnc: chunkenc.EncFloatHistogramST},
+		{name: "xor with created timestamp", floatEncoding: "xor", withCreatedTimestamp: true, expectedFloatEnc: chunkenc.EncXOR, expectedHistogramEnc: chunkenc.EncHistogram, expectedFloatHistogramEnc: chunkenc.EncFloatHistogram},
+		{name: "xor2 with created timestamp", floatEncoding: "xor2", withCreatedTimestamp: true, expectedFloatEnc: chunkenc.EncXOR2, expectedHistogramEnc: chunkenc.EncHistogram, expectedFloatHistogramEnc: chunkenc.EncFloatHistogram},
+		{name: "xor2 and histogram_st with created timestamp", floatEncoding: "xor2", histogramEncoding: "histogram_st", withCreatedTimestamp: true, expectedFloatEnc: chunkenc.EncXOR2, expectedHistogramEnc: chunkenc.EncHistogramST, expectedFloatHistogramEnc: chunkenc.EncFloatHistogramST},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			limits := map[string]*validation.Limits{
+				userID: {
+					FloatChunkEncoding:               tc.floatEncoding,
+					HistogramChunkEncoding:           tc.histogramEncoding,
+					NativeHistogramsIngestionEnabled: true,
+				},
+			}
+			config, overrides := blockBuilderConfig(t, "kafka:9092", validation.NewMockTenantLimits(limits))
+
+			logger := log.NewNopLogger()
+			builder := NewTSDBBuilder(partitionID, config, overrides, logger, newTSDBBuilderMetrics(prometheus.NewPedanticRegistry()), mimir_tsdb.NewTSDBMetrics(prometheus.NewPedanticRegistry(), logger))
+			t.Cleanup(func() { require.NoError(t, builder.Close()) })
+
+			var (
+				processingRange = time.Hour.Milliseconds()
+				lastEnd         = 2 * processingRange
+				ts              = lastEnd + (processingRange / 2)
+				createdTs       = ts - 500
+			)
+			var expectedSamples []sample
+			if tc.withCreatedTimestamp {
+				expectedSamples = append(expectedSamples, sample{t: createdTs, v: 0})
+			}
+			ctx := user.InjectOrgID(t.Context(), userID)
+			for i := 0; i < 5; i++ {
+				sampleTS := ts + int64(i*1000)
+				h := test.GenerateTestHistogram(i)
+				cbh := test.GenerateTestCustomBucketsHistogram(i)
+				for _, req := range []mimirpb.WriteRequest{
+					createWriteRequest("", floatSample(sampleTS, float64(i)), nil),
+					createWriteRequest("_int", nil, []mimirpb.Histogram{mimirpb.FromHistogramToHistogramProto(sampleTS, h)}),
+					createWriteRequest("_int_custom", nil, []mimirpb.Histogram{mimirpb.FromHistogramToHistogramProto(sampleTS, cbh)}),
+					createWriteRequest("_float", nil, []mimirpb.Histogram{mimirpb.FromFloatHistogramToHistogramProto(sampleTS, h.ToFloat(nil))}),
+					createWriteRequest("_float_custom", nil, []mimirpb.Histogram{mimirpb.FromFloatHistogramToHistogramProto(sampleTS, cbh.ToFloat(nil))}),
+				} {
+					if tc.withCreatedTimestamp {
+						req.Timeseries[0].CreatedTimestamp = createdTs
+					}
+					require.NoError(t, builder.PushToStorageAndReleaseRequest(ctx, &req))
+				}
+				expectedSamples = append(expectedSamples, sample{t: sampleTS, v: float64(i)})
+			}
+
+			shipperDir := t.TempDir()
+			_, err := builder.CompactAndUpload(ctx, mockUploaderFunc(t, shipperDir))
+			require.NoError(t, err)
+
+			db, err := tsdb.Open(shipperDir, promslog.NewNopLogger(), nil, nil, nil)
+			require.NoError(t, err)
+			t.Cleanup(func() { require.NoError(t, db.Close()) })
+			require.NotEmpty(t, db.Blocks())
+
+			expected := map[string]chunkenc.Encoding{
+				"float":                  tc.expectedFloatEnc,
+				"histogram_int":          tc.expectedHistogramEnc,
+				"histogram_int_custom":   tc.expectedHistogramEnc,
+				"histogram_float":        tc.expectedFloatHistogramEnc,
+				"histogram_float_custom": tc.expectedFloatHistogramEnc,
+			}
+			encs, samples := blockChunks(t, db)
+			require.Len(t, encs, len(expected))
+			for series, expectedEnc := range expected {
+				require.NotEmpty(t, encs[series], "series %s", series)
+				for _, e := range encs[series] {
+					require.Equal(t, expectedEnc, e, "series %s", series)
+				}
+			}
+			require.Equal(t, expectedSamples, samples)
+		})
+	}
+}
+
+type sample struct {
+	st, t int64
+	v     float64
+}
+
+// blockChunks returns chunk encodings by series and decoded float samples.
+func blockChunks(t *testing.T, db *tsdb.DB) (map[string][]chunkenc.Encoding, []sample) {
+	t.Helper()
+	q, err := db.ChunkQuerier(math.MinInt64, math.MaxInt64)
+	require.NoError(t, err)
+	t.Cleanup(func() { require.NoError(t, q.Close()) })
+
+	ss := q.Select(context.Background(), true, nil, labels.MustNewMatcher(labels.MatchRegexp, "foo", ".*"))
+	encs := map[string][]chunkenc.Encoding{}
+	var samples []sample
+	for ss.Next() {
+		series := ss.At().Labels().Get("foo")
+		it := ss.At().Iterator(nil)
+		for it.Next() {
+			chk := it.At().Chunk
+			encs[series] = append(encs[series], chk.Encoding())
+			sit := chk.Iterator(nil)
+			for sit.Next() == chunkenc.ValFloat {
+				ts, v := sit.At()
+				samples = append(samples, sample{st: sit.AtST(), t: ts, v: v})
+			}
+			require.NoError(t, sit.Err())
+		}
+		require.NoError(t, it.Err())
+	}
+	require.NoError(t, ss.Err())
+	return encs, samples
+}
+
+// TestBuilderCreatedTimestampCustomBucketsHistogram covers the start timestamp zero sample for
+// custom buckets (NHCB) histograms, whose CustomValues have to survive onto the zero sample as
+// well. TestBuilderCreatedTimestamp only exercises exponential histograms.
+func TestBuilderCreatedTimestampCustomBucketsHistogram(t *testing.T) {
+	const (
+		userID      = "user_nhcb"
+		partitionID = int32(0)
+	)
+
+	limits := map[string]*validation.Limits{
+		userID: {
+			NativeHistogramsIngestionEnabled:         true,
+			OTelCreatedTimestampZeroIngestionEnabled: true,
+			OutOfOrderTimeWindow:                     model.Duration(time.Hour),
+		},
+	}
+	config, overrides := blockBuilderConfig(t, "kafka:9092", validation.NewMockTenantLimits(limits))
+
+	logger := log.NewNopLogger()
+	registry := prometheus.NewPedanticRegistry()
+	builder := NewTSDBBuilder(partitionID, config, overrides, logger, newTSDBBuilderMetrics(registry), mimir_tsdb.NewTSDBMetrics(registry, logger))
+	t.Cleanup(func() { require.NoError(t, builder.Close()) })
+
+	var (
+		customValues = []float64{1, 2, 5}
+		sampleTS     = int64(200000)
+		createdTS    = sampleTS - 100
+		metricName   = "test_nhcb"
+	)
+
+	req := mimirpb.WriteRequest{
+		Timeseries: []mimirpb.PreallocTimeseries{{
+			TimeSeries: &mimirpb.TimeSeries{
+				Labels: mimirpb.FromLabelsToLabelAdapters(labels.FromStrings(model.MetricNameLabel, metricName)),
+				Histograms: []mimirpb.Histogram{{
+					Schema:         histogram.CustomBucketsSchema,
+					CustomValues:   customValues,
+					Count:          &mimirpb.Histogram_CountInt{CountInt: 3},
+					Sum:            6,
+					PositiveSpans:  []mimirpb.BucketSpan{{Offset: 0, Length: 3}},
+					PositiveDeltas: []int64{1, 0, 0},
+					Timestamp:      sampleTS,
+				}},
+				CreatedTimestamp: createdTS,
+			},
+		}},
+	}
+	require.NoError(t, builder.PushToStorageAndReleaseRequest(user.InjectOrgID(t.Context(), userID), &req))
+
+	db, err := builder.getOrCreateTSDB(tsdbTenant{partitionID: partitionID, tenantID: userID})
+	require.NoError(t, err)
+	q, err := db.Querier(math.MinInt64, math.MaxInt64)
+	require.NoError(t, err)
+	ss := q.Select(context.Background(), true, nil,
+		labels.MustNewMatcher(labels.MatchEqual, model.MetricNameLabel, metricName))
+	require.True(t, ss.Next(), "DB has a series matching %s{}", metricName)
+
+	it := ss.At().Iterator(nil)
+	require.Equal(t, chunkenc.ValHistogram, it.Next())
+	gotTS, zero := it.AtHistogram(nil)
+
+	require.Equal(t, createdTS, gotTS, "first sample should be the injected zero sample")
+	require.Zero(t, zero.Count, "injected sample should have a zero count")
+	require.Equal(t, histogram.CustomBucketsSchema, zero.Schema)
+	require.Equal(t, customValues, zero.CustomValues)
+
+	require.Equal(t, chunkenc.ValHistogram, it.Next())
+	gotTS, real := it.AtHistogram(nil)
+	require.Equal(t, sampleTS, gotTS)
+	require.Equal(t, histogram.CustomBucketsSchema, real.Schema)
+	require.Equal(t, customValues, real.CustomValues)
+
+	require.Equal(t, chunkenc.ValNone, it.Next())
+	require.NoError(t, it.Err())
+}

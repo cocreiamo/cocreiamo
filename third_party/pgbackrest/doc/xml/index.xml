@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doc title="{[project]}" subtitle="Reliable {[postgres]} Backup &amp; Restore" toc="n">
+    <description>{[project]} is a reliable backup and restore solution for {[postgres]} that seamlessly scales up to the largest databases and workloads.</description>
+
+    <!-- ======================================================================================================================= -->
+    <variable-list>
+        <!-- Variables used by the rest of the script -->
+        <variable key="github-url-root">https://github.com</variable>
+        <variable key="github-url-base">{[github-url-root]}/pgbackrest/pgbackrest</variable>
+        <variable key="github-url-main">{[github-url-base]}/blob/main</variable>
+        <variable key="github-url-issues">{[github-url-base]}/issues</variable>
+        <variable key="github-url-release">{[github-url-base]}/releases/download/release%2F{[version]}</variable>
+        <variable key="github-url-license">{[github-url-main]}/LICENSE</variable>
+        <variable key="github-url-projects">{[github-url-base]}/projects</variable>
+        <variable key="github-url-contributing">{[github-url-main]}/CONTRIBUTING.md</variable>
+
+        <variable key="backrest-url-base">https://pgbackrest.org</variable>
+        <variable key="backrest-page-user-guide-index">user-guide-index</variable>
+        <variable key="backrest-page-configuration">configuration</variable>
+        <variable key="backrest-page-command">command</variable>
+        <variable key="backrest-page-release">release</variable>
+
+        <!-- Include news section? -->
+        <variable key="news">y</variable>
+
+        <!-- Include sponsor section? -->
+        <variable key="sponsor">y</variable>
+    </variable-list>
+
+    <!-- ======================================================================================================================= -->
+    <!-- The header is left off the page because the title of the page already introduces the project -->
+    <section id="introduction" header="n">
+        <title>Introduction</title>
+
+        <p><backrest/> is a reliable backup and restore solution for <postgres/> that seamlessly scales up to the largest databases and workloads.</p>
+
+        <p><backrest/> <link url="{[github-url-base]}/releases/tag/release/{[version-stable]}">v{[version-stable]}</link> is the current stable release. Release notes are on the <link page="{[backrest-page-release]}">Releases</link> page.</p>
+
+        <p>Please give us a star on <link url="{[github-url-base]}">GitHub</link> if you like <backrest/>!</p>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section if="'{[news]}' eq 'y'" id="news">
+        <title>News</title>
+
+        <!-- The most recent news items, which are taken from the news rather than listed again here -->
+        <news-list total="3"/>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="features">
+        <title>Features</title>
+
+        <!-- =================================================================================================================== -->
+        <section id="parallel-backup-restore">
+            <title>Parallel Backup &amp; Restore</title>
+
+            <p>Compression is usually the bottleneck during backup operations so <backrest/> solves this problem with parallel processing and more efficient compression algorithms such as <proper>lz4</proper> and <proper>zstd</proper>.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="local-or-remote">
+            <title>Local or Remote Operation</title>
+
+            <p>A custom protocol allows <backrest/> to backup, restore, and archive locally or remotely via TLS/SSH with minimal configuration. An interface to query <postgres/> is also provided via the protocol layer so that remote access to <postgres/> is never required, which enhances security.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="multi-repo">
+            <title>Multiple Repositories</title>
+
+            <p>Multiple repositories allow, for example, a local repository with minimal retention for fast restores and a remote repository with a longer retention for redundancy and access across the enterprise.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="backup-standby">
+            <title>Backup from Standby</title>
+
+            <p>Backups can be made from a standby to reduce load on the primary. Only the few files that are not replicated are copied from the primary.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="backup-types">
+            <title>Full, Differential, &amp; Incremental Backups (at File or Block Level)</title>
+
+            <p>Full, differential, and incremental backups are supported. <backrest/> is not susceptible to the time resolution issues of rsync, making differential and incremental backups safe without the requirement to checksum each file. Block-level backups save space by only copying the parts of files that have changed.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="backup-rotation">
+            <title>Backup Rotation &amp; Archive Expiration</title>
+
+            <p>Retention policies can be set for full and differential backups to create coverage for any time frame. The WAL archive can be maintained for all backups or strictly for the most recent backups. In the latter case WAL required to make older backups consistent will be maintained in the archive.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="backup-integrity">
+            <title>Backup Integrity</title>
+
+            <p>Checksums are calculated for every file in the backup and rechecked during a restore or verify. After a backup finishes copying files, it waits until every WAL segment required to make the backup consistent reaches the repository.</p>
+
+            <p>Backups in the repository may be stored in the same format as a standard <postgres/> cluster (including tablespaces). If compression is disabled and hard links are enabled it is possible to snapshot a backup in the repository and bring up a <postgres/> cluster directly on the snapshot. This is advantageous for terabyte-scale databases that are time consuming to restore in the traditional way.</p>
+
+            <p>All operations utilize file and directory level fsync to ensure durability.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="page-checksum">
+            <title>Page Checksums</title>
+
+            <p>If page checksums are enabled <backrest/> will validate the checksums for every file that is copied during a backup. All page checksums are validated during a full backup and checksums in files that have changed are validated during differential and incremental backups.</p>
+
+            <p>Validation failures do not stop the backup process, but warnings with details of exactly which pages have failed validation are output to the console and file log. By default restore errors when the backup has invalid page checksums and expire will not leave a backup with invalid page checksums as the oldest backup.</p>
+
+            <p>This feature allows page-level corruption to be detected early, before backups that contain valid copies of the data have expired.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="backup-resume">
+            <title>Backup Resume</title>
+
+            <p>An interrupted backup can be resumed from the point where it was stopped. Files that were already copied are compared with the checksums in the manifest to ensure integrity. Since this operation can take place entirely on the repository host, it reduces load on the <postgres/> host and saves time since checksum calculation is faster than compressing and retransmitting data.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="stream-compression-checksums">
+            <title>Streaming Compression &amp; Checksums</title>
+
+            <p>Compression and checksum calculations are performed in stream while files are being copied to the repository, whether the repository is located locally or remotely.</p>
+
+            <p>If the repository is on a repository host, compression is performed on the <postgres/> host and files are transmitted in a compressed format and simply stored on the repository host. When compression is disabled a lower level of compression is utilized to make efficient use of available bandwidth while keeping CPU cost to a minimum.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="file-bundling">
+            <title>File Bundling</title>
+
+            <p>Small files are combined into bundles in the repository so fewer files are created during backup. This is especially effective on object stores.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="delta-restore">
+            <title>Delta Restore</title>
+
+            <p>The manifest contains checksums for every file in the backup so that during a restore it is possible to use these checksums to speed processing enormously. On a delta restore any files not present in the backup are first removed and then checksums are generated for the remaining files. Files that match the backup are left in place and the rest of the files are restored as usual. Parallel processing can lead to a dramatic reduction in restore times.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="parallel-archiving">
+            <title>Parallel, Asynchronous WAL Push &amp; Get</title>
+
+            <p>Dedicated commands are included for pushing WAL to the archive and getting WAL from the archive. Both commands support parallelism to accelerate processing and run asynchronously to provide the fastest possible response time to <postgres/>.</p>
+
+            <p>WAL push automatically detects WAL segments that are pushed multiple times and de-duplicates when the segment is identical, otherwise an error is raised. Asynchronous WAL push allows transfer to be offloaded to another process which compresses WAL segments in parallel for maximum throughput. This can be a critical feature for databases with extremely high write volume.</p>
+
+            <p>Asynchronous WAL get maintains a local queue of WAL segments that are decompressed and ready for replay. This reduces the time needed to provide WAL to <postgres/> which maximizes replay speed. Higher-latency connections and storage (such as <proper>S3</proper>) benefit the most.</p>
+
+            <p>The push and get commands both ensure that the database and repository match by comparing <postgres/> versions and system identifiers. This virtually eliminates the possibility of misconfiguring the WAL archive location.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="tablespace-link-support">
+            <title>Tablespace &amp; Link Support</title>
+
+            <p>Tablespaces are fully supported and on restore tablespaces can be remapped to any location. It is also possible to remap all tablespaces to one location with a single command which is useful for development restores.</p>
+
+            <p>File and directory links are supported for any file or directory in the <postgres/> cluster. When restoring it is possible to restore all links to their original locations, remap some or all links, or restore some or all links as normal files or directories within the cluster directory.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="repo-storage">
+            <title>S3, Azure, GCS, and SFTP Support</title>
+
+            <p><backrest/> repositories can be located in <proper>S3</proper>, <proper>Azure</proper>, and <proper>GCS</proper> compatible object stores to allow for virtually unlimited capacity and retention. Repositories can also be stored on an <proper>SFTP</proper> server. Object store credentials can be retrieved automatically in cloud environments using a variety of authentication methods.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="encryption">
+            <title>Encryption</title>
+
+            <p><backrest/> can encrypt the repository to secure backups wherever they are stored.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="repo-versioning">
+            <title>Ransomware &amp; Malware Protection</title>
+
+            <p>When the repository is stored on versioned object storage, <backrest/> can read the repository as it was at a point-in-time. If backups are deleted or corrupted by accident, malware, or ransomware, a target time can be used to recover data from before the damage occurred.</p>
+
+            <p>Versioning is supported by <proper>S3</proper>, <proper>Azure</proper>, and <proper>GCS</proper> compatible object stores. Object locking for <proper>S3</proper> and soft delete for <proper>GCS</proper> or <proper>Azure</proper> can provide additional protection against tampering.</p>
+        </section>
+
+        <!-- =================================================================================================================== -->
+        <section id="postgres-compatibility">
+            <title>Compatibility with ten versions of <postgres/></title>
+
+            <p><backrest/> includes support for ten versions of <postgres/>, the five supported versions and the last five EOL versions. This allows ample time to upgrade to a supported version.</p>
+        </section>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="getting-started">
+        <title>Getting Started</title>
+
+        <p><backrest/> strives to be easy to configure and operate:</p>
+
+        <list>
+            <list-item><link page="{[backrest-page-user-guide-index]}">User guides</link> for various operating systems and <postgres/> versions.</list-item>
+            <list-item><link page="{[backrest-page-command]}">Command reference</link> for command-line operations.</list-item>
+            <list-item><link page="{[backrest-page-configuration]}">Configuration reference</link> for creating <backrest/> configurations.</list-item>
+        </list>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section if="'{[sponsor]}' eq 'y'" id="sponsors" aside="y">
+        <title>Sponsors</title>
+
+        <p><backrest/> would not exist without sponsorship: new features, bug fixes, contribution reviews, community support, and maintenance all take considerable time. Please consider a <link url="{[github-url-root]}/sponsors/dwsteele">sponsorship</link> if you use <backrest/> in your enterprise.</p>
+
+        <!-- Only the markdown needs this, where the sponsors run on from the text before them rather than standing apart -->
+        <p html="n">Our sponsors:</p>
+
+        <sponsor-list>
+            <sponsor img="aws-light.svg" img-dark="aws-dark.svg" url="https://aws.amazon.com" width="80">AWS</sponsor>
+            <sponsor img="supabase-light.svg" img-dark="supabase-dark.svg" url="https://supabase.com" width="200">Supabase</sponsor>
+            <sponsor img="pgedge-light.svg" img-dark="pgedge-dark.svg" url="https://pgedge.com" width="155">pgEdge</sponsor>
+            <sponsor img="tigerdata-light.svg" img-dark="tigerdata-dark.svg" url="https://tigerdata.com" width="180">Tiger Data</sponsor>
+            <sponsor img="percona-light.svg" img-dark="percona-dark.svg" url="https://percona.com" width="185">Percona</sponsor>
+            <sponsor img="eon.svg" url="https://eon.io" width="90">Eon</sponsor>
+            <sponsor img="xata-light.svg" img-dark="xata-dark.svg" url="https://xata.io" width="120">Xata</sponsor>
+            <sponsor img="dalibo.svg" url="https://dalibo.com" width="150">Dalibo</sponsor>
+            <sponsor img="dataegret-light.svg" img-dark="dataegret-dark.svg" url="https://dataegret.com/" width="165">Data Egret</sponsor>
+        </sponsor-list>
+
+        <p>We are grateful to our sponsors for investing in open-source infrastructure that benefits the entire <postgres/> community.</p>
+
+        <p>Past sponsors: <link url="https://crunchydata.com">Crunchy Data</link>, <link url="https://resonate.com">Resonate</link>.</p>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="contributions">
+        <title>Contributions</title>
+
+        <p>Contributions to <backrest/> are always welcome! Please see our <link url="{[github-url-contributing]}">Contributing Guidelines</link> for details on how to contribute features, improvements, or issues.</p>
+    </section>
+
+    <!-- ======================================================================================================================= -->
+    <section id="support">
+        <title>Support</title>
+
+        <p><backrest/> is completely free and open source under the <link url="{[github-url-license]}">MIT</link> license. You may use it for personal or commercial purposes without any restrictions whatsoever. Bug reports are taken very seriously and will be addressed as quickly as possible. Please report bugs <link url="{[github-url-base]}/issues">here</link>.</p>
+
+        <p>Creating a robust disaster recovery policy with proper replication and backup strategies can be a very complex and daunting task. You may find that you need help during the architecture phase and ongoing support to ensure that your enterprise continues running smoothly.</p>
+
+        <p if="'{[sponsor]}' eq 'y'">Our <link section="/sponsors">sponsors</link> offer products and services that include <backrest/> support and can help with your disaster recovery needs.</p>
+    </section>
+</doc>

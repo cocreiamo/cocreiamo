@@ -60,6 +60,7 @@ SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64ba
 description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file"
 run = [
   "mise run licenses:check",
+  "mise run third_party:check",
   "mise run workflows:check",
   "mise run secrets:check",
   "mise run generate:check",
@@ -83,6 +84,16 @@ run = ["prettier --check .", "taplo fmt --check", "typos"]
 [tasks."licenses:check"]
 description = "Check that every file states its licence and copyright"
 run = "reuse lint"
+
+[tasks."third_party:check"]
+description = "Every folder of third_party/ carries a METADATA.toml (its upstream, the commit it is based on, its licence and our patches)"
+run = """
+status=0
+for dir in third_party/*/; do
+  [ -f "${dir}METADATA.toml" ] || { echo "third_party:check: ${dir} has no METADATA.toml" >&2; status=1; }
+done
+exit $status
+"""
 
 [tasks."secrets:check"]
 description = "Scan the whole history of the monorepo for committed secrets"

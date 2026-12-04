@@ -1,0 +1,62 @@
+
+name: Bug report
+description: Create a report to help us improve
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report!
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Tell us what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: Tell us how to reproduce the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: Tell us the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: os-and-postgresql-version
+    attributes:
+      label: OS and PostgreSQL version
+      description: Tell us your OS version and PostgreSQL version.
+      value: |
+        - OS: [e.g. Ubuntu]
+        - OS Version: [e.g. Ubuntu 24.04.2 LTS]
+        - PostgreSQL Version: [e.g. 15.1]
+    validations:
+      required: true
+  - type: textarea
+    id: pgroonga-version
+    attributes:
+      label: PGroonga version
+      description: Paste the result of `SELECT extversion FROM pg_catalog.pg_extension WHERE extname = 'pgroonga';`
+    validations:
+      required: true
+  - type: textarea
+    id: groonga-version
+    attributes:
+      label: Groonga version
+      description: Paste the result of `SELECT pgroonga_command('status')::jsonb->1->'version' AS groonga_version;`
+    validations:
+      required: true
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional context
+      description: Tell us the additional context if you have.
+    validations:
+      required: false

@@ -275,6 +275,7 @@ SCRIPTS = (
 # What each command of the check task verifies, in this one place.
 CHECKS = {
     "mise run model:check": ["R1"],
+    "mise run third_party:check": ["thirdPartyChangesTouchNoFolder"],
     "mise run test": ["R2", "R3", "R4", "R5", "R6", "R14"]
     + [f"R{n}" for n in range(15, 31)]
     + [
@@ -313,6 +314,7 @@ CHECKS = {
         "dueDatesBecomeWorkItems",
         "dueScanIsIdempotent",
         "closedRecurringRecordGetsItsNextOccurrence",
+        "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
         "aChangeTouchesOnlyTheFoldersItLiesIn",
         "aChangeThatCannotBeComparedTouchesEveryComponent",

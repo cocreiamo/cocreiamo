@@ -1,0 +1,272 @@
+// Copyright IBM Corp. 2016, 2026
+// SPDX-License-Identifier: MPL-2.0
+
+package vault
+
+import (
+	"context"
+	"fmt"
+	"log"
+	"regexp"
+	"strings"
+
+	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+
+	"github.com/hashicorp/terraform-provider-vault/internal/consts"
+	"github.com/hashicorp/terraform-provider-vault/internal/provider"
+	"github.com/hashicorp/terraform-provider-vault/util"
+)
+
+var (
+	kubernetesAuthBackendRoleBackendFromPathRegex = regexp.MustCompile("^auth/(.+)/role/.+$")
+	kubernetesAuthBackendRoleNameFromPathRegex    = regexp.MustCompile("^auth/.+/role/(.+)$")
+)
+
+func kubernetesAuthBackendRoleResource() *schema.Resource {
+	fields := map[string]*schema.Schema{
+		consts.FieldRoleName: {
+			Type:        schema.TypeString,
+			Required:    true,
+			ForceNew:    true,
+			Description: "Name of the role.",
+		},
+		consts.FieldBoundServiceAccountNames: {
+			Type:        schema.TypeSet,
+			Elem:        &schema.Schema{Type: schema.TypeString},
+			Required:    true,
+			Description: "List of service account names able to access this role. If set to `[\"*\"]` all names are allowed, both this and bound_service_account_namespaces can not be \"*\".",
+		},
+		consts.FieldBoundServiceAccountNamespaces: {
+			Type:        schema.TypeSet,
+			Elem:        &schema.Schema{Type: schema.TypeString},
+			Optional:    true,
+			Description: "List of namespaces allowed to access this role. If set to `[\"*\"]` all namespaces are allowed, both this and bound_service_account_names can not be set to \"*\".",
+		},
+		consts.FieldBoundServiceAccountNamespaceSelector: {
+			Type:        schema.TypeString,
+			Elem:        &schema.Schema{Type: schema.TypeString},
+			Optional:    true,
+			Description: "A label selector for Kubernetes namespaces allowed to access this role. Accepts either a JSON or YAML object. The value should be of type LabelSelector. Currently, label selectors with matchExpressions are not supported. To use label selectors, Vault must have permission to read namespaces on the Kubernetes cluster. If set with bound_service_account_namespaces, the conditions are ORed.",
+		},
+		consts.FieldBackend: {
+			Type:     schema.TypeString,
+			Optional: true,
+			ForceNew: true,
+			Default:  consts.MountTypeKubernetes,
+			// standardise on no beginning or trailing slashes
+			StateFunc: func(v interface{}) string {
+				return strings.Trim(v.(string), "/")
+			},
+			Description: "Unique name of the kubernetes backend to configure.",
+		},
+		consts.FieldAudience: {
+			Type:        schema.TypeString,
+			Optional:    true,
+			Default:     "",
+			Description: "Optional Audience claim to verify in the JWT.",
+		},
+		consts.FieldAliasNameSource: {
+			Type:        schema.TypeString,
+			Optional:    true,
+			Computed:    true,
+			Description: "Configures how identity aliases are generated. Valid choices are: serviceaccount_uid, serviceaccount_name",
+		},
+	}
+
+	addTokenFields(fields, &addTokenFieldsConfig{})
+
+	return &schema.Resource{
+		CreateContext: kubernetesAuthBackendRoleCreate,
+		ReadContext:   provider.ReadContextWrapper(kubernetesAuthBackendRoleRead),
+		UpdateContext: kubernetesAuthBackendRoleUpdate,
+		DeleteContext: kubernetesAuthBackendRoleDelete,
+		Importer: &schema.ResourceImporter{
+			StateContext: schema.ImportStatePassthroughContext,
+		},
+
+		Schema: fields,
+	}
+}
+
+func kubernetesAuthBackendRolePath(backend, role string) string {
+	return consts.FieldAuth + "/" + strings.Trim(backend, "/") + "/" + consts.FieldRole + "/" + strings.Trim(role, "/")
+}
+
+func kubernetesAuthBackendRoleUpdateFields(d *schema.ResourceData, data map[string]interface{}, create bool) {
+	updateTokenFields(d, data, create)
+
+	if boundServiceAccountNames, ok := d.GetOk(consts.FieldBoundServiceAccountNames); ok {
+		data[consts.FieldBoundServiceAccountNames] = boundServiceAccountNames.(*schema.Set).List()
+	}
+
+	if boundServiceAccountNamespaces, ok := d.GetOk(consts.FieldBoundServiceAccountNamespaces); ok {
+		data[consts.FieldBoundServiceAccountNamespaces] = boundServiceAccountNamespaces.(*schema.Set).List()
+	}
+
+	if boundServiceAccountNamespaceSelector, ok := d.GetOk(consts.FieldBoundServiceAccountNamespaceSelector); ok {
+		data[consts.FieldBoundServiceAccountNamespaceSelector] = boundServiceAccountNamespaceSelector.(string)
+	}
+	data[consts.FieldBoundServiceAccountNamespaceSelector] = d.Get(consts.FieldBoundServiceAccountNamespaceSelector).(string)
+
+	params := []string{consts.FieldAudience, consts.FieldAliasNameSource}
+	for _, k := range params {
+		if create {
+			if v, ok := d.GetOk(k); ok {
+				data[k] = v
+			}
+		} else {
+			if d.HasChange(k) {
+				data[k] = d.Get(k)
+			}
+		}
+	}
+}
+
+func kubernetesAuthBackendRoleNameFromPath(path string) (string, error) {
+	if !kubernetesAuthBackendRoleNameFromPathRegex.MatchString(path) {
+		return "", fmt.Errorf("no role found")
+	}
+	res := kubernetesAuthBackendRoleNameFromPathRegex.FindStringSubmatch(path)
+	if len(res) != 2 {
+		return "", fmt.Errorf("unexpected number of matches (%d) for role", len(res))
+	}
+	return res[1], nil
+}
+
+func kubernetesAuthBackendRoleBackendFromPath(path string) (string, error) {
+	if !kubernetesAuthBackendRoleBackendFromPathRegex.MatchString(path) {
+		return "", fmt.Errorf("no backend found")
+	}
+	res := kubernetesAuthBackendRoleBackendFromPathRegex.FindStringSubmatch(path)
+	if len(res) != 2 {
+		return "", fmt.Errorf("unexpected number of matches (%d) for backend", len(res))
+	}
+	return res[1], nil
+}
+
+func kubernetesAuthBackendRoleCreate(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
+	client, e := provider.GetClient(d, meta)
+	if e != nil {
+		return diag.FromErr(e)
+	}
+
+	backend := d.Get(consts.FieldBackend).(string)
+	role := d.Get(consts.FieldRoleName).(string)
+
+	path := kubernetesAuthBackendRolePath(backend, role)
+
+	log.Printf("[DEBUG] Writing Kubernetes auth backend role %q", path)
+
+	data := map[string]interface{}{}
+	kubernetesAuthBackendRoleUpdateFields(d, data, true)
+
+	_, err := client.Logical().Write(path, data)
+	if err != nil {
+		return diag.Errorf("error writing Kubernetes auth backend role %q: %s", path, err)
+	}
+	d.SetId(path)
+	log.Printf("[DEBUG] Wrote Kubernetes auth backend role %q", path)
+
+	return kubernetesAuthBackendRoleRead(ctx, d, meta)
+}
+
+func kubernetesAuthBackendRoleRead(_ context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
+	client, e := provider.GetClient(d, meta)
+	if e != nil {
+		return diag.FromErr(e)
+	}
+	path := d.Id()
+
+	backend, err := kubernetesAuthBackendRoleBackendFromPath(path)
+	if err != nil {
+		return diag.Errorf("invalid path %q for Kubernetes auth backend role: %s", path, err)
+	}
+
+	role, err := kubernetesAuthBackendRoleNameFromPath(path)
+	if err != nil {
+		return diag.Errorf("invalid path %q for Kubernetes auth backend role: %s", path, err)
+	}
+
+	log.Printf("[DEBUG] Reading Kubernetes auth backend role: %q", path)
+	resp, err := client.Logical().Read(path)
+	if err != nil {
+		return diag.Errorf("error reading Kubernetes auth backend role %q: %s", path, err)
+	}
+	log.Printf("[DEBUG] Read Kubernetes auth backend role: %q", path)
+	if resp == nil {
+		log.Printf("[WARN] Kubernetes auth backend role %q not found, removing from state", path)
+		d.SetId("")
+		return nil
+	}
+
+	if err := readTokenFields(d, resp); err != nil {
+		return diag.FromErr(err)
+	}
+
+	if err := d.Set(consts.FieldBackend, backend); err != nil {
+		return diag.FromErr(err)
+	}
+	if err := d.Set(consts.FieldRoleName, role); err != nil {
+		return diag.FromErr(err)
+	}
+
+	params := []string{consts.FieldBoundServiceAccountNames, consts.FieldBoundServiceAccountNamespaces, consts.FieldBoundServiceAccountNamespaceSelector, consts.FieldAudience, consts.FieldAliasNameSource}
+	for _, k := range params {
+		if v, ok := resp.Data[k]; ok {
+			if err := d.Set(k, v); err != nil {
+				return diag.Errorf("error reading %s for Kubernetes Auth Backend Role %q: %q", k, path, err)
+			}
+		}
+	}
+
+	diags := checkCIDRs(d, TokenFieldBoundCIDRs)
+
+	return diags
+}
+
+func kubernetesAuthBackendRoleUpdate(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
+	client, e := provider.GetClient(d, meta)
+	if e != nil {
+		return diag.FromErr(e)
+	}
+	path := d.Id()
+
+	log.Printf("[DEBUG] Updating Kubernetes auth backend role %q", path)
+
+	data := map[string]interface{}{}
+	kubernetesAuthBackendRoleUpdateFields(d, data, false)
+
+	_, err := client.Logical().Write(path, data)
+	if err != nil {
+		return diag.Errorf("error updating Kubernetes auth backend role %q: %s", path, err)
+	}
+
+	// NOTE: Only `SetId` after it's successfully written in Vault
+	d.SetId(path)
+
+	log.Printf("[DEBUG] Updated Kubernetes auth backend role %q", path)
+
+	return kubernetesAuthBackendRoleRead(ctx, d, meta)
+}
+
+func kubernetesAuthBackendRoleDelete(_ context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
+	client, e := provider.GetClient(d, meta)
+	if e != nil {
+		return diag.FromErr(e)
+	}
+	path := d.Id()
+
+	log.Printf("[DEBUG] Deleting Kubernetes auth backend role %q", path)
+	_, err := client.Logical().Delete(path)
+	if err != nil && !util.Is404(err) {
+		return diag.Errorf("error deleting Kubernetes auth backend role %q", path)
+	} else if err != nil {
+		log.Printf("[DEBUG] Kubernetes auth backend role %q not found, removing from state", path)
+		d.SetId("")
+		return nil
+	}
+	log.Printf("[DEBUG] Deleted Kubernetes auth backend role %q", path)
+
+	return nil
+}

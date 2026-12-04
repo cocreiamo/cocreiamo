@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+syntax = "proto3";
+
+package rangevectorsplitting;
+
+import "gogoproto/gogo.proto";
+
+option (gogoproto.equal_all) = false;
+option (gogoproto.marshaler_all) = true;
+option (gogoproto.messagename_all) = true;
+option (gogoproto.unmarshaler_all) = true;
+
+message SplitFunctionCallDetails {
+  // Deprecated: no longer populated as of QueryPlanV18. Split ranges are now computed at materialize time.
+  reserved 1; // was: splitRanges
+  // Deprecated: no longer populated as of QueryPlanV13. The cache key is now derived from the inner node at materialize time.
+  reserved 2; // was: innerNodeCacheKey
+}

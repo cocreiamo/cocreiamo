@@ -12,7 +12,7 @@ dev = ["pytest"]
 package = false
 
 [tool.ruff]
-extend-exclude = [".cache"]
+extend-exclude = [".cache", "third_party"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

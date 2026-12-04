@@ -1,0 +1,18 @@
+# What this snapshot is. Written by the import; see third_party/README.md.
+
+upstream = "https://github.com/refinedev/refine"
+upstream_ref = "main"
+upstream_commit = "2352eb5b6539e2f39ad9aef652279ad1dcf2c467"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
+fork = "https://github.com/cocreiamo/refine"
+fork_ref = "main"
+fork_commit = "2352eb5b6539e2f39ad9aef652279ad1dcf2c467"
+license = "MIT"  # SPDX, read from the upstream licence files kept in this folder
+ahead_by = 0  # commits of ours on top of upstream main
+behind_by = 0  # upstream commits the fork does not have yet
+imported = "2026-12-04"
+
+[[branches_not_imported]]
+name = "cocreiamo"
+ahead_by = 2
+behind_by = 0
+reason = "a branch of our fork that is not its default branch; the default branch is the one we use"
