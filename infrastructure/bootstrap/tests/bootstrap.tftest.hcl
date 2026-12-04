@@ -212,8 +212,12 @@ run "test_edge_audit_archive_is_kept_four_hundred_days_in_europe" {
     error_message = "The identity that reads the log may only add an object to the archive."
   }
   assert {
-    condition     = google_storage_bucket_iam_binding.audit_archive_write.members == toset([local.pipeline.plan])
-    error_message = "Only the identity that reads may write the archive."
+    condition     = google_storage_bucket_iam_binding.audit_archive_write.members == toset([local.pipeline.audit]) && local.pipeline.audit != local.pipeline.plan && var.audit_archive_writer == "audit"
+    error_message = "Only the identity of the daily read, not the one of a pull request, may write the archive."
+  }
+  assert {
+    condition     = local.audit_archive_federation_attribute == "attribute.environment_at_ref/audit-archive@refs/heads/main"
+    error_message = "The writer of the archive is reached from the Environment audit-archive on main only."
   }
 }
 
@@ -226,4 +230,16 @@ run "test_edge_audit_archive_is_kept_four_hundred_days_in_europe_detects_violati
   }
 
   expect_failures = [var.audit_log_location, var.audit_log_retention_days]
+}
+
+# The companion for the writer: a variable that makes the identity of a pull request the writer
+# of the archive is refused.
+run "test_edge_audit_archive_writer_is_not_the_plan_identity_detects_violation" {
+  command = plan
+
+  variables {
+    audit_archive_writer = "plan"
+  }
+
+  expect_failures = [var.audit_archive_writer]
 }

@@ -61,5 +61,11 @@ locals {
   pipeline = {
     plan  = "serviceAccount:pipeline-plan@${local.project}.iam.gserviceaccount.com"
     apply = "serviceAccount:pipeline-apply@${local.project}.iam.gserviceaccount.com"
+    # The third: the daily read of the audit log of the edge platform, the only writer of
+    # its archive. It is reached from the Environment "audit-archive" on main alone.
+    audit = "serviceAccount:pipeline-audit@${local.project}.iam.gserviceaccount.com"
   }
+
+  # What the federation matches for that identity: the Environment and the branch it runs from.
+  audit_archive_federation_attribute = "attribute.environment_at_ref/audit-archive@refs/heads/main"
 }

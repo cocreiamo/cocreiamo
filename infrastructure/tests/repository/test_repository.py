@@ -995,7 +995,8 @@ def test_edge_audit_log_is_read_daily_through_the_api():
 
     workflow = (ROOT.parent / ".github/workflows/audit-log.yml").read_text()
     assert "schedule:" in workflow
-    assert "environment: plan" in workflow
+    assert "environment: audit-archive" in workflow
+    assert "environment: plan" not in workflow
     assert "mise run audit:fetch-edge-log" in workflow
     assert "retention-days: 7" in workflow
     task = (ROOT / "mise-tasks/audit/fetch-edge-log").read_text()

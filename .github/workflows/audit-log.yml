@@ -25,7 +25,7 @@ jobs:
     name: Read the audit log of the edge platform
     runs-on: ubuntu-26.04
     timeout-minutes: 10
-    environment: plan
+    environment: audit-archive # main alone enters; its identity is the only writer of the archive
     permissions:
       contents: read
       id-token: write

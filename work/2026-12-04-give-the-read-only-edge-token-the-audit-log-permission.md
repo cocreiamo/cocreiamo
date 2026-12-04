@@ -29,4 +29,4 @@ The workflow `.github/workflows/audit-log.yml` reads the audit log of the edge p
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / subagent (sonnet): the task `audit:fetch-edge-log`, the reader `edge_log.py` and the workflow are written and tested with a stand-in for the platform; no real call has been made, so that the reader works against the real answer is unverified.
-- 2026-12-04T14:00Z progress by copilot / subagent (sonnet): the task copies the encrypted log to the archive bucket; the bucket, its retention and the write-only binding for the reading identity are in `infrastructure/bootstrap/audit-log.tf` with tftest runs. Remains: the permission (item 1) and the apply of the bootstrap by the platform.
+- 2026-12-04T14:00Z progress by copilot / subagent (sonnet): the task copies the encrypted log to the archive bucket; the bucket, its retention and the write-only binding for the dedicated identity are in `infrastructure/bootstrap/audit-log.tf` with tftest runs. Remains: the permission (item 1) and the apply of the bootstrap by the platform.

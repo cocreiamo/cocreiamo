@@ -15,6 +15,17 @@ variable "audit_log_location" {
   }
 }
 
+variable "audit_archive_writer" {
+  description = "Which identity of the pipeline may add an object to the archive of the audit log."
+  type        = string
+  default     = "audit"
+
+  validation {
+    condition     = var.audit_archive_writer == "audit"
+    error_message = "The archive of the audit log is written by the identity of the daily read, never by the identity of a pull request."
+  }
+}
+
 variable "audit_log_retention_days" {
   description = "How long the audit log is kept, in days."
   type        = number
@@ -87,12 +98,13 @@ resource "google_storage_bucket" "audit_archive" {
   depends_on = [google_project_service.this]
 }
 
-# The identity of a pull request and of the scheduled reads may add an object to this bucket and
-# nothing else: it cannot replace, read or delete one.
+# Only the identity of the daily read, which a job reaches from the Environment "audit-archive" on
+# the main branch alone, may add an object to this bucket, and nothing else: it cannot replace,
+# read or delete one. The identity of a pull request cannot write here.
 resource "google_storage_bucket_iam_binding" "audit_archive_write" {
   bucket  = google_storage_bucket.audit_archive.name
   role    = "roles/storage.objectCreator"
-  members = [local.pipeline.plan]
+  members = [local.pipeline[var.audit_archive_writer]]
 
   depends_on = [google_service_account.pipeline]
 }
