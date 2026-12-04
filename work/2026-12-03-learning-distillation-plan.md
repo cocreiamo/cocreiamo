@@ -4,6 +4,7 @@ scope: architecture
 title: "Distillation plan: where each captured learning goes"
 type: work-item
 state: done
+closed: "2026-12-04"
 owner: platform
 author: coordinator
 priority: low
@@ -124,3 +125,4 @@ Counts: covered 28, rule 25, check 11, obsolete 18. Each new rule is a one-way d
 - The six checks that are pending requirements (staged file over a size, recurrence count per class, script carrying a denied command, record ids across branches, formula examples creatable, session hook for one-way doors) are promoted to `requirements/shared.sysml`; their tests are written when the listed owner builds them. The record id scheme needs the founder's yes (work item operating-model-13).
 - Nothing in the plan depended on a coordinator agent; the rows marked obsolete are decided by the operating model (no coordinator agent, coordination is a deterministic workflow and the founder with the copilot).
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): Plan applied in wave 2
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: applied in wave 2, as its Log says

@@ -31,3 +31,4 @@ Not done on purpose: `judge/verdict` as a required status. The record `2026-11-3
 - 2026-12-03, platform / monorepo-repository (opus): the repository `cocreiamo` is created by the code with no check required and no queue; it is one more row of the table.
 - 2026-12-03, platform / macro-platform-alignment (sonnet): created with the macro pull request.
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Table is per old repository; one `required` job in ci.yml replaces it; rule step stays in bring-the-monorepo-into-service step 4
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: one required job in ci.yml replaces the table per repository; the rule of main is protect-the-main-branch-of-the-public-monorepo

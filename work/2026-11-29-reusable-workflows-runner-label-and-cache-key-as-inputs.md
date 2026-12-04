@@ -30,3 +30,4 @@ Related request from the product repository (its backlog task about running the 
 Priority: low.
 
 - 2026-12-04T12:00Z dropped by copilot / parent-session (opus): Cross-repository request; one check.yml, one runner policy
+- 2026-12-04T06:30Z dropped by copilot / parent-session (opus) in the backlog triage: a request across repositories; one check.yml now takes the cache key file as input

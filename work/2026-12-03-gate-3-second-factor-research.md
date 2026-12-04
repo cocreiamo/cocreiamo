@@ -4,6 +4,7 @@ scope: architecture
 title: "Gate 3: what GitHub offers so that a one-way door needs the founder's second factor"
 type: work-item
 state: done
+closed: "2026-12-04"
 owner: founder
 author: coordinator
 priority: low
@@ -60,3 +61,4 @@ Option 1, with option 2 as the structure it plugs into: the one-way doors become
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: created from the founder's decision of the late afternoon; documentation read through a fetch tool, not directly.
 - 2026-12-04T12:00Z done by copilot / parent-session (opus): Finding delivered
+- 2026-12-04T06:30Z done by copilot / parent-session (opus) in the backlog triage: the finding is delivered in the record
