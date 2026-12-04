@@ -47,41 +47,44 @@ def bash(stand, text, cwd, **env):
 # ---- ci.yml: the one required check ------------------------------------------------------
 
 
-REQUIRED = run_text("ci.yml", "Fail when a job failed or was cancelled")
+def required_job(ci_text):
+    """The lines of the job `required` of ci.yml and the names of every other job."""
+    jobs = re.findall(r"(?m)^  ([a-z][a-z0-9-]*):\n", ci_text.split("\njobs:\n", 1)[1])
+    body = ci_text.split("\n  required:\n", 1)[1].split("\n\n  ", 1)[0]
+    return body, [job for job in jobs if job != "required"]
 
 
-def needs(**results):
-    return json.dumps({k: {"result": v, "outputs": {}} for k, v in results.items()})
+def required_job_faults(ci_text):
+    """Why the one required check could pass with a red job, or [] when it cannot."""
+    body, others = required_job(ci_text)
+    faults = []
+    if "if: always()" not in body:
+        faults.append("required does not run when a job it needs failed")
+    if "re-actors/alls-green@" not in body or "jobs: ${{ toJSON(needs) }}" not in body:
+        faults.append("required does not judge the results of the jobs it needs")
+    needed = re.search(r"needs: \[([^\]]*)\]", body)
+    missing = (
+        set(others) - {n.strip() for n in needed.group(1).split(",")}
+        if needed
+        else set(others)
+    )
+    if missing:
+        faults.append(f"required does not need {sorted(missing)}")
+    return faults
 
 
-@pytest.mark.parametrize(
-    "results, passes",
-    [
-        ({"shared": "success", "www": "skipped"}, True),
-        ({"shared": "skipped", "www": "skipped"}, True),
-        ({"shared": "success", "www": "success"}, True),
-        ({"shared": "success", "www": "failure"}, False),
-        ({"shared": "cancelled", "www": "skipped"}, False),
-    ],
-)
-def test_the_required_check_fails_on_a_failed_or_cancelled_job(
-    tmp_path, results, passes
-):
-    result = bash(StandIns(tmp_path), REQUIRED, tmp_path, NEEDS=needs(**results))
-    assert (result.returncode == 0) is passes, result.stderr
-    for job, outcome in results.items():
-        assert f"{job}: {outcome}" in result.stdout
+def test_the_required_check_fails_on_a_failed_or_cancelled_job():
+    assert required_job_faults((WORKFLOWS / "ci.yml").read_text()) == []
 
 
-def test_the_required_check_fails_on_a_failed_or_cancelled_job_detects_violation(
-    tmp_path,
-):
-    # A step that only printed would let a red folder merge: the failure case must fail.
-    printed_only = REQUIRED.replace("exit 1", "exit 0")
-    result = bash(StandIns(tmp_path), printed_only, tmp_path, NEEDS=needs(a="failure"))
-    assert result.returncode == 0, "the stand-in step that never fails passes a red job"
-    real = bash(StandIns(tmp_path), REQUIRED, tmp_path, NEEDS=needs(a="failure"))
-    assert real.returncode == 1
+def test_the_required_check_fails_on_a_failed_or_cancelled_job_detects_violation():
+    real = (WORKFLOWS / "ci.yml").read_text()
+    for broken in (
+        real.replace("if: always()", "if: success()", 1),
+        real.replace("jobs: ${{ toJSON(needs) }}", "jobs: '{}'", 1),
+        real.replace("needs: [changes, ", "needs: [", 1),
+    ):
+        assert required_job_faults(broken), "a required check that passes a red job"
 
 
 # ---- deploy-build-cache.yml: the secrets file ---------------------------------------------
