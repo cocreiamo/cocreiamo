@@ -29,10 +29,10 @@ Why it is not in the pull request that tidies the tree: Risky now: the ADR files
 
 Acceptance: `mise run check` at the root is green after the change, and no reference to the old place is left.
 
-## Log
-
-- 2026-12-03, copilot / monorepo-whole (opus): opened by the cleanup pull request of the monorepo; the safe part of the list was done there, this part is left for the reason above.
-
 ## Progress (2026-12-04)
 
 Done: the founder decisions of infrastructure and sites are in `architecture/decisions/`, and the learnings of infrastructure in `architecture/learnings/`. Left: the ADRs of `infrastructure/docs/adr` and `services/*/docs/adr`, which use their own numbering and the `adrs` tool.
+
+## Log
+
+- 2026-12-03, copilot / monorepo-whole (opus): opened by the cleanup pull request of the monorepo; the safe part of the list was done there, this part is left for the reason above.
