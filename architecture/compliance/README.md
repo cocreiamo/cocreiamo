@@ -39,9 +39,9 @@ The requirements that the organization already meets without having written them
 
 ## Profiles
 
-| Standard                | Profile                                                                           | Work item                                                                                                          |
-| ----------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| ISO/IEC/IEEE 12207:2026 | written, to be read by the founder                                                | [`2026-12-03-compliance-profile-12207-2026`](../../work/2026-12-03-compliance-profile-12207-2026.md)               |
-| ISO/IEC/IEEE 29148      | not yet                                                                           | after 12207:2026                                                                                                   |
-| ISO/IEC 42001           | not yet                                                                           | after 29148                                                                                                        |
-| OWASP DSOMM 5.1.0       | levels 1 and 2 written, to be read by the founder (security profile, in parallel) | [`2026-12-04-compliance-profile-owasp-dsomm-5-1-0`](../../work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md) |
+| Standard                | Profile                                                                                                                          | Work item                                                                                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| ISO/IEC/IEEE 12207:2026 | confirmed by the founder on 2026-12-04 (decision `2026-12-04-the-12207-profile-is-confirmed-and-freelance-supply-is-consulting`) | [`2026-12-03-compliance-profile-12207-2026`](../../work/2026-12-03-compliance-profile-12207-2026.md)               |
+| ISO/IEC/IEEE 29148      | not yet                                                                                                                          | after 12207:2026                                                                                                   |
+| ISO/IEC 42001           | not yet                                                                                                                          | after 29148                                                                                                        |
+| OWASP DSOMM 5.1.0       | levels 1 and 2 written, to be read by the founder (security profile, in parallel)                                                | [`2026-12-04-compliance-profile-owasp-dsomm-5-1-0`](../../work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md) |
