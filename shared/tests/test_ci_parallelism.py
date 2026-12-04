@@ -31,7 +31,7 @@ def weekly_runs_the_check(weekly, tasks):
     faults = []
     if "ci:check-critical-path" not in tasks:
         faults.append("no task measures the critical path")
-    if "mise run ci:check-critical-path" not in weekly:
+    if "task: ci:check-critical-path" not in weekly:
         faults.append("no scheduled job measures the critical path")
     return faults
 
