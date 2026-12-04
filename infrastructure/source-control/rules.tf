@@ -182,12 +182,13 @@ locals {
       up_to_date    = false
       queue         = false
     }
-    # The brand Rogita (private): a pull request and the review of its threads.
-    # It has no workflow yet, so no check is required, and the platform's queue
-    # is not available to a private repository on the Team plan (decision of
+    # The private monorepo: a pull request and the review of its threads. Its
+    # history is already in, so the rule is enforced at once. It has no
+    # workflow yet, so no check is required, and the platform's queue is not
+    # available to a private repository on the Team plan (decision of
     # 2026-12-03; Trunk.io is on the list of allowed providers for it).
-    rogita-main = {
-      repository    = "rogita"
+    cocreiamo-private-main = {
+      repository    = "cocreiamo-private"
       name          = "main"
       branches      = ["~DEFAULT_BRANCH"]
       merge_methods = ["squash"]
@@ -321,7 +322,7 @@ resource "github_repository_ruleset" "single_branch" {
 # follows, so the merge queue is untouched. A repository is added with one
 # line when it adopts `work/`.
 resource "github_repository_ruleset" "work_branches" {
-  for_each = toset(["infrastructure", "anima", "architecture", ".github", "rogita", "cocreiamo"])
+  for_each = toset(["infrastructure", "anima", "architecture", ".github", "cocreiamo", "cocreiamo-private"])
 
   repository  = try(github_repository.created[each.key].name, each.key)
   name        = "work-branches"

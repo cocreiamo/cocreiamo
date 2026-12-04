@@ -91,6 +91,12 @@ github:
     why: creating a repository is an act of the owner; its bucket, its name and its tokens are described by the code (ADR-0015)
   - what: the repository of the organization's architecture (cocreiamo/architecture), created public with its first commit under the AGPL like the others
     why: the creation of a repository is configured by hand (GAP-007); the founder decided on 2026-12-03; it must exist before this change is merged, because the apply sets its merge settings and its main rule and fails on a repository that does not exist
+  - what: the creation of the repository cocreiamo/cocreiamo (the monorepo), by command line on 2026-12-03, public and empty, issues and wiki off, description set
+    why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
+  - what: the creation of the repository cocreiamo/cocreiamo-private (the private monorepo), by command line on 2026-12-03, private, created empty and then imported with its history, issues and wiki off, description set
+    why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
+  - what: the deletion of the repository cocreiamo/rogita, after the apply of the change that stops managing it (its content lives in cocreiamo-private/rogita/)
+    why: deleting a repository is a person's act and a plan never does it (prevent_destroy); the founder decided on 2026-12-03
   - what: the dependency graph of the repository cocreiamo/architecture (Settings, Advanced Security, Dependency graph, enabled)
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)
@@ -103,7 +109,7 @@ github:
     why: kept although no runner of ours exists today, because it may serve again
   - what: the Hostinger application, installed on selected repositories
     why: it deploys the sites of two tenants; it goes when they leave Hostinger
-  - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`) are created by the code, and only their merge settings are set from repositories.json
+  - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`, `cocreiamo-private`) are created by the code, and only their merge settings are set from repositories.json
     why: the platform shows how a repository merges pull requests only to an identity that can write to it, so the identity that plans would see a difference at every plan (GAP-007); the rules of the branches are described by the code
   - what: the archived repositories
     why: nothing changes on them, and GitHub refuses to read their settings

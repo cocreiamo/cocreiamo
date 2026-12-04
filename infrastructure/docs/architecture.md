@@ -17,6 +17,7 @@ flowchart LR
         repo__github[".github: shared standards and workflows"]
         repo_architecture["architecture: the organization's architecture repository"]
         repo_cocreiamo["cocreiamo: the organization's monorepo"]
+        repo_cocreiamo_private["cocreiamo-private: the organization's private monorepo"]
         repo_sites["sites: the Worker that serves the sites"]
         repo_build_cache["build-cache: the Worker that gives credentials"]
         repo_publish["publish: copies a released image"]
@@ -24,7 +25,6 @@ flowchart LR
         repo_cocreiamo_www["cocreiamo-www: a site"]
         repo_iambilotta_www["iambilotta-www: a site"]
         repo_status["status: the Worker of the status pages"]
-        repo_rogita["rogita: the private repository of the Rogita brand"]
     end
     subgraph unit["Units of this repository"]
         unit_bootstrap["bootstrap: what the pipeline needs to run"]
@@ -86,7 +86,7 @@ flowchart LR
     repo_publish -->|"writes the released image"| host_registry
     repo_infrastructure -->|"hands a key over, to propose updates"| repo_infrastructure
     repo_infrastructure -->|"proposes updates, to every repository it lists"| repo_sites
-    repo_infrastructure -->|"proposes updates"| repo_rogita
+    repo_infrastructure -->|"proposes updates"| repo_cocreiamo_private
     repo_infrastructure -->|"hands a key over"| repo_anima
     unit_status -->|"creates"| edge_status_store
     unit_status -->|"writes its token"| repo_status

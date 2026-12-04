@@ -832,3 +832,109 @@ def test_drift_reported_in_one_pull_request_detects_violation():
     assert drift_calls_faults(created[1:], already_open=False)
     assert drift_calls_faults([*created, "gh issue create"], already_open=False)
     assert drift_calls_faults(created[:1], already_open=False)
+
+
+# The merge settings of a repository that the same apply is about to create: the
+# platform answers with an error and no data for it, and the command fails.
+
+SETTINGS = {
+    "allow_squash_merge": True,
+    "delete_branch_on_merge": True,
+}
+
+GRAPHQL_FIELDS = {
+    "allow_squash_merge": "squashMergeAllowed",
+    "delete_branch_on_merge": "deleteBranchOnMerge",
+}
+
+MERGE_STAND_IN = """#!/usr/bin/env bash
+echo "gh $*" >> "$CALLS"
+case "$*" in
+    "api graphql"*)
+        cat "$ANSWER"
+        echo "gh: Could not resolve to a Repository with the name 'cocreiamo/b'." >&2
+        exit 1 ;;
+    *"-X PATCH"*) cat >/dev/null ;;
+esac
+"""
+
+
+def run_merge_settings(tmp_path, *arguments):
+    """Run the task over two repositories: "a" exists with settings that differ,
+    "b" does not exist yet."""
+    bin_directory = tmp_path / "bin"
+    bin_directory.mkdir(parents=True)
+    gh = bin_directory / "gh"
+    gh.write_text(MERGE_STAND_IN)
+    gh.chmod(0o755)
+    tree = tmp_path / "tree"
+    tree.mkdir()
+    subprocess.run(["git", "init", "-q"], cwd=tree, check=True)
+    (tree / "repositories.json").write_text(json.dumps({"a": SETTINGS, "b": SETTINGS}))
+    (tmp_path / "answer").write_text(
+        json.dumps(
+            {
+                "data": {
+                    "r0": {GRAPHQL_FIELDS[k]: False for k in SETTINGS},
+                    "r1": None,
+                },
+                "errors": [{"type": "NOT_FOUND", "path": ["r1"]}],
+            }
+        )
+    )
+    calls = tmp_path / "calls"
+    calls.write_text("")
+    done = subprocess.run(
+        [str(TASKS / "merge-settings"), *arguments],
+        check=False,
+        cwd=tree,
+        env={
+            "PATH": f"{bin_directory}:/usr/bin:/bin",
+            "CALLS": str(calls),
+            "ANSWER": str(tmp_path / "answer"),
+        },
+        capture_output=True,
+        text=True,
+    )
+    return done, calls.read_text().splitlines()
+
+
+def test_merge_settings_of_a_repository_not_created_yet(tmp_path):
+    # Before the units: "b" is to be set after creation, "a" is set.
+    done, calls = run_merge_settings(tmp_path / "before", "--apply")
+    assert done.returncode == 0, done.stderr
+    assert "b: not created yet" in done.stdout
+    assert "a: set " in done.stdout
+    assert any("-X PATCH repos/cocreiamo/a" in c for c in calls)
+    assert not any("repos/cocreiamo/b" in c for c in calls)
+
+    # The plan only compares: the missing repository is not an error.
+    done, _ = run_merge_settings(tmp_path / "plan")
+    assert "b: not created yet" in done.stdout
+    assert "a: " in done.stdout and "differ" in done.stdout
+    assert "no such repository" not in done.stdout
+
+    # After the units: a repository that is still missing is a failure.
+    done, calls = run_merge_settings(tmp_path / "after", "--apply", "--exists")
+    assert done.returncode == 1
+    assert "b: no such repository" in done.stderr
+
+
+def test_merge_settings_of_a_repository_not_created_yet_detects_violation(tmp_path):
+    # An answer without data at all is a failure, never "nothing to do".
+    run_merge_settings(tmp_path)
+    (tmp_path / "answer").write_text('{"errors": []}')
+    again = subprocess.run(
+        [str(TASKS / "merge-settings")],
+        check=False,
+        cwd=tmp_path / "tree",
+        env={
+            "PATH": f"{tmp_path / 'bin'}:/usr/bin:/bin",
+            "CALLS": str(tmp_path / "calls"),
+            "ANSWER": str(tmp_path / "answer"),
+        },
+        capture_output=True,
+        text=True,
+    )
+    assert again.returncode == 1
+    assert "could not be read" in again.stderr
