@@ -5,6 +5,8 @@ pytest_suite(
     hermetic = [
         "test_ci_changed.py",
         "test_citations.py",
+        "test_dispatcher.py",
+        "test_promote.py",
         "test_task_names.py",
         "test_workflow_guards.py",
         "test_workflow_moments.py",
