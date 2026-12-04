@@ -29,6 +29,8 @@ A decision is recorded as in `shared/skills/recording-decisions/SKILL.md`, from 
 | Decisions of the founder                  | `decisions/`                                     |
 | Stakeholder and compliance requirements   | `model/` (`compliance/README.md`)                |
 | Compliance reviews and dispensations      | `compliance/`                                    |
+| Design of a folder (SysML elements)       | `model/design/` of that folder, once it has one  |
+| Procedures to carry out                   | `runbooks/`                                      |
 | Work approved for later                   | `work/`                                          |
 | What was learned before it became a rule  | `learnings/`                                     |
 | The checks of the records                 | `shared/tests/`, run by `mise run records:check` |

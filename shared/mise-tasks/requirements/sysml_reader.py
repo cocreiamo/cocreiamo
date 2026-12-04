@@ -6,6 +6,7 @@ The one reader of the organization: the tests of this repository and the task
 Standard library only.
 """
 
+import functools
 import json
 import os
 import subprocess
@@ -47,7 +48,10 @@ def _export_directory(repository, directory):
     return done
 
 
-def _export_directory_uncached(repository, directory):
+@functools.cache
+def _pilot_tools(repository):
+    """The exporter tool, the pilot's exporter and its library, built once per process: each
+    bazelisk call waits for every other command on the Bazel server of the checkout."""
     labels = (
         "//shared/bazel:sysml_export",
         "@sysml_pilot//:to_json",
@@ -61,6 +65,11 @@ def _export_directory_uncached(repository, directory):
     library = (
         Path(_bazel(repository, "info", "output_base").strip()) / pilot / "library.tar"
     )
+    return tool, exporter, library
+
+
+def _export_directory_uncached(repository, directory):
+    tool, exporter, library = _pilot_tools(repository)
     files = [
         f"{file}={file.relative_to(directory)}"
         for file in sorted(directory.rglob("*.sysml"))
