@@ -251,7 +251,7 @@ from = "edge:status-worker"
 to = "edge:site-list"
 what = "reads which sites to check"
 
-# The inventory (docs/inventory.md) lists these beside the components of the nodes above. An account is
+# The inventory (mise run inventory:show) lists these beside the components of the nodes above. An account is
 # a kind of account, never its identifier, and never a person; an artefact is a kind of thing that
 # production runs or serves.
 [accounts]
