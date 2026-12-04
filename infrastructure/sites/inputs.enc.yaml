@@ -1,6 +1,6 @@
 sites:
     mellow-river-www:
-        repository: ENC[AES256_GCM,data:NN1pKeA5YG3+H6eQTA==,iv:3j7uhnm9vg5Z8O8HZ4WaHbfrEtLQlmDbg3ESOchUjM4=,tag:biZx+6xap5ArffUCxGl7ig==,type:str]
+        repository: ENC[AES256_GCM,data:WrIHFB7DTSYk,iv:tPO0v+XLV7YaHaDpHb2eEgUr9whioU2dSROGnleL5m8=,tag:GTj9Z2ASVuhKNIl0p9fnAw==,type:str]
         bucket: ENC[AES256_GCM,data:oGmiD857fWrGZ/MkkS4L3rMS,iv:b11gble96U9ELtZgefvDCzNYJXuCH9NbxAvElq+CAhk=,tag:jJ9LxMiYnbZ+lnNVyViCNQ==,type:str]
         hostname: ENC[AES256_GCM,data:rIRT8L+OIvqrjG8wBQ==,iv:8eQfYUHLvSNyqYGv9h58oQHcEa7CO25Pg439W17XlGQ=,tag:HR8TShdBPHBpEPegobAthA==,type:str]
         environment: ENC[AES256_GCM,data:gfiCd9PNJQ==,iv:nR2NG8DpwEFIKssBRZF/Sls6lalAMtREOyLf9TmYTBA=,tag:PwKwcbDJeuTP664QB6+sNg==,type:str]
@@ -21,7 +21,7 @@ sops:
         - created_at: "2026-11-30T12:12:52Z"
           enc: CiQASNTjEo6ZBl9C0svfzXHNWKZaxNFLsy0/X7YtzAMOGcq4XL0SSQAQ32DrDpPKX5enpCTZCAP9WzslHK2Ajcjg9/uuYNadL/mkbAtBIfMYufsmVudzRDssb3jqBBm4mvYckqHwZlVBuNYSSdedh0s=
           resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
-    lastmodified: "2026-12-01T14:57:18Z"
-    mac: ENC[AES256_GCM,data:rFAe+Hjbkkdh/Aho8mSIkibW4dWMNEftp81DR+H0qo42e9wtTkaKaqMPxJqCyNcfs8o7dZetkfTxQeh8Df68umkMyBr+yaIFS2IEIpZXTVtCcmAsbwBfwCLZPk7l6CoUxANtdMASDbdTJQgholR27T5slBsdqdlf6V8PwDxc0MY=,iv:Dtjp1CqYQPceV2py6b7lee8N+/MzY2REx4tQVx6hiZ4=,tag:d1oJXMSpLnNhKo5X9aDkfQ==,type:str]
+    lastmodified: "2026-12-04T12:27:04Z"
+    mac: ENC[AES256_GCM,data:Wy/tgLk76WVfmONc1FC2B+S/BS6kwEc8tk83vvmHyYvKQhkQrMik00qOT8l+31rLoONUUJ6qfN59EIaG72EvpStXbsgtzFBdGVU7uZbIvuF0xxwpfDL1xZqWT5wy2q1fu4OFHAeQmpkIuHHFoeIAcMv90Dc7Q8iYuM+Ksm1ol0k=,iv:xxryWo9BW9Zp5XJ5i0bHSw4xyztZ+wBdfT+cDP1/DKk=,tag:ckLp+0pPieUhh7vAUFdc0g==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
