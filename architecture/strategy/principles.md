@@ -25,7 +25,7 @@ The detailed data and database rules of the product (the sixteen data laws, the 
 ### P3. The platform knows tenants; a tenant isolates its own subtenants
 
 - **Statement.** The platform knows tenants only. How a tenant isolates its subtenants (a database, a schema, a column or infrastructure per customer) is the tenant's choice, made inside its own Anima instance or instances. The subtenants of a tenant are never public.
-- **Rationale.** The founder decided the tenancy form: each brand chooses how it isolates its customers, and the customers of a brand are never public ([record](../decisions/2026-12-03-tenancy-form-organization-tenants-and-tenant-zero.md)). An instance per tenant remains the unit of data sovereignty ([record](../decisions/2026-12-03-the-four-levels-anima-is-the-instance-an-app-is-a-database.md)).
+- **Rationale.** The founder decided the tenancy form: each brand chooses how it isolates its customers, and the customers of a brand are never public ([record](../decisions/2026-12-03-tenancy-form-organization-tenants-and-tenant-zero.md)). The Anima instance remains the unit of data sovereignty ([record](../decisions/2026-12-04-anima-vocabulary-and-openness.md)).
 - **Implications.** The platform offers no feature that needs to know a tenant's subtenants and publishes none; a tenant's choice of isolation is recorded with the tenant, not decided by the platform; the isolation a tenant chose is enforced with checks of that tenant.
 
 ### P4. Contracts between components, and only contracts
