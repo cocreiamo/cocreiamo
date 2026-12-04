@@ -12,7 +12,7 @@ metadata:
 
 # SOPS with a cloud key service
 
-How encrypted files behave when their key is held by a cloud key service, each rule with how it is known. Where a rule gives no day, the day was 2026-11-29 or 2026-11-30 and was not recorded. The records named are of `cocreiamo/infrastructure`.
+How encrypted files behave when their key is held by a cloud key service, each rule with how it is known. Where a rule gives no day, the day was 2026-11-29 or 2026-11-30 and was not recorded. The records named are of `infrastructure/`.
 
 ## Use this when
 
@@ -26,8 +26,8 @@ How encrypted files behave when their key is held by a cloud key service, each r
 3. **A value is added or replaced in a SOPS file without reading it**: `sops set <file> '["a"]["b"]' '<json value>'`. Observed on 2026-11-30.
 4. **A new file is encrypted under the rule of its future path** with `sops encrypt --filename-override <path> <plain file>`. Observed on 2026-11-30.
 5. **In a SOPS file the keys are in clear and the values encrypted**, so a key must not carry what the value hides: a subtenant is keyed by its codename. Stated by the platform team on those days; how it was verified was not recorded.
-6. **A value that is also a public word cannot be added to the subtenants' file of `cocreiamo/infrastructure`**: a test there fails when any value of that file appears in clear anywhere in the repository, and the organization's own name does. Observed on 2026-11-30.
-7. **Credentials that change things are encrypted with a key no person can use**; a person replaces such a file without being able to read it. Decided in ADR 0005 of `cocreiamo/infrastructure`.
+6. **A value that is also a public word cannot be added to the subtenants' file of `infrastructure/`**: a test there fails when any value of that file appears in clear anywhere in the repository, and the organization's own name does. Observed on 2026-11-30.
+7. **Credentials that change things are encrypted with a key no person can use**; a person replaces such a file without being able to read it. Decided in ADR 0005 of `infrastructure/`.
 8. **A secret is what stops working if known**; everything else, plans included, stays public (`principles/secret-if-it-fails-when-known.md`).
 
 ## Questions to answer before proposing
@@ -39,4 +39,4 @@ How encrypted files behave when their key is held by a cloud key service, each r
 
 ## Where the result goes
 
-The encrypted files where their repository keeps them (in `cocreiamo/infrastructure`: `tenants.enc.yaml` and `secrets/`); the rules of which key encrypts which path in `.sops.yaml`.
+The encrypted files where their repository keeps them (in `infrastructure/`: `tenants.enc.yaml` and `secrets/`); the rules of which key encrypts which path in `.sops.yaml`.

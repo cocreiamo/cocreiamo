@@ -1,18 +1,18 @@
 # Contributing
 
-Thank you for considering a contribution. This guide applies to every
-repository of the organization that does not have its own; a repository with
-its own guide says what is specific to it and points here for the rest.
+Thank you for considering a contribution. This guide applies to the whole
+monorepo; a folder with its own guide says what is specific to it and points
+here for the rest.
 
 ## Before you start
 
 - Read the
-  [Code of Conduct](https://github.com/cocreiamo/.github/blob/main/CODE_OF_CONDUCT.md).
+  [Code of Conduct](CODE_OF_CONDUCT.md).
 - Contributions are accepted only under the contributor license agreement of
   the organization. CLA Assistant asks you to sign it on your first pull
   request. The text is the `CLA.md` of the repository, where it has one.
 - Report security problems privately, as described in the
-  [Security Policy](https://github.com/cocreiamo/.github/blob/main/SECURITY.md),
+  [Security Policy](SECURITY.md),
   not in an issue or a pull request.
 
 ## Setting up

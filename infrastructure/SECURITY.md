@@ -1,12 +1,12 @@
 # Security Policy
 
-This repository describes live infrastructure. A weakness here can be a
+This folder of the monorepo describes live infrastructure. A weakness here can be a
 weakness there.
 
 ## Reporting a vulnerability
 
 Report vulnerabilities privately through GitHub:
-[Report a vulnerability](https://github.com/cocreiamo/infrastructure/security/advisories/new).
+[Report a vulnerability](https://github.com/cocreiamo/cocreiamo/security/advisories/new).
 
 Do not open a public issue or pull request for a suspected vulnerability, and
 do not include a secret, a token or the detail of a plan in any public place.

@@ -46,7 +46,7 @@ package Infrastructure {
              * the pipeline needs to run, and the platforms it manages. */
 
         part repository : Repository {
-            doc /* The public git repository cocreiamo/infrastructure on
+            doc /* The public git repository infrastructure/ on
                  * GitHub, with OpenTofu code composed by Terragrunt
                  * (ADR 0003). */
         }

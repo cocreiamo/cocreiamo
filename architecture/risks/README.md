@@ -27,7 +27,7 @@ The cycle is the one proposed with the profile of ISO/IEC/IEEE 12207:2026 (proce
 
 The same quarterly meeting of the founder with the copilot reviews whether the processes fit (ISO/IEC/IEEE 12207:2026, clauses 6.2.1, 6.2.5 and 6.3.8); there is no second cycle. Besides the register, it reads three things and writes what it decides in the review of the risk or in a decision:
 
-1. The measures of the way of working, as `mise run metrics:report` of `cocreiamo/.github` prints them: change lead time, deployment frequency, change failure rate, recovery time, rework rate, rejected verdicts and cost per work item. A measure that worsens over two periods opens a work item to find its cause.
+1. The measures of the way of working, as `mise run metrics:report` of `shared/` prints them: change lead time, deployment frequency, change failure rate, recovery time, rework rate, rejected verdicts and cost per work item. A measure that worsens over two periods opens a work item to find its cause.
 2. The failures of the checks of the period: the failed runs that the test sheriff triaged and the flaky tests that expired.
 3. The incidents of the period: each has a postmortem or a learning, or a line that says it needed none. A postmortem is closed only when a protection exists.
 

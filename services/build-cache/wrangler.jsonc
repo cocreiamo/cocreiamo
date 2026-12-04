@@ -6,7 +6,7 @@
     "workers_dev": false,
     "observability": { "enabled": true },
     // No route here: the name the Worker answers at is attached, and the
-    // bucket and the secrets below are created, by cocreiamo/infrastructure.
+    // bucket and the secrets below are created, by infrastructure/.
     "vars": {
         // What a job must ask its token for; a token asked for anything else is refused.
         "AUDIENCE": "https://cache.cocreiamo.com",

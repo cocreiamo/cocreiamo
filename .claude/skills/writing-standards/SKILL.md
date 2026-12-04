@@ -21,10 +21,10 @@ The standard for the standards: a rule's home is decided by what triggers it. To
 
 ## Rules
 
-1. **The trigger decides the home.** A touched file: a technology or capability skill loaded by path. A team: its charter. A role in the task: its role file. The machine and harness: the environment profile. A moment of the work: the template of that moment (starting a task: the brief; handing back: the hand-back; handing over: the handover; meeting a defect: the postmortem; opening a pull request; promoting). A decision of the founder: [`decisions/`](https://github.com/cocreiamo/architecture/tree/main/decisions). Nothing, always: the core.
+1. **The trigger decides the home.** A touched file: a technology or capability skill loaded by path. A team: its charter. A role in the task: its role file. The machine and harness: the environment profile. A moment of the work: the template of that moment (starting a task: the brief; handing back: the hand-back; handing over: the handover; meeting a defect: the postmortem; opening a pull request; promoting). A decision of the founder: [`decisions/`](../../../architecture/decisions). Nothing, always: the core.
 2. **A line enters the core only if** (1) it applies to every action of every team, (2) it fits in one line, (3) a template or a check enforces it: a rule that must not be missed is not entrusted to reading but is a form to fill and a check that fails. Each core line ends with `(enforced: <moment or check>)`.
 3. **An agent is a composition, generated**: core, team charter, role, environment profile, then the index of what loads on demand (`skills/composing-agents/SKILL.md`). There is no generic engineer agent; engineering standards are a layer, not a figure.
-4. **Teams**: `platform` (works on the infrastructure repository and owns the mechanisms of the shared one, not its settings, which are by the founder's sign-in; in a product repository it is the door for everything of the platform), one agent per product (`anima-team` for Anima) and `enabling` (owns the standards of the shared repository and improves how the others work). Every repository carries the same agents: decentralized but managed.
+4. **Teams**: `platform` (works on the infrastructure folder and owns the mechanisms of the shared one, not its settings, which are by the founder's sign-in; in a product repository it is the door for everything of the platform), one agent per product (`anima-team` for Anima) and `enabling` (owns the standards of the shared folder and improves how the others work). Every repository carries the same agents: decentralized but managed.
 5. **Technology skills** are material loaded when that technology is touched; they record how it behaves and are retired when it is replaced.
 6. **A charter** holds what the team owns, what it does not, how a request to it is phrased, and its door; it points to the files that hold the rules and does not restate them.
 7. **A product charter**: `skills/composing-agents/SKILL.md`, rule 10.
@@ -40,7 +40,7 @@ The standard for the standards: a rule's home is decided by what triggers it. To
 16. **A model holds what the repository promises and follows**: a product's promises, and a rule of the way of working that has a source and a check or a work item for one, all in the one form of `requirements/requirements-model.md` (reverse extraction, decision 59 of 2026-12-03, which supersedes the reading that limited the model to a product's promises).
 17. **Deferred, after 0.0.2**: a rule is cited by a stable name, not its number; until then citations keep numbers.
 18. **A rule is public text**: state its reason and plan in full; withhold only what stops working if known (`principles/secret-if-it-fails-when-known.md`).
-19. **Convention beyond the repository.** Before writing a convention ask whether it applies beyond this repository; if yes it is born in the shared repository (learning `2026-11-28-convention-beyond-the-repository`).
+19. **Convention beyond the repository.** Before writing a convention ask whether it applies beyond this repository; if yes it is born in the shared folder (learning `2026-11-28-convention-beyond-the-repository`).
 20. **A list that two branches both extend is one entry per line or per file**, never a collapsed array (learning `2026-11-28-one-line-lists-conflict`).
 
 ## Questions to answer before proposing

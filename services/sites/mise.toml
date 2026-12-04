@@ -1,6 +1,6 @@
 # Single entry point for the maintainer and CI: `mise run <task>`.
 # Every version here is exact: no ranges, no "latest". Where a tool is also
-# pinned by cocreiamo/infrastructure, the version is the same.
+# pinned by infrastructure/, the version is the same.
 
 [settings]
 # mise.lock records the download URL and checksum of every tool below.

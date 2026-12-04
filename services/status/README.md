@@ -48,11 +48,11 @@ defaults back.
 ## Settings
 
 The list of sites is the platform's: a namespace of keys (`SITES`) that the
-pipeline of cocreiamo/infrastructure writes, one key for each name a site
+pipeline of infrastructure/ writes, one key for each name a site
 answers at, whose metadata gives the repository of the site and whether it
 is watched. Only a watched site is checked, has a page and may be
 configured. `wrangler.jsonc` holds the audience. The list, the database and
-the queue are created by cocreiamo/infrastructure, which also attaches the
+the queue are created by infrastructure/, which also attaches the
 names and writes the secrets that deploy.
 
 ## Working here

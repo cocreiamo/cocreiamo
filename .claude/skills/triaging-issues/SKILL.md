@@ -8,7 +8,7 @@ metadata:
 
 # Triaging issues
 
-The founder asked whether an issue and a backlog task differ and whether issues go to the backlog; the path below was given afterwards and confirmed by the founder ([decision](https://github.com/cocreiamo/architecture/blob/main/decisions/2026-11-29-an-issue-is-intake-a-task-is-a-commitment.md)). No path triggers it, because an issue touches no file: the driver loads it by name when an issue arrives (`agents/founder.md`).
+The founder asked whether an issue and a backlog task differ and whether issues go to the backlog; the path below was given afterwards and confirmed by the founder ([decision](../../../architecture/decisions/2026-11-29-an-issue-is-intake-a-task-is-a-commitment.md)). No path triggers it, because an issue touches no file: the driver loads it by name when an issue arrives (`agents/founder.md`).
 
 ## Use this when
 

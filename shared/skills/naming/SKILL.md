@@ -43,4 +43,4 @@ A name is the interface between people, agents and tools. Every named thing belo
 
 ## Where the result goes
 
-The class in `naming.toml` (the organization's: this repository; a product's: its own); the check and its tests in `mise-tasks/naming/` and `tests/`; a term in the glossary; a decision in [`decisions/`](https://github.com/cocreiamo/architecture/tree/main/decisions).
+The class in `naming.toml` (the organization's: this repository; a product's: its own); the check and its tests in `mise-tasks/naming/` and `tests/`; a term in the glossary; a decision in [`decisions/`](../../../architecture/decisions).

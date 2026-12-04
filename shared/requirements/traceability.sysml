@@ -4,8 +4,8 @@
  * rule 11): a requirement carries at least one `@Source`. A source is one of four kinds.
  * - clause: a clause of a standard, named by the standard and the clause number, never by
  *   the text of the clause (`standard`, `clause`).
- * - stakeholder: a stakeholder requirement of cocreiamo/architecture (`stakeholder`, its id).
- * - decision: a decision of the founder in decisions/ of cocreiamo/architecture (`decision`,
+ * - stakeholder: a stakeholder requirement of architecture/ (`stakeholder`, its id).
+ * - decision: a decision of the founder in decisions/ of architecture/ (`decision`,
  *   its id, the name of its file without the extension). The id `unknown` means that no
  *   source has been found: the check warns until the founder resolves it.
  * - adr: an ADR of the repository itself (`adr`, its four-digit number, the start of the
@@ -13,7 +13,7 @@
  *   kept there, not in the architecture repository.
  *
  * Two more markers serve the models that trace clauses of standards (the compliance
- * matrices of cocreiamo/architecture):
+ * matrices of architecture/):
  * - Applicability: whether a clause applies to the organization, and why.
  * - Example: a requirement that only shows the form of the others.
  */
@@ -83,7 +83,7 @@ package Traceability {
         attribute 'type' : RequirementType [0..1];
         // Only on a stakeholder requirement.
         attribute priority : Priority [0..1];
-        // The id of a risk record (the name of its file in risks/ of cocreiamo/architecture).
+        // The id of a risk record (the name of its file in risks/ of architecture/).
         attribute risk : ScalarValues::String [0..1];
     }
 

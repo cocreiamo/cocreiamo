@@ -1,15 +1,15 @@
 # architecture
 
-The architecture repository of the cocreiamo organization, kept as TOGAF describes one. It holds what is read to decide and to remember: the strategy, the capabilities and products of the landscape, the decisions of the founder, the compliance reviews, and what was learned while working. The terms are in the [glossary](https://github.com/cocreiamo/.github/blob/main/GLOSSARY.md).
+The folder `architecture/` of the cocreiamo monorepo, the architecture of the organization, kept as TOGAF describes one. It holds what is read to decide and to remember: the strategy, the capabilities and products of the landscape, the decisions of the founder, the compliance reviews, and what was learned while working. The terms are in the [glossary](../shared/GLOSSARY.md).
 
 ## The split by use
 
-The architecture is in two repositories, divided by who reads a file and when.
+The architecture is in two folders, divided by who reads a file and when.
 
-- [`cocreiamo/.github`](https://github.com/cocreiamo/.github) holds what an agent working in any other repository must read: the glossary, the principles, the standards, the skills, the agents, the roles, the memory model, the requirements that tooling checks, and the mechanism (workflows, hooks, generator). Every repository includes it as the submodule `shared/`.
-- This repository holds what is read to decide and to remember, and is read on demand: nothing here is loaded into the work of another repository. A rule that came out of a record here is written in `cocreiamo/.github`, and the record stays here as the history that explains it.
+- [`shared/`](../shared) holds what an agent working in any other folder must read: the glossary, the principles, the standards, the skills, the agents, the roles, the memory model, the requirements that tooling checks, and the mechanism (hooks, generator, mise tasks). Every folder of the monorepo reads it from the root.
+- This folder holds what is read to decide and to remember, and is read on demand: nothing here is loaded into the work of another folder. A rule that came out of a record here is written in `shared/`, and the record stays here as the history that explains it.
 
-A file moves here when no agent needs it to work in another repository; it stays there as soon as one does.
+A file moves here when no agent needs it to work in another folder; it stays there as soon as one does.
 
 ## Layout
 
@@ -28,7 +28,7 @@ A file moves here when no agent needs it to work in another repository; it stays
 
 A design is kept in `model/design/` of the folder that has it: SysML files beside the requirements, one file per design element (a `part def` named by its role, never by a product, with a `doc` of what it is and what it is built from, and a pointer to the decision, ADR or skill that holds the reasoning), allocated with `satisfy <requirement> by <element>;`. The folder is created only when there is a design to put in it; none exists yet. The check that every requirement is satisfied by an element, and every element by a requirement, is written with the first such folder.
 
-The other areas of TOGAF's repository (principles, requirements, standards, skills, agents, roles, memory, references) are in `cocreiamo/.github`, by the rule above. `learnings/` is ours: TOGAF's component list does not name it.
+The other areas of TOGAF's repository (principles, requirements, standards, skills, agents, roles, memory, references) are in `shared/`, by the rule above. `learnings/` is ours: TOGAF's component list does not name it.
 
 ## Checks
 
@@ -36,6 +36,6 @@ The other areas of TOGAF's repository (principles, requirements, standards, skil
 
 ## Provenance
 
-The records were copied, history readable there, from [`cocreiamo/.github`](https://github.com/cocreiamo/.github) at commit `dac7d5c23e5ad590f135016606709b08c03c9870` (`main` on 2026-12-03). The records are the same in `main` at `63ef872bac855277477fce302e1582b27e143c42`. Their earlier history is in that repository; from the copy on, they change only here.
+The records were copied from the former `.github` repository (now `shared/`) at commit `dac7d5c23e5ad590f135016606709b08c03c9870` (`main` on 2026-12-03). The records are the same in `main` at `63ef872bac855277477fce302e1582b27e143c42`. Their earlier history is in the history of the former repository; from the copy on, they change only here.
 
-The repository is public: no credential, no data about a person, no name of a tenant, no commercial detail. Licence: AGPL-3.0-only.
+The monorepo is public: no credential, no data about a person, no name of a tenant, no commercial detail. Licence: AGPL-3.0-only.

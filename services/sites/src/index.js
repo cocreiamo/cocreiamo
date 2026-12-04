@@ -34,7 +34,7 @@ function plain(status, text) {
 
 export default {
     // env.SITES is the one list of the sites, written by
-    // cocreiamo/infrastructure (unit sites): a hostname to its entry, which
+    // infrastructure/ (unit sites): a hostname to its entry, which
     // names the binding of its bucket.
     /** @param {Request} request @param {import("./types").Env} env */
     async fetch(request, env) {

@@ -15,9 +15,9 @@ npm test
 ## Publishing
 
 A push to `main` builds, tests and publishes: the workflow calls the shared
-one of [cocreiamo/.github](https://github.com/cocreiamo/.github), which
+one of [`.github/workflows/`](../.github/workflows), which
 uploads `_site/` to the bucket of the site through
-[cocreiamo/sites](https://github.com/cocreiamo/sites). The headers the site
+[services/sites/](../services/sites). The headers the site
 adds to the common ones are in `headers.json`. The token is in the
 Environment `publish`, which only `main` enters.
 

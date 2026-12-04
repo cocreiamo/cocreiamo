@@ -55,7 +55,7 @@ Monitoring is the status monitor and the heartbeats of the scheduled checks. The
 
 ## Maintenance (6.4.13)
 
-A problem report is the record of a failure. Its cost and its time are read, not typed: the time from the report to its closing is its recovery time, and the cost is the numbers of its end-of-task block, both printed by `mise run metrics:report` of `cocreiamo/.github` (measures of the way of working, from the files and the history). The needs of maintenance are problem reports and work items like any other. Updates of dependencies are the pull requests of Renovate, counted on the platform; they are not copied here.
+A problem report is the record of a failure. Its cost and its time are read, not typed: the time from the report to its closing is its recovery time, and the cost is the numbers of its end-of-task block, both printed by `mise run metrics:report` of `shared/` (measures of the way of working, from the files and the history). The needs of maintenance are problem reports and work items like any other. Updates of dependencies are the pull requests of Renovate, counted on the platform; they are not copied here.
 
 ## Disposal (6.4.14)
 

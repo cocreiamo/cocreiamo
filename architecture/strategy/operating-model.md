@@ -7,7 +7,7 @@ Founder's words (kept in the language they were said): «Va benissimo tutto il d
 - Client: the founder and one coordinator session on one workstation.
 - Executors: subagents spawned inside the coordinator's session on the same workstation; they act with the founder's administrator token; briefs live in a temporary folder outside git; results come back as messages into the coordinator's context; the coordinator writes the judge verdict by hand.
 - Agents in GitHub Actions: designed in anima on 2026-12-02 (environments writer, reviewer, coordinator; subscription token installed as an Environment secret), not active; guard tests not written.
-- Records: `work/` just introduced (GitHub issues exported and to be deleted); decisions and learnings moving to cocreiamo/architecture.
+- Records: `work/` just introduced (GitHub issues exported and to be deleted); decisions and learnings moving to architecture/.
 - Merge gate: GitHub pull request, hosted CI, rulesets (the .github main rule pending apply).
 - Approvals by the founder: platform applies, anima releases.
 

@@ -7,14 +7,14 @@
     "observability": { "enabled": true },
     // No route here: the names status.<host> the Worker answers at are
     // attached, and the database and the queue below are created, by
-    // cocreiamo/infrastructure.
+    // infrastructure/.
     "vars": {
         // What a job of the shared site workflow must ask its token for.
         "AUDIENCE": "https://status.cocreiamo.com",
     },
     // The platform's list of sites, written by its pipeline: a key for each
     // name a site answers at, its metadata saying the repository of the site
-    // and whether it is watched. Created by cocreiamo/infrastructure; its
+    // and whether it is watched. Created by infrastructure/; its
     // identifier is written here after the first apply.
     "kv_namespaces": [{ "binding": "SITES", "id": "aa7cb00efe4041a485c626cc009d31ff" }],
     "triggers": { "crons": ["*/5 * * * *"] },
@@ -22,7 +22,7 @@
         {
             "binding": "DB",
             "database_name": "status",
-            // Created by cocreiamo/infrastructure; its identifier is written
+            // Created by infrastructure/; its identifier is written
             // here after the first apply.
             "database_id": "c7ebc5c5-3ea0-4bb9-b208-37e477ce24d0",
             "migrations_dir": "migrations",

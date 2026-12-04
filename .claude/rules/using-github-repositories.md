@@ -21,7 +21,7 @@ How repositories and what hangs from them behave, each rule with how it is known
 2. **A new container package of the organization is public from its creation**, by the organization's default, so what is pushed as a new package is public at once. Observed on 2026-11-29 and 2026-11-30. The first reading, of 2026-11-29 on the settings page, said a new package is private; it was corrected on 2026-11-30 after two mirrored packages were public from their creation (a decision of the founder of 2026-11-28 sets the default). Which setting produces the default was not read again: look at the package after its first push.
 3. **No interface changes the visibility of a GitHub package by API.** Observed on 2026-11-29 and 2026-11-30.
 4. **Which repository's workflows may read or write a GitHub package is a role set on the package's page, and can be set only once the package exists**, so the first push comes before the access. Observed on 2026-11-29 and 2026-11-30.
-5. **An App's installation token can sign in to the registry but cannot push a package of the organization.** Observed on 2026-11-29 ([learning](https://github.com/cocreiamo/architecture/blob/main/learnings/2026-11-29-an-app-token-cannot-write-an-organization-package.md) of `cocreiamo/infrastructure`).
+5. **An App's installation token can sign in to the registry but cannot push a package of the organization.** Observed on 2026-11-29 ([learning](../../../architecture/learnings/2026-11-29-an-app-token-cannot-write-an-organization-package.md) of `infrastructure/`).
 6. **A repository created from a template is filled asynchronously**: a clone made at once was empty, so wait for the first commit before working on it. Observed.
 7. **An organization cannot fork its own repository into itself.** Observed on 2026-11-29.
 8. **Pages are turned on by API with `POST /repos/{owner}/{repo}/pages` and the source branch.** Observed on 2026-11-30.
@@ -40,4 +40,4 @@ How repositories and what hangs from them behave, each rule with how it is known
 
 ## Where the result goes
 
-Repositories and their settings in units of `cocreiamo/infrastructure`, asked for with an issue there (`agents/platform.md`); what is set by hand, such as the access of a package, in the register of things configured by hand of that repository.
+Repositories and their settings in units of `infrastructure/`, asked for with an issue there (`agents/platform.md`); what is set by hand, such as the access of a package, in the register of things configured by hand of that repository.

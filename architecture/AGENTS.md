@@ -1,17 +1,17 @@
 # Architecture: instructions for AI agents
 
-This repository is the architecture repository of the organization in its part read to decide and to remember: strategy, capabilities, products, the decisions of the founder, compliance reviews and learnings (`README.md` has the layout and the rule that splits it from `cocreiamo/.github`).
+This folder is the architecture of the organization in its part read to decide and to remember: strategy, capabilities, products, the decisions of the founder, compliance reviews and learnings (`README.md` has the layout and the rule that splits it from `shared/`).
 
 ## Start here
 
-The agent of this repository is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does) and `agents/founder.md`. Read them first; what follows is local. Where the two differ, say so to the founder rather than choose.
+The agent of this folder is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there; a path that starts with `shared/` is from the root): `agents/core.md` (what every agent does) and `agents/founder.md`. Read them first; what follows is local. Where the two differ, say so to the founder rather than choose.
 
 A decision is recorded as in `shared/skills/recording-decisions/SKILL.md`, from `shared/references/templates/decision.md`; a learning as in `shared/skills/learning-cycle/SKILL.md`, from `shared/references/templates/learning.md`.
 
 ## Working rules
 
 - The founder leads: propose with one recommendation, get the decision, then write it. Nothing here is written speculatively.
-- A decision of the founder quotes their words, with the date. A rule that agents wrote carries its source instead (the test of the shared repository says which fields).
+- A decision of the founder quotes their words, with the date. A rule that agents wrote carries its source instead (the tests of `shared/` say which fields).
 - A record is history: it is not rewritten to match what is true today. A later record supersedes it and names it.
 - A rule that an agent working in another folder must follow is written in `shared/`, not here.
 - Repository text is English. The repository is public: no credential, no data about a person, no name of a tenant, no commercial detail.

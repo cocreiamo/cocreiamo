@@ -2,7 +2,7 @@
 // that wrangler.jsonc declares is present in `env` and works as its kind does,
 // and every name the code reads from `env` is declared there, so a binding
 // renamed in the configuration or in the code breaks the test. The platform
-// creates what is bound (cocreiamo/infrastructure); this is the Worker's side
+// creates what is bound (infrastructure/); this is the Worker's side
 // of that boundary. A bucket is bound by name for each site, so the code does
 // not read it as env.NAME and is not checked for being read.
 import { env } from "cloudflare:test";

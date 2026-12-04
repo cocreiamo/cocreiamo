@@ -8,7 +8,7 @@ metadata:
 
 # Using GitHub Apps
 
-When an identity becomes a GitHub App of its own, and what it holds. The rules were decided in the platform repository `cocreiamo/infrastructure`; the token a job presents to other services is `skills/using-github-job-tokens/SKILL.md`.
+When an identity becomes a GitHub App of its own, and what it holds. The rules were decided in the platform repository `infrastructure/`; the token a job presents to other services is `skills/using-github-job-tokens/SKILL.md`.
 
 ## Use this when
 
@@ -34,4 +34,4 @@ When an identity becomes a GitHub App of its own, and what it holds. The rules w
 
 ## Where the result goes
 
-The App and its installation in the units of `cocreiamo/infrastructure`, asked for with an issue there; its key as an Environment secret; what is made by hand in its register of things configured by hand.
+The App and its installation in the units of `infrastructure/`, asked for with an issue there; its key as an Environment secret; what is made by hand in its register of things configured by hand.

@@ -1,7 +1,7 @@
 /* ISO/IEC/IEEE 12207:2026, clause 6.3.8, in the organization's words.
  *
  * Evidence: skills judging-a-lot, running-tests, responding-to-an-incident; requirements findings-carry-type-location-and-scenario, findings-posted-as-one-review, every-test-verifies-requirement, every-verification-names-requirement; decisions a-lot-is-a-pull-request-judged-by-a-fresh-reader, a-failed-scheduled-run-opens-an-issue; the incidents of the period read at the quarterly review.
- * Gap: Incidents and problems (d, e) are reviewed each quarter; no check yet requires that every incident has a postmortem or a learning (a test of cocreiamo/.github). Work: work/2026-12-03-process-and-risk-review-cycle.md (open)
+ * Gap: Incidents and problems (d, e) are reviewed each quarter; no check yet requires that every incident has a postmortem or a learning (a test of shared/). Work: work/2026-12-03-process-and-risk-review-cycle.md (open)
  */
 package Iso12207Clause638 {
     private import Traceability::*;

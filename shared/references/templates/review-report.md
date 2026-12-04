@@ -8,7 +8,7 @@ learnings: []
 
 # Review of the standards at v0.0.0
 
-<!-- Copy to compliance/reviews/<promotion>.md of cocreiamo/architecture. `reviewed` lists every file read. -->
+<!-- Copy to compliance/reviews/<promotion>.md of architecture/. `reviewed` lists every file read. -->
 
 ## Findings
 

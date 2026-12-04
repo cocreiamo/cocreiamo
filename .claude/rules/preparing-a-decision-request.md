@@ -6,7 +6,7 @@ paths:
 
 # Preparing a decision request
 
-The founder leads as architect: an agent proposes one recommendation per choice and waits. A decision request is the record that carries those choices to the founder, so the answer is a few words and the record is the proof. The model is `work/2026-12-03-decision-request-ten-records-under-review.md` of `cocreiamo/architecture`.
+The founder leads as architect: an agent proposes one recommendation per choice and waits. A decision request is the record that carries those choices to the founder, so the answer is a few words and the record is the proof. The model is `work/2026-12-03-decision-request-ten-records-under-review.md` of `architecture/`.
 
 ## Use this when
 
@@ -31,4 +31,4 @@ The founder leads as architect: an agent proposes one recommendation per choice 
 
 ## Where the result goes
 
-`work/` of `cocreiamo/architecture` (or of the repository that owns the choice); the answer in [`decisions/`](https://github.com/cocreiamo/architecture/tree/main/decisions).
+`work/` of `architecture/` (or of the repository that owns the choice); the answer in [`decisions/`](../../../architecture/decisions).

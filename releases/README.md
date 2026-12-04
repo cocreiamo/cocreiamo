@@ -38,7 +38,7 @@ A `repository_dispatch` event of type `copy`, with the payload:
 Then read the tag back from the registry: the request only starts the run.
 
 The rules of this repository and the role it has on each package are kept in
-[cocreiamo/infrastructure](https://github.com/cocreiamo/infrastructure).
+[infrastructure/](../infrastructure).
 
 ## Licence
 

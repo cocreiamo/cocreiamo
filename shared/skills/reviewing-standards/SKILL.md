@@ -13,7 +13,7 @@ At each promotion a model reads all standards and the learnings register and wri
 ## Use this when
 
 - A promotion is prepared in a repository that holds standards.
-- Writing the review report (`references/templates/review-report.md`, to [`compliance/reviews/<promotion>.md`](https://github.com/cocreiamo/architecture/tree/main/compliance/reviews)).
+- Writing the review report (`references/templates/review-report.md`, to [`compliance/reviews/<promotion>.md`](../../../architecture/compliance/reviews)).
 
 ## Rules
 
@@ -26,8 +26,8 @@ At each promotion a model reads all standards and the learnings register and wri
 
 The prompt:
 
-> Read every file under `agents/`, `skills/` and `references/templates/`, then [`learnings/`](https://github.com/cocreiamo/architecture/tree/main/learnings). For each file apply the questions of `skills/writing-standards/SKILL.md` and its size budget. Then check coherence: no two files state one fact; no rule contradicts another; every core line names its enforcer and applies to every action of every team; every charter points instead of restating; every pointer resolves; and for the comments in the files of a change, apply the two tests of `skills/writing-comments/SKILL.md`. Then, for each learning with status `captured`, decide: promote it (name the home, write it, set the status) or reject it (give the reason). Write the report from `references/templates/review-report.md`: list every file you read in `reviewed`, every learning handled in `learnings`, and one finding per line stating the file, the problem and the proposed task. Do not fix files in the review; report.
+> Read every file under `agents/`, `skills/` and `references/templates/`, then [`learnings/`](../../../architecture/learnings). For each file apply the questions of `skills/writing-standards/SKILL.md` and its size budget. Then check coherence: no two files state one fact; no rule contradicts another; every core line names its enforcer and applies to every action of every team; every charter points instead of restating; every pointer resolves; and for the comments in the files of a change, apply the two tests of `skills/writing-comments/SKILL.md`. Then, for each learning with status `captured`, decide: promote it (name the home, write it, set the status) or reject it (give the reason). Write the report from `references/templates/review-report.md`: list every file you read in `reviewed`, every learning handled in `learnings`, and one finding per line stating the file, the problem and the proposed task. Do not fix files in the review; report.
 
 ## Where the result goes
 
-[`compliance/reviews/<promotion>.md`](https://github.com/cocreiamo/architecture/tree/main/compliance/reviews); findings go to the backlog as tasks.
+[`compliance/reviews/<promotion>.md`](../../../architecture/compliance/reviews); findings go to the backlog as tasks.
