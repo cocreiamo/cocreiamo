@@ -64,14 +64,18 @@ def needs(**results):
         ({"shared": "cancelled", "www": "skipped"}, False),
     ],
 )
-def test_the_required_check_fails_on_a_failed_or_cancelled_job(tmp_path, results, passes):
+def test_the_required_check_fails_on_a_failed_or_cancelled_job(
+    tmp_path, results, passes
+):
     result = bash(StandIns(tmp_path), REQUIRED, tmp_path, NEEDS=needs(**results))
     assert (result.returncode == 0) is passes, result.stderr
     for job, outcome in results.items():
         assert f"{job}: {outcome}" in result.stdout
 
 
-def test_the_required_check_fails_on_a_failed_or_cancelled_job_detects_violation(tmp_path):
+def test_the_required_check_fails_on_a_failed_or_cancelled_job_detects_violation(
+    tmp_path,
+):
     # A step that only printed would let a red folder merge: the failure case must fail.
     printed_only = REQUIRED.replace("exit 1", "exit 0")
     result = bash(StandIns(tmp_path), printed_only, tmp_path, NEEDS=needs(a="failure"))
@@ -83,7 +87,9 @@ def test_the_required_check_fails_on_a_failed_or_cancelled_job_detects_violation
 # ---- deploy-build-cache.yml: the secrets file ---------------------------------------------
 
 
-SECRETS_STEP = run_text("deploy-build-cache.yml", "Deploy with the secrets of the storage")
+SECRETS_STEP = run_text(
+    "deploy-build-cache.yml", "Deploy with the secrets of the storage"
+)
 FULL = {
     "R2_ACCOUNT_ID": "account",
     "R2_PARENT_ACCESS_KEY_ID": "key-id",
@@ -113,7 +119,9 @@ def deploy(storage, **secrets):
     return bash(stand, SECRETS_STEP, stand.dir, RUNNER_TEMP=str(runner_temp), **secrets)
 
 
-def test_the_secrets_reach_the_worker_through_a_private_file_removed_afterwards(storage):
+def test_the_secrets_reach_the_worker_through_a_private_file_removed_afterwards(
+    storage,
+):
     stand, runner_temp = storage
     result = deploy(storage, **FULL)
     assert result.returncode == 0, result.stderr
@@ -123,7 +131,9 @@ def test_the_secrets_reach_the_worker_through_a_private_file_removed_afterwards(
     path = (stand.dir / "path").read_text().strip()
     assert path.startswith(str(runner_temp)), "outside the checkout"
     assert not os.path.exists(path), "removed when the step ends"
-    assert "s3cr3t-value" not in result.stdout + result.stderr + "".join(stand.calls("npx"))
+    assert "s3cr3t-value" not in result.stdout + result.stderr + "".join(
+        stand.calls("npx")
+    )
 
 
 @pytest.mark.parametrize("missing", sorted(FULL))
@@ -141,14 +151,22 @@ def test_an_empty_secret_stops_the_deploy_before_wrangler_detects_violation(stor
     stand, _ = storage
     unguarded = re.sub(r"\| with_entries\(.*\)' >", "' >", SECRETS_STEP)
     assert unguarded != SECRETS_STEP
-    bash(stand, unguarded, stand.dir, RUNNER_TEMP=str(storage[1]), **{**FULL, "R2_ACCOUNT_ID": ""})
+    bash(
+        stand,
+        unguarded,
+        stand.dir,
+        RUNNER_TEMP=str(storage[1]),
+        **{**FULL, "R2_ACCOUNT_ID": ""},
+    )
     assert stand.calls("npx"), "a step with no guard deploys with an empty secret"
 
 
 # ---- deploy-status.yml: migrate, then deploy ---------------------------------------------
 
 
-MIGRATE = run_text("deploy-status.yml", "Apply the migrations of the database, then deploy")
+MIGRATE = run_text(
+    "deploy-status.yml", "Apply the migrations of the database, then deploy"
+)
 
 
 def test_the_migrations_are_applied_before_the_code_that_needs_them(tmp_path):
@@ -178,9 +196,20 @@ CHANGE = run_text("apply.yml", "id: handover")
 
 def git(directory, *args):
     subprocess.run(
-        ["git", "-C", str(directory), "-c", "user.name=t", "-c", "user.email=t@e.test",
-         "-c", "commit.gpgsign=false", *args],
-        check=True, capture_output=True,
+        [
+            "git",
+            "-C",
+            str(directory),
+            "-c",
+            "user.name=t",
+            "-c",
+            "user.email=t@e.test",
+            "-c",
+            "commit.gpgsign=false",
+            *args,
+        ],
+        check=True,
+        capture_output=True,
     )
 
 
@@ -217,15 +246,21 @@ def test_a_changed_handover_is_reported_by_the_last_commit(history, path, change
     output = history / "output"
     result = bash(StandIns(history.parent), CHANGE, history, GITHUB_OUTPUT=str(output))
     assert result.returncode == 0, result.stderr
-    assert (output.read_text() if output.exists() else "") == ("changed=true\n" if changed else "")
+    assert (output.read_text() if output.exists() else "") == (
+        "changed=true\n" if changed else ""
+    )
 
 
 # ---- plan.yml and drift.yml: is there a summary ---------------------------------------------
 
 
 @pytest.mark.parametrize("workflow", ["drift.yml"])
-@pytest.mark.parametrize("content, found", [("a summary\n", "true"), ("", "false"), (None, "false")])
-def test_the_summary_flag_is_true_only_for_a_non_empty_file(tmp_path, workflow, content, found):
+@pytest.mark.parametrize(
+    "content, found", [("a summary\n", "true"), ("", "false"), (None, "false")]
+)
+def test_the_summary_flag_is_true_only_for_a_non_empty_file(
+    tmp_path, workflow, content, found
+):
     step = run_text(workflow, "id: summary")
     if content is not None:
         (tmp_path / ".cache" / "pipeline").mkdir(parents=True)
@@ -239,14 +274,20 @@ def test_the_summary_flag_is_true_only_for_a_non_empty_file(tmp_path, workflow, 
 # ---- check.yml: the key of the cache ----------------------------------------------------------
 
 
-KEY = run_text("check.yml", "echo \"value=$(sed")
+KEY = run_text("check.yml", 'echo "value=$(sed')
 
 
 def cache_key(tmp_path, file_text, variable):
     (tmp_path / "keys.toml").write_text(file_text)
     output = tmp_path / "output"
-    bash(StandIns(tmp_path), KEY, tmp_path, GITHUB_OUTPUT=str(output),
-         KEY_FILE="keys.toml", KEY_VARIABLE=variable)
+    bash(
+        StandIns(tmp_path),
+        KEY,
+        tmp_path,
+        GITHUB_OUTPUT=str(output),
+        KEY_FILE="keys.toml",
+        KEY_VARIABLE=variable,
+    )
     return output.read_text().strip()
 
 
@@ -258,13 +299,23 @@ def test_the_key_is_empty_when_the_line_is_missing(tmp_path):
     assert cache_key(tmp_path, 'A = "1"\n', "B") == "value="
 
 
+def input_default(workflow_text, name):
+    """The default of an input of a reusable workflow, read line by line."""
+    lines = workflow_text.splitlines()
+    start = next(i for i, line in enumerate(lines) if line.strip() == f"{name}:")
+    indent = len(lines[start]) - len(lines[start].lstrip())
+    for line in lines[start + 1 :]:
+        if line.strip() and len(line) - len(line.lstrip()) <= indent:
+            break
+        if line.strip().startswith("default:"):
+            return line.split(":", 1)[1].strip()
+    raise AssertionError(f"{name} has no default")
+
+
 def calls_of_check(workflow_text):
     """(key variable, key file) of every call of check.yml that sets a cache key; the file is
     the default of check.yml when the call names none."""
-    default = re.search(
-        r"cache-key-file:\n(?:\s+.*\n)*?\s+default: (\S+)",
-        (WORKFLOWS / "check.yml").read_text(),
-    ).group(1)
+    default = input_default((WORKFLOWS / "check.yml").read_text(), "cache-key-file")
     found = []
     for block in re.split(r"(?m)^  \S.*:\n", workflow_text):
         variable = re.search(r"cache-key-variable: (\S+)", block)
@@ -298,10 +349,17 @@ def test_the_publish_step_logs_in_by_stdin_and_passes_the_images_as_arguments(tm
     copy.write_text('#!/bin/sh\nprintf \'%s\\n\' "$*" > "$FAKE_DIR/copy.args"\n')
     copy.chmod(copy.stat().st_mode | stat.S_IXUSR)
     result = bash(
-        stand, PUBLISH, tmp_path,
-        TOKEN="tok-value", SOURCE_IMAGE="src@x", TARGET_IMAGE="tgt:1", GITHUB_ACTOR="bot",
+        stand,
+        PUBLISH,
+        tmp_path,
+        TOKEN="tok-value",
+        SOURCE_IMAGE="src@x",
+        TARGET_IMAGE="tgt:1",
+        GITHUB_ACTOR="bot",
     )
     assert result.returncode == 0, result.stderr
-    assert "tok-value" not in "".join(stand.calls("skopeo")), "the token is never an argument"
+    assert "tok-value" not in "".join(stand.calls("skopeo")), (
+        "the token is never an argument"
+    )
     assert (tmp_path / "stdin").read_text().strip() == "tok-value"
     assert (tmp_path / "copy.args").read_text().strip() == "src@x tgt:1"
