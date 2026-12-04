@@ -15,7 +15,12 @@ exclude {
 }
 
 # Identifiers and addresses that are not public (ADR-0008).
-inputs = yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml"))
+# The merge settings of the repositories are one file, repositories.json
+# (ADR-0019), read here and set by the founder's apply.
+inputs = merge(
+  yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml")),
+  { merge_settings = jsondecode(file("${get_terragrunt_dir()}/../repositories.json")) },
+)
 
 # What was created by hand, before any code, and is adopted
 # instead of created (ADR-0009): the project, and its first key ring with the
@@ -41,6 +46,18 @@ generate "imports" {
       for_each = toset(local.keys["infrastructure"])
       to       = google_kms_crypto_key.this["infrastructure/$${each.key}"]
       id       = "projects/$${local.project}/locations/europe/keyRings/infrastructure/cryptoKeys/$${each.key}"
+    }
+
+    import {
+      for_each = var.merge_settings
+      to       = github_repository.merge_settings[each.key]
+      id       = each.key
+    }
+
+    import {
+      for_each = var.pipeline_token_ids
+      to       = cloudflare_account_token.pipeline[each.key]
+      id       = "$${var.cloudflare_account_id}/$${each.value}"
     }
   IMPORTS
 }

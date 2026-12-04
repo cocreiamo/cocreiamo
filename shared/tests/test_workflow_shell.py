@@ -223,7 +223,7 @@ def history(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     git(repo, "init", "-q", "-b", "main")
-    for folder in ("handovers", "token-permissions", "apply"):
+    for folder in ("handovers", "apply"):
         (repo / "secrets" / folder).mkdir(parents=True)
         (repo / "secrets" / folder / "a.yaml").write_text("a\n")
     (repo / "other.txt").write_text("a\n")
@@ -236,7 +236,6 @@ def history(tmp_path):
     "path, changed",
     [
         ("secrets/handovers/a.yaml", True),
-        ("secrets/token-permissions/a.yaml", True),
         ("secrets/apply/a.yaml", True),
         ("other.txt", False),
         ("secrets/other.yaml", False),

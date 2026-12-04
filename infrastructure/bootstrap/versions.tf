@@ -14,6 +14,10 @@ terraform {
       source  = "integrations/github"
       version = "6.13.0"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "5.29.0"
+    }
   }
 }
 
@@ -39,3 +43,8 @@ provider "google" {
 provider "github" {
   owner = local.github_organization
 }
+
+# The founder's own token of the edge platform, taken from the environment
+# (CLOUDFLARE_API_TOKEN) for the length of a command: the one that changes
+# tokens, and nothing else is done with it here.
+provider "cloudflare" {}
