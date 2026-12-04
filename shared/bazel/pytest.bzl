@@ -26,6 +26,8 @@ def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, directory = 
             main = "//shared/bazel:pytest_main.py",
             args = ["$(rootpath %s/%s)" % (directory, test)],
             tags = tags,
+            # A test outside the sandbox finds the tools of the machine (mise's PATH) and its configuration.
+            env_inherit = ["PATH", "HOME"] if "no-sandbox" in tags else [],
             data = [":component"] + data,
             deps = [requirement("pytest"), requirement("pyyaml")],
             imports = [directory],
