@@ -24,8 +24,8 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything. The 
 | Kind of fact                                            | Home                                                 |
 | ------------------------------------------------------- | ---------------------------------------------------- |
 | Decisions and rejected alternatives                     | `docs/adr/`                                          |
-| What the founder decided, in their words                | `architecture/decisions/`                                    |
-| What was learned while working, until it becomes a rule | `architecture/learnings/`                                    |
+| What the founder decided, in their words                | `architecture/decisions/`                            |
+| What was learned while working, until it becomes a rule | `architecture/learnings/`                            |
 | Criteria and methods                                    | `skills/`                                            |
 | Procedures                                              | `docs/runbooks/`                                     |
 | Requirements and their verifications                    | `requirements/`, one file per requirement            |

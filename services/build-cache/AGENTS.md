@@ -30,8 +30,8 @@ Read `docs/adr/` (index in `docs/adr/README.md`) before proposing anything, and 
 | Decisions and rejected alternatives                  | `docs/adr/`                                      |
 | The decision on the whole design                     | `cocreiamo/infrastructure`, ADR 0015             |
 | Requirements and their verifications                 | `model/`, one file for each requirement          |
-| Tests                                                | `tests/`, each named like its verification        |
-| Tests not yet written                                | `tests/pending.toml`, generated                   |
+| Tests                                                | `tests/`, each named like its verification       |
+| Tests not yet written                                | `tests/pending.toml`, generated                  |
 | Who may write: repositories and their workflow files | `writers.json`                                   |
 | What a job sends and receives                        | `README.md`                                      |
 | The settings of the Worker and their names           | `wrangler.jsonc`                                 |
