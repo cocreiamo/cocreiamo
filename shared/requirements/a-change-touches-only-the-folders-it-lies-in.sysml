@@ -16,4 +16,9 @@ package AChangeTouchesOnlyTheFoldersItLiesIn {
         subject tools : Toolchain;
         objective { verify aChangeTouchesOnlyTheFoldersItLiesIn; }
     }
+
+    verification def test_components_lists_the_touched_folders {
+        subject tools : Toolchain;
+        objective { verify aChangeTouchesOnlyTheFoldersItLiesIn; }
+    }
 }

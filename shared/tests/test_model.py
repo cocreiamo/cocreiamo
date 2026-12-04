@@ -310,7 +310,7 @@ CHECKS = {
     "mise run naming:check": ["R28", "R29", "R30"],
     "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
     "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
-    "mise run adr:check": ["decisionsWellFormed"],
+    "mise run adr:check": ["R22"],
     "mise run lint": ["R13"],
     "mise run lots:check": [
         "lotTemplatesCarryRequiredFields",
