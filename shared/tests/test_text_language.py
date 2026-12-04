@@ -88,7 +88,8 @@ def text_faults(files, excluded, quotations):
     ]
 
 
-def tracked_text():
+def tracked_text(excluded):
+    """The tracked text files that no declared exclusion covers, each read once."""
     names = (
         subprocess.run(
             ["git", "ls-files", "-z"], cwd=REPOSITORY, capture_output=True, check=True
@@ -97,6 +98,8 @@ def tracked_text():
         .split("\0")
     )
     for name in filter(None, names):
+        if name == SELF or exempt(name, excluded):
+            continue
         path = REPOSITORY / name
         if path.is_file() and not path.is_symlink():
             try:
@@ -107,7 +110,7 @@ def tracked_text():
 
 def test_no_tracked_text_reads_as_italian_outside_quotations():
     excluded, quotations = declared()
-    assert text_faults(tracked_text(), excluded, quotations) == []
+    assert text_faults(tracked_text(excluded), excluded, quotations) == []
 
 
 def test_no_tracked_text_reads_as_italian_outside_quotations_detects_violation():
