@@ -52,9 +52,6 @@ jobs:
           # The tools are the standard library of the Python of the runner: no tool to install.
           python3 -I -B "$TOOL_PATH/mise-tasks/due/due_scan.py"
           python3 -I -B "$TOOL_PATH/mise-tasks/work/work_tool.py" next
-          if [ -f work/INDEX.md ]; then
-            python3 -I -B "$TOOL_PATH/mise-tasks/work/work_tool.py" index
-          fi
       - name: Commit through the API and open or update the pull request
         env:
           BRANCH: ${{ steps.open.outputs.branch }}
@@ -68,7 +65,7 @@ jobs:
             echo "Nothing new is due: no commit, no pull request."
             exit 0
           fi
-          added="$(git diff --name-only --diff-filter=A "origin/${DEFAULT_BRANCH}" -- work | grep -v '/INDEX\.md$' || true)"
+          added="$(git diff --name-only --diff-filter=A "origin/${DEFAULT_BRANCH}" -- work || true)"
           if [ -z "$BRANCH" ]; then
             BRANCH="due/scan-$(date -u +%Y%m%d)"
             gh api "repos/${GITHUB_REPOSITORY}/git/refs" -f "ref=refs/heads/${BRANCH}" \

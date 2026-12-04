@@ -438,4 +438,4 @@ def test_every_adr_of_a_folder_is_well_formed_passes_when_well_formed(stand, tmp
 
 
 def test_every_adr_of_a_folder_is_well_formed_runs_in_the_root_check():
-    assert "mise run adr:check" in commands_of("root:check")
+    assert "adr:check" in TASKS["root:check"]["depends"]

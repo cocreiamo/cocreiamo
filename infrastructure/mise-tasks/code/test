@@ -15,8 +15,10 @@ test_unit() {
     local unit="$1" log status=0
     export TF_DATA_DIR="$root/.cache/tofu/${unit#./}"
     log="$(mktemp)"
+    # The units start together; the plugin cache is written by one init at a time.
     {
-        tofu -chdir="$unit" init -backend=false -input=false -lockfile=readonly >/dev/null &&
+        flock "$root/.cache/plugins.lock" \
+            tofu -chdir="$unit" init -backend=false -input=false -lockfile=readonly >/dev/null &&
             tofu -chdir="$unit" test
     } >"$log" 2>&1 || status=$?
     cat "$log"
@@ -25,6 +27,7 @@ test_unit() {
 }
 export -f test_unit
 export root
+mkdir -p "$root/.cache/plugins"
 
 # shellcheck disable=SC2016 # the child shell expands $1, not this one
 find . -path ./.cache -prune -o -name '*.tftest.hcl' -printf '%h\n' | sed 's|/tests$||' | sort -u |

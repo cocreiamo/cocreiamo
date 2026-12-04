@@ -25,6 +25,8 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
 # Terragrunt copies each unit here before running it, so nothing is written next to the code.
 TG_DOWNLOAD_DIR = "{{config_root}}/.cache/terragrunt"
+# OpenTofu keeps each provider it downloads here, so a unit that needs one already fetched does not download it again; the checksums of the lock file still guard it.
+TF_PLUGIN_CACHE_DIR = "{{config_root}}/.cache/plugins"
 # The rulesets of tflint (.tflint.hcl) are installed here, never beside the code.
 TFLINT_PLUGIN_DIR = "{{config_root}}/.cache/tflint-plugins"
 

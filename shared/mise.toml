@@ -153,11 +153,11 @@ description = "Claim an open work record by creating and pushing its branch work
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- claim'
 
 [tasks."work:index"]
-description = "Write work/INDEX.md from the work records, grouped by state and type"
+description = "Write work/INDEX.md from the work records, grouped by state and type (generated where it is read, never committed)"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index'
 
 [tasks."work:index:check"]
-description = "Fail when work/INDEX.md differs from what work:index writes"
+description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check'
 
 [tasks."work:next"]
