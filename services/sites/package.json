@@ -6,7 +6,7 @@
     "site": "bin/site.mjs"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run && node --test tests/cli/site.node-test.mjs",
     "types": "wrangler types .cache/worker-configuration.d.ts && tsc",
     "deploy": "wrangler deploy"
   },

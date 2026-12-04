@@ -26,9 +26,14 @@ run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked py
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
 run = "$SHARED/mise-tasks/metrics/series-check"
 
+[tasks.test]
+description = "Run the tests of the model sources and of the compliance matrix"
+run = "uv run --locked --project $SHARED pytest -q --rootdir . tests"
+
 [tasks.check]
 description = "Run every check"
 depends = [
+  "test",
   "model:check",
   "records:check",
   "requirements:trace",
