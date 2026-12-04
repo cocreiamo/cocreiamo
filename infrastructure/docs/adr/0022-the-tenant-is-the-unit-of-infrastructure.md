@@ -1,6 +1,6 @@
 ---
 number: 22
-title: The tenant is the unit of infrastructure: one cell is one state, built from one template
+title: "The tenant is the unit of infrastructure, one cell is one state, built from one template"
 status: proposed
 date: 2026-12-04
 decision-makers:
