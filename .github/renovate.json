@@ -9,12 +9,8 @@
     "packageRules": [
         {
             "description": "The version each unit requires is the one of OpenTofu pinned in mise.toml, which is proposed there; the tool reads it as a version of another product.",
-            "matchManagers": [
-                "terraform"
-            ],
-            "matchDepTypes": [
-                "required_version"
-            ],
+            "matchManagers": ["terraform"],
+            "matchDepTypes": ["required_version"],
             "enabled": false
         }
     ],
