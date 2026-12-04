@@ -26,7 +26,7 @@ A pass after the first on the same pull request (`skills/judging-a-lot/SKILL.md`
 
 ## Questions of the wave pass
 
-Asked of the pull request that carries the integrated wave to the default branch.
+Asked of the pull request of the last lot of the wave to the default branch.
 
 - Did two lots decide the same thing differently: two mechanisms for one thing, two styles, two names?
 - Does the whole contradict the design note of the wave?

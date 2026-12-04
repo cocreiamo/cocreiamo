@@ -22,7 +22,7 @@ Technology skills are shared, named `using-<tool>` and loaded by the paths they 
 - Every change reaches `main` through a pull request.
 - Every version is exact and every action is pinned by its full commit SHA, with the version in a comment. Tools come from `mise.toml`.
 - `mise run check` and `mise run format` are the entry points, locally and in CI.
-- Never write a person's name or e-mail address; the one exception is the legal name of the copyright holder in licence texts.
+- Never write a person's name or e-mail address; two exceptions: the legal name of the copyright holder in licence texts, and the legal name of the controller in the legal pages of the site, which the law requires.
 - Never change a repository or organization setting without the founder's explicit approval.
 - A reusable workflow or a preset is used by other repositories: a change to it changes them. Callers pin a commit.
 - Every name belongs to a class declared in `standards/naming.toml`, with one formula (`skills/naming/SKILL.md`); `mise run naming:check` checks this repository's, and a product calls it through its `shared/` pointer.

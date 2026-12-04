@@ -5,6 +5,7 @@ load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
 pytest_suite(
     hermetic = [
+        "test_branches.py",
         "test_citations.py",
         "test_components_show.py",
         "test_dispatcher.py",
@@ -75,6 +76,11 @@ python_tool(
     name = "due_scan",
     main = "mise-tasks/due/due_scan.py",
     data = ["mise-tasks/work/work_tool.py"],
+)
+
+python_tool(
+    name = "branches_check",
+    main = "mise-tasks/branches/branches_check.py",
 )
 
 python_tool(

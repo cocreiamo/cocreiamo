@@ -28,7 +28,6 @@
 - [Add a second contact for spending and suspension notices](2026-11-28-add-a-second-contact-for-spending-and-suspension-notices.md): owner platform
 - [Activate the approval of applies by the pipeline: what the founder applies, sets and accepts](2026-12-03-activate-the-approval-of-applies-by-the-pipeline.md): owner platform
 - [ISO 12207 gap: capability map and models of the target platform](2026-12-03-capability-map-and-target-models.md): owner founder, priority normal
-- [Check that a closed postmortem names its protection](2026-12-03-check-that-a-closed-postmortem-names-its-protection.md): owner platform, priority normal
 - [Check that a product repository holds no platform setting](2026-12-03-check-that-a-product-holds-no-platform-setting.md): owner platform, priority normal
 - [Check that public text names no real subtenant](2026-12-03-check-that-public-text-names-no-real-subtenant.md): owner platform, priority normal
 - [Check that SECURITY.md states private reporting](2026-12-03-check-that-security-md-states-private-reporting.md): owner platform, priority normal
@@ -58,6 +57,7 @@
 - [Property tests and a dynamic scan for the Workers and the sites](2026-12-04-property-tests-and-a-dynamic-scan-for-the-workers-and-sites.md): owner platform, priority normal
 - [Refresh third-party snapshots with Copybara](2026-12-04-refresh-third-party-snapshots-with-copybara.md): owner platform, priority normal
 - [Releases carry provenance, an SBOM and a signature](2026-12-04-releases-carry-provenance-an-sbom-and-a-signature.md): owner platform, priority normal
+- [Restrict who creates release tags and green refs](2026-12-04-restrict-who-creates-release-tags-and-green-refs.md): owner platform, priority normal
 - [Review the factory dispatcher](2026-12-04-review-the-factory-dispatcher.md): owner platform, priority normal
 - [Scan the cloud and environment configuration](2026-12-04-scan-the-cloud-and-environment-configuration.md): owner platform, priority normal
 - [Sign the contributor licence agreement with a workflow](2026-12-04-sign-the-contributor-licence-agreement-with-a-workflow.md): owner platform, priority normal
@@ -67,13 +67,11 @@
 - [ISO 12207 gap: analysis records, validation criteria and activation records](2026-12-03-analysis-assumptions-validation-criteria-and-activation.md): owner founder, priority low
 - [anima applies the decisions on the contradictions after the freeze](2026-12-03-anima-applies-the-decisions-on-the-contradictions-after-the-freeze.md): owner platform, priority low
 - [Compliance profile of ISO/IEC/IEEE 12207:2026](2026-12-03-compliance-profile-12207-2026.md): owner founder, priority low
-- [dotgithub applies the decisions on the contradictions](2026-12-03-dotgithub-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
 - [infrastructure applies the decisions on the contradictions](2026-12-03-infrastructure-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
 - [One trace library: @Applicability and @Example move to .github](2026-12-03-one-trace-library-applicability-moves-to-github.md): owner platform, priority low
 - [ISO 12207 gap: operation support, maintenance data and disposal records](2026-12-03-operation-maintenance-and-disposal-records.md): owner founder, priority low
 - [The memory of the parent session holds only preferences and pointers](2026-12-03-the-parent-sessions-memory-moves-to-git.md): owner founder, priority low
 - [The private repository rogita has no GitHub merge queue on the Team plan](2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team.md): owner platform, priority low
-- [Decide on a second reviewer whose approval counts](2026-12-04-decide-on-a-second-reviewer-whose-approval-counts.md): owner platform, priority low
 - [Inventories and a decommissioning process](2026-12-04-inventories-and-a-decommissioning-process.md): owner platform, priority low
 - [Register the OpenSSF Best Practices badge](2026-12-04-register-the-openssf-best-practices-badge.md): owner platform, priority low
 - [Security metrics and central audit logs](2026-12-04-security-metrics-and-central-audit-logs.md): owner platform, priority low
@@ -88,14 +86,10 @@
 - [GAP-007: GitHub shows how a repository merges only to a caller that can write it](2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md): owner platform
 - [GAP-008: A read-only Healthchecks key cannot read a check back](2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md): owner platform
 - [GAP-009: GitHub shows who bypasses a ruleset only to a caller that can write it](2026-11-29-gap-009-github-hides-ruleset-bypass-from-a-reader.md): owner platform
-- [naming.toml: the branch-wave formula cannot exist beside its integration branch, and integration branches have no class](2026-11-29-naming-toml-the-branch-wave-formula-cannot-exist-beside-its.md): owner platform
-- [One-way doors: judge the method on the parsed words of the command, not on the raw line](2026-11-29-one-way-doors-judge-the-method-on-the-parsed-words-of-the.md): owner platform
-- [Spelling: scope the guillemet exemption to decisions, as rule 12 says](2026-11-29-spelling-scope-the-guillemet-exemption-to-decisions-as-rule.md): owner platform
 - [GAP-010: No API edits the settings of an existing GitHub App](2026-12-03-gap-010-github-app-settings-have-no-api.md): owner platform
 
 ### Change request
 
-- [Three facts about packages from the platform's publication gate, to enter the standards](2026-11-29-three-facts-about-packages-from-the-platforms-publication.md): owner platform
 - [Apps, secrets and a ruleset for the product's agents on the hosting platform](2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md): owner platform
 - [Require the verdict of the judge on the product's main branch, and allow auto-merge](2026-11-30-require-the-verdict-of-the-judge-on-the-products-main.md): owner platform
 - [Serve the product's plan as a static site](2026-11-30-serve-the-products-plan-as-a-static-site.md): owner platform
@@ -106,15 +100,10 @@
 ### Decision request
 
 - [Decision request: design continuity with the founder together](2026-12-03-design-continuity-with-the-founder-together.md): owner founder, priority high
-- [Decision request: the doubtful cases of the night backlog triage](2026-12-04-decision-request-the-doubtful-cases-of-the-night-backlog-triage.md): owner founder, priority high
 
 ### Incident
 
 - [Merge settings: the platform must agree with repositories.json (auto-merge on, merged branch deleted)](2026-12-03-merge-settings-follow-repositories-json.md): owner platform
-
-### Discussion
-
-- [Judges' notes that did not reopen a lot](2026-11-29-judges-notes-that-did-not-reopen-a-lot.md): owner platform
 
 ## Future
 
@@ -161,6 +150,7 @@
 - [naming.toml: drop the pending cloud-resource entry](2026-11-29-naming-toml-drop-the-pending-cloud-resource-entry.md): owner platform
 - [A standard and a reusable workflow for the repository of a site](2026-11-30-a-standard-and-a-reusable-workflow-for-the-repository-of-a.md): owner platform
 - [Add concurrency to the commit-moment workflows](2026-12-03-add-concurrency-to-the-commit-moment-workflows.md): owner platform, priority normal
+- [Check that a closed postmortem names its protection](2026-12-03-check-that-a-closed-postmortem-names-its-protection.md): owner platform, priority normal
 - [Check that every runs-on is a standard hosted runner](2026-12-03-check-that-every-runs-on-is-a-standard-hosted-runner.md): owner platform, priority normal
 - [Check that public text names no person](2026-12-03-check-that-public-text-names-no-person.md): owner platform, priority normal
 - [Check that repository text is English](2026-12-03-check-that-repository-text-is-english.md): owner platform, priority normal
@@ -173,16 +163,21 @@
 - [Scan the history for secrets in the check task](2026-12-03-scan-the-history-for-secrets-in-the-check-task.md): owner platform, priority normal
 - [Ticket fields, state machine and transition rights in the \`work/\` format; \`Work:\` trailer](2026-12-03-ticket-fields-state-machine-and-transition-rights.md): owner platform, priority normal
 - [Create the private monorepo parallel to the public one](2026-12-03-create-the-private-monorepo.md): owner founder, priority low
+- [dotgithub applies the decisions on the contradictions](2026-12-03-dotgithub-applies-the-decisions-on-the-contradictions.md): owner platform, priority low
 - [Gate 3: what GitHub offers so that a one-way door needs the founder's second factor](2026-12-03-gate-3-second-factor-research.md): owner founder, priority low
 - [GLOSSARY.md of .github takes the terms of decision 38 and AI assistant](2026-12-03-glossary-takes-the-terms-of-decision-38-and-ai-assistant.md): owner platform, priority low
 - [ISO 12207 gap: taxonomy, retention and skills list](2026-12-03-knowledge-and-information-records.md): owner founder, priority low
 - [Distillation plan: where each captured learning goes](2026-12-03-learning-distillation-plan.md): owner platform, priority low
 - [ISO 12207 gap: allocation of resources and planning criteria](2026-12-03-portfolio-allocation-and-planning-records.md): owner founder, priority low
 - [Comparison of what exists against the five gates of the shape at scale](2026-12-03-shape-at-scale-comparison.md): owner founder, priority low
+- [Decide on a second reviewer whose approval counts](2026-12-04-decide-on-a-second-reviewer-whose-approval-counts.md): owner platform, priority low
 
 ### Problem report
 
 - [The identity that plans cannot read how a repository merges pull requests](2026-11-28-the-identity-that-plans-cannot-read-how-a-repository-merges.md): owner platform
+- [naming.toml: the branch-wave formula cannot exist beside its integration branch, and integration branches have no class](2026-11-29-naming-toml-the-branch-wave-formula-cannot-exist-beside-its.md): owner platform
+- [One-way doors: judge the method on the parsed words of the command, not on the raw line](2026-11-29-one-way-doors-judge-the-method-on-the-parsed-words-of-the.md): owner platform
+- [Spelling: scope the guillemet exemption to decisions, as rule 12 says](2026-11-29-spelling-scope-the-guillemet-exemption-to-decisions-as-rule.md): owner platform
 
 ### Change request
 
@@ -190,6 +185,7 @@
 - [Source control: five settings asked by the anima repository](2026-11-28-source-control-five-settings-asked-by-the-anima-repository.md): owner platform
 - [naming.toml: add the role 'staging' to image namespaces](2026-11-29-naming-toml-add-the-role-staging-to-image-namespaces.md): owner platform
 - [Publication to the product's container packages only from its default branch](2026-11-29-publication-to-the-products-container-packages-only-from.md): owner platform
+- [Three facts about packages from the platform's publication gate, to enter the standards](2026-11-29-three-facts-about-packages-from-the-platforms-publication.md): owner platform
 - [A build cache and a mirror of pinned downloads for the product](2026-11-30-a-build-cache-and-a-mirror-of-pinned-downloads-for-the.md): owner platform
 - [Confine the Apps of the product's AI agents to the branches agent/\*\*](2026-12-01-confine-the-apps-of-the-products-ai-agents-to-the-branches.md): owner platform
 - [Automatic approval of applies, 1 of 3: a check that reads the plan, counts destroys and recognises doors](2026-12-03-approve-applies-by-the-pipeline-1-a-check-that-reads-the-plan.md): owner platform
@@ -201,6 +197,7 @@
 ### Decision request
 
 - [Decision request: ten records in conflict with the decision that the founder leads as senior architect](2026-12-03-decision-request-ten-records-under-review.md): owner founder, priority high
+- [Decision request: the doubtful cases of the night backlog triage](2026-12-04-decision-request-the-doubtful-cases-of-the-night-backlog-triage.md): owner founder, priority high
 - [Choose and test the Terragrunt options that select the affected units](2026-11-27-choose-and-test-the-terragrunt-options-that-select-the.md): owner platform
 - [Choose the published modules and versions for the bootstrap](2026-11-27-choose-the-published-modules-and-versions-for-the-bootstrap.md): owner platform
 - [Decide the expiry of the Cloudflare token](2026-11-27-decide-the-expiry-of-the-cloudflare-token.md): owner platform
@@ -211,6 +208,10 @@
 
 - [Drift: the resources differ from the code](2026-11-28-drift-the-resources-differ-from-the-code.md): owner platform
 - [Drift: the resources differ from the code](2026-11-30-drift-the-resources-differ-from-the-code.md): owner platform
+
+### Discussion
+
+- [Judges' notes that did not reopen a lot](2026-11-29-judges-notes-that-did-not-reopen-a-lot.md): owner platform
 
 ## Dropped
 
