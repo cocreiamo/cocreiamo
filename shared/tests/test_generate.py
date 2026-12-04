@@ -7,6 +7,7 @@ companion (`_detects_violation`) feeds it a deliberately wrong input.
 """
 
 import subprocess
+import sys
 
 import generate_tool as gt
 from sysml_model import ROOT
@@ -149,7 +150,14 @@ def test_generated_files_equal_the_generators_output_detects_violation(tmp_path)
     (tmp_path / "CLAUDE.md").write_text("nothing\n")
     assert gt.check(tmp_path, ROOT)
     result = subprocess.run(
-        [str(ROOT / "mise-tasks" / "generate" / "check"), "--root", str(tmp_path)],
+        [
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/generate/generate_tool.py"),
+            "check",
+            "--root",
+            str(tmp_path),
+        ],
         check=False,
         capture_output=True,
         text=True,

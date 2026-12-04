@@ -1,1 +1,20 @@
-exports_files(["pytest_main.py"])
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+
+exports_files([
+    "pytest_main.py",
+    "sysml_check.py",
+])
+
+py_library(
+    name = "sysml_pilot",
+    srcs = ["sysml_pilot.py"],
+    imports = ["."],
+    visibility = ["//visibility:public"],
+)
+
+py_binary(
+    name = "sysml_export",
+    srcs = ["sysml_export.py"],
+    visibility = ["//visibility:public"],
+    deps = [":sysml_pilot"],
+)

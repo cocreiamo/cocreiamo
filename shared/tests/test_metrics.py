@@ -7,6 +7,7 @@ temporary directory.
 
 import json
 import subprocess
+import sys
 
 import metrics_report as mr
 import pytest
@@ -236,7 +237,9 @@ def repository(tmp_path):
 def run_task(root, *arguments):
     return subprocess.run(
         [
-            str(ROOT / "mise-tasks" / "metrics" / "report"),
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/metrics/metrics_report.py"),
             "--root",
             str(root),
             *arguments,
@@ -356,7 +359,11 @@ def test_metrics_series_holds_one_line_per_week_per_measure(repository):
 def run_task_series(root, *arguments):
     return subprocess.run(
         [
-            str(ROOT / "mise-tasks" / "metrics" / "series"),
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/metrics/metrics_report.py"),
+            "--series",
+            "metrics/series.csv",
             "--root",
             str(root),
             *arguments,
@@ -388,7 +395,11 @@ def test_metrics_series_is_append_only(repository):
     assert mr.series_faults(repository, "metrics/absent.csv") == [], "no file, no fault"
     checked = subprocess.run(
         [
-            str(ROOT / "mise-tasks" / "metrics" / "series-check"),
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/metrics/metrics_report.py"),
+            "--check-series",
+            "metrics/series.csv",
             "--root",
             str(repository),
         ],
@@ -399,7 +410,13 @@ def test_metrics_series_is_append_only(repository):
     assert checked.returncode == 0, checked.stderr
     assert (
         subprocess.run(
-            [str(ROOT / "mise-tasks" / "metrics" / "series-check")],
+            [
+                sys.executable,
+                "-I",
+                str(ROOT / "mise-tasks/metrics/metrics_report.py"),
+                "--check-series",
+                "metrics/series.csv",
+            ],
             cwd=ROOT,
             check=False,
         ).returncode
@@ -422,7 +439,11 @@ def test_metrics_series_is_append_only_detects_violation(repository):
     )
     checked = subprocess.run(
         [
-            str(ROOT / "mise-tasks" / "metrics" / "series-check"),
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/metrics/metrics_report.py"),
+            "--check-series",
+            "metrics/series.csv",
             "--root",
             str(repository),
         ],

@@ -6,6 +6,7 @@ bazel_dep(name = "platforms", version = "1.1.0")
 bazel_dep(name = "bazel_skylib", version = "1.9.2")
 bazel_dep(name = "rules_shell", version = "0.10.0")
 bazel_dep(name = "rules_python", version = "2.5.2")
+bazel_dep(name = "rules_java", version = "9.1.0")
 bazel_dep(name = "rules_nodejs", version = "6.7.7")
 
 python = use_extension("@rules_python//python/extensions:python.bzl", "python")
@@ -33,4 +34,18 @@ node.toolchain(
         "26.13.1-linux_amd64": ("node-v26.13.1-linux-x64.tar.gz", "node-v26.13.1-linux-x64", "518674de2b621728a5e4486f5fb3b7d2900bb3cc4aa97969edaa463db99f9778"),
     },
     node_version = "26.13.1",
+)
+
+# The SysML v2 Pilot Implementation. The release, version and checksum are those of SYSML_PILOT_* in
+# mise.toml. The library has directories with spaces in their names, which a label cannot name, so
+# it is kept as one archive that the rules of shared/bazel/sysml.bzl unpack.
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "sysml_pilot",
+    build_file = "//shared/bazel:sysml_pilot.BUILD.bazel",
+    patch_cmds = ["tar -cf library.tar sysml.library && rm -rf sysml.library"],
+    sha256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415",
+    strip_prefix = "sysml",
+    url = "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/releases/download/2026-09.1/jupyter-sysml-kernel-0.63.1.zip",
 )

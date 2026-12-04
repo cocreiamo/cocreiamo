@@ -36,21 +36,30 @@ run = [
   "trivy config --quiet --exit-code 1 --skip-dirs .cache .",
 ]
 
+[tasks."model:check"]
+description = "Validate the SysML v2 requirements model"
+run = "bazelisk test //infrastructure:model_check"
+
+[tasks."model:export"]
+description = "Export the model to JSON (Bazel caches it by the content of the files) and print the path of the JSON file"
+run = [
+  "bazelisk build --noshow_progress --ui_event_filters=-info //infrastructure:model_export",
+  'echo "$(bazelisk info bazel-bin)/infrastructure/model_export.json"',
+]
+
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
 run = "$SHARED/mise-tasks/requirements/trace"
 
 [tasks.test]
 description = "Run the automated verifications"
-# The tests export the model, and generate:check does too: one after the other,
-# and both after model:check has downloaded the pilot implementation.
 depends = ["generate:check"]
 run = "uv run --locked pytest"
 
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [
-  "shellcheck -x mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/classify mise-tasks/pipeline/gate mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set",
+  "shellcheck -x mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/classify mise-tasks/pipeline/gate mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set",
 ]
 
 [tasks.format]
@@ -69,3 +78,11 @@ depends = [
   "requirements:trace",
   "test",
 ]
+
+[tasks."pipeline:classify"]
+description = "Classify the saved plans: no destroy, replace, import or one-way door lets the pipeline approve the apply (ADR-0021)"
+run = 'bazelisk run --run_under="cd $PWD &&" //infrastructure:classify_tool -- classify'
+
+[tasks."pipeline:gate"]
+description = "Decide whether the pipeline approves this apply itself: switch on, plan clear, reviewer's verdict positive (ADR-0021)"
+run = 'bazelisk run --run_under="cd $PWD &&" //infrastructure:classify_tool -- gate'

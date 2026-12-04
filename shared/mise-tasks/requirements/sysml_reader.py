@@ -11,32 +11,33 @@ import os
 import subprocess
 from pathlib import Path
 
-EXPORT = Path(__file__).resolve().parents[1] / "model" / "export"
+
+def monorepo_root(folder):
+    """The directory with MODULE.bazel that holds `folder`."""
+    for candidate in (folder, *folder.parents):
+        if (candidate / "MODULE.bazel").is_file():
+            return candidate
+    raise FileNotFoundError(f"no MODULE.bazel above {folder}")
 
 
-def export_model(source="requirements", root=None):
-    """Elements of a SysML file or of a directory of them (default: the model, read as
-    one), by id. `root` is the repository whose cache holds the export."""
-    root = Path(root or os.environ.get("MISE_PROJECT_ROOT") or Path.cwd())
-    env = {**os.environ, "MISE_PROJECT_ROOT": str(root)}
-    path = (
-        subprocess.run(
-            [
-                str(EXPORT),
-                str(Path(source) if Path(source).is_absolute() else root / source),
-            ],
-            cwd=root,
-            check=True,
-            capture_output=True,
-            text=True,
-            env=env,
-        )
-        .stdout.strip()
-        .splitlines()[-1]
+def export_model(source=None, root=None):
+    """Elements of the model of a folder, by id: the JSON that Bazel builds as the target
+    `model_export` of the folder's BUILD.bazel, which caches it by the content of the model's
+    files. `root` is the folder (default: the working directory). `source` names the folder's
+    model directory for the callers that pass one; the target says which files make the model."""
+    root = Path(root or os.environ.get("MISE_PROJECT_ROOT") or Path.cwd()).resolve()
+    repository = monorepo_root(root)
+    package = root.relative_to(repository).as_posix()
+    target = f"//{'' if package == '.' else package}:model_export"
+    subprocess.run(
+        ["bazelisk", "build", "--noshow_progress", "--ui_event_filters=-info", target],
+        cwd=repository,
+        check=True,
+        stdout=subprocess.DEVNULL,
     )
-    # The path is in the export cache, keyed by the hash of the model: never
-    # remove it.
-    exported = json.loads(Path(path).read_text())
+    name = "model_export.json"
+    path = repository / "bazel-bin" / ("" if package == "." else package) / name
+    exported = json.loads(path.read_text())
     elements = (e.get("payload", e) for e in exported)
     return {e["@id"]: e for e in elements}
 

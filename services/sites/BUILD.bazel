@@ -1,3 +1,17 @@
 load("//shared/bazel:component.bzl", "component")
+load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
 component(deps = ["//shared"])
+
+model_check(
+    first = [
+        "//shared:requirements/traceability.sysml",
+        "model/sites.sysml",
+    ],
+    srcs = glob(["model/**/*.sysml"]),
+)
+
+model_export(
+    name = "model_export",
+    srcs = ["//shared:requirements/traceability.sysml"] + glob(["model/**/*.sysml"]),
+)

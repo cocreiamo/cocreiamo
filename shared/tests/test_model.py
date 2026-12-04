@@ -231,17 +231,7 @@ def test_R5_fitness_markers_complete_detects_violation():
 # ---- R6: every command of the check task is the check of a requirement ----------
 
 SCRIPTS = (
-    "mise-tasks/model/check mise-tasks/model/export mise-tasks/model/fetch"
-    " mise-tasks/naming/check mise-tasks/comments/check mise-tasks/lots/check"
-    " mise-tasks/lots/status mise-tasks/lots/cost mise-tasks/lots/close"
-    " mise-tasks/review/post-findings mise-tasks/review/set-verdict"
-    " mise-tasks/setup/install mise-tasks/setup/check"
-    " mise-tasks/generate/_default mise-tasks/generate/check"
-    " mise-tasks/work/check mise-tasks/work/index/_default mise-tasks/work/index/check"
-    " mise-tasks/work/claim mise-tasks/work/trailers mise-tasks/work/next"
-    " mise-tasks/ci/changed mise-tasks/due/scan mise-tasks/requirements/trace"
-    " mise-tasks/requirements/language mise-tasks/requirements/view"
-    " mise-tasks/secrets/check mise-tasks/flaky/check mise-tasks/metrics/report mise-tasks/metrics/series mise-tasks/metrics/series-check mise-tasks/workflows/check"
+    "mise-tasks/secrets/check mise-tasks/workflows/check"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
     " hooks/refuse-github-polling hooks/lib/commands.sh"
     " hooks/adapters/claude/pre-bash"
