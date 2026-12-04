@@ -10,8 +10,8 @@
 # another. The commits are made through the platform's contents interface with
 # the token of the App that proposes updates, so that the platform signs them.
 #
-# Needs GH_TOKEN (that token), GITHUB_REPOSITORY, and `mise run work:index`
-# (the index of the records is part of the change). It runs in the folder
+# Needs GH_TOKEN (that token) and GITHUB_REPOSITORY. The index of the records is
+# generated and never committed. It runs in the folder
 # `infrastructure/` of the monorepo: the files are written there, and the
 # platform is told their paths from the root of the repository.
 set -euo pipefail
@@ -69,7 +69,6 @@ TEXT
     cat "$summary"
     printf '\n## Log\n\n%s\n' "$log"
 } >"$record"
-mise run work:index
 
 if [ -z "$number" ]; then
     base="$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)"
@@ -86,7 +85,6 @@ put() {
     gh api "${args[@]}" --silent
 }
 put "$record"
-put work/INDEX.md
 
 if [ -n "$number" ]; then
     gh pr comment "$number" --repo "$repo" --body "Still different on $now: $run"

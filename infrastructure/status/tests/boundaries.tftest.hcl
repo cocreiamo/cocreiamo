@@ -21,8 +21,7 @@ mock_provider "cloudflare" {
 mock_provider "github" {}
 
 variables {
-  account_id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-  zones      = {}
+  contract_file = "../modules/platform-contract/tests/filled.json"
 }
 
 run "the_credentials_enter_an_environment_that_admits_main_only" {

@@ -67,8 +67,6 @@ pending = [
   # Practices of mature monorepos adopted on 2026-12-04; each test comes with the change that builds it.
   "test_code_scanning_runs_on_every_change_and_weekly",
   "test_whole_history_is_scanned_for_secrets_on_schedule",
-  "test_released_artefacts_carry_provenance_and_bill_of_materials",
-  "test_artefacts_and_dependencies_are_scanned_for_known_vulnerabilities",
   "test_builds_share_a_remote_cache_and_run_only_affected_targets",
   "test_third_party_snapshots_are_refreshed_from_upstream",
   "test_dependency_updates_are_proposed_automatically",

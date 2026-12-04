@@ -8,7 +8,7 @@ import re
 import tomllib
 
 from sysml_model import ROOT
-from workflow_guards import check_directory, faults_of
+from workflow_guards import allowed_patterns, check_directory, faults_of
 
 WORKFLOWS = ROOT.parent / ".github" / "workflows"
 TASK = ROOT / "mise-tasks" / "workflows" / "check"
@@ -198,7 +198,7 @@ def test_agent_jobs_read_kill_switch_detects_violation():
 def task_faults(mise, task, workflow, pins):
     """The check task, the task of the workflows, the reusable workflow and the pins of the tools."""
     faults = []
-    if "mise run workflows:check" not in mise["tasks"]["root:check"]["run"]:
+    if "workflows:check" not in mise["tasks"]["root:check"].get("depends", []):
         faults.append("the root check task does not run workflows:check")
     for command in ("actionlint", "zizmor", "workflow_guards.py"):
         if command not in task:
@@ -228,7 +228,7 @@ def test_workflows_checked_as_one():
 
 def test_workflows_checked_as_one_detects_violation():
     mise = {
-        "tasks": {"root:check": {"run": ["mise run workflows:check"]}},
+        "tasks": {"root:check": {"depends": ["workflows:check"]}},
         "tools": {"actionlint": "1.7.12", "zizmor": "1.33.1"},
     }
     task = "actionlint\nzizmor\nworkflow_guards.py"
@@ -236,7 +236,7 @@ def test_workflows_checked_as_one_detects_violation():
     pins = "[[tools.actionlint]]\n[[tools.zizmor]]\n"
     assert task_faults(mise, task, workflow, pins) == []
     assert task_faults(
-        {**mise, "tasks": {"root:check": {"run": []}}}, task, workflow, pins
+        {**mise, "tasks": {"root:check": {"depends": []}}}, task, workflow, pins
     )
     assert task_faults(mise, "actionlint\nzizmor", workflow, pins)
     assert task_faults(mise, task, "", pins)
@@ -302,3 +302,232 @@ def test_required_checks_run_in_the_merge_queue_and_are_never_skipped_detects_vi
         assert faults_of("mergeQueue", "checks.yml", bad)
     real = (WORKFLOWS / "ci.yml").read_text()
     assert faults_of("mergeQueue", "ci.yml", real.replace("  merge_group:\n", "", 1))
+
+
+# ---- the security workflows --------------------------------------------------------
+
+HARDEN = (
+    "      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0\n"
+    "        with:\n"
+    "          egress-policy: audit\n"
+)
+HARDENED = GOOD.replace("    steps:\n", "    steps:\n" + HARDEN)
+REPOSITORY = ROOT.parent
+
+
+def test_every_job_hardens_its_runner_first():
+    assert check_directory(REPOSITORY, "hardenedRunner") == []
+    assert faults_of("hardenedRunner", "good.yml", HARDENED) == []
+    called = "name: Caller\non:\n  push:\njobs:\n  build:\n    uses: ./.github/workflows/x.yml\n"
+    assert faults_of("hardenedRunner", "good.yml", called) == []
+
+
+def test_every_job_hardens_its_runner_first_detects_violation():
+    assert faults_of("hardenedRunner", "bad.yml", GOOD)
+    second = GOOD.replace(
+        "    steps:\n", "    steps:\n      - run: echo hello\n" + HARDEN
+    )
+    assert faults_of("hardenedRunner", "bad.yml", second)
+    no_policy = HARDENED.replace(
+        "          egress-policy: audit\n", "          disable-sudo: true\n"
+    )
+    assert faults_of("hardenedRunner", "bad.yml", no_policy)
+
+
+LISTED = [
+    "jdx/mise-action@*",
+    "google/osv-scanner-action/osv-scanner-action@*",
+    "step-security/harden-runner@*",
+]
+TF = 'patterns_allowed = [\n  "a/b@*",\n  "c/d/e@*",\n]\nother = ["x/y@*"]\n'
+
+
+def test_every_action_is_on_the_organizations_allowed_list():
+    assert check_directory(REPOSITORY, "allowedActions") == []
+    ours = HARDENED + (
+        "      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0\n"
+        "      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd48 # v2.7.1\n"
+        "      - uses: actions/checkout@3d3c42e5 # v7.0.1\n"
+        "      - uses: ./local\n"
+    )
+    assert faults_of("allowedActions", "good.yml", ours, LISTED) == []
+    assert allowed_patterns(TF) == ["a/b@*", "c/d/e@*"]
+
+
+def test_every_action_is_on_the_organizations_allowed_list_detects_violation():
+    unlisted = HARDENED + "      - uses: someone/else@0123456789abcdef # v1\n"
+    (fault,) = faults_of("allowedActions", "bad.yml", unlisted, LISTED)
+    assert "someone/else" in fault and "patterns_allowed" in fault
+    subpath = (
+        HARDENED + "      - uses: google/osv-scanner-action@0123456789abcdef # v1\n"
+    )
+    assert faults_of("allowedActions", "bad.yml", subpath, LISTED)
+
+
+def missing(text, *needles):
+    """The needles a workflow text lacks."""
+    return [needle for needle in needles if needle not in text]
+
+
+def schedule_faults(text):
+    """What a workflow lacks to run on a pull request and on a schedule."""
+    from workflow_guards import load, triggers
+
+    return [
+        event
+        for event in ("pull_request", "schedule")
+        if event not in triggers(load(text))
+    ]
+
+
+def test_parsers_are_fuzzed_on_change_and_weekly():
+    from fuzz_workflow_reader import one_input
+
+    text = (WORKFLOWS / "fuzzing.yml").read_text()
+    assert schedule_faults(text) == []
+    assert missing(text, "google/clusterfuzzlite/actions/run_fuzzers@") == []
+    # Each workflow of the repository cut at a few places, and with a few odd bytes put in:
+    # nothing but a reported fault may come out of the reader.
+    for path in sorted(WORKFLOWS.glob("*.yml")):
+        seed = path.read_bytes()
+        step = max(1, len(seed) // 25)
+        for at in range(0, len(seed), step):
+            one_input(seed[:at])
+            one_input(seed[:at] + b"\x00[{:- #'\"\t" + seed[at + 1 :])
+    for blob in (
+        b"",
+        b"\xff\xfe",
+        b"- - -",
+        b"a:\n  - b:\n -c",
+        b"{[",
+        b"|\n",
+        b"? x",
+        b"a: |\n",
+    ):
+        one_input(blob)
+
+
+def test_parsers_are_fuzzed_on_change_and_weekly_detects_violation():
+    text = (WORKFLOWS / "fuzzing.yml").read_text()
+    no_schedule = text.replace('  schedule:\n    - cron: "11 3 * * 4"\n', "")
+    assert schedule_faults(no_schedule) == ["schedule"]
+    assert missing(
+        text.replace("run_fuzzers", "run_other"), "clusterfuzzlite/actions/run_fuzzers@"
+    )
+
+
+ZAP = ROOT / "mise-tasks" / "security" / "show-zap-targets"
+ZAP_RULES = REPOSITORY / ".github" / "zap" / "rules.tsv"
+
+
+def zap_targets(tmp_path, config, sites=""):
+    import subprocess
+
+    folder = tmp_path / "services" / "a"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "wrangler.jsonc").write_text(config)
+    return subprocess.run(
+        ["bash", str(ZAP)],
+        check=False,
+        cwd=tmp_path,
+        env={"PATH": "/usr/bin:/bin", "ZAP_SITE_URLS": sites},
+        capture_output=True,
+        text=True,
+    )
+
+
+def zap_rule_faults(text):
+    """An accepted finding whose line above is not a comment giving its reason."""
+    faults = []
+    previous = ""
+    for number, line in enumerate(text.splitlines(), 1):
+        if line.strip() and not line.startswith("#") and not previous.startswith("#"):
+            faults.append(f"line {number}: an accepted finding has no reason above it")
+        previous = line
+    return faults
+
+
+def test_public_endpoints_are_scanned_dynamically(tmp_path):
+    import json
+
+    result = zap_targets(
+        tmp_path,
+        '{\n  // "AUDIENCE" in a comment is not read\n  "vars": {\n    "AUDIENCE": "https://one.example.test",\n  },\n}\n',
+        "https://site.example.test https://other.example.test/path",
+    )
+    assert result.returncode == 0, result.stderr
+    key, value = result.stdout.strip().split("=", 1)
+    assert key == "targets"
+    assert sorted(json.loads(value)) == [
+        "https://one.example.test",
+        "https://other.example.test/path",
+        "https://site.example.test",
+    ]
+    zap = (WORKFLOWS / "zap.yml").read_text()
+    assert missing(zap, "fail_action: false", "schedule:", "show-zap-targets") == []
+    assert zap_rule_faults(ZAP_RULES.read_text()) == []
+    empty = zap_targets(tmp_path / "none", '{ "name": "x" }\n')
+    assert empty.stdout.strip() == "targets=[]"
+
+
+def test_public_endpoints_are_scanned_dynamically_detects_violation(tmp_path):
+    assert (
+        zap_targets(
+            tmp_path, '{\n  "AUDIENCE": "http://plain.example.test",\n}\n'
+        ).returncode
+        != 0
+    )
+    injected = zap_targets(tmp_path / "two", "{ }\n", 'https://a.example.test"],"x":["')
+    assert injected.returncode != 0
+    assert zap_rule_faults("10020\tIGNORE\t(Anti-clickjacking)\n")
+    assert (
+        zap_rule_faults("# accepted: not framed by design\n10020\tIGNORE\t(x)\n") == []
+    )
+
+
+RELEASE_STEPS = (
+    "cosign sign",
+    "anchore/sbom-action@",
+    "actions/attest-build-provenance@",
+)
+
+
+def test_released_artefacts_carry_provenance_and_bill_of_materials():
+    assert missing((WORKFLOWS / "publish.yml").read_text(), *RELEASE_STEPS) == []
+    action = (
+        REPOSITORY / ".github" / "actions" / "attest-worker" / "action.yml"
+    ).read_text()
+    assert (
+        missing(action, "anchore/sbom-action@", "actions/attest-build-provenance@")
+        == []
+    )
+    for name in ("build-cache", "sites", "status"):
+        deploy = (WORKFLOWS / f"deploy-{name}.yml").read_text()
+        assert missing(deploy, "./.github/actions/attest-worker", "needs: attest") == []
+
+
+def test_released_artefacts_carry_provenance_and_bill_of_materials_detects_violation():
+    publish = (WORKFLOWS / "publish.yml").read_text()
+    for step in RELEASE_STEPS:
+        assert missing(publish.replace(step, "removed"), step) == [step]
+
+
+def test_artefacts_and_dependencies_are_scanned_for_known_vulnerabilities():
+    osv = (WORKFLOWS / "osv-scanner.yml").read_text()
+    assert schedule_faults(osv) == ["pull_request"]
+    for lock in ("package-lock.json", "pnpm-lock.yaml", "uv.lock"):
+        assert (REPOSITORY / lock).is_file()
+        assert missing(osv, f"--lockfile={lock}", "upload-sarif") == []
+    assert (
+        missing((WORKFLOWS / "weekly.yml").read_text(), "task: vulnerabilities:scan")
+        == []
+    )
+
+
+def test_artefacts_and_dependencies_are_scanned_for_known_vulnerabilities_detects_violation():
+    osv = (WORKFLOWS / "osv-scanner.yml").read_text()
+    assert missing(osv.replace("--lockfile=uv.lock", ""), "--lockfile=uv.lock")
+    assert schedule_faults(osv.replace("  schedule:\n", "  push:\n")) == [
+        "pull_request",
+        "schedule",
+    ]

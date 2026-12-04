@@ -163,6 +163,8 @@ healthchecks_io:
   - what: the project and its email integration
     why: no interface to write them
 
+  - what: the rule of the main branch of the two repositories the client sites are deployed from, which only the App that proposes updates may move (updates restricted, no deletion, no force push), and the repository variable SITES_SYNC_TO_MAIN of the private monorepo
+    why: set on 2026-12-04 after the dry run of the mirror found both trees identical (founder's «sì, continua, fai da solo»); the client repositories are not managed by this code, and the private monorepo has no pipeline of its own yet. The first sync to main pushed nothing.
 not_adopted:
   # Evaluated and left out on purpose, so that nobody proposes them again without a new reason.
   - what: a nightly copy of the encrypted state somewhere else

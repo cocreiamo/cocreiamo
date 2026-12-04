@@ -38,6 +38,7 @@ pytest_suite(
         "test_root_tasks.py": "runs mise and pnpm",
     },
     mise_only = {
+        "test_ci_parallelism.py": "runs bazelisk and reads the whole tree",
         "test_branches.py": "reads the model exported by bazelisk",
         "test_comments.py": "runs mise tasks, which run bazelisk",
         "test_files.py": "runs mise tasks that run bazelisk",
@@ -46,6 +47,7 @@ pytest_suite(
         "test_model.py": "runs bazelisk",
         "test_parallelism.py": "reads the model exported by bazelisk",
         "test_requirement_quality.py": "runs bazelisk",
+        "test_security_scans.py": "runs the configuration scanner of the machine",
         "test_standards.py": "runs bazelisk",
         "test_trace.py": "runs bazelisk",
     },

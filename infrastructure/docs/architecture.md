@@ -28,14 +28,14 @@ flowchart LR
         unit_bootstrap["bootstrap: what the pipeline needs to run"]
         unit_organization["organization: who administers the cloud"]
         unit_source_control["source-control: rules of the repositories"]
-        unit_dns["dns: zones and records"]
-        unit_email["email: where mail goes"]
-        unit_edge["edge: redirects"]
-        unit_sites["sites: bucket, token and name of each site"]
+        unit_dns["dns: forgets the zones the cells hold; deleted when every cell is applied"]
+        unit_email["email: the sending account, its bounce topic and budget"]
+        unit_edge["edge: forgets the redirects the cells hold; deleted when every cell is applied"]
+        unit_sites["sites: the deploy token of the Worker and the registry of the sites"]
         unit_build_cache["build-cache: the bucket and tokens of the cache"]
-        unit_status["status: database, queue and names of the status pages"]
+        unit_status["status: database, queue and deploy token of the monitor"]
         unit_monitoring["monitoring: heartbeat of the drift check"]
-        unit_tenants["tenants: a cloud project for each tenant"]
+        unit_cells["cells: one tenant each, with its zones, mail, sites, status pages and project"]
     end
     subgraph edge["Edge platform"]
         edge_zones["Zones, records, redirects, mail routing"]
@@ -57,16 +57,14 @@ flowchart LR
     person_founder -->|"approves an apply"| repo_infrastructure
     unit_bootstrap -->|"creates, by hand"| cloud_state
     unit_organization -->|"declares"| cloud_organization
-    unit_tenants -->|"declares projects"| cloud_organization
+    unit_cells -->|"declares projects"| cloud_organization
     unit_monitoring -->|"is watched from outside"| cloud_state
-    unit_dns -->|"declares"| edge_zones
-    unit_email -->|"declares mail"| edge_zones
-    unit_edge -->|"declares redirects"| edge_zones
+    unit_cells -->|"declares zones, redirects and mail routing"| edge_zones
     unit_source_control -->|"rules of main, of every protected repository"| repo_anima
-    unit_sites -->|"creates, with a token for each"| edge_site_buckets
-    unit_sites -->|"writes the token in an Environment"| repo_cocreiamo_www
-    unit_sites -->|"writes the token in an Environment"| repo_iambilotta_www
-    unit_sites -->|"attaches the names"| edge_sites_worker
+    unit_cells -->|"creates, with a token for each"| edge_site_buckets
+    unit_cells -->|"writes the token in an Environment"| repo_cocreiamo_www
+    unit_cells -->|"writes the token in an Environment"| repo_iambilotta_www
+    unit_cells -->|"attaches the names"| edge_sites_worker
     unit_build_cache -->|"creates, with rules of age"| edge_cache_bucket
     unit_build_cache -->|"writes its tokens"| repo_build_cache
     repo_sites -->|"deploys"| edge_sites_worker
@@ -88,7 +86,7 @@ flowchart LR
     repo_infrastructure -->|"hands a key over"| repo_anima
     unit_status -->|"creates"| edge_status_store
     unit_status -->|"writes its token"| repo_status
-    unit_status -->|"attaches the names status.<site>"| edge_status_worker
+    unit_cells -->|"attaches the names status.<site>"| edge_status_worker
     repo_status -->|"deploys"| edge_status_worker
     edge_status_worker -->|"queues the checks, keeps what changes"| edge_status_store
     repo_cocreiamo -->|"sends a site's configuration, with a token of the run"| edge_status_worker

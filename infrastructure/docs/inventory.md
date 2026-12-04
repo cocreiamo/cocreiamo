@@ -12,14 +12,14 @@ account, never its identifier or a person; a tenant never appears by name.
 | Units of this repository | `bootstrap` | bootstrap: what the pipeline needs to run |
 | Units of this repository | `organization` | organization: who administers the cloud |
 | Units of this repository | `source-control` | source-control: rules of the repositories |
-| Units of this repository | `dns` | dns: zones and records |
-| Units of this repository | `email` | email: where mail goes |
-| Units of this repository | `edge` | edge: redirects |
-| Units of this repository | `sites` | sites: bucket, token and name of each site |
+| Units of this repository | `dns` | dns: forgets the zones the cells hold; deleted when every cell is applied |
+| Units of this repository | `email` | email: the sending account, its bounce topic and budget |
+| Units of this repository | `edge` | edge: forgets the redirects the cells hold; deleted when every cell is applied |
+| Units of this repository | `sites` | sites: the deploy token of the Worker and the registry of the sites |
 | Units of this repository | `build-cache` | build-cache: the bucket and tokens of the cache |
-| Units of this repository | `status` | status: database, queue and names of the status pages |
+| Units of this repository | `status` | status: database, queue and deploy token of the monitor |
 | Units of this repository | `monitoring` | monitoring: heartbeat of the drift check |
-| Units of this repository | `tenants` | tenants: a cloud project for each tenant |
+| Units of this repository | `cells` | cells: one tenant each, with its zones, mail, sites, status pages and project |
 | Edge platform | `zones` | Zones, records, redirects, mail routing |
 | Edge platform | `sites-worker` | Worker: sites |
 | Edge platform | `site-buckets` | One bucket for each site |

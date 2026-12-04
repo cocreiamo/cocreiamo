@@ -26,3 +26,4 @@ No tag, no release and no attestation exist yet; `publish.yml` is disabled. When
 ## Log
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
+- 2026-12-04T13:00Z copilot / parent-session (opus): signature, SBOM and provenance added to the image path of publish.yml (still disabled) and to the deploy workflows of the three Workers through .github/actions/attest-worker; the sites workflow and the verification at deploy remain (work item attest-the-published-sites-and-verify-attestations-at-deploy). Left open: nothing has run yet

@@ -28,9 +28,19 @@ credentials plan
 filter=(--filter '!./.cache/**')
 if [ "${usage_affected:-false}" = true ]; then filter+=(--filter '[origin/main...HEAD]'); fi
 
+# The Apps (ADR-0018) and the merge settings (ADR-0019) read GitHub, not the
+# plan: they run beside it and are waited for before the summary.
+apps_text="$(mktemp)"
+merge_text="$(mktemp)"
+"$(dirname "$0")/apps" &>"$apps_text" &
+apps_pid=$!
+"$(dirname "$0")/merge-settings" &>"$merge_text" &
+merge_pid=$!
+
 # The identity that plans cannot write the state, so it cannot lock it.
 status=0
 terragrunt run --all --non-interactive "${filter[@]}" \
+    --provider-cache --provider-cache-dir "$root/.cache/providers" \
     --out-dir "$out/artifact/plans" --json-out-dir "$out/json" --report-file "$out/report.json" \
     -- plan -input=false -lock=false >"$out/log/plan.log" 2>&1 || status=$?
 # What failed, without the detail OpenTofu printed (ADR-0008).
@@ -66,22 +76,25 @@ results
 
 # The Apps, which no unit can manage, against their files (ADR-0018).
 apps=0
+wait "$apps_pid" || apps=$?
 {
     echo "### Apps"
     echo
-    "$(dirname "$0")/apps" 2>&1 || apps=$?
+    cat "$apps_text"
 } >>"$out/summary.md"
 if [ "$apps" != 0 ]; then status=1; fi
 
 # The merge settings of the repositories (ADR-0019): a difference is a change
 # the apply makes, like a unit's, so it does not fail the plan.
 merge=0
+wait "$merge_pid" || merge=$?
 {
     echo
     echo "### Merge settings"
     echo
-    "$(dirname "$0")/merge-settings" 2>&1 || merge=$?
+    cat "$merge_text"
 } >>"$out/summary.md"
+rm -f "$apps_text" "$merge_text"
 
 # Whether the pipeline may approve the apply by itself (ADR-0021). Only the plan
 # of a merge to main is classified: that is the commit an apply runs from.

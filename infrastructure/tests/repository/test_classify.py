@@ -89,7 +89,7 @@ def test_a_door_is_not_clear_whatever_its_action_detects_violation():
 def test_what_is_not_recognised_is_a_door():
     unknown = one(["create"], kind="some_new_resource")
     assert reasons({"u": unknown}) == ["unknown type (some_new_resource)"]
-    assert reasons({"u": one(["forget"])}) == ["unknown-action"]
+    assert reasons({"u": one(["forget"])}) == ["forget"]
     moved = one(["create"])
     moved["resource_changes"][0]["previous_address"] = "a.b"
     assert reasons({"u": moved}) == ["move"]
@@ -399,3 +399,11 @@ def test_the_gate_approves_when_the_switch_is_on_and_the_verdict_holds_detects_v
         (on, lambda *a: (pull(), AUTHORS, status("failure"))),
     ]
     assert gate_outputs(tmp_path, monkeypatch, steps) == ["auto=false"] * 4
+
+
+def test_a_forgotten_object_goes_to_the_maintainer():
+    assert reasons({"u": one(["forget"])}) == ["forget"]
+
+
+def test_a_forgotten_object_goes_to_the_maintainer_detects_violation():
+    assert reasons({"u": one(["no-op"])}) == []

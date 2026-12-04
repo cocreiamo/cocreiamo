@@ -27,5 +27,6 @@ pending = [
   "test_R36_deadlines_watched",
   "test_R37_credentials_rotate",
   "test_R38_watched_domains_match_owned_domains",
+  "test_a_client_cell_holds_no_platform_permission",
   "test_read_and_write_credentials_separated",
 ]

@@ -65,8 +65,8 @@ def model_check(*files):
     )
 
 
-def test_R1_model_valid():
-    result = model_check()
+def test_R1_model_valid(model_build):
+    result = model_build
     assert result.returncode == 0, result.stdout + result.stderr
 
 
@@ -269,7 +269,7 @@ SCRIPTS = (
     "mise-tasks/secrets/check mise-tasks/workflows/check"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
     " hooks/refuse-github-polling hooks/lib/commands.sh"
-    " hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote"
+    " hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/security/show-zap-targets"
 )
 
 # What each command of the check task verifies, in this one place.
@@ -341,6 +341,10 @@ CHECKS = {
         "theSecretScanUsesTheWholeDefaultRuleSet",
         "aSecretFindingNeverPrintsItsValue",
         "everyTextFileHasTheOneEncodingAndLineEnding",
+        "criticalPathOfTheCommitMomentWithinBudget",
+        "checkTasksNeedNoOrder",
+        "aGeneratedFileIsNotEditedByTwoChanges",
+        "aBazelCallStartsFromOneEnvironment",
     ],
     "mise run work:check": [
         "workRecordsWellFormed",
@@ -383,6 +387,8 @@ CHECKS = {
         "everyJobHasTimeout",
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
+        "everyJobHardensItsRunnerFirst",
+        "everyActionIsOnTheOrganizationsAllowedList",
     ],
     "mise run format:check": ["R10", "R11", "R12"],
     f"shellcheck {SCRIPTS}": ["R13"],
@@ -412,7 +418,7 @@ def test_R6_every_check_is_a_requirement(model):
         dict.fromkeys(
             [f"mise run {d}" for d in mise["tasks"]["check"].get("depends", [])]
             + mise["tasks"]["check"]["run"]
-            + root["tasks"]["root:check"]["run"]
+            + [f"mise run {d}" for d in root["tasks"]["root:check"]["depends"]]
         )
     )
     assert commands, "the check task runs nothing"

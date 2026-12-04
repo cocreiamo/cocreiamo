@@ -48,7 +48,7 @@ depends = [
 ]
 run = [
   "mise run requirements:trace -- --require-attributes",
-  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote",
+  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/security/show-zap-targets",
 ]
 
 [tasks.test]
@@ -160,11 +160,11 @@ description = "Claim an open work record by creating and pushing its branch work
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- claim'
 
 [tasks."work:index"]
-description = "Write work/INDEX.md from the work records, grouped by state and type"
+description = "Write work/INDEX.md from the work records, grouped by state and type (generated where it is read, never committed)"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index'
 
 [tasks."work:index:check"]
-description = "Fail when work/INDEX.md differs from what work:index writes"
+description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check'
 
 [tasks."work:next"]
