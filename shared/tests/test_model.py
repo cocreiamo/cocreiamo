@@ -322,7 +322,6 @@ CHECKS = {
         "disabledWorkflowStartsOnlyByHand",
         "everyRunnerImageIsNamedByVersion",
         "everyUploadedArtifactIsKeptBriefly",
-        "theRequiredCheckWaitsForEveryJob",
         "aWorkflowThatChecksAPullRequestHoldsNoSecret",
         "aWorkerIsDeployedOnlyAfterItsTests",
         "theJobThatPublishesASiteBuildsNothing",

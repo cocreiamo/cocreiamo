@@ -16,4 +16,9 @@ package ASecretFindingNeverPrintsItsValue {
         subject tools : Toolchain;
         objective { verify aSecretFindingNeverPrintsItsValue; }
     }
+
+    verification def test_a_secret_finding_never_prints_its_value_scan {
+        subject tools : Toolchain;
+        objective { verify aSecretFindingNeverPrintsItsValue; }
+    }
 }

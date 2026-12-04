@@ -20,4 +20,24 @@ package ComponentGreenAdvancesOnlyOnItsOwnPass {
         subject tools : Toolchain;
         objective { verify componentGreenAdvancesOnlyOnItsOwnPass; }
     }
+
+    verification def test_component_green_advances_only_on_its_own_pass_red_check {
+        subject tools : Toolchain;
+        objective { verify componentGreenAdvancesOnlyOnItsOwnPass; }
+    }
+
+    verification def test_component_green_advances_only_on_its_own_pass_no_test {
+        subject tools : Toolchain;
+        objective { verify componentGreenAdvancesOnlyOnItsOwnPass; }
+    }
+
+    verification def test_component_green_advances_only_on_its_own_pass_new_ref {
+        subject tools : Toolchain;
+        objective { verify componentGreenAdvancesOnlyOnItsOwnPass; }
+    }
+
+    verification def test_component_green_advances_only_on_its_own_pass_existing_ref_without_force {
+        subject tools : Toolchain;
+        objective { verify componentGreenAdvancesOnlyOnItsOwnPass; }
+    }
 }

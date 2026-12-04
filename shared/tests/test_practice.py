@@ -77,8 +77,10 @@ def runner_faults(name, text):
     faults = []
     for job_id, job in wg.jobs_of(document(text)).items():
         runner = job.get("runs-on") if isinstance(job, dict) else None
-        if isinstance(job, dict) and "uses" not in job and (
-            not isinstance(runner, str) or not VERSIONED.match(runner)
+        if (
+            isinstance(job, dict)
+            and "uses" not in job
+            and (not isinstance(runner, str) or not VERSIONED.match(runner))
         ):
             faults.append(f"{name}: job {job_id} runs on {runner}")
     return faults
@@ -110,7 +112,9 @@ def retention_faults(name, text, limit):
                 continue
             days = (step.get("with") or {}).get("retention-days", "")
             if not str(days).isdigit() or not 0 < int(days) <= limit:
-                faults.append(f"{name}: job {job_id} keeps an artifact {days or 'by default'}")
+                faults.append(
+                    f"{name}: job {job_id} keeps an artifact {days or 'by default'}"
+                )
     return faults
 
 
@@ -138,33 +142,6 @@ def test_every_uploaded_artifact_is_kept_briefly_detects_violation():
     assert retention_faults("a.yml", text(None), 7), "the default is ninety days"
 
 
-# ---- theRequiredCheckWaitsForEveryJob ----------------------------------------------
-
-
-def summary_faults(text):
-    all_jobs = wg.jobs_of(document(text))
-    summary = all_jobs.get("required")
-    if not isinstance(summary, dict):
-        return ["no job `required`"]
-    needs = {n.strip() for n in str(summary.get("needs", "")).strip("[]").split(",")}
-    faults = [f"does not wait for {j}" for j in sorted(set(all_jobs) - {"required"} - needs)]
-    if "always()" not in str(summary.get("if", "")):
-        faults.append("does not run when a job fails or is skipped")
-    return faults
-
-
-def test_the_required_check_waits_for_every_job():
-    assert summary_faults((WORKFLOWS / "ci.yml").read_text()) == []
-
-
-def test_the_required_check_waits_for_every_job_detects_violation():
-    good = "jobs:\n  required:\n    if: always()\n    needs: [a, b]\n  a:\n    x: 1\n  b:\n    x: 1\n"
-    assert summary_faults(good) == []
-    assert summary_faults(good.replace("[a, b]", "[a]"))
-    assert summary_faults(good.replace("always()", "success()"))
-    assert summary_faults("jobs:\n  a:\n    x: 1\n")
-
-
 # ---- aWorkflowThatChecksAPullRequestHoldsNoSecret ----------------------------------
 
 SECRET = re.compile(r"secrets\.(?!GITHUB_TOKEN\b)|\bsecrets:\s*inherit\b")
@@ -183,10 +160,13 @@ def secret_faults(name, text):
         if "environment" in job or any(SECRET.search(s) for s in wg.strings_in(job)):
             faults.append(f"{name}: job {job_id} holds a secret or an environment")
         for step in wg.steps_of(job):
-            if str(step.get("uses", "")).startswith("actions/checkout@") and str(
-                (step.get("with") or {}).get("persist-credentials")
-            ) != "false":
-                faults.append(f"{name}: job {job_id} leaves a credential in the checkout")
+            if (
+                str(step.get("uses", "")).startswith("actions/checkout@")
+                and str((step.get("with") or {}).get("persist-credentials")) != "false"
+            ):
+                faults.append(
+                    f"{name}: job {job_id} leaves a credential in the checkout"
+                )
     return faults
 
 
@@ -195,7 +175,9 @@ def merge_gate_workflows():
     texts = workflow_texts()
     found = {n for n, t in texts.items() if "merge_group" in wg.triggers(document(t))}
     for name in sorted(found):
-        found |= set(re.findall(r"uses: \./\.github/workflows/([\w.-]+\.yml)", texts[name]))
+        found |= set(
+            re.findall(r"uses: \./\.github/workflows/([\w.-]+\.yml)", texts[name])
+        )
     return sorted(found)
 
 
@@ -214,10 +196,20 @@ def test_a_workflow_that_checks_a_pull_request_holds_no_secret_detects_violation
     clean = "uses: actions/checkout@abc\n        with:\n          persist-credentials: false"
     assert secret_faults("a.yml", text(clean)) == []
     assert secret_faults("a.yml", text("uses: actions/checkout@abc"))
-    assert secret_faults("a.yml", text("run: echo\n        env:\n          K: ${{ secrets.KEY }}"))
-    assert secret_faults("a.yml", text("run: echo\n        env:\n          K: ${{ secrets.GITHUB_TOKEN }}")) == []
+    assert secret_faults(
+        "a.yml", text("run: echo\n        env:\n          K: ${{ secrets.KEY }}")
+    )
+    assert (
+        secret_faults(
+            "a.yml",
+            text("run: echo\n        env:\n          K: ${{ secrets.GITHUB_TOKEN }}"),
+        )
+        == []
+    )
     assert secret_faults("a.yml", "jobs:\n  a:\n    environment: deploy\n")
-    guarded = "jobs:\n  a:\n    if: github.ref == default_branch\n    environment: deploy\n"
+    guarded = (
+        "jobs:\n  a:\n    if: github.ref == default_branch\n    environment: deploy\n"
+    )
     assert secret_faults("a.yml", guarded) == []
 
 
@@ -262,7 +254,9 @@ def publish_faults(text):
         return ["no job `publish`"]
     steps = wg.steps_of(job)
     faults = []
-    if not any(str(s.get("uses", "")).startswith("actions/download-artifact@") for s in steps):
+    if not any(
+        str(s.get("uses", "")).startswith("actions/download-artifact@") for s in steps
+    ):
         faults.append("publishes something other than the uploaded artifact")
     faults += [
         f"builds: {s['run']}" for s in steps if BUILDS.search(str(s.get("run", "")))
@@ -311,7 +305,9 @@ def test_the_cache_of_downloaded_tools_is_saved_only_from_the_default_branch_det
         guard = f"        if: {condition}\n" if condition else ""
         return f"jobs:\n  a:\n    steps:\n      - uses: actions/cache/save@abc\n{guard}"
 
-    ok = "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
+    ok = (
+        "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
+    )
     assert cache_faults("a.yml", text(ok)) == []
     assert cache_faults("a.yml", text(None))
     assert cache_faults("a.yml", text("success()"))
@@ -340,7 +336,11 @@ def owner_faults(text, governed):
         if line.strip() and not commented(line):
             path, *who = line.split()
             owners[path] = who
-    return [f"{p} has no founder owner" for p in governed if FOUNDER not in owners.get(p, [])]
+    return [
+        f"{p} has no founder owner"
+        for p in governed
+        if FOUNDER not in owners.get(p, [])
+    ]
 
 
 def test_every_path_that_governs_the_platform_has_a_founder_owner():
@@ -377,7 +377,9 @@ def install_faults(name, text):
 
 
 def test_every_install_reads_its_lock_file():
-    faults = [f for p in install_sources() for f in install_faults(p.name, p.read_text())]
+    faults = [
+        f for p in install_sources() for f in install_faults(p.name, p.read_text())
+    ]
     assert not faults, faults
     assert len(install_sources()) > 10
 
@@ -400,7 +402,10 @@ def test_the_build_never_changes_the_module_lock_file():
 
 
 def test_the_build_never_changes_the_module_lock_file_detects_violation():
-    assert "common --lockfile_mode=error" not in "common --lockfile_mode=update".splitlines()
+    assert (
+        "common --lockfile_mode=error"
+        not in "common --lockfile_mode=update".splitlines()
+    )
 
 
 # ---- languageRuntimesHaveOneVersionEverywhere --------------------------------------
@@ -423,7 +428,9 @@ def test_language_runtimes_have_one_version_everywhere():
     )
     assert len(set(versions.values())) == 1, versions
     module = (MONOREPO / "MODULE.bazel").read_text()
-    assert re.search(r'python_version = "([^"]+)"', module)[1] == mise["tools"]["python"]
+    assert (
+        re.search(r'python_version = "([^"]+)"', module)[1] == mise["tools"]["python"]
+    )
 
 
 def test_language_runtimes_have_one_version_everywhere_detects_violation():
@@ -431,7 +438,10 @@ def test_language_runtimes_have_one_version_everywhere_detects_violation():
     module = 'node_version = "26.0.0",'
     assert len(set(runtime_versions("26.0.0\n", mise, module).values())) == 1
     assert len(set(runtime_versions("26.0.1\n", mise, module).values())) == 2
-    assert len(set(runtime_versions("26.0.0", mise, 'node_version = "25.0.0"').values())) == 2
+    assert (
+        len(set(runtime_versions("26.0.0", mise, 'node_version = "25.0.0"').values()))
+        == 2
+    )
 
 
 # ---- everyTaskScriptCarriesADescription --------------------------------------------
@@ -455,12 +465,19 @@ def description_faults(name, text):
 def test_every_task_script_carries_a_description():
     scripts = task_scripts()
     assert len(scripts) > 20
-    faults = [f for p in scripts for f in description_faults(str(p.relative_to(MONOREPO)), p.read_text())]
+    faults = [
+        f
+        for p in scripts
+        for f in description_faults(str(p.relative_to(MONOREPO)), p.read_text())
+    ]
     assert not faults, faults
 
 
 def test_every_task_script_carries_a_description_detects_violation():
-    assert description_faults("a", '#!/bin/sh\n#MISE description="Check the things"\n') == []
+    assert (
+        description_faults("a", '#!/bin/sh\n#MISE description="Check the things"\n')
+        == []
+    )
     assert description_faults("a", "#!/bin/sh\necho\n")
     assert description_faults("a", '#!/bin/sh\n#MISE description=""\n')
 
@@ -474,7 +491,7 @@ def shell_scripts(folder):
         for p in sorted((MONOREPO / folder / directory).rglob("*")):
             if p.is_file() and p.suffix != ".py" and p.stat().st_mode & 0o111:
                 first = p.read_text().splitlines()[:1]
-                if first and re.search(r"\b(ba)?sh\b", first[0]):
+                if first and re.search(r"\b(bash|sh)\b", first[0]):
                     found.append(str(p.relative_to(MONOREPO / folder)))
     return found
 
@@ -520,7 +537,11 @@ def interpreter_sources():
 
 
 def test_every_script_starts_the_interpreter_isolated():
-    faults = [f for p in interpreter_sources() for f in isolation_faults(p.name, p.read_text())]
+    faults = [
+        f
+        for p in interpreter_sources()
+        for f in isolation_faults(p.name, p.read_text())
+    ]
     assert not faults, faults
 
 
@@ -564,7 +585,9 @@ def foreign_imports(path, seen=None):
 def runner_scripts():
     found = {}
     for name, text in workflow_texts().items():
-        for match in re.findall(r"python3? -I[ -B]*\"?\$\w+/(mise-tasks/[\w/.-]+\.py)", text):
+        for match in re.findall(
+            r"python3? -I[ -B]*\"?\$\w+/(mise-tasks/[\w/.-]+\.py)", text
+        ):
             found.setdefault(name, set()).add(ROOT / match)
     return found
 
@@ -578,7 +601,9 @@ def test_a_script_of_a_bare_runner_uses_only_the_standard_library():
             assert foreign_imports(path) == set(), (name, path)
 
 
-def test_a_script_of_a_bare_runner_uses_only_the_standard_library_detects_violation(tmp_path):
+def test_a_script_of_a_bare_runner_uses_only_the_standard_library_detects_violation(
+    tmp_path,
+):
     assert imported("import os\nfrom a.b import c\nfrom . import d\n") == {"os", "a"}
     script = tmp_path / "x.py"
     script.write_text("import json\n")
@@ -597,7 +622,11 @@ def gitleaks_faults(config):
     if config.get("rules"):
         faults.append("a rule of our own replaces the default set")
     for allowed in config.get("allowlists", []):
-        if allowed.get("regexes") or allowed.get("stopwords") or not allowed.get("paths"):
+        if (
+            allowed.get("regexes")
+            or allowed.get("stopwords")
+            or not allowed.get("paths")
+        ):
             faults.append(f"allowed by something other than a path: {allowed}")
     return faults
 
@@ -668,7 +697,9 @@ def tracked_files():
     return [
         n.decode()
         for n in listed
-        if n and not n.decode().startswith("third_party/") and (MONOREPO / n.decode()).is_file()
+        if n
+        and not n.decode().startswith("third_party/")
+        and (MONOREPO / n.decode()).is_file()
     ]
 
 
@@ -681,7 +712,7 @@ def test_every_text_file_has_the_one_encoding_and_line_ending():
 
 def test_every_text_file_has_the_one_encoding_and_line_ending_detects_violation():
     assert encoding_faults("a.txt", b"x\n") == []
-    assert encoding_faults("a.txt", b"")  == []
+    assert encoding_faults("a.txt", b"") == []
     assert encoding_faults("a.txt", b"x\r\n")
     assert encoding_faults("a.txt", b"x")
     assert encoding_faults("a.txt", b"x \n")

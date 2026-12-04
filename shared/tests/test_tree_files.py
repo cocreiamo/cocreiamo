@@ -33,7 +33,7 @@ def names(repo):
     return [str(p) for p in tree_files.repository_files(repo)]
 
 
-def test_tracked_and_untracked_files_are_listed_and_ignored_ones_are_not(repo):
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones(repo):
     write(repo, ".gitignore", "ignored.txt\n.cache/\n")
     write(repo, "tracked.txt")
     write(repo, "new.txt")
@@ -43,13 +43,13 @@ def test_tracked_and_untracked_files_are_listed_and_ignored_ones_are_not(repo):
     assert names(repo) == [".gitignore", "new.txt", "tracked.txt"]
 
 
-def test_the_pointer_and_the_vendored_tree_are_left_out_at_any_depth(repo):
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones_vendored_tree(repo):
     for name in ("a.txt", "shared/s.txt", "third_party/t.txt", "x/shared/s.txt", "x/third_party/t.txt"):
         write(repo, name)
     assert names(repo) == ["a.txt"]
 
 
-def test_a_tracked_file_deleted_from_the_working_tree_is_left_out(repo):
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones_deleted_file(repo):
     write(repo, "gone.txt")
     write(repo, "kept.txt")
     git(repo, "add", ".")
@@ -58,7 +58,7 @@ def test_a_tracked_file_deleted_from_the_working_tree_is_left_out(repo):
     assert names(repo) == ["kept.txt"]
 
 
-def test_a_submodule_is_not_entered(tmp_path, repo):
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones_submodule(tmp_path, repo):
     other = tmp_path / "other"
     other.mkdir()
     git(other, "init", "-q", "-b", "main")
@@ -73,7 +73,7 @@ def test_a_submodule_is_not_entered(tmp_path, repo):
     assert "sub" not in found, "a submodule is a directory, not a file"
 
 
-def test_the_paths_are_relative_and_sorted(repo):
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones_relative_and_sorted(repo):
     for name in ("b.txt", "a/z.txt", "a/b.txt"):
         write(repo, name)
     found = tree_files.repository_files(repo)
@@ -81,6 +81,6 @@ def test_the_paths_are_relative_and_sorted(repo):
     assert all(isinstance(p, PurePosixPath) and not p.is_absolute() for p in found)
 
 
-def test_a_folder_that_is_not_a_repository_is_an_error(tmp_path):
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones_not_a_repository(tmp_path):
     with pytest.raises(RuntimeError, match="git cannot list the files"):
         tree_files.repository_files(tmp_path / "nowhere")
