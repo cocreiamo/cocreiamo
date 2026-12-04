@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="Classify the saved plans: no destroy, replace, import or one-way door lets the pipeline approve the apply (ADR-0021)"
-#
-# Usage: mise run pipeline:classify -- --json-dir DIR --units FILE [--changed-from REF] [--apps-differ] [--merge-differ] [--summary FILE]
-# Writes clear=true|false to $GITHUB_OUTPUT. Prints addresses, types and reasons only.
-set -euo pipefail
-
-exec python -I "$(dirname "$0")/classify_tool.py" classify "$@"

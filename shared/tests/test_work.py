@@ -7,6 +7,7 @@ in a temporary directory, never against the real remote.
 """
 
 import subprocess
+import sys
 from datetime import UTC, datetime
 
 import pytest
@@ -42,7 +43,12 @@ NOW = datetime(2026, 12, 3, 10, 0, tzinfo=UTC)
 
 def run_task(*args):
     return subprocess.run(
-        [str(ROOT / "mise-tasks" / "work" / args[0]), *args[1:]],
+        [
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks" / "work" / "work_tool.py"),
+            *args,
+        ],
         cwd=ROOT,
         check=False,
         capture_output=True,
@@ -99,7 +105,7 @@ def test_work_records_well_formed_detects_violation():
 
 def test_work_index_equals_generator_output():
     # The one backlog of the monorepo is work/ at its root.
-    result = run_task("index/check", "--root", str(ROOT.parent))
+    result = run_task("index", "--check", "--root", str(ROOT.parent))
     assert result.returncode == 0, result.stdout + result.stderr
 
 

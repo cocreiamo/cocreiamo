@@ -11,17 +11,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def export_model(source="requirements"):
-    """Elements of a SysML file or of a directory of them (default: the model), by id."""
-    path = subprocess.run(
-        [str(ROOT / "mise-tasks" / "model" / "export"), str(source)],
+def export_model():
+    """Elements of the model, by id: the target `model_export` of the BUILD.bazel of this folder."""
+    subprocess.run(
+        [
+            "bazelisk",
+            "build",
+            "--noshow_progress",
+            "--ui_event_filters=-info",
+            "//infrastructure:model_export",
+        ],
         cwd=ROOT,
         check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-    exported = json.loads(Path(path).read_text())
-    # The path is in the export cache, keyed by the hash of the model: never remove it.
+        stdout=subprocess.DEVNULL,
+    )
+    path = ROOT.parent / "bazel-bin" / "infrastructure" / "model_export.json"
+    exported = json.loads(path.read_text())
     elements = (e.get("payload", e) for e in exported)
     return {e["@id"]: e for e in elements}
 

@@ -1,5 +1,7 @@
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:pytest.bzl", "pytest_suite")
+load("//shared/bazel:python_tool.bzl", "python_tool")
+load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
 pytest_suite(
     hermetic = [
@@ -15,3 +17,102 @@ pytest_suite(
 )
 
 component()
+
+# The trace library every model of the monorepo imports.
+exports_files(["requirements/traceability.sysml"])
+
+model_check(
+    first = [
+        "requirements/traceability.sysml",
+        "requirements/shared.sysml",
+    ],
+    srcs = glob(["requirements/**/*.sysml"]),
+)
+
+model_export(
+    name = "model_export",
+    srcs = glob(["requirements/**/*.sysml"]),
+)
+
+# The tools the mise tasks run (`bazelisk run //shared:<tool> -- <arguments>`).
+python_tool(
+    name = "changed_folders",
+    main = "mise-tasks/ci/changed_folders.py",
+)
+
+python_tool(
+    name = "comments_check",
+    main = "mise-tasks/comments/comments_check.py",
+    data = ["mise-tasks/tree_files.py"],
+)
+
+python_tool(
+    name = "due_scan",
+    main = "mise-tasks/due/due_scan.py",
+    data = ["mise-tasks/work/work_tool.py"],
+)
+
+python_tool(
+    name = "flaky_check",
+    main = "mise-tasks/flaky/flaky_check.py",
+    data = ["mise-tasks/work/work_tool.py"],
+)
+
+python_tool(
+    name = "generate_tool",
+    main = "mise-tasks/generate/generate_tool.py",
+)
+
+python_tool(
+    name = "lots_tool",
+    main = "mise-tasks/lots/lots_tool.py",
+)
+
+python_tool(
+    name = "metrics_report",
+    main = "mise-tasks/metrics/metrics_report.py",
+    data = [
+        "mise-tasks/lots/lots_tool.py",
+        "mise-tasks/work/work_tool.py",
+    ],
+)
+
+python_tool(
+    name = "naming_check",
+    main = "mise-tasks/naming/naming_check.py",
+    data = ["mise-tasks/tree_files.py"],
+)
+
+python_tool(
+    name = "language_tool",
+    main = "mise-tasks/requirements/language_tool.py",
+    data = ["mise-tasks/requirements/sysml_reader.py"],
+)
+
+python_tool(
+    name = "trace_tool",
+    main = "mise-tasks/requirements/trace_tool.py",
+    data = [
+        "mise-tasks/requirements/sysml_reader.py",
+        "mise-tasks/work/work_tool.py",
+    ],
+)
+
+python_tool(
+    name = "view_tool",
+    main = "mise-tasks/requirements/view_tool.py",
+    data = [
+        "mise-tasks/requirements/language_tool.py",
+        "mise-tasks/requirements/sysml_reader.py",
+    ],
+)
+
+python_tool(
+    name = "setup_tool",
+    main = "mise-tasks/setup/setup_tool.py",
+)
+
+python_tool(
+    name = "work_tool",
+    main = "mise-tasks/work/work_tool.py",
+)

@@ -93,20 +93,20 @@ run = "$SHARED/mise-tasks/workflows/check --root ."
 [tasks.generate]
 description = "Write the generated files: the agent files (.claude/) from the skills, and the Python lock Bazel reads from uv.lock"
 run = [
-  "$SHARED/mise-tasks/generate/_default --root .",
+  'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- write --root .',
   "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header -o requirements.lock",
 ]
 
 [tasks."generate:check"]
 description = "Fail on any difference between a generated file and what its generator writes"
 run = [
-  "$SHARED/mise-tasks/generate/check --root .",
+  'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- check --root .',
   "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header | diff -u requirements.lock -",
 ]
 
 [tasks."ci:changed"]
 description = "Print which folders a change touches (for $GITHUB_OUTPUT)"
-run = "$SHARED/mise-tasks/ci/changed"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:changed_folders --'
 
 [tasks.check]
 description = "Every check of every folder, then the checks that span the folders (`//...:check` would run this task again)"
@@ -124,15 +124,15 @@ run = [
 
 [tasks."work:check"]
 description = "Check the work records of the one backlog, work/"
-run = "$SHARED/mise-tasks/work/check --root ."
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- check --root .'
 
 [tasks."work:index"]
 description = "Write work/INDEX.md from the records"
-run = "$SHARED/mise-tasks/work/index/_default --root ."
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --root .'
 
 [tasks."work:index:check"]
 description = "Fail when work/INDEX.md differs from what work:index writes"
-run = "$SHARED/mise-tasks/work/index/check --root ."
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check --root .'
 
 [tasks."naming:check"]
 description = "Check the names of every folder against the organization's register and the folder's own"
@@ -140,7 +140,7 @@ run = '''
 status=0
 for d in $FOLDERS; do
   [ -f "$d/naming.toml" ] || continue
-  "$SHARED/mise-tasks/naming/check" --root "$d" || status=1
+  bazelisk run --run_under="cd $PWD &&" //shared:naming_check -- --root "$d" || status=1
 done
 exit $status
 '''
@@ -149,7 +149,7 @@ exit $status
 description = "Check the comments of every folder: no commented-out code, no to-do without an id"
 run = '''
 status=0
-for d in $FOLDERS; do "$SHARED/mise-tasks/comments/check" --root "$d" || status=1; done
+for d in $FOLDERS; do bazelisk run --run_under="cd $PWD &&" //shared:comments_check -- --root "$d" || status=1; done
 exit $status
 '''
 
@@ -172,7 +172,7 @@ run = ["ruff check .", "ruff format --check ."]
 description = "Run the checks of the folders a change touches, against the default branch, then the checks that span the folders"
 run = '''
 base=$(git merge-base origin/main HEAD)
-"$SHARED/mise-tasks/ci/changed" --base "$base" --head HEAD | while IFS== read -r name touched; do
+bazelisk run --run_under="cd $PWD &&" //shared:changed_folders -- --base "$base" --head HEAD | while IFS== read -r name touched; do
   [ "$touched" = true ] || continue
   if [ "$name" = root ]; then mise run root:check; continue; fi
   for d in $FOLDERS; do [ "${d//\//-}" = "$name" ] && mise run "//$d:check"; done

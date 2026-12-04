@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-#MISE description="List the open pull requests that are lots: state, checks, failing checks with links, verdict, files shared with another, the pull rule; reads only"
-#
-# Usage: mise run lots:status [--repository OWNER/NAME]
-# Exits 1 when a check of an open pull request fails.
-set -euo pipefail
-
-here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python -I "$here/lots_tool.py" status "$@"
