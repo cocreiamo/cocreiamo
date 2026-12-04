@@ -32,3 +32,4 @@ Done when the session starts from git alone and the dispensation is removed from
 
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
 - 2026-12-04, author / close-the-12207-profile (sonnet): left open: the memory of the parent session is a folder outside git that belongs to the founder's machine, so this record needs the founder's session to move the preferences and pointers and to delete the memory; it was neither read nor moved here.
+- 2026-12-04, author / close-the-12207-profile (sonnet): the founder decided that the parent session moves its own memory to the private monorepo ([`the-founder-answers-the-open-questions-of-the-12207-gaps`](../architecture/decisions/2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps.md)); this record is left to that session and stays open until it is done.

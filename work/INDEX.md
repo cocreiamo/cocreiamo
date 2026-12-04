@@ -49,7 +49,6 @@
 - [Require the founder's review on legal texts](2026-12-03-require-the-founders-review-on-legal-texts.md): owner platform, priority normal
 - [Require the verdict check from the reviewer identity only](2026-12-03-require-the-verdict-check-from-the-reviewer-identity-only.md): owner platform, priority normal
 - [Run the test sheriff on failed runs](2026-12-03-run-the-test-sheriff-on-failed-runs.md): owner platform, priority normal
-- [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
 - [Measure and gate test coverage](2026-12-04-measure-and-gate-test-coverage.md): owner platform, priority normal
 - [Move the client tenants to the private monorepo](2026-12-04-move-the-client-tenants-to-the-private-monorepo.md): owner platform, priority normal
@@ -168,6 +167,7 @@
 - [Phase 3 of the migration epic: what is left, who does it and why](2026-12-03-phase-3-what-is-left-for-the-founder-and-for-others.md): owner platform
 - [Rename the generator requirement named after a product](2026-12-03-rename-the-generator-requirement-named-after-a-product.md): owner platform, priority normal
 - [Scan the history for secrets in the check task](2026-12-03-scan-the-history-for-secrets-in-the-check-task.md): owner platform, priority normal
+- [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
 - [Ticket fields, state machine and transition rights in the \`work/\` format; \`Work:\` trailer](2026-12-03-ticket-fields-state-machine-and-transition-rights.md): owner platform, priority normal
 - [Compliance profile of ISO/IEC/IEEE 12207:2026](2026-12-03-compliance-profile-12207-2026.md): owner founder, priority low

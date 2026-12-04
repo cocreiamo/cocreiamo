@@ -340,7 +340,11 @@ CHECKS = {
         "aSecretFindingNeverPrintsItsValue",
         "everyTextFileHasTheOneEncodingAndLineEnding",
     ],
-    "mise run work:check": ["workRecordsWellFormed", "workDueAndEveryAreValid"],
+    "mise run work:check": [
+        "workRecordsWellFormed",
+        "workDueAndEveryAreValid",
+        "anIntegrationAnomalyNamesItsInterface",
+    ],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
     "mise run requirements:trace -- --require-attributes": [
         "everyRequirementHasSource",
