@@ -5,7 +5,7 @@ decided: "The import of the two client sites into the private monorepo entered m
 words: "«si ok» to «Una sola volta, per questa importazione, faccio entrare i siti scavalcando la regola con i permessi di amministratore. Lo scrivo nei registri come tua decisione. La regola resta accesa per tutto il resto.»"
 supersedes: none
 authorises: []
-scope: "cocreiamo-private, pull request 1"
+scope: ""
 alternatives:
   - "Sign the 272 commits with the founder's key: not chosen, the signature would state that the founder verified commits the founder did not write."
   - "Squash the import into one signed commit: not chosen, the history of the sites would be lost in the private monorepo."
