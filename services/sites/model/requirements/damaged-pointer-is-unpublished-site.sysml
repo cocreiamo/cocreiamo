@@ -17,4 +17,14 @@ package DamagedPointerIsUnpublishedSite {
         subject server : Server;
         objective { verify damagedPointerIsUnpublishedSite; }
     }
+
+    verification def test_damaged_pointer_is_unpublished_site_for_any_text {
+        subject server : Server;
+        objective { verify damagedPointerIsUnpublishedSite; }
+    }
+
+    verification def test_damaged_pointer_is_unpublished_site_for_any_text_detects_violation {
+        subject server : Server;
+        objective { verify damagedPointerIsUnpublishedSite; }
+    }
 }

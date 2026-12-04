@@ -27,6 +27,7 @@ pytest_suite(
     sandboxed_off = {
         "test_interfaces.py": "reads the descriptors of the whole tree",
         "test_practice.py": "reads the tracked files of the whole tree",
+        "test_coverage_floor.py": "reads the configuration of every Worker in the tree",
         "test_schemas.py": "reads the tracked files of the whole tree and runs the validator of the machine",
         "test_public_addresses.py": "reads the tracked files of the whole tree",
         "test_security_policy.py": "reads the tracked files of the whole tree",

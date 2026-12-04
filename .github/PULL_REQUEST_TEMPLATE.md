@@ -21,6 +21,7 @@ Only if the repository keeps requirements or decision records; otherwise write
 - A change in behaviour: the requirement it adds or changes, and the test that
   verifies it.
 - A change in architecture: the decision record that records it.
+- A fix: the test that would have caught the defect (see the Tests section of CONTRIBUTING.md).
 -->
 
 #### Special notes for your reviewer:

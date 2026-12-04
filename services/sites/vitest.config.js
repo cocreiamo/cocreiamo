@@ -11,4 +11,13 @@ export default defineConfig({
             miniflare: { bindings: { POINTER_TTL_MS: 0, ...bindingsOf(import.meta.dirname) } },
         }),
     ],
+    test: {
+        coverage: {
+            provider: "istanbul",
+            include: ["src/**"],
+            reportsDirectory: ".cache/coverage",
+            reporter: ["text-summary", "json-summary"],
+            thresholds: { statements: 98 },
+        },
+    },
 });

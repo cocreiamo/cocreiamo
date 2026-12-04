@@ -24,6 +24,14 @@ description = "Run the automated verifications, in the runtime the Worker runs i
 depends = ["install"]
 run = "npm test"
 
+[tasks.test-coverage]
+description = "Run the automated verifications with the coverage of the statements of src/, and fail below the floor of the vitest configuration"
+depends = ["install"]
+run = [
+  "npm run coverage",
+  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" vitest .cache/coverage/coverage-summary.json vitest.config.js',
+]
+
 [tasks."worker:check"]
 description = "Check that the Worker builds from its configuration"
 depends = ["install"]
@@ -73,5 +81,6 @@ depends = [
   "generate:check",
   "lint",
   "worker:check",
+  "test-coverage",
   "requirements:trace",
 ]

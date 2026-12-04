@@ -1,0 +1,33 @@
+package StatementCoverageHasAFloor {
+    private import Shared::*;
+    private import Traceability::*;
+
+    requirement statementCoverageHasAFloor {
+        doc /* The coverage task of every component that has automated tests shall fail when the share of its statements that those tests run falls below the floor that this requirement holds for that component. */
+        @FitnessFunction { trigger = Trigger::review; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-04-patch-times-coverage-floors-and-central-audit-logs"; }
+        @Characteristics { type = RequirementType::quality; rationale = "A fix or a feature that no test runs is not protected against its own regression."; }
+        subject tools : Toolchain;
+        // Statements of the source of each Worker (src/), by istanbul under the Workers test pool; each floor is
+        // the measure of 2026-12-04 rounded down (sites 98.41, status 94.05, build-cache 100), on a developer
+        // machine of 16 vCPU and 14 GB.
+        attribute sitesWorkerStatementCoveragePercent : ScalarValues::Integer = 98;
+        attribute statusWorkerStatementCoveragePercent : ScalarValues::Integer = 94;
+        attribute buildCacheWorkerStatementCoveragePercent : ScalarValues::Integer = 100;
+        // Statements of mise-tasks/ of each folder, run in the process of its tests (a tool that a test
+        // starts as a command is not seen), measured on the same machine and day and rounded down: shared
+        // 78 in 481 s, which is why its task is not part of the 300 s check; infrastructure and architecture
+        // as the ratchet job read them.
+        attribute sharedToolsStatementCoveragePercent : ScalarValues::Integer = 78;
+        attribute infrastructureToolsStatementCoveragePercent : ScalarValues::Integer = 81;
+        attribute architectureToolsStatementCoveragePercent : ScalarValues::Integer = 87;
+    }
+
+    satisfy statementCoverageHasAFloor by toolchain;
+
+    verification def test_statement_coverage_has_a_floor {
+        subject tools : Toolchain;
+        objective { verify statementCoverageHasAFloor; }
+    }
+
+}

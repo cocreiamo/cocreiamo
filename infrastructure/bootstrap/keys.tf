@@ -64,16 +64,16 @@ resource "google_kms_crypto_key" "this" {
 resource "google_kms_crypto_key_iam_binding" "state" {
   crypto_key_id = google_kms_crypto_key.this["infrastructure/state"].id
   role          = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
-  members       = [local.pipeline.plan, local.pipeline.apply]
+  members       = [local.pipeline.plan, local.pipeline.apply, local.pipeline.audit]
 
   depends_on = [google_service_account.pipeline]
 }
 
-# Credentials that only read: both identities.
+# Credentials that only read: the read identities.
 resource "google_kms_crypto_key_iam_binding" "secrets_plan" {
   crypto_key_id = google_kms_crypto_key.this["infrastructure/secrets-plan"].id
   role          = "roles/cloudkms.cryptoKeyDecrypter"
-  members       = [local.pipeline.plan, local.pipeline.apply]
+  members       = [local.pipeline.plan, local.pipeline.apply, local.pipeline.audit]
 
   depends_on = [google_service_account.pipeline]
 }

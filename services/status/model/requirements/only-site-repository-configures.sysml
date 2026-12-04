@@ -20,6 +20,16 @@ package OnlySiteRepositoryConfigures {
         objective { verify onlySiteRepositoryConfigures; }
     }
 
+    verification def test_only_site_repository_configures_for_any_claim {
+        subject monitor : Monitor;
+        objective { verify onlySiteRepositoryConfigures; }
+    }
+
+    verification def test_only_site_repository_configures_for_any_claim_detects_violation {
+        subject monitor : Monitor;
+        objective { verify onlySiteRepositoryConfigures; }
+    }
+
     verification def test_a_repository_that_two_sites_name_configures_none {
         subject monitor : Monitor;
         objective { verify onlySiteRepositoryConfigures; }

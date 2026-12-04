@@ -384,6 +384,42 @@ def test_metrics_series_holds_one_line_per_week_per_measure_detects_violation():
     assert mr.SERIES_HEADER not in lines, "the header is written once"
 
 
+SECURITY = '{"critical": 0, "high": 2, "medium": 5, "low": 1, "median_days_to_patch": 6.5, "libyear": 3.25}'
+
+
+def test_metrics_series_holds_one_line_per_week_per_measure_security_measures(
+    repository,
+):
+    written = mr.append_series(repository, "metrics/series.csv", MONDAY, SECURITY)
+    assert "2026-W49,open_vulnerabilities_high,2,,1" in written
+    assert "2026-W49,open_vulnerabilities_critical,0,,1" in written, "zero is a value"
+    assert "2026-W49,median_days_to_patch,6.5,,1" in written
+    assert "2026-W49,libyear,3.25,,1" in written
+    assert mr.append_series(repository, "metrics/series.csv", MONDAY, SECURITY) == []
+    gaps = mr.security_totals('{"high": 1}')
+    assert gaps["libyear"] is None
+    lines = mr.series_lines("", "2026-W49", gaps, mr.SECURITY_MEASURES)
+    assert "2026-W49,libyear,,,1" in lines, (
+        "a value that was not given is empty, never zero"
+    )
+    without = mr.append_series(repository, "metrics/other.csv", MONDAY)
+    assert not any("libyear" in line for line in without)
+
+
+def test_metrics_series_holds_one_line_per_week_per_measure_security_measures_detects_violation(
+    repository,
+):
+    for text in ("[]", '{"high": -1}', '{"libyear": "3"}', '{"low": true}', "{"):
+        try:
+            mr.security_totals(text)
+        except TypeError, ValueError:
+            continue
+        raise AssertionError(f"{text} was accepted")
+    (repository / "bad.json").write_text('{"high": -1}')
+    ran = run_task_series(repository, "--security", str(repository / "bad.json"))
+    assert ran.returncode == 1 and "non-negative" in ran.stderr
+
+
 def test_metrics_series_is_append_only(repository):
     mr.append_series(repository, "metrics/series.csv", MONDAY)
     git(repository, "add", "-A")

@@ -18,5 +18,14 @@ export default defineConfig({
             miniflare: { bindings: { TEST_MIGRATIONS: migrations, CONTRACT_SITES_WORKFLOW: contract, ...bindingsOf(import.meta.dirname) } },
         }),
     ],
-    test: { setupFiles: ["./tests/setup.js"] },
+    test: {
+        setupFiles: ["./tests/setup.js"],
+        coverage: {
+            provider: "istanbul",
+            include: ["src/**"],
+            reportsDirectory: ".cache/coverage",
+            reporter: ["text-summary", "json-summary"],
+            thresholds: { statements: 94 },
+        },
+    },
 });

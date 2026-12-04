@@ -21,3 +21,20 @@ variable "adopted_repositories" {
   type        = set(string)
   default     = ["cocreiamo", "cocreiamo-private"]
 }
+
+variable "audit_archive_branch" {
+  description = "The one branch whose jobs enter the Environment of the audit archive."
+  type        = string
+  default     = "main"
+
+  validation {
+    condition     = var.audit_archive_branch == "main"
+    error_message = "Only the main branch enters the Environment that writes the audit archive."
+  }
+}
+
+variable "platform_project" {
+  description = "The project of the cloud platform that holds the pipeline identities (the one bootstrap names as local.project)."
+  type        = string
+  default     = "cocreiamo-infrastructure"
+}

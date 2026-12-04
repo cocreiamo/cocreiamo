@@ -305,6 +305,30 @@ run "the_monorepo_main_rule_is_enforced" {
   }
 }
 
+run "the_audit_archive_environment_admits_only_main" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      github_repository_environment.audit_archive.deployment_branch_policy[0].custom_branch_policies,
+      !github_repository_environment.audit_archive.deployment_branch_policy[0].protected_branches,
+      github_repository_environment_deployment_policy.audit_archive_from_main.branch_pattern == "main",
+      github_actions_environment_variable.audit_archive_identity.value != "pipeline-plan@${var.platform_project}.iam.gserviceaccount.com",
+    ])
+    error_message = "The Environment of the writer of the audit archive admits only the main branch, and is not the identity of a pull request."
+  }
+}
+
+run "the_audit_archive_environment_admits_only_main_detects_violation" {
+  command = plan
+
+  variables {
+    audit_archive_branch = "*"
+  }
+
+  expect_failures = [var.audit_archive_branch]
+}
+
 # The green refs and the release tags of the components are never deleted or
 # moved, for everyone.
 run "green_refs_and_release_tags_are_never_moved_or_deleted" {
