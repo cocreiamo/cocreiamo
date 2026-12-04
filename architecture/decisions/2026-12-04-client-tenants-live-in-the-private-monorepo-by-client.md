@@ -15,6 +15,6 @@ applied_in: []
 recorded_by: copilot
 ---
 
-The founder approved the recommendation and asked two questions; the identity and the layout written here are the copilot's answers to them, to be confirmed or corrected by the founder.
+The founder approved the recommendation and asked two questions; the identity and the layout written here are the copilot's answers to them. Confirmed by the founder on 2026-12-04: «si ok ... registra pure e procedi con tutto crea work item».
 
 undo: a later decision moves the units back; nothing is applied by this record.
