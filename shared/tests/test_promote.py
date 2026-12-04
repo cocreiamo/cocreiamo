@@ -69,14 +69,14 @@ def test_component_green_advances_only_on_its_own_pass_detects_violation(tools):
     assert tools.calls("mise") == [], "no check runs after a red test"
 
 
-def test_a_red_check_of_a_dependency_leaves_the_ref_untouched(tools):
+def test_component_green_advances_only_on_its_own_pass_red_check(tools):
     tools.file("red_checks", "//shared:check\n")
     result = promote(tools)
     assert result.returncode != 0
     assert writes(tools) == []
 
 
-def test_a_component_with_no_test_still_runs_its_checks(tools):
+def test_component_green_advances_only_on_its_own_pass_no_test(tools):
     tools.file("tests", "")
     result = promote(tools)
     assert result.returncode == 0, result.stderr
@@ -84,7 +84,7 @@ def test_a_component_with_no_test_still_runs_its_checks(tools):
     assert len(tools.calls("mise")) == 2
 
 
-def test_a_new_green_ref_is_created(tools):
+def test_component_green_advances_only_on_its_own_pass_new_ref(tools):
     result = promote(tools)
     assert result.returncode == 0
     (call,) = writes(tools)
@@ -92,7 +92,7 @@ def test_a_new_green_ref_is_created(tools):
     assert f"sha={SHA}" in call and "ref=refs/heads/green/services/status" in call
 
 
-def test_an_existing_green_ref_advances_without_force(tools):
+def test_component_green_advances_only_on_its_own_pass_existing_ref_without_force(tools):
     tools.file("ref_exists")
     result = promote(tools)
     assert result.returncode == 0

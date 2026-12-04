@@ -93,7 +93,7 @@ def test_check_task_scans_history_for_committed_secrets_detects_violation(tmp_pa
     assert scan(empty).returncode != 0, "an empty history was not scanned"
 
 
-def test_a_finding_is_counted_and_the_value_is_never_printed(tmp_path):
+def test_a_secret_finding_never_prints_its_value_scan(tmp_path):
     value = secret_value()
     leaked = repository(tmp_path / "leaked", ("token.txt", f"token = {value}\n"))
     result = scan(leaked)

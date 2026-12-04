@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# MISE description="Write the generated files of a service, or with --check fail when one is out of date"
 """The generated files of the repository, and the traceability between the
 requirements model and the tests (shared/requirements/requirements-model.md).
 
