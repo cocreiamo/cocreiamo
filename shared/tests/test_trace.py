@@ -7,6 +7,7 @@ companion test feeds it a deliberately wrong input.
 import shutil
 import subprocess
 import sys
+import uuid
 
 import trace_tool as tt
 from sysml_model import ROOT, requirement_docs, sources, verifications
@@ -129,14 +130,14 @@ def adr_source_is_read_from_the_model(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(tt.work_tool, "read_records", lambda root: [])
     model = fixture_model(tmp_path, source)
     assert tt.run(ROOT, False, model, "no-such-directory") == 0
-    folder = ROOT / ".cache" / "adr-fixture"
+    folder = ROOT / ".cache" / f"adr-fixture-{uuid.uuid4().hex}"
     folder.mkdir(parents=True, exist_ok=True)
     try:
         (folder / "0001-other.md").write_text("x")
-        assert tt.run(ROOT, False, model, ".cache/adr-fixture") == 1
+        assert tt.run(ROOT, False, model, str(folder.relative_to(ROOT))) == 1
         assert "adr 0015 is not an ADR of this repository" in capsys.readouterr().err
         (folder / "0015-cache.md").write_text("x")
-        assert tt.run(ROOT, False, model, ".cache/adr-fixture") == 0
+        assert tt.run(ROOT, False, model, str(folder.relative_to(ROOT))) == 0
     finally:
         for path in folder.iterdir():
             path.unlink()

@@ -53,7 +53,8 @@ run = [
 
 [tasks.test]
 description = "Run the tests that cannot run under Bazel; the others are Bazel targets (bazelisk test //shared:all, and the affected job of ci.yml)"
-run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && uv run --locked pytest $files'
+# Four workers: the declared capacity of the hosted runner (running-tests, rule 5), not the processor count of the machine.
+run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && uv run --locked pytest -n 4 $files'
 
 [tasks.setup]
 description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
