@@ -3,11 +3,12 @@ id: "2026-12-03-supply-and-acquisition-records"
 scope: architecture
 title: "ISO 12207 gap: acquisition and supply records"
 type: work-item
-state: open
+state: done
 owner: founder
 author: author / architecture-profile-12207 (sonnet)
 priority: normal
 created: "2026-12-03"
+closed: "2026-12-04"
 satisfies: [conformanceByProfile]
 links:
   - "work/2026-12-03-compliance-profile-12207-2026.md"
@@ -32,3 +33,4 @@ Done when every provider of the register names its acceptance and the form of a 
 
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
 - 2026-12-03, author / iso12207-gaps (opus): partly done. The register of [`strategy/allowed-providers.md`](../architecture/strategy/allowed-providers.md) now names, for each provider, its acceptance (decision record and date) and where its terms are kept; the supply record is three lines of the Log of the delivery work item, with codenames only ([`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md)). Left open for one reason: the item's own acceptance asks for the founder's confirmation of what counts as a client agreement, which only the founder can give.
+- 2026-12-04, author / close-the-12207-profile (sonnet): done. The founder confirmed on 2026-12-04 («per i contratti per ora consideriamoli consulenza quindi ogni caso è a sé ok? per i freelance») that for now each freelance contract is a consulting engagement, each case on its own; this is the confirmation of what counts as a client agreement (decision [`the-12207-profile-is-confirmed-and-freelance-supply-is-consulting`](../architecture/decisions/2026-12-04-the-12207-profile-is-confirmed-and-freelance-supply-is-consulting.md)). The supply record is now one per engagement, with its template and rule in [`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md); the records of real clients live in `cocreiamo-private` under `freelance/<client>/` and never here. Acquisition was done on 2026-12-03: each provider of the register names its acceptance and where its terms are kept (the server provider is added with the decision of its purchase). No record of a real client is written in this repository; opening the first one in the private monorepo is a step of the founder's session.

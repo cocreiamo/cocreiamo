@@ -100,16 +100,17 @@ run "test_R20_main_branch_protected" {
   }
 }
 
-# The standard of the organization is the squash merge; no decision asks for
-# another method, so a main rule that allows the merge commit or the rebase
-# is a difference from it.
+# The standard of the organization is the squash merge; the private monorepo
+# also allows the merge commit, so that an import keeps its history (decision
+# 2026-12-04-the-private-monorepo-also-merges-with-a-merge-commit). Any other
+# main rule that allows the merge commit or the rebase is a difference.
 run "every_main_rule_merges_by_squash_only" {
   command = plan
 
   assert {
     condition = alltrue([
       for name, rule in github_repository_ruleset.this :
-      rule.rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"])
+      toset(rule.rules[0].pull_request[0].allowed_merge_methods) == toset(name == "cocreiamo-private-main" ? ["merge", "squash"] : ["squash"])
       if length(rule.rules[0].pull_request) > 0
     ])
     error_message = "A main rule allows the squash merge only."

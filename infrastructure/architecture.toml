@@ -204,7 +204,7 @@ what = "proposes updates, to every repository it lists"
 [[edges]]
 from = "repo:infrastructure"
 to = "repo:cocreiamo-private"
-what = "proposes updates"
+what = "proposes updates; hands a key over, to mirror the client sites"
 
 [[edges]]
 from = "repo:infrastructure"

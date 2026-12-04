@@ -84,6 +84,33 @@ resource "github_actions_environment_variable" "audit_archive_identity" {
   value         = "pipeline-audit@${var.platform_project}.iam.gserviceaccount.com"
 }
 
+# Where the private monorepo mirrors the client sites to their own
+# repositories (Copybara): the App that proposes updates writes contents and
+# workflow files there, so its key is read only from the default branch.
+# Its key is handed over by the pipeline (secrets/handovers).
+resource "github_repository_environment" "client_sites" {
+  repository  = "cocreiamo-private"
+  environment = "client-sites"
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "client_sites_from_main" {
+  repository     = "cocreiamo-private"
+  environment    = github_repository_environment.client_sites.environment
+  branch_pattern = "main"
+}
+
+resource "github_actions_environment_variable" "client_sites_app" {
+  repository    = "cocreiamo-private"
+  environment   = github_repository_environment.client_sites.environment
+  variable_name = "BOT_APP_CLIENT_ID"
+  value         = "Iv23lilczWQ3Po0SKHjh"
+}
+
 # The Apps of the product's agents (record `work/2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md`), one for each role:
 # every workflow of the agents runs from the default branch, so each key
 # lives in an Environment that only that branch enters, handed over by the
