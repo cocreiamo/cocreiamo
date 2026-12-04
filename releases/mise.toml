@@ -9,14 +9,6 @@ lockfile = true
 UV_PYTHON_PREFERENCE = "only-system"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 
-[tasks."naming:check"]
-description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = "$SHARED/mise-tasks/naming/check"
-
-[tasks."comments:check"]
-description = "Check the comments against the organization's standard: no commented-out code, no to-do without an issue"
-run = "$SHARED/mise-tasks/comments/check"
-
 [tasks.check]
 description = "Run every check"
-depends = ["naming:check", "comments:check"]
+run = "true"

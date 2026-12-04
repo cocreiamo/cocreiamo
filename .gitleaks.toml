@@ -7,5 +7,5 @@ description = "A generated list of the names of tests: a test name read as an AP
 paths = ['''infrastructure/tests/pending\.toml''']
 
 [[allowlists]]
-description = "Third-party code is never changed by hand; its test fixtures and examples hold fake keys"
+description = "Our checks never run on third-party code (decision 2026-12-04-our-checks-never-run-on-third-party-code)"
 paths = ['''third_party/.*''']
