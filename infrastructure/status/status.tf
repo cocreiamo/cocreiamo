@@ -1,8 +1,11 @@
-# One monitor for every site (ADR-0017): a scheduled Worker puts the checks
+# One monitor for every site (ADR-0017); the page of a site at status.<site> is
+# in its tenant's cell (ADR-0023): a scheduled Worker puts the checks
 # in a queue, keeps in a database only what changes, and serves each site's
 # page at status.<site>. No data of the checks is kept in a repository.
 
 locals {
+  account_id = module.contract.account_id
+
   # The names of the permissions as the platform lists them.
   permissions = {
     worker_script = "Workers Scripts Write"
@@ -20,12 +23,12 @@ data "cloudflare_account_api_token_permission_groups_list" "this" {
   provider = cloudflare.tokens
   for_each = local.permissions
 
-  account_id = var.account_id
+  account_id = local.account_id
   name       = urlencode(each.value)
 }
 
 resource "cloudflare_d1_database" "status" {
-  account_id            = var.account_id
+  account_id            = local.account_id
   name                  = "status"
   primary_location_hint = "weur"
   # Said, not left to the platform: left out, every plan shows the database
@@ -34,7 +37,7 @@ resource "cloudflare_d1_database" "status" {
 }
 
 resource "cloudflare_queue" "checks" {
-  account_id = var.account_id
+  account_id = local.account_id
   queue_name = "status-checks"
 }
 
@@ -43,7 +46,7 @@ resource "cloudflare_queue" "checks" {
 resource "cloudflare_account_token" "deploy" {
   provider = cloudflare.tokens
 
-  account_id = var.account_id
+  account_id = local.account_id
   name       = "deploys the Worker of the status pages"
 
   policies = [{
@@ -54,13 +57,13 @@ resource "cloudflare_account_token" "deploy" {
       { id = local.permission.database },
       { id = local.permission.queue },
     ]
-    resources = jsonencode({ "com.cloudflare.api.account.${var.account_id}" = "*" })
+    resources = jsonencode({ "com.cloudflare.api.account.${local.account_id}" = "*" })
   }]
 }
 
 locals {
   secrets = {
-    CLOUDFLARE_ACCOUNT_ID = var.account_id
+    CLOUDFLARE_ACCOUNT_ID = local.account_id
     CLOUDFLARE_API_TOKEN  = cloudflare_account_token.deploy.value
   }
 }
@@ -70,8 +73,8 @@ locals {
 # condition written in it cannot keep a credential from a branch. The
 # credentials of the deploy are its secrets.
 resource "github_repository_environment" "deploy" {
-  repository  = var.worker_repository
-  environment = var.worker_environment
+  repository  = module.contract.worker_repository
+  environment = module.contract.status_environment
 
   deployment_branch_policy {
     protected_branches     = false
@@ -80,7 +83,7 @@ resource "github_repository_environment" "deploy" {
 }
 
 resource "github_repository_environment_deployment_policy" "deploy_from_main" {
-  repository     = var.worker_repository
+  repository     = module.contract.worker_repository
   environment    = github_repository_environment.deploy.environment
   branch_pattern = "main"
 }
@@ -88,18 +91,8 @@ resource "github_repository_environment_deployment_policy" "deploy_from_main" {
 resource "github_actions_environment_secret" "worker" {
   for_each = toset(keys(local.secrets))
 
-  repository  = var.worker_repository
+  repository  = module.contract.worker_repository
   environment = github_repository_environment.deploy.environment
   secret_name = each.key
   value       = local.secrets[each.key]
-}
-
-# The page of a site answers at status.<site>, served by the Worker.
-resource "cloudflare_workers_custom_domain" "page" {
-  for_each = var.hostnames
-
-  account_id = var.account_id
-  zone_id    = one([for zone, id in var.zones : id if each.value == zone || endswith(each.value, ".${zone}")])
-  hostname   = "status.${each.value}"
-  service    = var.worker_name
 }

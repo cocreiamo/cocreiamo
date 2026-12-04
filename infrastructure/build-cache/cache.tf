@@ -19,12 +19,12 @@ data "cloudflare_account_api_token_permission_groups_list" "this" {
   provider = cloudflare.tokens
   for_each = local.permissions
 
-  account_id = var.account_id
+  account_id = local.account_id
   name       = urlencode(each.value)
 }
 
 resource "cloudflare_r2_bucket" "cache" {
-  account_id = var.account_id
+  account_id = local.account_id
   name       = var.bucket
   location   = "weur"
 }
@@ -32,7 +32,7 @@ resource "cloudflare_r2_bucket" "cache" {
 # What a build stored is removed by age: the storage does not know when a
 # file was last read.
 resource "cloudflare_r2_bucket_lifecycle" "cache" {
-  account_id  = var.account_id
+  account_id  = local.account_id
   bucket_name = cloudflare_r2_bucket.cache.name
 
   # Each rule states both what it removes and when an upload in parts that
@@ -54,7 +54,7 @@ resource "cloudflare_r2_bucket_lifecycle" "cache" {
 }
 
 resource "cloudflare_r2_custom_domain" "cache" {
-  account_id  = var.account_id
+  account_id  = local.account_id
   bucket_name = cloudflare_r2_bucket.cache.name
   zone_id     = local.zone
   domain      = var.hostname
@@ -65,7 +65,7 @@ resource "cloudflare_r2_custom_domain" "cache" {
 # The name at which a job asks the Worker for credentials: another name
 # than the bucket's, so that reading never passes through the Worker.
 resource "cloudflare_workers_custom_domain" "credentials" {
-  account_id = var.account_id
+  account_id = local.account_id
   zone_id    = one([for zone, id in var.zones : id if var.credentials_hostname == zone || endswith(var.credentials_hostname, ".${zone}")])
   hostname   = var.credentials_hostname
   service    = var.worker_name
@@ -78,14 +78,14 @@ resource "cloudflare_workers_custom_domain" "credentials" {
 resource "cloudflare_account_token" "parent" {
   provider = cloudflare.tokens
 
-  account_id = var.account_id
+  account_id = local.account_id
   name       = "the Worker of the build cache derives credentials from it"
 
   policies = [{
     effect            = "allow"
     permission_groups = [{ id = local.permission.bucket_items }]
     resources = jsonencode({
-      "com.cloudflare.edge.r2.bucket.${var.account_id}_default_${cloudflare_r2_bucket.cache.name}" = "*"
+      "com.cloudflare.edge.r2.bucket.${local.account_id}_default_${cloudflare_r2_bucket.cache.name}" = "*"
     })
   }]
 }
@@ -95,7 +95,7 @@ resource "cloudflare_account_token" "parent" {
 resource "cloudflare_account_token" "deploy" {
   provider = cloudflare.tokens
 
-  account_id = var.account_id
+  account_id = local.account_id
   name       = "deploys the Worker of the build cache"
 
   policies = [{
@@ -104,7 +104,7 @@ resource "cloudflare_account_token" "deploy" {
       { id = local.permission.worker_script },
       { id = local.permission.account_read },
     ]
-    resources = jsonencode({ "com.cloudflare.api.account.${var.account_id}" = "*" })
+    resources = jsonencode({ "com.cloudflare.api.account.${local.account_id}" = "*" })
   }]
 }
 
@@ -112,9 +112,9 @@ resource "cloudflare_account_token" "deploy" {
 # and the three values it stores in the Worker as secrets.
 locals {
   secrets = {
-    CLOUDFLARE_ACCOUNT_ID       = var.account_id
+    CLOUDFLARE_ACCOUNT_ID       = local.account_id
     CLOUDFLARE_API_TOKEN        = cloudflare_account_token.deploy.value
-    R2_ACCOUNT_ID               = var.account_id
+    R2_ACCOUNT_ID               = local.account_id
     R2_PARENT_ACCESS_KEY_ID     = cloudflare_account_token.parent.id
     R2_PARENT_SECRET_ACCESS_KEY = sha256(cloudflare_account_token.parent.value)
   }
@@ -125,7 +125,7 @@ locals {
 # condition written in it cannot keep a credential from a branch. The
 # credentials of the deploy are its secrets.
 resource "github_repository_environment" "deploy" {
-  repository  = var.worker_repository
+  repository  = module.contract.worker_repository
   environment = var.worker_environment
 
   deployment_branch_policy {
@@ -135,7 +135,7 @@ resource "github_repository_environment" "deploy" {
 }
 
 resource "github_repository_environment_deployment_policy" "deploy_from_main" {
-  repository     = var.worker_repository
+  repository     = module.contract.worker_repository
   environment    = github_repository_environment.deploy.environment
   branch_pattern = "main"
 }
@@ -143,7 +143,7 @@ resource "github_repository_environment_deployment_policy" "deploy_from_main" {
 resource "github_actions_environment_secret" "worker" {
   for_each = toset(keys(local.secrets))
 
-  repository  = var.worker_repository
+  repository  = module.contract.worker_repository
   environment = github_repository_environment.deploy.environment
   secret_name = each.key
   value       = local.secrets[each.key]

@@ -246,3 +246,56 @@ run "test_R47_one_list_of_the_sites" {
     error_message = "A site has no status page unless its input says so."
   }
 }
+
+run "mail_is_forwarded_or_dropped" {
+  command = plan
+
+  variables {
+    sites = {}
+    catch_all = {
+      plain-example-0 = { enabled = true, forward_to = ["someone@example.org"] }
+      other-example-0 = { enabled = false }
+    }
+  }
+
+  assert {
+    condition     = cloudflare_email_routing_catch_all.this["plain-example-0"].actions[0].type == "forward"
+    error_message = "A zone with an address forwards to it."
+  }
+  assert {
+    condition     = cloudflare_email_routing_catch_all.this["other-example-0"].actions[0].type == "drop"
+    error_message = "A zone without an address drops."
+  }
+}
+
+run "a_rule_that_is_on_without_an_address_is_refused" {
+  command = plan
+
+  variables {
+    sites = {}
+    catch_all = {
+      plain-example-0 = { enabled = true }
+    }
+  }
+
+  expect_failures = [var.catch_all]
+}
+
+run "mail_that_is_sent_tracks_no_reader" {
+  command = plan
+
+  variables {
+    sites = {}
+    sending = {
+      plain-example-0 = { id = 1, domain = "example.org" }
+    }
+  }
+
+  assert {
+    condition = alltrue([
+      for domain in mailtrap_domain.sending :
+      !domain.open_tracking_enabled && !domain.click_tracking_enabled
+    ])
+    error_message = "Sent mail must not record who opens it or which link is followed."
+  }
+}
