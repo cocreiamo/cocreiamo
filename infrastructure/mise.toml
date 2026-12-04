@@ -49,7 +49,7 @@ run = [
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
-run = "$SHARED/mise-tasks/requirements/trace"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}}'
 
 [tasks.test]
 description = "Run the automated verifications"
