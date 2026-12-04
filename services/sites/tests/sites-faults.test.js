@@ -94,7 +94,7 @@ describe("the path a request asks for", () => {
         ["/about/", { file: "about/index.html" }],
         ["/about", { redirect: "/about/" }],
         ["/file.css", { file: "file.css" }],
-    ])("test_resolve_of_%s", (path, expected) => {
+    ])("test_request_path_resolved_or_refused", (path, expected) => {
         expect(resolve(path)).toEqual(expected);
     });
 
