@@ -149,6 +149,24 @@ run "test_acting_credentials_live_where_only_the_default_branch_enters" {
     ])
     error_message = "A job must enter the environment that promotes only from the default branch."
   }
+
+  assert {
+    condition = alltrue([
+      for environment in concat(
+        [github_repository_environment.updates, github_repository_environment.prepare_release, github_repository_environment.sync_forks],
+        values(github_repository_environment.agent),
+      ) : environment.deployment_branch_policy[0].custom_branch_policies && !environment.deployment_branch_policy[0].protected_branches
+    ])
+    error_message = "Every Environment that holds a credential which acts must be entered only by its custom branch rule."
+  }
+
+  assert {
+    condition = alltrue(concat(
+      [for policy in [github_repository_environment_deployment_policy.updates_from_main, github_repository_environment_deployment_policy.prepare_release_from_main, github_repository_environment_deployment_policy.sync_forks_from_main] : policy.branch_pattern == "main"],
+      [for policy in values(github_repository_environment_deployment_policy.agent_from_main) : policy.branch_pattern == "main"],
+    ))
+    error_message = "The branch rule of every Environment that holds a credential which acts must name the default branch only."
+  }
 }
 
 # The branch that claims a work record is never rewritten, and nobody

@@ -102,7 +102,6 @@
 - [Automatic approval of applies, 3 of 3: versioned, recoverable state](2026-12-03-approve-applies-by-the-pipeline-3-versioned-recoverable-state.md): owner platform
 - [Bring the monorepo repository into service: push its history, enforce its rule, reach it with the Apps](2026-12-03-bring-the-monorepo-repository-into-service.md): owner platform
 - [Bring back the review of the code owners when the AI author App opens the pull requests](2026-12-03-return-code-owner-review-for-the-ai-author-pull-requests.md): owner platform
-- [Checks still to write for the requirements extracted from what exists](2026-12-03-write-the-checks-of-the-reverse-extracted-requirements.md): owner platform
 
 ### Decision request
 
@@ -197,6 +196,7 @@
 - [Automatic approval of applies, 2 of 3: the reviewer verdict required before an apply](2026-12-03-approve-applies-by-the-pipeline-2-the-reviewer-verdict.md): owner platform
 - [Remove the state objects the moved tenant units left under their old paths (founder's approval)](2026-12-03-remove-the-unused-state-of-the-moved-tenant-units.md): owner platform
 - [Requirements: resolve the unknown sources and adopt the shared source library](2026-12-03-resolve-the-unknown-sources-and-adopt-the-source-library.md): owner platform
+- [Checks still to write for the requirements extracted from what exists](2026-12-03-write-the-checks-of-the-reverse-extracted-requirements.md): owner platform
 
 ### Decision request
 
