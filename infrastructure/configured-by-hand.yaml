@@ -104,7 +104,7 @@ github:
   - what: the dependency graph of the repository cocreiamo/architecture (Settings, Advanced Security, Dependency graph, enabled)
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)
-    why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`
+    why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`. cocreiamo-updates was installed on it on 2026-12-04, so that the drift check can record a difference
   - what: the installations of the Apps cocreiamo-infrastructure and cocreiamo-infrastructure-plan on the repository cocreiamo (the monorepo)
     why: the platform lets only a person's sign-in change which repositories an installation reaches, not an App (GAP-010); done on 2026-12-04 so that the pipeline, which now runs from the monorepo, can plan and apply to GitHub
   - what: the role each repository holds on a released package for its workflows (the repository that publishes writes it, the product reads it)

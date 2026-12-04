@@ -4,8 +4,8 @@ package InventoryOfProductionIsGenerated {
 
     requirement inventoryOfProductionIsGenerated {
         @FitnessFunction { trigger = Trigger::commit; }
-        @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
-        doc /* The repository shall hold an inventory of the components, the artefacts and the kinds of account of production, written by the generator from the declaration of the map and never by hand, and the declaration shall be refused when it lists no component, no artefact or no account, or a line that says fewer than four words. */
+        @Source { kind = SourceKind::decision; decision = "2026-12-04-the-inventory-of-production-is-printed-where-it-is-read"; }
+        doc /* The repository shall print, on demand, an inventory of the components, the artefacts and the kinds of account of production, written by the generator from the declaration of the map and never held as a file, and the declaration shall be refused when it lists no component, no artefact or no account, or a line that says fewer than four words. */
         subject sys : System;
     }
 

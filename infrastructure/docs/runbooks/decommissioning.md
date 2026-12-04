@@ -7,7 +7,7 @@ A destroy of live resources is approved by the founder for that plan only, after
 ## Before
 
 - The founder has decided, and the decision is a record in `architecture/decisions/` with the thing named and an `undo:` line that says plainly when it is one-way (a deleted repository is: its history stays only in the monorepo that took it).
-- The inventory (`docs/inventory.md`, generated) says what the thing is and who administers it.
+- The inventory (`mise run //infrastructure:inventory:show`, printed from `architecture.toml`) says what the thing is and who administers it.
 
 ## Steps
 
