@@ -87,6 +87,9 @@ def test_every_requirement_has_source_detects_violation(tmp_path, monkeypatch, c
     assert faults({"R1": [{**clause, "clause": "The system shall"}]})[0], "text"
     for number in ("A.2", "A.2.1", "A2", "5.2.5(b)", "6.4.11"):
         assert faults({"R1": [{**clause, "clause": number}]}) == ([], []), number
+    uuid = "f6f7737f-25a9-4317-8de2-09bf59f29b5b"
+    assert faults({"R1": [{**clause, "clause": uuid}]}) == ([], []), "an activity id"
+    assert faults({"R1": [{**clause, "clause": uuid[:-1]}]})[0], "a cut id"
     for number in ("A.", ".2", "AA.2", "A.2.", "A..2"):
         assert faults({"R1": [{**clause, "clause": number}]})[0], number
     adr = {"kind": "adr", "adr": "0015"}

@@ -49,7 +49,10 @@ KINDS = ("clause", "stakeholder", "decision", "adr")
 UNKNOWN = "unknown"
 DECISION_ID = re.compile(r"^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$")
 # A clause number: `5.2.5`, `5.2.5(b)`, the old `A2`, and an annex clause `A.2` or `A.2.1`.
-CLAUSE_NUMBER = re.compile(r"^([A-Za-z]\.?)?\d+(\.\d+)*(\([a-z0-9]+\))?$")
+CLAUSE_NUMBER = re.compile(
+    r"^(([A-Za-z]\.?)?\d+(\.\d+)*(\([a-z0-9]+\))?"
+    r"|[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})$"
+)
 ADR_NUMBER = re.compile(r"^\d{4}$")
 STAKEHOLDER_ID = re.compile(r"^[A-Za-z0-9]+([.-][A-Za-z0-9]+)*$")
 FIELD_OF_KIND = {
