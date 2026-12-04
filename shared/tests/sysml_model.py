@@ -48,10 +48,10 @@ __all__ = [
 ]
 
 
-def export_model(source="requirements", build=True):
+def export_model(source="requirements", build=True, exported=None):
     """Elements of the model of this repository (or of a SysML file), by id. `build=False`
-    reads the export a caller has just built."""
-    return _export_model(source, root=ROOT, build=build)
+    reads the export a caller has just built; `exported` is the path of one already built."""
+    return _export_model(source, root=ROOT, build=build, exported=exported)
 
 
 def defined_function_names(directory):
