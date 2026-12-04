@@ -18,6 +18,7 @@
 - [Delete GitHub issues after export and switch issues off (platform)](2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch.md): owner platform, priority high
 - [The coordinator session becomes a copilot: briefs are work items in git, not temporary files](2026-12-03-the-coordinator-session-becomes-a-copilot-briefs.md): owner founder/copilot, priority high
 - [\`touches\` binding: judge check and coordinator rule](2026-12-03-touches-binding-judge-check-and-coordinator-rule.md): owner platform, priority high
+- [An update of a created repository sends merge settings it cannot read](2026-12-04-an-update-of-a-created-repository-sends-merge-settings-it-cannot-read.md): owner founder, priority high
 - [Protect the main branch of the public monorepo](2026-12-04-protect-the-main-branch-of-the-public-monorepo.md): owner platform, priority high
 - [Release each component from its own green](2026-12-04-release-each-component-from-its-own-green.md): owner platform, priority high
 - [Remove the old repository from the federation](2026-12-04-remove-the-old-repository-from-the-federation.md): owner platform, priority high
@@ -52,6 +53,7 @@
 - [ISO 12207 gap: concerns without a requirement and the agreement of the users](2026-12-03-stakeholder-concerns-without-a-requirement.md): owner founder, priority normal
 - [ISO 12207 gap: acquisition and supply records](2026-12-03-supply-and-acquisition-records.md): owner founder, priority normal
 - [Compliance profile of OWASP DSOMM 5.1.0](2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md): owner founder, priority normal
+- [Decide on the tenant as the unit of infrastructure](2026-12-04-decide-on-the-tenant-as-the-unit-of-infrastructure.md): owner platform, priority normal
 - [DSOMM gap: evaluate a component before adopting it](2026-12-04-evaluate-a-component-before-adopting-it.md): owner platform, priority normal
 - [DSOMM gap: harden and probe the Workers and the sites](2026-12-04-harden-and-probe-the-workers-and-the-sites.md): owner platform, priority normal
 - [How objects in queries and commands show which context owns them](2026-12-04-how-objects-in-queries-and-commands-show-their-context.md): owner platform, priority normal
