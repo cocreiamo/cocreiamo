@@ -6,13 +6,14 @@ A test that cannot run in the sandbox is listed with the reason, never tagged si
 load("@pypi//:requirements.bzl", "requirement")
 load("@rules_python//python:defs.bzl", "py_test")
 
-def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, directory = "tests", data = []):
+def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, mise_only = {}, directory = "tests", data = []):
     """Declares one test per file in `hermetic`; the files not yet hermetic stay under mise until converted.
 
     Args:
         hermetic: the test files that need nothing outside the sandbox.
         sandboxed_off: test file to the reason it needs tools of the machine; run without the sandbox.
         networked: test file to the reason it needs the network; run in the sandbox with the network.
+        mise_only: test file to the reason it cannot run inside Bazel (it starts Bazel, which the running one locks); the `test` task of the folder runs it, and the coverage test of shared/tests counts it as named.
         directory: the folder of the test files, relative to the package.
         data: more files the tests read.
     """

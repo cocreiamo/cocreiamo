@@ -6,6 +6,7 @@ load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 pytest_suite(
     hermetic = [
         "test_citations.py",
+        "test_components_show.py",
         "test_dispatcher.py",
         "test_due.py",
         "test_flaky.py",
@@ -24,14 +25,17 @@ pytest_suite(
         "test_workflows.py",
     ],
     sandboxed_off = {
-        "test_comments.py": "runs mise",
-        "test_files.py": "runs reuse, actionlint and zizmor",
-        "test_hooks.py": "runs the hooks with the shell of the machine",
+        "test_test_coverage.py": "reads the whole tree to find the test files",
+        "test_records.py": "runs adrs",
+        "test_root_tasks.py": "runs mise and pnpm",
+    },
+    mise_only = {
+        "test_comments.py": "runs mise tasks, which run bazelisk",
+        "test_files.py": "runs mise tasks that run bazelisk",
+        "test_hooks.py": "runs the hooks with the machine shell and its temporary root",
         "test_lots.py": "runs bazelisk",
         "test_model.py": "runs bazelisk",
-        "test_records.py": "runs adrs",
         "test_requirement_quality.py": "runs bazelisk",
-        "test_root_tasks.py": "runs mise and pnpm",
         "test_standards.py": "runs bazelisk",
         "test_trace.py": "runs bazelisk",
     },
