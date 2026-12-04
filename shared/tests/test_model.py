@@ -290,6 +290,8 @@ CHECKS = {
         "hookRefusesRecursiveRemovalOfTemporaryRoot",
         "hookRefusesSleepLoops",
         "hookRefusesBarePython",
+        "testsDeclareTheirIndependence",
+        "workersFollowTheDeclaredCapacity",
         "hookRefusesPlatformPolling",
         "hooksFollowTheNeutralContract",
         "agentAdapterOnlyTranslates",
