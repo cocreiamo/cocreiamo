@@ -11,7 +11,11 @@ scope: infrastructure
 satisfies: none
 satisfies-reason: "a defect of the source-control unit found by the first applies from the monorepo"
 outcome: change
-links: ["infrastructure/source-control/repositories.tf", "infrastructure/repositories.json"]
+links:
+  [
+    "infrastructure/source-control/repositories.tf",
+    "infrastructure/repositories.json",
+  ]
 touches: ["infrastructure/source-control/repositories.tf"]
 ---
 
