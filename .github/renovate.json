@@ -13,5 +13,12 @@
             "matchDepTypes": ["required_version"],
             "enabled": false
         }
+    ],
+    "ignorePaths": [
+        "**/node_modules/**",
+        "**/vendor/**",
+        "**/examples/**",
+        "**/__fixtures__/**",
+        "third_party/**"
     ]
 }

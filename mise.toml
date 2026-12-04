@@ -46,6 +46,10 @@ jq = "1.8.2"
 SHARED = "{{config_root}}/shared"
 UV_PYTHON_PREFERENCE = "only-system"
 PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+FOLDERS = "architecture infrastructure releases services/build-cache services/sites services/status shared www"
+SYSML_PILOT_RELEASE = "2026-09.1"
+SYSML_PILOT_VERSION = "0.63.1"
+SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
 
 [tasks."root:check"]
 description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file"
@@ -56,6 +60,9 @@ run = [
   "mise run generate:check",
   "mise run work:check",
   "mise run work:index:check",
+  "mise run naming:check",
+  "mise run comments:check",
+  "mise run lint",
   "prettier --check .",
   "taplo fmt --check",
   "typos",
@@ -97,6 +104,7 @@ run = [
   "mise run //services/status:check",
   "mise run //releases:check",
   "mise run //www:check",
+  "mise run adr:check",
   "mise run root:check",
 ]
 
@@ -111,3 +119,93 @@ run = "$SHARED/mise-tasks/work/index/_default --root ."
 [tasks."work:index:check"]
 description = "Fail when work/INDEX.md differs from what work:index writes"
 run = "$SHARED/mise-tasks/work/index/check --root ."
+
+[tasks."naming:check"]
+description = "Check the names of every folder against the organization's register and the folder's own"
+run = '''
+status=0
+for d in $FOLDERS; do
+  [ -f "$d/naming.toml" ] || continue
+  "$SHARED/mise-tasks/naming/check" --root "$d" || status=1
+done
+exit $status
+'''
+
+[tasks."comments:check"]
+description = "Check the comments of every folder: no commented-out code, no to-do without an id"
+run = '''
+status=0
+for d in $FOLDERS; do "$SHARED/mise-tasks/comments/check" --root "$d" || status=1; done
+exit $status
+'''
+
+[tasks."adr:check"]
+description = "Check the architecture records of every folder that keeps them"
+run = '''
+status=0
+for d in $FOLDERS; do
+  [ -f "$d/adrs.toml" ] || continue
+  (cd "$d" && adrs doctor --warnings-as-errors) || status=1
+done
+exit $status
+'''
+
+[tasks.lint]
+description = "Lint the Python of the monorepo"
+run = ["ruff check .", "ruff format --check ."]
+
+[tasks.ci]
+description = "Run the checks of the folders a change touches, against the default branch, then the checks that span the folders"
+run = '''
+base=$(git merge-base origin/main HEAD)
+"$SHARED/mise-tasks/ci/changed" --base "$base" --head HEAD | while IFS== read -r name touched; do
+  [ "$touched" = true ] || continue
+  if [ "$name" = root ]; then mise run root:check; continue; fi
+  for d in $FOLDERS; do [ "${d//\//-}" = "$name" ] && mise run "//$d:check"; done
+done
+'''
+
+[tasks."git:tidy"]
+description = "Remove the local worktrees and branches whose remote branch is gone (merged)"
+run = '''
+git fetch --prune --quiet
+git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | while read -r branch; do
+  path=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')
+  [ -n "$path" ] && git worktree remove "$path"
+  git branch -D "$branch"
+done
+git worktree prune
+'''
+
+[tasks."pre-commit"]
+description = "Git pre-commit hook: formatting and spelling of the staged files"
+run = '''
+files=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -n "$files" ] || exit 0
+echo "$files" | xargs prettier --check --ignore-unknown
+echo "$files" | grep -E '\.toml$' | xargs -r taplo fmt --check
+echo "$files" | xargs typos
+echo "$files" | grep -E '\.py$' | xargs -r ruff check
+echo "$files" | grep -E '\.py$' | xargs -r ruff format --check
+'''
+
+[tasks."commit-msg"]
+description = "Git commit-msg hook: the message follows Conventional Commits"
+run = "committed --commit-file"
+
+[tasks."pre-push"]
+description = "Git pre-push hook: no secret leaves the machine"
+depends = ["secrets:check"]
+
+[tasks."post-merge"]
+description = "Git post-merge hook: remove what was merged"
+depends = ["git:tidy"]
+
+[tasks."hooks:install"]
+description = "Install the four git hooks of the monorepo"
+run = [
+  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
+  "mise generate git-pre-commit --write --hook commit-msg --task commit-msg",
+  "mise generate git-pre-commit --write --hook pre-push --task pre-push",
+  "mise generate git-pre-commit --write --hook post-merge --task post-merge",
+]
