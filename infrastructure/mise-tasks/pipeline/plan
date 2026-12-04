@@ -6,8 +6,7 @@
 #   artifact/plans/   the plan of each unit, encrypted by OpenTofu
 #   artifact/units    the units whose plan is not empty, one per line
 #   artifact/plan.log.enc.json   everything OpenTofu printed, encrypted
-#   summary.md        addresses and actions, and what differs of the Apps
-#                     and of the merge settings:
+#   summary.md        addresses and actions, and what differs of the Apps:
 #                     the only public output
 #
 # GAP-002: the official action prints what this task keeps out of the log.
@@ -71,27 +70,16 @@ apps=0
 } >>"$out/summary.md"
 if [ "$apps" != 0 ]; then status=1; fi
 
-# The merge settings of the repositories (ADR-0019): a difference is a change
-# the apply makes, like a unit's, so it does not fail the plan.
-merge=0
-{
-    echo
-    echo "### Merge settings"
-    echo
-    "$(dirname "$0")/merge-settings" 2>&1 || merge=$?
-} >>"$out/summary.md"
-
 # Whether the pipeline may approve the apply by itself (ADR-0021). Only the plan
 # of a merge to main is classified: that is the commit an apply runs from.
 if [ "${GITHUB_EVENT_NAME:-}" = push ]; then
     classify=(--json-dir "$out/json" --units "$out/artifact/units" --changed-from HEAD~1 --summary "$out/summary.md")
     if [ "$apps" != 0 ]; then classify+=(--apps-differ); fi
-    if [ "$merge" != 0 ]; then classify+=(--merge-differ); fi
     "$(dirname "$0")/classify" "${classify[@]}" >/dev/null
 fi
 rm -rf "$out/json"
 
 if [ -n "${GITHUB_OUTPUT:-}" ]; then
-    if [ -s "$out/artifact/units" ] || [ "$apps" != 0 ] || [ "$merge" != 0 ]; then echo "changes=true"; else echo "changes=false"; fi >>"$GITHUB_OUTPUT"
+    if [ -s "$out/artifact/units" ] || [ "$apps" != 0 ]; then echo "changes=true"; else echo "changes=false"; fi >>"$GITHUB_OUTPUT"
 fi
 exit "$status"

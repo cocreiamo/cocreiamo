@@ -20,5 +20,5 @@ State on 2026-12-03. It is replaced, not appended to, at the next handover.
 - The hooks refuse loops that read GitHub.
 - REST hides the merge settings from a read-only identity; GraphQL shows them (GAP-007).
 - A ruleset that forbids deletion on every branch blocked the merge queue (see the learning of 2026-12-01).
-- After a merge-settings apply (ADR 0019), read the settings back to verify that it really applied.
+- After an apply of the bootstrap that sets merge settings (ADR 0019), read the settings back to verify that it really applied.
 - Learnings of the same period, already filed: `ignore_changes` on an attribute the provider misreads, the Terragrunt cache found as units, plans under HEAD, organization interfaces needing a counted project, the federation subject naming the repository by id.

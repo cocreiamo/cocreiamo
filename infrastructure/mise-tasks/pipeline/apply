@@ -28,10 +28,6 @@ while read -r unit; do
     filter+=(--filter "./$unit")
 done <"$out/artifact/units"
 
-# The merge settings, which no unit can manage (ADR-0019), from the same commit
-# the plan read.
-"$(dirname "$0")/merge-settings" --apply
-
 if [ "${#filter[@]}" = 0 ]; then echo "nothing to apply" && exit 0; fi
 
 status=0

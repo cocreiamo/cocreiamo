@@ -59,8 +59,6 @@ LEGACY = {
     "pipeline:handover",
     "pipeline:heartbeat",
     "pipeline:leak-check",
-    "pipeline:merge-settings",
-    "pipeline:token-permissions",
     "requirements:language",
     "work:next",
     "work:trailers",

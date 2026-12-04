@@ -12,7 +12,7 @@ secrets_and_keys:
   - what: the first credential of each platform (the token or App key the code itself authenticates with)
     why: something must exist before the code can run; it is created in the platform's console and stored in secrets/
   - what: the Cloudflare token that creates the other Cloudflare tokens
-    why: a token created by another token may not manage tokens (verified on 2026-11-01 in the previous repository; to verify again). It changes tokens and nothing else; the permissions it gives the pipeline's tokens are declared in secrets/token-permissions
+    why: a token created by another token may not manage tokens (verified on 2026-11-01 in the previous repository; to verify again). It changes tokens and nothing else; the permissions of the pipeline's tokens are declared in bootstrap/cloudflare-tokens.tf and applied with it by the founder
   - what: the Cloudflare account global API key, never used by the code
     why: it belongs to the founder's sign-in
 

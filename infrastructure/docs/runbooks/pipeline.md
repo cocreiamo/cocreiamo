@@ -102,7 +102,9 @@ machine: `pipeline:apply` is for the run that was approved.
 
 The merge settings of the platform's repositories are in `repositories.json`
 ([ADR-0019](../adr/0019-merge-settings-as-code.md)). Change the file by pull
-request; its plan lists the settings that differ under "Merge settings", and
-the apply sets them. A setting changed by hand on the platform shows as
-drift and is undone by the next apply, unless written in the file. A
-repository of a tenant is never named in the file.
+request. The resource `github_repository.merge_settings` of the bootstrap
+(`bootstrap/merge-settings.tf`) reads the file, and the founder's own apply
+of the bootstrap sets the settings; the pipeline neither compares nor sets
+them, because its identity cannot read them (GAP-007). A setting changed by
+hand shows as a difference at the next plan of the bootstrap, unless written
+in the file. A repository of a tenant is never named in the file.

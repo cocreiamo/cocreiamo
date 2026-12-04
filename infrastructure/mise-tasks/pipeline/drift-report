@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Record a drift as a problem report in a pull request: open it, or update the open one (ADR-0010)"
+#MISE description="Write a drift as a problem report for the pull request the workflow opens, or updates when one is open (ADR-0010)"
 #
 # Usage: drift-report <summary file> <run url>
 #
@@ -7,11 +7,14 @@
 # (ADR-0008). It becomes the evidence of a work record of type problem report
 # under work/, on the branch drift/<date>, in a pull request. While such a
 # pull request is open, a drift that lasts updates its record and does not open
-# another. The commits are made through the platform's contents interface with
-# the token of the App that proposes updates, so that the platform signs them.
+# another. This task only writes the record and the index in the working tree
+# and says the branch and the day in GITHUB_OUTPUT; the step that follows in
+# the workflow commits them, signed, and opens or updates the pull request
+# (peter-evans/create-pull-request, with the token of the App that proposes
+# updates).
 #
-# Needs GH_TOKEN (that token), GITHUB_REPOSITORY, and `mise run work:index`
-# (the index of the records is part of the change).
+# Needs GH_TOKEN (to read the open pull request), GITHUB_REPOSITORY, and
+# `mise run work:index` (the index of the records is part of the change).
 set -euo pipefail
 
 summary="${1:?the summary file}"
@@ -67,29 +70,9 @@ TEXT
 } >"$record"
 mise run work:index
 
-if [ -z "$number" ]; then
-    base="$(gh api "repos/$repo/git/ref/heads/main" --jq .object.sha)"
-    gh api -X POST "repos/$repo/git/refs" -f ref="refs/heads/$branch" -f sha="$base" --silent
-fi
-
-put() {
-    local file="$1" sha args
-    sha="$(gh api "repos/$repo/contents/$file?ref=$branch" --jq .sha 2>/dev/null || true)"
-    args=(-X PUT "repos/$repo/contents/$file" -f branch="$branch"
-        -f message="chore: record the drift seen on $day"$'\n\n'"Authored-By: $who"
-        -f content="$(base64 -w0 "$file")")
-    if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
-    gh api "${args[@]}" --silent
-}
-put "$record"
-put work/INDEX.md
-
-if [ -n "$number" ]; then
-    gh pr comment "$number" --repo "$repo" --body "Still different on $now: $run"
-else
-    gh pr create --repo "$repo" --base main --head "$branch" \
-        --title "chore: record the drift of the resources as a problem report" \
-        --body "The daily drift check found that the resources differ from the code. The record \`$record\` holds the plan summary (addresses and actions only, ADR-0008); the run is $run.
-
-While this pull request is open, the check updates it and opens no other. The record stays open until a plan of every unit reports no difference."
-fi
+{
+    echo "branch=$branch"
+    echo "day=$day"
+    echo "record=$record"
+    echo "number=$number"
+} >>"${GITHUB_OUTPUT:-/dev/null}"
