@@ -3,7 +3,7 @@ id: "2026-12-05-anima-restarts-from-the-monorepo"
 date: "2026-12-05"
 decided: "The product restarts from the anima/ folder of the monorepo, led by the founder. The old repository cocreiamo/anima is saved locally as it is and deleted, not archived; a repository of the same name is created empty and becomes a public mirror of anima/, written by Copybara from the green ref of the folder. Renovate works on the folder in the monorepo, not on the mirror. The archived repositories iambilotta-www, rogita and anima-installations are saved locally and deleted; the archived *-old repositories are kept; opentelemetry-js is brought into the monorepo. The session runs the bootstrap."
 words: "«anima ho deciso di ricominciarlo. salvami locsalmente as-is il repo e ELIMINALO (no archiviare), dimmi quali repo archiviati abbiamo d'altro e vediamo che altro eliminare. anima sarà ricominciato guidato da me. per questo voglio che elimini repo cocreiamo/anima e copybara lo ricrea partendo da [the tree of anima/] e renovate deve funzionare da questo» «gli old li tieni.sicuro che non usiamo piu terraform github? dpv cos'è? opentelemetry -js lo useremo quindi portalo in monorepo. elimina anima-installations. ELIMINA iambilotta-www e rogita. SI FAI [the plan of the mirror] MA BOOTSTRAP TI AUTORIZZO DI GIÀ.»"
-supersedes: ""
+supersedes: none
 authorises: []
 scope: ""
 alternatives:

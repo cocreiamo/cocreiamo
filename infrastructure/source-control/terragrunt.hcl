@@ -36,13 +36,5 @@ generate "imports" {
       to = github_membership.owner
       id = "$${local.organization}:$${var.owner_username}"
     }
-
-    import {
-      for_each = {
-        anima-main = "28234939"
-      }
-      to = github_repository_ruleset.this[each.key]
-      id = "$${local.rules[each.key].repository}:$${each.value}"
-    }
   IMPORTS
 }
