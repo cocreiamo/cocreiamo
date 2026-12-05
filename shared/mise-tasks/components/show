@@ -18,7 +18,7 @@ if merge=$(git merge-base "$base" HEAD 2> /dev/null); then
     query=$(mktemp)
     # A label is quoted: a name such as `@babel+parser@7.29.17` is not a word of the query language.
     # A test that reads the whole tree declares no data that names it, so every change runs it.
-    echo "(tests(//...) intersect set($(echo "$affected_targets" | sed 's/.*/"&"/' | tr '\n' ' '))) union attr(tags, '\\btree-wide\\b', tests(//...))" > "$query"
+    echo "(tests(//...) intersect set($(echo "$affected_targets" | sed 's/.*/"&"/' | tr '\n' ' '))) union attr(tags, 'tree-wide', tests(//...))" > "$query"
     tests=$(bazelisk query --query_file="$query" | tr '\n' ' ' | sed 's/ *$//')
     rm -f "$query"
     [ -n "$tests" ] || tests=none
