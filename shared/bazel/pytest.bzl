@@ -6,7 +6,7 @@ A test that cannot run in the sandbox is listed with the reason, never tagged si
 load("@pypi//:requirements.bzl", "requirement")
 load("@rules_python//python:defs.bzl", "py_test")
 
-def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, mise_only = {}, directory = "tests", data = []):
+def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, mise_only = {}, directory = "tests", data = [], test_data = {}):
     """Declares one test per file in `hermetic`; the files not yet hermetic stay under mise until converted.
 
     Args:
@@ -16,6 +16,7 @@ def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, mise_only = 
         mise_only: test file to the reason it cannot run inside Bazel (it starts Bazel, which the running one locks); the `test` task of the folder runs it, and the coverage test of shared/tests counts it as named.
         directory: the folder of the test files, relative to the package.
         data: more files the tests read.
+        test_data: test file to the files of other folders it reads, so that a change of them makes it affected.
     """
     tests = {t: [] for t in hermetic}
     tests.update({t: ["no-sandbox", "local"] for t in sandboxed_off})
@@ -29,7 +30,7 @@ def pytest_suite(hermetic = [], sandboxed_off = {}, networked = {}, mise_only = 
             tags = tags,
             # A test outside the sandbox finds the tools of the machine (mise's PATH) and its configuration.
             env_inherit = ["PATH", "HOME"] if "no-sandbox" in tags else [],
-            data = [":component"] + data,
+            data = [":component"] + data + test_data.get(test, []),
             deps = [requirement("pytest"), requirement("pyyaml")],
             imports = [directory],
             # A test that runs the tools of the machine or reads the whole tree takes longer.
