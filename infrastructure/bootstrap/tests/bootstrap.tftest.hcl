@@ -8,25 +8,6 @@ mock_provider "google" {
 }
 mock_provider "google-beta" {}
 mock_provider "github" {}
-mock_provider "cloudflare" {
-  mock_data "cloudflare_account_api_token_permission_groups_list" {
-    defaults = {
-      result = [
-        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", name = "Account API Tokens Read", category = "", is_selectable = true, scopes = [] },
-        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2", name = "Workers Scripts Read", category = "", is_selectable = true, scopes = [] },
-        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3", name = "D1 Read", category = "", is_selectable = true, scopes = [] },
-        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", name = "Queues Read", category = "", is_selectable = true, scopes = [] },
-        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", name = "Workers KV Storage Read", category = "", is_selectable = true, scopes = [] },
-        { id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6", name = "Account Settings Read", category = "", is_selectable = true, scopes = [] },
-        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", name = "Workers R2 Storage Write", category = "", is_selectable = true, scopes = [] },
-        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", name = "Workers Scripts Write", category = "", is_selectable = true, scopes = [] },
-        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3", name = "D1 Write", category = "", is_selectable = true, scopes = [] },
-        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb4", name = "Queues Write", category = "", is_selectable = true, scopes = [] },
-        { id = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5", name = "Workers KV Storage Write", category = "", is_selectable = true, scopes = [] },
-      ]
-    }
-  }
-}
 
 variables {
   organization_id = "000000000000"
@@ -34,12 +15,6 @@ variables {
   aws_account     = "000000000000"
   contacts        = ["first@example.org", "second@example.org"]
 
-  cloudflare_account_id = "cccccccccccccccccccccccccccccccc"
-  pipeline_token_ids    = { plan = "dddddddddddddddddddddddddddddddd", apply = "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee" }
-  pipeline_token_held = {
-    plan  = ["{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6"]
-    apply = ["{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb4", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5"]
-  }
   merge_settings = {
     squash-only = {
       allow_auto_merge            = true
@@ -329,83 +304,6 @@ run "merge_settings_follow_the_file" {
     condition     = alltrue([for repository in github_repository.merge_settings : repository.delete_branch_on_merge && repository.archive_on_destroy])
     error_message = "A merged branch is deleted and a repository is archived, never deleted, when its code is removed."
   }
-}
-
-# R42: the pipeline's tokens hold the permissions of the account they are given, the one that reads
-# only reads and the one that changes holds the writes.
-run "pipeline_tokens_hold_their_permissions" {
-  command = plan
-
-  assert {
-    condition = (
-      [for group in cloudflare_account_token.pipeline["plan"].policies[0].permission_groups : group.id] == [
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa2", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa3",
-        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa6",
-      ] &&
-      [for group in cloudflare_account_token.pipeline["apply"].policies[0].permission_groups : group.id] == [
-        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb2", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb3",
-        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb4", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb5",
-      ]
-    )
-    error_message = "Each token of the pipeline holds the permissions listed for it and no other."
-  }
-  assert {
-    condition = alltrue([
-      for token in cloudflare_account_token.pipeline :
-      token.policies[0].effect == "allow" && keys(jsondecode(token.policies[0].resources)) == ["com.cloudflare.api.account.cccccccccccccccccccccccccccccccc"]
-    ])
-    error_message = "The permissions are those of the account and nothing narrower or wider."
-  }
-}
-
-# What each token holds today, read from the platform by the task that writes
-# the inputs, is kept by the update: the permissions declared plus the policies
-# of pipeline_token_other_policies cover it.
-run "pipeline_tokens_keep_what_the_platform_holds" {
-  command = plan
-
-  variables {
-    pipeline_token_held = {
-      plan  = ["{\"com.cloudflare.api.zone.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa7", "{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1"]
-      apply = ["{\"com.cloudflare.api.account.cccccccccccccccccccccccccccccccc\":\"*\"}#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb1"]
-    }
-    pipeline_token_other_policies = {
-      plan = [{
-        effect            = "allow"
-        resources         = "{\"com.cloudflare.api.zone.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\":\"*\"}"
-        permission_groups = [{ id = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa7" }]
-      }]
-      apply = []
-    }
-  }
-
-  assert {
-    condition     = length(cloudflare_account_token.pipeline["plan"].policies) == 2
-    error_message = "A policy the platform holds and the code does not declare must stay on the token."
-  }
-}
-
-run "pipeline_tokens_keep_what_the_platform_holds_detects_violation" {
-  command = plan
-
-  variables {
-    pipeline_token_held = {
-      plan  = ["{\"com.cloudflare.api.zone.zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\":\"*\"}#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa7"]
-      apply = []
-    }
-  }
-
-  expect_failures = [cloudflare_account_token.pipeline["plan"]]
-}
-
-run "pipeline_tokens_keep_what_the_platform_holds_refuses_a_missing_reading" {
-  command = plan
-
-  variables {
-    pipeline_token_held = { plan = [] }
-  }
-
-  expect_failures = [cloudflare_account_token.pipeline["apply"]]
 }
 
 # The old repository is deleted: its jobs are no longer accepted.

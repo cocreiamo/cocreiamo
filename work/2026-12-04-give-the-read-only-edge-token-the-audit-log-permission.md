@@ -14,7 +14,7 @@ links:
   [
     "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md",
   ]
-touches: ["infrastructure/bootstrap/cloudflare-tokens.tf"]
+touches: ["infrastructure/secrets/token-permissions"]
 ---
 
 # Give the read-only edge token the audit log permission
@@ -23,7 +23,7 @@ touches: ["infrastructure/bootstrap/cloudflare-tokens.tf"]
 
 The workflow `.github/workflows/audit-log.yml` reads the audit log of the edge platform account with the token that only reads (the one the plan identity decrypts from `secrets/plan.enc.yaml`). That token holds no permission to read audit logs, so the call is refused until it does. Two things are needed from the platform:
 
-1. Done in this change: the `plan` list of `local.pipeline_permissions` in `infrastructure/bootstrap/cloudflare-tokens.tf` (the resource `cloudflare_account_token.pipeline["plan"]`) holds `Account Settings Read`, the permission the platform's documentation lists for reading the account audit log. The group "Access: Audit Logs Read" is for the logs of the access product and does not serve the endpoint. The founder approved the extra permission («si ok il pemresso in piu»). It takes effect when the founder applies the bootstrap unit locally.
+1. Done in this change: the list `infrastructure/secrets/token-permissions` holds a `plan` line for `Account Settings Read`, the permission the platform's documentation lists for reading the account audit log. The group "Access: Audit Logs Read" is for the logs of the access product and does not serve the endpoint. The founder approved the extra permission («si ok il pemresso in piu»). The platform already holds it on the read-only token; the pipeline's apply checks it.
 2. Done in this change: the store that keeps the log beyond the 7 days of an encrypted workflow artifact is the storage bucket `audit_archive` in Europe, 400 days (the founder's «ok» of 2026-12-04). It takes effect when the platform applies the bootstrap, which is the platform's to run.
 
 ## Log

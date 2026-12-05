@@ -39,8 +39,7 @@ generate "imports" {
 
     import {
       for_each = {
-        infrastructure-main = "28245499"
-        anima-main          = "28234939"
+        anima-main = "28234939"
       }
       to = github_repository_ruleset.this[each.key]
       id = "$${local.rules[each.key].repository}:$${each.value}"

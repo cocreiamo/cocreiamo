@@ -10,7 +10,7 @@ alternatives:
   - "A separate token for the audit log: not chosen, the read-only token is already the one the daily read uses, and a second credential to hand over has no gain."
   - "The permission group of the access product (Access: Audit Logs Read): not chosen, it reads the logs of that product, and the platform's documentation lists Account Settings Read for the account audit log."
 applied_in:
-  - "infrastructure/bootstrap/cloudflare-tokens.tf"
+  - "infrastructure/secrets/token-permissions"
 recorded_by: copilot
 ---
 
@@ -24,4 +24,4 @@ The read-only token holds `Account Settings Read`, the permission the platform's
 
 ## Consequences
 
-It takes effect when the founder applies the bootstrap unit from their machine; until then the daily read stays refused.
+It is given by the job that applies, from `secrets/token-permissions` (decision 2026-12-05-the-pipeline-manages-its-own-edge-tokens); the read-only token already held it on 2026-12-05.

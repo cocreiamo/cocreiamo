@@ -320,10 +320,11 @@ def approved_faults(jobs, task):
     elif uploads != [downloads[0]["with"]["name"]]:
         faults.append("the plans applied are not the ones this run saved")
     if commands(apply) != [
+        "mise run pipeline:update-token-permissions",
         "mise run pipeline:apply",
         "mise run pipeline:handover",
     ]:
-        faults.append("the apply runs something other than its two tasks")
+        faults.append("the apply runs something other than its three tasks")
     # The task applies saved plans and has no command that plans.
     if (
         "-- plan" in task
@@ -559,6 +560,71 @@ def test_credentials_handed_over_by_the_pipeline_detects_violation():
     assert handover_faults(lines, set(), job)
     without_command(job, "pipeline:handover")
     assert handover_faults(lines, known, job)
+
+
+TOKEN_PERMISSIONS = ROOT / "secrets" / "token-permissions"
+
+
+def token_permission_faults(lines, apply_job, task):
+    """`lines` are the lines of the list, `apply_job` the job that applies,
+    `task` the text of the task that gives the permissions."""
+    faults = []
+    for line in lines:
+        fields = line.split()
+        if not fields or fields[0].startswith("#"):
+            continue
+        if fields[0] not in ("plan", "apply") or len(fields) < 2:
+            faults.append(f"{line!r}: not a token of the pipeline and a permission")
+    run = commands(apply_job)
+    if "mise run pipeline:update-token-permissions" not in run:
+        faults.append("the job that applies gives no permission")
+    elif run.index("mise run pipeline:update-token-permissions") > run.index(
+        "mise run pipeline:apply"
+    ):
+        faults.append("the permissions come after the apply")
+    # The credential that changes tokens reaches the addresses of tokens only.
+    for line in task.splitlines():
+        if (
+            "CLOUDFLARE_BOOTSTRAP_TOKEN" in line
+            and "call " in line
+            and '"$tokens' not in line
+        ):
+            faults.append(
+                f"the credential that changes tokens is used elsewhere: {line.strip()}"
+            )
+    if "DELETE" in task or "/value" in task:
+        faults.append("the task removes a token or replaces its value")
+    # Never strips a held permission: the token is read back and compared.
+    if "the token is not what it was plus what was added" not in task:
+        faults.append("the task does not check that the token kept what it held")
+    return faults
+
+
+def test_token_permissions_given_by_the_pipeline():
+    lines = TOKEN_PERMISSIONS.read_text().splitlines()
+    job = workflow("apply.yml")["jobs"]["apply"]
+    task = (ROOT / "mise-tasks" / "pipeline" / "update-token-permissions").read_text()
+    assert not token_permission_faults(lines, job, task)
+    assert "set -x" not in task
+
+
+def test_token_permissions_given_by_the_pipeline_detects_violation():
+    lines = TOKEN_PERMISSIONS.read_text().splitlines()
+    job = workflow("apply.yml")["jobs"]["apply"]
+    task = (ROOT / "mise-tasks" / "pipeline" / "update-token-permissions").read_text()
+
+    assert token_permission_faults([*lines, "someone Workers Scripts Write"], job, task)
+    assert token_permission_faults([*lines, "apply"], job, task)
+    elsewhere = task + '\ncall "$CLOUDFLARE_BOOTSTRAP_TOKEN" GET /zones\n'
+    assert token_permission_faults(lines, job, elsewhere)
+    assert token_permission_faults(
+        lines, job, task + '\ncall "$own" DELETE "$tokens/$id"\n'
+    )
+    assert token_permission_faults(
+        lines, job, task.replace("the token is not what it was plus", "")
+    )
+    without_command(job, "pipeline:update-token-permissions")
+    assert token_permission_faults(lines, job, task)
 
 
 # R48: the Apps, which no unit manages, are described by files that the plan

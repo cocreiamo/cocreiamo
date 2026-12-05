@@ -21,7 +21,6 @@ pytest_suite(
         "test_pipeline_tasks.py": "runs git in a copy of the tasks",
         "test_repository.py": "runs mise tasks that run bazelisk",
         "test_tasks.py": "runs the tasks of the pipeline",
-        "test_token_inputs.py": "runs git in a copy of the tasks",
         "test_traceability.py": "runs bazelisk",
     },
     data = ["//:mise.toml", "//:workflows", "//shared:files"],
