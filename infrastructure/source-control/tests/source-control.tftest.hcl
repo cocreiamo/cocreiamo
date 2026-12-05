@@ -76,7 +76,7 @@ run "test_R20_main_branch_protected" {
 
   assert {
     condition = alltrue([
-      for name in ["cocreiamo-main", "anima-main", "iambilotta-www-main", "cocreiamo-private-main"] : alltrue([
+      for name in ["cocreiamo-main", "anima-main", "cocreiamo-private-main"] : alltrue([
         github_repository_ruleset.this[name].enforcement == "active",
         github_repository_ruleset.this[name].conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
         github_repository_ruleset.this[name].rules[0].required_signatures,
@@ -88,7 +88,7 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["cocreiamo-main", "anima-main", "iambilotta-www-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
+    condition     = alltrue([for name in ["cocreiamo-main", "anima-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
     error_message = "Nobody bypasses the rules of a main branch."
   }
   assert {

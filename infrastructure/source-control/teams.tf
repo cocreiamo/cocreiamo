@@ -24,3 +24,18 @@ resource "github_team_repository" "founder" {
   repository = try(github_repository.created[each.key].name, each.key)
   permission = "push"
 }
+
+# The founder team's access to the repository archived on 2026-12-05, held
+# apart for one apply like its rule (rules.tf).
+resource "github_team_repository" "archived" {
+  for_each = toset([for rule in local.archived_rules : rule.repository])
+
+  team_id    = github_team.founder.id
+  repository = try(github_repository.created[each.key].name, each.key)
+  permission = "push"
+}
+
+moved {
+  from = github_team_repository.founder["iambilotta-www"]
+  to   = github_team_repository.archived["iambilotta-www"]
+}
