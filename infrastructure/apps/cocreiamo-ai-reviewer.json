@@ -13,5 +13,6 @@
         "pull_requests": "read",
         "statuses": "write"
     },
-    "default_events": []
+    "default_events": [],
+    "installed": false
 }
