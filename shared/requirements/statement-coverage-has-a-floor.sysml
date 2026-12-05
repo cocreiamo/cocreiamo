@@ -19,7 +19,7 @@ package StatementCoverageHasAFloor {
         // 78 in 481 s, which is why its task is not part of the 300 s check; infrastructure and architecture
         // as the ratchet job read them.
         attribute sharedToolsStatementCoveragePercent : ScalarValues::Integer = 78;
-        attribute infrastructureToolsStatementCoveragePercent : ScalarValues::Integer = 81;
+        attribute infrastructureToolsStatementCoveragePercent : ScalarValues::Integer = 84;
         attribute architectureToolsStatementCoveragePercent : ScalarValues::Integer = 87;
     }
 
