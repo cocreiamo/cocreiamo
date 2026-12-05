@@ -41,7 +41,7 @@ the pull request; the apply uses it.
 
 ## 4. Write down what happened
 
-Open an issue with what leaked (its name, never its value), when, what was
+Write a work record in `work/` with what leaked (its name, never its value), when, what was
 done and what was found. If personal data of a tenant may have been
 reached, the record of processing in `docs/privacy/` says who must be
 told and within which time.
