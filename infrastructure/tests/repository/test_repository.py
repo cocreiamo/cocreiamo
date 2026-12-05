@@ -203,7 +203,12 @@ def test_every_dependency_pinned_detects_violation():
     assert tool_faults({**tools, tool: "latest"}, locked)
     assert tool_faults(tools, {k: v for k, v in locked.items() if k != tool})
 
-    name, text = next(iter(workflow_texts().items()))
+    # A workflow that only calls a reusable one of this repository pins nothing to unpin.
+    name, text = next(
+        (name, text)
+        for name, text in sorted(workflow_texts().items())
+        if COMMIT.search(text)
+    )
     assert action_faults(name, COMMIT.sub("v1", text, count=1))
 
     loose = container()
