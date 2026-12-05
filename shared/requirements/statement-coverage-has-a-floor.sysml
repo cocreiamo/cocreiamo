@@ -15,10 +15,10 @@ package StatementCoverageHasAFloor {
         attribute statusWorkerStatementCoveragePercent : ScalarValues::Integer = 94;
         attribute buildCacheWorkerStatementCoveragePercent : ScalarValues::Integer = 100;
         // Statements of mise-tasks/ of each folder, run in the process of its tests (a tool that a test
-        // starts as a command is not seen), measured on the same machine and day and rounded down: shared
-        // 78 in 481 s, which is why its task is not part of the 300 s check; infrastructure and architecture
-        // as the ratchet job read them.
-        attribute sharedToolsStatementCoveragePercent : ScalarValues::Integer = 78;
+        // starts as a command is not seen), rounded down as the ratchet job read them: shared 79.19 on
+        // 2026-12-05 (78.66 on a workstation the same day, which skips tests the hosted job runs; its task
+        // takes about 480 s and is not part of the 300 s check); infrastructure and architecture likewise.
+        attribute sharedToolsStatementCoveragePercent : ScalarValues::Integer = 79;
         attribute infrastructureToolsStatementCoveragePercent : ScalarValues::Integer = 84;
         attribute architectureToolsStatementCoveragePercent : ScalarValues::Integer = 87;
     }
