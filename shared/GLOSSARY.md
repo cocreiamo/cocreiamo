@@ -58,7 +58,7 @@ Decisions: [`control-plane-platform-tenant-subtenant-organization`](../architect
 
 ## Work
 
-- **Work item**: one unit of work to do, with an owner and an acceptance (ISO 21502 work package; a task of the backlog). A GitHub issue is one way to show it.
+- **Work item**: one unit of work to do, with an owner and an acceptance (ISO 21502 work package; a task of the backlog). Any tool that shows it (a board, an issue tracker) is an adapter.
 - **Change request**: a request to change something already agreed or built (configuration management, ISO/IEC/IEEE 12207).
 - **Problem report**: a defect or anomaly found in what exists, with its cause to be found (12207 problem resolution; IEEE 1044).
 - **Incident**: something that went wrong while running; its cause becomes a problem (ISO/IEC 20000).

@@ -44,6 +44,6 @@ How tokens owned by an account behave, which token does what on the platform and
 
 ## Where the result goes
 
-The permissions of the platform's tokens in `secrets/token-permissions` of `infrastructure/`; a token of a product in a unit there, asked for with an issue (`agents/platform.md`).
+The permissions of the platform's tokens in `secrets/token-permissions` of `infrastructure/`; a token of a product in a unit there, asked for with a work record (`agents/platform.md`).
 
-`secrets/token-permissions` and the units of `infrastructure/`; a request from a product is an issue there (`agents/platform.md`).
+`secrets/token-permissions` and the units of `infrastructure/`; a request from a product is a work record for it (`agents/platform.md`).

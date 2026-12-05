@@ -1,7 +1,7 @@
 """What decides whether the pipeline approves an apply by itself (ADR-0021).
 
   classify_tool.py classify --json-dir DIR --units FILE [--doors FILE] [--changed-from REF]
-                            [--apps-differ] [--merge-differ] [--summary FILE]
+                            [--apps-differ] [--summary FILE]
   classify_tool.py gate --repository OWNER/NAME --sha SHA [--doors FILE]
 
 `classify` reads the plans of the units, as data (`tofu show -json`), and says whether the
@@ -143,7 +143,7 @@ def control_findings(changed, doors):
     return [("-", path, "control file") for path in sorted(changed) if controlled(path)]
 
 
-def classify(plans, units, doors, changed, apps_differ=False, merge_differ=False):
+def classify(plans, units, doors, changed, apps_differ=False):
     """(clear, findings). `plans` is {unit: plan or None}; `units` the units whose plan is
     not empty: each one needs its plan, and a plan nobody listed is read as well."""
     findings = []
@@ -154,8 +154,6 @@ def classify(plans, units, doors, changed, apps_differ=False, merge_differ=False
             findings += plan_findings(unit, plans[unit], doors)
     if apps_differ:
         findings.append(("-", "apps", "the Apps differ from their files"))
-    if merge_differ:
-        findings.append(("-", "merge settings", "the merge settings differ"))
     findings += control_findings(changed, doors)
     return not findings, findings
 
@@ -234,9 +232,7 @@ def run_classify(args):
     if units is None:
         clear, findings = False, [("-", "-", "the list of units could not be read")]
     else:
-        clear, findings = classify(
-            plans, units, doors, changed, args.apps_differ, args.merge_differ
-        )
+        clear, findings = classify(plans, units, doors, changed, args.apps_differ)
     text = render(clear, findings)
     print(text)
     if args.summary:
@@ -357,7 +353,6 @@ def main(argv=None):
     one.add_argument("--doors", default=str(DOORS))
     one.add_argument("--changed-from")
     one.add_argument("--apps-differ", action="store_true")
-    one.add_argument("--merge-differ", action="store_true")
     one.add_argument("--summary")
     two = sub.add_parser("gate")
     two.add_argument("--repository", required=True)

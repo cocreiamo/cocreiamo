@@ -47,4 +47,4 @@ How the object storage behaves and what its credentials can be limited to, each 
 
 The bindings in the Worker's `wrangler.jsonc`; the bucket, its name and its lifecycle in a unit of `infrastructure/`. Decisions that rest on these rules: ADR 0001 of `services/sites/`, ADR 0015 of `infrastructure/`, ADR 0001 of `services/build-cache/`.
 
-The token and its bucket in a unit of `infrastructure/`, asked for with an issue there (`agents/platform.md`); the signing of temporary credentials in the service that issues them, today `services/build-cache/` (its ADR 0001).
+The token and its bucket in a unit of `infrastructure/`, asked for with a work record for it (`agents/platform.md`); the signing of temporary credentials in the service that issues them, today `services/build-cache/` (its ADR 0001).
