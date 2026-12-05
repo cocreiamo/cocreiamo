@@ -11,5 +11,6 @@
         "contents": "write",
         "metadata": "read"
     },
-    "default_events": []
+    "default_events": [],
+    "installed": false
 }

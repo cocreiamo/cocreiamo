@@ -13,5 +13,6 @@
         "metadata": "read",
         "pull_requests": "write"
     },
-    "default_events": []
+    "default_events": [],
+    "installed": false
 }

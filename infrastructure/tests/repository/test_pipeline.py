@@ -647,6 +647,8 @@ def apps_violations(apps, plan_task):
     for file in sorted(apps.glob("*.json")):
         manifest = json.loads(file.read_text())
         expected = THEIRS if "owner" in manifest else OURS
+        # An App left with no installation says so; the plan then compares no installation.
+        expected = expected | ({"installed"} & set(manifest))
         if set(manifest) != expected:
             found.append(f"{file.name}: keys {sorted(set(manifest) ^ expected)}")
         if file.stem != manifest.get("name", "").lower():

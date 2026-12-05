@@ -76,7 +76,7 @@ run "test_R20_main_branch_protected" {
 
   assert {
     condition = alltrue([
-      for name in ["cocreiamo-main", "anima-main", "cocreiamo-private-main"] : alltrue([
+      for name in ["cocreiamo-main", "cocreiamo-private-main"] : alltrue([
         github_repository_ruleset.this[name].enforcement == "active",
         github_repository_ruleset.this[name].conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
         github_repository_ruleset.this[name].rules[0].required_signatures,
@@ -88,12 +88,12 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["cocreiamo-main", "anima-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
+    condition     = alltrue([for name in ["cocreiamo-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
     error_message = "Nobody bypasses the rules of a main branch."
   }
   assert {
     condition = alltrue([
-      for name in ["cocreiamo-main", "anima-main"] :
+      for name in ["cocreiamo-main"] :
       length(github_repository_ruleset.this[name].rules[0].required_status_checks[0].required_check) > 0
     ])
     error_message = "The main branch of a repository that has checks must require them."
@@ -141,31 +141,18 @@ run "test_acting_credentials_live_where_only_the_default_branch_enters" {
   command = plan
 
   assert {
-    condition = length(github_repository_environment.promote) > 0 && alltrue([
-      for repository, environment in github_repository_environment.promote : alltrue([
-        environment.deployment_branch_policy[0].custom_branch_policies,
-        !environment.deployment_branch_policy[0].protected_branches,
-        github_repository_environment_deployment_policy.promote_from_main[repository].branch_pattern == "main",
-      ])
-    ])
-    error_message = "A job must enter the environment that promotes only from the default branch."
-  }
-
-  assert {
     condition = alltrue([
-      for environment in concat(
-        [github_repository_environment.updates, github_repository_environment.prepare_release, github_repository_environment.sync_forks],
-        values(github_repository_environment.agent),
-      ) : environment.deployment_branch_policy[0].custom_branch_policies && !environment.deployment_branch_policy[0].protected_branches
+      for environment in [github_repository_environment.updates, github_repository_environment.client_sites, github_repository_environment.mirror] :
+      environment.deployment_branch_policy[0].custom_branch_policies && !environment.deployment_branch_policy[0].protected_branches
     ])
     error_message = "Every Environment that holds a credential which acts must be entered only by its custom branch rule."
   }
 
   assert {
-    condition = alltrue(concat(
-      [for policy in [github_repository_environment_deployment_policy.updates_from_main, github_repository_environment_deployment_policy.prepare_release_from_main, github_repository_environment_deployment_policy.sync_forks_from_main] : policy.branch_pattern == "main"],
-      [for policy in values(github_repository_environment_deployment_policy.agent_from_main) : policy.branch_pattern == "main"],
-    ))
+    condition = alltrue([
+      for policy in [github_repository_environment_deployment_policy.updates_from_main, github_repository_environment_deployment_policy.client_sites_from_main, github_repository_environment_deployment_policy.mirror_from_main] :
+      policy.branch_pattern == "main"
+    ])
     error_message = "The branch rule of every Environment that holds a credential which acts must name the default branch only."
   }
 }
@@ -216,7 +203,7 @@ run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
 
   assert {
     condition = alltrue([
-      for name in ["cocreiamo-main", "anima-main"] :
+      for name in ["cocreiamo-main"] :
       length(github_repository_ruleset.this[name].rules[0].merge_queue) == 1
     ])
     error_message = "The main rule of a public repository whose checks report in the queue must use the merge queue."
@@ -350,5 +337,23 @@ run "green_refs_and_release_tags_are_never_moved_or_deleted" {
       length(github_repository_ruleset.release_tags["cocreiamo"].bypass_actors) == 0,
     ])
     error_message = "The green refs and the release tags must be refused deletion and force push, with no bypass."
+  }
+}
+
+# A public mirror of a component is written only by the mirror of the
+# monorepo: its history is never rewritten or deleted.
+run "a_mirror_is_never_rewritten_or_deleted" {
+  command = plan
+
+  assert {
+    condition = length(github_repository_ruleset.mirror) > 0 && alltrue([
+      for rule in github_repository_ruleset.mirror : alltrue([
+        rule.enforcement == "active",
+        rule.conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
+        rule.rules[0].non_fast_forward,
+        rule.rules[0].deletion,
+      ])
+    ])
+    error_message = "The default branch of a mirror must refuse rewriting and deletion."
   }
 }

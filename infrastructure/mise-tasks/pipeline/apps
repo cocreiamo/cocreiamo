@@ -25,7 +25,11 @@ sorted='to_entries | sort_by(.key) | from_entries'
 for file in apps/*.json; do
     slug="$(basename "$file" .json)"
     installation="$(jq --arg s "$slug" '.[] | select(.app_slug == $s)' <<<"$installations")"
-    if [ -z "$installation" ]; then
+    # An App the file declares not installed ("installed": false) has no
+    # installation to compare; one that is installed all the same differs.
+    if [ "$(jq -r '.installed' "$file")" = false ]; then
+        [ -z "$installation" ] || differ "$file: installed in the organization, but the file says it is not"
+    elif [ -z "$installation" ]; then
         differ "$file: no installation in the organization"
     else
         [ "$(jq -c ".permissions | $sorted" <<<"$installation")" = "$(jq -c ".default_permissions | $sorted" "$file")" ] ||

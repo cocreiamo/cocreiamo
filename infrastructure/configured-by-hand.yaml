@@ -105,6 +105,10 @@ github:
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)
     why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`. cocreiamo-updates was installed on it on 2026-12-04, so that the drift check can record a difference
+  - what: the repository cocreiamo/anima in the installation of the App cocreiamo-updates, which writes the mirror of anima/ (workflow Mirror)
+    why: the platform lets only a person's sign-in change an installation (GAP-010); the old repository was deleted and a new one created on 2026-12-05 (decision 2026-12-05-anima-restarts-from-the-monorepo), so it is added by the founder in the interface
+  - what: the Apps cocreiamo-ai-author, cocreiamo-ai-reviewer, cocreiamo-ai-assistant and cocreiamo-promote, which exist with no installation since the old repository cocreiamo/anima, their only one, was deleted on 2026-12-05
+    why: their files in apps/ declare them not installed; they are installed again, by the founder, when the product's agents and promotion come back in the monorepo
   - what: the installations of the Apps cocreiamo-infrastructure and cocreiamo-infrastructure-plan on the repository cocreiamo (the monorepo)
     why: the platform lets only a person's sign-in change which repositories an installation reaches, not an App (GAP-010); done on 2026-12-04 so that the pipeline, which now runs from the monorepo, can plan and apply to GitHub
   - what: the role each repository holds on a released package for its workflows (the repository that publishes writes it, the product reads it)

@@ -1,0 +1,33 @@
+# Public mirrors of components of the monorepo: each copies one folder, from
+# the green ref of that folder (skills/releasing-a-component, rule 9), to the
+# default branch of its own repository. Run it only through
+# `mise run //shared:components:update-mirror <folder>`.
+
+ORIGIN_URL = "https://github.com/cocreiamo/cocreiamo.git"
+MIRROR_AUTHOR = "Cocreiamo Mirror <info@cocreiamo.com>"
+
+def mirror(folder, repository):
+    core.workflow(
+        name = folder,
+        origin = git.origin(url = ORIGIN_URL, ref = "green/" + folder),
+        destination = git.destination(
+            url = "https://github.com/cocreiamo/%s.git" % repository,
+            fetch = "main",
+            push = "main",
+        ),
+        # Everything under the folder; everything else in the destination is
+        # removed, so the mirror is an exact copy of the folder.
+        origin_files = glob([folder + "/**"]),
+        destination_files = glob(["**"]),
+        authoring = authoring.overwrite(MIRROR_AUTHOR),
+        mode = "SQUASH",
+        transformations = [
+            core.move(folder, ""),
+            metadata.squash_notes(
+                prefix = "Mirror %s/ from the monorepo\n\n" % folder,
+                oldest_first = True,
+            ),
+        ],
+    )
+
+mirror("anima", "anima")

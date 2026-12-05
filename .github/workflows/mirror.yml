@@ -1,0 +1,57 @@
+name: Mirror
+
+# Copies the folder of a component, from its green ref, to the public
+# repository of that component (copy.bara.sky). Mirrors are a runtime check
+# (skills/verifying-hosted-first): it runs every hour, and by hand; a mirror
+# that already holds the same files is left as it is. A change is made in the
+# monorepo, never in the mirror.
+
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    # Entered only from main: the key of the App that writes the mirrors is a
+    # secret of this Environment, handed over by the pipeline.
+    environment: mirror
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [anima]
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          # The monorepo to read, the mirror to write.
+          repositories: cocreiamo,${{ matrix.component }}
+          permission-contents: write
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+        with:
+          version: 2026.11.16
+          working_directory: shared
+          cache: false
+      - run: mise run //shared:components:update-mirror "$COMPONENT"
+        env:
+          COMPONENT: ${{ matrix.component }}
+          MIRROR_TOKEN: ${{ steps.token.outputs.token }}

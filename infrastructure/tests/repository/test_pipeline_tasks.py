@@ -423,9 +423,9 @@ PLATFORM_APP = {
 }
 
 
-def apps_run(tree, app=None, installations=None):
+def apps_run(tree, app=None, installations=None, file=None):
     """The file holds `default_*`; the platform answers with `permissions` and `events`."""
-    tree.write("apps/demo.json", json.dumps(APP))
+    tree.write("apps/demo.json", json.dumps({**APP, **(file or {})}))
     tree.stand.file("app.json", json.dumps({**PLATFORM_APP, **(app or {})}))
     items = [INSTALLATION] if installations is None else installations
     tree.stand.file("installations.json", "\n".join(json.dumps(i) for i in items))
@@ -445,6 +445,20 @@ def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change_app
     result = apps_run(tree)
     assert result.returncode == 0, result.stdout
     assert "Every App and installation matches" in result.stdout
+
+
+def test_an_app_declared_not_installed_has_no_installation_to_compare(tree):
+    result = apps_run(tree, installations=[], file={"installed": False})
+    assert result.returncode == 0, result.stdout
+    assert "Every App and installation matches" in result.stdout
+
+
+def test_an_app_declared_not_installed_has_no_installation_to_compare_detects_violation(
+    tree,
+):
+    result = apps_run(tree, file={"installed": False})
+    assert result.returncode != 0
+    assert "installed in the organization, but the file says it is not" in result.stdout
 
 
 @pytest.mark.parametrize(
