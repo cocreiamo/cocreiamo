@@ -172,95 +172,14 @@ resource "github_repository_ruleset" "this" {
   }
 }
 
-# The rule of the repository archived on 2026-12-05, held apart for one apply
-# so that the next change can forget it without touching the platform: a
-# removed block names a resource, never one instance of it (work item
-# 2026-12-05-let-go-of-the-archived-personal-site-repository). Same body as
-# `this`; it goes with the next change.
-locals {
-  archived_rules = {
-    iambilotta-www-main = {
-      repository    = "iambilotta-www"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks        = ["check / check", "site / site"]
-      up_to_date    = false
-      queue         = false
-    }
-  }
-}
+# The rule of the repository archived on 2026-12-05 leaves the code; the rule
+# stays on the platform, read-only with the repository (work item
+# 2026-12-05-let-go-of-the-archived-personal-site-repository).
+removed {
+  from = github_repository_ruleset.archived
 
-moved {
-  from = github_repository_ruleset.this["iambilotta-www-main"]
-  to   = github_repository_ruleset.archived["iambilotta-www-main"]
-}
-
-resource "github_repository_ruleset" "archived" {
-  for_each = local.archived_rules
-
-  repository  = try(github_repository.created[each.value.repository].name, each.value.repository)
-  name        = each.value.name
-  target      = "branch"
-  enforcement = contains(local.history_pending_repositories, each.value.repository) ? "disabled" : "active"
-
-  conditions {
-    ref_name {
-      include = each.value.branches
-      exclude = []
-    }
-  }
-
-  rules {
-    required_signatures = true
-    non_fast_forward    = true
-    deletion            = true
-
-    # No approval is required: the only maintainer cannot approve their own
-    # pull request (ADR-0006). Open conversations are resolved first.
-    dynamic "pull_request" {
-      for_each = each.value.merge_methods == null ? [] : [each.value.merge_methods]
-
-      content {
-        allowed_merge_methods             = pull_request.value
-        required_approving_review_count   = 0
-        required_review_thread_resolution = true
-        dismiss_stale_reviews_on_push     = false
-        require_code_owner_review         = contains(local.code_owner_review_repositories, each.value.repository)
-        require_last_push_approval        = false
-      }
-    }
-
-    dynamic "required_status_checks" {
-      for_each = length(each.value.checks) > 0 ? [each.value.checks] : []
-
-      content {
-        strict_required_status_checks_policy = each.value.up_to_date
-        do_not_enforce_on_create             = false
-
-        dynamic "required_check" {
-          for_each = required_status_checks.value
-
-          content {
-            context = required_check.value
-          }
-        }
-      }
-    }
-
-    dynamic "merge_queue" {
-      for_each = each.value.queue ? [1] : []
-
-      content {
-        merge_method                      = "SQUASH"
-        grouping_strategy                 = "ALLGREEN"
-        check_response_timeout_minutes    = 60
-        max_entries_to_build              = 5
-        max_entries_to_merge              = 5
-        min_entries_to_merge              = 1
-        min_entries_to_merge_wait_minutes = 0
-      }
-    }
+  lifecycle {
+    destroy = false
   }
 }
 
