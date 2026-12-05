@@ -51,6 +51,16 @@ pytest_suite(
         "test_standards.py": "runs bazelisk",
         "test_trace.py": "runs bazelisk",
     },
+    tree_wide = [
+        "test_interfaces.py",
+        "test_practice.py",
+        "test_schemas.py",
+        "test_public_addresses.py",
+        "test_security_policy.py",
+        "test_text_language.py",
+        "test_secrets.py",
+        "test_test_coverage.py",
+    ],
     data = ["//:mise.toml", "//:workflows", ":model_export"],
     test_data = {
         "test_coverage_floor.py": [
