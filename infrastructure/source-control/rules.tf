@@ -51,19 +51,6 @@ locals {
   })
 
   main_rules = {
-    # This repository: squash only, through the merge queue (the native one of
-    # the platform, available to the public repositories of an organization:
-    # decision of 2026-12-03). A branch need not be up to date: after every
-    # merge the pipeline plans every unit again (ADR-0007).
-    infrastructure-main = {
-      repository    = "infrastructure"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks        = ["check", "Conventional Commits title", "Dependency review"]
-      up_to_date    = false
-      queue         = true
-    }
     # The organization's monorepo: a pull request, the one required check of
     # its CI (`required` of ci.yml, which passes when every job that ran
     # passed), the merge queue (ci.yml runs on `merge_group`), no force push
@@ -208,7 +195,7 @@ resource "github_repository_ruleset" "this" {
 # follows, so the merge queue is untouched. A repository is added with one
 # line when it adopts `work/`.
 resource "github_repository_ruleset" "work_branches" {
-  for_each = toset(["infrastructure", "anima", "cocreiamo", "cocreiamo-private"])
+  for_each = toset(["anima", "cocreiamo", "cocreiamo-private"])
 
   repository  = try(github_repository.created[each.key].name, each.key)
   name        = "work-branches"
