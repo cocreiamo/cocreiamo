@@ -43,4 +43,4 @@ source = ["mise-tasks"]
 data_file = ".cache/coverage"
 
 [tool.coverage.report]
-fail_under = 78
+fail_under = 79
