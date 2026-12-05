@@ -6,6 +6,7 @@ Environment, the reviewer's status) is not verified here.
 """
 
 import copy
+import json
 import importlib.util
 import re
 import sys
@@ -404,3 +405,53 @@ def test_a_forgotten_object_goes_to_the_maintainer():
 
 def test_a_forgotten_object_goes_to_the_maintainer_detects_violation():
     assert reasons({"u": one(["no-op"])}) == []
+
+
+def run_command(tmp_path, monkeypatch, units_text, plan_text, *extra):
+    """The verdict the command writes for the workflow, from files laid out as a run does."""
+    (tmp_path / "plans" / "dns").mkdir(parents=True)
+    (tmp_path / "plans" / "dns" / "tfplan.json").write_text(plan_text)
+    units = tmp_path / "units"
+    if units_text is not None:
+        units.write_text(units_text)
+    output = tmp_path / "output"
+    summary = tmp_path / "summary"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
+    argv = ["classify", "--json-dir", str(tmp_path / "plans"), "--units", str(units)]
+    assert tool.main([*argv, "--summary", str(summary), *extra]) == 0
+    return output.read_text(), summary.read_text() if summary.exists() else ""
+
+
+def test_the_command_writes_the_verdict_the_workflow_reads(tmp_path, monkeypatch):
+    output, summary = run_command(
+        tmp_path,
+        monkeypatch,
+        "dns\n",
+        json.dumps(one(["update"])),
+        "--changed-from",
+        "HEAD",
+    )
+    assert output == "clear=true\n"
+    assert "may approve this apply itself" in summary
+
+
+def test_the_command_writes_the_verdict_the_workflow_reads_detects_violation(
+    tmp_path, monkeypatch
+):
+    # A door, a list of units that cannot be read, and doors that cannot be read each
+    # leave the verdict closed: the person approves.
+    output, _ = run_command(tmp_path, monkeypatch, "dns\n", json.dumps(one(["delete"])))
+    assert output == "clear=false\n"
+    output, _ = run_command(
+        tmp_path / "a", monkeypatch, None, json.dumps(one(["update"]))
+    )
+    assert output == "clear=false\n"
+    output, _ = run_command(
+        tmp_path / "b",
+        monkeypatch,
+        "dns\n",
+        json.dumps(one(["update"])),
+        "--doors",
+        str(tmp_path / "missing.toml"),
+    )
+    assert output == "clear=false\n"
