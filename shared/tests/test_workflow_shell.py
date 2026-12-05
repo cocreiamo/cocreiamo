@@ -62,7 +62,7 @@ def required_job_faults(ci_text):
         faults.append("required does not run when a job it needs failed")
     if "re-actors/alls-green@" not in body or "jobs: ${{ toJSON(needs) }}" not in body:
         faults.append("required does not judge the results of the jobs it needs")
-    needed = re.search(r"needs: \[([^\]]*)\]", body)
+    needed = re.search(r"needs:\s*\[([^\]]*)\]", body)
     missing = (
         set(others) - {n.strip() for n in needed.group(1).split(",")}
         if needed
@@ -82,7 +82,7 @@ def test_the_required_check_fails_on_a_failed_or_cancelled_job_detects_violation
     for broken in (
         real.replace("if: always()", "if: success()", 1),
         real.replace("jobs: ${{ toJSON(needs) }}", "jobs: '{}'", 1),
-        real.replace("needs: [changes, ", "needs: [", 1),
+        re.sub(r"(needs:\s*\[\s*)changes,\s*", r"\1", real, count=1),
     ):
         assert required_job_faults(broken), "a required check that passes a red job"
 
