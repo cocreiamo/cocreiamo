@@ -140,3 +140,27 @@ def test_third_party_changes_touch_no_folder_detects_violation(tmp_path):
     assert third_party_faults(ignored.replace("third_party", ""), [])
     (tmp_path / "fork").mkdir()
     assert third_party_faults(ignored, [tmp_path / "fork"])
+
+
+def tree_wide_faults(query, build_text):
+    """Why a test that reads the whole tree could be left out of a change's tests."""
+    faults = (
+        [] if "tree-wide" in query else ["the query leaves out the tree-wide tests"]
+    )
+    return faults + (
+        [] if "tree_wide = [" in build_text else ["shared/ tags no tree-wide test"]
+    )
+
+
+def test_the_tests_that_read_the_whole_tree_run_for_every_change(tmp_path):
+    result, _ = show_tests(tmp_path, "//www:site\n")
+    assert result.returncode == 0, result.stderr
+    query = (tmp_path / "query").read_text()
+    assert tree_wide_faults(query, (ROOT / "BUILD.bazel").read_text()) == []
+
+
+def test_the_tests_that_read_the_whole_tree_run_for_every_change_detects_violation():
+    assert tree_wide_faults("tests(//...) intersect set()", "") == [
+        "the query leaves out the tree-wide tests",
+        "shared/ tags no tree-wide test",
+    ]
