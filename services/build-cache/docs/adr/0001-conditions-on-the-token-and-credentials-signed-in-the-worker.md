@@ -14,7 +14,7 @@ links:
 
 ## Context and Problem Statement
 
-The decision is taken in cocreiamo/infrastructure, ADR 0015 "A product's
+The decision is taken in `infrastructure/` of the monorepo, ADR 0015 "A product's
 build cache is a public bucket, written with credentials that last minutes":
 anyone reads the bucket, and a job of a product's default branch asks a
 Worker for temporary credentials to write it. This repository is that
@@ -111,7 +111,7 @@ the build of a job, shorter than a day.
 - A test opens the credentials the Worker signs and compares every claim.
 - Not confirmed here: that the storage accepts these credentials and
   refuses what they do not name. The first build of the product tries it
-  (ADR 0015 of cocreiamo/infrastructure, Confirmation).
+  (ADR 0015 of `infrastructure/`, Confirmation).
 
 ## Pros and Cons of the Options
 
@@ -132,5 +132,5 @@ the build of a job, shorter than a day.
 ## More Information
 
 The decision and the alternatives to the whole design are in ADR 0015 of
-cocreiamo/infrastructure. What a job sends and receives is in the
+`infrastructure/`. What a job sends and receives is in the
 [README](../../README.md).

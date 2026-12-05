@@ -34,4 +34,4 @@ When an identity becomes a GitHub App of its own, and what it holds. The rules w
 
 ## Where the result goes
 
-The App and its installation in the units of `infrastructure/`, asked for with an issue there; its key as an Environment secret; what is made by hand in its register of things configured by hand.
+The App and its installation in the units of `infrastructure/`, asked for with a work record for it; its key as an Environment secret; what is made by hand in its register of things configured by hand.

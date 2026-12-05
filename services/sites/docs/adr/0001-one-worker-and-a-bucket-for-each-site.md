@@ -88,7 +88,7 @@ What was read in Cloudflare's documentation on 2026-11-30:
   `model/sites.sysml`, and each requirement has a test of the same name
   that runs in the Workers runtime against a local bucket.
 - That the token of a site reaches one bucket is a property of how
-  cocreiamo/infrastructure creates it, and is confirmed there.
+  `infrastructure/` of the monorepo creates it, and is confirmed there.
 
 ## Pros and Cons of the Options
 

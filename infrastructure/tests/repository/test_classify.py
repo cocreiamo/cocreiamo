@@ -204,17 +204,14 @@ def test_a_commit_of_the_monorepo_names_its_files_from_the_root_detects_violatio
         assert reasons({"dns": one(["update"])}, changed=[path]) == [], path
 
 
-def test_the_apps_and_the_merge_settings_that_differ_are_doors():
+def test_the_apps_that_differ_are_a_door():
     assert reasons({"u": one(["update"])}, apps_differ=True) == [
         "the Apps differ from their files"
     ]
-    assert reasons({"u": one(["update"])}, merge_differ=True) == [
-        "the merge settings differ"
-    ]
 
 
-def test_the_apps_and_the_merge_settings_that_differ_are_doors_detects_violation():
-    assert reasons({"u": one(["update"])}, apps_differ=False, merge_differ=False) == []
+def test_the_apps_that_differ_are_a_door_detects_violation():
+    assert reasons({"u": one(["update"])}, apps_differ=False) == []
 
 
 def test_the_plans_are_read_from_the_files_of_a_run(tmp_path):

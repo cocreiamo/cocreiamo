@@ -50,6 +50,6 @@ How the platform that runs Workers behaves, and how its tests behave in the Work
 
 ## Where the result goes
 
-Code, bindings and secrets in the Worker's repository and its `wrangler.jsonc`; names, zone settings and tokens in units of `infrastructure/`, asked for with an issue there (`agents/platform.md`). The decision that rests on rule 3 is ADR 0001 of `services/sites/`.
+Code, bindings and secrets in the Worker's repository and its `wrangler.jsonc`; names, zone settings and tokens in units of `infrastructure/`, asked for with a work record for it (`agents/platform.md`). The decision that rests on rule 3 is ADR 0001 of `services/sites/`.
 
 The tests and their configuration in the Worker's repository.
