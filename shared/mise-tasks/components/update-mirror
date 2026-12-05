@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+#MISE description="Mirror a component folder from its green ref to its public repository with Copybara (copy.bara.sky at the root)"
+#MISE tools={java="temurin-25.0.5+8.0.LTS", "github:google/copybara"={version="v20261123", rename_exe="copybara_deploy.jar"}}
+#USAGE arg "<folder>" help="The component to mirror, as named in copy.bara.sky, for example anima"
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+folder="${usage_folder:?}"
+jar="$(command -v copybara_deploy.jar)"
+
+# The token reaches git through the environment of this process only: never a
+# file, never a command line.
+if [[ -n "${MIRROR_TOKEN:-}" ]]; then
+  header="$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)"
+  n="${GIT_CONFIG_COUNT:-0}"
+  export "GIT_CONFIG_KEY_$n=http.https://github.com/.extraheader"
+  export "GIT_CONFIG_VALUE_$n=Authorization: basic $header"
+  export GIT_CONFIG_COUNT=$((n + 1))
+fi
+
+# --force: the first run finds an empty repository with no record of an
+# earlier mirror, and each run is a whole snapshot.
+code=0
+java -jar "$jar" migrate "$root/copy.bara.sky" "$folder" \
+  --force \
+  --git-committer-name "Cocreiamo Mirror" --git-committer-email "info@cocreiamo.com" \
+  --output-root "$root/.cache/copybara" || code=$?
+# Copybara exits with 4 when the mirror already holds the same files.
+if [[ "$code" -eq 4 ]]; then
+  echo "$folder: nothing to push, the mirror already holds the same files"
+elif [[ "$code" -ne 0 ]]; then
+  exit "$code"
+fi

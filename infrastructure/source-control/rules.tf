@@ -81,26 +81,6 @@ locals {
       up_to_date    = false
       queue         = false
     }
-    # The product: merged through a queue, which tests each change on top of
-    # the ones before it. Squash only, like every other repository: no decision
-    # asks for another method (it allowed all three until 2026-12-03).
-    anima-main = {
-      repository    = "anima"
-      name          = "main"
-      branches      = ["~DEFAULT_BRANCH"]
-      merge_methods = ["squash"]
-      checks = [
-        "check / check",
-        "reuse / reuse",
-        "pull-request / Conventional Commits title",
-        "pull-request / Dependency review",
-        # Without it a change enters main through the queue with these
-        # tests failed: it happened once.
-        "System tests",
-      ]
-      up_to_date = false
-      queue      = true
-    }
   }
 }
 
@@ -172,6 +152,31 @@ resource "github_repository_ruleset" "this" {
   }
 }
 
+# The public mirrors of components: Copybara writes each from the green ref of
+# its folder in the monorepo (copy.bara.sky), so a mirror takes no pull request
+# and its commits are not signed; its history is never rewritten or deleted.
+# A change is made in the monorepo, never in the mirror.
+resource "github_repository_ruleset" "mirror" {
+  for_each = toset(["anima"])
+
+  repository  = each.key
+  name        = "mirror"
+  target      = "branch"
+  enforcement = "active"
+
+  conditions {
+    ref_name {
+      include = ["~DEFAULT_BRANCH"]
+      exclude = []
+    }
+  }
+
+  rules {
+    non_fast_forward = true
+    deletion         = true
+  }
+}
+
 # The rule of the repository archived on 2026-12-05 leaves the code; the rule
 # stays on the platform, read-only with the repository (work item
 # 2026-12-05-let-go-of-the-archived-personal-site-repository).
@@ -195,7 +200,7 @@ removed {
 # follows, so the merge queue is untouched. A repository is added with one
 # line when it adopts `work/`.
 resource "github_repository_ruleset" "work_branches" {
-  for_each = toset(["anima", "cocreiamo", "cocreiamo-private"])
+  for_each = toset(["cocreiamo", "cocreiamo-private"])
 
   repository  = try(github_repository.created[each.key].name, each.key)
   name        = "work-branches"
