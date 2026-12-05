@@ -74,7 +74,8 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version-file: .node-version
+          # The site's own version where it declares one, else the repository's.
+          node-version-file: ${{ hashFiles(format('{0}/.node-version', inputs.working-directory)) != '' && format('{0}/.node-version', inputs.working-directory) || '.node-version' }}
           cache: npm
           cache-dependency-path: "**/package-lock.json"
       - run: npm ci
