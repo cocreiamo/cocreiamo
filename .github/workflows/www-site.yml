@@ -1,0 +1,38 @@
+name: Company site by hand
+
+# Publishes the company site from main when a person asks, without a change to
+# its files: the first publish after the pipeline moved here, a publish again,
+# or a rollback to an earlier version. A push that changes www/ publishes
+# through ci.yml; this calls the same reusable workflow, whose publishing job
+# enters the Environment only from the default branch.
+
+on:
+  workflow_dispatch:
+    inputs:
+      rollback:
+        description: Roll the live site back instead of building and publishing it
+        type: boolean
+        default: false
+      version:
+        description: With rollback, the version to go back to; empty for the one before the live one
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  publish-www:
+    uses: ./.github/workflows/site.yml # zizmor: ignore[self-repository]
+    with:
+      working-directory: www
+      status: true
+      rollback: ${{ inputs.rollback }}
+      version: ${{ inputs.version }}
+    # The status page asks a token of the run (id-token), which names this repository to the monitor.
+    permissions:
+      contents: read
+      id-token: write
+    # The token of the site is a secret of the Environment the called jobs name, and reaches them
+    # only when inherited; this repository holds no secret of its own.
+    secrets: inherit # zizmor: ignore[secrets-inherit]
