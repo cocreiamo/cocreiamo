@@ -216,11 +216,11 @@ redirects:
         name: ENC[AES256_GCM,data:qlP6t7eMog==,iv:6nNvzv+X3D6Dkt0WUCDtM7tkEXEs8QaMKfZ3IkN8wU0=,tag:JYwipAU0glpG3fg8NFKc/A==,type:str]
         rules:
             - description: ENC[AES256_GCM,data:4rGJHY83pjz7NmEiONDBgrn0t2bSmVzFCx2L/PdOp03Ce9HrY4pYr/T2yAAKw9gOgXRGE8qKHlegHk8qTRt7W3whLJq7APAclxxG,iv:qF0aW636hIX6UIf7Gz0w/o484vioQsvHf3fF80qAHMQ=,tag:yMvHZXwErgeV0uU6rKe6Zg==,type:str]
-              enabled: ENC[AES256_GCM,data:QbjdfA==,iv:DbaT9g/R2SJrb1nRVfANE99QxY7+FhWJQzklJpJQgm4=,tag:jscoHNzkgN6HMV0jPkf2MA==,type:bool]
+              enabled: ENC[AES256_GCM,data:ID80pQ==,iv:IYekXbIzAYWf5dVhZVB+FQVCtNgGIRf8Q+giYbGf+oE=,tag:lK+2rWDr2z/Yp08HSu+yZg==,type:bool]
               expression: ENC[AES256_GCM,data:nZVgkKevndKH+OPPCxDM2MSPYxUEc1rw7+UySyzi1gUqqdneal6jBzWFWQtw8g==,iv:Zvv3wZLtxiceCSJgtB45RqzfiDuF/fZGu2WxKrZ41/U=,tag:fgwNbl158zlNLQAqZqMQxA==,type:str]
-              preserve_query_string: ENC[AES256_GCM,data:8jQNCg==,iv:JqEbmmMDTKDeB3K7vQw5gn3fvQ8OrenIllrzw/4ET0g=,tag:D4kasIDDcsbkqQTJkHovBg==,type:bool]
+              preserve_query_string: ENC[AES256_GCM,data:gOblGQ==,iv:O7kPoqMqLp6oCreGb7gZkyAr31O10oKis0JO0l/jVrw=,tag:Q7TBdywIeYJLFKh5lAYScA==,type:bool]
               ref: ENC[AES256_GCM,data:o792+vgWVnFj8GjcwGR060w=,iv:4O+aUaYbDmfpc8sPx83ODqYFZkVvfkl0YGA8J7LwZEE=,tag:uCyCDOXZgFoC3kDUPeT5hA==,type:str]
-              status_code: ENC[AES256_GCM,data:iGxg,iv:xm4b299NGMJijv658xtvS4QoTT03TrwKdq3r1JHEq0U=,tag:OGfvJ56UH7MLfRvSzZkWXQ==,type:int]
+              status_code: ENC[AES256_GCM,data:0yt+,iv:38b5Ok8iIgAhKRSKC1Je12V6AqSGrAuPi4eF6IWcg74=,tag:XiuULNEpLxccACOZ9ha1Mw==,type:int]
               target: ENC[AES256_GCM,data:TXXOwqQ0mDZNoQtNMxqGyRYOA5mp+wDnoE3eQJ3PxD7FHVriSGTAGo2q2IWNaeaNpMJnGoKFTVCa8A==,iv:XrBWYJGJpJIoM9aANpGPj1Isyb/gal/asRXfYKwS5iM=,tag:o0lsq7p2o/6OoMRM9LYYXA==,type:str]
             - description: ENC[AES256_GCM,data:dSPlnhlZtFV2tQL8u7+Bzz9enA3rilaYh/ixSOTLiaTaYxUNGtXUzuvJnlBgCRdm0b7e1kfqFIhtX9MX,iv:Wt5R78GzZSfg4j5p9yV/lrzVsp1xd43U3n/LkEGaNJs=,tag:X8/7VeMkdqLImtFSLnsTfw==,type:str]
               enabled: ENC[AES256_GCM,data:ID80pQ==,iv:IYekXbIzAYWf5dVhZVB+FQVCtNgGIRf8Q+giYbGf+oE=,tag:lK+2rWDr2z/Yp08HSu+yZg==,type:bool]
@@ -233,10 +233,9 @@ sites:
     mellow-river-roadmap:
         bucket: ENC[AES256_GCM,data:LyHmhYvl08Y9Xp20L0Xum8pL,iv:2ayZbNU98hpjRSMKmjiHN7333eqqk/ehmgRfJmujn+0=,tag:wlp1Uz3Mf5FflaIAFFyqgw==,type:str]
         custom_domain_id: ENC[AES256_GCM,data:74GiapyvBZnY61a8EpPFYBH0eh1ufkurz37PqMvTW4ZDV81a2nu4GA==,iv:/iVuSBJa2TJwaDdmyHIbyz3La0o7BtIr/9jmHlgQn9c=,tag:9LOtz8BDtlIKIowHOdFvqg==,type:str]
-        deployment_policy_id: ENC[AES256_GCM,data:dJfWqTpXJoU=,iv:VHvFW/YZ97AaoYZkx2sQBtAKbzANRHCL15Uz1BpyWwg=,tag:O8KhNYHcSd/Opk5DY7EAWg==,type:str]
-        environment: ENC[AES256_GCM,data:M7+1i41b+RGO,iv:T/j4z08p+NmKRq9WJ4g3q8+FY6LJrqQQmz/aqb11R3Y=,tag:7cKOmruQsNPbniEjiQFGiw==,type:str]
+        environment: ENC[AES256_GCM,data:BqPlbUKUCFZYisdunmjm,iv:ISPOJmkT63xtSirhV/bxYXU6OfEJZTx/Q9hHIvnqPhs=,tag:al2V2gGdmFoZRpv42vrsNQ==,type:str]
         hostname: ENC[AES256_GCM,data:mD4pn2ouAqqMZdlrKSCyTfCJfyF5,iv:VabrzQIaKpb67XMq3JG2EHKHpQ+P5sXiOmB2E5XULDU=,tag:iDnCSoxo0CyESnhPqzSGqg==,type:str]
-        repository: ENC[AES256_GCM,data:5zHRm6I=,iv:l/cmVgoBmPSmplEip/lukyOvGdbrwOHMUNHg0rJvqkk=,tag:OVpii1MaeeZ7BH26gY2eFw==,type:str]
+        repository: ENC[AES256_GCM,data:lHmOOk85Lpzv,iv:EDjv0yYdF/KlBMUeR4Yc7Gj4h95voGt/1o64JVeCezo=,tag:9sqMv2WswA6ACrcV6g4/5Q==,type:str]
     mellow-river-www:
         bucket: ENC[AES256_GCM,data:BEKP4/s92o2/MI8jyaeGxSUh,iv:HErn9A0CstI1AFDcnS8+s0bfKMyBsFiQ7JLf2PcX0Ts=,tag:wVcLZNIyks4zDemhZgZhlg==,type:str]
         custom_domain_id: ENC[AES256_GCM,data:fD1ECCpGXq9PhIDOsLD9K1cVucEftKh3QWV7dHrCWyHkAIUxNjRjHw==,iv:SxyEOwMbthlYAnPX6XldrXc/iiBYAvO1+aZ5yqr8qDk=,tag:rD1mbN3a3R3xw78kgfqFpg==,type:str]
@@ -259,7 +258,7 @@ sops:
         - created_at: "2026-12-04T14:32:43Z"
           enc: CiQASNTjEp/5/b3DlJjo4cE545lKKM8hh8RabZj8ij7lgxQFJDcSSQAQ32DrGjJwsGLfEyFkOVR6jZB1/5rwNWLER26GSB9LiMaWIo0ggfePmbqZ+wlJuIL+k10Gn4erItBElDdy6cmSrbWftjrHU7A=
           resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
-    lastmodified: "2026-12-04T14:32:43Z"
-    mac: ENC[AES256_GCM,data:gLtNzBw1G5JNFFxLg5KHwOxUMLihgMB2Wk+OUHm8xZ8/Vtjf18gmQf9J2MUeBGvhjVGd57BZIwZI4oa7msa3f39TQHiLg0f0WPm3+bOo9B7AZlXR5lcVjKYL2SWwf9AXuhF75U9AXkapfln7jXmPhbxKdZYePqGZXHIOo0ktD24=,iv:3DOysImp2pmdxyg6eQ8EAH3rPZOa79RO+0KXHC+kk44=,tag:u6d09Ch07YvJX+XtuFM/iA==,type:str]
+    lastmodified: "2026-12-05T20:53:32Z"
+    mac: ENC[AES256_GCM,data:iTjiegy8Zud0QQvnc73/sf+RVQDAT8P5noDsHxPuONUGzW/0xwzGXE711QNaTevc9HE9Sn2/SXWuqRjF5a144JHbqQnn3OCg0hNIHTjrK0e0VnPy79Revw3y6+iA1ZG8wPMkFB24ANUDhr88Kea5eZyR7dijMeD/DnU5zNex+Mw=,iv:mirB4OzZ75bn5V92w76aL1loZvBxRl9KIedXR9GtcPg=,tag:J/nHPYlCpdZSRDZ7mOkHSg==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
