@@ -85,12 +85,8 @@ Cocreiamo may have to remove or replace the contribution as well. You may
 complain to a data protection authority; in Italy it is the Garante per la
 protezione dei dati personali.
 
-To use a right, open an issue in the
-[issue tracker of this repository](https://github.com/cocreiamo/cocreiamo/issues)
-titled "Privacy request". The issue is public, so it must contain no personal
-data and no detail of your request. It only asks Cocreiamo for a private
-channel; Cocreiamo answers there, and the request itself goes through that
-channel. Cocreiamo answers within one month.
+To use a right, write to <info@cocreiamo.com> with the subject "Privacy
+request". Cocreiamo answers within one month.
 
 ## The public build cache
 
