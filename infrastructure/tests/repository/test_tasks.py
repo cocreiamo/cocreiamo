@@ -154,7 +154,7 @@ def test_pipeline_tasks_plan_and_apply_detects_violation(tmp_path):
 def required_checks():
     rules = (ROOT / "source-control" / "rules.tf").read_text()
     listed = re.search(
-        r"infrastructure-main = \{.*?checks\s+=\s+\[(.*?)\]", rules, re.DOTALL
+        r"cocreiamo-main = \{.*?checks\s+=\s+\[(.*?)\]", rules, re.DOTALL
     ).group(1)
     return set(re.findall(r'"([^"]+)"', listed))
 
@@ -169,7 +169,11 @@ def skippable_faults(required, found):
             name = job.get("name", identifier)
             if name in required:
                 seen.add(name)
-                if "if" in job:
+                # `always()` runs the job whatever came before, so it never skips it.
+                if "if" in job and str(job["if"]).strip() not in (
+                    "always()",
+                    "${{ always() }}",
+                ):
                     faults.append(f"{file}: the required check {name} can be skipped")
     return faults + [
         f"{name}: required, and no job reports it" for name in required - seen
@@ -192,6 +196,6 @@ def test_required_check_never_skipped():
 def test_required_check_never_skipped_detects_violation():
     required = required_checks()
     found = workflows()
-    found["check.yml"]["jobs"]["check"]["if"] = "github.event_name == 'push'"
+    found["ci.yml"]["jobs"]["required"]["if"] = "github.event_name == 'push'"
     assert skippable_faults(required, found)
     assert skippable_faults(required | {"A check nobody runs"}, workflows())

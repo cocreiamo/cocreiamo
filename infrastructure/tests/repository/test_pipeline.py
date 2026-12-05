@@ -320,7 +320,7 @@ def approved_faults(jobs, task):
     elif uploads != [downloads[0]["with"]["name"]]:
         faults.append("the plans applied are not the ones this run saved")
     if commands(apply) != [
-        "mise run pipeline:token-permissions",
+        "mise run pipeline:update-token-permissions",
         "mise run pipeline:apply",
         "mise run pipeline:handover",
     ]:
@@ -576,9 +576,9 @@ def token_permission_faults(lines, apply_job, task):
         if fields[0] not in ("plan", "apply") or len(fields) < 2:
             faults.append(f"{line!r}: not a token of the pipeline and a permission")
     run = commands(apply_job)
-    if "mise run pipeline:token-permissions" not in run:
+    if "mise run pipeline:update-token-permissions" not in run:
         faults.append("the job that applies gives no permission")
-    elif run.index("mise run pipeline:token-permissions") > run.index(
+    elif run.index("mise run pipeline:update-token-permissions") > run.index(
         "mise run pipeline:apply"
     ):
         faults.append("the permissions come after the apply")
@@ -603,7 +603,7 @@ def token_permission_faults(lines, apply_job, task):
 def test_token_permissions_given_by_the_pipeline():
     lines = TOKEN_PERMISSIONS.read_text().splitlines()
     job = workflow("apply.yml")["jobs"]["apply"]
-    task = (ROOT / "mise-tasks" / "pipeline" / "token-permissions").read_text()
+    task = (ROOT / "mise-tasks" / "pipeline" / "update-token-permissions").read_text()
     assert not token_permission_faults(lines, job, task)
     assert "set -x" not in task
 
@@ -611,7 +611,7 @@ def test_token_permissions_given_by_the_pipeline():
 def test_token_permissions_given_by_the_pipeline_detects_violation():
     lines = TOKEN_PERMISSIONS.read_text().splitlines()
     job = workflow("apply.yml")["jobs"]["apply"]
-    task = (ROOT / "mise-tasks" / "pipeline" / "token-permissions").read_text()
+    task = (ROOT / "mise-tasks" / "pipeline" / "update-token-permissions").read_text()
 
     assert token_permission_faults([*lines, "someone Workers Scripts Write"], job, task)
     assert token_permission_faults([*lines, "apply"], job, task)
@@ -623,7 +623,7 @@ def test_token_permissions_given_by_the_pipeline_detects_violation():
     assert token_permission_faults(
         lines, job, task.replace("the token is not what it was plus", "")
     )
-    without_command(job, "pipeline:token-permissions")
+    without_command(job, "pipeline:update-token-permissions")
     assert token_permission_faults(lines, job, task)
 
 

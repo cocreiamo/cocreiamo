@@ -145,7 +145,7 @@ jobs:
           name: plan
           path: infrastructure/.cache/pipeline/artifact
       # First, so that what is applied finds the permissions it needs.
-      - run: mise run pipeline:token-permissions
+      - run: mise run pipeline:update-token-permissions
       - run: mise run pipeline:apply
       - run: mise run pipeline:handover
       - if: always()
