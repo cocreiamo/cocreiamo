@@ -52,6 +52,19 @@ pytest_suite(
         "test_trace.py": "runs bazelisk",
     },
     data = ["//:mise.toml", "//:workflows", ":model_export"],
+    test_data = {
+        "test_coverage_floor.py": [
+            "//%s:%s" % (folder, name)
+            for folder, names in {
+                "infrastructure": ["pyproject.toml", "mise.toml"],
+                "architecture": ["coverage.toml", "mise.toml"],
+                "services/sites": ["vitest.config.js", "mise.toml"],
+                "services/status": ["vitest.config.js", "mise.toml"],
+                "services/build-cache": ["vitest.config.js", "mise.toml"],
+            }.items()
+            for name in names
+        ],
+    },
 )
 
 component()
