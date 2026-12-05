@@ -26,7 +26,17 @@ concurrency:
 jobs:
   required:
     if: always()
-    needs: [changes, root, affected, links, vulnerabilities, folders, www-site]
+    needs:
+      [
+        changes,
+        root,
+        affected,
+        links,
+        vulnerabilities,
+        folders,
+        whole-tree,
+        www-site,
+      ]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
@@ -38,7 +48,7 @@ jobs:
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}
-          allowed-skips: folders, www-site
+          allowed-skips: folders, whole-tree, www-site
 
   # The components and the test targets the change affects, from one comparison; a change that
   # cannot be compared (the first push) affects every component and every test.
@@ -111,6 +121,23 @@ jobs:
     uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
     with:
       folder: ${{ matrix.folder }}
+      mise-version: 2026.11.16
+      cache-path: shared/.cache/sysml-pilot
+      cache-key-variable: SYSML_PILOT_VERSION
+      timeout-minutes: 5
+
+  # The tests of shared/ that start Bazel (its `test` task) read the model and files of the whole
+  # tree, which no change of another folder names; when `folders` does not check shared/, this job
+  # runs them, so every change runs them.
+  whole-tree:
+    needs: changes
+    if: ${{ !contains(fromJSON(needs.changes.outputs.components), 'shared') }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
+    with:
+      folder: shared
+      task: test
       mise-version: 2026.11.16
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
