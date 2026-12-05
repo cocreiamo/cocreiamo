@@ -101,6 +101,12 @@ SPDX-FileCopyrightText = "The authors of keycloak-phone-provider (cooperlyt/keyc
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
+path = "third_party/opentelemetry-js/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The authors of opentelemetry-js (open-telemetry/opentelemetry-js)"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
 path = "third_party/loki/**"
 precedence = "override"
 SPDX-FileCopyrightText = "The authors of loki (grafana/loki)"
