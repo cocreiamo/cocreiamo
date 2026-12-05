@@ -14,8 +14,7 @@ with their own sign-in. The pipeline never applies it.
   owning the project is not enough to write a deny policy.
 - `bootstrap/inputs.enc.yaml` holds the id of the organization, the id of the
   billing account, the contacts (the maintainer first, then every other
-  person) and, written by `mise run tokens:generate-inputs`, what the
-  pipeline's two edge tokens hold (see below). Today there is only the maintainer; requirement R9 asks for a
+  person). Today there is only the maintainer; requirement R9 asks for a
   second person and stays unverified until one is added.
 
 No credential file is written: each command takes the sign-in from `gcloud`
@@ -30,32 +29,6 @@ mise run bootstrap -- apply
 
 `apply` applies the plan that `plan` just wrote, nothing else. A plan made on
 a bootstrapped system with no change in the code reports no difference (R7).
-
-## The tokens of the edge platform
-
-The bootstrap adopts the pipeline's two edge tokens (`bootstrap/cloudflare-tokens.tf`).
-An update replaces a whole token, so before the first plan after the tokens
-became resources, and again whenever a permission is added to a token by hand
-in the console (which is not done), the maintainer runs:
-
-```sh
-mise run tokens:generate-inputs
-mise run bootstrap -- plan
-```
-
-The task signs in as the maintainer, reads the two tokens with the token that
-only reads, and writes into `bootstrap/inputs.enc.yaml` the account, the two
-token identifiers, every policy the code does not declare
-(`pipeline_token_other_policies`) and everything each token holds
-(`pipeline_token_held`). It prints counts and permission names, never a value.
-Commit the changed `bootstrap/inputs.enc.yaml`.
-
-The plan then stops, before it shows anything, when a token would lose a
-permission or a resource that the platform holds. It shows a token plus the
-permissions of `bootstrap/pipeline-permissions.json` the platform lacks (today
-`Account Settings Read` on the plan token). The guard does not see what only a
-real read can show: a condition, an expiry or a start date on a token. The
-task names a token that has one; read the plan for it.
 
 ## The first time, from nothing
 

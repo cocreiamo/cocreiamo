@@ -75,7 +75,7 @@ run = [
 [tasks.lint]
 description = "Lint and check the formatting of the repository's files"
 run = [
-  "shellcheck -x mise-tasks/audit/fetch-edge-log mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/cells/generate-inputs mise-tasks/cells/generate-scaffold mise-tasks/tokens/generate-inputs",
+  "shellcheck -x mise-tasks/audit/fetch-edge-log mise-tasks/pipeline/drift-report mise-tasks/code/test mise-tasks/bootstrap mise-tasks/pipeline/plan mise-tasks/pipeline/apply mise-tasks/pipeline/lib.sh mise-tasks/plan/show mise-tasks/adopt/draft mise-tasks/pipeline/heartbeat mise-tasks/secrets/set mise-tasks/pipeline/apps mise-tasks/pipeline/handover mise-tasks/cells/generate-inputs mise-tasks/cells/generate-scaffold mise-tasks/pipeline/token-permissions",
 ]
 
 [tasks.format]

@@ -12,7 +12,7 @@ secrets_and_keys:
   - what: the first credential of each platform (the token or App key the code itself authenticates with)
     why: something must exist before the code can run; it is created in the platform's console and stored in secrets/
   - what: the Cloudflare token that creates the other Cloudflare tokens
-    why: a token created by another token may not manage tokens (verified on 2026-11-01 in the previous repository; to verify again). It changes tokens and nothing else; the permissions of the pipeline's tokens are declared in bootstrap/pipeline-permissions.json and applied with it by the founder
+    why: a token created by another token may not manage tokens (verified on 2026-11-01 in the previous repository; to verify again). It changes tokens and nothing else; the permissions it gives the pipeline's tokens are declared in secrets/token-permissions and given by the job that applies
   - what: the Cloudflare account global API key, never used by the code
     why: it belongs to the founder's sign-in
 
@@ -147,7 +147,7 @@ google_cloud:
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline
-    why: no change to what the pipeline may do is applied by the pipeline (ADR-0009), and the bootstrap cannot reach this platform by hand without a stored credential; their trust was pointed at the repository cocreiamo/infrastructure and its two Environments on 2026-11-28; on 2026-12-04, for the clean cut to the monorepo, it was widened by hand to also accept the subjects of cocreiamo/cocreiamo for the Environments plan, apply and apply-auto, and the subjects of the old repository are removed by hand once a run of the monorepo has applied
+    why: no change to what the pipeline may do is applied by the pipeline (ADR-0009), and the bootstrap cannot reach this platform by hand without a stored credential; their trust was pointed at the repository cocreiamo/infrastructure and its two Environments on 2026-11-28; on 2026-12-04, for the clean cut to the monorepo, it was widened by hand to also accept the subjects of cocreiamo/cocreiamo for the Environments plan, apply and apply-auto, and on 2026-12-05 the subjects of the deleted repository cocreiamo/infrastructure were removed by hand from the trust of both roles (read back, the reading role trusts only the Environment plan of the monorepo and the changing role only apply and apply-auto)
   - what: who receives the bounces and complaints of sent mail
     why: a person's address, confirmed from that person's mailbox
   - what: the root user and its passkey

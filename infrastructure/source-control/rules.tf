@@ -88,9 +88,10 @@ locals {
       up_to_date    = false
       queue         = false
     }
-    # The private monorepo: a pull request and the review of its threads. Its
-    # history is already in, so the rule is enforced at once. It has no
-    # workflow yet, so no check is required, and the platform's queue is not
+    # The private monorepo: a pull request, the review of its threads and the
+    # checks `check` and `names` of its workflows (decision
+    # 2026-12-05-the-pipeline-manages-its-own-edge-tokens). Its history is
+    # already in, so the rule is enforced at once, and the platform's queue is not
     # available to a private repository on the Team plan (decision of
     # 2026-12-03; Trunk.io is on the list of allowed providers for it).
     cocreiamo-private-main = {
@@ -100,7 +101,7 @@ locals {
       # An import keeps its history only through a merge commit (decision
       # 2026-12-04-the-private-monorepo-also-merges-with-a-merge-commit).
       merge_methods = ["squash", "merge"]
-      checks        = []
+      checks        = ["check", "names"]
       up_to_date    = false
       queue         = false
     }

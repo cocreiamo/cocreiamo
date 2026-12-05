@@ -1,0 +1,1 @@
+{"Modules":[{"Key":"","Source":"","Dir":"."},{"Key":"federation","Source":"registry.opentofu.org/terraform-google-modules/github-actions-runners/google//modules/gh-oidc","Version":"6.0.0","Dir":".terraform/modules/federation/modules/gh-oidc"}]}

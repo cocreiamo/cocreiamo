@@ -291,6 +291,7 @@ run "the_monorepo_main_rule_is_enforced" {
     condition = alltrue([
       github_repository_ruleset.this["cocreiamo-private-main"].repository == "cocreiamo-private",
       github_repository_ruleset.this["cocreiamo-private-main"].enforcement == "active",
+      github_repository_ruleset.this["cocreiamo-private-main"].rules[0].required_status_checks[0].required_check[*].context == tolist(["check", "names"]),
       github_repository.created["cocreiamo-private"].visibility == "private",
       github_repository.created["cocreiamo-private"].has_issues == false,
       github_repository.created["cocreiamo-private"].has_wiki == false,

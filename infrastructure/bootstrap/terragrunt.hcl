@@ -53,11 +53,5 @@ generate "imports" {
       to       = github_repository.merge_settings[each.key]
       id       = each.key
     }
-
-    import {
-      for_each = var.pipeline_token_ids
-      to       = cloudflare_account_token.pipeline[each.key]
-      id       = "$${var.cloudflare_account_id}/$${each.value}"
-    }
   IMPORTS
 }

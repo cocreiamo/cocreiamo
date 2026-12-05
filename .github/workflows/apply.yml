@@ -62,10 +62,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          # The commit before, to see whether this one changes a handover.
+          # The commit before, to see whether this one changes a handover or
+          # the permissions of a token.
           fetch-depth: 2
       - id: handover
-        run: git diff --quiet HEAD~1 -- secrets/handovers secrets/apply || echo "changed=true" >> "$GITHUB_OUTPUT"
+        run: git diff --quiet HEAD~1 -- secrets/handovers secrets/token-permissions secrets/apply || echo "changed=true" >> "$GITHUB_OUTPUT"
       - uses: ./.github/actions/install-tools # zizmor: ignore[self-repository] the action of this commit, which is the code under review
         with:
           folder: infrastructure
@@ -143,6 +144,8 @@ jobs:
         with:
           name: plan
           path: infrastructure/.cache/pipeline/artifact
+      # First, so that what is applied finds the permissions it needs.
+      - run: mise run pipeline:token-permissions
       - run: mise run pipeline:apply
       - run: mise run pipeline:handover
       - if: always()
