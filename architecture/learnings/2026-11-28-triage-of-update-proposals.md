@@ -6,6 +6,6 @@ observed: "Triage of update proposals was done without a rule: a major version o
 evidence:
   - "cocreiamo/anima, the update proposals of 2026-11-28."
 proposed_home: "skill: handling update proposals"
-status: "promoted to skills/triaging-issues/SKILL.md at #64; moved to skills/using-renovate/SKILL.md, rule 13, on 2026-12-05"
+status: "promoted to skills/using-renovate/SKILL.md at #55"
 effectiveness_review: "By 2027-01-31: update pull requests merged without the triage line, 0 since the rule"
 ---
