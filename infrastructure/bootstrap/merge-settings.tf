@@ -32,16 +32,8 @@ resource "github_repository" "merge_settings" {
   lifecycle {
     # A repository is never deleted by a plan: deleting one is a person's act.
     prevent_destroy = true
-  }
-}
-
-# The merge settings of the repository archived on 2026-12-05 leave the code;
-# the repository stays on the platform, read-only (work item
-# 2026-12-05-let-go-of-the-archived-personal-site-repository).
-removed {
-  from = github_repository.archived
-
-  lifecycle {
-    destroy = false
+    # What repositories.json does not declare stays as the platform has it;
+    # left unset, the provider would clear it.
+    ignore_changes = [description, homepage_url, topics, has_projects, has_wiki, has_discussions]
   }
 }
