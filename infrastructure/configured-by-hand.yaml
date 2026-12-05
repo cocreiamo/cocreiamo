@@ -99,14 +99,14 @@ github:
     why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
   - what: the creation of the repository cocreiamo/cocreiamo-private (the private monorepo), by command line on 2026-12-03, private, created empty and then imported with its history, issues and wiki off, description set
     why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
-  - what: the deletion of the repository cocreiamo/rogita, after the apply of the change that stops managing it (its content lives in cocreiamo-private/rogita/)
-    why: deleting a repository is a person's act and a plan never does it (prevent_destroy); the founder decided on 2026-12-03
+  - what: the deletion of the repositories cocreiamo/rogita, cocreiamo/iambilotta-www, cocreiamo/anima-installations, the old cocreiamo/anima and the forks terraform-provider-github and opentelemetry-js, on 2026-12-05, each saved locally first (their content lives in the monorepos or in third_party/)
+    why: deleting a repository is a person's act and a plan never does it (prevent_destroy); the founder decided on 2026-12-03 for rogita and on 2026-12-05 for the rest («ELIMINA iambilotta-www e rogita», «elimina anima-installations», and the decisions 2026-12-05-anima-restarts-from-the-monorepo and 2026-12-05-the-roadmap-publishes-from-the-monorepo)
   - what: the dependency graph of the repository cocreiamo/architecture (Settings, Advanced Security, Dependency graph, enabled)
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)
     why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`. cocreiamo-updates was installed on it on 2026-12-04, so that the drift check can record a difference
   - what: the repository cocreiamo/anima in the installation of the App cocreiamo-updates, which writes the mirror of anima/ (workflow Mirror)
-    why: the platform lets only a person's sign-in change an installation (GAP-010); the old repository was deleted and a new one created on 2026-12-05 (decision 2026-12-05-anima-restarts-from-the-monorepo), so it is added by the founder in the interface
+    why: the platform lets only a person's sign-in change an installation (GAP-010); the old repository was deleted and a new one created on 2026-12-05 (decision 2026-12-05-anima-restarts-from-the-monorepo), so it was added in the interface, in the founder's browser, on 2026-12-05 (decision 2026-12-05-the-roadmap-publishes-from-the-monorepo)
   - what: the Apps cocreiamo-ai-author, cocreiamo-ai-reviewer, cocreiamo-ai-assistant and cocreiamo-promote, which exist with no installation since the old repository cocreiamo/anima, their only one, was deleted on 2026-12-05
     why: their files in apps/ declare them not installed; they are installed again, by the founder, when the product's agents and promotion come back in the monorepo
   - what: the installations of the Apps cocreiamo-infrastructure and cocreiamo-infrastructure-plan on the repository cocreiamo (the monorepo)
@@ -169,8 +169,6 @@ healthchecks_io:
 
   - what: the rule of the main branch of the two repositories the client sites are deployed from, which only the App that proposes updates may move (updates restricted, no deletion, no force push), and the repository variable SITES_SYNC_TO_MAIN of the private monorepo
     why: set on 2026-12-04 after the dry run of the mirror found both trees identical (founder's «sì, continua, fai da solo»); the client repositories are not managed by this code, and the private monorepo has no pipeline of its own yet. The first sync to main pushed nothing.
-  - what: the archival of the repositories iambilotta-www and rogita
-    why: done on 2026-12-05 by the copilot at the founder's word («fai tu»), after the personal site published from the private monorepo and both trees were found equal to their copies there; archiving is a setting of a repository that this code does not describe for rogita, and for iambilotta-www the code still holds its rule until the work item 2026-12-05-let-go-of-the-archived-personal-site-repository lets go of it
 not_adopted:
   # Evaluated and left out on purpose, so that nobody proposes them again without a new reason.
   - what: a nightly copy of the encrypted state somewhere else

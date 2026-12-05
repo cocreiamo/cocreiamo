@@ -19,9 +19,8 @@ flowchart LR
         repo_sites["sites: the Worker that serves the sites"]
         repo_build_cache["build-cache: the Worker that gives credentials"]
         repo_publish["publish: copies a released image"]
-        repo_anima["anima: the product"]
+        repo_anima["anima: the read-only mirror of the product"]
         repo_cocreiamo_www["cocreiamo-www: a site"]
-        repo_iambilotta_www["iambilotta-www: a site"]
         repo_status["status: the Worker of the status pages"]
     end
     subgraph unit["Units of this repository"]
@@ -60,30 +59,22 @@ flowchart LR
     unit_cells -->|"declares projects"| cloud_organization
     unit_monitoring -->|"is watched from outside"| cloud_state
     unit_cells -->|"declares zones, redirects and mail routing"| edge_zones
-    unit_source_control -->|"rules of main, of every protected repository"| repo_anima
     unit_cells -->|"creates, with a token for each"| edge_site_buckets
     unit_cells -->|"writes the token in an Environment"| repo_cocreiamo_www
-    unit_cells -->|"writes the token in an Environment"| repo_iambilotta_www
     unit_cells -->|"attaches the names"| edge_sites_worker
     unit_build_cache -->|"creates, with rules of age"| edge_cache_bucket
     unit_build_cache -->|"writes its tokens"| repo_build_cache
     repo_sites -->|"deploys"| edge_sites_worker
     repo_build_cache -->|"deploys"| edge_cache_worker
     repo_cocreiamo_www -->|"calls the workflow of a site"| repo_cocreiamo
-    repo_iambilotta_www -->|"calls the workflow of a site"| repo_cocreiamo
     repo_cocreiamo -->|"uses its actions"| repo_sites
     repo_cocreiamo_www -->|"publishes, from main"| edge_site_buckets
-    repo_iambilotta_www -->|"publishes, from main"| edge_site_buckets
     edge_sites_worker -->|"reads the live version"| edge_site_buckets
     person_visitor -->|"asks a page"| edge_sites_worker
-    repo_anima -->|"asks credentials, from main"| edge_cache_worker
-    repo_anima -->|"reads, anyone; writes, with those credentials"| edge_cache_bucket
-    repo_anima -->|"asks a copy, from main"| repo_publish
     repo_publish -->|"writes the released image"| host_registry
     repo_infrastructure -->|"hands a key over, to propose updates"| repo_cocreiamo
     repo_infrastructure -->|"proposes updates, to every repository it lists"| repo_sites
     repo_infrastructure -->|"proposes updates; hands a key over, to mirror the client sites"| repo_cocreiamo_private
-    repo_infrastructure -->|"hands a key over"| repo_anima
     unit_status -->|"creates"| edge_status_store
     unit_status -->|"writes its token"| repo_status
     unit_cells -->|"attaches the names status.<site>"| edge_status_worker
@@ -94,4 +85,6 @@ flowchart LR
     unit_sites -->|"writes"| edge_site_list
     edge_sites_worker -->|"reads which bucket to serve"| edge_site_list
     edge_status_worker -->|"reads which sites to check"| edge_site_list
+    unit_source_control -->|"keeps main from being rewritten or deleted"| repo_anima
+    repo_cocreiamo -->|"mirrors anima/, every hour"| repo_anima
 ```
