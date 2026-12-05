@@ -1,6 +1,6 @@
 ---
 type: work-item
-state: open
+state: done
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -36,3 +36,4 @@ The personal site's old repository was archived on 2026-12-05, after the site pu
 - 2026-12-05T08:20Z progress by copilot / parent-session (opus): step 1 merged (#54) and applied with the founder's yes (run 47496373365, plan: source-control 2 to move, every other unit no change). Step 2 opened: removed blocks with destroy = false for both twins. The bootstrap merge settings of the archived repository stay in repositories.json until the founder's next bootstrap run takes the same two steps.
 - 2026-12-05T15:10Z progress by copilot / parent-session (opus): step 2 merged (#56) and applied. Bootstrap step 1 written: `github_repository.archived` over the archived entries of repositories.json and a `moved` block; the founder's next `mise run bootstrap -- apply` must show one move and no change. Then bootstrap step 2 (the entry leaves repositories.json, the twin becomes a `removed` block with destroy = false) needs a second bootstrap apply by the founder. A session never runs the bootstrap.
 - 2026-12-05T19:35Z progress by copilot / parent-session (opus): the first bootstrap plan showed the merge settings were never applied (no repository in the bootstrap state), so the move of #60 had nothing to move and would have created the repository. The entry simply leaves repositories.json and the twin goes, with no removed block. The same plan would have cleared the description of the monorepos, which the file does not declare: the attributes the file does not declare are now ignored. The founder authorized the session to run the bootstrap («bootstrap ti autorizzo di già», 2026-12-05) and asked to delete the archived repository rather than keep it («ELIMINA iambilotta-www e rogita»).
+- 2026-12-05T22:40Z closed by copilot / parent-session (opus): the repository was deleted at the founder's word after a local copy; the session ran the bootstrap (plan 2 to import, 8 to add, 5 to change, 0 to destroy; applied, a second plan shows no changes). Nothing in the code describes it any more: its node and edges leave architecture.toml, its archival leaves configured-by-hand.yaml.
