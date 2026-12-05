@@ -6,11 +6,11 @@ The pull request title follows Conventional Commits, for example
 
 #### What this PR does / why we need it:
 
-#### Which issue(s) this PR is related to:
+#### Which work record(s) this PR is related to:
 
 <!--
-To close the linked issue automatically when this PR is merged, write
-"Fixes #<issue number>". If there is no associated issue, write "N/A".
+Give the path of the work record under `work/` that this PR carries out or
+records. If there is none, write "N/A".
 -->
 
 #### Requirements and decisions:

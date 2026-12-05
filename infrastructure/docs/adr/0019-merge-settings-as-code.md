@@ -29,7 +29,7 @@ to write?
 ## Decision Drivers
 
 - The plan only reads (ADR-0006).
-- What is configured is declared in this repository and applied by the
+- What is configured is declared in this folder of the monorepo and applied by the
   pipeline, not by hand.
 - Adopt before building; what is built is small.
 

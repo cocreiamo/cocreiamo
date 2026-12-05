@@ -45,4 +45,4 @@ How the hosted workflows behave, each rule with how it is known. Where a rule gi
 
 ## Where the result goes
 
-The workflow in `.github/workflows/` of its repository; a reusable one in `.github/workflows/` here. Required checks, rulesets, Environments and secrets are the platform's, in units of `infrastructure/`, asked for with an issue there (`agents/platform.md`).
+The workflow in `.github/workflows/` of its repository; a reusable one in `.github/workflows/` here. Required checks, rulesets, Environments and secrets are the platform's, in units of `infrastructure/`, asked for with a work record for it (`agents/platform.md`).

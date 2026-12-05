@@ -41,4 +41,4 @@ How repositories and what hangs from them behave, each rule with how it is known
 
 ## Where the result goes
 
-Repositories and their settings in units of `infrastructure/`, asked for with an issue there (`agents/platform.md`); what is set by hand, such as the access of a package, in the register of things configured by hand of that repository.
+Repositories and their settings in units of `infrastructure/`, asked for with a work record for it (`agents/platform.md`); what is set by hand, such as the access of a package, in the register of things configured by hand of that repository.
