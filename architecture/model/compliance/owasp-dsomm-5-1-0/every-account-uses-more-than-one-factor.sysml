@@ -10,6 +10,7 @@ package DsommEveryAccountUsesMoreThanOneFactor {
     requirement everyAccountUsesMoreThanOneFactor {
         doc /* The organization shall require two or more factors for every account on every important system. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "598e9f13-1ac8-4a01-b85e-8fab93ee81de"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Extends the privileged accounts to all of them."; }
         subject organization : Organization;
     }

@@ -10,6 +10,7 @@ package Iso12207Clause6414 {
     requirement disposalProcess {
         doc /* The organization shall retire what it no longer needs in an orderly way: state the constraints of disposal, carry it out, and record it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.14"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.14 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Applies: disposal covers decommissioned repositories and resources now, and the data of tenants before the first tenant holds data."; }
         subject organization : Organization;
     }

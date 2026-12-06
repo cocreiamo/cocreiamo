@@ -10,7 +10,8 @@ package Iso29148Clause63 {
     requirement stakeholderRequirementsAreDefinedAndAgreed {
         doc /* The organization shall identify the stakeholders and the constraints on the system, define their needs and the context of use, prioritize the needs, turn them into agreed stakeholder requirements and trace each requirement to its stakeholder and need. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "6.3"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the stakeholders, their concerns and their agreement exist (the founder agrees for the users, as the 12207 profile says). The context of use is not stated as scenarios, the needs have no stated priority on all requirements, and a requirement is not traced to the concern it serves."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.3 (applicability: applies)."; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "The stakeholders, their concerns and their agreement exist (the founder agrees for the users, as the 12207 profile says). The context of use is not stated as scenarios, the needs have no stated priority on all requirements, and a requirement is not traced to the concern it serves."; }
         subject organization : Organization;
     }
 

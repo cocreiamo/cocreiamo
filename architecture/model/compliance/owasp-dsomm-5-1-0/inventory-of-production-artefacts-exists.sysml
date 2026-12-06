@@ -10,6 +10,7 @@ package DsommInventoryOfProductionArtefactsExists {
     requirement inventoryOfProductionArtefactsExists {
         doc /* The organization shall keep an inventory of the artefacts, images included, that run in production. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "83057028-0b77-4d2e-8135-40969768ae88"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Released images are named by digest; no inventory lists the digests in production."; }
         subject organization : Organization;
     }

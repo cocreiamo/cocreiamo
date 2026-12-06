@@ -3,10 +3,9 @@ package SubtenantsLiveWhereTheBrandChooses {
     private import Structure::*;
 
     requirement subtenantsLiveWhereTheBrandChooses {
-        doc /* Each brand shall choose how its subtenants, its customers, are
-             * isolated within the platform, and the subtenants of a brand
-             * shall never be public. */
+        doc /* Each brand shall choose how its subtenants, its customers, are isolated within the platform, with the subtenants of a brand never public. */
         @Source { kind = SourceKind::decision; decision = "2026-12-03-tenancy-form-organization-tenants-and-tenant-zero"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The founder decided it on 2026-12-03 (decision 2026-12-03-tenancy-form-organization-tenants-and-tenant-zero), and the model keeps that decision as a requirement that checks can read."; }
         subject organization : Organization;
     }
 

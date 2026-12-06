@@ -10,6 +10,7 @@ package Iso29148Clause522 {
     requirement requirementStakeholdersAreIdentified {
         doc /* The organization shall identify the users, the acquirers, the organization itself and the regulators as the stakeholders whose needs its requirements serve. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.2.2"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 5.2.2 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The minimum set of the standard is present: the users (the clients of the tenants and the visitors of their sites), the acquirers (the tenants and the brands), the organization (the founder, the agents and the assistant) and the regulators that decisions name (the EU AI Act and the GDPR for rogita). Suppliers, partners and investors have no concern for now (founder, 2026-12-04)."; }
         subject organization : Organization;
     }

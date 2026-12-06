@@ -10,6 +10,7 @@ package Iso12207Clause643 {
     requirement systemRequirements {
         doc /* The organization shall turn the stakeholder requirements into system requirements that are complete, consistent and traceable, and agree them. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.3"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.3 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Requirements are SysML, one per file."; }
         subject organization : Organization;
     }

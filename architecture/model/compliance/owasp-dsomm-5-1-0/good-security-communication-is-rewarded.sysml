@@ -10,6 +10,7 @@ package DsommGoodSecurityCommunicationIsRewarded {
     requirement goodSecurityCommunicationIsRewarded {
         doc /* The organization shall reward communication that improves security. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "91b6f75b-9f4a-4d77-95a2-af7ad3222c7c"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: notApplicable)."; }
         @Applicability { applicability = ApplicabilityKind::notApplicable; rationale = "A reward scheme has no audience in an organization of one person and agents."; }
         subject organization : Organization;
     }

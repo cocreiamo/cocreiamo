@@ -10,6 +10,7 @@ package DsommNetworksOfVirtualEnvironmentsAreSeparated {
     requirement networksOfVirtualEnvironmentsAreSeparated {
         doc /* The organization shall control the communication between its virtual environments. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "4ce24abd-8ba6-494c-828d-4d193e28e4a1"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: notApplicable)."; }
         @Applicability { applicability = ApplicabilityKind::notApplicable; rationale = "No virtual environments of the organization talk to each other; hosted runners are limited in the destinations they reach."; }
         subject organization : Organization;
     }

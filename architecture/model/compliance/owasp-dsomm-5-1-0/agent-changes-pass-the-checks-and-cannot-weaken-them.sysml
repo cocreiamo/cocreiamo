@@ -10,6 +10,7 @@ package DsommAgentChangesPassTheChecksAndCannotWeakenThem {
     requirement agentChangesPassTheChecksAndCannotWeakenThem {
         doc /* The organization shall have every change of an agent pass the checks of the repository, with a change to a check approved by the founder. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "63e82b31-4167-480d-a22b-baf8ef79af61"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Checks run hosted on every push, each is shown to fail on a wrong input, and the paths that govern the platform have the founder as owner."; }
         subject organization : Organization;
     }

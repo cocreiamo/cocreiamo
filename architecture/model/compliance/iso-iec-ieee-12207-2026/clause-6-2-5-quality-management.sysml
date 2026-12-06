@@ -10,6 +10,7 @@ package Iso12207Clause625 {
     requirement qualityManagement {
         doc /* The organization shall have a quality policy, set quality goals, check quality, and analyse the results to improve. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.2.5"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.2.5 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The baseline checks and the policy of quality are the quality management of the organization."; }
         subject organization : Organization;
     }

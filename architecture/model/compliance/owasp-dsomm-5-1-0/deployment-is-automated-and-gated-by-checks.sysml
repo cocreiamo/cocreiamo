@@ -10,6 +10,7 @@ package DsommDeploymentIsAutomatedAndGatedByChecks {
     requirement deploymentIsAutomatedAndGatedByChecks {
         doc /* The organization shall deploy by an automated pipeline that deploys only what its checks have passed. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "67e1a9aa-9fbf-4ec5-a2de-400f01960c51"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "A Worker deploys after its tests and a verified commit is promoted without a human step."; }
         subject organization : Organization;
     }

@@ -10,6 +10,7 @@ package DsommAccessIsRefusedByDefaultAndGrantedByRole {
     requirement accessIsRefusedByDefaultAndGrantedByRole {
         doc /* The organization shall refuse access by default, grant it by defined roles, share no account and give each pipeline and service the least permissions it needs. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "d9dc7614-81fb-45a9-a1e0-e033755ddbed"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The pipeline, the assistant and the Workers each have their own identity with minimal permissions."; }
         subject organization : Organization;
     }

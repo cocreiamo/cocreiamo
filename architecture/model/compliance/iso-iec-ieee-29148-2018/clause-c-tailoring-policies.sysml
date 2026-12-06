@@ -10,7 +10,8 @@ package Iso29148AnnexC {
     requirement contentTailoringFollowsTheTailoringPolicy {
         doc /* The organization shall tailor the content of its information items by recording the circumstances, consulting the affected parties and deleting the content that does not apply. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "C.2"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the parties consulted are the founder, who decides, and the agents. The circumstances (one person, software only, a platform with tenants, a frozen product) are named in the rationale of each clause, and a deletion is a clause marked not applicable or tailored, with its reason."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause C.2 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The parties consulted are the founder, who decides, and the agents. The circumstances (one person, software only, a platform with tenants, a frozen product) are named in the rationale of each clause, and a deletion is a clause marked not applicable or tailored, with its reason."; }
         subject organization : Organization;
     }
 

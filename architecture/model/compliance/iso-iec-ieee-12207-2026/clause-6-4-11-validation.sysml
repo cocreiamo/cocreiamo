@@ -10,7 +10,8 @@ package Iso12207Clause6411 {
     requirement validationProcess {
         doc /* The organization shall have its users validate, informally, that the system serves their needs in its intended use. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.11"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the users validate, informally and never per client («la validazione è informale»). The users are the clients of the tenant freelance and the visitors of their sites, and the clients of future brands. The evidence is the founder's short summary of the feedback received, aggregated and without names, written in the work item or the release that it validates; there is no per-client acceptance record, and no name or list of users is kept in git."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.11 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The users validate, informally and never per client («la validazione è informale»). The users are the clients of the tenant freelance and the visitors of their sites, and the clients of future brands. The evidence is the founder's short summary of the feedback received, aggregated and without names, written in the work item or the release that it validates; there is no per-client acceptance record, and no name or list of users is kept in git."; }
         subject organization : Organization;
     }
 

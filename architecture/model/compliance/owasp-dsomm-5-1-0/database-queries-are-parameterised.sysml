@@ -10,6 +10,7 @@ package DsommDatabaseQueriesAreParameterised {
     requirement databaseQueriesAreParameterised {
         doc /* The organization shall build every database query with bound parameters and never by joining input into the text of a query. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "00e91a8a-3972-4692-8679-674ab8547486"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The status service queries its database; its statements bind their values today, but no requirement says so."; }
         subject organization : Organization;
     }
