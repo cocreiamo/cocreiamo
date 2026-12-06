@@ -10,8 +10,8 @@ package Iso12207Clause6412 {
     requirement operationProcess {
         doc /* The organization shall operate the system in its environment, monitor its performance, and support its stakeholders. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.12"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.12 (applicability: tailored)."; }
-        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The platform and the sites are run; the outcome on trained operators (c) is met by the founder and the agents; the support to the users (f) is to be stated."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.12 (applicability: applies)."; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "The platform and the sites are run; the outcome on trained operators (c) is met by the founder and the agents; the support to the users (f) is to be stated."; }
         subject organization : Organization;
     }
 

@@ -11,7 +11,7 @@ package Iso29148Clause93 {
         doc /* The organization shall keep the content of a business requirements specification: purpose, scope, goals, business model, environment, processes, policies, constraints, and the concept and scenarios of operation. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "9.3"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 9.3 (applicability: tailored)."; }
-        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "Purpose, scope, goals, business model, environment, policies and constraints are in strategy/. The structure of the business does not apply to one person. The modes of operation and the high-level operational scenarios are not written."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "Tailored: purpose, scope, goals, business model, environment, policies and constraints are in strategy/, and the structure of the business does not apply to one person. Still a gap: the modes of operation and the high-level operational scenarios are not written."; }
         subject organization : Organization;
     }
 

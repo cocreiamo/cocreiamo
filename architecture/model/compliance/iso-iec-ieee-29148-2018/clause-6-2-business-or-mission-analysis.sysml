@@ -11,7 +11,7 @@ package Iso29148Clause62 {
         doc /* The organization shall define its business problem or opportunity, characterize the solution space, record the alternatives it considered and why one was chosen, and define the preliminary concepts of the life cycle. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "6.2"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.2 (applicability: tailored)."; }
-        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The problem space, the alternatives and the choice are the vision, the business model, the gap analysis and the decision records. The preliminary concepts of the life cycle (operation, acquisition, deployment, support, retirement) are in pieces across the operating model, the runbooks and the decisions, and are not stated as concepts; no operational concept exists for the platform or for a tenant."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "Tailored: the problem space, the alternatives and the choice are the vision, the business model, the gap analysis and the decision records. Still a gap: the preliminary life cycle concepts are not stated as concepts, and no operational concept exists for the platform or for a tenant."; }
         subject organization : Organization;
     }
 

@@ -10,8 +10,8 @@ package Iso29148Clause652 {
     requirement eachRequirementHasAMethodOfVerification {
         doc /* The organization shall record for each requirement how it is verified, and keep the trace from the requirement to the evidence that verified it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "6.5.2"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.5.2 (applicability: tailored)."; }
-        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "Every requirement has a verification that names it, and the test of the same name is the evidence. The methods other than the automated test (inspection, analysis, demonstration) are not named, so a requirement that no test can decide has no honest verification except the founder's validation."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.5.2 (applicability: applies)."; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Every requirement has a verification that names it, and the test of the same name is the evidence. The methods other than the automated test (inspection, analysis, demonstration) are not named, so a requirement that no test can decide has no honest verification except the founder's validation."; }
         subject organization : Organization;
     }
 
