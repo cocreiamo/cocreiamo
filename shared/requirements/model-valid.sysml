@@ -8,7 +8,7 @@ package ModelValid {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-running-tests-standard"; }
         @Characteristics { type = RequirementType::quality; rationale = "An invalid model cannot be read by the checks that rely on it."; }
-        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

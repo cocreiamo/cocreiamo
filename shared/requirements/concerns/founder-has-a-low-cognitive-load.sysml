@@ -2,7 +2,7 @@ package FounderHasALowCognitiveLoad {
     private import Stakeholders::*;
 
     concern founderHasALowCognitiveLoad {
-        doc /* The founder wants a low cognitive load: stable plans and one recommendation to answer at a time. */
+        doc /* Founder, confirmed by the founder on 2026-12-03: "low cognitive load (stable plans, one recommendation)". */
         subject organization : Organization;
         stakeholder founder : Founder;
     }
