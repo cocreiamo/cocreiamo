@@ -303,3 +303,38 @@ run "mail_that_is_sent_tracks_no_reader" {
     error_message = "Sent mail must not record who opens it or which link is followed."
   }
 }
+
+run "a_site_served_elsewhere_is_watched_with_a_page_and_no_bucket" {
+  command = plan
+
+  variables {
+    watched_sites = {
+      other-example-site = { repository = "other-site", hostname = "example.net" }
+    }
+  }
+
+  assert {
+    condition     = cloudflare_workers_custom_domain.page["other-example-site"].hostname == "status.example.net" && cloudflare_workers_custom_domain.page["other-example-site"].zone_id == cloudflare_zone.this["other-example-0"].id
+    error_message = "A watched site's page answers at status.<site>, in the zone that holds it."
+  }
+  assert {
+    condition     = jsondecode(cloudflare_workers_kv.watched["other-example-site"].metadata) == { repository = "cocreiamo/other-site", status = true }
+    error_message = "A watched site is listed as watched, with its repository and no bucket."
+  }
+  assert {
+    condition     = length(cloudflare_r2_bucket.site) == 2
+    error_message = "A watched site has no bucket of its own."
+  }
+}
+
+run "a_watched_site_outside_the_zones_is_refused" {
+  command = plan
+
+  variables {
+    watched_sites = {
+      other-example-site = { repository = "other-site", hostname = "example.com" }
+    }
+  }
+
+  expect_failures = [var.watched_sites]
+}
