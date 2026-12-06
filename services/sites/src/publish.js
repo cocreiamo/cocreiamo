@@ -8,6 +8,17 @@ import { contentType } from "./serve.js";
 
 export const KEEP = 5;
 
+// The same bucket seen under a prefix of keys: what a preview publishes with.
+/** @param {Store} store @param {string} prefix @returns {Store} */
+export function prefixed(store, prefix) {
+    return {
+        put: (key, body, type) => store.put(prefix + key, body, type),
+        get: (key) => store.get(prefix + key),
+        list: async (under) => (await store.list(prefix + under)).map((key) => key.slice(prefix.length)),
+        remove: (keys) => store.remove(keys.map((key) => prefix + key)),
+    };
+}
+
 /** @typedef {import("./types").Store} Store */
 
 /** @param {Store} store @returns {Promise<{ version?: string } | null>} */
