@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+#MISE description="Import the pull requests a maintainer labelled on a component's public mirror into pull requests on the monorepo, and close those already merged (copy.bara.sky at the root)"
+#MISE tools={java="temurin-25.0.5+8.0.LTS", "github:google/copybara"={version="v20261123", rename_exe="copybara_deploy.jar"}, "github:cli/cli"={version="v2.106.1"}}
+#USAGE arg "<folder>" help="The component whose mirror is read, as named in copy.bara.sky, for example anima"
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+folder="${usage_folder:?}"
+mirror="cocreiamo/$folder"
+jar="$(command -v copybara_deploy.jar)"
+export GH_TOKEN="${MIRROR_TOKEN:?the token of the App that writes the mirror}"
+
+# The token reaches git through the environment of this process only: never a
+# file, never a command line.
+header="$(printf 'x-access-token:%s' "$MIRROR_TOKEN" | base64 -w0)"
+n="${GIT_CONFIG_COUNT:-0}"
+export "GIT_CONFIG_KEY_$n=http.https://github.com/.extraheader"
+export "GIT_CONFIG_VALUE_$n=Authorization: basic $header"
+export GIT_CONFIG_COUNT=$((n + 1))
+# Copybara reads the API of the platform with the same token.
+export GITHUB_TOKEN="$MIRROR_TOKEN"
+
+marker="<!-- imported-into-the-monorepo -->"
+
+for number in $(gh pr list --repo "$mirror" --label import --state open --json number --jq '.[].number'); do
+  branch="import/$folder-pr-$number"
+  found() { gh pr list --repo cocreiamo/cocreiamo --head "$branch" --state all --json "$1" --jq ".[0].$1 // \"\""; }
+
+  # Merged in the monorepo: the mirror carries it, so the outside pull request closes.
+  if [[ "$(found state)" == "MERGED" ]]; then
+    gh pr close "$number" --repo "$mirror" --comment "Merged in the monorepo as $(found url); the mirror carries it. Thank you."
+    continue
+  fi
+
+  code=0
+  java -jar "$jar" migrate "$root/copy.bara.sky" "$folder-import" "$number" \
+    --git-committer-name "Cocreiamo Mirror" --git-committer-email "info@cocreiamo.com" \
+    --output-root "$root/.cache/copybara" || code=$?
+  # Copybara exits with 4 when the pull request on the monorepo already holds the change.
+  if [[ "$code" -ne 0 && "$code" -ne 4 ]]; then
+    echo "$mirror#$number: the import failed with $code" >&2
+    continue
+  fi
+
+  url="$(found url)"
+  if [[ -n "$url" ]] && ! gh pr view "$number" --repo "$mirror" --json comments --jq '.comments[].body' | grep -qF "$marker"; then
+    gh pr comment "$number" --repo "$mirror" --body "$marker
+Imported into the monorepo, where every change is made and reviewed: $url. This pull request is closed when that one merges."
+  fi
+done

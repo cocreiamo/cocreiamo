@@ -23,8 +23,8 @@ Every night the workflow `backup.yml` copies every repository the backup App rea
 
 ## Not done here
 
-- The Environment `backup` (entered only from main) with its variable `BACKUP_APP_CLIENT_ID`, its secrets `BACKUP_APP_PRIVATE_KEY`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and its variable `R2_BUCKET`, and the R2 bucket, are created by `infrastructure/` in a separate change. Until then the workflow cannot run.
-- Which GitHub App holds the key that is handed over is still to be decided (`skills/using-github-apps/SKILL.md`, rule 2).
+- The Environment `backup` (entered only from main), its variable and secrets and the R2 bucket are created by `infrastructure/` in a separate change (pull request 74): the App key is handed over as `BACKUP_APP_PRIVATE_KEY` from the App `cocreiamo-updates`, which reaches only the repositories it is installed on. Until that change is applied the workflow cannot run.
+- The backup covers only the repositories that App is installed on; whether to install it on every repository, or use another App, is still to be decided.
 - Not yet seen: a real run against the organization, in particular that github-backup accepts an installation token.
 
 ## Log
