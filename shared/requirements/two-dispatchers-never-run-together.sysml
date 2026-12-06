@@ -4,6 +4,7 @@ package TwoDispatchersNeverRunTogether {
 
     requirement twoDispatchersNeverRunTogether {
         doc /* Two dispatchers shall never run at the same time on one cache. */
+        frame concern collidingWork : CollidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Two dispatchers would each start the agent of the same event."; }
