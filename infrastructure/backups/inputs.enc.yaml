@@ -1,0 +1,12 @@
+buckets:
+    github: ENC[AES256_GCM,data:PZ6kYb5+8WWwUXMQFYP4wozK5im34gc=,iv:2BMEvwJppQuUGPpdzRq/764RwYGsD5HeJONABoUtSJs=,tag:ncLwrPwdDBO3f6Xn2rxisA==,type:str]
+    sites: ENC[AES256_GCM,data:tMQkYVeW3exjLzlM3X01g/XBGxtfww==,iv:sXgDNNKvX/7JmVPJ86mFhQYXnAlx9di9pyJXgFzlaTg=,tag:QZ7Q5vYJYYKN7f1qPNDi5Q==,type:str]
+sops:
+    gcp_kms:
+        - created_at: "2026-12-06T08:27:02Z"
+          enc: CiQASNTjEmoatPbYiygBOm96Hi6B5a5/aMvdluqdn0mhtPOFwuYSSQAQ32DrsaU1b9JA8o73colW3Yr6ab6Ic1bKgtdQiszVhCKIxFqomgZqSTbImejEzAzF5ErnFNwXqDPp4R8eFznjxUsaGp08GIg=
+          resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
+    lastmodified: "2026-12-06T08:27:02Z"
+    mac: ENC[AES256_GCM,data:w6GcGLnpCvqARPf3XhXGdsX9dAMOuWzcidqHRBHhtMFrGUhh0nQb92y0OjNnFqYmdLQqVp7eILLVyKqAwtp3pyIC5JXTij3f5+fbM+1T/k0gG5M3CMjCmBOiv65DtUEv+XsfF6DZdPFsVSNWzQiPkD78I2+pGYe2qB3RtLi7YWI=,iv:irHiK5wccvc6lG4OX2WO0+vZJlTr0d5zns9cL5LpxTQ=,tag:k2VcvCMEGYT1/5PBVmKh8A==,type:str]
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

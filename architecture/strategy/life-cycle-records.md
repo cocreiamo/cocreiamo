@@ -39,7 +39,7 @@ The template of the record, the sections of the work item that carries it:
 
 ## Analysis (6.4.6)
 
-An analysis is made inside a decision or a work item. Its assumptions and its result are a section `## Analysis` of that record, with three lines: the need it serves (a link to the requirement, the concern or the decision), the assumptions (each one is marked unverified until read from a source) and the result. A decision without an analysis has no such section. The trace to the need is the link of the first line.
+An analysis is made inside a decision or a work item. Its assumptions and its result are a section `## Analysis` of that record, with three lines: the need it serves (a link to the requirement, the concern or the decision), the assumptions (each one is marked unverified until read from a source) and the result. A decision without an analysis has no such section. The trace to the need is the link of the first line. The form is in the decision template and rule 15 of `skills/recording-decisions/SKILL.md`.
 
 ## Validation (6.4.11)
 
@@ -47,11 +47,11 @@ The criterion of acceptance of a work item is the acceptance written in its Desc
 
 ## Activation (6.4.10)
 
-The activation of an installed system is a line in the Log of the work item that closes it, when it closes a change that is applied or released: the link of the run that applied or released it, the digest or the version, and the first check that passed on the running system. The run is itself the record of the pipeline; the line points at it and says that the system did its job. The status monitor ([`status`](../decisions/2026-12-03-status-portal-and-no-backstage.md)) shows whether the system stays up.
+The activation of an installed system is a line in the Log of the work item that closes it, when it closes a change that is applied or released: the link of the run that applied or released it, the digest or the version, and the first check that passed on the running system. The run is itself the record of the pipeline; the line points at it and says that the system did its job. The rule is rule 12 of `skills/releasing-a-component/SKILL.md`; the first line appears with the first apply or release after it ([`future item`](../../work/2026-12-06-first-activation-and-feedback-lines.md)). The status monitor ([`status`](../decisions/2026-12-03-status-portal-and-no-backstage.md)) shows whether the system stays up.
 
 ## Operation and support (6.4.12)
 
-Monitoring is the status monitor and the heartbeats of the scheduled checks. The route of support to the users of a vertical is stated when a vertical is live; none is yet, so none is written.
+Monitoring is the status monitor and the heartbeats of the scheduled checks. The route of support to the users of a vertical is stated when a vertical is live; none is yet, so none is written ([`future item`](../../work/2026-12-06-support-route-to-the-users.md)).
 
 ## Maintenance (6.4.13)
 
@@ -66,4 +66,12 @@ A disposal is a work item (the destroy that is approved, the repository that is 
 - Who accepted it: the decision record, or the approval of the destroy (`approving-a-destroy`).
 - What was checked afterwards that nothing of it still runs or is still exposed.
 
-The constraints that a disposal must meet (export of a subtenant's data, erasure, retention) are the concerns of the subtenants in [`stakeholders.md`](stakeholders.md) and the table of retention in [`knowledge.md`](knowledge.md); they become requirements when the founder asks for them, before the first tenant holds data.
+The constraints that a disposal must meet (export of a subtenant's data, erasure, retention) are the three requirements `a-clients-data-can-leave-at-the-end`, `a-clients-data-is-erased-when-asked` and `a-clients-data-is-kept-for-a-declared-period` in `model/stakeholder/`, and the procedure [`runbooks/ending-a-client-relationship.md`](../runbooks/ending-a-client-relationship.md).
+
+## Integration (6.4.8) and design (6.4.5)
+
+An anomaly across two folders is a problem report with `integration: <folder>/<interface>` and a section `## Interface`; `mise run work:check` fails one without it. The scheduled check of the interfaces that two folders share waits for the first one ([`future item`](../../work/2026-12-06-scheduled-check-of-interfaces-across-folders.md)). The design of a folder is `model/design/`, allocated with `satisfy`; its three checks wait for the first one ([`future item`](../../work/2026-12-06-checks-of-the-design-place.md)).
+
+## Incidents (6.3.8)
+
+A closed incident has a postmortem that names it, a learning that cites it, or a line of its Log `no postmortem needed: <reason>`; `mise run records:check` fails otherwise (`everyClosedIncidentHasAPostmortemALearningOrAReason`). The quarterly review of [`risks/`](../risks/README.md) reads them.

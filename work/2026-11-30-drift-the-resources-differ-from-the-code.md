@@ -58,3 +58,5 @@ Run: https://github.com/cocreiamo/infrastructure/actions/runs/46451101560
 The difference was in the rules of age of the bucket of the build cache: the first form of the code left out what the platform returns for every rule, which showed as a change at every plan. Corrected and applied (pull request 105); a plan of every unit made afterwards shows no change in that unit.
 
 Closed on 2026-11-30 (done).
+
+- 2026-12-06, author / close-the-12207-profile (opus): no postmortem needed: a drift of one rule set, corrected and verified by a clean plan, no data lost.
