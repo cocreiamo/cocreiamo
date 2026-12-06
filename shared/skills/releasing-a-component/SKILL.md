@@ -28,6 +28,7 @@ A component is a folder of the monorepo that is built and released on its own (`
 9. **A public mirror of a component starts from its green ref or its release tags**, never from `main`.
 10. **The full suite at promotion is cheap only with the remote cache and the affected targets**; both are requirements (`buildsShareARemoteCacheAndRunOnlyAffectedTargets`).
 11. **A fix is written first on `main`, then cherry-picked to the `backport/<major>.<minor>` branch of each release that needs it**, with `git cherry-pick -x`; a fix is never written on a release branch first, so that no release holds a fix `main` lacks.
+12. **A release or an apply leaves an activation line** in the Log of the work item that closes it: the link of the run, the digest or the version, and the first check that passed on the running system (the status monitor, a health probe, a first request). The run is the record of the pipeline; the line says that the installed system did its job (ISO/IEC/IEEE 12207:2026, clause 6.4.10). A change that is not applied or released needs none. Enforcer: the reviewer's reading of the closing line; not checked.
 
 Source: the founder's decisions of 2026-12-04 (`architecture/decisions/2026-12-04-components-are-released-independently-from-their-own-green.md`; rule 7 also `architecture/decisions/2026-12-04-every-boundary-between-components-is-declared-and-has-a-contract-test.md`). Enforcer: the requirements of the decision, listed in `shared/tests/pending.toml` until each check is built.
 
