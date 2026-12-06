@@ -25,7 +25,7 @@ Every night the workflow `backup.yml` copies every repository the backup App rea
 ## Not done here
 
 - The Environment `backup` (entered only from main), its variable and secrets and the R2 bucket are created by `infrastructure/` in a separate change (pull request 74): the App key is handed over as `BACKUP_APP_PRIVATE_KEY` from the App `cocreiamo-updates`, which reaches only the repositories it is installed on. Until that change is applied the workflow cannot run.
-- The backup covers only the repositories that App is installed on; whether to install it on every repository, or use another App, is still to be decided.
+- Decided by the founder on 2026-12-06: the backup covers every repository, read only, with an App of its own, `cocreiamo-backup` (`infrastructure/apps/cocreiamo-backup.json`), installed on all repositories by a person. The export fails when a repository of the organization is not reached. After the App is created: its key goes to `secrets/apply/BACKUP_APP_PRIVATE_KEY.enc.yaml`, and the handover line and the client identifier in `infrastructure/backups/backups.tf` move from `cocreiamo-updates` to it.
 - Not yet seen: a real run against the organization, in particular that github-backup accepts an installation token.
 
 ## Log

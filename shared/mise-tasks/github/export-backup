@@ -32,6 +32,16 @@ if [[ -z "$repos" ]]; then
   exit 1
 fi
 
+# The backup covers every repository of the organization: one the installation
+# does not reach fails the run, so a repository is never missing unseen.
+org="${GITHUB_REPOSITORY_OWNER:?GITHUB_REPOSITORY_OWNER is not set}"
+missing="$(comm -13 <(sort <<<"$repos") <(gh api --paginate "/orgs/$org/repos?per_page=100" --jq '.[].full_name' | sort))"
+if [[ -n "$missing" ]]; then
+  echo "the installation does not reach these repositories of the organization:" >&2
+  echo "$missing" >&2
+  exit 1
+fi
+
 entries="$work/entries.jsonl"
 : >"$entries"
 while IFS= read -r full; do
