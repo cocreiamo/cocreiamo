@@ -10,6 +10,7 @@ package EveryClosedIncidentHasAPostmortemALearningOrAReason {
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.8"; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An incident that leaves no record of what it taught cannot feed the review of the processes."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

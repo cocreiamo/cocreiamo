@@ -12,6 +12,7 @@ package EveryRequirementHasSource {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-conformance-lives-in-compliance-profiles"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A requirement without a source cannot be justified or retired."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

@@ -8,6 +8,7 @@ package FindingsCarryTypeLocationAndScenario {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "A finding without location and scenario cannot be fixed or disputed."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

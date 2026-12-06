@@ -15,10 +15,9 @@ Three checks, each a function of its inputs:
 - every work record of type work-item names the requirements it satisfies, or says
   `satisfies: none` with a `satisfies-reason`.
 
-A fourth check reads the attributes of a requirement (`@Characteristics`, rule 13 of the
-specification): `rationale`, `type`, `priority` (only on a stakeholder requirement, the
-files under `--stakeholder-dir`) and `risk` (the name of a file of `--risk-dir`, when that
-directory exists). What is written is always checked; with `--require-attributes` every
+A fourth check reads the attributes of a requirement (`@Characteristics`, rules 13 and 18 of
+the specification): `rationale`, `type`, `priority`, `stability`, `status` and `risk` (the
+name of a file of `--risk-dir`, when that directory exists). What is written is always checked; with `--require-attributes` every
 requirement must also carry a rationale and a type. A repository opts in by passing that
 flag to this task, and not before it has filled them.
 
@@ -38,7 +37,6 @@ import work_tool
 from sysml_reader import (
     characteristics,
     export_model,
-    names_in_directory,
     requirement_docs,
     requirement_names,
     sources,
@@ -63,6 +61,8 @@ FIELD_OF_KIND = {
 }
 TYPES = ("functional", "quality", "constraint", "interface")
 PRIORITIES = ("essential", "important", "desirable")
+STABILITIES = ("stable", "evolving", "volatile")
+STATUSES = ("proposed", "approved", "baselined")
 RISK_ID = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ALL_FIELDS = {"kind", "standard", "clause", "stakeholder", "decision", "adr"}
 
@@ -139,9 +139,9 @@ def source_faults(requirements, found, adrs=None):
     return faults, warnings
 
 
-def attribute_faults(requirements, found, stakeholders, risks=None, required=False):
+def attribute_faults(requirements, found, risks=None, required=False):
     """Faults of the attributes: {requirement: [{field: value}]} from `@Characteristics`.
-    `stakeholders` is the set of the stakeholder requirements, `risks` the set of the risk
+    `risks` the set of the risk
     records of the repository or None when it keeps none to look in; with `required`, a
     requirement lacks a rationale or a type is a fault."""
     faults = []
@@ -167,10 +167,14 @@ def attribute_faults(requirements, found, stakeholders, risks=None, required=Fal
             faults.append(
                 f"{requirement}: priority {priority!r} is not one of {PRIORITIES}"
             )
-        elif priority and requirement not in stakeholders:
+        stability = fields.get("stability")
+        if stability and stability not in STABILITIES:
             faults.append(
-                f"{requirement}: only a stakeholder requirement has a priority"
+                f"{requirement}: stability {stability!r} is not one of {STABILITIES}"
             )
+        status = fields.get("status")
+        if status and status not in STATUSES:
+            faults.append(f"{requirement}: status {status!r} is not one of {STATUSES}")
         risk = fields.get("risk")
         if risk and not RISK_ID.match(risk):
             faults.append(f"{requirement}: risk {risk!r} is not a risk record id")
@@ -253,7 +257,6 @@ def run(
     model_dir="requirements",
     adr_dir="docs/adr",
     required=False,
-    stakeholder_dir="model/stakeholder",
     risk_dir="risks",
 ):
     """Check the trace of the model in `model_dir` (relative to `root`)."""
@@ -265,7 +268,6 @@ def run(
     faults += attribute_faults(
         ids,
         characteristics(model),
-        names_in_directory(root, stakeholder_dir),
         risk_ids(root, risk_dir),
         required,
     )
@@ -301,11 +303,6 @@ def main():
         help="every requirement must carry a rationale and a type (the repository opts in)",
     )
     parser.add_argument(
-        "--stakeholder-dir",
-        default="model/stakeholder",
-        help="directory of the stakeholder requirements, relative to the root",
-    )
-    parser.add_argument(
         "--risk-dir",
         default="risks",
         help="directory of the risk records, relative to the root",
@@ -321,7 +318,6 @@ def main():
             args.model,
             args.adr_dir,
             args.require_attributes,
-            args.stakeholder_dir,
             args.risk_dir,
         )
     )
