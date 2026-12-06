@@ -9,6 +9,7 @@ package CommitScopeNamesTheComponentsItTouches {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "Changelogs and release proposals are right only if scopes are."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

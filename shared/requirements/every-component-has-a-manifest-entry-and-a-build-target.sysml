@@ -8,6 +8,7 @@ package EveryComponentHasAManifestEntryAndABuildTarget {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A component outside the manifest is never released."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

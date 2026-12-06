@@ -10,6 +10,7 @@ package CommitMomentWithinBudget {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Characteristics { type = RequirementType::quality; rationale = "The commit moment must stay fast enough to run on every commit."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
         // Includes the installation of the tools from a cold cache and
         // the export of the model; holds on a hosted runner of a public

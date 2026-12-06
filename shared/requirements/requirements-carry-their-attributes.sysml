@@ -7,6 +7,7 @@ package RequirementsCarryTheirAttributes {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.2.8"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Why a requirement exists and what kind it is must be read from the requirement itself."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

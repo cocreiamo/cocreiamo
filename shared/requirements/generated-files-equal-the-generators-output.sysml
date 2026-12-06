@@ -10,6 +10,7 @@ package GeneratedFilesEqualTheGeneratorsOutput {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-agent-system-is-vendor-neutral"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A generated file edited by hand is lost at the next generation."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

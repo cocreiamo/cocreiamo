@@ -7,6 +7,7 @@ package CoverageFloorsFollowTheMeasure {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-patch-times-coverage-floors-and-central-audit-logs"; }
         @Characteristics { type = RequirementType::quality; rationale = "A floor that stays below the measure lets the measure fall back unseen."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
         attribute maxPointsAboveFloor : ScalarValues::Integer = 1;
     }

@@ -9,6 +9,7 @@ package OnlyAFailedOpenAgentPullRequestIsAnEvent {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
         @Characteristics { type = RequirementType::functional; rationale = "Text from outside must never become the command or the subject of an agent."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

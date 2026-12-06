@@ -10,6 +10,7 @@ package WorkersFollowTheDeclaredCapacity {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-parallelism-audit-fixes-are-approved"; }
         @Characteristics { type = RequirementType::quality; rationale = "The workers come from the declared capacity of the machine class, not from the processor count (running-tests, rule 5)."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
         // The hosted runner of a public repository has 4 vCPU.
         attribute maxTestWorkers : ScalarValues::Integer = 4;

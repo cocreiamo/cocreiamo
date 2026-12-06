@@ -12,6 +12,8 @@ package LotsStatusListsFailingChecks {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-lots-are-large-and-independent-by-files"; }
         @Characteristics { type = RequirementType::functional; rationale = "The status must show why a pull request is not ready."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

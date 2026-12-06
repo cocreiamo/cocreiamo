@@ -11,6 +11,7 @@ package HookRefusesBarePython {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-hooks-guard-the-agents-commands"; }
         @Characteristics { type = RequirementType::functional; rationale = "Python runs only through the pinned task, never a stray interpreter."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

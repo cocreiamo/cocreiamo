@@ -10,6 +10,8 @@ package WorkRecordsWellFormed {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-an-instance-keeps-no-memory-and-records-are-in-git"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Tools read the front matter of work records."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

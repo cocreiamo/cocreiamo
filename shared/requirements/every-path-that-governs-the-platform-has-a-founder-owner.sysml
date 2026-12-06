@@ -8,7 +8,8 @@ package EveryPathThatGovernsThePlatformHasAFounderOwner {
              * the founder team as code owner. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A change to what governs the platform must reach the founder team for review."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A change to what governs the platform must reach the founder team for review."; priority = Priority::essential; stability = Stability::stable; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

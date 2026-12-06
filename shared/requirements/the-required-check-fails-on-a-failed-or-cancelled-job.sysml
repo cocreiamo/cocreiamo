@@ -9,6 +9,7 @@ package TheRequiredCheckFailsOnAFailedOrCancelledJob {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Characteristics { type = RequirementType::quality; rationale = "A required check that waits for no job, or passes a red one, lets a broken change merge."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

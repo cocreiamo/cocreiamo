@@ -14,6 +14,7 @@ package StandardsFilesWellFormed {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-standards-are-a-skill"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Generators and checks read the front matter and sections."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

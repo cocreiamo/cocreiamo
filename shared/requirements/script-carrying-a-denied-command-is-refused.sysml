@@ -9,6 +9,7 @@ package ScriptCarryingADeniedCommandIsRefused {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-hooks-guard-the-agents-commands"; }
         @Characteristics { type = RequirementType::functional; rationale = "A script must not carry what a command guard would refuse."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

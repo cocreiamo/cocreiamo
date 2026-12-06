@@ -9,6 +9,8 @@ package WorkflowsCancelOnlySupersededCheckRuns {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "Checks do not waste runners, and a cancelled release never leaves a registry or a branch half changed."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
+        assume constraint aNewRunCancelsTheRunOfItsConcurrencyGroup { doc /* The hosting platform cancels the run in progress of a concurrency group when a newer run of the group starts. */ }
         subject tools : Toolchain;
     }
 
