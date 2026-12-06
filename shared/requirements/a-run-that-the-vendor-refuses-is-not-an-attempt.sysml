@@ -11,15 +11,6 @@ package ARunThatTheVendorRefusesIsNotAnAttempt {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-agent-system-is-vendor-neutral"; }
         @Characteristics { type = RequirementType::functional; rationale = "A refusal of the vendor is not the fault of the record and must not stop it."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute quotaIsExhausted : ScalarValues::Boolean;
-        attribute recordStaysOpen : ScalarValues::Boolean;
-        require constraint edgeQuotaIsExhausted { quotaIsExhausted implies recordStaysOpen }
-        attribute serviceIsUnavailable : ScalarValues::Boolean;
-        require constraint edgeServiceIsUnavailable { serviceIsUnavailable implies recordStaysOpen }
-        attribute refusalIsNotRecognised : ScalarValues::Boolean;
-        attribute runCountsAsAFailure : ScalarValues::Boolean;
-        require constraint edgeRefusalIsNotRecognised { refusalIsNotRecognised implies runCountsAsAFailure }
     }
 
     satisfy aRunThatTheVendorRefusesIsNotAnAttempt by toolchain;

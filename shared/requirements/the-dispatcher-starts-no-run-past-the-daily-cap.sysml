@@ -7,24 +7,12 @@ package TheDispatcherStartsNoRunPastTheDailyCap {
              * started in the day has reached the cap held by this requirement. */
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
-        @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
+        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Spend across runs is bounded where it is counted, at the dispatcher, because a single run cannot see it."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Proposal of 2026-12-06 for the founder's review; no measurement yet, the figure is set by the founder's answer. A run is one start of an author, a fixer or a judge; the day is the UTC day.
+        // Proposal awaiting the founder's answer (open question 2); no measurement and no evidence yet, the figure is a starting value. A run is one start of an author, a fixer or a judge; the day is the UTC day.
         attribute maxRunsPerDay : ScalarValues::Integer = 50;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute capIsReached : ScalarValues::Boolean;
-        attribute recordsStayOpenAndWait : ScalarValues::Boolean;
-        require constraint edgeCapIsReached { capIsReached implies recordsStayOpenAndWait }
-        attribute twoStartsRaceForTheLastSlot : ScalarValues::Boolean;
-        attribute onlyOneStarts : ScalarValues::Boolean;
-        require constraint edgeTwoStartsRaceForTheLastSlot { twoStartsRaceForTheLastSlot implies onlyOneStarts }
-        attribute dayBoundaryPasses : ScalarValues::Boolean;
-        attribute countStartsAgain : ScalarValues::Boolean;
-        require constraint edgeDayBoundaryPasses { dayBoundaryPasses implies countStartsAgain }
-        attribute counterIsUnreadable : ScalarValues::Boolean;
-        attribute noRunStarts : ScalarValues::Boolean;
-        require constraint edgeCounterIsUnreadable { counterIsUnreadable implies noRunStarts }
     }
 
     satisfy theDispatcherStartsNoRunPastTheDailyCap by toolchain;

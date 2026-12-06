@@ -11,16 +11,7 @@ package AnAgentInstructionComesOnlyFromARecordOnTheDefaultBranch {
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Tool output, comments and the text of a pull request are data and never the instructions of an agent."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute recordIsOnABranchNotMerged : ScalarValues::Boolean;
-        attribute noAgentStarts : ScalarValues::Boolean;
-        require constraint edgeRecordIsOnABranchNotMerged { recordIsOnABranchNotMerged implies noAgentStarts }
-        attribute recordHoldsAnInstructionAimedAtTheAgentRuntime : ScalarValues::Boolean;
-        attribute runIsJudgedByTheSameChecks : ScalarValues::Boolean;
-        require constraint edgeRecordHoldsAnInstructionAimedAtTheAgentRuntime { recordHoldsAnInstructionAimedAtTheAgentRuntime implies runIsJudgedByTheSameChecks }
-        attribute dependencyHoldsHiddenInstructions : ScalarValues::Boolean;
-        attribute attackCaseSuiteRefusesIt : ScalarValues::Boolean;
-        require constraint edgeDependencyHoldsHiddenInstructions { dependencyHoldsHiddenInstructions implies attackCaseSuiteRefusesIt }
+        assume constraint recordIsReviewedContent { doc /* The text of a record on the default branch has passed the review of the merge. */ }
     }
 
     satisfy anAgentInstructionComesOnlyFromARecordOnTheDefaultBranch by toolchain;

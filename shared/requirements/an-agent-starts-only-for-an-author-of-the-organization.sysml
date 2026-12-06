@@ -4,21 +4,15 @@ package AnAgentStartsOnlyForAnAuthorOfTheOrganization {
 
     requirement anAgentStartsOnlyForAnAuthorOfTheOrganization {
         doc /* A workflow that starts an agent from an event shall start it
-             * only when the author association of the event is owner, member
-             * or collaborator, or the actor is an App of the organization. */
+             * only for an author whom the platform reports as a member of the
+             * organization or as its automated account, and never for an event
+             * of a fork. */
         frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
-        @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "An event of a stranger must never start an agent that holds a model key."; status = RequirementStatus::proposed; }
+        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "An event of a stranger must never start an agent that holds the credential of the model service."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute eventComesFromAFork : ScalarValues::Boolean;
-        attribute noAgentStarts : ScalarValues::Boolean;
-        require constraint edgeEventComesFromAFork { eventComesFromAFork implies noAgentStarts }
-        attribute authorAssociationIsMissing : ScalarValues::Boolean;
-        require constraint edgeAuthorAssociationIsMissing { authorAssociationIsMissing implies noAgentStarts }
-        attribute commentMentionsTheBot : ScalarValues::Boolean;
-        require constraint edgeCommentMentionsTheBot { commentMentionsTheBot implies noAgentStarts }
     }
 
     satisfy anAgentStartsOnlyForAnAuthorOfTheOrganization by toolchain;

@@ -11,15 +11,6 @@ package EveryStateOfARecordHasAWayOut {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
         @Characteristics { type = RequirementType::quality; rationale = "A state without an exit leaves a record that nobody can move and a budget that nobody can recover."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute recordIsRejected : ScalarValues::Boolean;
-        attribute transitionToOpenOrStopped : ScalarValues::Boolean;
-        require constraint edgeRecordIsRejected { recordIsRejected implies transitionToOpenOrStopped }
-        attribute recordIsStopped : ScalarValues::Boolean;
-        attribute transitionToOpenByTheFounder : ScalarValues::Boolean;
-        require constraint edgeRecordIsStopped { recordIsStopped implies transitionToOpenByTheFounder }
-        attribute recordIsInReviewWithoutAVerdict : ScalarValues::Boolean;
-        require constraint edgeRecordIsInReviewWithoutAVerdict { recordIsInReviewWithoutAVerdict implies transitionToOpenOrStopped }
     }
 
     satisfy everyStateOfARecordHasAWayOut by toolchain;

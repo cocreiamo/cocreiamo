@@ -7,13 +7,10 @@ package AnAgentProcessRunsWithoutAdministratorRights {
              * right to act as administrator. */
         frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
-        @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
+        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An agent that can become administrator can read the memory and the files of every other step."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute toolNeedsAdministratorRightsToInstall : ScalarValues::Boolean;
-        attribute installationIsAStepBeforeTheAgent : ScalarValues::Boolean;
-        require constraint edgeToolNeedsAdministratorRightsToInstall { toolNeedsAdministratorRightsToInstall implies installationIsAStepBeforeTheAgent }
     }
 
     satisfy anAgentProcessRunsWithoutAdministratorRights by toolchain;

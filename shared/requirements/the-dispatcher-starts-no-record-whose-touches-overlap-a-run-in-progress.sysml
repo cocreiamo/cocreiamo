@@ -10,16 +10,7 @@ package TheDispatcherStartsNoRecordWhoseTouchesOverlapARunInProgress {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
         @Characteristics { type = RequirementType::functional; rationale = "Two runs that change one file produce a conflict at the merge, however good each is."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute onePatternContainsTheOther : ScalarValues::Boolean;
-        attribute recordWaits : ScalarValues::Boolean;
-        require constraint edgeOnePatternContainsTheOther { onePatternContainsTheOther implies recordWaits }
-        attribute overlappingRunEnds : ScalarValues::Boolean;
-        attribute waitingRecordStartsOnTheNextEvent : ScalarValues::Boolean;
-        require constraint edgeOverlappingRunEnds { overlappingRunEnds implies waitingRecordStartsOnTheNextEvent }
-        attribute bothRecordsStartAtTheSameInstant : ScalarValues::Boolean;
-        attribute oneStartsAndTheOtherWaits : ScalarValues::Boolean;
-        require constraint edgeBothRecordsStartAtTheSameInstant { bothRecordsStartAtTheSameInstant implies oneStartsAndTheOtherWaits }
+        assume constraint touchesArePathPatterns { doc /* The touches of a record are patterns of paths of the repository that a program can compare. */ }
     }
 
     satisfy theDispatcherStartsNoRecordWhoseTouchesOverlapARunInProgress by toolchain;

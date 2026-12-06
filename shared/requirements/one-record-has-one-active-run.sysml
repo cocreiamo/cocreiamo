@@ -11,16 +11,6 @@ package OneRecordHasOneActiveRun {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
         @Characteristics { type = RequirementType::functional; rationale = "Two runs of one record spend twice and open two competing pull requests."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute secondEventForTheSameRecord : ScalarValues::Boolean;
-        attribute onlyOneRunIsActive : ScalarValues::Boolean;
-        require constraint edgeSecondEventForTheSameRecord { secondEventForTheSameRecord implies onlyOneRunIsActive }
-        attribute runIsCancelledWhileItPublishes : ScalarValues::Boolean;
-        attribute publishIsAtomicOrAdopted : ScalarValues::Boolean;
-        require constraint edgeRunIsCancelledWhileItPublishes { runIsCancelledWhileItPublishes implies publishIsAtomicOrAdopted }
-        attribute claimBranchAlreadyExists : ScalarValues::Boolean;
-        attribute secondClaimIsRejected : ScalarValues::Boolean;
-        require constraint edgeClaimBranchAlreadyExists { claimBranchAlreadyExists implies secondClaimIsRejected }
     }
 
     satisfy oneRecordHasOneActiveRun by toolchain;

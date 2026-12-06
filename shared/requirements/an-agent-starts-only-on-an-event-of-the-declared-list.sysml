@@ -11,15 +11,6 @@ package AnAgentStartsOnlyOnAnEventOfTheDeclaredList {
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Text written by anyone must never be the trigger of an agent."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute eventKindIsNotListed : ScalarValues::Boolean;
-        attribute noAgentStarts : ScalarValues::Boolean;
-        require constraint edgeEventKindIsNotListed { eventKindIsNotListed implies noAgentStarts }
-        attribute listHoldsACommentKind : ScalarValues::Boolean;
-        attribute workflowIsRefused : ScalarValues::Boolean;
-        require constraint edgeListHoldsACommentKind { listHoldsACommentKind implies workflowIsRefused }
-        attribute policyFileIsMissing : ScalarValues::Boolean;
-        require constraint edgePolicyFileIsMissing { policyFileIsMissing implies noAgentStarts }
     }
 
     satisfy anAgentStartsOnlyOnAnEventOfTheDeclaredList by toolchain;

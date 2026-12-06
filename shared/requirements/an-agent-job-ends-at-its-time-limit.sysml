@@ -13,15 +13,8 @@ package AnAgentJobEndsAtItsTimeLimit {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A job that never ends holds a runner and the budget until a person notices."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Operating model of 2026-12-03: 60 to 90 minutes, two to three times the usual lead time of 30 minutes; 90 minutes is the upper end. Hosted runners.
+        // Proposal awaiting the founder's answer (open question 2); no measurement and no evidence yet, the figure is a starting value. The operating model of 2026-12-03 names 60 to 90 minutes; 90 minutes is its upper end.
         attribute maxJobSeconds : ISQ::DurationValue = 5400 [SI::s];
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute jobReachesItsTimeout : ScalarValues::Boolean;
-        attribute runEndsAsAFailure : ScalarValues::Boolean;
-        require constraint edgeJobReachesItsTimeout { jobReachesItsTimeout implies runEndsAsAFailure }
-        attribute timeoutIsAboveTheLimit : ScalarValues::Boolean;
-        attribute workflowIsRefused : ScalarValues::Boolean;
-        require constraint edgeTimeoutIsAboveTheLimit { timeoutIsAboveTheLimit implies workflowIsRefused }
     }
 
     satisfy anAgentJobEndsAtItsTimeLimit by toolchain;

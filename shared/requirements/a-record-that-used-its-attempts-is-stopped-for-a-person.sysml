@@ -11,18 +11,8 @@ package ARecordThatUsedItsAttemptsIsStoppedForAPerson {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
         @Characteristics { type = RequirementType::functional; rationale = "A record that fails again and again spends the budget without end and must come to a person."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Proposal of 2026-12-06 for the founder's review; no measurement yet, the figure is set by the founder's answer. The count covers author runs of one record version.
+        // Proposal awaiting the founder's answer (open question 2); no measurement and no evidence yet, the figure is a starting value. An attempt is an author run that failed, a lot that got a blocking verdict, or a judge run that ended without a verdict.
         attribute maxAttemptsPerRecord : ScalarValues::Integer = 3;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute attemptsReachTheLimit : ScalarValues::Boolean;
-        attribute recordIsStopped : ScalarValues::Boolean;
-        require constraint edgeAttemptsReachTheLimit { attemptsReachTheLimit implies recordIsStopped }
-        attribute founderReopensTheRecord : ScalarValues::Boolean;
-        attribute attemptsStartAgain : ScalarValues::Boolean;
-        require constraint edgeFounderReopensTheRecord { founderReopensTheRecord implies attemptsStartAgain }
-        attribute recordIsRejectedByTheJudge : ScalarValues::Boolean;
-        attribute countsAsAnAttempt : ScalarValues::Boolean;
-        require constraint edgeRecordIsRejectedByTheJudge { recordIsRejectedByTheJudge implies countsAsAnAttempt }
     }
 
     satisfy aRecordThatUsedItsAttemptsIsStoppedForAPerson by toolchain;

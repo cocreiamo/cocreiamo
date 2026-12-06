@@ -67,6 +67,8 @@ package FactoryModel {
         transition runFailed first running then open;
         transition runCancelledByAChange first running then open;
         transition stopByTheKillSwitch first running then stopped;
+        transition stopByTheKillSwitchInReview first inReview then stopped;
+        transition claimReleased first claimed then open;
         transition stopByTheCap first open then stopped;
         transition stopByTheAttemptLimit first rejected then stopped;
         transition judgeBlocks first inReview then rejected;

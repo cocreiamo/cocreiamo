@@ -10,19 +10,10 @@ package AFailedRunRestartsFreshFromTheRecord {
         frame CollidingWork::collidingWork;
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
-        @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
+        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
         @Characteristics { type = RequirementType::functional; rationale = "Partial work of a killed run holds an unknown state, and a fresh run is the only one that can be judged."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute runKilledMidway : ScalarValues::Boolean;
-        attribute newRunStartsFresh : ScalarValues::Boolean;
-        require constraint edgeRunKilledMidway { runKilledMidway implies newRunStartsFresh }
-        attribute partialBranchExists : ScalarValues::Boolean;
-        attribute partialBranchIsNotReused : ScalarValues::Boolean;
-        require constraint edgePartialBranchExists { partialBranchExists implies partialBranchIsNotReused }
-        attribute failureIsTheVendors : ScalarValues::Boolean;
-        attribute attemptIsNotCounted : ScalarValues::Boolean;
-        require constraint edgeFailureIsTheVendors { failureIsTheVendors implies attemptIsNotCounted }
     }
 
     satisfy aFailedRunRestartsFreshFromTheRecord by toolchain;

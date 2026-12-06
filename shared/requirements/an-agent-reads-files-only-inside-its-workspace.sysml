@@ -8,18 +8,10 @@ package AnAgentReadsFilesOnlyInsideItsWorkspace {
         frame StolenCredential::stolenCredential;
         frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
-        @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A file-reading tool that reaches the process information, the credential files or the home of the runner leaks the model key."; status = RequirementStatus::proposed; }
+        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A file-reading tool that reaches the process information, the credential files or the home of the runner leaks the credential of the model service."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
-        // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
-        attribute pathLeavesTheCheckout : ScalarValues::Boolean;
-        attribute readIsRefused : ScalarValues::Boolean;
-        require constraint edgePathLeavesTheCheckout { pathLeavesTheCheckout implies readIsRefused }
-        attribute pathIsALinkOutOfTheCheckout : ScalarValues::Boolean;
-        require constraint edgePathIsALinkOutOfTheCheckout { pathIsALinkOutOfTheCheckout implies readIsRefused }
-        attribute settingsAreMissing : ScalarValues::Boolean;
-        attribute runDoesNotStart : ScalarValues::Boolean;
-        require constraint edgeSettingsAreMissing { settingsAreMissing implies runDoesNotStart }
     }
 
     satisfy anAgentReadsFilesOnlyInsideItsWorkspace by toolchain;
