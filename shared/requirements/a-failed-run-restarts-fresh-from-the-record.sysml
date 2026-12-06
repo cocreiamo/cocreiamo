@@ -10,9 +10,8 @@ package AFailedRunRestartsFreshFromTheRecord {
         frame CollidingWork::collidingWork;
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::functional; rationale = "Partial work of a killed run holds an unknown state, and a fresh run is the only one that can be judged."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::functional; rationale = "Partial work of a killed run holds an unknown state, and a fresh run is the only one that can be judged."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

@@ -5,14 +5,13 @@ package TwoStartsThatReadTheCountTogetherNeverExceedTheDailyCap {
     requirement twoStartsThatReadTheCountTogetherNeverExceedTheDailyCap {
         doc /* The dispatcher shall serialise the reading and the increase of
              * the count of the day, so that the starts of the day never exceed
-             * the cap of the requirement
+             * the brake of the requirement
              * theDispatcherStartsNoRunPastTheDailyCap. */
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Two starts that read the count together would both take the last slot."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Two starts that read the count together would both take the last slot."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

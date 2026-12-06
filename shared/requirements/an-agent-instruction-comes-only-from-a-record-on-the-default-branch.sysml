@@ -9,7 +9,7 @@ package AnAgentInstructionComesOnlyFromARecordOnTheDefaultBranch {
         frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Tool output, comments and the text of a pull request are data and never the instructions of an agent."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Tool output, comments and the text of a pull request are data and never the instructions of an agent."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
         assume constraint recordIsReviewedContent { doc /* The text of a record on the default branch has passed the review of the merge. */ }
     }

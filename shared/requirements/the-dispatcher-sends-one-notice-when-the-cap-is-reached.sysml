@@ -3,14 +3,13 @@ package TheDispatcherSendsOneNoticeWhenTheCapIsReached {
     private import Traceability::*;
 
     requirement theDispatcherSendsOneNoticeWhenTheCapIsReached {
-        doc /* The dispatcher shall send one notice to the founder when the cap
-             * of the day stops the starts, and not one for each waiting
+        doc /* The dispatcher shall send one notice to the founder when the
+             * brake of the day stops the starts, and not one for each waiting
              * record. */
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A notice for every waiting record fills the founder's attention while the cause is one."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::functional; rationale = "A notice for every waiting record fills the founder's attention while the cause is one."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

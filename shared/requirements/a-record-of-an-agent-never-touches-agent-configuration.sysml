@@ -9,7 +9,7 @@ package ARecordOfAnAgentNeverTouchesAgentConfiguration {
         frame SelfModification::selfModification;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "An autonomous agent never changes the mechanism that governs it."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "An autonomous agent never changes the mechanism that governs it."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

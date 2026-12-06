@@ -9,9 +9,8 @@ package ATriggerRecognisesAnAutomatedAccountOnlyByItsPermanentIdentifier {
         frame UntrustedInstruction::untrustedInstruction;
         frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A name can be taken by another account after the automated account is renamed or deleted."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A name can be taken by another account after the automated account is renamed or deleted."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

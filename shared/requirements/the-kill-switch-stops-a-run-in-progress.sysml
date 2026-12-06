@@ -10,11 +10,10 @@ package TheKillSwitchStopsARunInProgress {
              * and leave its record stopped. */
         frame UnstoppableAgent::unstoppableAgent;
         @FitnessFunction { trigger = Trigger::runtime; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A stop that waits for the next start does not stop the run that is spending now."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::functional; rationale = "A stop that waits for the next start does not stop the run that is spending now."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
-        // Proposal awaiting the founder's answer (open question 2); no measurement and no evidence yet, the figure is a starting value. Measured from the change of the variable to the end of the last run, on hosted runners.
+        // Starting figure approved by the founder on 2026-12-06 (decision A10), kept in one file and revised on measurements after two weeks; no measurement and no other evidence yet. Measured from the change of the variable to the end of the last run, on hosted runners.
         attribute maxSecondsToStopAfterTheKillSwitch : ISQ::DurationValue = 300 [SI::s];
     }
 

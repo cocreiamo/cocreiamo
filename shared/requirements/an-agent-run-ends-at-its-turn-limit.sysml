@@ -7,11 +7,10 @@ package AnAgentRunEndsAtItsTurnLimit {
              * the limit held by this requirement. */
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A run without a turn limit can loop on a failing step until its time is gone."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A run without a turn limit can loop on a failing step until its time is gone."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
-        // Proposal awaiting the founder's answer (open question 2); no measurement and no evidence yet, the figure is a starting value. It counts the turns of the model in one run.
+        // Starting figure approved by the founder on 2026-12-06 (decision A10), kept in one file and revised on measurements after two weeks; no measurement and no other evidence yet. It counts the turns of the model in one run.
         attribute maxTurnsPerRun : ScalarValues::Integer = 60;
     }
 

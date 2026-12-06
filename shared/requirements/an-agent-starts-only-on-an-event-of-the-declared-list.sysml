@@ -9,7 +9,7 @@ package AnAgentStartsOnlyOnAnEventOfTheDeclaredList {
         frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Text written by anyone must never be the trigger of an agent."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Text written by anyone must never be the trigger of an agent."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

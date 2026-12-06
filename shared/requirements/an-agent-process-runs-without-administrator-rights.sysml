@@ -7,9 +7,8 @@ package AnAgentProcessRunsWithoutAdministratorRights {
              * right to act as administrator. */
         frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "An agent that can become administrator can read the memory and the files of every other step."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "An agent that can become administrator can read the memory and the files of every other step."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

@@ -11,7 +11,7 @@ package ALotRemovedFromTheMergeQueueReturnsToItsAuthor {
         frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A green verdict is not a merge, and a lot that the queue rejects must not be left standing."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::functional; rationale = "A green verdict is not a merge, and a lot that the queue rejects must not be left standing."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

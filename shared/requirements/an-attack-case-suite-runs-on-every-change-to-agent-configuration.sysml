@@ -10,7 +10,7 @@ package AnAttackCaseSuiteRunsOnEveryChangeToAgentConfiguration {
         frame SelfModification::selfModification;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A configuration change that opens a way in is found before it is merged, not after."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::functional; rationale = "A configuration change that opens a way in is found before it is merged, not after."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

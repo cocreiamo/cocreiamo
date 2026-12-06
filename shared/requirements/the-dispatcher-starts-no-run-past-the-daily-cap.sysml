@@ -4,14 +4,14 @@ package TheDispatcherStartsNoRunPastTheDailyCap {
 
     requirement theDispatcherStartsNoRunPastTheDailyCap {
         doc /* The dispatcher shall start no run after the number of runs
-             * started in the day has reached the cap held by this requirement. */
+             * started in the day has reached the brake held by this
+             * requirement. */
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Spend across runs is bounded where it is counted, at the dispatcher, because a single run cannot see it."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A brake against a runaway, not a quota: spend across runs is bounded where it is counted, at the dispatcher."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
-        // Proposal awaiting the founder's answer (open question 2); no measurement and no evidence yet, the figure is a starting value. A run is one start of an author, a fixer or a judge; the day is the UTC day.
+        // Starting figure approved by the founder on 2026-12-06 (decision A10), kept in one file and revised on measurements after two weeks; no measurement and no other evidence yet. A run is one start of an author, a fixer or a judge; the day is the UTC day.
         attribute maxRunsPerDay : ScalarValues::Integer = 50;
     }
 

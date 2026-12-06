@@ -8,7 +8,7 @@ package ATranscriptIsKeptOnlyAfterAScanFindsNoSecret {
         frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A transcript kept with a secret in it copies the secret to a place that many people read."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A transcript kept with a secret in it copies the secret to a place that many people read."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

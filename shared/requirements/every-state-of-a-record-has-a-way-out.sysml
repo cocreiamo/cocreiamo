@@ -9,7 +9,7 @@ package EveryStateOfARecordHasAWayOut {
         frame UnstoppableAgent::unstoppableAgent;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::quality; rationale = "A state without an exit leaves a record that nobody can move and a budget that nobody can recover."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::quality; rationale = "A state without an exit leaves a record that nobody can move and a budget that nobody can recover."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

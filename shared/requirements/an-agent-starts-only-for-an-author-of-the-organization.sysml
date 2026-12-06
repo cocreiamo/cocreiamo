@@ -9,9 +9,8 @@ package AnAgentStartsOnlyForAnAuthorOfTheOrganization {
              * of a fork. */
         frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "An event of a stranger must never start an agent that holds the credential of the model service."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "An event of a stranger must never start an agent that holds the credential of the model service."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

@@ -10,10 +10,9 @@ package TheJobThatPublishesRefusesAFileOutsideTheTouches {
         frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A change outside the declared scope collides with parallel work and escapes the review that the scope implies."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A change outside the declared scope collides with parallel work and escapes the review that the scope implies."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
         assume constraint touchesArePathPatterns { doc /* The touches of a record are patterns of paths of the repository that a program can compare. */ }
-        assume constraint generatedPathsAreListedInThePolicy { doc /* A generated file that follows a changed source is allowed only when the factory policy lists its path. */ }
     }
 
     satisfy theJobThatPublishesRefusesAFileOutsideTheTouches by toolchain;

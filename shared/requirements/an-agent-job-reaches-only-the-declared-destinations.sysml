@@ -3,14 +3,14 @@ package AnAgentJobReachesOnlyTheDeclaredDestinations {
     private import Traceability::*;
 
     requirement anAgentJobReachesOnlyTheDeclaredDestinations {
-        doc /* The job of an agent workflow shall declare as its destinations
-             * only the model service, the forge and the package registries. */
+        doc /* The job of an agent workflow shall reach only the model service,
+             * the forge and the package registries, listed in one file of the
+             * repository. */
         frame StolenCredential::stolenCredential;
         frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::review; }
-        // The origin is the learning of 2026-12-06, which kind decision names only by its id; no decision of the founder yet (open question 9).
-        @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
-        @Characteristics { type = RequirementType::quality; rationale = "A manipulated agent cannot send data to a destination nobody declared."; status = RequirementStatus::proposed; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::quality; rationale = "A manipulated agent cannot send data to a destination nobody declared."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

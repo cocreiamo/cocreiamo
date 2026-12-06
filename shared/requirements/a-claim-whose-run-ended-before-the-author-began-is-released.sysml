@@ -9,7 +9,7 @@ package AClaimWhoseRunEndedBeforeTheAuthorBeganIsReleased {
         frame UnstoppableAgent::unstoppableAgent;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A claim that nobody works on blocks the record for ever."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::functional; rationale = "A claim that nobody works on blocks the record for ever."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

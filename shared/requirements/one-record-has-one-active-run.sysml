@@ -9,7 +9,7 @@ package OneRecordHasOneActiveRun {
         frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "Two runs of one record spend twice and open two competing pull requests."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::functional; rationale = "Two runs of one record spend twice and open two competing pull requests."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

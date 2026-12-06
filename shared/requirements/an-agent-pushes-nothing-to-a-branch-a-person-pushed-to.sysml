@@ -8,7 +8,7 @@ package AnAgentPushesNothingToABranchAPersonPushedTo {
         frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A fix run that overwrites a person's edit destroys the work of the person."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A fix run that overwrites a person's edit destroys the work of the person."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

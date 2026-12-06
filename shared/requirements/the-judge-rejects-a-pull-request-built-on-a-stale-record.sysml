@@ -10,7 +10,7 @@ package TheJudgeRejectsAPullRequestBuiltOnAStaleRecord {
         frame UnjudgedChange::unjudgedChange;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A delivery built on a record that has since changed does not answer the present request."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::functional; rationale = "A delivery built on a record that has since changed does not answer the present request."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
     }
 

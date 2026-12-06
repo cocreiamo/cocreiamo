@@ -8,7 +8,7 @@ package TheDispatcherStartsNoRecordWhoseTouchesOverlapARunInProgress {
         frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "Two runs that change one file produce a conflict at the merge, however good each is."; status = RequirementStatus::proposed; }
+        @Characteristics { type = RequirementType::functional; rationale = "Two runs that change one file produce a conflict at the merge, however good each is."; status = RequirementStatus::approved; }
         subject tools : Toolchain;
         assume constraint touchesArePathPatterns { doc /* The touches of a record are patterns of paths of the repository that a program can compare. */ }
     }
