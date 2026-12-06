@@ -5,11 +5,11 @@ package ARecordThatUsedItsAttemptsIsStoppedForAPerson {
     requirement aRecordThatUsedItsAttemptsIsStoppedForAPerson {
         doc /* The dispatcher shall stop a record whose runs reached the
              * attempt limit and open a record that asks a person to decide. */
-        frame concern runawaySpend : RunawaySpend;
-        frame concern unstoppableAgent : UnstoppableAgent;
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
+        frame UnstoppableAgent::unstoppableAgent;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A record that fails again and again spends the budget without end and must come to a person."; }
+        @Characteristics { type = RequirementType::functional; rationale = "A record that fails again and again spends the budget without end and must come to a person."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Proposal of 2026-12-06 for the founder's review; no measurement yet, the figure is set by the founder's answer. The count covers author runs of one record version.
         attribute maxAttemptsPerRecord : ScalarValues::Integer = 3;

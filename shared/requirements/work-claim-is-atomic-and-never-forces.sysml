@@ -7,7 +7,7 @@ package WorkClaimIsAtomicAndNeverForces {
              * the remote in one push that is never forced: of two claims of
              * the same record the second is rejected, and a record that is
              * not open is not claimed. */
-        frame concern collidingWork : CollidingWork;
+        frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-an-instance-keeps-no-memory-and-records-are-in-git"; }
         @Characteristics { type = RequirementType::functional; rationale = "Two agents must not work the same record."; }

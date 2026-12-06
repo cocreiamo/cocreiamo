@@ -7,11 +7,11 @@ package NoRunStartsDuringTheCoolDownAfterAQuotaRefusal {
     requirement noRunStartsDuringTheCoolDownAfterAQuotaRefusal {
         doc /* The dispatcher shall start no run for the time held by this
              * requirement after the model service refused a run for quota. */
-        frame concern vendorOutage : VendorOutage;
-        frame concern runawaySpend : RunawaySpend;
+        frame VendorOutage::vendorOutage;
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-agent-system-is-vendor-neutral"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Starting runs against a refusing service spends runner minutes and fills the records with failures."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Starting runs against a refusing service spends runner minutes and fills the records with failures."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Proposal of 2026-12-06 for the founder's review; no measurement yet, the figure is set by the founder's answer. Measured from the first refusal.
         attribute coolDownSeconds : ISQ::DurationValue = 3600 [SI::s];

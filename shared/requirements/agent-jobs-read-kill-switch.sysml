@@ -8,8 +8,8 @@ package AgentJobsReadKillSwitch {
              * enabling value, so that an absent, empty or unreadable
              * variable stops the job and one change of the variable stops
              * every agent. */
-        frame concern unstoppableAgent : UnstoppableAgent;
-        frame concern runawaySpend : RunawaySpend;
+        frame UnstoppableAgent::unstoppableAgent;
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
         @Characteristics { type = RequirementType::functional; rationale = "One variable must stop every agent at once."; }

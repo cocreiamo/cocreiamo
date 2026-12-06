@@ -6,10 +6,10 @@ package AnAgentInstructionComesOnlyFromARecordOnTheDefaultBranch {
         doc /* The dispatcher shall give an agent as instruction only the
              * record, as it stands on the default branch, and the skills of
              * the repository. */
-        frame concern untrustedInstruction : UntrustedInstruction;
+        frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Tool output, comments and the text of a pull request are data and never the instructions of an agent."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Tool output, comments and the text of a pull request are data and never the instructions of an agent."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute recordIsOnABranchNotMerged : ScalarValues::Boolean;

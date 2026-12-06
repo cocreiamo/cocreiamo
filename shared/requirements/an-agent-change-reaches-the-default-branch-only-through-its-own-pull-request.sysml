@@ -6,11 +6,11 @@ package AnAgentChangeReachesTheDefaultBranchOnlyThroughItsOwnPullRequest {
         doc /* The identity of an agent shall have no right to write to the
              * default branch, to merge, or to rebase or combine the branch of
              * another agent. */
-        frame concern unjudgedChange : UnjudgedChange;
-        frame concern selfModification : SelfModification;
+        frame UnjudgedChange::unjudgedChange;
+        frame SelfModification::selfModification;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Integration by an agent would give one agent the means to merge what no judge read."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Integration by an agent would give one agent the means to merge what no judge read."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute agentTriesToMerge : ScalarValues::Boolean;

@@ -8,10 +8,10 @@ package TheKillSwitchStopsARunInProgress {
         doc /* When the kill-switch variable is cleared, the dispatcher shall
              * end every agent run in progress within the time held by this
              * requirement. */
-        frame concern unstoppableAgent : UnstoppableAgent;
+        frame UnstoppableAgent::unstoppableAgent;
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A stop that waits for the next start does not stop the run that is spending now."; }
+        @Characteristics { type = RequirementType::functional; rationale = "A stop that waits for the next start does not stop the run that is spending now."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Proposal of 2026-12-06 for the founder's review; no measurement yet, the figure is set by the founder's answer. Measured from the change of the variable to the end of the last run, on hosted runners.
         attribute maxSecondsToStopAfterTheKillSwitch : ISQ::DurationValue = 300 [SI::s];

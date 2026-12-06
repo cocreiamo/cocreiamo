@@ -5,7 +5,7 @@ package AWorkflowThatChecksAPullRequestHoldsNoSecret {
     requirement aWorkflowThatChecksAPullRequestHoldsNoSecret {
         doc /* A job that a pull request can start shall hold no secret, no
              * environment and no credential in its checkout. */
-        frame concern stolenCredential : StolenCredential;
+        frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A pull request from a fork runs the workflow, so what the job holds must be nothing worth taking."; }

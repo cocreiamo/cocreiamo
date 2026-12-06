@@ -6,11 +6,11 @@ package TheJobThatPublishesRefusesAFileOutsideTheTouches {
         doc /* The job that publishes the branch of an agent shall refuse a
              * diff that changes, adds, deletes or renames a file outside the
              * touches of the record. */
-        frame concern selfModification : SelfModification;
-        frame concern collidingWork : CollidingWork;
+        frame SelfModification::selfModification;
+        frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A change outside the declared scope collides with parallel work and escapes the review that the scope implies."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A change outside the declared scope collides with parallel work and escapes the review that the scope implies."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute fileIsRenamedOutOfTheTouches : ScalarValues::Boolean;

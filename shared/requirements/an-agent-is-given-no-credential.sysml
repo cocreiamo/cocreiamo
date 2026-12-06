@@ -5,7 +5,7 @@ package AnAgentIsGivenNoCredential {
     requirement anAgentIsGivenNoCredential {
         doc /* The dispatcher shall give an agent an environment, a home and a
              * prompt that hold no credential. */
-        frame concern stolenCredential : StolenCredential;
+        frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An agent that holds a credential can act with it outside every boundary."; }

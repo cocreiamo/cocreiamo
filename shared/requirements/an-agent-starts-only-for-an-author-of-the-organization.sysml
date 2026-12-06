@@ -6,10 +6,10 @@ package AnAgentStartsOnlyForAnAuthorOfTheOrganization {
         doc /* A workflow that starts an agent from an event shall start it
              * only when the author association of the event is owner, member
              * or collaborator, or the actor is an App of the organization. */
-        frame concern untrustedInstruction : UntrustedInstruction;
+        frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "An event of a stranger must never start an agent that holds a model key."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "An event of a stranger must never start an agent that holds a model key."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute eventComesFromAFork : ScalarValues::Boolean;

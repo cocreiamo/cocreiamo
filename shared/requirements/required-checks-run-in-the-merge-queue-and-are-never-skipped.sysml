@@ -5,7 +5,7 @@ package RequiredChecksRunInTheMergeQueueAndAreNeverSkipped {
     requirement requiredChecksRunInTheMergeQueueAndAreNeverSkipped {
         doc /* A workflow that provides a required check shall also run for
              * the merge queue, with no job of a required check skipped. */
-        frame concern unjudgedChange : UnjudgedChange;
+        frame UnjudgedChange::unjudgedChange;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-github-native-merge-queue-is-the-default"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A required check that is skipped passes a change that was never checked."; }

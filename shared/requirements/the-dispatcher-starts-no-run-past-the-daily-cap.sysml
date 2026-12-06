@@ -5,10 +5,10 @@ package TheDispatcherStartsNoRunPastTheDailyCap {
     requirement theDispatcherStartsNoRunPastTheDailyCap {
         doc /* The dispatcher shall start no run after the number of runs
              * started in the day has reached the cap held by this requirement. */
-        frame concern runawaySpend : RunawaySpend;
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Spend across runs is bounded where it is counted, at the dispatcher, because a single run cannot see it."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Spend across runs is bounded where it is counted, at the dispatcher, because a single run cannot see it."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Proposal of 2026-12-06 for the founder's review; no measurement yet, the figure is set by the founder's answer. A run is one start of an author, a fixer or a judge; the day is the UTC day.
         attribute maxRunsPerDay : ScalarValues::Integer = 50;

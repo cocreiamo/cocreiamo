@@ -116,6 +116,5 @@ pending = [
   "test_a_lot_removed_from_the_merge_queue_returns_to_its_author",
   "test_an_agent_pushes_nothing_to_a_branch_a_person_pushed_to",
   "test_an_agent_change_reaches_the_default_branch_only_through_its_own_pull_request",
-  "test_every_state_of_a_record_has_a_way_out",
   "test_an_attack_case_suite_runs_on_every_change_to_agent_configuration",
 ]

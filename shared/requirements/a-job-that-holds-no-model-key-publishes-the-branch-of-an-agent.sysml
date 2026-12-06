@@ -6,11 +6,11 @@ package AJobThatHoldsNoModelKeyPublishesTheBranchOfAnAgent {
         doc /* A job that holds no model key shall push the branch and open the
              * pull request of an agent from the artifact that the agent job
              * uploaded, while the agent job pushes nothing. */
-        frame concern stolenCredential : StolenCredential;
-        frame concern selfModification : SelfModification;
+        frame StolenCredential::stolenCredential;
+        frame SelfModification::selfModification;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::functional; rationale = "The job that reads untrusted text must hold no right to write to the repository."; }
+        @Characteristics { type = RequirementType::functional; rationale = "The job that reads untrusted text must hold no right to write to the repository."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute publisherFailsAfterTheAgentSucceeded : ScalarValues::Boolean;

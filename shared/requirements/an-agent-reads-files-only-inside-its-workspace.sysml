@@ -5,11 +5,11 @@ package AnAgentReadsFilesOnlyInsideItsWorkspace {
     requirement anAgentReadsFilesOnlyInsideItsWorkspace {
         doc /* The tool settings of an agent shall allow its file-reading tools
              * to read only inside the checkout of the run. */
-        frame concern stolenCredential : StolenCredential;
-        frame concern untrustedInstruction : UntrustedInstruction;
+        frame StolenCredential::stolenCredential;
+        frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A file-reading tool that reaches the process information, the credential files or the home of the runner leaks the model key."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A file-reading tool that reaches the process information, the credential files or the home of the runner leaks the model key."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute pathLeavesTheCheckout : ScalarValues::Boolean;

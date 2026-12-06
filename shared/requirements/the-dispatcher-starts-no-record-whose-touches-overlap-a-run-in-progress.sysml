@@ -5,10 +5,10 @@ package TheDispatcherStartsNoRecordWhoseTouchesOverlapARunInProgress {
     requirement theDispatcherStartsNoRecordWhoseTouchesOverlapARunInProgress {
         doc /* The dispatcher shall not start a run for a record whose touches
              * overlap the touches of a run in progress. */
-        frame concern collidingWork : CollidingWork;
+        frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
-        @Characteristics { type = RequirementType::functional; rationale = "Two runs that change one file produce a conflict at the merge, however good each is."; }
+        @Characteristics { type = RequirementType::functional; rationale = "Two runs that change one file produce a conflict at the merge, however good each is."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute onePatternContainsTheOther : ScalarValues::Boolean;

@@ -7,8 +7,8 @@ package AgentJobsNeverCheckOutPullRequestCode {
              * environment shall check out only the default branch, and
              * nothing at all in a workflow that runs on a pull request
              * event. */
-        frame concern untrustedInstruction : UntrustedInstruction;
-        frame concern stolenCredential : StolenCredential;
+        frame UntrustedInstruction::untrustedInstruction;
+        frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
         @Characteristics { type = RequirementType::quality; rationale = "Code from a pull request must not run where a secret is held."; }

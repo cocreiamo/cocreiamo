@@ -5,10 +5,10 @@ package ATranscriptIsKeptOnlyAfterAScanFindsNoSecret {
     requirement aTranscriptIsKeptOnlyAfterAScanFindsNoSecret {
         doc /* A job shall upload the transcript of an agent only after a scan
              * of it has found no secret. */
-        frame concern stolenCredential : StolenCredential;
+        frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A transcript kept with a secret in it copies the secret to a place that many people read."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A transcript kept with a secret in it copies the secret to a place that many people read."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute scanFindsASecret : ScalarValues::Boolean;

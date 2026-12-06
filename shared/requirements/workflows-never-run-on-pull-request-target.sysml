@@ -4,8 +4,8 @@ package WorkflowsNeverRunOnPullRequestTarget {
 
     requirement workflowsNeverRunOnPullRequestTarget {
         doc /* No workflow shall run on the pull_request_target event. */
-        frame concern untrustedInstruction : UntrustedInstruction;
-        frame concern stolenCredential : StolenCredential;
+        frame UntrustedInstruction::untrustedInstruction;
+        frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::quality; rationale = "That event runs with a secret on code a stranger wrote."; }

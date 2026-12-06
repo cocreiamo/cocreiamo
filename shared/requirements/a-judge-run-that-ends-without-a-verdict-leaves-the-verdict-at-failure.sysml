@@ -5,10 +5,10 @@ package AJudgeRunThatEndsWithoutAVerdictLeavesTheVerdictAtFailure {
     requirement aJudgeRunThatEndsWithoutAVerdictLeavesTheVerdictAtFailure {
         doc /* A judge run that fails or reaches its timeout shall leave the
              * verdict of the judged commit at failure and not at pending. */
-        frame concern unjudgedChange : UnjudgedChange;
+        frame UnjudgedChange::unjudgedChange;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A lot whose judge did not answer must not wait for ever nor pass."; }
+        @Characteristics { type = RequirementType::functional; rationale = "A lot whose judge did not answer must not wait for ever nor pass."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute judgeTimesOut : ScalarValues::Boolean;

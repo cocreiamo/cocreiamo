@@ -6,10 +6,10 @@ package AnAgentStartsOnlyOnAnEventOfTheDeclaredList {
         doc /* A workflow shall start an agent only on an event kind that the
              * factory policy lists, a list that holds no comment, issue or
              * review text. */
-        frame concern untrustedInstruction : UntrustedInstruction;
+        frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Text written by anyone must never be the trigger of an agent."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Text written by anyone must never be the trigger of an agent."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute eventKindIsNotListed : ScalarValues::Boolean;

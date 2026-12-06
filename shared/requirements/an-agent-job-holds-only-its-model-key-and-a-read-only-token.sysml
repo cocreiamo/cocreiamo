@@ -7,10 +7,10 @@ package AnAgentJobHoldsOnlyItsModelKeyAndAReadOnlyToken {
              * model key and a read-only repository token and no other
              * credential, permission to request an identity token, or key of
              * an App. */
-        frame concern stolenCredential : StolenCredential;
+        frame StolenCredential::stolenCredential;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "An agent that holds a right beyond its model key can use it when it is manipulated."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "An agent that holds a right beyond its model key can use it when it is manipulated."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute jobRequestsAnIdentityToken : ScalarValues::Boolean;

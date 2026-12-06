@@ -6,11 +6,11 @@ package AnAgentJobBlocksEveryDestinationExceptTheDeclaredOnes {
         doc /* The job of an agent workflow shall run with an egress policy of
              * block and a list of destinations that holds only the model
              * service, the forge and the package registries. */
-        frame concern stolenCredential : StolenCredential;
-        frame concern untrustedInstruction : UntrustedInstruction;
+        frame StolenCredential::stolenCredential;
+        frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
-        @Characteristics { type = RequirementType::quality; rationale = "A manipulated agent cannot send data to a destination nobody declared."; }
+        @Characteristics { type = RequirementType::quality; rationale = "A manipulated agent cannot send data to a destination nobody declared."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
         // Edge cases, each a situation that implies a behaviour (review file of the requirements of the factory).
         attribute destinationIsNotListed : ScalarValues::Boolean;
