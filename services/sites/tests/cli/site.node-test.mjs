@@ -3,7 +3,7 @@
 
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
@@ -260,5 +260,51 @@ describe("the actions that call the command", () => {
 
     test("every action passes the headers file only when one was given", () => {
         for (const file of ["action.yml", "check/action.yml"]) assert.match(text(file), /if \[ -n "\$HEADERS" \]/);
+    });
+});
+
+describe("the workflows of a preview", () => {
+    const folder = join(HERE, "..", "..", "..", "..", ".github", "workflows");
+    const files = () => readdirSync(folder).filter((name) => name.endsWith(".yml"));
+    const text = (name) => readFileSync(join(folder, name), "utf8");
+
+    // The faults of a set of workflows (name to text): who reads the preview token, and how.
+    function previewFaults(workflows) {
+        const faults = [];
+        const startedByWorkflowRun = (yaml) => /^on:\s*\n\s+workflow_run:/m.test(yaml) && !/^\s+pull_request(_target)?:/m.test(yaml);
+        for (const [name, yaml] of Object.entries(workflows)) {
+            if (!/secrets\.PREVIEW_R2_/.test(yaml)) continue;
+            if (!/^on:\s*\n\s+workflow_call:/m.test(yaml)) faults.push(`${name}: reads the preview token and is not reusable`);
+            for (const block of yaml.split(/uses: actions\/checkout@/).slice(1))
+                if (!/with:[\s\S]*?repository: cocreiamo\/cocreiamo/.test(block.split(/\n\s+- /)[0]))
+                    faults.push(`${name}: checks out the repository of the pull request`);
+            if (!yaml.includes("^[1-9][0-9]{0,8}$")) faults.push(`${name}: does not validate the number of the pull request`);
+            if (/github\.event\.pull_request\./.test(yaml))
+                faults.push(`${name}: reads the pull request instead of the event of the build`);
+            for (const [caller, other] of Object.entries(workflows))
+                if (other.includes(`workflows/${name}`) && !startedByWorkflowRun(other))
+                    faults.push(`${caller}: calls ${name} without being started by workflow_run alone`);
+        }
+        return faults;
+    }
+
+    test("test_a_preview_is_published_by_the_default_branch", () => {
+        const all = Object.fromEntries(files().map((name) => [name, text(name)]));
+        assert.ok(Object.values(all).some((yaml) => /secrets\.PREVIEW_R2_/.test(yaml)));
+        assert.deepEqual(previewFaults(all), []);
+    });
+
+    test("test_a_preview_is_published_by_the_default_branch_detects_violation", () => {
+        const publisher =
+            "on:\n  workflow_call:\njobs:\n  a:\n    steps:\n      - uses: actions/checkout@x\n        with:\n          repository: cocreiamo/cocreiamo\n      - run: '[[ \"$N\" =~ ^[1-9][0-9]{0,8}$ ]]'\n        env:\n          K: ${{ secrets.PREVIEW_R2_KEY }}\n";
+        const caller = (trigger) => `on:\n  ${trigger}:\njobs:\n  a:\n    uses: ./.github/workflows/p.yml\n`;
+        assert.deepEqual(previewFaults({ "p.yml": publisher, "c.yml": caller("workflow_run") }), []);
+        assert.equal(previewFaults({ "p.yml": publisher, "c.yml": caller("pull_request") }).length, 1);
+        assert.equal(
+            previewFaults({ "p.yml": publisher.replace("repository: cocreiamo/cocreiamo", "ref: x"), "c.yml": caller("workflow_run") })
+                .length,
+            1,
+        );
+        assert.equal(previewFaults({ "p.yml": publisher.replace("[1-9][0-9]{0,8}", "x"), "c.yml": caller("workflow_run") }).length, 1);
     });
 });

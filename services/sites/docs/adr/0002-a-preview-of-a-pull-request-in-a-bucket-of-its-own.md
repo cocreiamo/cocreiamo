@@ -47,17 +47,22 @@ given to a pull request and still be unable to move the live pointer.
   live site (`current.json`, `versions/`), so the publishing code is the
   same, run under a prefix. A new push to the pull request moves its pointer
   and a visitor sees the old preview whole or the new one whole.
-- The job `preview` of the reusable workflow `site-preview.yml` builds the
-  site and publishes it, only for a `pull_request` whose head is in this
-  repository. It is a workflow of its own, called by a caller that runs on
-  `pull_request` alone and never in the merge queue: the workflows that gate
-  a merge hold no secret (`test_a_workflow_that_checks_a_pull_request_holds_no_secret`),
-  and `site.yml` is unchanged. The job is skipped while the variable
-  `PREVIEW_BUCKET` is not set.
-- The token of the preview bucket is a repository secret of the site's
-  repository, not of the Environment: a branch of the repository can read it
-  and can therefore write previews, and nothing else. A fork gets no secret,
-  so no preview.
+- No job started by a pull request holds a secret. The build is a reusable
+  workflow, `site-preview-build.yml`, started by `pull_request` for a branch
+  of this repository: it builds the site with no credential and keeps it as
+  the artifact `preview-site`. When it has finished, a second workflow, started
+  by `workflow_run` and therefore always the file of the default branch,
+  downloads that artifact and publishes it under `pr-N/` with the token of the
+  preview bucket (`site-preview.yml`). It takes the number of the pull request
+  from the payload of the event, refuses anything but a plain integer, does
+  not check out the pull request, runs nothing from the artifact and only
+  uploads its files. A pull request from a fork is not built and not
+  published. The job is skipped while the variable `PREVIEW_BUCKET` is not
+  set. The workflows that gate a merge are untouched
+  (`test_a_workflow_that_checks_a_pull_request_holds_no_secret`).
+- The token of the preview bucket is a secret of the site's repository, read
+  only by the workflow of the default branch; it reaches the preview bucket
+  alone. A branch cannot read it.
 - The Worker serves `pr-N.preview.example.com` when the list of sites has
   an entry for `preview.example.com` with `"preview": true` and the binding of the
   preview bucket. Every name that has its own entry is served as before;
@@ -81,10 +86,12 @@ covers one level only), and the behaviour of the platform's lifecycle age.
   a branch taken only when a name has no entry.
 - Bad: each site with previews has a second bucket, a second token and a
   second binding in `wrangler.jsonc`.
-- Bad: any branch of the site's repository can write previews, and a
-  preview runs the site's own scripts under a name of the organization.
-  Previews hold only what the pull request builds; the CSP of the site
-  applies to them.
+- Bad: a preview is published after the build, by a second workflow, so it
+  appears a minute later than the build; and the site builds once for the
+  checks and once for the preview.
+- Bad: a `workflow_run` workflow is a trigger that scanners flag. It is safe
+  here because it runs the default branch's file, never executes the
+  artifact and validates the number of the pull request.
 - Neutral: the preview name is two levels under the zone, so it needs a
   wildcard name and a certificate of its own from the platform.
 
@@ -126,7 +133,8 @@ covers one level only), and the behaviour of the platform's lifecycle age.
 
 ## More Information
 
-The workflow is `.github/workflows/site-preview.yml`, called for `www/` by
-`www-preview.yml`; the live workflow and how a site calls it are in the skill
-`calling-the-site-workflow`. What the platform must create is
+The build is `.github/workflows/site-preview-build.yml`, called for `www/` by
+`www-preview.yml`; the publication is `site-preview.yml`, called by
+`www-preview-publish.yml`. The live workflow and how a site calls it are in
+the skill `calling-the-site-workflow`. What the platform must create is
 listed in the pull request that introduced this record.

@@ -1,0 +1,28 @@
+name: Company site preview
+
+# Publishes the preview of a pull request of this repository at pr-N.preview.cocreiamo.com once
+# the build of Company site preview build (www-preview.yml) has finished. A workflow_run workflow
+# runs the file of the default branch, so a pull request cannot change what holds the token of the
+# preview bucket, which cannot write the live site. It treats the build as data (ADR 0002 of
+# services/sites).
+
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] the file is the default branch's, the artifact is only uploaded and never run, and the number of the pull request is read from the payload and validated
+    workflows: [Company site preview build]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  publish-www:
+    uses: ./.github/workflows/site-preview.yml # zizmor: ignore[self-repository]
+    with:
+      preview-host: preview.cocreiamo.com
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    # The token of the preview bucket is a secret of this repository and reaches the called job only
+    # when inherited; it cannot write the live site.
+    secrets: inherit # zizmor: ignore[secrets-inherit]

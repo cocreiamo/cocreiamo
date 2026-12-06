@@ -7,6 +7,7 @@ package APreviewIsNeverIndexed {
         doc /* The server shall mark every response of a preview, errors and redirects included, with X-Robots-Tag noindex, and shall not mark the live sites. */
         @Source { kind = SourceKind::adr; adr = "0002"; }
         @Characteristics { type = RequirementType::functional; rationale = "A page that is not yet the site must not be found by a search engine."; }
+        frame SubtenantsPersonalDataIsProtectedAndNeverPublic::subtenantsPersonalDataIsProtectedAndNeverPublic;
         subject server : Server;
     }
 

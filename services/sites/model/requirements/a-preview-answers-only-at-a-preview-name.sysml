@@ -7,6 +7,7 @@ package APreviewAnswersOnlyAtAPreviewName {
         doc /* The server shall serve the preview of a pull request only at a name made of pr-, the number of the pull request and the name of a preview host of the list of sites, and shall answer every other name as it did before previews exist. */
         @Source { kind = SourceKind::adr; adr = "0002"; }
         @Characteristics { type = RequirementType::functional; rationale = "A pull request must never be able to reach, or be taken for, the live version of a site."; }
+        frame SubtenantsPersonalDataIsProtectedAndNeverPublic::subtenantsPersonalDataIsProtectedAndNeverPublic;
         subject server : Server;
     }
 

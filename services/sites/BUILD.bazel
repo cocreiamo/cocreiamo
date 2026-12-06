@@ -12,6 +12,7 @@ vitest_suite(vitest.vitest_test, data = ["//services:bindings"])
 node_tests(
     name = "cli_test",
     tests = ["tests/cli/site.node-test.mjs"],
+    data = ["//:workflows"],
 )
 
 # The contracts the consumers of other components write here (Pact), which their providers verify.
@@ -26,6 +27,8 @@ component(deps = ["//shared"])
 model_check(
     first = [
         "//shared:requirements/traceability.sysml",
+        "//shared:requirements/concerns/stakeholders.sysml",
+        "//shared:requirements/concerns/subtenants-personal-data-is-protected-and-never-public.sysml",
         "model/sites.sysml",
     ],
     srcs = glob(["model/**/*.sysml"]),
@@ -33,5 +36,9 @@ model_check(
 
 model_export(
     name = "model_export",
-    srcs = ["//shared:requirements/traceability.sysml"] + glob(["model/**/*.sysml"]),
+    srcs = [
+        "//shared:requirements/traceability.sysml",
+        "//shared:requirements/concerns/stakeholders.sysml",
+        "//shared:requirements/concerns/subtenants-personal-data-is-protected-and-never-public.sysml",
+    ] + glob(["model/**/*.sysml"]),
 )
