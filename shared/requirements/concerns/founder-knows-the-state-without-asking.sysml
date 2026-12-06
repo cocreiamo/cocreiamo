@@ -2,7 +2,7 @@ package FounderKnowsTheStateWithoutAsking {
     private import Stakeholders::*;
 
     concern founderKnowsTheStateWithoutAsking {
-        doc /* The founder wants to know the state of the work without asking: a digest and supervision that tell what is going on. */
+        doc /* Founder, confirmed by the founder on 2026-12-03: "knowing the state without asking (digest and supervision)". */
         subject organization : Organization;
         stakeholder founder : Founder;
     }
