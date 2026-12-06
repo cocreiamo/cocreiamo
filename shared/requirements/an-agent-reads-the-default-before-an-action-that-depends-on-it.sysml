@@ -1,8 +1,8 @@
-package AnAgentReadsTheDefaultBeforeAnActionWhoseReversibilityDependsOnIt {
+package AnAgentReadsTheDefaultBeforeAnActionThatDependsOnIt {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement anAgentReadsTheDefaultBeforeAnActionWhoseReversibilityDependsOnIt {
+    requirement anAgentReadsTheDefaultBeforeAnActionThatDependsOnIt {
         doc /* An agent shall read the default setting of the platform before any action whose reversibility depends on that default. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
@@ -11,10 +11,10 @@ package AnAgentReadsTheDefaultBeforeAnActionWhoseReversibilityDependsOnIt {
         subject tools : Toolchain;
     }
 
-    satisfy anAgentReadsTheDefaultBeforeAnActionWhoseReversibilityDependsOnIt by toolchain;
+    satisfy anAgentReadsTheDefaultBeforeAnActionThatDependsOnIt by toolchain;
 
-    verification def test_an_agent_reads_the_default_before_an_action_whose_reversibility_depends_on_it {
+    verification def test_an_agent_reads_the_default_before_an_action_that_depends_on_it {
         subject tools : Toolchain;
-        objective { verify anAgentReadsTheDefaultBeforeAnActionWhoseReversibilityDependsOnIt; }
+        objective { verify anAgentReadsTheDefaultBeforeAnActionThatDependsOnIt; }
     }
 }

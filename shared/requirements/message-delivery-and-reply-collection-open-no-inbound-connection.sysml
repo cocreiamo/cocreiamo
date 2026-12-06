@@ -1,8 +1,8 @@
-package TheDeliveryOfMessagesAndTheCollectionOfRepliesOpenNoInboundConnection {
+package MessageDeliveryAndReplyCollectionOpenNoInboundConnection {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement theDeliveryOfMessagesAndTheCollectionOfRepliesOpenNoInboundConnection {
+    requirement messageDeliveryAndReplyCollectionOpenNoInboundConnection {
         doc /* The delivery of messages and the collection of replies shall open no inbound connection to any part of the organization. */
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-simplification-of-the-agent-system"; }
@@ -11,10 +11,10 @@ package TheDeliveryOfMessagesAndTheCollectionOfRepliesOpenNoInboundConnection {
         subject tools : Router;
     }
 
-    satisfy theDeliveryOfMessagesAndTheCollectionOfRepliesOpenNoInboundConnection by router;
+    satisfy messageDeliveryAndReplyCollectionOpenNoInboundConnection by router;
 
-    verification def test_the_delivery_of_messages_and_the_collection_of_replies_open_no_inbound_connection {
+    verification def test_message_delivery_and_reply_collection_open_no_inbound_connection {
         subject tools : Router;
-        objective { verify theDeliveryOfMessagesAndTheCollectionOfRepliesOpenNoInboundConnection; }
+        objective { verify messageDeliveryAndReplyCollectionOpenNoInboundConnection; }
     }
 }

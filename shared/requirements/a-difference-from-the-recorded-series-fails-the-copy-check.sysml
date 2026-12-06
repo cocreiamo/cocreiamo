@@ -1,8 +1,8 @@
-package ADifferenceBetweenTheCopyAndTheRecordedSeriesFailsTheCheckOfTheCopy {
+package ADifferenceFromTheRecordedSeriesFailsTheCopyCheck {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement aDifferenceBetweenTheCopyAndTheRecordedSeriesFailsTheCheckOfTheCopy {
+    requirement aDifferenceFromTheRecordedSeriesFailsTheCopyCheck {
         doc /* The check of the copy of the metrics series in the product shall fail on every difference between the copy and the recorded series, which stays the reference. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-observability-and-metering-are-capabilities-of-anima"; }
@@ -11,10 +11,10 @@ package ADifferenceBetweenTheCopyAndTheRecordedSeriesFailsTheCheckOfTheCopy {
         subject tools : ProductObservability;
     }
 
-    satisfy aDifferenceBetweenTheCopyAndTheRecordedSeriesFailsTheCheckOfTheCopy by observability;
+    satisfy aDifferenceFromTheRecordedSeriesFailsTheCopyCheck by observability;
 
-    verification def test_a_difference_between_the_copy_and_the_recorded_series_fails_the_check_of_the_copy {
+    verification def test_a_difference_from_the_recorded_series_fails_the_copy_check {
         subject tools : ProductObservability;
-        objective { verify aDifferenceBetweenTheCopyAndTheRecordedSeriesFailsTheCheckOfTheCopy; }
+        objective { verify aDifferenceFromTheRecordedSeriesFailsTheCopyCheck; }
     }
 }

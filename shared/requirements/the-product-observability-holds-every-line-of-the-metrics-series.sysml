@@ -1,8 +1,8 @@
-package TheNativeObservabilityOfTheProductHoldsEveryLineOfTheMetricsSeries {
+package TheProductObservabilityHoldsEveryLineOfTheMetricsSeries {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement theNativeObservabilityOfTheProductHoldsEveryLineOfTheMetricsSeries {
+    requirement theProductObservabilityHoldsEveryLineOfTheMetricsSeries {
         doc /* The native observability of the product shall hold every line of the metrics series. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-observability-and-metering-are-capabilities-of-anima"; }
@@ -11,10 +11,10 @@ package TheNativeObservabilityOfTheProductHoldsEveryLineOfTheMetricsSeries {
         subject tools : ProductObservability;
     }
 
-    satisfy theNativeObservabilityOfTheProductHoldsEveryLineOfTheMetricsSeries by observability;
+    satisfy theProductObservabilityHoldsEveryLineOfTheMetricsSeries by observability;
 
-    verification def test_the_native_observability_of_the_product_holds_every_line_of_the_metrics_series {
+    verification def test_the_product_observability_holds_every_line_of_the_metrics_series {
         subject tools : ProductObservability;
-        objective { verify theNativeObservabilityOfTheProductHoldsEveryLineOfTheMetricsSeries; }
+        objective { verify theProductObservabilityHoldsEveryLineOfTheMetricsSeries; }
     }
 }

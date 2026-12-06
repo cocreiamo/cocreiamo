@@ -1,8 +1,8 @@
-package TheAssistantIdentityCarriesOnlyThePermissionsToProposeRecordsAndSignalEvents {
+package TheAssistantIdentityCarriesOnlyPermissionsToProposeAndSignal {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement theAssistantIdentityCarriesOnlyThePermissionsToProposeRecordsAndSignalEvents {
+    requirement theAssistantIdentityCarriesOnlyPermissionsToProposeAndSignal {
         doc /* The identity of the assistant toward the code of the organization shall carry only the permissions to propose a change to a work record and to signal an event. */
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-simplification-of-the-agent-system"; }
@@ -11,10 +11,10 @@ package TheAssistantIdentityCarriesOnlyThePermissionsToProposeRecordsAndSignalEv
         subject tools : PersonalAssistant;
     }
 
-    satisfy theAssistantIdentityCarriesOnlyThePermissionsToProposeRecordsAndSignalEvents by assistant;
+    satisfy theAssistantIdentityCarriesOnlyPermissionsToProposeAndSignal by assistant;
 
-    verification def test_the_assistant_identity_carries_only_the_permissions_to_propose_records_and_signal_events {
+    verification def test_the_assistant_identity_carries_only_permissions_to_propose_and_signal {
         subject tools : PersonalAssistant;
-        objective { verify theAssistantIdentityCarriesOnlyThePermissionsToProposeRecordsAndSignalEvents; }
+        objective { verify theAssistantIdentityCarriesOnlyPermissionsToProposeAndSignal; }
     }
 }
