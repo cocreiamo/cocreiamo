@@ -13,6 +13,7 @@ package FlakyTestsAreRegisteredWithOwnerEvidenceAndExpiry {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-test-health-register-triage-and-sheriff"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A flaky test needs an owner and an end, or it is ignored for ever."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
         // The most days an entry may be kept from the day it is registered: a quarantine
         // that cannot lapse is a test that is never fixed. 30 is the value chosen for now,

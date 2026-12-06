@@ -8,6 +8,7 @@ package FitnessMarkersComplete {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-fitness-functions-are-architectural"; }
         @Characteristics { type = RequirementType::quality; rationale = "The validator reports no marker without a trigger, so a check must."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

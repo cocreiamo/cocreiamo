@@ -12,6 +12,7 @@ package EveryRunOfAnAgentPullRequestOnAgentConfigurationWaitsForAPerson {
         @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An agent must not run a changed workflow with the rights of the repository before a person has read it."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
+        // Complements governancePathsChangeOnlyWithTheFoundersApproval, which holds the merge; this holds the run before the merge.
     }
 
     satisfy everyRunOfAnAgentPullRequestOnAgentConfigurationWaitsForAPerson by toolchain;

@@ -10,6 +10,8 @@ package AgentsAndRolesAreMachineReadable {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-composition-of-agents"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Generators and checks read charters and roles, so their fields must be exact."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
+        frame FounderCanLeaveEveryProvider::founderCanLeaveEveryProvider;
         subject tools : Toolchain;
     }
 

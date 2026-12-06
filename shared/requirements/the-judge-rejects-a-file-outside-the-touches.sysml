@@ -12,6 +12,7 @@ package TheJudgeRejectsAFileOutsideTheTouches {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-shape-of-the-work-is-reasoned-backward-from-600-pull-requests-a-day"; }
         @Characteristics { type = RequirementType::functional; rationale = "The publishing job is a first net, and the judge is the independent second reading of the scope."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
+        // Complements onlyTheReviewerWritesTheVerdictAndTheFindingsReview and theJudgeOfALotNeverFixesWhatItFinds; this one names the scope finding.
     }
 
     satisfy theJudgeRejectsAFileOutsideTheTouches by toolchain;

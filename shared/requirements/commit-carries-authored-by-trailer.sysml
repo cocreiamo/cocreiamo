@@ -10,6 +10,7 @@ package CommitCarriesAuthoredByTrailer {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-an-instance-keeps-no-memory-and-records-are-in-git"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Every commit must name its agent and model so the work can be traced."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

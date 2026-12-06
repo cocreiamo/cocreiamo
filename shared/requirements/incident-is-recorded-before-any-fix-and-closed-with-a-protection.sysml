@@ -13,6 +13,7 @@ package IncidentIsRecordedBeforeAnyFixAndClosedWithAProtection {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-new-preventive-and-technology-skills-are-approved"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An incident closed without a protection will recur."; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC 20000-1:2018"; clause = "8.6"; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

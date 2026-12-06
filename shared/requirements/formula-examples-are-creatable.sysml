@@ -9,6 +9,7 @@ package FormulaExamplesAreCreatable {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-naming-is-standardised-by-class-formulas"; }
         @Characteristics { type = RequirementType::quality; rationale = "A formula whose example cannot be created is wrong."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

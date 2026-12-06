@@ -7,6 +7,7 @@ package EveryAddressInTheTextIsARoleOrAnExample {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-no-person-name-in-repositories"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "The part of publicTextNamesNoPerson a check can prove; a person's name in prose stays for the review, and an address built in pieces is the reviewer's to refuse."; }
+        frame SubtenantsPersonalDataIsProtectedAndNeverPublic::subtenantsPersonalDataIsProtectedAndNeverPublic;
         subject tools : Toolchain;
     }
 

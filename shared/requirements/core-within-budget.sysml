@@ -17,6 +17,7 @@ package CoreWithinBudget {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-core-of-the-standards"; }
         @Characteristics { type = RequirementType::quality; rationale = "What every session loads costs every session, so growth must raise an alert."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
         attribute maxCoreBytes : ScalarValues::Integer = 1536;
         attribute maxAgentsBytes : ScalarValues::Integer = 6000;

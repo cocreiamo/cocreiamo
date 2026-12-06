@@ -11,6 +11,7 @@ package PlatformThingsAreRequestedFromThePlatform {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-teams-are-product-platform-founder"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "One owner per platform thing keeps its control out of requesters."; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-security-control-lives-with-the-owner-of-the-resource"; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

@@ -8,6 +8,7 @@ package OpenLotsDoNotChangeTheSameFile {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-lots-are-large-and-independent-by-files"; }
         @Characteristics { type = RequirementType::functional; rationale = "Two lots that change one file will conflict at merge."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

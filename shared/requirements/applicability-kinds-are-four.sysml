@@ -7,6 +7,7 @@ package ApplicabilityKindsAreFour {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "4.5"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "A matrix is generated from the values, so tailored and undecided clauses must not be read from prose."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

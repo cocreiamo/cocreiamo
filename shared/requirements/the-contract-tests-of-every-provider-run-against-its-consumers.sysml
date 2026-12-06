@@ -9,6 +9,7 @@ package TheContractTestsOfEveryProviderRunAgainstItsConsumers {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-every-boundary-between-components-is-declared-and-has-a-contract-test"; }
         @Characteristics { type = RequirementType::quality; rationale = "A consumer changes in its own folder; only a run across folders sees that the provider no longer satisfies it."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

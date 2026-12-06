@@ -8,6 +8,7 @@ package LearningsNotStale {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-lead-time-first"; }
         @Characteristics { type = RequirementType::quality; rationale = "A captured learning that is never reviewed is lost."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
         attribute maxPromotionsCaptured : ScalarValues::Integer = 2;
     }

@@ -9,6 +9,7 @@ package PushCancelsSupersededRunAndNeverAPromotion {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Characteristics { type = RequirementType::quality; rationale = "A superseded run wastes runners, but a cancelled promotion is unsafe."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
     }
 

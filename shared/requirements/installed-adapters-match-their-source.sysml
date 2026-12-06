@@ -14,6 +14,7 @@ package InstalledAdaptersMatchTheirSource {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-30-every-tool-is-an-adapter-of-a-neutral-source"; }
         @Characteristics { type = RequirementType::functional; rationale = "An installed adapter that differs from its source hides a different rule."; }
+        frame FounderCanLeaveEveryProvider::founderCanLeaveEveryProvider;
         subject tools : Toolchain;
     }
 

@@ -13,6 +13,7 @@ package AnAgentChangeReachesTheDefaultBranchOnlyThroughItsOwnPullRequest {
         @Source { kind = SourceKind::decision; decision = "2026-12-06-what-the-field-learned-running-coding-agents-in-ci"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Integration by an agent would give one agent the means to merge what no judge read."; status = RequirementStatus::proposed; }
         subject tools : Toolchain;
+        // Complements anAutonomousAgentActsOnlyUnderItsOwnIdentity, which says whose identity an agent uses; this says what that identity may write.
     }
 
     satisfy anAgentChangeReachesTheDefaultBranchOnlyThroughItsOwnPullRequest by toolchain;

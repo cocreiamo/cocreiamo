@@ -7,6 +7,7 @@ package RequirementViewIsGeneratedFromTheModel {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "7"; }
         @Characteristics { type = RequirementType::functional; rationale = "The specification of requirements is a view of the model and never a document written by hand."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

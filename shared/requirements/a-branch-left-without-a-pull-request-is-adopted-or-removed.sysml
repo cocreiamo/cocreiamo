@@ -1,8 +1,8 @@
-package ABranchWithoutAPullRequestIsAdoptedOrRemovedByTheNextRunOfItsRecord {
+package ABranchLeftWithoutAPullRequestIsAdoptedOrRemoved {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement aBranchWithoutAPullRequestIsAdoptedOrRemovedByTheNextRunOfItsRecord {
+    requirement aBranchLeftWithoutAPullRequestIsAdoptedOrRemoved {
         doc /* The next run of a record shall adopt or remove the branch that
              * an earlier run of that record left without a pull request. */
         frame CollidingWork::collidingWork;
@@ -12,10 +12,10 @@ package ABranchWithoutAPullRequestIsAdoptedOrRemovedByTheNextRunOfItsRecord {
         subject tools : Toolchain;
     }
 
-    satisfy aBranchWithoutAPullRequestIsAdoptedOrRemovedByTheNextRunOfItsRecord by toolchain;
+    satisfy aBranchLeftWithoutAPullRequestIsAdoptedOrRemoved by toolchain;
 
-    verification def test_a_branch_without_a_pull_request_is_adopted_or_removed_by_the_next_run_of_its_record {
+    verification def test_a_branch_left_without_a_pull_request_is_adopted_or_removed {
         subject tools : Toolchain;
-        objective { verify aBranchWithoutAPullRequestIsAdoptedOrRemovedByTheNextRunOfItsRecord; }
+        objective { verify aBranchLeftWithoutAPullRequestIsAdoptedOrRemoved; }
     }
 }
