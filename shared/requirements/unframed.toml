@@ -27,7 +27,6 @@ unframed = [
   "everyScriptStartsTheInterpreterIsolated",
   "everySecurityPolicyNamesPrivateReporting",
   "exposedSecretIsRevokedBeforeItIsExplained",
-  "hostedRunsRestrictOutboundTraffic",
   "infrastructureCodeIsScannedForMisconfiguration",
   "languageRuntimesHaveOneVersionEverywhere",
   "parsersAreFuzzedOnChangeAndWeekly",
