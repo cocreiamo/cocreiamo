@@ -8,6 +8,7 @@ package EveryCheckIsRequirement {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-running-tests-standard"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A check outside the model has no source and no verification."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

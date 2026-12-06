@@ -10,6 +10,7 @@ package WorkClaimIsAtomicAndNeverForces {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-an-instance-keeps-no-memory-and-records-are-in-git"; }
         @Characteristics { type = RequirementType::functional; rationale = "Two agents must not work the same record."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

@@ -10,6 +10,7 @@ package DeniedActionIsReportedNeverWorkedAround {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-hooks-guard-the-agents-commands"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A refusal is a decision of a control; going around it defeats the control."; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-autonomy-levels-by-risk-class-replace-standing-autonomies"; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

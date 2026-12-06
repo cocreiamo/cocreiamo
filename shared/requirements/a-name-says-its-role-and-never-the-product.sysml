@@ -10,6 +10,8 @@ package ANameSaysItsRoleAndNeverTheProduct {
         @Source { kind = SourceKind::decision; decision = "2026-11-29-core-line-on-names"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A name that names a product has to change when the product does."; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-agent-system-is-vendor-neutral"; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
+        frame FounderCanLeaveEveryProvider::founderCanLeaveEveryProvider;
         subject tools : Toolchain;
     }
 

@@ -7,7 +7,8 @@ package TomlFilesFormatted {
              * the canonical format of the TOML formatter. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
-        @Characteristics { type = RequirementType::quality; rationale = "One canonical format keeps diffs about content."; }
+        @Characteristics { type = RequirementType::quality; rationale = "One canonical format keeps diffs about content."; priority = Priority::desirable; stability = Stability::stable; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

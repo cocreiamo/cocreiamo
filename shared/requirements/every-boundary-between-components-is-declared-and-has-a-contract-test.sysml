@@ -11,6 +11,7 @@ package EveryBoundaryBetweenComponentsIsDeclaredAndHasAContractTest {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-every-boundary-between-components-is-declared-and-has-a-contract-test"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An interface nobody declared is changed by one side without the other knowing."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

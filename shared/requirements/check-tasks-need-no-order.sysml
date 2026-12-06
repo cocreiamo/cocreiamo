@@ -11,6 +11,7 @@ package CheckTasksNeedNoOrder {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-ci-and-checks-run-in-parallel-and-generated-files-are-not-committed"; }
         @Characteristics { type = RequirementType::quality; rationale = "Checks that share no file wait for nothing, so the wait of a person or an agent is the longest check and not the sum."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

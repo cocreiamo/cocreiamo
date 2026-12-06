@@ -9,6 +9,7 @@ package EveryConfigurationFileThatIsNotCodeMatchesItsSchema {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-every-boundary-between-components-is-declared-and-has-a-contract-test"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A misspelled key in a file a unit or a Worker reads is found by the schema on the commit, not by a failed apply."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

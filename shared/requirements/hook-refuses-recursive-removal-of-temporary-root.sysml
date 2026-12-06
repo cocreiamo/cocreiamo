@@ -14,6 +14,7 @@ package HookRefusesRecursiveRemovalOfTemporaryRoot {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-hooks-guard-the-agents-commands"; }
         @Characteristics { type = RequirementType::functional; rationale = "Removing a whole temporary root destroys other sessions' work."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

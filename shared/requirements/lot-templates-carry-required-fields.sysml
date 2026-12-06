@@ -13,6 +13,7 @@ package LotTemplatesCarryRequiredFields {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-the-flow-of-a-lot-is-written-once"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "The flow of a lot relies on the headings of its templates."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

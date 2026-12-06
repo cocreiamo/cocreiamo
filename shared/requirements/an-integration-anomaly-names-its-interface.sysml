@@ -9,6 +9,7 @@ package AnIntegrationAnomalyNamesItsInterface {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps"; }
         @Characteristics { type = RequirementType::functional; rationale = "An anomaly across two folders is found again only if the interface that failed is named."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

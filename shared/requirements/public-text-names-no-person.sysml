@@ -12,6 +12,8 @@ package PublicTextNamesNoPerson {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-no-person-name-in-repositories"; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-branch-governance-and-the-doubtful-cases-of-the-night"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A person's name in a public repository cannot be taken back."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
+        frame SubtenantsPersonalDataIsProtectedAndNeverPublic::subtenantsPersonalDataIsProtectedAndNeverPublic;
         subject tools : Toolchain;
     }
 

@@ -7,6 +7,7 @@ package StatementCoverageHasAFloor {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-patch-times-coverage-floors-and-central-audit-logs"; }
         @Characteristics { type = RequirementType::quality; rationale = "A fix or a feature that no test runs is not protected against its own regression."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
         // Statements of the source of each Worker (src/), by istanbul under the Workers test pool; each floor is
         // the measure of 2026-12-04 rounded down (sites 98.41, status 94.05, build-cache 100), on a developer

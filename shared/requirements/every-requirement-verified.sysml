@@ -9,6 +9,7 @@ package EveryRequirementVerified {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-running-tests-standard"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A requirement without a verification is not known to hold."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

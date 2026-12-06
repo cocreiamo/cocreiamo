@@ -8,7 +8,8 @@ package CoreLinesNameEnforcer {
              * enforces it, from the known ones. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-core-of-the-standards"; }
-        @Characteristics { type = RequirementType::quality; rationale = "A line of the core that no check enforces is only a wish."; }
+        @Characteristics { type = RequirementType::quality; rationale = "A line of the core that no check enforces is only a wish."; priority = Priority::desirable; stability = Stability::stable; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
         attribute maxCoreLineBytes : ScalarValues::Integer = 160;
     }

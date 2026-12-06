@@ -7,6 +7,7 @@ package NoTrackedTextReadsAsItalianOutsideQuotations {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-everything-written-is-english"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "The part of repositoryTextIsEnglish a check can prove: a word list catches a page written in Italian, not a single sentence, which stays for the review."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

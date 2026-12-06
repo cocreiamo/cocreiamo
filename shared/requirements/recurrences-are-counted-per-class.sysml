@@ -9,6 +9,7 @@ package RecurrencesAreCountedPerClass {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-waves-and-batches"; }
         @Characteristics { type = RequirementType::functional; rationale = "A rule whose class keeps recurring is not working."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

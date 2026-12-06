@@ -18,6 +18,7 @@ package ChangeLeadTimeIsFromFirstCommitToDone {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-an-instance-keeps-no-memory-and-records-are-in-git"; }
         @Characteristics { type = RequirementType::functional; rationale = "Delivery speed is a measure of the way of working the founder tracks."; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 15939:2017"; clause = "A.2"; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
         // Unverified: the decision criteria name no number; the founder sets one after the
         // first periods of data.

@@ -9,6 +9,7 @@ package ClosedRecurringRecordGetsItsNextOccurrence {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-dates-written-in-files-become-backlog-work"; }
         @Characteristics { type = RequirementType::functional; rationale = "A recurring duty must not end because a person closed one occurrence."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

@@ -9,7 +9,8 @@ package AgentJobsNeverCheckOutPullRequestCode {
              * event. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-nothing-is-trusted-on-a-tag-a-branch-can-write"; }
-        @Characteristics { type = RequirementType::quality; rationale = "Code from a pull request must not run where a secret is held."; }
+        @Characteristics { type = RequirementType::quality; rationale = "Code from a pull request must not run where a secret is held."; priority = Priority::essential; stability = Stability::stable; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

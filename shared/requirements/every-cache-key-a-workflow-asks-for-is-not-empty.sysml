@@ -8,6 +8,8 @@ package EveryCacheKeyAWorkflowAsksForIsNotEmpty {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-tests-for-every-gap-and-tools-over-home-grown-shell"; }
         @Characteristics { type = RequirementType::quality; rationale = "An empty key makes every run share one cache entry."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
+        assume constraint anEmptyCacheKeySharesOneEntry { doc /* The hosting platform stores every run that asks for an empty cache key under one entry. */ }
         subject tools : Toolchain;
     }
 
