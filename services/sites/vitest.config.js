@@ -8,7 +8,8 @@ export default defineConfig({
         cloudflareTest({
             wrangler: { configPath: "./wrangler.jsonc" },
             // A test moves the pointer and asks again at once.
-            miniflare: { bindings: { POINTER_TTL_MS: 0, ...bindingsOf(import.meta.dirname) } },
+            // The preview bucket of a site is bound in wrangler.jsonc once infrastructure/ has created it; the tests bind one of their own.
+            miniflare: { r2Buckets: ["SITE_COCREIAMO_WWW_PREVIEW"], bindings: { POINTER_TTL_MS: 0, ...bindingsOf(import.meta.dirname) } },
         }),
     ],
     test: {

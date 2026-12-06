@@ -86,6 +86,21 @@ uploaded, which suits pages and images and not videos.
 
 It rewrites the pointer, uploads nothing, and prints the versions kept.
 
+## Previews of pull requests
+
+A site that calls `site.yml` with `preview: true` and `preview-host: <host>`
+gets, for each pull request of its own repository, the built site at
+`https://pr-<number>.<host>/`. It is written to the preview bucket of the
+site under `pr-<number>/` (`site publish ... --prefix pr-<number>/`) with a
+token that reaches that bucket alone, kept as the variable `PREVIEW_BUCKET`
+and the secrets `PREVIEW_R2_ACCOUNT_ID`, `PREVIEW_R2_ACCESS_KEY_ID` and
+`PREVIEW_R2_SECRET_ACCESS_KEY` of the repository. A fork gets none, and the
+job is skipped while the variable is not set. The Worker serves it when the
+list of sites holds `<host>` with `{"binding": "<preview bucket binding>",
+"preview": true}`; every preview answer carries `X-Robots-Tag: noindex,
+nofollow` and a preview is refused after 14 days. The reasons are in
+`docs/adr/0002-a-preview-of-a-pull-request-in-a-bucket-of-its-own.md`.
+
 ## Adding a site
 
 In `wrangler.jsonc`, the bucket in `r2_buckets`. Then the Worker is deployed.

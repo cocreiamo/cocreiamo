@@ -44,6 +44,14 @@ on:
         description: The commit of cocreiamo/cocreiamo the actions of services/sites are taken from; empty for the commit of the run, which a caller of another repository replaces with the commit it pins this workflow to
         type: string
         default: ""
+      preview:
+        description: Publish a preview of each pull request of this repository at pr-<number>.<preview-host>; it needs the variable PREVIEW_BUCKET and the secrets PREVIEW_R2_* of the repository, and does nothing while the variable is not set
+        type: boolean
+        default: false
+      preview-host:
+        description: With preview, the name the previews are served under (the entry of the list of sites that names the preview bucket)
+        type: string
+        default: ""
       timeout-minutes:
         description: The budget of one job, in minutes; the job fails beyond it
         type: number
@@ -106,7 +114,7 @@ jobs:
           SITE_FOLDER: ${{ inputs.folder }}
         run: npx --yes @lhci/cli@0.16.1 autorun --collect.staticDistDir="$SITE_FOLDER"
       # What is published is what was tested: the job that publishes builds nothing.
-      - if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      - if: ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) || (inputs.preview && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -155,6 +163,62 @@ jobs:
           account-id: ${{ secrets.R2_ACCOUNT_ID }}
           access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
           secret-access-key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+
+  # A preview of a pull request of this repository (ADR 0002 of services/sites):
+  # what the site job tested goes to the preview bucket of the site, under
+  # pr-<number>/. It names no Environment and holds no credential of the live
+  # site: the token of the preview bucket cannot write the live one. A pull
+  # request from a fork gets no secret and no preview; and until the platform
+  # has set PREVIEW_BUCKET the job is skipped.
+  preview:
+    needs: site
+    if: inputs.preview && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.PREVIEW_BUCKET != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    permissions:
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: site-preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cocreiamo/cocreiamo
+          ref: ${{ inputs.tools-ref || github.sha }}
+          path: .cache/tools
+          sparse-checkout: services/sites
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ inputs.working-directory }}
+      - uses: ./.cache/tools/services/sites # zizmor: ignore[self-repository]
+        with:
+          folder: ${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}
+          headers: ${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}
+          prefix: ${{ format('pr-{0}/', github.event.pull_request.number) }}
+          bucket: ${{ vars.PREVIEW_BUCKET }}
+          account-id: ${{ secrets.PREVIEW_R2_ACCOUNT_ID }}
+          access-key-id: ${{ secrets.PREVIEW_R2_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.PREVIEW_R2_SECRET_ACCESS_KEY }}
+      # The caller must grant pull-requests: write; without it the address is
+      # still in the summary of the run.
+      - name: Say where the preview is
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ format('https://pr-{0}.{1}/', github.event.pull_request.number, inputs.preview-host) }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "Preview: $PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PULL_REQUEST" --repo "$REPOSITORY" --edit-last --create-if-none \
+            --body "Preview of this pull request: $PREVIEW_URL (not indexed; removed after 14 days)"
 
   # The status page of the site (services/status): after each publication,
   # the site's status.toml, or nothing for the defaults, is sent to the one

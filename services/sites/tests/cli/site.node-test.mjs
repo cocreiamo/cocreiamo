@@ -103,6 +103,28 @@ describe("publish", () => {
         assert.equal(existsSync(store.file), false, "nothing was written");
     });
 
+    test("a prefix keeps everything of a preview under it and leaves the rest of the bucket alone", () => {
+        const store = bucket("prefix");
+        writeFileSync(store.file, JSON.stringify({ "current.json": '{"version":"live"}' }));
+        const done = site(store, ["publish", built(store.dir, PAGES), "--prefix", "pr-12/"]);
+        assert.equal(done.status, 0, done.stderr);
+        const kept = objects(store);
+        assert.equal(kept["current.json"], '{"version":"live"}');
+        assert.equal(JSON.parse(kept["pr-12/current.json"]).version, "2026-12-01T10-00-00Z");
+        assert.ok("pr-12/versions/2026-12-01T10-00-00Z/index.html" in kept);
+    });
+
+    test("a prefix that is not a pull request is refused and nothing is written", () => {
+        const store = bucket("bad-prefix");
+        const folder = built(store.dir, PAGES);
+        for (const prefix of ["", "versions/", "pr-0/", "pr-1", "../x/"]) {
+            const done = site(store, ["publish", folder, "--prefix", prefix]);
+            assert.equal(done.status, 1, prefix);
+            assert.match(done.stderr, /--prefix must be pr-<number>\//, prefix);
+        }
+        assert.equal(existsSync(store.file), false);
+    });
+
     test("without a folder it fails and says what it needs", () => {
         const done = site(bucket("no-folder"), ["publish"]);
         assert.equal(done.status, 1);
