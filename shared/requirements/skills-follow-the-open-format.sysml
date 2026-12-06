@@ -11,6 +11,8 @@ package SkillsFollowTheOpenFormat {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-agent-system-is-vendor-neutral"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Any tool that reads the open format must be able to read our skills."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
+        frame FounderCanLeaveEveryProvider::founderCanLeaveEveryProvider;
         subject tools : Toolchain;
     }
 

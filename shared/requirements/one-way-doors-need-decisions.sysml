@@ -9,7 +9,8 @@ package OneWayDoorsNeedDecisions {
              * that awaits confirmation never covers a door. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A command that opens a door must be authorised by the founder."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A command that opens a door must be authorised by the founder."; priority = Priority::essential; stability = Stability::stable; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

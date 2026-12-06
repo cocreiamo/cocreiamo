@@ -8,6 +8,7 @@ package EveryJobHasTimeout {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::quality; rationale = "A job without a timeout can hold a runner for hours."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
     }
 

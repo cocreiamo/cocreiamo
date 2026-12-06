@@ -8,6 +8,7 @@ package EveryComponentHasTheDeployWorkflowTheDeployTaskStarts {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A deploy task that names a missing workflow fails at the moment of a deployment."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

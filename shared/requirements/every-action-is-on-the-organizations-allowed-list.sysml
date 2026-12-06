@@ -7,6 +7,8 @@ package EveryActionIsOnTheOrganizationsAllowedList {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-adopt-the-security-workflows-of-the-gap-report"; }
         @Characteristics { type = RequirementType::quality; rationale = "An action missing from the list makes its workflow fail at startup, after the merge."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
+        assume constraint anActionMissingFromTheListFailsItsWorkflowAtStartup { doc /* The hosting platform fails a workflow at startup when it uses an action that the organization does not allow. */ }
         subject tools : Toolchain;
     }
 

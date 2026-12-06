@@ -9,6 +9,7 @@ package DueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-dates-written-in-files-become-backlog-work"; }
         @Characteristics { type = RequirementType::functional; rationale = "People need one place to look, and no noise when nothing is due."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

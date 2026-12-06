@@ -12,6 +12,7 @@ package TestsDeclareTheirIndependence {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-parallelism-audit-fixes-are-approved"; }
         @Characteristics { type = RequirementType::quality; rationale = "Tests can run side by side only if none depends on another or on a name they share."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

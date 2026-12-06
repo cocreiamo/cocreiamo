@@ -9,6 +9,7 @@ package EveryNameBelongsToItsClass {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-naming-is-standardised-by-class-formulas"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "One formula per class makes every name predictable and checkable."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

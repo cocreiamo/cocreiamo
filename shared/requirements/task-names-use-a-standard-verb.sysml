@@ -11,6 +11,7 @@ package TaskNamesUseAStandardVerb {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-tasks-are-named-with-standard-verbs"; }
         @Characteristics { type = RequirementType::quality; rationale = "The same need has the same name in every folder, so a person and the CI find the check without reading the folder."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

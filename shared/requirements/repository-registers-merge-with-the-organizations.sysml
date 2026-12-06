@@ -10,6 +10,7 @@ package RepositoryRegistersMergeWithTheOrganizations {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-naming-is-standardised-by-class-formulas"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A repository must not loosen the organization's classes of names."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

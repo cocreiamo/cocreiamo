@@ -8,8 +8,9 @@ package GovernancePathsChangeOnlyWithTheFoundersApproval {
              * approve every change to them before it is merged. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-autonomy-levels-by-risk-class-replace-standing-autonomies"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "The core, hooks and generator set what every agent may do."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The core, hooks and generator set what every agent may do."; priority = Priority::essential; stability = Stability::stable; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-ownership-of-the-shared-repository"; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

@@ -9,6 +9,7 @@ package EveryTestFileIsRunByATarget {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-whole-monorepo-builds-with-bazel-hermetically"; }
         @Characteristics { type = RequirementType::quality; rationale = "A test file that no build file names is never run by the build, and nothing says so."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

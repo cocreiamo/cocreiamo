@@ -7,7 +7,8 @@ package SpellingChecked {
              * misspelling. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-baseline-checks-of-every-repository"; }
-        @Characteristics { type = RequirementType::quality; rationale = "Spelling errors hide terms from search and make text ambiguous."; }
+        @Characteristics { type = RequirementType::quality; rationale = "Spelling errors hide terms from search and make text ambiguous."; priority = Priority::desirable; stability = Stability::stable; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

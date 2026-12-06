@@ -14,6 +14,7 @@ package GeneratorMapsSourcesToTheAgentTool {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-agent-system-is-vendor-neutral"; }
         @Characteristics { type = RequirementType::functional; rationale = "The tool reads generated files, while the neutral sources stay the truth."; }
+        frame FounderCanLeaveEveryProvider::founderCanLeaveEveryProvider;
         subject tools : Toolchain;
     }
 

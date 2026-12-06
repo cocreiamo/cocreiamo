@@ -7,6 +7,7 @@ package AChangeThatCannotBeComparedTouchesEveryComponent {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-whole-monorepo-builds-with-bazel-hermetically"; }
         @Characteristics { type = RequirementType::functional; rationale = "A change that cannot be compared cannot be proven to leave any component untouched."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

@@ -14,6 +14,7 @@ package MetricsAreGeneratedFromRecordsAndHistory {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-an-instance-keeps-no-memory-and-records-are-in-git"; }
         @Characteristics { type = RequirementType::functional; rationale = "Measures read from records and history need no manual upkeep."; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 15939:2017"; clause = "A.2"; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
         // Unverified: the decision criteria name no number; the founder sets one after the
         // first periods of data.

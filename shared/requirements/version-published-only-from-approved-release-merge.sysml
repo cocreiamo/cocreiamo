@@ -8,7 +8,8 @@ package VersionPublishedOnlyFromApprovedReleaseMerge {
              * owner of the release resources, not to the product. */
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-version-is-published-only-from-an-approved-release-pull-request"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Publishing is a one-way door that needs an approved release."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Publishing is a one-way door that needs an approved release."; priority = Priority::essential; stability = Stability::stable; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject gate : ReleaseGate;
     }
 

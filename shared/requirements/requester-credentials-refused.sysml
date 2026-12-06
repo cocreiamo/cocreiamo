@@ -10,6 +10,7 @@ package RequesterCredentialsRefused {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-security-control-lives-with-the-owner-of-the-resource"; }
         @Characteristics { type = RequirementType::quality; rationale = "A protection that is never tried may not hold."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject owners : ResourceOwner;
     }
 

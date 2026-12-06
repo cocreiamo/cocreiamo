@@ -9,6 +9,7 @@ package CommentsHoldNoDeadCodeOrUnownedTodo {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-comments-say-only-what-the-code-cannot"; }
         @Characteristics { type = RequirementType::quality; rationale = "A comment says what the code cannot; dead code and orphan to-dos mislead readers."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

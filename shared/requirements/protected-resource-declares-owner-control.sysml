@@ -12,6 +12,7 @@ package ProtectedResourceDeclaresOwnerControl {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-security-control-lives-with-the-owner-of-the-resource"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A control in the requester's repository can be changed by the requester."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject owners : ResourceOwner;
     }
 

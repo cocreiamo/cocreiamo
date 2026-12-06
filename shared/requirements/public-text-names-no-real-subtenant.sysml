@@ -8,8 +8,9 @@ package PublicTextNamesNoRealSubtenant {
              * encrypted. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-tenancy-form-organization-tenants-and-tenant-zero"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "A real subtenant name in public would expose a customer of a brand."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "A real subtenant name in public would expose a customer of a brand."; priority = Priority::essential; stability = Stability::stable; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-public-is-what-works-better-when-known"; }
+        frame SubtenantsPersonalDataIsProtectedAndNeverPublic::subtenantsPersonalDataIsProtectedAndNeverPublic;
         subject tools : Toolchain;
     }
 

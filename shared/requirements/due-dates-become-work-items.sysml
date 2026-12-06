@@ -11,6 +11,7 @@ package DueDatesBecomeWorkItems {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-dates-written-in-files-become-backlog-work"; }
         @Characteristics { type = RequirementType::functional; rationale = "A date in a file that nobody reads again is a missed deadline."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

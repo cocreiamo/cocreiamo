@@ -10,7 +10,8 @@ package LegalTextIsMergedOnlyAfterTheFounderReadsIt {
              * words. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-legal-text-is-read-by-the-founder-before-merge"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Legal text has effects that a revert does not undo."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Legal text has effects that a revert does not undo."; priority = Priority::essential; stability = Stability::stable; }
+        frame FounderHasALowCognitiveLoad::founderHasALowCognitiveLoad;
         subject tools : Toolchain;
     }
 
