@@ -29,6 +29,6 @@ The same quarterly meeting of the founder with the copilot reviews whether the p
 
 1. The measures of the way of working, as `mise run metrics:report` of `shared/` prints them: change lead time, deployment frequency, change failure rate, recovery time, rework rate, rejected verdicts and cost per work item. A measure that worsens over two periods opens a work item to find its cause.
 2. The failures of the checks of the period: the failed runs that the test sheriff triaged and the flaky tests that expired.
-3. The incidents of the period: each has a postmortem or a learning, or a line that says it needed none. A postmortem is closed only when a protection exists.
+3. The incidents of the period: each has a postmortem or a learning, or a line that says it needed none (`mise run records:check` fails an incident without one). A postmortem is closed only when a protection exists.
 
 The review is dated in the Review section of each risk it touches; a process that does not fit becomes a decision or a work item, never a silent change.
