@@ -10,6 +10,7 @@ package Iso12207Clause645 {
     requirement designDefinition {
         doc /* The organization shall define the design of each system element in enough detail to build it, and allocate the requirements to the design. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.5"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.5 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Design lives in the ADRs and the skills of each repository."; }
         subject organization : Organization;
     }

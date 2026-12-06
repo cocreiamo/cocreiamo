@@ -10,6 +10,7 @@ package DsommCriticalComponentsHaveARecoveryPlan {
     requirement criticalComponentsHaveARecoveryPlan {
         doc /* The organization shall have for each critical component a recovery plan that states roles, recovery time and point and the failover steps. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "c72da779-86cc-45b1-a339-190ce5093171"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "State restore, rollback and the procedures exist; the plan with time and point objectives does not."; }
         subject organization : Organization;
     }

@@ -10,6 +10,7 @@ package Iso12207Clause648 {
     requirement integrationProcess {
         doc /* The organization shall integrate the elements in a planned order, check the interfaces, and record the anomalies it finds. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.8"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.8 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Applies: integration is the merge queue on main, where every change meets the others and the required checks run before it enters."; }
         subject organization : Organization;
     }

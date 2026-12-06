@@ -10,6 +10,7 @@ package DsommASimpleDynamicScanGivesABaseline {
     requirement aSimpleDynamicScanGivesABaseline {
         doc /* The organization shall run a simple dynamic scan of each web application to get a baseline, in the build when it takes under ten minutes. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "07796811-37f9-467c-9ff2-48f346e77ff3"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The sites and the status page are web applications."; }
         subject organization : Organization;
     }

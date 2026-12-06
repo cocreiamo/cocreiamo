@@ -9,6 +9,7 @@ package ComponentInterfacesHaveContractTests {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "A component never breaks another that relies on an interface not yet released."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

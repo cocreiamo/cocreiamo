@@ -10,6 +10,7 @@ package AuthorisationsHaveScopeClassEnd {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-bulk-approval-of-the-audit-proposals"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A standing authorisation without scope and end grants more than was decided."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

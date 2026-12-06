@@ -12,6 +12,7 @@ package DecisionsWellFormed {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-rules-are-written-by-the-agents-and-reviewed-by-the-founder"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Tools and readers rely on the fields of a decision to find its words or source."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

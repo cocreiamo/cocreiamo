@@ -10,6 +10,7 @@ package Iso12207Clause6413 {
     requirement maintenanceProcess {
         doc /* The organization shall keep the system able to do its job: correct its defects, handle its vulnerabilities, change it, and keep the data of failures. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.13"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.13 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Dependencies, defects and vulnerabilities are handled."; }
         subject organization : Organization;
     }

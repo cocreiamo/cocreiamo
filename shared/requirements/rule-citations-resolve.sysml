@@ -15,6 +15,7 @@ package RuleCitationsResolve {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-rules-are-cited-by-name-after-the-next-release"; }
         @Characteristics { type = RequirementType::quality; rationale = "A citation of a rule that does not exist misleads the reader."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

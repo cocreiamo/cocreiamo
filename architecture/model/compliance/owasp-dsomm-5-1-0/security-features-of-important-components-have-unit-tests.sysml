@@ -10,6 +10,7 @@ package DsommSecurityFeaturesOfImportantComponentsHaveUnitTests {
     requirement securityFeaturesOfImportantComponentsHaveUnitTests {
         doc /* The organization shall have unit tests for the security features of its important components, authentication and authorisation first. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "eb2c7f9d-d0bd-4253-a2ba-cff2ace4a075"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The token checks and the lists of writers of the services are tested case by case."; }
         subject organization : Organization;
     }

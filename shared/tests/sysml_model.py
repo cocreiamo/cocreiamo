@@ -18,6 +18,7 @@ from sysml_reader import (
     requirement_docs,
     sources,
     thresholds,
+    verification_methods,
     verifications,
 )
 from sysml_reader import export_model as _export_model
@@ -44,6 +45,7 @@ __all__ = [
     "requirement_docs",
     "sources",
     "thresholds",
+    "verification_methods",
     "verifications",
 ]
 

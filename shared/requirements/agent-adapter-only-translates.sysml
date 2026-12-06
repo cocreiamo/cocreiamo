@@ -12,6 +12,7 @@ package AgentAdapterOnlyTranslates {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-30-every-tool-is-an-adapter-of-a-neutral-source"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "The tool adapter must add no rule, so the neutral hooks stay the one source."; }
+        frame FounderCanLeaveEveryProvider::founderCanLeaveEveryProvider;
         subject tools : Toolchain;
     }
 

@@ -10,6 +10,7 @@ package CloseCommentPostsOnlyNumbers {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-the-flow-of-a-lot-is-written-once"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "The close comment is built from keys and counts, so text cannot be injected."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

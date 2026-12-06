@@ -9,6 +9,7 @@ package LotsReadyNotMergedWithinLimit {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-the-pull-rule-limit-is-six"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Too many lots ready and not merged hide the merge queue's limit."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
         // Pull requests ready or reviewed and not yet merged, above
         // which no lot is launched: integration is the limit. The

@@ -8,6 +8,7 @@ package EveryTestVerifiesRequirement {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-running-tests-standard"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A test tied to no requirement is cost without a reason."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

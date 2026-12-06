@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+#MISE description="Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest"
+#MISE tools={"github:cli/cli"={version="v2.106.1"}, "pipx:github-backup"={version="0.69.1"}}
+#USAGE flag "--dry-run" help="Write the archives and the manifest but do not upload them"
+set -euo pipefail
+
+# Needs GH_TOKEN (an installation token); to upload, also R2_ACCOUNT_ID,
+# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET. No value is printed.
+: "${GH_TOKEN:?GH_TOKEN is not set}"
+dry_run="${usage_dry_run:-false}"
+if [[ "$dry_run" != "true" ]]; then
+  : "${R2_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?}" "${R2_SECRET_ACCESS_KEY:?}" "${R2_BUCKET:?}"
+fi
+
+day="$(date -u +%Y-%m-%d)"
+out="${BACKUP_DIR:-$(mktemp -d)}"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$out"
+
+# The token reaches git through the environment of this process only: never a
+# file, never a command line, never a URL.
+header="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+n="${GIT_CONFIG_COUNT:-0}"
+export "GIT_CONFIG_KEY_$n=http.https://github.com/.extraheader"
+export "GIT_CONFIG_VALUE_$n=Authorization: basic $header"
+export GIT_CONFIG_COUNT=$((n + 1))
+
+repos="$(gh api --paginate --slurp /installation/repositories | jq -r '[.[].repositories[].full_name] | sort | .[]')"
+if [[ -z "$repos" ]]; then
+  echo "the installation reaches no repository" >&2
+  exit 1
+fi
+
+entries="$work/entries.jsonl"
+: >"$entries"
+while IFS= read -r full; do
+  name="${full//\//__}"
+  echo "backing up $full"
+  dir="$work/$name"
+  mkdir -p "$dir/data"
+  git clone --quiet --mirror "https://github.com/$full.git" "$dir/mirror.git"
+  refs="$(git -C "$dir/mirror.git" for-each-ref | wc -l)"
+  # The maintained tool github-backup writes the JSON. Its own cloning is not
+  # asked for (no --repositories, no --all): it would put the token in the URL
+  # and in the config of the clone. It reads the token from `gh auth token`,
+  # which reads GH_TOKEN.
+  github-backup "${full%%/*}" --organization --repository "${full#*/}" \
+    --token-from-gh --quiet --output-directory "$dir/data" \
+    --issues --issue-comments --issue-events --pulls --pull-comments --pull-reviews \
+    --labels --milestones --releases
+  archive="$out/$name.tar.gz"
+  tar -C "$work" -czf "$archive" "$name"
+  rm -rf "$dir"
+  jq -nc --arg repo "$full" --arg file "$name.tar.gz" --argjson refs "$refs" \
+    --arg sha256 "$(sha256sum "$archive" | cut -d' ' -f1)" \
+    --argjson bytes "$(stat -c %s "$archive")" \
+    '{repo: $repo, file: $file, refs: $refs, sha256: $sha256, bytes: $bytes}' >>"$entries"
+done <<<"$repos"
+
+jq -s --arg date "$day" --arg created "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+  '{date: $date, created: $created, repositories: .}' "$entries" >"$out/manifest.json"
+echo "wrote $(jq '.repositories | length' "$out/manifest.json") archives to $out"
+
+if [[ "$dry_run" == "true" ]]; then
+  exit 0
+fi
+
+export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID" AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY" AWS_DEFAULT_REGION=auto
+aws s3 cp "$out" "s3://$R2_BUCKET/github/$day/" --recursive --only-show-errors \
+  --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+echo "uploaded to github/$day/"

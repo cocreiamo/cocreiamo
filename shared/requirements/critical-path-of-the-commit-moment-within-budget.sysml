@@ -11,6 +11,7 @@ package CriticalPathOfTheCommitMomentWithinBudget {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-ci-and-checks-run-in-parallel-and-generated-files-are-not-committed"; }
         @Characteristics { type = RequirementType::quality; rationale = "A limit on one job does not bound a chain of jobs that wait for each other."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
         // Includes the installation of the tools, the comparison with the
         // merge base and the longest chain of jobs; holds on a hosted

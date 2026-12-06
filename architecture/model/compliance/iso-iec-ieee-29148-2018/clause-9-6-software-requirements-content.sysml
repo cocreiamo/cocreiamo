@@ -10,7 +10,8 @@ package Iso29148Clause96 {
     requirement softwareRequirementsContentIsKept {
         doc /* The organization shall keep the content of a software requirements specification: purpose, scope, product perspective, functions, user characteristics, limitations, assumptions, interfaces, performance, design constraints and attributes. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "9.6"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the services of the monorepo (build cache, sites, status) have requirements in the same model as the system's. The software requirements of the product (anima) are outside the profile while it is frozen, and assumptions and user characteristics are not recorded."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 9.6 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "Tailored: the services of the monorepo (build cache, sites, status) have requirements in the same model as the system's, and the software requirements of the product (anima) are outside the profile while it is frozen. Still a gap: assumptions and user characteristics are not recorded."; }
         subject organization : Organization;
     }
 

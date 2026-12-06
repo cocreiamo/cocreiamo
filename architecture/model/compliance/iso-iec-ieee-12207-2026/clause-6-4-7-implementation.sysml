@@ -10,6 +10,7 @@ package Iso12207Clause647 {
     requirement implementationProcess {
         doc /* The organization shall implement each system element to its design under constraints it states, and keep the evidence of the implementation. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.7"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.7 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The agents write the code and the configuration."; }
         subject organization : Organization;
     }

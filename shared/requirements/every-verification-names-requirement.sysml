@@ -8,6 +8,7 @@ package EveryVerificationNamesRequirement {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-conformance-lives-in-compliance-profiles"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A verification of nothing proves nothing."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

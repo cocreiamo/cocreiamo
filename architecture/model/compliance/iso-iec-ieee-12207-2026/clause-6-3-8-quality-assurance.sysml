@@ -10,6 +10,7 @@ package Iso12207Clause638 {
     requirement qualityAssurance {
         doc /* The organization shall plan and carry out quality assurance independent of the author, and handle the incidents and problems that it finds. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.8"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.3.8 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The author and the reviewer are different agents, and the judge assures quality."; }
         subject organization : Organization;
     }

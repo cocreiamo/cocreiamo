@@ -9,6 +9,7 @@ package RepositoryTextIsEnglish {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-everything-written-is-english"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "One language lets every agent and reader work on every file."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

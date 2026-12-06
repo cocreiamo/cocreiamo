@@ -10,6 +10,7 @@ package DsommSystemLogsAreCentralAndProtected {
     requirement systemLogsAreCentralAndProtected {
         doc /* The organization shall collect the logs of its critical systems in a central store that is protected against access and change. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "4eced38a-7904-4c45-adb0-50b663065540"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The audit logs of the hosting platforms and of the organization exist in each platform."; }
         subject organization : Organization;
     }

@@ -104,7 +104,7 @@ def test_requirements_carry_their_attributes(model):
     names = set(requirement_docs(model))
     found = characteristics(model)
     risks = tt.risk_ids(ROOT, "risks")
-    assert not tt.attribute_faults(names, found, set(), risks, required=True)
+    assert not tt.attribute_faults(names, found, risks, required=True)
     for fields in (f for held in found.values() for f in held):
         assert fields["type"] in tt.TYPES
     result = task("trace", "--require-attributes")
@@ -114,9 +114,9 @@ def test_requirements_carry_their_attributes(model):
 
 
 def test_requirements_carry_their_attributes_detects_violation(tmp_path):
-    def faults(fields, required=False, stakeholders=(), risks=None):
+    def faults(fields, required=False, risks=None):
         found = {"r": [fields]} if fields is not None else {}
-        return tt.attribute_faults({"r"}, found, set(stakeholders), risks, required)
+        return tt.attribute_faults({"r"}, found, risks, required)
 
     assert faults(ATTR, required=True) == []
     assert faults(None) == [], "an old requirement passes without the opt-in"
@@ -127,19 +127,21 @@ def test_requirements_carry_their_attributes_detects_violation(tmp_path):
     assert faults({**ATTR, "type": "wish"}), "no such type"
     for kind in tt.TYPES:
         assert faults({**ATTR, "type": kind}) == []
-    assert faults({**ATTR, "priority": "essential"}), "not a stakeholder requirement"
-    assert faults({**ATTR, "priority": "essential"}, stakeholders=["r"]) == []
-    assert faults({**ATTR, "priority": "urgent"}, stakeholders=["r"]), (
-        "no such priority"
-    )
+    for priority in tt.PRIORITIES:
+        assert faults({**ATTR, "priority": priority}) == []
+    assert faults({**ATTR, "priority": "urgent"}), "no such priority"
+    for stability in tt.STABILITIES:
+        assert faults({**ATTR, "stability": stability}) == []
+    assert faults({**ATTR, "stability": "firm"}), "no such stability"
+    for status in tt.STATUSES:
+        assert faults({**ATTR, "status": status}) == []
+    assert faults({**ATTR, "status": "final"}), "no such status"
     assert faults({**ATTR, "risk": "Risk 1"}), "not an id"
     assert faults({**ATTR, "risk": "leaked-key"}) == [], "nothing to look in"
     assert faults({**ATTR, "risk": "leaked-key"}, risks={"leaked-key"}) == []
     assert faults({**ATTR, "risk": "leaked-key"}, risks={"other"}), "no such record"
-    assert tt.attribute_faults({"r"}, {"r": [ATTR], "x": [ATTR]}, set()), (
-        "not a requirement"
-    )
-    assert tt.attribute_faults({"r"}, {"r": [ATTR, ATTR]}, set()), "two markers"
+    assert tt.attribute_faults({"r"}, {"r": [ATTR], "x": [ATTR]}), "not a requirement"
+    assert tt.attribute_faults({"r"}, {"r": [ATTR, ATTR]}), "two markers"
     assert tt.risk_ids(tmp_path, "risks") is None
     (tmp_path / "risks").mkdir()
     (tmp_path / "risks" / "README.md").write_text("x")
@@ -208,6 +210,8 @@ def test_applicability_kinds_are_four(model):
     }
     assert enumeration_values(model, "RequirementType") == set(tt.TYPES)
     assert enumeration_values(model, "Priority") == set(tt.PRIORITIES)
+    assert enumeration_values(model, "Stability") == set(tt.STABILITIES)
+    assert enumeration_values(model, "RequirementStatus") == set(tt.STATUSES)
 
 
 def test_applicability_kinds_are_four_detects_violation():

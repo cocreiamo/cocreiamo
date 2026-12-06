@@ -9,6 +9,7 @@ package DueScanIsIdempotent {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-dates-written-in-files-become-backlog-work"; }
         @Characteristics { type = RequirementType::quality; rationale = "A scan that runs every day must never file the same thing twice."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

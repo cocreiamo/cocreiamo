@@ -12,6 +12,7 @@ package HooksFollowTheNeutralContract {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-30-every-tool-is-an-adapter-of-a-neutral-source"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Every adapter relies on one contract, so each hook must follow it."; }
+        frame FounderCanLeaveEveryProvider::founderCanLeaveEveryProvider;
         subject tools : Toolchain;
     }
 

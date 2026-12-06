@@ -9,6 +9,7 @@ package EveryCheckSeenToFail {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-fitness-functions-are-architectural"; }
         @Characteristics { type = RequirementType::quality; rationale = "A check never seen to fail may be checking nothing."; }
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

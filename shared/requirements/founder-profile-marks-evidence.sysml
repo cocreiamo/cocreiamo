@@ -8,6 +8,7 @@ package FounderProfileMarksEvidence {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-founder-leads-as-senior-architect"; }
         @Characteristics { type = RequirementType::quality; rationale = "The founder can correct a profile line only if its evidence is named."; }
+        frame FounderHasALowCognitiveLoad::founderHasALowCognitiveLoad;
         subject tools : Toolchain;
     }
 

@@ -10,6 +10,7 @@ package DsommTrafficFromOutsideIsEncryptedAtTheEdge {
     requirement trafficFromOutsideIsEncryptedAtTheEdge {
         doc /* The organization shall serve every public address over an encrypted connection and instruct browsers to keep to it. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "ad23be9c-5661-4f1f-81a3-5a5dc7061629"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Every public name is served from a zone of the organization at the edge of the provider."; }
         subject organization : Organization;
     }

@@ -10,6 +10,7 @@ package Iso12207Clause636 {
     requirement informationManagement {
         doc /* The organization shall decide which information it keeps, produce it, keep it available, and retire it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.6"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.3.6 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Records are markdown in git."; }
         subject organization : Organization;
     }

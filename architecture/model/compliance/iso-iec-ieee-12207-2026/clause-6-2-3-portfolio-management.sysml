@@ -10,6 +10,7 @@ package Iso12207Clause623 {
     requirement portfolioManagement {
         doc /* The organization shall decide which projects and verticals it pursues, give each its resources, and redirect or end those that no longer serve it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.2.3"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.2.3 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Choosing the verticals and their resources is the founder's decision."; }
         subject organization : Organization;
     }

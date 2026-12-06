@@ -10,6 +10,7 @@ package DsommPatchPolicyStatesHowOftenArtefactsAreUpdated {
     requirement patchPolicyStatesHowOftenArtefactsAreUpdated {
         doc /* The organization shall state a patch policy that gives, for each kind of artefact, how often it is rebuilt or updated and the time allowed to apply a fix. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "99415139-6b50-441b-89e1-0aa59accd43d"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Updates are proposed automatically, but no document states the timelines."; }
         subject organization : Organization;
     }

@@ -10,7 +10,8 @@ package Iso29148Clause528 {
     requirement requirementAttributesAreRecorded {
         doc /* The organization shall record with each requirement the attributes that help it manage the requirements: identification, version, owner, priority, risk, rationale, type and status. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.2.8"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: identification is the stable name, version is git, owner is the repository, type and rationale are attributes of the shared model, priority is allowed on stakeholder requirements and risk names a risk record. Difficulty is left out because no estimate of cost uses it for one person and agents. Status (proposed, approved, baselined) and stability do not exist, and architecture does not require the attributes it has."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 5.2.8 (applicability: applies)."; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Identification is the stable name, version is git, owner is the repository, type and rationale are attributes of the shared model, priority is allowed on stakeholder requirements and risk names a risk record. Difficulty is left out because no estimate of cost uses it for one person and agents. Status (proposed, approved, baselined) and stability do not exist, and architecture does not require the attributes it has."; }
         subject organization : Organization;
     }
 

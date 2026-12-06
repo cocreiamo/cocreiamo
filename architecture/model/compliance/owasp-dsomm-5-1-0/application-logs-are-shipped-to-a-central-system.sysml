@@ -10,6 +10,7 @@ package DsommApplicationLogsAreShippedToACentralSystem {
     requirement applicationLogsAreShippedToACentralSystem {
         doc /* The organization shall ship the logs of each application, with its exceptions, to one central system. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "fe875e17-ae4a-45f8-a359-244aa4fcbc04"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The Workers log to the platform; no central store collects them with the logs of the pipeline."; }
         subject organization : Organization;
     }

@@ -10,7 +10,8 @@ package Iso12207Clause646 {
     requirement systemAnalysis {
         doc /* The organization shall analyse the system where a decision needs it: state the assumptions, do the analysis, and keep the result with its trace to the need. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.6"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the analyses are done inside decisions and not as a separate process; the outcomes are accepted as met by decision management."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.6 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The analyses are done inside decisions and not as a separate process; the outcomes are accepted as met by decision management."; }
         subject organization : Organization;
     }
 

@@ -9,6 +9,7 @@ package PushedBranchIsNeverRewritten {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-pushed-branch-is-never-rewritten"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A rewritten branch loses the history others have read."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

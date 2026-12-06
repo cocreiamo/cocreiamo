@@ -8,6 +8,7 @@ package WorkflowsRunOnStandardHostedRunners {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-no-own-or-larger-runners-for-now"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Own or larger runners cost money and widen the attack surface."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
     }
 

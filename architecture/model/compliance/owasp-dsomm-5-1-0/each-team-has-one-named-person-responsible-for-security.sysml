@@ -10,6 +10,7 @@ package DsommEachTeamHasOneNamedPersonResponsibleForSecurity {
     requirement eachTeamHasOneNamedPersonResponsibleForSecurity {
         doc /* The organization shall name for each team one person or role that answers for its security. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "6217fe11-5ed7-4cf4-9de4-555bcfa6fe87"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The teams are product, platform and founder, and the security control lies with the owner of the resource."; }
         subject organization : Organization;
     }
