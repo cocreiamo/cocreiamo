@@ -10,11 +10,13 @@ package DsommTrustedUpdatesMergeAfterAGracePeriod {
     requirement trustedUpdatesMergeAfterAGracePeriod {
         doc /* The organization shall merge a passing update of a trusted dependency after a stated grace period, under a stated coverage of tests. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "f2594f8f-1cd6-45f9-af29-eaf3315698eb"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Merging updates after a wait is how a patch arrives fast without trusting a fresh release."; }
         subject organization : Organization;
     }
 
-    verification def validateTrustedUpdatesMergeAfterAGracePeriod {
+    verification def inspection_trusted_updates_merge_after_a_grace_period {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify trustedUpdatesMergeAfterAGracePeriod; }
     }

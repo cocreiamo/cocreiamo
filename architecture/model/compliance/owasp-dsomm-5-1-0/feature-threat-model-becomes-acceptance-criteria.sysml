@@ -10,11 +10,13 @@ package DsommFeatureThreatModelBecomesAcceptanceCriteria {
     requirement featureThreatModelBecomesAcceptanceCriteria {
         doc /* The organization shall have each change that adds a feature start from a short threat model whose findings become acceptance criteria of the work record. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "1caad69c-316c-422a-a56b-04ad6f6cc306"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "A threat model before the work is how the security requirements reach the agent that builds."; }
         subject organization : Organization;
     }
 
-    verification def validateFeatureThreatModelBecomesAcceptanceCriteria {
+    verification def inspection_feature_threat_model_becomes_acceptance_criteria {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify featureThreatModelBecomesAcceptanceCriteria; }
     }

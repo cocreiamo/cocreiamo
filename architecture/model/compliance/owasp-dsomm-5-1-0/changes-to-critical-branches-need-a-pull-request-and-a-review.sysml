@@ -10,11 +10,13 @@ package DsommChangesToCriticalBranchesNeedAPullRequestAndAReview {
     requirement changesToCriticalBranchesNeedAPullRequestAndAReview {
         doc /* The organization shall let a critical branch change only through a pull request that passes review and checks. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "e7598ac4-b082-4e56-b7df-e2c6b426a5e2"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The requirement exists for the infrastructure; the ruleset of the public monorepo is written but not in force."; }
         subject organization : Organization;
     }
 
-    verification def validateChangesToCriticalBranchesNeedAPullRequestAndAReview {
+    verification def inspection_changes_to_critical_branches_need_a_pull_request_and_a_review {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify changesToCriticalBranchesNeedAPullRequestAndAReview; }
     }

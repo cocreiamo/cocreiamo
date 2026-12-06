@@ -10,11 +10,13 @@ package Iso12207Clause641 {
     requirement businessOrMissionAnalysis {
         doc /* The organization shall analyse its business or mission: define the problem or opportunity, the classes of solutions, and choose the one it pursues. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.1"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.1 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The vision, the business model and the gap analysis exist."; }
         subject organization : Organization;
     }
 
-    verification def validateBusinessOrMissionAnalysis {
+    verification def inspection_business_or_mission_analysis {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify businessOrMissionAnalysis; }
     }

@@ -10,11 +10,13 @@ package DsommServerSideComponentsAreScannedForKnownVulnerabilities {
     requirement serverSideComponentsAreScannedForKnownVulnerabilities {
         doc /* The organization shall scan the server-side components it uses for known vulnerabilities. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "d918cd44-a972-43e9-a974-eff3f4a5dcfe"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The scan reads lock files, images and declared dependencies before the merge and on a schedule."; }
         subject organization : Organization;
     }
 
-    verification def validateServerSideComponentsAreScannedForKnownVulnerabilities {
+    verification def inspection_server_side_components_are_scanned_for_known_vulnerabilities {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify serverSideComponentsAreScannedForKnownVulnerabilities; }
     }

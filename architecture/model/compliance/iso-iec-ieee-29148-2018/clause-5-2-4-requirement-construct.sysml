@@ -8,13 +8,15 @@ package Iso29148Clause524 {
     private import Structure::*;
 
     requirement aRequirementIsWellFormed {
-        doc /* The organization shall write each requirement as a statement of one subject and one thing it shall do or be limited by, in the form its model prescribes. */
+        doc /* The organization shall write each requirement as a statement of one subject and one thing it does or is limited by, in the form its model prescribes. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.2.4"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the form is fixed by the requirements model (a subject, one shall, one file, a source, a verification, thresholds as attributes with units), so a requirement is well formed by construction in the repositories that follow it. The standard's style for user stories and condition tables is not used."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 5.2.4 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The form is fixed by the requirements model (a subject, one shall, one file, a source, a verification, thresholds as attributes with units), so a requirement is well formed by construction in the repositories that follow it. The standard's style for user stories and condition tables is not used."; }
         subject organization : Organization;
     }
 
-    verification def validateARequirementIsWellFormed {
+    verification def inspection_a_requirement_is_well_formed {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify aRequirementIsWellFormed; }
     }

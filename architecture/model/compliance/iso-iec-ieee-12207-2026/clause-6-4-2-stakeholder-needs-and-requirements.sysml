@@ -10,11 +10,13 @@ package Iso12207Clause642 {
     requirement stakeholderNeedsAndRequirements {
         doc /* The organization shall identify its stakeholders, state their needs, turn them into requirements and agree them with the stakeholders. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.2"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the stakeholders are known and the users exist (the clients of the tenant freelance and the visitors of their sites, and the clients of future brands, of whom a waiting list exists); the agreement (g) of the requirements is given by the founder, who stands for the users, since it cannot be asked of each one."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.2 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The stakeholders are known and the users exist (the clients of the tenant freelance and the visitors of their sites, and the clients of future brands, of whom a waiting list exists); the agreement (g) of the requirements is given by the founder, who stands for the users, since it cannot be asked of each one."; }
         subject organization : Organization;
     }
 
-    verification def validateStakeholderNeedsAndRequirements {
+    verification def inspection_stakeholder_needs_and_requirements {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify stakeholderNeedsAndRequirements; }
     }

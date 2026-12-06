@@ -10,11 +10,13 @@ package Iso12207Clause635 {
     requirement configurationManagement {
         doc /* The organization shall identify what is under configuration control, control the changes to it, record its status and audit it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.5"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.3.5 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Everything is in git. Main is protected by the ruleset of main, which the pull request in work/2026-12-04-protect-the-main-branch-of-the-public-monorepo.md applies; until it is applied the protection is not in force."; }
         subject organization : Organization;
     }
 
-    verification def validateConfigurationManagement {
+    verification def inspection_configuration_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify configurationManagement; }
     }

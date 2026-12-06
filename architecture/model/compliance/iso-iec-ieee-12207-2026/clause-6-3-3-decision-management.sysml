@@ -10,11 +10,13 @@ package Iso12207Clause633 {
     requirement decisionManagement {
         doc /* The organization shall take its decisions in a defined way: identify the question, evaluate the alternatives, decide and record the decision with its reason. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.3"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.3.3 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Decisions are records with their rationale."; }
         subject organization : Organization;
     }
 
-    verification def validateDecisionManagement {
+    verification def inspection_decision_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify decisionManagement; }
     }

@@ -10,11 +10,13 @@ package Iso12207Clause626 {
     requirement knowledgeManagement {
         doc /* The organization shall identify its knowledge assets, keep them available and improve them with use. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.2.6"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.2.6 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Applies: nothing is left to memory; the knowledge is in git."; }
         subject organization : Organization;
     }
 
-    verification def validateKnowledgeManagement {
+    verification def inspection_knowledge_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify knowledgeManagement; }
     }

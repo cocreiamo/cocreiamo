@@ -8,13 +8,15 @@ package Iso29148Clause663 {
     private import Structure::*;
 
     requirement requirementsAreMeasured {
-        doc /* The organization shall measure its requirements: how many there are by status, how often they change, how many are traced and verified, and how many open items remain. */
+        doc /* The organization shall measure its requirements: the count of them by status, the frequency of their change, the count of them traced and verified, and the count of open items. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "6.6.3"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the series of metrics measures the way of working and not the requirements. The traced and verified counts are checks and not measures, and volatility and counts by status do not exist because status does not."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.6.3 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The series of metrics measures the way of working and not the requirements. The traced and verified counts are checks and not measures, and volatility and counts by status do not exist because status does not."; }
         subject organization : Organization;
     }
 
-    verification def validateRequirementsAreMeasured {
+    verification def inspection_requirements_are_measured {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify requirementsAreMeasured; }
     }

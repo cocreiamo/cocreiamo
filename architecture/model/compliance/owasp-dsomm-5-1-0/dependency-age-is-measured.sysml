@@ -10,11 +10,13 @@ package DsommDependencyAgeIsMeasured {
     requirement dependencyAgeIsMeasured {
         doc /* The organization shall measure how far its dependencies are behind their latest version, in years of age. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "87b54313-fafd-4860-930f-5ef132b3e4ad"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The age of dependencies shows how well patching works."; }
         subject organization : Organization;
     }
 
-    verification def validateDependencyAgeIsMeasured {
+    verification def inspection_dependency_age_is_measured {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify dependencyAgeIsMeasured; }
     }

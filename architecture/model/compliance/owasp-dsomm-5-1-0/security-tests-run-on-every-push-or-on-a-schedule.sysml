@@ -10,11 +10,13 @@ package DsommSecurityTestsRunOnEveryPushOrOnASchedule {
     requirement securityTestsRunOnEveryPushOrOnASchedule {
         doc /* The organization shall run its automatic security tests on every change and on a schedule. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "598897a2-358e-441f-984c-e12ec4f6110a"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The scans run on every pull request, in the merge queue and weekly."; }
         subject organization : Organization;
     }
 
-    verification def validateSecurityTestsRunOnEveryPushOrOnASchedule {
+    verification def inspection_security_tests_run_on_every_push_or_on_a_schedule {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityTestsRunOnEveryPushOrOnASchedule; }
     }

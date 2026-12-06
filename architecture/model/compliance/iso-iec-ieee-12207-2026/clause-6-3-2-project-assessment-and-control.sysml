@@ -10,11 +10,13 @@ package Iso12207Clause632 {
     requirement projectAssessmentAndControl {
         doc /* The organization shall measure the progress of each project against its plan, find deviations, and act on them. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.2"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.3.2 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The judge, the status of the lots and the founder's gates assess and control the work."; }
         subject organization : Organization;
     }
 
-    verification def validateProjectAssessmentAndControl {
+    verification def inspection_project_assessment_and_control {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify projectAssessmentAndControl; }
     }

@@ -10,11 +10,13 @@ package DsommTechnicalThreatModelIsDoneForNewOrChangedFunctions {
     requirement technicalThreatModelIsDoneForNewOrChangedFunctions {
         doc /* The organization shall record the threats and mitigations of each new or changed technical function in a short threat model. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "47419324-e263-415b-815d-e7161b6b905e"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Threats are known in the head of the founder and in the risk register, not per function."; }
         subject organization : Organization;
     }
 
-    verification def validateTechnicalThreatModelIsDoneForNewOrChangedFunctions {
+    verification def inspection_technical_threat_model_is_done_for_new_or_changed_functions {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify technicalThreatModelIsDoneForNewOrChangedFunctions; }
     }

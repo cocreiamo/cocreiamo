@@ -10,11 +10,13 @@ package Iso12207Clause634 {
     requirement riskManagement {
         doc /* The organization shall identify its risks, analyse them, treat them, monitor them and keep the profile of its risks. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.4"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.3.4 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The risks threaten the continuity of one person's company and the platform."; }
         subject organization : Organization;
     }
 
-    verification def validateRiskManagement {
+    verification def inspection_risk_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify riskManagement; }
     }

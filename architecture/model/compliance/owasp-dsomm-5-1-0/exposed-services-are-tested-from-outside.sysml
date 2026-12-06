@@ -10,11 +10,13 @@ package DsommExposedServicesAreTestedFromOutside {
     requirement exposedServicesAreTestedFromOutside {
         doc /* The organization shall test from outside which of its names and services are reachable, so that it finds those that were not meant to be. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "a6c4cefb-a0b7-4787-8cc7-a0f96b4b00d8"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Every public name is declared and watched; no test finds a name or a port that is not declared."; }
         subject organization : Organization;
     }
 
-    verification def validateExposedServicesAreTestedFromOutside {
+    verification def inspection_exposed_services_are_tested_from_outside {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify exposedServicesAreTestedFromOutside; }
     }

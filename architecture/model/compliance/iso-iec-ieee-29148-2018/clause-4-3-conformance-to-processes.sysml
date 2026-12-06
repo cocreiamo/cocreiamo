@@ -10,11 +10,13 @@ package Iso29148Clause43 {
     requirement conformanceToProcessesRestsOnTheLifeCycleProfile {
         doc /* The organization shall base its conformance to the requirements processes on the life cycle processes that it already claims. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "4.3"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the requirements processes are those of 6.1, and the life cycle processes that they restate (business or mission analysis, stakeholder needs, system requirements, verification, validation, configuration, information management and measurement) are claimed by the 12207:2026 profile. This profile adds only what 29148 adds to them and does not claim them twice."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 4.3 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The requirements processes are those of 6.1, and the life cycle processes that they restate (business or mission analysis, stakeholder needs, system requirements, verification, validation, configuration, information management and measurement) are claimed by the 12207:2026 profile. This profile adds only what 29148 adds to them and does not claim them twice."; }
         subject organization : Organization;
     }
 
-    verification def validateConformanceToProcessesRestsOnTheLifeCycleProfile {
+    verification def inspection_conformance_to_processes_rests_on_the_life_cycle_profile {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify conformanceToProcessesRestsOnTheLifeCycleProfile; }
     }

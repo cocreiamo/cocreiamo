@@ -10,11 +10,13 @@ package Iso12207Clause644 {
     requirement systemArchitecture {
         doc /* The organization shall define the architecture of its system: its elements, their relations, the views that stakeholders need, and the allocation of requirements to the elements. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.4"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.4 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The architecture is a repository with decisions and models."; }
         subject organization : Organization;
     }
 
-    verification def validateSystemArchitecture {
+    verification def inspection_system_architecture {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify systemArchitecture; }
     }

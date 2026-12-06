@@ -10,11 +10,13 @@ package Iso12207Clause649 {
     requirement verificationProcess {
         doc /* The organization shall verify that each system element meets its requirements, with criteria stated beforehand, and keep the results. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.9"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.4.9 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Checks and tests are tied to requirements."; }
         subject organization : Organization;
     }
 
-    verification def validateVerificationProcess {
+    verification def inspection_verification_process {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify verificationProcess; }
     }

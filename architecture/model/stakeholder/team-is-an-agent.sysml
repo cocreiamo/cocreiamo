@@ -3,15 +3,14 @@ package TeamIsAnAgent {
     private import Structure::*;
 
     requirement teamIsAnAgent {
-        doc /* A team shall be one agent, managed as a good developer is, whose
-             * instances are its brain and body, and the reviewer
-             * of a change shall be a different agent from its
-             * author. */
+        doc /* A team shall be one agent, managed as a developer is, whose instances are its brain and body, with the reviewer of a change a different agent from its author. */
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-team-is-an-agent"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The founder decided it on 2026-12-03 (decision 2026-12-03-a-team-is-an-agent), and the model keeps that decision as a requirement that checks can read."; }
         subject organization : Organization;
     }
 
-    verification def validate_team_is_an_agent {
+    verification def inspection_team_is_an_agent {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify teamIsAnAgent; }
     }

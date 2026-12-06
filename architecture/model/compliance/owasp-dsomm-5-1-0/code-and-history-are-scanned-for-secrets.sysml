@@ -10,11 +10,13 @@ package DsommCodeAndHistoryAreScannedForSecrets {
     requirement codeAndHistoryAreScannedForSecrets {
         doc /* The organization shall scan its code and its whole history for stored secrets. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "c6e3c812-56e2-41b0-ae01-b7afc41a004c"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The scan runs on every commit and weekly over every branch."; }
         subject organization : Organization;
     }
 
-    verification def validateCodeAndHistoryAreScannedForSecrets {
+    verification def inspection_code_and_history_are_scanned_for_secrets {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify codeAndHistoryAreScannedForSecrets; }
     }

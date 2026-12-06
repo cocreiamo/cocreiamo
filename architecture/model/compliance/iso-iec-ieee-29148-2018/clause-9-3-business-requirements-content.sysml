@@ -10,11 +10,13 @@ package Iso29148Clause93 {
     requirement businessRequirementsContentIsKept {
         doc /* The organization shall keep the content of a business requirements specification: purpose, scope, goals, business model, environment, processes, policies, constraints, and the concept and scenarios of operation. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "9.3"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: purpose, scope, goals, business model, environment, policies and constraints are in strategy/. The structure of the business does not apply to one person. The modes of operation and the high-level operational scenarios are not written."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 9.3 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "Purpose, scope, goals, business model, environment, policies and constraints are in strategy/. The structure of the business does not apply to one person. The modes of operation and the high-level operational scenarios are not written."; }
         subject organization : Organization;
     }
 
-    verification def validateBusinessRequirementsContentIsKept {
+    verification def inspection_business_requirements_content_is_kept {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify businessRequirementsContentIsKept; }
     }

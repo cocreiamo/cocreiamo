@@ -10,11 +10,13 @@ package Iso29148Clause527 {
     requirement requirementLanguageAndAssumptions {
         doc /* The organization shall avoid vague and unbounded language in its requirements, state what is needed and not how, and record and validate every assumption made about a requirement. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.2.7"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the words that imply totality (every, all, never) are allowed where a check can decide them across the whole set, as in the requirements that every requirement has a source. The language check is the standard's list in our words, and a finding is lifted only with a reason. Assumptions have no place in the model yet."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 5.2.7 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The words that imply totality (every, all, never) are allowed where a check can decide them across the whole set, as in the requirements that every requirement has a source. The language check is the standard's list in our words, and a finding is lifted only with a reason. Assumptions have no place in the model yet."; }
         subject organization : Organization;
     }
 
-    verification def validateRequirementLanguageAndAssumptions {
+    verification def inspection_requirement_language_and_assumptions {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify requirementLanguageAndAssumptions; }
     }

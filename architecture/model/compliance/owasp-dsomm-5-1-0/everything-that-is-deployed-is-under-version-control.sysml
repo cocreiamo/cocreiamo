@@ -10,11 +10,13 @@ package DsommEverythingThatIsDeployedIsUnderVersionControl {
     requirement everythingThatIsDeployedIsUnderVersionControl {
         doc /* The organization shall keep in version control the code, the infrastructure definitions and the configuration of everything it deploys. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "066084c6-1135-4635-9cc5-9e75c7c5459f"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Everything is in git, with a record of each decision."; }
         subject organization : Organization;
     }
 
-    verification def validateEverythingThatIsDeployedIsUnderVersionControl {
+    verification def inspection_everything_that_is_deployed_is_under_version_control {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify everythingThatIsDeployedIsUnderVersionControl; }
     }

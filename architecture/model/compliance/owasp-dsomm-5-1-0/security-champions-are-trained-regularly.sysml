@@ -10,11 +10,13 @@ package DsommSecurityChampionsAreTrainedRegularly {
     requirement securityChampionsAreTrainedRegularly {
         doc /* The organization shall train the people who answer for security on a stated cadence. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "f88d1b17-3d7d-4c3d-8139-ad44fc4942d4"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Applies once the person responsible is named."; }
         subject organization : Organization;
     }
 
-    verification def validateSecurityChampionsAreTrainedRegularly {
+    verification def inspection_security_champions_are_trained_regularly {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityChampionsAreTrainedRegularly; }
     }

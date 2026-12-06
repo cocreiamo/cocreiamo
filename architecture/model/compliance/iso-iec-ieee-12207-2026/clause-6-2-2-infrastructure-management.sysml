@@ -10,11 +10,13 @@ package Iso12207Clause622 {
     requirement infrastructureManagement {
         doc /* The organization shall define the infrastructure its work needs, provide it, keep it fit and retire it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.2.2"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.2.2 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The platform as code is the infrastructure of the organization."; }
         subject organization : Organization;
     }
 
-    verification def validateInfrastructureManagement {
+    verification def inspection_infrastructure_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify infrastructureManagement; }
     }

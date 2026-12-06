@@ -10,11 +10,13 @@ package Iso29148Clause64 {
     requirement systemRequirementsAreDefinedAndAnalysed {
         doc /* The organization shall define the system with its boundary and interfaces, define its functional, performance, process, non-functional and interface requirements and its design constraints, analyze them as a set and trace them to the stakeholder requirements. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "6.4"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: system requirements are SysML requirements with a source, a subject, a verification and thresholds. The kinds of the standard are covered by the four types (functional, quality, constraint, interface) and by thresholds, and a process requirement is a constraint. The analysis of the set, the modes and states of the system and the trace to a stakeholder requirement are missing."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.4 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "System requirements are SysML requirements with a source, a subject, a verification and thresholds. The kinds of the standard are covered by the four types (functional, quality, constraint, interface) and by thresholds, and a process requirement is a constraint. The analysis of the set, the modes and states of the system and the trace to a stakeholder requirement are missing."; }
         subject organization : Organization;
     }
 
-    verification def validateSystemRequirementsAreDefinedAndAnalysed {
+    verification def inspection_system_requirements_are_defined_and_analysed {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify systemRequirementsAreDefinedAndAnalysed; }
     }

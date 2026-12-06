@@ -10,11 +10,13 @@ package DsommBuildIsADefinedAutomatedProcess {
     requirement buildIsADefinedAutomatedProcess {
         doc /* The organization shall define its build, test, scan and release steps as code that runs the same way for every change. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "f6f7737f-25a9-4317-8de2-09bf59f29b5b"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "One entry point per moment runs the checks locally and in the pipeline."; }
         subject organization : Organization;
     }
 
-    verification def validateBuildIsADefinedAutomatedProcess {
+    verification def inspection_build_is_a_defined_automated_process {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify buildIsADefinedAutomatedProcess; }
     }

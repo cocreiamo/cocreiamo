@@ -49,6 +49,18 @@ run = 'bazelisk run --run_under="cd $PWD &&" //architecture:model_sources -- mat
 description = "Check the backward trace of the requirements of model/ and the work records that satisfy them"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}} --model model'
 
+[tasks."requirements:language"]
+description = "Check the language of the requirement text of model/: no vague term, no escape clause, one shall"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:language_tool -- --root {{config_root}} --model model'
+
+[tasks."requirements:check-set"]
+description = "Check the requirements of model/ as a set: concerns and their framing, assumptions, verification records, duplicates and contradicting thresholds"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- check --root {{config_root}} --model model'
+
+[tasks."requirements:generate-lists"]
+description = "Write the list of unframed requirements of model/ (it only shrinks)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate --root {{config_root}} --model model'
+
 [tasks.test]
 description = "Run the tests of the model sources and of the compliance matrix"
 run = "uv run --locked --project $SHARED pytest -q --rootdir . -p no:cacheprovider tests"
@@ -66,6 +78,11 @@ depends = [
   "test",
   "model:check",
   "records:check",
-  "requirements:trace",
+  "requirements:language",
   "metrics:series-check",
+]
+# These two start Bazel as the model check does, so they run one after the other.
+run = [
+  "mise run requirements:trace -- --require-attributes",
+  "mise run requirements:check-set",
 ]

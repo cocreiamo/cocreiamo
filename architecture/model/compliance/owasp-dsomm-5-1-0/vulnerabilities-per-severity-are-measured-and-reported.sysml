@@ -10,11 +10,13 @@ package DsommVulnerabilitiesPerSeverityAreMeasuredAndReported {
     requirement vulnerabilitiesPerSeverityAreMeasuredAndReported {
         doc /* The organization shall measure its open vulnerabilities by severity at least every quarter and report them. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "bc548cba-cb82-4f76-bd4b-325d9d256279"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The scans find them on every change; their counts are not yet a series."; }
         subject organization : Organization;
     }
 
-    verification def validateVulnerabilitiesPerSeverityAreMeasuredAndReported {
+    verification def inspection_vulnerabilities_per_severity_are_measured_and_reported {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify vulnerabilitiesPerSeverityAreMeasuredAndReported; }
     }

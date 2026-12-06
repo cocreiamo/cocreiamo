@@ -10,11 +10,13 @@ package Iso29148Clause523 {
     requirement needsBecomeRequirementsAtEachLevel {
         doc /* The organization shall turn the concerns of its stakeholders into stakeholder requirements, and those into system requirements and system element requirements, tracing each requirement to the one above it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.2.3"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the two levels exist as files but not as a stated structure. The stakeholder requirements are in model/stakeholder/ with a decision as source; the system requirements are in the models of the repositories with a source of their own. A requirement does not say which concern or which stakeholder requirement it derives from, and the descent to system elements (the folders) is by the satisfy lines only."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 5.2.3 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The two levels exist as files but not as a stated structure. The stakeholder requirements are in model/stakeholder/ with a decision as source; the system requirements are in the models of the repositories with a source of their own. A requirement does not say which concern or which stakeholder requirement it derives from, and the descent to system elements (the folders) is by the satisfy lines only."; }
         subject organization : Organization;
     }
 
-    verification def validateNeedsBecomeRequirementsAtEachLevel {
+    verification def inspection_needs_become_requirements_at_each_level {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify needsBecomeRequirementsAtEachLevel; }
     }

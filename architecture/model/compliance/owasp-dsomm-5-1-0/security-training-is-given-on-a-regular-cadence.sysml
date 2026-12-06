@@ -10,11 +10,13 @@ package DsommSecurityTrainingIsGivenOnARegularCadence {
     requirement securityTrainingIsGivenOnARegularCadence {
         doc /* The organization shall give security training to everyone who builds on a stated cadence. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "9768f154-357a-4c06-af6f-d66570677c9b"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Applies to the founder and, as skills, to the agents."; }
         subject organization : Organization;
     }
 
-    verification def validateSecurityTrainingIsGivenOnARegularCadence {
+    verification def inspection_security_training_is_given_on_a_regular_cadence {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityTrainingIsGivenOnARegularCadence; }
     }

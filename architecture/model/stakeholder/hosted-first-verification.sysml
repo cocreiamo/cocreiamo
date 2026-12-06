@@ -3,16 +3,14 @@ package HostedFirstVerification {
     private import Structure::*;
 
     requirement hostedFirstVerification {
-        doc /* Verification of an agent's change shall run hosted first: before a
-             * push the workstation shall run only the secret
-             * scan, the commit signature and the formatting, and
-             * the checks of the commit moment shall run hosted on
-             * every push of a work branch. */
+        doc /* The organization shall verify an agent's change hosted first: before a push the workstation runs only the secret scan, the commit signature and the formatting, and the checks of the commit moment run hosted on every push of a work branch. */
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
+        @Characteristics { type = RequirementType::functional; rationale = "The founder decided it on 2026-11-28 (decision 2026-11-28-hosted-first-verification), and the model keeps that decision as a requirement that checks can read."; }
         subject organization : Organization;
     }
 
-    verification def validate_hosted_first_verification {
+    verification def inspection_hosted_first_verification {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify hostedFirstVerification; }
     }

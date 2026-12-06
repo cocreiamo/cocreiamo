@@ -10,11 +10,13 @@ package Iso12207Clause611 {
     requirement acquisitionOfProductsAndServices {
         doc /* The organization shall acquire the providers, components and tools it depends on under its own rules: state what it needs, choose and accept the provider, keep the agreement and accept what is delivered. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.1.1"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.1.1 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The organization acquires providers, components and tools, and has its own rules for admitting them."; }
         subject organization : Organization;
     }
 
-    verification def validateAcquisitionOfProductsAndServices {
+    verification def inspection_acquisition_of_products_and_services {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify acquisitionOfProductsAndServices; }
     }

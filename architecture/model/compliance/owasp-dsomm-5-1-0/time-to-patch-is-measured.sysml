@@ -10,11 +10,13 @@ package DsommTimeToPatchIsMeasured {
     requirement timeToPatchIsMeasured {
         doc /* The organization shall measure the time from an update being proposed to its being merged. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "13af1227-3dd1-4d4f-a9e9-53deb793c18f"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Updates arrive as pull requests, so the time is readable from them."; }
         subject organization : Organization;
     }
 
-    verification def validateTimeToPatchIsMeasured {
+    verification def inspection_time_to_patch_is_measured {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify timeToPatchIsMeasured; }
     }

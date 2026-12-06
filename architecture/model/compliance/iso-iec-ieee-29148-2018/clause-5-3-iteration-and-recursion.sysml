@@ -10,11 +10,13 @@ package Iso29148Clause53 {
     requirement requirementsApplyAtEveryLevelOfTheSystem {
         doc /* The organization shall apply requirements engineering at each level of the system of interest, from the platform to the folders and services that satisfy it, and revisit a level when a lower one shows that a need has changed. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.3"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the levels are the organization, the monorepos, the folders and the services, each with its own model. Iteration is the normal run of the work (a lot returns a problem report or a change request to the requirement). What is missing is the derived-from link between the levels, which is the gap of 5.2.3."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 5.3 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The levels are the organization, the monorepos, the folders and the services, each with its own model. Iteration is the normal run of the work (a lot returns a problem report or a change request to the requirement). What is missing is the derived-from link between the levels, which is the gap of 5.2.3."; }
         subject organization : Organization;
     }
 
-    verification def validateRequirementsApplyAtEveryLevelOfTheSystem {
+    verification def inspection_requirements_apply_at_every_level_of_the_system {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify requirementsApplyAtEveryLevelOfTheSystem; }
     }

@@ -10,11 +10,13 @@ package Iso29148AnnexA {
     requirement systemOperationalConceptIsWritten {
         doc /* The organization shall write the operational concept of its system: the situation now, the reason for the change, the proposed concept, its modes of operation, its user classes, scenarios and the analysis of its effects. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "A.2"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause A.2 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "No operational concept of the platform or of a tenant is written. The situation, the change and the users are spread across the vision, the tenant as the unit and the operating model, with no modes, no user classes beyond the stakeholder map and no scenarios."; }
         subject organization : Organization;
     }
 
-    verification def validateSystemOperationalConceptIsWritten {
+    verification def inspection_system_operational_concept_is_written {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify systemOperationalConceptIsWritten; }
     }

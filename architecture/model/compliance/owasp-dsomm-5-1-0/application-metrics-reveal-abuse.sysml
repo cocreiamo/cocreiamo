@@ -10,11 +10,13 @@ package DsommApplicationMetricsRevealAbuse {
     requirement applicationMetricsRevealAbuse {
         doc /* The organization shall gather application metrics, such as failed and successful sign-ins and refused requests, that reveal abuse. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "e9a6d403-a467-445e-b98a-74f0c29da0b1"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The writing services refuse requests for reasons they name; no metric counts them."; }
         subject organization : Organization;
     }
 
-    verification def validateApplicationMetricsRevealAbuse {
+    verification def inspection_application_metrics_reveal_abuse {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify applicationMetricsRevealAbuse; }
     }
