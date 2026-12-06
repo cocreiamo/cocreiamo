@@ -4,6 +4,7 @@ scope: shared
 title: "Nightly backup of the organization to R2, with a restore check"
 type: work-item
 state: in-progress
+assignee: copilot / subagent (sonnet)
 created: "2026-12-06"
 satisfies: none
 satisfies-reason: "A capability the founder asked for; its requirement is written when the backup is accepted."
