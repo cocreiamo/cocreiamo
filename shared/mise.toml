@@ -48,7 +48,7 @@ depends = [
 ]
 run = [
   "mise run requirements:trace -- --require-attributes",
-  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/security/show-zap-targets",
+  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/security/show-zap-targets mise-tasks/github/export-backup mise-tasks/github/check-backup",
 ]
 
 [tasks.test]
