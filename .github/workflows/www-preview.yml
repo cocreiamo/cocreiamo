@@ -1,0 +1,28 @@
+name: Company site preview
+
+# A preview of each pull request that changes www/, at pr-<number>.preview.cocreiamo.com. It is a
+# workflow of its own, outside ci.yml and the merge queue, because it reads the token of the preview
+# bucket (ADR 0002 of services/sites); the checks of the merge hold no secret.
+
+on:
+  pull_request:
+    paths:
+      - www/**
+      - .github/workflows/www-preview.yml
+      - .github/workflows/site-preview.yml
+
+permissions:
+  contents: read
+
+jobs:
+  preview-www:
+    uses: ./.github/workflows/site-preview.yml # zizmor: ignore[self-repository]
+    with:
+      working-directory: www
+      preview-host: preview.cocreiamo.com
+    permissions:
+      contents: read
+      pull-requests: write
+    # The token of the preview bucket is a secret of this repository and reaches the called job only
+    # when inherited; it cannot write the live site.
+    secrets: inherit # zizmor: ignore[secrets-inherit]

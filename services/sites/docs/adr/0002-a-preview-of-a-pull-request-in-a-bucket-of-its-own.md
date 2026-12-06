@@ -25,11 +25,11 @@ Where does a preview lie, who writes it, and how is it served?
 - The fewest new credentials, and none that reaches more than previews.
 - A preview is not indexed and does not outlive its pull request.
 - The names and the code that serve the live sites stay as they are.
-- A site repository keeps calling one reusable workflow and nothing else.
+- The workflows that gate a merge hold no secret.
 
 ## Considered Options
 
-- A preview bucket for each site, written by the pull request's own job
+- A preview bucket for each site
 - A prefix for previews in the bucket of the live site
 - Cloudflare Workers versions and preview URLs
 - One preview bucket shared by every site
@@ -43,19 +43,23 @@ live token in the job of a pull request, which is the thing forbidden. A
 second token, scoped to a second bucket, is the only credential that can be
 given to a pull request and still be unable to move the live pointer.
 
-- The bucket `<live bucket>-preview` holds `pr-<number>/` in the layout of a
-  live site (`current.json`, `versions/...`), so the publishing code is the
+- The bucket `site-NAME-preview` holds `pr-N/` in the layout of a
+  live site (`current.json`, `versions/`), so the publishing code is the
   same, run under a prefix. A new push to the pull request moves its pointer
   and a visitor sees the old preview whole or the new one whole.
-- The job `preview` of `site.yml` runs after the checks of the site, only for
-  a `pull_request` whose head is in this repository, and only when the input
-  `preview` is true (default false). It publishes the folder that was tested.
+- The job `preview` of the reusable workflow `site-preview.yml` builds the
+  site and publishes it, only for a `pull_request` whose head is in this
+  repository. It is a workflow of its own, called by a caller that runs on
+  `pull_request` alone and never in the merge queue: the workflows that gate
+  a merge hold no secret (`test_a_workflow_that_checks_a_pull_request_holds_no_secret`),
+  and `site.yml` is unchanged. The job is skipped while the variable
+  `PREVIEW_BUCKET` is not set.
 - The token of the preview bucket is a repository secret of the site's
   repository, not of the Environment: a branch of the repository can read it
   and can therefore write previews, and nothing else. A fork gets no secret,
   so no preview.
-- The Worker serves `pr-<number>.<preview host>` when the list of sites has
-  an entry for `<preview host>` with `"preview": true` and the binding of the
+- The Worker serves `pr-N.preview.example.com` when the list of sites has
+  an entry for `preview.example.com` with `"preview": true` and the binding of the
   preview bucket. Every name that has its own entry is served as before;
   the preview is looked up only for a name the list does not hold, so a
   request to a live name costs what it cost.
@@ -67,7 +71,7 @@ given to a pull request and still be unable to move the live pointer.
 What was read before choosing: ADR 0001; `infrastructure/modules/cell/site.tf`
 (a token and a bucket are made for each site, the entry of the list holds the
 binding); the skill `using-cloudflare-r2`. Not verified: that the platform
-issues a certificate for `*.preview.<zone>` (the universal certificate
+issues a certificate for `*.preview.example.com` (the universal certificate
 covers one level only), and the behaviour of the platform's lifecycle age.
 
 ### Consequences
@@ -94,7 +98,7 @@ covers one level only), and the behaviour of the platform's lifecycle age.
 
 ## Pros and Cons of the Options
 
-### A preview bucket for each site, written by the pull request's own job
+### A preview bucket for each site
 
 - Good, because the token cannot touch the live bucket.
 - Good, because one site's token never reaches another site's preview.
@@ -122,6 +126,7 @@ covers one level only), and the behaviour of the platform's lifecycle age.
 
 ## More Information
 
-The workflow is `.github/workflows/site.yml`; how a site calls it is in
-the skill `calling-the-site-workflow`. What the platform must create is
+The workflow is `.github/workflows/site-preview.yml`, called for `www/` by
+`www-preview.yml`; the live workflow and how a site calls it are in the skill
+`calling-the-site-workflow`. What the platform must create is
 listed in the pull request that introduced this record.

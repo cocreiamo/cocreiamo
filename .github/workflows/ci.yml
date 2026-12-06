@@ -153,17 +153,12 @@ jobs:
       working-directory: www
       status: true
       attest: true
-      # Skipped until the platform sets the variable PREVIEW_BUCKET (ADR 0002 of services/sites).
-      preview: true
-      preview-host: preview.cocreiamo.com
     # The status page asks a token of the run (id-token), which names this repository to the monitor;
-    # the attestation of the site's build provenance needs id-token and attestations; the preview job
-    # says where the preview is on the pull request (pull-requests).
+    # the attestation of the site's build provenance needs id-token and attestations.
     permissions:
       contents: read
       id-token: write
       attestations: write
-      pull-requests: write
     # The token of the site is a secret of the Environment the called jobs name, and reaches them
     # only when inherited; this repository holds no secret of its own.
     secrets: inherit # zizmor: ignore[secrets-inherit]

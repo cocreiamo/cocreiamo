@@ -88,8 +88,8 @@ It rewrites the pointer, uploads nothing, and prints the versions kept.
 
 ## Previews of pull requests
 
-A site that calls `site.yml` with `preview: true` and `preview-host: <host>`
-gets, for each pull request of its own repository, the built site at
+A site whose repository calls `site-preview.yml` (from a workflow that runs on
+`pull_request` only) with `preview-host: <host>` gets, for each pull request of its own repository, the built site at
 `https://pr-<number>.<host>/`. It is written to the preview bucket of the
 site under `pr-<number>/` (`site publish ... --prefix pr-<number>/`) with a
 token that reaches that bucket alone, kept as the variable `PREVIEW_BUCKET`

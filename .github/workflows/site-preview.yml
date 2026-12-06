@@ -1,0 +1,98 @@
+name: Site preview
+
+# Reusable: builds the site of the calling repository for a pull request of its own and publishes
+# it to the preview bucket of the site, under pr-<number>/ (ADR 0002 of services/sites). It is
+# not part of the checks that gate a merge: the caller runs on pull_request alone, so the merge
+# queue and ci.yml hold no secret. The token it reads reaches the preview bucket only and cannot
+# write the live site, which lives in an Environment that only the default branch enters. A pull
+# request from a fork gets no secret and no preview, and the job is skipped while the variable
+# PREVIEW_BUCKET of the repository is not set.
+
+on:
+  workflow_call:
+    inputs:
+      working-directory:
+        description: The folder of the monorepo that holds the site (its package.json)
+        type: string
+        default: .
+      folder:
+        description: The folder, inside the working directory, the build writes the site to
+        type: string
+        default: _site
+      headers:
+        description: JSON file of the headers the site adds to the common ones; empty for none
+        type: string
+        default: headers.json
+      preview-host:
+        description: The name the previews are served under (pr-<number>.<preview-host>), the entry of the list of sites that names the preview bucket
+        type: string
+      tools-ref:
+        description: The commit of cocreiamo/cocreiamo the actions of services/sites are taken from; empty for the commit of the run
+        type: string
+        default: ""
+      timeout-minutes:
+        description: The budget of one job, in minutes; the job fails beyond it
+        type: number
+        default: 15
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && vars.PREVIEW_BUCKET != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.timeout-minutes }}
+    permissions:
+      contents: read
+      pull-requests: write
+    concurrency:
+      group: site-preview-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: ${{ hashFiles(format('{0}/.node-version', inputs.working-directory)) != '' && format('{0}/.node-version', inputs.working-directory) || '.node-version' }}
+          cache: npm
+          cache-dependency-path: "**/package-lock.json"
+      - run: npm ci
+        working-directory: ${{ inputs.working-directory }}
+      - run: npm run build
+        working-directory: ${{ inputs.working-directory }}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cocreiamo/cocreiamo
+          ref: ${{ inputs.tools-ref || github.sha }}
+          path: .cache/tools
+          sparse-checkout: services/sites
+          persist-credentials: false
+      - uses: ./.cache/tools/services/sites # zizmor: ignore[self-repository]
+        with:
+          folder: ${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}
+          headers: ${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}
+          prefix: ${{ format('pr-{0}/', github.event.pull_request.number) }}
+          bucket: ${{ vars.PREVIEW_BUCKET }}
+          account-id: ${{ secrets.PREVIEW_R2_ACCOUNT_ID }}
+          access-key-id: ${{ secrets.PREVIEW_R2_ACCESS_KEY_ID }}
+          secret-access-key: ${{ secrets.PREVIEW_R2_SECRET_ACCESS_KEY }}
+      # The caller must grant pull-requests: write; without it the address is
+      # still in the summary of the run.
+      - name: Say where the preview is
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIEW_URL: ${{ format('https://pr-{0}.{1}/', github.event.pull_request.number, inputs.preview-host) }}
+          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          echo "Preview: $PREVIEW_URL" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment "$PULL_REQUEST" --repo "$REPOSITORY" --edit-last --create-if-none \
+            --body "Preview of this pull request: $PREVIEW_URL (not indexed; removed after 14 days)"
