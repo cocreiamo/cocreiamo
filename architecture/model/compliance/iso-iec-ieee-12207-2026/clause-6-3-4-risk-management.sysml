@@ -1,7 +1,7 @@
 /* ISO/IEC/IEEE 12207:2026, clause 6.3.4, in the organization's words.
  *
  * Evidence: risks/ (register, review cycle and seven records in the form of the organization); decision 2026-12-03-the-founder-works-alone-as-a-freelancer; infrastructure ADR 0006 (accepted risk); skill one-way-doors.
- * Gap: Impact and likelihood of the seven risks are confirmed by the founder; the first review of the cycle has not been held. Work: work/2026-12-03-process-and-risk-review-cycle.md (open)
+ * Gap: Impact and likelihood of the seven risks are confirmed by the founder; the first review of the cycle has not been held; a scheduled job prepares each month's review (requirement theMonthlyReviewIsPreparedByAScheduledJob, workflow review.yml, disabled until its credentials are entered). Work: work/2026-12-03-process-and-risk-review-cycle.md (open)
  */
 package Iso12207Clause634 {
     private import Traceability::*;
