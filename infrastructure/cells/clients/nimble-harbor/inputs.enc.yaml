@@ -87,12 +87,16 @@ zones:
         dnssec: ENC[AES256_GCM,data:C45CNyWl0qU=,iv:2y73kDXNLTGTPTQPX5VDld+bhF25GdVix1z+xjdYvQE=,tag:gmJQ9ad2MFm6+EiGWHs1Fg==,type:str]
         id: ENC[AES256_GCM,data:9PKGSLfv1y+r7l5FwsKyZIz6FH+HUoQys6LmOLFj8Jo=,iv:r4N2ziqTR1im9VH/Wkiurd76w7o3sGS++nfIvLlMmWk=,tag:jlhD2kWypOiOvEN5LfhYIA==,type:str]
         name: ENC[AES256_GCM,data:60KrvnTm4QOIWCdaqnYOcA==,iv:SNDm77RoLrpESfuh+AOTQGhqxi35QaGQh6EhIORkvaA=,tag:NS3n3CIJQbVQj0cnsois0Q==,type:str]
+watched_sites:
+    nimble-harbor-www:
+        repository: ENC[AES256_GCM,data:p1CyKj2t6vP/66I5N/ZwUQ==,iv:kseg7JK4ZpOO5egpszIi3QFA7sipDemn7tGRbmNrKag=,tag:ioS+1WJ2+k2hbPdIOf9b3A==,type:str]
+        hostname: ENC[AES256_GCM,data:weMT7xhhB6r+vCSj0fO2ag==,iv:dgo+yUzNj6CSMujBndj4grkLYdpekzjV1r6XAsbHVwo=,tag:RWkXghTwO7I6u4nPwLoebA==,type:str]
 sops:
     gcp_kms:
         - created_at: "2026-12-04T14:32:43Z"
           enc: CiQASNTjEm+IVh1LjIuomlNvsoelc39QUh5jXBJbSFZrZqpGItsSSQAQ32Dr/5wRZcF957S1g5rdDPnyXjGK881W7LaELz7mKXZ0YfELgfjgWoyAYYKJmCgyhkM+suIrAErJSPF8kJPpkybak6nPqRA=
           resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
-    lastmodified: "2026-12-04T14:32:43Z"
-    mac: ENC[AES256_GCM,data:ycUaeLL8bJJAVIBZmPbIsglY1atS7/DzPoBoAJFM9jB3GUavHWaZnTGHr/Ak9YhXjL7bXQ6iV/5Pudz/D5Qfq9nQnIUuuwI1woOuYQCxP6GqlO8KTKQq1l2a93YfYzIv4KJZxsdZnR472ZsR3ryDhMCtCp0J1iQ6MmgEdQTaGXw=,iv:Oq8Ku/Hg8VmgEGfwmV0IxxQenWO2f1HLcXrWiW89NXg=,tag:kQ/x3Wp7i4Qp5pePfqNE5Q==,type:str]
+    lastmodified: "2026-12-06T07:42:00Z"
+    mac: ENC[AES256_GCM,data:MSKCGC0qzd5wLk3OmBPvMCQ6gW5Q4vtBgPup/CuKtVDjAvXEc2NXoilmNrBPqsU1PV4Hu2wZSPzJTFKlkQu2kvb3630FAYgU3TTt7yHSofRcc5ah2/54ZT99VByMDZZk1My+wONgWCv5XuTZy8qtWbPvEClIMwgM/eUvBWtv0wk=,iv:4ocGdFXrwsFzmjoBs8x8JYmRxleWritadWI4wZnYAX0=,tag:TwchUPDIq27uc0wuQZxShQ==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3
