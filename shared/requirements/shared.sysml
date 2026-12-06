@@ -16,6 +16,11 @@ package Shared {
     part def Toolchain;
     part def ResourceOwner;
     part def ReleaseGate;
+    part def StatusSite;
+    part def PersonalAssistant;
+    part def Router;
+    part def ProductObservability;
+    part def BackupService;
 
     // When a fitness function runs.
     enum def Trigger {
@@ -36,6 +41,11 @@ package Shared {
     }
     part owners : ResourceOwner;
     part gate : ReleaseGate;
+    part statusSite : StatusSite;
+    part assistant : PersonalAssistant;
+    part router : Router;
+    part observability : ProductObservability;
+    part backups : BackupService;
 
 }
 

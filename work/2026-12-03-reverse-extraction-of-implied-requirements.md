@@ -31,7 +31,7 @@ This item starts when the profile of [`2026-12-03-compliance-profile-12207-2026`
 
 ## Found, not written
 
-Rules of the skills that no requirement states yet, below the cap of forty:
+Rules of the skills that no requirement states yet, below the cap of forty (the cap was not reached after the merge of duplicates):
 
 - The plan of a wave lives in the repository, never only in the notes of a session (`composing-agents`, rule 4).
 - A handover states what is in flight, what was decided, what is next, what must not be done and what is unverified (`composing-agents`, rule 5).
@@ -56,4 +56,4 @@ The technology skills (`using-keycloak`, `using-openbao`, `using-postgresql-oaut
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: created from the founder's words on the migration plan.
-- 2026-12-06, lane 4c (sonnet) from cocreiamo: backward extraction for the platform and shared parts. The skills of `shared/skills/` were read for their "must", "never" and "shall" rules, and each was compared with the 227 requirements of `shared/requirements/`. The tests of `shared/tests/` all name a verification (no orphan test), so the gaps are in the skills. Forty requirements are written, ranked by risk (security and one-way doors first, then triage and judging, then records and comments), each `proposed`, with a source decision, a framed concern and its verification pending.
+- 2026-12-06, lane 4c (sonnet) from cocreiamo: backward extraction for the platform and shared parts. The skills of `shared/skills/` were read for their "must", "never" and "shall" rules, and each was compared with the 227 requirements of `shared/requirements/`. The tests of `shared/tests/` all name a verification (no orphan test), so the gaps are in the skills. Thirty-six requirements are written (three rules about never weakening a check are one requirement; two more rules are not written because a requirement of the architecture or governance model already states them: an agent keeps no private memory is `instanceKeepsNoMemory`, an autonomous agent never changes its governing mechanism is `governancePathsChangeOnlyWithTheFoundersApproval`), ranked by risk (security and one-way doors first, then triage and judging, then records and comments), each `proposed`, with a source decision, a framed concern and its verification pending.

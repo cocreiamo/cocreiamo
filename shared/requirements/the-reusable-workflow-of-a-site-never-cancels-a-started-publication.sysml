@@ -7,7 +7,7 @@ package TheReusableWorkflowOfASiteNeverCancelsAStartedPublication {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-30-a-site-repository-holds-no-model-of-its-own"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A cancelled publication leaves a site half published."; status = RequirementStatus::proposed; }
-        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
+        frame FounderHasALowCognitiveLoad::founderHasALowCognitiveLoad;
         subject tools : Toolchain;
     }
 

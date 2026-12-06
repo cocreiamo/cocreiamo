@@ -7,7 +7,7 @@ package TheStateOfAPullRequestIsReadAfterEachCommandThatChangesIt {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Characteristics { type = RequirementType::quality; rationale = "A toggle that failed on a gateway error cancelled a heavy run without being noticed."; status = RequirementStatus::proposed; }
-        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
+        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
     }
 

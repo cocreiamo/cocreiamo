@@ -5,7 +5,7 @@ title: "Ephemeral Kubernetes clusters test what will run on Kubernetes"
 type: work-item
 state: future
 created: "2026-12-06"
-satisfies: [everyRunThatTestsWhatRunsOnTheOrchestratorUsesAClusterOfItsOwn]
+satisfies: [eachRunThatTestsAComponentForAClusterUsesAClusterOfItsOwn]
 owner: platform
 author: copilot / parent-session (opus) from cocreiamo
 links: []
@@ -22,4 +22,4 @@ State `future`: asked by the founder on 2026-12-06 («restato non ora, ma apri i
 ## Log
 
 - 2026-12-06, copilot / parent-session (opus): recorded at the founder's word; nothing is started.
-- 2026-12-06, lane 4c (sonnet) from cocreiamo: the capability is written as the proposed requirement `everyRunThatTestsWhatRunsOnTheOrchestratorUsesAClusterOfItsOwn` in `shared/requirements/`, with its verification pending, so that it stays visible as not yet satisfied; the item stays `future`.
+- 2026-12-06, lane 4c (sonnet) from cocreiamo: the capability is written as the proposed requirement `eachRunThatTestsAComponentForAClusterUsesAClusterOfItsOwn` in `shared/requirements/`, with the verification pending, so that it stays visible as not yet satisfied; the item stays `future`.

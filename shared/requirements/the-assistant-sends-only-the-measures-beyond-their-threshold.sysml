@@ -8,13 +8,13 @@ package TheAssistantSendsOnlyTheMeasuresBeyondTheirThreshold {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-status-portal-and-no-backstage"; }
         @Characteristics { type = RequirementType::functional; rationale = "The founder is told what needs attention and nothing else."; status = RequirementStatus::proposed; }
         frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
-        subject tools : Toolchain;
+        subject tools : PersonalAssistant;
     }
 
-    satisfy theAssistantSendsOnlyTheMeasuresBeyondTheirThreshold by toolchain;
+    satisfy theAssistantSendsOnlyTheMeasuresBeyondTheirThreshold by assistant;
 
     verification def test_the_assistant_sends_only_the_measures_beyond_their_threshold {
-        subject tools : Toolchain;
+        subject tools : PersonalAssistant;
         objective { verify theAssistantSendsOnlyTheMeasuresBeyondTheirThreshold; }
     }
 }

@@ -1,9 +1,9 @@
-package TheTokensOfTheEdgeProviderAreThreeAndNarrow {
+package EachTokenOfTheEdgeProviderHoldsOnlyWhatItsJobNeeds {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement theTokensOfTheEdgeProviderAreThreeAndNarrow {
-        doc /* The tokens of the edge provider of the platform shall be three: one that reads, one that applies resources and never creates or changes a token, and one that changes tokens and nothing else. */
+    requirement eachTokenOfTheEdgeProviderHoldsOnlyWhatItsJobNeeds {
+        doc /* Each token of the edge provider of the platform shall hold only the permissions that its job needs, the token that applies resources holding none that creates or changes a token. */
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-identity-secrets-and-certificates"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "The token that changes resources must not be able to widen itself."; status = RequirementStatus::proposed; }
@@ -11,10 +11,10 @@ package TheTokensOfTheEdgeProviderAreThreeAndNarrow {
         subject tools : Toolchain;
     }
 
-    satisfy theTokensOfTheEdgeProviderAreThreeAndNarrow by toolchain;
+    satisfy eachTokenOfTheEdgeProviderHoldsOnlyWhatItsJobNeeds by toolchain;
 
-    verification def test_the_tokens_of_the_edge_provider_are_three_and_narrow {
+    verification def test_each_token_of_the_edge_provider_holds_only_what_its_job_needs {
         subject tools : Toolchain;
-        objective { verify theTokensOfTheEdgeProviderAreThreeAndNarrow; }
+        objective { verify eachTokenOfTheEdgeProviderHoldsOnlyWhatItsJobNeeds; }
     }
 }
