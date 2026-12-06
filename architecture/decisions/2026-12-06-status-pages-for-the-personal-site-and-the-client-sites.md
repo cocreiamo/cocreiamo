@@ -2,7 +2,7 @@
 id: "2026-12-06-status-pages-for-the-personal-site-and-the-client-sites"
 date: "2026-12-06"
 decided: "The personal site gets its status page, and so do the two client sites another host serves: the platform does not serve them, so their cells list them as watched only, with a page at status.<name> and no bucket."
-words: '«si pagina di stato. aggiungi pagina di stato anche per [the two clients].»'
+words: "«si pagina di stato. aggiungi pagina di stato anche per [the two clients].»"
 supersedes: none
 authorises: []
 scope: ""
