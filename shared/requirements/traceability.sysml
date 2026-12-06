@@ -82,7 +82,7 @@ package Traceability {
     // Where a requirement stands (requirements/requirements-model.md, rule 18). An absent
     // status is proposed. A baselined requirement is listed with its digest in
     // requirements/baseline.toml, which only a decision of the founder changes.
-    enum def Status {
+    enum def RequirementStatus {
         enum proposed;
         enum approved;
         enum baselined;
@@ -100,7 +100,7 @@ package Traceability {
         attribute priority : Priority [0..1];
         attribute stability : Stability [0..1];
         // Absent means proposed.
-        attribute status : Status [0..1];
+        attribute status : RequirementStatus [0..1];
         // The id of a risk record (the name of its file in risks/ of architecture/).
         attribute risk : ScalarValues::String [0..1];
     }

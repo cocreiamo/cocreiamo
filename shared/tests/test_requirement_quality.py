@@ -211,7 +211,7 @@ def test_applicability_kinds_are_four(model):
     assert enumeration_values(model, "RequirementType") == set(tt.TYPES)
     assert enumeration_values(model, "Priority") == set(tt.PRIORITIES)
     assert enumeration_values(model, "Stability") == set(tt.STABILITIES)
-    assert enumeration_values(model, "Status") == set(tt.STATUSES)
+    assert enumeration_values(model, "RequirementStatus") == set(tt.STATUSES)
 
 
 def test_applicability_kinds_are_four_detects_violation():
