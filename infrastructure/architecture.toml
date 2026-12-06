@@ -35,6 +35,7 @@ host = "Hosting platform"
 "unit:edge" = "edge: forgets the redirects the cells hold; deleted when every cell is applied"
 "unit:sites" = "sites: the deploy token of the Worker and the registry of the sites"
 "unit:build-cache" = "build-cache: the bucket and tokens of the cache"
+"unit:backups" = "backups: the buckets and tokens of the nightly backups"
 "unit:status" = "status: database, queue and deploy token of the monitor"
 "unit:monitoring" = "monitoring: heartbeat of the drift check"
 "unit:cells" = "cells: one tenant each, with its zones, mail, sites, status pages and project"
@@ -43,6 +44,7 @@ host = "Hosting platform"
 "edge:site-buckets" = "One bucket for each site"
 "edge:cache-worker" = "Worker: build-cache"
 "edge:cache-bucket" = "Bucket: build cache and mirror"
+"edge:backup-buckets" = "Buckets: nightly backups"
 "edge:status-worker" = "Worker: status"
 "edge:site-list" = "The one list of the sites"
 "edge:status-store" = "Database and queue of the status pages"
@@ -104,6 +106,21 @@ what = "creates, with rules of age"
 from = "unit:build-cache"
 to = "repo:build-cache"
 what = "writes its tokens"
+
+[[edges]]
+from = "unit:backups"
+to = "edge:backup-buckets"
+what = "creates, with rules of age"
+
+[[edges]]
+from = "unit:backups"
+to = "repo:cocreiamo"
+what = "writes the credentials of the backup"
+
+[[edges]]
+from = "unit:backups"
+to = "repo:cocreiamo-private"
+what = "writes the credentials of the backup"
 
 [[edges]]
 from = "repo:sites"

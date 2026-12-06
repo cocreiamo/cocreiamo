@@ -32,6 +32,7 @@ flowchart LR
         unit_edge["edge: forgets the redirects the cells hold; deleted when every cell is applied"]
         unit_sites["sites: the deploy token of the Worker and the registry of the sites"]
         unit_build_cache["build-cache: the bucket and tokens of the cache"]
+        unit_backups["backups: the buckets and tokens of the nightly backups"]
         unit_status["status: database, queue and deploy token of the monitor"]
         unit_monitoring["monitoring: heartbeat of the drift check"]
         unit_cells["cells: one tenant each, with its zones, mail, sites, status pages and project"]
@@ -42,6 +43,7 @@ flowchart LR
         edge_site_buckets["One bucket for each site"]
         edge_cache_worker["Worker: build-cache"]
         edge_cache_bucket["Bucket: build cache and mirror"]
+        edge_backup_buckets["Buckets: nightly backups"]
         edge_status_worker["Worker: status"]
         edge_site_list["The one list of the sites"]
         edge_status_store["Database and queue of the status pages"]
@@ -64,6 +66,9 @@ flowchart LR
     unit_cells -->|"attaches the names"| edge_sites_worker
     unit_build_cache -->|"creates, with rules of age"| edge_cache_bucket
     unit_build_cache -->|"writes its tokens"| repo_build_cache
+    unit_backups -->|"creates, with rules of age"| edge_backup_buckets
+    unit_backups -->|"writes the credentials of the backup"| repo_cocreiamo
+    unit_backups -->|"writes the credentials of the backup"| repo_cocreiamo_private
     repo_sites -->|"deploys"| edge_sites_worker
     repo_build_cache -->|"deploys"| edge_cache_worker
     repo_cocreiamo_www -->|"calls the workflow of a site"| repo_cocreiamo

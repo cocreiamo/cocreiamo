@@ -17,7 +17,11 @@ touches: []
 
 ## Description
 
-What is to be done or what was found, and the acceptance: how one sees it is done.
+What is to be done or what was found, and the acceptance: how one sees it is done. Where users validate the result, the Log gets one line with the founder's summary of the feedback, aggregated and without names; no record per client.
+
+## Interface
+
+Only for a problem report with `integration: <folder>/<interface>` in the front matter: the interface by its neutral name, the two folders, what each side expected and what it got. Delete the section for any other record.
 
 ## Evidence
 
