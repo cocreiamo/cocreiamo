@@ -35,6 +35,7 @@ jobs:
       id-token: write
     outputs:
       changes: ${{ steps.plan.outputs.changes }}
+      plan: ${{ steps.plan.outcome }}
       summary: ${{ steps.summary.outputs.found }}
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
@@ -90,8 +91,9 @@ jobs:
   report:
     name: Record the difference
     needs: drift
-    # A difference, or a run that failed after it wrote a summary.
-    if: always() && needs.drift.outputs.summary == 'true' && (needs.drift.result == 'failure' || needs.drift.outputs.changes == 'true')
+    # A difference, or a comparison that failed after it wrote a summary: not a
+    # later step of the job (the search of the logs), which says nothing of the resources.
+    if: always() && needs.drift.outputs.summary == 'true' && (needs.drift.outputs.plan == 'failure' || needs.drift.outputs.changes == 'true')
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     # Entered only from main: the key of the App that opens pull requests is

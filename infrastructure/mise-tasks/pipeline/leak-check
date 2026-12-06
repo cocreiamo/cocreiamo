@@ -30,6 +30,9 @@ PUBLIC = (
     # The company site publishes from the public monorepo, whose name is in
     # every log of this repository; a client's site never publishes from here.
     r"cells/mellow-river/inputs\.enc\.yaml: sites\.mellow-river-www\.repository",
+    # The roadmap publishes from the same public monorepo
+    # (architecture/decisions/2026-12-05-the-roadmap-publishes-from-the-monorepo.md).
+    r"cells/mellow-river/inputs\.enc\.yaml: sites\.mellow-river-roadmap\.repository",
     # The private monorepo is named in the public code (its Environments and rules), so its name
     # is no secret either.
     r"cells/swift-lagoon/inputs\.enc\.yaml: sites\.swift-lagoon-www\.repository",
