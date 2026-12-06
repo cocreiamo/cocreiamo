@@ -10,6 +10,7 @@ package NamingRegisterWellFormed {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-naming-is-standardised-by-class-formulas"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "The naming check reads the register, so its entries must be complete."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

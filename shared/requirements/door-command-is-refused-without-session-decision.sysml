@@ -8,7 +8,8 @@ package DoorCommandIsRefusedWithoutSessionDecision {
              * session exists. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
-        @Characteristics { type = RequirementType::functional; rationale = "A one-way door must pass the founder's decision before it is opened."; }
+        @Characteristics { type = RequirementType::functional; rationale = "A one-way door must pass the founder's decision before it is opened."; priority = Priority::essential; stability = Stability::stable; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

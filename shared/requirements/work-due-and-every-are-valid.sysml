@@ -9,6 +9,7 @@ package WorkDueAndEveryAreValid {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-dates-written-in-files-become-backlog-work"; }
         @Characteristics { type = RequirementType::functional; rationale = "A malformed date would make the due scan skip a duty without saying so."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
     }
 

@@ -10,6 +10,7 @@ package LearningsWellFormed {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-nothing-left-to-memory"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Tools sort and promote learnings by their fields."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

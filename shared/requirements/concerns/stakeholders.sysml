@@ -7,4 +7,5 @@ package Stakeholders {
     part def Founder;
     part def FactoryAgents;
     part def AiAssistant;
+    part def Subtenants;
 }

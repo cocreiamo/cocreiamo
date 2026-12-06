@@ -9,6 +9,7 @@ package BuildsShareARemoteCacheAndRunOnlyAffectedTargets {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "Hosted runs stay fast as the monorepo grows."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
     }
 

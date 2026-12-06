@@ -8,6 +8,7 @@ package LearningIdsUnique {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-nothing-left-to-memory"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "A learning is cited by its id, so the id must name one file."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

@@ -9,6 +9,7 @@ package WorkBranchesAreShortLived {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-branch-governance-and-the-doubtful-cases-of-the-night"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A long-lived branch is an integration that is postponed and a conflict that grows; unfinished work that is merged sits behind a flag."; }
+        frame FounderKnowsTheStateWithoutAsking::founderKnowsTheStateWithoutAsking;
         subject tools : Toolchain;
         // The most days since the last commit of a work branch. 2 is the
         // value the founder approved on 2026-12-04, an assumption to be

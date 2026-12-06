@@ -9,6 +9,7 @@ package OneWayDoorsListWellFormed {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "The session hook reads the list of one-way doors to refuse commands."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

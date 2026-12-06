@@ -10,6 +10,7 @@ package ABazelCallStartsFromOneEnvironment {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-ci-and-checks-run-in-parallel-and-generated-files-are-not-committed"; }
         @Characteristics { type = RequirementType::quality; rationale = "A call from another environment starts another server, which costs memory and time and fails with an environmental error."; }
+        frame FounderCostsAreLowAndPredictable::founderCostsAreLowAndPredictable;
         subject tools : Toolchain;
     }
 
