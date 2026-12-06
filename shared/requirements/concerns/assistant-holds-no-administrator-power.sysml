@@ -2,7 +2,7 @@ package AssistantHoldsNoAdministratorPower {
     private import Stakeholders::*;
 
     concern assistantHoldsNoAdministratorPower {
-        doc /* The AI assistant never holds administrator powers. */
+        doc /* AI assistant, confirmed by the founder on 2026-12-03: "never holds administrator powers". */
         subject organization : Organization;
         stakeholder assistant : AiAssistant;
     }
