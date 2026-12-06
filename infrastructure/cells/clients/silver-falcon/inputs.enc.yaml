@@ -105,12 +105,16 @@ zones:
         dnssec: ENC[AES256_GCM,data:V5ujfT5Ceig=,iv:+6DRr0kPQV6g468XUUaIizkr8h0ltbXHV9Ync0HtWJ4=,tag:qUSTBsSgppREwpe+qz9KcA==,type:str]
         id: ENC[AES256_GCM,data:Rfs620NFPSKS6fz/hFNIseB9KKwxw1p1sux8xn2WNwk=,iv:KtuY0XCOXjpprPlMHFu3p/Rw32Zs/D4d7GY1Oi9LJ7g=,tag:zZ0Xp9Cq5EcLcQqGjO9BNg==,type:str]
         name: ENC[AES256_GCM,data:4vljdx0dY4vHxPRqyeg=,iv:NsAGnEd9AIUjU9znI+/OlOnbrfk4K7RBJ2MQQumGtHI=,tag:uWBoPJCDH4AKNpi4yWmCug==,type:str]
+watched_sites:
+    silver-falcon-www:
+        repository: ENC[AES256_GCM,data:mvaz5yIjYGtEBzCmrC4=,iv:4E2xOdLvN4pIVteu/fa54D32tBkUkjKXL9MXOmaDe+k=,tag:X4pFlM7ztk/L9BEcl7iQjQ==,type:str]
+        hostname: ENC[AES256_GCM,data:GJ0soHcTv/NuuSLwbTw=,iv:RAJA2L8XjF1QXn59fybMuNodjjnAQksA4sRESFjFTyQ=,tag:8VouvSeDLsTJf2Adw5Vqww==,type:str]
 sops:
     gcp_kms:
         - created_at: "2026-12-04T14:32:43Z"
           enc: CiQASNTjEjIfFmqpx104TDkgOREXPmIlQCvaSY9a3mPveuksjZwSSQAQ32DrfqWFj42JyIrbzSzyOyKjytZGnigC8KZsaD7xE7cca+WzylFH9Nr6bk8KBWPqPfbkk2rVfXEBZniVMmdKTnB/lWcs0JE=
           resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
-    lastmodified: "2026-12-04T14:32:43Z"
-    mac: ENC[AES256_GCM,data:/28JCiQ26rVnohj48b729CMdg6Z/R+Hhe+j00QfGKrHuVQQTAZ0kcJtRRtUg9zHHyZsUDvuSIYkLUcu95p8AQGE5LreQ6XcTijMi1xUezTx99QW2wI2DDV7bMpRrnGsLf5R6A2Z+IeXQp+6MIz2lKi3j8yn/8lQFI2RU54Ahfy0=,iv:Xt78rynx1klJqIEjk70RX3xAcdTsVbExi4aS9CehZTs=,tag:HfQdmSNitvzAKmwsjOjLtw==,type:str]
+    lastmodified: "2026-12-06T07:42:00Z"
+    mac: ENC[AES256_GCM,data:DQwpsEzCJ36OHTHNg5AC0LzuRB8LN6Fx49BsR6wHjMPojxXRTTblpTW917vf4r/HMXIPNvm8zTGrOgMIzlDEBj8NNmHF/yl0MmcqD/WXk6rgRsPVLxxtDSyX5MR392MC9FBurpJsAGAWLfKHamXYackgNfNeBUAZL45toB28geo=,iv:G47DTjuYHjk4jXhJX3B6CIMrvo362WfYpZQt9AyTh00=,tag:+hCVVbooXUjMdn3ll3koeA==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

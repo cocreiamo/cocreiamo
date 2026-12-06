@@ -1036,6 +1036,70 @@ def test_incident_is_recorded_before_any_fix_and_closed_with_a_protection_detect
     assert postmortem_faults(None, stems)
 
 
+# ---- A closed incident has a postmortem, a learning or a reason ---------------------------
+
+NO_POSTMORTEM = re.compile(
+    r"(?im)^(?:- )?(?:[^\n]*?: )?no postmortem needed: \S+( \S+){2,}"
+)
+
+
+def closed_incident_faults(incidents, postmortem_incidents, learning_texts):
+    """The closed incidents (work records of type incident, state done or dropped) that
+    leave nothing behind: no postmortem names them, no learning cites them, and no line of
+    their Log says `no postmortem needed:` with a reason of at least three words. An open
+    incident is not yet due. incidents maps a file stem to (fields, text)."""
+    faults = []
+    for stem, (fields, text) in sorted(incidents.items()):
+        fields = fields or {}
+        if fields.get("type") != "incident":
+            continue
+        if fields.get("state") not in ("done", "dropped"):
+            continue
+        if stem in postmortem_incidents or NO_POSTMORTEM.search(text):
+            continue
+        if any(stem in learning for learning in learning_texts):
+            continue
+        faults.append(
+            f"{stem}: closed with no postmortem, no learning that cites it and no "
+            "line `no postmortem needed: <reason>`"
+        )
+    return faults
+
+
+def test_every_closed_incident_has_a_postmortem_a_learning_or_a_reason(records):
+    work = records / "work"
+    if not work.is_dir():
+        work = records.parent / "work"
+    incidents = {}
+    for path in sorted(work.glob("*.md")):
+        text = path.read_text()
+        incidents[path.stem] = (front_matter(text), text)
+    postmortems = set()
+    for path in (records / "postmortems").glob("*.md"):
+        if path.name != "README.md":
+            postmortems.add((front_matter(path.read_text()) or {}).get("incident"))
+    learnings = [p.read_text() for p in (records / "learnings").glob("*.md")]
+    assert not closed_incident_faults(incidents, postmortems, learnings)
+
+
+def test_every_closed_incident_has_a_postmortem_a_learning_or_a_reason_detects_violation():
+    stem = "2026-12-04-a-failed-run"
+    fields = {"type": "incident", "state": "done"}
+    closed = {stem: (fields, "## Log\n- closed\n")}
+    assert closed_incident_faults(closed, set(), [])
+    assert closed_incident_faults(closed, {stem}, []) == []
+    assert closed_incident_faults(closed, set(), [f"cites work/{stem}.md"]) == []
+    line = "- 2026-12-04: no postmortem needed: one run, no data lost\n"
+    assert closed_incident_faults({stem: (fields, line)}, set(), []) == []
+    assert closed_incident_faults(
+        {stem: (fields, "- no postmortem needed: ok\n")}, set(), []
+    )
+    opened = {stem: ({"type": "incident", "state": "open"}, "")}
+    assert closed_incident_faults(opened, set(), []) == []
+    other = {stem: ({"type": "work-item", "state": "done"}, "")}
+    assert closed_incident_faults(other, set(), []) == []
+
+
 # ---- R26: a standing authorisation has scope, class and end -----------------------------
 
 END = re.compile(r"^(\d{4}-\d{2}-\d{2}|event: .+|until revoked)$")

@@ -128,6 +128,24 @@ variable "company_sending" {
   }
 }
 
+variable "watched_sites" {
+  description = "The sites another host serves, which the cell only watches: each keyed by its tenant's codename and the name of the site, with the name it answers at and the repository it is published from. Each has a status page at status.<name> (ADR-0017)."
+  type = map(object({
+    repository = string
+    hostname   = string
+  }))
+  default = {}
+
+  validation {
+    condition     = alltrue([for site in var.watched_sites : anytrue([for zone in var.zones : site.hostname == zone.name || endswith(site.hostname, ".${zone.name}")])])
+    error_message = "A watched site answers at a name of a zone of this cell."
+  }
+  validation {
+    condition     = length(setintersection(keys(var.watched_sites), keys(var.sites))) == 0
+    error_message = "A site is either served by the platform or only watched, not both."
+  }
+}
+
 variable "sites" {
   description = "The sites, each keyed by its tenant's codename and the name of the site: the repository that builds it, the bucket it is served from and the name it answers at."
   type = map(object({

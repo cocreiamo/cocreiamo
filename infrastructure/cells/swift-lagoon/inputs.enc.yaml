@@ -138,7 +138,7 @@ sops:
         - created_at: "2026-12-04T14:32:43Z"
           enc: CiQASNTjEmQOgj9S+yyH1IiGPFCmafkLL/lJ07JsrGokugzc0s8SSQAQ32Dr44Bc0Kkq3lVME2+NLIFKnqAAJojfu+jsiQOe+G3vXskIa5YEf2eEwpvAd7L6oMxSJitwMf+y7CREzD+DTu8Xji7wkts=
           resource_id: projects/cocreiamo-infrastructure/locations/europe/keyRings/infrastructure/cryptoKeys/secrets-plan
-    lastmodified: "2026-12-04T23:44:20Z"
-    mac: ENC[AES256_GCM,data:CgPcp/u+GXef6BygnOR+iP14GSijG3g5WURENaRkDtdK7914pKG6kKY20iOV+w5G+brFHaJLVPZM0klPjfx0ztcXz38i2mcnA2iGVNV18J1RMi7V8fGRIFxDc6Lj4RjkJSNHZRPgO6k2SyIpH1POn4IcZkHmtSjg+9EbCIGav5I=,iv:tib0xCbmAMAUFsFJl3cdMU5Tx5sjXwpQc3tH1gm+ZmE=,tag:dip6NCILbQsStk7r60S7Cg==,type:str]
+    lastmodified: "2026-12-06T07:42:01Z"
+    mac: ENC[AES256_GCM,data:Ajj46oUZB+LqP+9FIsWAJnZc1HhYUZhw6G2JJ3V3zZpt1Bi41kabZdWZSbRrQhXqNA/OuSdKW79dRq2lvtz5QLSQP4u5C07xh2neceQs+3cgYntLlA2LjPFpj2NMBHDpgtz8mMGtdHcWQ8WurROK4ORPngK8ogaixxPDJxg57sU=,iv:RxT5q96FV2YUBQKZx+oz2Q2RrDrRQBAStmq82xm87OQ=,tag:rWv4JbnLvsqsF3gDSa87PQ==,type:str]
     unencrypted_suffix: _unencrypted
     version: 3.13.3

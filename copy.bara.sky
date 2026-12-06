@@ -2,6 +2,11 @@
 # the green ref of that folder (skills/releasing-a-component, rule 9), to the
 # default branch of its own repository. Run it only through
 # `mise run //shared:components:update-mirror <folder>`.
+#
+# The way back (decision 2026-12-06-a-business-unit-is-an-application-built-on-anima):
+# a pull request on a mirror that a maintainer labels `import` becomes a pull
+# request on the monorepo, through
+# `mise run //shared:components:update-imports <folder>`.
 
 ORIGIN_URL = "https://github.com/cocreiamo/cocreiamo.git"
 MIRROR_AUTHOR = "Cocreiamo Mirror <info@cocreiamo.com>"
@@ -30,4 +35,32 @@ def mirror(folder, repository):
         ],
     )
 
+def import_pull_requests(folder, repository):
+    core.workflow(
+        name = folder + "-import",
+        # Only a pull request a maintainer labelled: the label is the gate
+        # that lets outside code run in the checks of the monorepo.
+        origin = git.github_pr_origin(
+            url = "https://github.com/cocreiamo/%s" % repository,
+            required_labels = ["import"],
+        ),
+        destination = git.github_pr_destination(
+            url = "https://github.com/cocreiamo/cocreiamo",
+            destination_ref = "main",
+            pr_branch = "import/%s-pr-${CONTEXT_REFERENCE}" % repository,
+            title = "chore(%s): import cocreiamo/%s#${GITHUB_PR_NUMBER}" % (folder, repository),
+            body = "Imported by Copybara from ${GITHUB_PR_URL}, by ${GITHUB_PR_USER}. Review it here; when it merges, the next mirror carries it and the pull request on the mirror is closed.",
+            update_description = True,
+        ),
+        origin_files = glob(["**"]),
+        # Only the folder: an outside change never reaches anything else.
+        destination_files = glob([folder + "/**"]),
+        # The contributor stays the author of the change.
+        authoring = authoring.pass_thru(MIRROR_AUTHOR),
+        mode = "CHANGE_REQUEST",
+        set_rev_id = False,
+        transformations = [core.move("", folder)],
+    )
+
 mirror("anima", "anima")
+import_pull_requests("anima", "anima")

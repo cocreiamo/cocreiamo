@@ -52,6 +52,10 @@ on:
         description: With preview, the name the previews are served under (the entry of the list of sites that names the preview bucket)
         type: string
         default: ""
+      attest:
+        description: Attest the build provenance of the published site; the caller then grants the job id-token write and attestations write
+        type: boolean
+        default: false
       timeout-minutes:
         description: The budget of one job, in minutes; the job fails beyond it
         type: number
@@ -131,8 +135,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ inputs.timeout-minutes }}
     environment: ${{ inputs.environment }}
+    # id-token and attestations are for the attestation of the build provenance (`attest`); a called
+    # job holds no more than its caller grants, so every caller grants both.
     permissions:
       contents: read
+      id-token: write
+      attestations: write
     # A publication or a rollback that started is never cancelled, and two
     # of one site never run together.
     concurrency:
@@ -155,6 +163,21 @@ jobs:
         with:
           name: site
           path: ${{ inputs.working-directory }}
+      # The site as published, in one archive whose bytes anyone can rebuild from the files (sorted,
+      # no dates, no owners), so that its digest is the subject of one attestation however many files.
+      - if: inputs.attest
+        id: archive
+        env:
+          SITE_FOLDER: ${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}
+        run: |
+          set -euo pipefail
+          tar --create --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+            --file "$RUNNER_TEMP/site.tar" --directory "$SITE_FOLDER" .
+      - if: inputs.attest
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ runner.temp }}/site.tar
+          subject-name: site
       - uses: ./.cache/tools/services/sites # zizmor: ignore[self-repository]
         with:
           folder: ${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}
