@@ -3,11 +3,12 @@ id: "2026-12-03-analysis-assumptions-validation-criteria-and-activation"
 scope: architecture
 title: "ISO 12207 gap: analysis records, validation criteria and activation records"
 type: work-item
-state: open
+state: done
 owner: founder
 author: author / architecture-profile-12207 (sonnet)
 priority: low
 created: "2026-12-03"
+closed: "2026-12-06"
 satisfies: [conformanceByProfile]
 links:
   - "work/2026-12-03-compliance-profile-12207-2026.md"
@@ -33,3 +34,4 @@ Done when a decision with an analysis carries its assumptions, a deploy leaves a
 - 2026-12-03, author / architecture-profile-12207 (sonnet): opened with the profile `model/compliance/iso-iec-ieee-12207-2026/`.
 - 2026-12-03, author / iso12207-gaps (opus): partly done. The forms are written without a new record type in [`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md): an `## Analysis` section for assumptions and results, the founder's aggregated summary as a line of the Log for validation, and a line of the closing Log with the run, the digest and the first check for activation. Left open for two reasons: the decision template belongs to `cocreiamo/.github` and does not yet carry the section, and the first activation line appears at the first deploy that follows.
 - 2026-12-04, author / close-the-12207-profile (sonnet): left open, for two reasons. (1) The decision template, with a place for the assumptions and the result of an analysis, is in `shared/references/templates/`, which another change owns; until it carries the section, the form is the `## Analysis` section of [`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md). (2) The first activation line appears at the first deploy that follows. The criteria of validation are written there; the founder's summary of feedback is a line of the Log, none yet.
+- 2026-12-06, author / close-the-12207-profile (opus): done, with the rest split. The decision template carries the `## Analysis` section (`shared/references/templates/decision.md`, rule 15 of `skills/recording-decisions/SKILL.md`); the work record template carries the founder's aggregated feedback line, with no per-client record; the activation line is rule 12 of `skills/releasing-a-component/SKILL.md`; the criteria of acceptance and validation are in [`strategy/life-cycle-records.md`](../architecture/strategy/life-cycle-records.md). The first activation line and the first summary of feedback can exist only after a deploy and a use that follow: [`first-activation-and-feedback-lines`](2026-12-06-first-activation-and-feedback-lines.md), `future`. Until then `conformanceByProfile` stays unsatisfied for clauses 6.4.10 and 6.4.11.

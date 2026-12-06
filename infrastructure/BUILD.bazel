@@ -29,6 +29,7 @@ pytest_suite(
 
 tofu_suite(
     units = [
+        "backups",
         "bootstrap",
         "build-cache",
         "email",

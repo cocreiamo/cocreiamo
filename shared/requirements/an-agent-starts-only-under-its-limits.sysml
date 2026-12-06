@@ -10,6 +10,7 @@ package AnAgentStartsOnlyUnderItsLimits {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An agent without a limit can exhaust the machine of the founder."; }
+        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
         subject tools : Toolchain;
     }
 

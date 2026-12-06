@@ -21,6 +21,7 @@ PIPELINE_WORKFLOWS = (
     "updates.yml",
     "promote.yml",
     "mirror.yml",
+    "backup.yml",
 )
 ARCHIVES = "path: ~/.cache/mise/downloads-cas"
 KEY_PARTS = (

@@ -47,6 +47,7 @@ pytest_suite(
         "test_model.py": "runs bazelisk",
         "test_parallelism.py": "reads the model exported by bazelisk",
         "test_requirement_quality.py": "runs bazelisk",
+        "test_set.py": "runs bazelisk and git",
         "test_security_scans.py": "runs the configuration scanner of the machine",
         "test_standards.py": "runs bazelisk",
         "test_trace.py": "runs bazelisk",
@@ -86,7 +87,11 @@ model_check(
     first = [
         "requirements/traceability.sysml",
         "requirements/shared.sysml",
-    ],
+        "requirements/concerns/stakeholders.sysml",
+    ] + glob(
+        ["requirements/concerns/*.sysml"],
+        exclude = ["requirements/concerns/stakeholders.sysml"],
+    ),
     srcs = glob(["requirements/**/*.sysml"]),
 )
 
@@ -169,6 +174,12 @@ python_tool(
         "mise-tasks/requirements/sysml_reader.py",
         "mise-tasks/work/work_tool.py",
     ],
+)
+
+python_tool(
+    name = "set_tool",
+    main = "mise-tasks/requirements/set_tool.py",
+    data = ["mise-tasks/requirements/sysml_reader.py"],
 )
 
 python_tool(

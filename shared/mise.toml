@@ -48,7 +48,8 @@ depends = [
 ]
 run = [
   "mise run requirements:trace -- --require-attributes",
-  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/components/update-imports mise-tasks/security/show-zap-targets",
+  "mise run requirements:check-set",
+  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/components/update-imports mise-tasks/security/show-zap-targets mise-tasks/github/export-backup mise-tasks/github/check-backup",
 ]
 
 [tasks.test]
@@ -126,6 +127,14 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:naming_check --'
 [tasks."requirements:language"]
 description = "Check the language of requirement text: vague terms, escape clauses, one shall, passive without an actor"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:language_tool --'
+
+[tasks."requirements:check-set"]
+description = "Check the requirements as a set: concerns and their framing, assumptions, the records of verifications that are no test, duplicates, contradicting thresholds and the baseline"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- check'
+
+[tasks."requirements:generate-lists"]
+description = "Write the list of unframed requirements (it only shrinks) and the baseline (a new or changed entry needs --decision <id of the founder's decision record>)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate'
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: sources, verifications and work items"

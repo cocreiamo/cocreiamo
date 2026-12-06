@@ -1,10 +1,11 @@
 ---
 type: work-item
-state: open
+state: done
 owner: platform
 assignee:
 author: platform / test-health (sonnet) from .github
 created: "2026-12-03"
+closed: "2026-12-06"
 priority: normal
 satisfies: none
 satisfies-reason: "a proposal for a place and a check, to be decided by the founder before a requirement is written"
@@ -33,3 +34,4 @@ Acceptance: the founder decided the proposal or changed it; the metamodel (`META
 - 2026-12-03T00:00Z opened by platform / test-health (sonnet)
 - 2026-12-04, author / close-the-12207-profile (sonnet): left open: the proposal (a `model/design/` in each repository, `satisfy` relations, three checks, adoption one by one) awaits the founder's decision; the confirmation of the profile of 2026-12-04 does not cover it.
 - 2026-12-04, author / close-the-12207-profile (sonnet): decided yes by the founder ([`the-founder-answers-the-open-questions-of-the-12207-gaps`](../architecture/decisions/2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps.md)); partly done. The convention is written in [`README.md`](../architecture/README.md) of the architecture folder: `model/design/` in the folder that has a design, one SysML file per element, allocated with `satisfy`; the folder is created only where there is a design, and none exists yet. Remains: the three checks (every requirement satisfied by an element, every element satisfying a requirement and naming its reasoning), written with the first `model/design/`, the first being `infrastructure`; and the row of the metamodel.
+- 2026-12-06, author / close-the-12207-profile (opus): done, with the rest split. The convention is in `architecture/README.md` and the metamodel (`shared/METAMODEL.md`) has a row for the design element. The three checks are written with the first `model/design/`, none of which exists, and they change the trace tool owned with the requirements model: [`checks-of-the-design-place`](2026-12-06-checks-of-the-design-place.md), `future`. Until then `conformanceByProfile` stays unsatisfied for clause 6.4.5 (b, h).

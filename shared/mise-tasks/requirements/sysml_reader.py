@@ -353,18 +353,16 @@ def _feature_value(model, feature):
     return target.get("declaredName") if target else None
 
 
-def metadata_fields(model, metadata):
-    """{requirement identifier: [{field: value}]}: one dictionary for every `@<metadata>`
-    of a requirement, with the fields it sets, read as text or as the name of an
-    enumeration value. A requirement with none is absent."""
+def metadata_fields(model, metadata, kind="RequirementUsage"):
+    """{identifier: [{field: value}]}: one dictionary for every `@<metadata>` of an element
+    of the type `kind` (a requirement by default), with the fields it sets, read as text or as
+    the name of an enumeration value. An element with none is absent."""
     found = {}
     for usage in model.values():
         if usage["@type"] != "MetadataUsage" or _type_name(model, usage) != metadata:
             continue
         target = model.get(usage["owner"]["@id"])
-        if not (
-            target and target["@type"] == "RequirementUsage" and identifier(target)
-        ):
+        if not (target and target["@type"] == kind and identifier(target)):
             continue
         fields = {}
         for feature in children(model, usage, "FeatureMembership"):
@@ -416,4 +414,94 @@ def requirement_names(model):
         if is_requirement(model, element)
         for name in (element.get("declaredName"), element.get("declaredShortName"))
         if name
+    }
+
+
+# ---- Concerns, framing, assumptions and verification methods (rules 16 to 21) ------
+
+
+def concerns(model):
+    """{concern name: {"doc": text, "stakeholders": [type names]}}: the concerns declared
+    in a package, as `concern <name> { ... stakeholder <s> : <Type>; }`. A concern a
+    requirement declares inside itself (`frame concern x;`) is not one of these."""
+    found = {}
+    for element in model.values():
+        if element["@type"] != "ConcernUsage" or not element.get("declaredName"):
+            continue
+        owner = model.get(element["owner"]["@id"]) if "owner" in element else None
+        if owner is None or owner["@type"] != "Package":
+            continue
+        stakeholders = []
+        for membership in relationships(model, element, "StakeholderMembership"):
+            member = model.get(membership["memberElement"]["@id"])
+            stakeholders.append(_type_name(model, member) if member else None)
+        found[element["declaredName"]] = {
+            "doc": " ".join(
+                c["body"].strip()
+                for c in children(model, element)
+                if c["@type"] == "Documentation"
+            ),
+            "stakeholders": stakeholders,
+        }
+    return found
+
+
+def framed_concerns(model):
+    """{requirement identifier: [concern name or None]}: what each `frame <concern>;` of a
+    requirement refers to. None is a framing that refers to no declared concern: the form
+    `frame concern x;` declares a new one instead of naming a concern of the model."""
+    declared = concerns(model)
+    found = {}
+    for requirement in model.values():
+        if not is_requirement(model, requirement):
+            continue
+        names = []
+        for membership in relationships(model, requirement, "FramedConcernMembership"):
+            usage = model.get(membership["memberElement"]["@id"])
+            reference = next(relationships(model, usage, "ReferenceSubsetting"), None)
+            target = (
+                model.get(reference["referencedFeature"]["@id"]) if reference else None
+            )
+            name = target.get("declaredName") if target else None
+            names.append(name if name in declared else None)
+        found[identifier(requirement)] = names
+    return found
+
+
+def assumptions(model):
+    """{requirement identifier: [{"name": declared name or None, "doc": text}]}: every
+    `assume constraint` of a requirement."""
+    found = {}
+    for requirement in model.values():
+        if not is_requirement(model, requirement):
+            continue
+        held = []
+        for membership in relationships(
+            model, requirement, "RequirementConstraintMembership"
+        ):
+            if membership.get("kind") != "assumption":
+                continue
+            constraint = model.get(membership["memberElement"]["@id"])
+            held.append(
+                {
+                    "name": membership.get("memberName")
+                    or constraint.get("declaredName"),
+                    "doc": " ".join(
+                        c["body"].strip()
+                        for c in children(model, constraint)
+                        if c["@type"] == "Documentation"
+                    ),
+                }
+            )
+        found[identifier(requirement)] = held
+    return found
+
+
+def verification_methods(model):
+    """{verification name: method}: the `@VerifiedBy { method = ...; }` of each verification;
+    a verification with none is verified by test, the method of the others of the model."""
+    marked = metadata_fields(model, "VerifiedBy", "VerificationCaseDefinition")
+    return {
+        name: (marked.get(name) or [{}])[0].get("method") or "test"
+        for name in verifications(model)
     }

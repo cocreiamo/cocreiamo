@@ -20,7 +20,8 @@ sys.path.insert(0, str(SHARED / "mise-tasks" / "requirements"))
 import sysml_reader as reader
 import trace_tool
 
-APPLICABILITIES = ("applies", "notApplicable")
+# The four kinds of ApplicabilityKind of shared/requirements/traceability.sysml.
+APPLICABILITIES = ("applies", "tailored", "notApplicable", "toDecide")
 
 
 def marks(model, metadata):

@@ -36,6 +36,8 @@ Heuristic work is all design: the way of working is standardised, not the output
 16. Each design area ends with a completeness pass: what mature projects of this kind have that we lack, adopted or skipped, each with a reason (learning `2026-11-28-completeness-pass`).
 17. Open technology first (principle P7 of `architecture/strategy/principles.md`): prefer open-source technology with a compatible licence; a service run by a third party is used only if it is on the list of allowed providers, `architecture/strategy/allowed-providers.md`, and a closed dependency has a recorded reason and an exit.
 
+18. Requirements are written by the method of `skills/specifying-requirements/SKILL.md`: concerns, use cases with an attacker, a state model, requirements with a method and assumptions, the what-happens-if review, and the founder's yes. This skill does not repeat it.
+
 **Second order, the consequences**
 
 1. Ask "then what?" twice: who must do something because of this, and when.

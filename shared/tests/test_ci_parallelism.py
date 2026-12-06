@@ -121,6 +121,8 @@ GENERATED = {
     "infrastructure/docs/adr/README.md",
     "infrastructure/docs/architecture.md",
     "infrastructure/tests/pending.toml",
+    "shared/requirements/baseline.toml",
+    "shared/requirements/unframed.toml",
     "services/build-cache/docs/adr/README.md",
     "services/build-cache/tests/pending.toml",
     "services/sites/docs/adr/README.md",
