@@ -5,8 +5,7 @@ title: "Ephemeral Kubernetes clusters test what will run on Kubernetes"
 type: work-item
 state: future
 created: "2026-12-06"
-satisfies: none
-satisfies-reason: "A requirement not covered yet: it is written when this item opens, from the description below."
+satisfies: [everyRunThatTestsWhatRunsOnTheOrchestratorUsesAClusterOfItsOwn]
 owner: platform
 author: copilot / parent-session (opus) from cocreiamo
 links: []
@@ -23,3 +22,4 @@ State `future`: asked by the founder on 2026-12-06 («restato non ora, ma apri i
 ## Log
 
 - 2026-12-06, copilot / parent-session (opus): recorded at the founder's word; nothing is started.
+- 2026-12-06, lane 4c (sonnet) from cocreiamo: the capability is written as the proposed requirement `everyRunThatTestsWhatRunsOnTheOrchestratorUsesAClusterOfItsOwn` in `shared/requirements/`, with its verification pending, so that it stays visible as not yet satisfied; the item stays `future`.

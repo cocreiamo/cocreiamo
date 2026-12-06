@@ -8,7 +8,11 @@ owner: platform
 author: coordinator
 priority: normal
 created: "2026-12-03"
-satisfies: [twoAutonomousIdentities]
+satisfies:
+  [
+    theAssistantIdentityIsLimitedToWorkRecordsAndDispatchEvents,
+    twoAutonomousIdentities,
+  ]
 links:
   - "strategy/operating-model.md"
 ---
@@ -31,3 +35,4 @@ When: after the public monorepo exists ([decision](../architecture/decisions/202
 - 2026-12-03, coordinator-copilot (opus) from architecture: confirmed after the founder's decision on the assistant boundary: this App is the assistant's whole identity toward GitHub; the host holds no administrator credential (see the interface server section of the operating model).
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): checked, no change.
 - 2026-12-03, author / iso12207-gaps (opus): parked as `future` until the public monorepo exists, by the founder's decision 65 (the factory and the OpenClaw and router work wait); the record is kept as written.
+- 2026-12-06, lane 4c (sonnet) from cocreiamo: the capability is written as the proposed requirement `theAssistantIdentityIsLimitedToWorkRecordsAndDispatchEvents` in `shared/requirements/`, with its verification pending, so that it stays visible as not yet satisfied; the item stays `future`.
