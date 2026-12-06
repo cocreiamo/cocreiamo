@@ -10,6 +10,7 @@ package DsommRepositoriesOfOthersAreOpenedAsUntrustedWorkspaces {
     requirement repositoriesOfOthersAreOpenedAsUntrustedWorkspaces {
         doc /* The organization shall open a repository of third parties only in isolation, without the agent settings that the repository carries. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "859c71b6-110f-40a9-9c98-20e8314ebdb7"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The monorepo takes in third-party code as snapshots and agent jobs never read a pull request's code."; }
         subject organization : Organization;
     }

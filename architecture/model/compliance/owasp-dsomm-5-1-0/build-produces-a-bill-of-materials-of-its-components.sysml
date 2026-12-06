@@ -10,6 +10,7 @@ package DsommBuildProducesABillOfMaterialsOfItsComponents {
     requirement buildProducesABillOfMaterialsOfItsComponents {
         doc /* The organization shall produce a software bill of materials for each released artefact during its build. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "2858ac12-0179-40d9-9acf-1b839c030473"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "No release exists yet, but the requirement is set for the first."; }
         subject organization : Organization;
     }

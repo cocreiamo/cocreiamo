@@ -10,6 +10,7 @@ package DsommStoredDataIsEncryptedAtRest {
     requirement storedDataIsEncryptedAtRest {
         doc /* The organization shall encrypt the data it stores, state and secrets included, with a key that only the key service holds. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "0ff45fb8-7eef-46ed-9b3a-84c955cd7060"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "State and secrets are encrypted before they leave the machine."; }
         subject organization : Organization;
     }

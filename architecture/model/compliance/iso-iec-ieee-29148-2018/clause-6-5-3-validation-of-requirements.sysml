@@ -10,7 +10,8 @@ package Iso29148Clause653 {
     requirement validationScopeIsTheBaselinedStakeholderRequirements {
         doc /* The organization shall define the validation scope from the operational concept and the baselined stakeholder requirements, and keep the trace of what was validated. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "6.5.3"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: validation is the founder's, informal and without names (the 12207 profile, 6.4.11). The scope is the stakeholder requirements, but they are not baselined and the operational concept is not written, so the scope is only the files as they stand at the time."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.5.3 (applicability: applies)."; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Validation is the founder's, informal and without names (the 12207 profile, 6.4.11). The scope is the stakeholder requirements, but they are not baselined and the operational concept is not written, so the scope is only the files as they stand at the time."; }
         subject organization : Organization;
     }
 

@@ -10,6 +10,7 @@ package DsommAccountsAreInventoriedWithAnOwner {
     requirement accountsAreInventoriedWithAnOwner {
         doc /* The organization shall keep an inventory of its human and machine accounts, each with an owner and a purpose. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "7fe91f4d-1228-46e3-84ca-47b1d1cb8e1b"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Applications and tokens are declared as code; no inventory covers every account."; }
         subject organization : Organization;
     }

@@ -10,6 +10,7 @@ package DsommAgentActionsAreRefusedByDefaultAndSensitiveOnesNeedConsent {
     requirement agentActionsAreRefusedByDefaultAndSensitiveOnesNeedConsent {
         doc /* The organization shall give an agent only the capabilities its role declares, refuse by default every other action and require a decision of the founder for a sensitive one. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "4a618049-19da-4e20-b933-81f203ecd4d2"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Roles declare a closed set of capabilities, hooks refuse dangerous commands and doors need a recorded decision."; }
         subject organization : Organization;
     }

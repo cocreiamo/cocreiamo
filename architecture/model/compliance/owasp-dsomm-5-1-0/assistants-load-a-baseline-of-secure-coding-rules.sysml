@@ -10,6 +10,7 @@ package DsommAssistantsLoadABaselineOfSecureCodingRules {
     requirement assistantsLoadABaselineOfSecureCodingRules {
         doc /* The organization shall give every AI assistant a written baseline of secure coding rules that the assistant loads for every task. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "51ebc877-c4fd-4b50-9305-320152242ddf"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Agents write most of the code of the monorepo, so the rules they follow are the first line of its security."; }
         subject organization : Organization;
     }

@@ -10,6 +10,7 @@ package DsommInstructionsNameWhenEachSecurityArtefactIsLoaded {
     requirement instructionsNameWhenEachSecurityArtefactIsLoaded {
         doc /* The organization shall declare in its agent instructions which security artefact an agent loads at which step of the work. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "364123db-b41c-431a-94a0-dfd8236b2daa"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Skills already load by the paths a task touches; the security artefacts they would load are not yet written."; }
         subject organization : Organization;
     }

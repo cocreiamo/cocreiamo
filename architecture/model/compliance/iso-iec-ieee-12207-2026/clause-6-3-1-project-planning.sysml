@@ -10,6 +10,7 @@ package Iso12207Clause631 {
     requirement projectPlanning {
         doc /* The organization shall plan each project: its scope, its work, its performance criteria and the resources committed to it. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.3.1"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.3.1 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Work is planned as work items and lots."; }
         subject organization : Organization;
     }

@@ -1,0 +1,5 @@
+[[allow]]
+requirement = "qualitiesOfOneRequirement"
+rule = "vague"
+term = "appropriate"
+reason = "Appropriate is the name of one of the nine qualities the statement lists, not a judgement in it"

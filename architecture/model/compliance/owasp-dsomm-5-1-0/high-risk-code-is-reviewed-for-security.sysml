@@ -10,6 +10,7 @@ package DsommHighRiskCodeIsReviewedForSecurity {
     requirement highRiskCodeIsReviewedForSecurity {
         doc /* The organization shall have code in the high-risk areas of authentication, authorisation, parsing, cryptography and configuration reviewed for security by someone other than its author. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "7121b0c7-6ace-4d6b-95d0-94535dbccb57"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "The reviewer is a separate identity from the author; whether a human second reviewer is needed is the founder's decision."; }
         subject organization : Organization;
     }

@@ -10,7 +10,8 @@ package Iso12207Clause624 {
     requirement humanResourceManagement {
         doc /* The organization shall have people and agents with the skills its projects need, and keep and develop those skills. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.2.4"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the personnel are the founder and the agents. The outcome on resolving conflicts between persons (d) does not apply to one person."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause 6.2.4 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The personnel are the founder and the agents. The outcome on resolving conflicts between persons (d) does not apply to one person."; }
         subject organization : Organization;
     }
 

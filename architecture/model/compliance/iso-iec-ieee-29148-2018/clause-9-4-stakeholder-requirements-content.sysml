@@ -10,7 +10,8 @@ package Iso29148Clause94 {
     requirement stakeholderRequirementsContentIsKept {
         doc /* The organization shall keep the content of a stakeholder requirements specification: purpose, scope, stakeholders, user requirements, operational constraints, modes and states, operational concept and scenarios. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "9.4"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: purpose, scope, stakeholders, user requirements and constraints are held. The modes and states of the system, the operational concept and the scenarios are not, and a stakeholder requirement carries no priority."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 9.4 (applicability: applies)."; }
+        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Purpose, scope, stakeholders, user requirements and constraints are held. The modes and states of the system, the operational concept and the scenarios are not, and a stakeholder requirement carries no priority."; }
         subject organization : Organization;
     }
 

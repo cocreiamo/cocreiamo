@@ -10,7 +10,8 @@ package Iso29148Clause54 {
     requirement requirementRecordsMapToTheFourSpecifications {
         doc /* The organization shall say which of its records stand for the business, stakeholder, system and software requirements specifications. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.4"; }
-        @Applicability { applicability = ApplicabilityKind::applies; rationale = "Tailored: the four are records and views, not documents. The business requirements are the vision, the business model and the principles of strategy/; the stakeholder requirements are model/stakeholder/ (view --item strs); the system requirements are the requirements of each repository (view --item syrs); the software requirements are those of the services, which is the same view per folder."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 5.4 (applicability: tailored)."; }
+        @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The four are records and views, not documents. The business requirements are the vision, the business model and the principles of strategy/; the stakeholder requirements are model/stakeholder/ (view --item strs); the system requirements are the requirements of each repository (view --item syrs); the software requirements are those of the services, which is the same view per folder."; }
         subject organization : Organization;
     }
 

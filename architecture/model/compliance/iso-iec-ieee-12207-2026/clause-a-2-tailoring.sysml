@@ -10,6 +10,7 @@ package Iso12207AnnexA2 {
     requirement tailoringProcess {
         doc /* The organization shall tailor the standard on purpose: record the circumstances that influence it, consult the affected parties, decide, and mark the outcomes that do not apply. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "A.2"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 12207:2026 by clause, and this requirement records its answer to clause A.2 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Needed to make a tailored claim."; }
         subject organization : Organization;
     }

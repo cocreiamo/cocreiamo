@@ -10,6 +10,7 @@ package DsommATestEnvironmentExistsBesideProduction {
     requirement aTestEnvironmentExistsBesideProduction {
         doc /* The organization shall test a change in an environment that resembles production before it reaches production. */
         @Source { kind = SourceKind::clause; 'standard' = "OWASP DSOMM 5.1.0"; clause = "bfdacb52-1e3f-431d-ae72-d844a5e86415"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization measures its security practice against OWASP DSOMM 5.1.0, and this requirement records its answer to one activity of it (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Infrastructure changes are planned against the real resources before the apply; no preview of a site exists to test a Worker or a site."; }
         subject organization : Organization;
     }

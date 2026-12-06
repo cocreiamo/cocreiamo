@@ -10,6 +10,7 @@ package Iso29148Clause651 {
     requirement requirementsAreAllocatedToSystemElements {
         doc /* The organization shall allocate each requirement to the system element that satisfies it, define the interfaces between elements and keep the requirements of an interface traceable to both sides. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "6.5.1"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 6.5.1 (applicability: applies)."; }
         @Applicability { applicability = ApplicabilityKind::applies; rationale = "Every requirement of a repository has a satisfy line to the part that fulfils it, and an anomaly across two folders names its interface. That the requirements of an interface are traceable to the two sides that share it is not checked."; }
         subject organization : Organization;
     }
