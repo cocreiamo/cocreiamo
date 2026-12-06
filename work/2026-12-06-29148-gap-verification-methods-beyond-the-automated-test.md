@@ -1,6 +1,6 @@
 ---
 id: "2026-12-06-29148-gap-verification-methods-beyond-the-automated-test"
-scope: shared
+scope: architecture
 title: "29148 gap: verification methods beyond the automated test"
 type: work-item
 state: open

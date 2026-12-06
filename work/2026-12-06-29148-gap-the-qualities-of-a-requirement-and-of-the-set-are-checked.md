@@ -1,6 +1,6 @@
 ---
 id: "2026-12-06-29148-gap-the-qualities-of-a-requirement-and-of-the-set-are-checked"
-scope: shared
+scope: architecture
 title: "29148 gap: the qualities of a requirement and of the set are checked"
 type: work-item
 state: open

@@ -1,6 +1,6 @@
 ---
 id: "2026-12-06-29148-gap-a-baseline-of-the-requirements-and-change-control"
-scope: shared
+scope: architecture
 title: "29148 gap: a baseline of the requirements and change control"
 type: work-item
 state: open

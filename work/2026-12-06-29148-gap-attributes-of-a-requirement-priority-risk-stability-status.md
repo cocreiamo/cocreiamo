@@ -1,6 +1,6 @@
 ---
 id: "2026-12-06-29148-gap-attributes-of-a-requirement-priority-risk-stability-status"
-scope: shared
+scope: architecture
 title: "29148 gap: attributes of a requirement, priority, risk, stability and status"
 type: work-item
 state: open

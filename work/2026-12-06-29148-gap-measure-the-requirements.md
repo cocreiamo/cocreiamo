@@ -1,6 +1,6 @@
 ---
 id: "2026-12-06-29148-gap-measure-the-requirements"
-scope: shared
+scope: architecture
 title: "29148 gap: measure the requirements"
 type: work-item
 state: open

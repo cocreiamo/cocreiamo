@@ -1,6 +1,6 @@
 ---
 id: "2026-12-06-29148-gap-assumptions-are-recorded-and-validated"
-scope: shared
+scope: architecture
 title: "29148 gap: assumptions are recorded and validated"
 type: work-item
 state: open
