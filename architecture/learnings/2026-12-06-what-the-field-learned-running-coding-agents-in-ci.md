@@ -11,7 +11,7 @@ evidence:
   - "https://fly.io/learn/background-coding-agents-pr-workflow/ (a token per run for one repository, a concurrency and a daily spend cap at the receiver)"
   - "https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1 (the review and merge path unchanged; a judge on the diff)"
   - "https://cursor.com/blog/scaling-agents (locks, optimistic concurrency and an integrator failed; planner, workers and a judge with a fresh start worked)"
-proposed_home: "the factory epic: work/2026-12-03-operating-model-05-autonomy-levels-by-risk-class-in-github.md and operating-model-07, when the factory leaves state future"
+proposed_home: "gap: the factory epic, work/2026-12-03-operating-model-05-autonomy-levels-by-risk-class-in-github.md and operating-model-07, when the factory leaves state future"
 status: "captured"
 ---
 
