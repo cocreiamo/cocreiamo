@@ -12,7 +12,10 @@ alternatives:
   - "Revoke a secret that appears in a job log: not chosen, the agent job holds no lasting credential, so there is nothing to revoke."
   - "An exception to the guard for the preview job on pull requests: not chosen, a second job started after the build and running only code of the default branch publishes the preview."
   - "Availability of the founder's assistant of 99 percent: not chosen, the assistant lives on a personal machine that sleeps; no message is lost while it is unreachable instead."
-applied_in: []
+applied_in:
+  - "work/2026-12-03-process-and-risk-review-cycle.md"
+  - "work/2026-12-06-nightly-backup-of-the-organization-to-r2.md"
+  - "architecture/model/compliance/iso-iec-ieee-12207-2026"
 recorded_by: copilot
 ---
 
