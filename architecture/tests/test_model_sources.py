@@ -49,6 +49,13 @@ class SourcesTest(unittest.TestCase):
         clause = {"a": [{"kind": "clause", "standard": "S", "clause": "1"}]}
         ok = {"a": {"applicability": "applies", "rationale": "it is used"}}
         self.assertEqual(faults(["a"], clause, ok), [])
+        for kind in ("applies", "tailored", "notApplicable", "toDecide"):
+            held = {"a": {"applicability": kind, "rationale": "it is used"}}
+            self.assertEqual(faults(["a"], clause, held), [], kind)
+        wrong = {"a": {"applicability": "maybe", "rationale": "it is used"}}
+        self.assertEqual(
+            faults(["a"], clause, wrong), ["a: a clause source needs an applicability"]
+        )
         self.assertEqual(
             faults(["a"], clause), ["a: a clause source needs an applicability"]
         )

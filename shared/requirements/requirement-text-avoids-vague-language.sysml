@@ -7,6 +7,7 @@ package RequirementTextAvoidsVagueLanguage {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "5.2.7"; }
         @Characteristics { type = RequirementType::quality; rationale = "A statement that no test can decide, or that has a way out, cannot be verified."; }
+        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
         subject tools : Toolchain;
     }
 

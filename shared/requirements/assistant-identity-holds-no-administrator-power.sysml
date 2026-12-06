@@ -12,6 +12,7 @@ package AssistantIdentityHoldsNoAdministratorPower {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-security-control-lives-with-the-owner-of-the-resource"; }
         @Characteristics { type = RequirementType::quality; rationale = "An assistant acting for a person must not be able to approve or apply its own work."; }
+        frame AssistantHoldsNoAdministratorPower::assistantHoldsNoAdministratorPower;
         subject owners : ResourceOwner;
     }
 

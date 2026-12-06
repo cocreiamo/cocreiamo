@@ -14,6 +14,7 @@ from sysml_model import (
     fitness_functions,
     names_of_all_tests,
     requirement_docs,
+    verification_methods,
     verifications,
 )
 
@@ -87,11 +88,12 @@ def read_pending():
     return set(tomllib.loads(PENDING.read_text())["pending"])
 
 
-def traceability_faults(requirements, found, tests, pending=frozenset()):
+def traceability_faults(requirements, found, tests, pending=frozenset(), manual=()):
     """Faults between the requirements, the verifications of the model
     ({name: requirements it verifies}), the names of the written tests and the
     names listed as pending: a pending name must be a verification and must
-    have no test yet."""
+    have no test yet. A verification in `manual` is by inspection, analysis or
+    demonstration: it has a record and no test."""
     faults = []
     if pending - set(found):
         faults.append(
@@ -108,7 +110,7 @@ def traceability_faults(requirements, found, tests, pending=frozenset()):
         faults.append(
             f"requirements without a verification: {sorted(requirements - verified)}"
         )
-    missing = set(found) - tests - pending
+    missing = set(found) - tests - pending - set(manual)
     if missing:
         faults.append(f"verifications with no test: {sorted(missing)}")
     return faults
@@ -116,8 +118,13 @@ def traceability_faults(requirements, found, tests, pending=frozenset()):
 
 def test_R2_every_requirement_verified(model):
     tests = {n for n in names_of_all_tests() if not n.endswith(NEGATIVE_SUFFIX)}
+    methods = verification_methods(model)
     faults = traceability_faults(
-        set(requirement_docs(model)), verifications(model), tests, read_pending()
+        set(requirement_docs(model)),
+        verifications(model),
+        tests,
+        read_pending(),
+        [n for n, m in methods.items() if m != "test"],
     )
     assert not faults, faults
 
@@ -131,6 +138,9 @@ def test_R2_every_requirement_verified_detects_violation():
     assert traceability_faults({"R1"}, found, set(), {"test_R1_x"}) == []
     assert traceability_faults({"R1"}, found, {"test_R1_x"}, {"test_R1_x"})
     assert traceability_faults({"R1"}, found, {"test_R1_x"}, {"test_gone"})
+    by_hand = {"inspection_R1_y": {"R1"}}
+    assert traceability_faults({"R1"}, by_hand, set(), manual=["inspection_R1_y"]) == []
+    assert traceability_faults({"R1"}, by_hand, set())
 
 
 # ---- R3: every test verifies a requirement --------------------------------------
@@ -359,6 +369,17 @@ CHECKS = {
         "requirementsCarryTheirAttributes",
     ],
     "mise run requirements:language": ["requirementTextAvoidsVagueLanguage"],
+    "mise run requirements:check-set": [
+        "everyConcernIsFramedByARequirement",
+        "everyRequirementFramesAConcern",
+        "theListOfUnframedRequirementsOnlyShrinks",
+        "anAssumptionIsAStatementAndNeverARequirement",
+        "aVerificationThatIsNotATestHasARecord",
+        "noTwoRequirementsStateTheSame",
+        "noTwoRequirementsSetDifferentValuesOfOneThreshold",
+        "aBaselinedRequirementMatchesItsDigest",
+        "theBaselineChangesOnlyWithADecisionOfTheFounder",
+    ],
     "mise run secrets:check": ["checkTaskScansHistoryForCommittedSecrets"],
     "mise run flaky:check": ["flakyTestsAreRegisteredWithOwnerEvidenceAndExpiry"],
     "mise run metrics:series-check": ["metricsSeriesIsAppendOnly"],
