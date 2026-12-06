@@ -9,8 +9,7 @@ package MeasuredPromotion {
         subject organization : Organization;
     }
 
-    verification def inspection_measured_promotion {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_measured_promotion {
         subject organization : Organization;
         objective { verify measuredPromotion; }
     }

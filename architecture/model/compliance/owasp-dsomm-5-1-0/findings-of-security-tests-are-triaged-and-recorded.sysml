@@ -15,8 +15,7 @@ package DsommFindingsOfSecurityTestsAreTriagedAndRecorded {
         subject organization : Organization;
     }
 
-    verification def inspection_findings_of_security_tests_are_triaged_and_recorded {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateFindingsOfSecurityTestsAreTriagedAndRecorded {
         subject organization : Organization;
         objective { verify findingsOfSecurityTestsAreTriagedAndRecorded; }
     }

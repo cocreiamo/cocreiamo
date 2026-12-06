@@ -15,8 +15,7 @@ package DsommAgentsRunInAnIsolatedLeastPrivilegeEnvironment {
         subject organization : Organization;
     }
 
-    verification def inspection_agents_run_in_an_isolated_least_privilege_environment {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateAgentsRunInAnIsolatedLeastPrivilegeEnvironment {
         subject organization : Organization;
         objective { verify agentsRunInAnIsolatedLeastPrivilegeEnvironment; }
     }

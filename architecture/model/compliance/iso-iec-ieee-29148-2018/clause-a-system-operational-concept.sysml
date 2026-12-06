@@ -15,8 +15,7 @@ package Iso29148AnnexA {
         subject organization : Organization;
     }
 
-    verification def inspection_system_operational_concept_is_written {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSystemOperationalConceptIsWritten {
         subject organization : Organization;
         objective { verify systemOperationalConceptIsWritten; }
     }

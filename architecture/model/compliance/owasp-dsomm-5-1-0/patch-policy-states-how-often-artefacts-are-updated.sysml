@@ -15,8 +15,7 @@ package DsommPatchPolicyStatesHowOftenArtefactsAreUpdated {
         subject organization : Organization;
     }
 
-    verification def inspection_patch_policy_states_how_often_artefacts_are_updated {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validatePatchPolicyStatesHowOftenArtefactsAreUpdated {
         subject organization : Organization;
         objective { verify patchPolicyStatesHowOftenArtefactsAreUpdated; }
     }

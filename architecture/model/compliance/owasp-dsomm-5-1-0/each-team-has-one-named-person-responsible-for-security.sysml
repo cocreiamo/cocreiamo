@@ -15,8 +15,7 @@ package DsommEachTeamHasOneNamedPersonResponsibleForSecurity {
         subject organization : Organization;
     }
 
-    verification def inspection_each_team_has_one_named_person_responsible_for_security {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateEachTeamHasOneNamedPersonResponsibleForSecurity {
         subject organization : Organization;
         objective { verify eachTeamHasOneNamedPersonResponsibleForSecurity; }
     }

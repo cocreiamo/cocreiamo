@@ -15,8 +15,7 @@ package Iso12207Clause638 {
         subject organization : Organization;
     }
 
-    verification def inspection_quality_assurance {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateQualityAssurance {
         subject organization : Organization;
         objective { verify qualityAssurance; }
     }

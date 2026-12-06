@@ -15,8 +15,7 @@ package DsommAiUseIsBoundedByRatesAndBudgets {
         subject organization : Organization;
     }
 
-    verification def inspection_ai_use_is_bounded_by_rates_and_budgets {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateAiUseIsBoundedByRatesAndBudgets {
         subject organization : Organization;
         objective { verify aiUseIsBoundedByRatesAndBudgets; }
     }

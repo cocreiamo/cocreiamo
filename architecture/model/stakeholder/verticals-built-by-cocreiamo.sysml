@@ -9,8 +9,7 @@ package VerticalsBuiltByCocreiamo {
         subject organization : Organization;
     }
 
-    verification def inspection_verticals_built_by_cocreiamo {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_verticals_built_by_cocreiamo {
         subject organization : Organization;
         objective { verify verticalsBuiltByCocreiamo; }
     }

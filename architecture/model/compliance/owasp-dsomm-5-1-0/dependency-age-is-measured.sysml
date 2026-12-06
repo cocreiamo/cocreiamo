@@ -15,8 +15,7 @@ package DsommDependencyAgeIsMeasured {
         subject organization : Organization;
     }
 
-    verification def inspection_dependency_age_is_measured {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDependencyAgeIsMeasured {
         subject organization : Organization;
         objective { verify dependencyAgeIsMeasured; }
     }

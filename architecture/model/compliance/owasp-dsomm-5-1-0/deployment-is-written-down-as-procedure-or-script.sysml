@@ -15,8 +15,7 @@ package DsommDeploymentIsWrittenDownAsProcedureOrScript {
         subject organization : Organization;
     }
 
-    verification def inspection_deployment_is_written_down_as_procedure_or_script {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDeploymentIsWrittenDownAsProcedureOrScript {
         subject organization : Organization;
         objective { verify deploymentIsWrittenDownAsProcedureOrScript; }
     }

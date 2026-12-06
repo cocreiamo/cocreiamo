@@ -15,8 +15,7 @@ package DsommTechnicalThreatModelIsDoneForNewOrChangedFunctions {
         subject organization : Organization;
     }
 
-    verification def inspection_technical_threat_model_is_done_for_new_or_changed_functions {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateTechnicalThreatModelIsDoneForNewOrChangedFunctions {
         subject organization : Organization;
         objective { verify technicalThreatModelIsDoneForNewOrChangedFunctions; }
     }

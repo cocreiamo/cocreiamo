@@ -15,8 +15,7 @@ package DsommSecurityFeaturesOfImportantComponentsHaveUnitTests {
         subject organization : Organization;
     }
 
-    verification def inspection_security_features_of_important_components_have_unit_tests {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSecurityFeaturesOfImportantComponentsHaveUnitTests {
         subject organization : Organization;
         objective { verify securityFeaturesOfImportantComponentsHaveUnitTests; }
     }

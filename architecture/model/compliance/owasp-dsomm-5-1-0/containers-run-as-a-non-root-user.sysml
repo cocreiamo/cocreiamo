@@ -15,8 +15,7 @@ package DsommContainersRunAsANonRootUser {
         subject organization : Organization;
     }
 
-    verification def inspection_containers_run_as_a_non_root_user {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateContainersRunAsANonRootUser {
         subject organization : Organization;
         objective { verify containersRunAsANonRootUser; }
     }

@@ -15,8 +15,7 @@ package DsommSystemLogsAreCentralAndProtected {
         subject organization : Organization;
     }
 
-    verification def inspection_system_logs_are_central_and_protected {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSystemLogsAreCentralAndProtected {
         subject organization : Organization;
         objective { verify systemLogsAreCentralAndProtected; }
     }

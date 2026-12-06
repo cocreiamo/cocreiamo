@@ -10,8 +10,7 @@ package AClientsDataIsKeptForADeclaredPeriod {
         subject organization : Organization;
     }
 
-    verification def inspection_a_clients_data_is_kept_for_a_declared_period {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_a_clients_data_is_kept_for_a_declared_period {
         subject organization : Organization;
         objective { verify aClientsDataIsKeptForADeclaredPeriod; }
     }

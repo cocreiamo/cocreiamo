@@ -15,8 +15,7 @@ package DsommApplicationMetricsRevealAbuse {
         subject organization : Organization;
     }
 
-    verification def inspection_application_metrics_reveal_abuse {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateApplicationMetricsRevealAbuse {
         subject organization : Organization;
         objective { verify applicationMetricsRevealAbuse; }
     }

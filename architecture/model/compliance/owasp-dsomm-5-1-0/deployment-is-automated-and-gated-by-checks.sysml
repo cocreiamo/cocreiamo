@@ -15,8 +15,7 @@ package DsommDeploymentIsAutomatedAndGatedByChecks {
         subject organization : Organization;
     }
 
-    verification def inspection_deployment_is_automated_and_gated_by_checks {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDeploymentIsAutomatedAndGatedByChecks {
         subject organization : Organization;
         objective { verify deploymentIsAutomatedAndGatedByChecks; }
     }

@@ -15,8 +15,7 @@ package Iso29148Clause62 {
         subject organization : Organization;
     }
 
-    verification def inspection_business_or_mission_is_analysed_before_requirements {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateBusinessOrMissionIsAnalysedBeforeRequirements {
         subject organization : Organization;
         objective { verify businessOrMissionIsAnalysedBeforeRequirements; }
     }

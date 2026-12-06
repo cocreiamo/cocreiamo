@@ -15,8 +15,7 @@ package Iso12207Clause647 {
         subject organization : Organization;
     }
 
-    verification def inspection_implementation_process {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateImplementationProcess {
         subject organization : Organization;
         objective { verify implementationProcess; }
     }

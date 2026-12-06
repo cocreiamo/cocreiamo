@@ -15,8 +15,7 @@ package Iso12207Clause624 {
         subject organization : Organization;
     }
 
-    verification def inspection_human_resource_management {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateHumanResourceManagement {
         subject organization : Organization;
         objective { verify humanResourceManagement; }
     }

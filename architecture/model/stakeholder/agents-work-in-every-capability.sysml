@@ -9,8 +9,7 @@ package AgentsWorkInEveryCapability {
         subject organization : Organization;
     }
 
-    verification def inspection_agents_work_in_every_capability {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_agents_work_in_every_capability {
         subject organization : Organization;
         objective { verify agentsWorkInEveryCapability; }
     }

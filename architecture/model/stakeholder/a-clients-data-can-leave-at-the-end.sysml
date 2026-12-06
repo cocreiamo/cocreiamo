@@ -11,8 +11,7 @@ package AClientsDataCanLeaveAtTheEnd {
         subject organization : Organization;
     }
 
-    verification def inspection_a_clients_data_can_leave_at_the_end {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_a_clients_data_can_leave_at_the_end {
         subject organization : Organization;
         objective { verify aClientsDataCanLeaveAtTheEnd; }
     }

@@ -15,8 +15,7 @@ package DsommInventoryOfProductionComponentsExists {
         subject organization : Organization;
     }
 
-    verification def inspection_inventory_of_production_components_exists {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateInventoryOfProductionComponentsExists {
         subject organization : Organization;
         objective { verify inventoryOfProductionComponentsExists; }
     }

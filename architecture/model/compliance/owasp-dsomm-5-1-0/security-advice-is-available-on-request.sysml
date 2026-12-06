@@ -15,8 +15,7 @@ package DsommSecurityAdviceIsAvailableOnRequest {
         subject organization : Organization;
     }
 
-    verification def inspection_security_advice_is_available_on_request {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSecurityAdviceIsAvailableOnRequest {
         subject organization : Organization;
         objective { verify securityAdviceIsAvailableOnRequest; }
     }

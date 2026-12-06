@@ -15,8 +15,7 @@ package Iso12207Clause645 {
         subject organization : Organization;
     }
 
-    verification def inspection_design_definition {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDesignDefinition {
         subject organization : Organization;
         objective { verify designDefinition; }
     }

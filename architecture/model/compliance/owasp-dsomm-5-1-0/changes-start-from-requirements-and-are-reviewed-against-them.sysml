@@ -15,8 +15,7 @@ package DsommChangesStartFromRequirementsAndAreReviewedAgainstThem {
         subject organization : Organization;
     }
 
-    verification def inspection_changes_start_from_requirements_and_are_reviewed_against_them {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateChangesStartFromRequirementsAndAreReviewedAgainstThem {
         subject organization : Organization;
         objective { verify changesStartFromRequirementsAndAreReviewedAgainstThem; }
     }

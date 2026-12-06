@@ -15,8 +15,7 @@ package DsommProtectionRequirementOfEachApplicationIsDetermined {
         subject organization : Organization;
     }
 
-    verification def inspection_protection_requirement_of_each_application_is_determined {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateProtectionRequirementOfEachApplicationIsDetermined {
         subject organization : Organization;
         objective { verify protectionRequirementOfEachApplicationIsDetermined; }
     }

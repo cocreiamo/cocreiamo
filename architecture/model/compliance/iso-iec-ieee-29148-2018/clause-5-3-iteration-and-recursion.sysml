@@ -15,8 +15,7 @@ package Iso29148Clause53 {
         subject organization : Organization;
     }
 
-    verification def inspection_requirements_apply_at_every_level_of_the_system {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRequirementsApplyAtEveryLevelOfTheSystem {
         subject organization : Organization;
         objective { verify requirementsApplyAtEveryLevelOfTheSystem; }
     }

@@ -15,8 +15,7 @@ package Iso29148Clause42 {
         subject organization : Organization;
     }
 
-    verification def inspection_full_conformance_is_not_claimed {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateFullConformanceIsNotClaimed {
         subject organization : Organization;
         objective { verify fullConformanceIsNotClaimed; }
     }

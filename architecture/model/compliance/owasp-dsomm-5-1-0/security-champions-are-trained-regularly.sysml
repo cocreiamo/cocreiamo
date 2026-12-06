@@ -15,8 +15,7 @@ package DsommSecurityChampionsAreTrainedRegularly {
         subject organization : Organization;
     }
 
-    verification def inspection_security_champions_are_trained_regularly {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSecurityChampionsAreTrainedRegularly {
         subject organization : Organization;
         objective { verify securityChampionsAreTrainedRegularly; }
     }

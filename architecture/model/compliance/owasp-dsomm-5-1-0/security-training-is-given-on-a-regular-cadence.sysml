@@ -15,8 +15,7 @@ package DsommSecurityTrainingIsGivenOnARegularCadence {
         subject organization : Organization;
     }
 
-    verification def inspection_security_training_is_given_on_a_regular_cadence {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSecurityTrainingIsGivenOnARegularCadence {
         subject organization : Organization;
         objective { verify securityTrainingIsGivenOnARegularCadence; }
     }

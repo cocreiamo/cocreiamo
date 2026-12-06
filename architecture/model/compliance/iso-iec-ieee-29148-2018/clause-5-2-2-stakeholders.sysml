@@ -15,8 +15,7 @@ package Iso29148Clause522 {
         subject organization : Organization;
     }
 
-    verification def inspection_requirement_stakeholders_are_identified {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRequirementStakeholdersAreIdentified {
         subject organization : Organization;
         objective { verify requirementStakeholdersAreIdentified; }
     }

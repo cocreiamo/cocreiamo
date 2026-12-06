@@ -15,8 +15,7 @@ package DsommDataIsBackedUpAutomaticallyAndRestoredInTests {
         subject organization : Organization;
     }
 
-    verification def inspection_data_is_backed_up_automatically_and_restored_in_tests {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDataIsBackedUpAutomaticallyAndRestoredInTests {
         subject organization : Organization;
         objective { verify dataIsBackedUpAutomaticallyAndRestoredInTests; }
     }

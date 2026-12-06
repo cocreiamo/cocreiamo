@@ -15,8 +15,7 @@ package DsommCriticalComponentsHaveARecoveryPlan {
         subject organization : Organization;
     }
 
-    verification def inspection_critical_components_have_a_recovery_plan {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateCriticalComponentsHaveARecoveryPlan {
         subject organization : Organization;
         objective { verify criticalComponentsHaveARecoveryPlan; }
     }

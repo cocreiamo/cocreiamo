@@ -15,8 +15,7 @@ package Iso12207Clause6410 {
         subject organization : Organization;
     }
 
-    verification def inspection_transition_process {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateTransitionProcess {
         subject organization : Organization;
         objective { verify transitionProcess; }
     }

@@ -15,8 +15,7 @@ package Iso12207Clause6414 {
         subject organization : Organization;
     }
 
-    verification def inspection_disposal_process {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDisposalProcess {
         subject organization : Organization;
         objective { verify disposalProcess; }
     }

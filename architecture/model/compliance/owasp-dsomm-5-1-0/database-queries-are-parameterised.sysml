@@ -15,8 +15,7 @@ package DsommDatabaseQueriesAreParameterised {
         subject organization : Organization;
     }
 
-    verification def inspection_database_queries_are_parameterised {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDatabaseQueriesAreParameterised {
         subject organization : Organization;
         objective { verify databaseQueriesAreParameterised; }
     }

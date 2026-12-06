@@ -15,8 +15,7 @@ package Iso12207Clause636 {
         subject organization : Organization;
     }
 
-    verification def inspection_information_management {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateInformationManagement {
         subject organization : Organization;
         objective { verify informationManagement; }
     }

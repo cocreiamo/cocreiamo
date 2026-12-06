@@ -15,8 +15,7 @@ package DsommUseOfAiToolsIsGovernedByAPolicyAndAnApprovalStep {
         subject organization : Organization;
     }
 
-    verification def inspection_use_of_ai_tools_is_governed_by_a_policy_and_an_approval_step {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateUseOfAiToolsIsGovernedByAPolicyAndAnApprovalStep {
         subject organization : Organization;
         objective { verify useOfAiToolsIsGovernedByAPolicyAndAnApprovalStep; }
     }

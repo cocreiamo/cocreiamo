@@ -15,8 +15,7 @@ package Iso29148Clause95 {
         subject organization : Organization;
     }
 
-    verification def inspection_system_requirements_content_is_kept {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSystemRequirementsContentIsKept {
         subject organization : Organization;
         objective { verify systemRequirementsContentIsKept; }
     }

@@ -15,8 +15,7 @@ package Iso29148Clause527 {
         subject organization : Organization;
     }
 
-    verification def inspection_requirement_language_and_assumptions {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRequirementLanguageAndAssumptions {
         subject organization : Organization;
         objective { verify requirementLanguageAndAssumptions; }
     }

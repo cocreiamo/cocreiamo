@@ -15,8 +15,7 @@ package Iso12207Clause626 {
         subject organization : Organization;
     }
 
-    verification def inspection_knowledge_management {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateKnowledgeManagement {
         subject organization : Organization;
         objective { verify knowledgeManagement; }
     }

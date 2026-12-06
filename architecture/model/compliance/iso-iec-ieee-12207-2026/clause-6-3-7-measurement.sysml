@@ -15,8 +15,7 @@ package Iso12207Clause637 {
         subject organization : Organization;
     }
 
-    verification def inspection_measurement_process {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateMeasurementProcess {
         subject organization : Organization;
         objective { verify measurementProcess; }
     }

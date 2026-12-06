@@ -9,8 +9,7 @@ package TechnologySkillsInOneLibrary {
         subject organization : Organization;
     }
 
-    verification def inspection_technology_skills_in_one_library {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_technology_skills_in_one_library {
         subject organization : Organization;
         objective { verify technologySkillsInOneLibrary; }
     }

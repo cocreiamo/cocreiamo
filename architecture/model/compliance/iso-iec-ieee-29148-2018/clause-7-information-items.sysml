@@ -15,8 +15,7 @@ package Iso29148Clause7 {
         subject organization : Organization;
     }
 
-    verification def inspection_requirement_specifications_are_produced_as_views {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRequirementSpecificationsAreProducedAsViews {
         subject organization : Organization;
         objective { verify requirementSpecificationsAreProducedAsViews; }
     }

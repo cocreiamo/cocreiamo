@@ -15,8 +15,7 @@ package Iso29148Clause54 {
         subject organization : Organization;
     }
 
-    verification def inspection_requirement_records_map_to_the_four_specifications {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRequirementRecordsMapToTheFourSpecifications {
         subject organization : Organization;
         objective { verify requirementRecordsMapToTheFourSpecifications; }
     }

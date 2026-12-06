@@ -15,8 +15,7 @@ package DsommPatchesArriveAsAutomatedPullRequests {
         subject organization : Organization;
     }
 
-    verification def inspection_patches_arrive_as_automated_pull_requests {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validatePatchesArriveAsAutomatedPullRequests {
         subject organization : Organization;
         objective { verify patchesArriveAsAutomatedPullRequests; }
     }

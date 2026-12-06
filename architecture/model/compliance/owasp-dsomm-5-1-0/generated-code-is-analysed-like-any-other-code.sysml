@@ -15,8 +15,7 @@ package DsommGeneratedCodeIsAnalysedLikeAnyOtherCode {
         subject organization : Organization;
     }
 
-    verification def inspection_generated_code_is_analysed_like_any_other_code {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateGeneratedCodeIsAnalysedLikeAnyOtherCode {
         subject organization : Organization;
         objective { verify generatedCodeIsAnalysedLikeAnyOtherCode; }
     }

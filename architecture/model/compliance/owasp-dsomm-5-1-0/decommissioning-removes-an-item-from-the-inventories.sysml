@@ -15,8 +15,7 @@ package DsommDecommissioningRemovesAnItemFromTheInventories {
         subject organization : Organization;
     }
 
-    verification def inspection_decommissioning_removes_an_item_from_the_inventories {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDecommissioningRemovesAnItemFromTheInventories {
         subject organization : Organization;
         objective { verify decommissioningRemovesAnItemFromTheInventories; }
     }

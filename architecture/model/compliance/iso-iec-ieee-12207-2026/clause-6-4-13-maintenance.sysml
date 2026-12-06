@@ -15,8 +15,7 @@ package Iso12207Clause6413 {
         subject organization : Organization;
     }
 
-    verification def inspection_maintenance_process {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateMaintenanceProcess {
         subject organization : Organization;
         objective { verify maintenanceProcess; }
     }

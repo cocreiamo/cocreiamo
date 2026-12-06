@@ -9,8 +9,7 @@ package PortfolioOfVerticalsOnOnePlatform {
         subject organization : Organization;
     }
 
-    verification def inspection_portfolio_of_verticals_on_one_platform {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_portfolio_of_verticals_on_one_platform {
         subject organization : Organization;
         objective { verify portfolioOfVerticalsOnOnePlatform; }
     }

@@ -15,8 +15,7 @@ package DsommEnvironmentsAreBoundedInResources {
         subject organization : Organization;
     }
 
-    verification def inspection_environments_are_bounded_in_resources {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateEnvironmentsAreBoundedInResources {
         subject organization : Organization;
         objective { verify environmentsAreBoundedInResources; }
     }

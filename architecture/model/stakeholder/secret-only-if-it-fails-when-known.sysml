@@ -9,8 +9,7 @@ package SecretOnlyIfItFailsWhenKnown {
         subject organization : Organization;
     }
 
-    verification def inspection_secret_only_if_it_fails_when_known {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_secret_only_if_it_fails_when_known {
         subject organization : Organization;
         objective { verify secretOnlyIfItFailsWhenKnown; }
     }

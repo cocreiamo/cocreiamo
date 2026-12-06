@@ -15,8 +15,7 @@ package DsommEnvironmentsAreHardenedToABaseline {
         subject organization : Organization;
     }
 
-    verification def inspection_environments_are_hardened_to_a_baseline {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateEnvironmentsAreHardenedToABaseline {
         subject organization : Organization;
         objective { verify environmentsAreHardenedToABaseline; }
     }

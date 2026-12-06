@@ -15,8 +15,7 @@ package DsommHumanAccessIsFederatedThroughOneIdentityProvider {
         subject organization : Organization;
     }
 
-    verification def inspection_human_access_is_federated_through_one_identity_provider {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateHumanAccessIsFederatedThroughOneIdentityProvider {
         subject organization : Organization;
         objective { verify humanAccessIsFederatedThroughOneIdentityProvider; }
     }

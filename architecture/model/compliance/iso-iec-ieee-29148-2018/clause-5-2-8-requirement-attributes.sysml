@@ -15,8 +15,7 @@ package Iso29148Clause528 {
         subject organization : Organization;
     }
 
-    verification def inspection_requirement_attributes_are_recorded {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRequirementAttributesAreRecorded {
         subject organization : Organization;
         objective { verify requirementAttributesAreRecorded; }
     }

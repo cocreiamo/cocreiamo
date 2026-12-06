@@ -15,8 +15,7 @@ package Iso29148AnnexB {
         subject organization : Organization;
     }
 
-    verification def inspection_concept_of_operations_is_guidance {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateConceptOfOperationsIsGuidance {
         subject organization : Organization;
         objective { verify conceptOfOperationsIsGuidance; }
     }

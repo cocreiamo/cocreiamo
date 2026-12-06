@@ -15,8 +15,7 @@ package DsommStoredDataIsEncryptedAtRest {
         subject organization : Organization;
     }
 
-    verification def inspection_stored_data_is_encrypted_at_rest {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateStoredDataIsEncryptedAtRest {
         subject organization : Organization;
         objective { verify storedDataIsEncryptedAtRest; }
     }

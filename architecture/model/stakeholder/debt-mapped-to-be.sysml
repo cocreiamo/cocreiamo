@@ -9,8 +9,7 @@ package DebtMappedToBe {
         subject organization : Organization;
     }
 
-    verification def inspection_debt_mapped_to_be {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_debt_mapped_to_be {
         subject organization : Organization;
         objective { verify debtMappedToBe; }
     }

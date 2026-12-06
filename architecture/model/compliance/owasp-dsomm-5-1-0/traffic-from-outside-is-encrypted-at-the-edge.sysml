@@ -15,8 +15,7 @@ package DsommTrafficFromOutsideIsEncryptedAtTheEdge {
         subject organization : Organization;
     }
 
-    verification def inspection_traffic_from_outside_is_encrypted_at_the_edge {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateTrafficFromOutsideIsEncryptedAtTheEdge {
         subject organization : Organization;
         objective { verify trafficFromOutsideIsEncryptedAtTheEdge; }
     }

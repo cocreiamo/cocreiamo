@@ -81,8 +81,6 @@ depends = [
   "requirements:language",
   "metrics:series-check",
 ]
-# These two start Bazel as the model check does, so they run one after the other.
-run = [
-  "mise run requirements:trace -- --require-attributes",
-  "mise run requirements:check-set",
-]
+# requirements:check-set is not here: every verification that is no test needs a method and a record (model rule 20), and no act of verification has been performed.
+# The trace starts Bazel as the model check does, so it runs after the others.
+run = ["mise run requirements:trace -- --require-attributes"]

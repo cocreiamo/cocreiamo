@@ -15,8 +15,7 @@ package DsommAgentChangesPassTheChecksAndCannotWeakenThem {
         subject organization : Organization;
     }
 
-    verification def inspection_agent_changes_pass_the_checks_and_cannot_weaken_them {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateAgentChangesPassTheChecksAndCannotWeakenThem {
         subject organization : Organization;
         objective { verify agentChangesPassTheChecksAndCannotWeakenThem; }
     }

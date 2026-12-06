@@ -15,8 +15,7 @@ package Iso29148Clause63 {
         subject organization : Organization;
     }
 
-    verification def inspection_stakeholder_requirements_are_defined_and_agreed {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateStakeholderRequirementsAreDefinedAndAgreed {
         subject organization : Organization;
         objective { verify stakeholderRequirementsAreDefinedAndAgreed; }
     }

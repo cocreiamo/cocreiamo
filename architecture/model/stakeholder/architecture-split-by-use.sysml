@@ -9,8 +9,7 @@ package ArchitectureSplitByUse {
         subject organization : Organization;
     }
 
-    verification def inspection_architecture_split_by_use {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_architecture_split_by_use {
         subject organization : Organization;
         objective { verify architectureSplitByUse; }
     }

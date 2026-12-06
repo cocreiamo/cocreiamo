@@ -15,8 +15,7 @@ package DsommChangesToCriticalBranchesNeedAPullRequestAndAReview {
         subject organization : Organization;
     }
 
-    verification def inspection_changes_to_critical_branches_need_a_pull_request_and_a_review {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateChangesToCriticalBranchesNeedAPullRequestAndAReview {
         subject organization : Organization;
         objective { verify changesToCriticalBranchesNeedAPullRequestAndAReview; }
     }

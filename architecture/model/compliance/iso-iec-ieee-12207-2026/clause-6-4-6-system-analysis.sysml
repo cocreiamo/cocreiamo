@@ -15,8 +15,7 @@ package Iso12207Clause646 {
         subject organization : Organization;
     }
 
-    verification def inspection_system_analysis {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSystemAnalysis {
         subject organization : Organization;
         objective { verify systemAnalysis; }
     }

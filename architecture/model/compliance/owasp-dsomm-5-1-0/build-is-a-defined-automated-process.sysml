@@ -15,8 +15,7 @@ package DsommBuildIsADefinedAutomatedProcess {
         subject organization : Organization;
     }
 
-    verification def inspection_build_is_a_defined_automated_process {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateBuildIsADefinedAutomatedProcess {
         subject organization : Organization;
         objective { verify buildIsADefinedAutomatedProcess; }
     }

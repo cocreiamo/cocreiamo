@@ -15,8 +15,7 @@ package Iso12207Clause634 {
         subject organization : Organization;
     }
 
-    verification def inspection_risk_management {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRiskManagement {
         subject organization : Organization;
         objective { verify riskManagement; }
     }

@@ -15,8 +15,7 @@ package DsommSpecificationsAreReadByTheFounderBeforeBuilding {
         subject organization : Organization;
     }
 
-    verification def inspection_specifications_are_read_by_the_founder_before_building {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSpecificationsAreReadByTheFounderBeforeBuilding {
         subject organization : Organization;
         objective { verify specificationsAreReadByTheFounderBeforeBuilding; }
     }

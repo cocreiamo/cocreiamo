@@ -15,8 +15,7 @@ package DsommBuildAndTestStepsRunInDisposableEnvironments {
         subject organization : Organization;
     }
 
-    verification def inspection_build_and_test_steps_run_in_disposable_environments {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateBuildAndTestStepsRunInDisposableEnvironments {
         subject organization : Organization;
         objective { verify buildAndTestStepsRunInDisposableEnvironments; }
     }

@@ -15,8 +15,7 @@ package DsommTimeToPatchIsMeasured {
         subject organization : Organization;
     }
 
-    verification def inspection_time_to_patch_is_measured {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateTimeToPatchIsMeasured {
         subject organization : Organization;
         objective { verify timeToPatchIsMeasured; }
     }

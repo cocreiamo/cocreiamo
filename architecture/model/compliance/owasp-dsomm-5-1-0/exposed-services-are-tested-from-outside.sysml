@@ -15,8 +15,7 @@ package DsommExposedServicesAreTestedFromOutside {
         subject organization : Organization;
     }
 
-    verification def inspection_exposed_services_are_tested_from_outside {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateExposedServicesAreTestedFromOutside {
         subject organization : Organization;
         objective { verify exposedServicesAreTestedFromOutside; }
     }

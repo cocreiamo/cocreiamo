@@ -15,8 +15,7 @@ package DsommInventoryOfProductionArtefactsExists {
         subject organization : Organization;
     }
 
-    verification def inspection_inventory_of_production_artefacts_exists {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateInventoryOfProductionArtefactsExists {
         subject organization : Organization;
         objective { verify inventoryOfProductionArtefactsExists; }
     }

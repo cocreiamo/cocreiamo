@@ -9,8 +9,7 @@ package TwoAutonomousIdentities {
         subject organization : Organization;
     }
 
-    verification def inspection_two_autonomous_identities {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_two_autonomous_identities {
         subject organization : Organization;
         objective { verify twoAutonomousIdentities; }
     }

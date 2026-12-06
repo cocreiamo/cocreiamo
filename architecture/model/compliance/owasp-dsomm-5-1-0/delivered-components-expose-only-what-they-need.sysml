@@ -15,8 +15,7 @@ package DsommDeliveredComponentsExposeOnlyWhatTheyNeed {
         subject organization : Organization;
     }
 
-    verification def inspection_delivered_components_expose_only_what_they_need {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateDeliveredComponentsExposeOnlyWhatTheyNeed {
         subject organization : Organization;
         objective { verify deliveredComponentsExposeOnlyWhatTheyNeed; }
     }

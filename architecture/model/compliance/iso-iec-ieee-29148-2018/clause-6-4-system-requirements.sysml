@@ -15,8 +15,7 @@ package Iso29148Clause64 {
         subject organization : Organization;
     }
 
-    verification def inspection_system_requirements_are_defined_and_analysed {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateSystemRequirementsAreDefinedAndAnalysed {
         subject organization : Organization;
         objective { verify systemRequirementsAreDefinedAndAnalysed; }
     }

@@ -15,8 +15,7 @@ package DsommEveryAiAgentIsRegisteredWithOwnerAndPermissions {
         subject organization : Organization;
     }
 
-    verification def inspection_every_ai_agent_is_registered_with_owner_and_permissions {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateEveryAiAgentIsRegisteredWithOwnerAndPermissions {
         subject organization : Organization;
         objective { verify everyAiAgentIsRegisteredWithOwnerAndPermissions; }
     }

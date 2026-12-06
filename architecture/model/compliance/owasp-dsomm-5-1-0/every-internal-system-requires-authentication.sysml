@@ -15,8 +15,7 @@ package DsommEveryInternalSystemRequiresAuthentication {
         subject organization : Organization;
     }
 
-    verification def inspection_every_internal_system_requires_authentication {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateEveryInternalSystemRequiresAuthentication {
         subject organization : Organization;
         objective { verify everyInternalSystemRequiresAuthentication; }
     }

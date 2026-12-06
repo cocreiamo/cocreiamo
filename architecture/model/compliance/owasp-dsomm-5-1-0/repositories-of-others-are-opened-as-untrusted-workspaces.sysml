@@ -15,8 +15,7 @@ package DsommRepositoriesOfOthersAreOpenedAsUntrustedWorkspaces {
         subject organization : Organization;
     }
 
-    verification def inspection_repositories_of_others_are_opened_as_untrusted_workspaces {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateRepositoriesOfOthersAreOpenedAsUntrustedWorkspaces {
         subject organization : Organization;
         objective { verify repositoriesOfOthersAreOpenedAsUntrustedWorkspaces; }
     }

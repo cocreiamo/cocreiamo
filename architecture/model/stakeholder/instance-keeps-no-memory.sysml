@@ -9,8 +9,7 @@ package InstanceKeepsNoMemory {
         subject organization : Organization;
     }
 
-    verification def inspection_instance_keeps_no_memory {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validate_instance_keeps_no_memory {
         subject organization : Organization;
         objective { verify instanceKeepsNoMemory; }
     }

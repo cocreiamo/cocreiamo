@@ -15,8 +15,7 @@ package DsommAccessIsRefusedByDefaultAndGrantedByRole {
         subject organization : Organization;
     }
 
-    verification def inspection_access_is_refused_by_default_and_granted_by_role {
-        @VerifiedBy { method = VerificationMethod::inspection; }
+    verification def validateAccessIsRefusedByDefaultAndGrantedByRole {
         subject organization : Organization;
         objective { verify accessIsRefusedByDefaultAndGrantedByRole; }
     }
