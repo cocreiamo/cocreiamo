@@ -279,7 +279,7 @@ SCRIPTS = (
     "mise-tasks/secrets/check mise-tasks/workflows/check"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
     " hooks/refuse-github-polling hooks/lib/commands.sh"
-    " hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/components/update-imports mise-tasks/security/show-zap-targets"
+    " hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/components/update-imports mise-tasks/security/show-zap-targets mise-tasks/github/export-backup mise-tasks/github/check-backup"
 )
 
 # What each command of the check task verifies, in this one place.
