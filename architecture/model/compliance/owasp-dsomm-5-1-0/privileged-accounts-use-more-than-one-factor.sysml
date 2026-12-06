@@ -15,7 +15,8 @@ package DsommPrivilegedAccountsUseMoreThanOneFactor {
         subject organization : Organization;
     }
 
-    verification def validatePrivilegedAccountsUseMoreThanOneFactor {
+    verification def inspection_privileged_accounts_use_more_than_one_factor {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify privilegedAccountsUseMoreThanOneFactor; }
     }

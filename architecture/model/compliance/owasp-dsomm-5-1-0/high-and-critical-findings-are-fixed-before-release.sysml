@@ -15,7 +15,8 @@ package DsommHighAndCriticalFindingsAreFixedBeforeRelease {
         subject organization : Organization;
     }
 
-    verification def validateHighAndCriticalFindingsAreFixedBeforeRelease {
+    verification def inspection_high_and_critical_findings_are_fixed_before_release {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify highAndCriticalFindingsAreFixedBeforeRelease; }
     }

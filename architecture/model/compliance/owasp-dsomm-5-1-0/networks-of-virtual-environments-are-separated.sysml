@@ -15,7 +15,8 @@ package DsommNetworksOfVirtualEnvironmentsAreSeparated {
         subject organization : Organization;
     }
 
-    verification def validateNetworksOfVirtualEnvironmentsAreSeparated {
+    verification def inspection_networks_of_virtual_environments_are_separated {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify networksOfVirtualEnvironmentsAreSeparated; }
     }

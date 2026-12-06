@@ -8,6 +8,7 @@ package AReleasePullRequestIsMadeFromTheGreenRefOfTheComponent {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A release made from another ref could ship a change that never passed."; }
+        frame OnlyWhatPassedTheChecksIsReleased::onlyWhatPassedTheChecksIsReleased;
         subject tools : Toolchain;
     }
 

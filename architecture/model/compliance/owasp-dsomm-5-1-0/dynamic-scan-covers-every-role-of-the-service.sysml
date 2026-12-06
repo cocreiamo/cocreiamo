@@ -15,7 +15,8 @@ package DsommDynamicScanCoversEveryRoleOfTheService {
         subject organization : Organization;
     }
 
-    verification def validateDynamicScanCoversEveryRoleOfTheService {
+    verification def inspection_dynamic_scan_covers_every_role_of_the_service {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify dynamicScanCoversEveryRoleOfTheService; }
     }

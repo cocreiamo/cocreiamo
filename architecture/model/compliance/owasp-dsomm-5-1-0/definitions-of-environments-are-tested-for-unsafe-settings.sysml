@@ -15,7 +15,8 @@ package DsommDefinitionsOfEnvironmentsAreTestedForUnsafeSettings {
         subject organization : Organization;
     }
 
-    verification def validateDefinitionsOfEnvironmentsAreTestedForUnsafeSettings {
+    verification def inspection_definitions_of_environments_are_tested_for_unsafe_settings {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify definitionsOfEnvironmentsAreTestedForUnsafeSettings; }
     }

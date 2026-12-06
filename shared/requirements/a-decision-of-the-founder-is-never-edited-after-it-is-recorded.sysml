@@ -7,7 +7,7 @@ package ADecisionOfTheFounderIsNeverEditedAfterItIsRecorded {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-nothing-left-to-memory"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A record that changes after the fact cannot prove what was decided."; status = RequirementStatus::proposed; }
-        frame AgentsGetUnambiguousInstructions::agentsGetUnambiguousInstructions;
+        frame RecordsAreNotAltered::recordsAreNotAltered;
         subject tools : Toolchain;
     }
 

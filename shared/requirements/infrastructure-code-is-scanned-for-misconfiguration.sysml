@@ -7,6 +7,7 @@ package InfrastructureCodeIsScannedForMisconfiguration {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-adopt-the-security-workflows-of-the-gap-report"; }
         @Characteristics { type = RequirementType::quality; rationale = "A public bucket or an open firewall rule is refused before it is applied."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

@@ -15,7 +15,8 @@ package DsommBuildProducesABillOfMaterialsOfItsComponents {
         subject organization : Organization;
     }
 
-    verification def validateBuildProducesABillOfMaterialsOfItsComponents {
+    verification def inspection_build_produces_abill_of_materials_of_its_components {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify buildProducesABillOfMaterialsOfItsComponents; }
     }

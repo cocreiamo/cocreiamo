@@ -173,6 +173,19 @@ def test_a_verification_that_is_not_a_test_has_a_record(model, tmp_path):
     (tmp_path / "inspection_r.md").write_text(RECORD)
     assert set(st.read_records(tmp_path)) == {"inspection_r"}
 
+    methods = verification_methods(model)
+    path = ROOT / "requirements" / st.INSPECTIONS_FILE
+    held = st.read_inspections(path)
+    assert held is not None
+    records = st.read_records(ROOT / "requirements" / "records")
+    assert st.next_inspections(methods, records, held) == held
+    assert path.read_text() == st.render_inspections(held)
+    assert not st.method_faults(methods, verifications(model), records, TODAY, held)
+    other = tmp_path / st.INSPECTIONS_FILE
+    assert st.read_inspections(other) is None
+    other.write_text(st.render_inspections(["inspection_a"]))
+    assert st.read_inspections(other) == ["inspection_a"]
+
 
 def test_a_verification_that_is_not_a_test_has_a_record_detects_violation():
     def faults(text, name="inspection_r", method="inspection", verified=("r",)):
@@ -201,6 +214,40 @@ def test_a_verification_that_is_not_a_test_has_a_record_detects_violation():
     assert st.method_faults({"test_r": "test"}, {"test_r": {"r"}}, {}, TODAY) == []
     assert st.method_faults({}, {}, {"inspection_gone": RECORD}, TODAY), "orphan record"
     assert st.front_matter("---\na: b\n") is None
+
+    def faults_listed(pending, records=None, name="inspection_r", method="inspection"):
+        return st.method_faults(
+            {name: method},
+            {name: {"r"}},
+            {} if records is None else records,
+            TODAY,
+            pending,
+        )
+
+    assert faults_listed([]), "no record and not listed"
+    assert faults_listed(["inspection_r"]) == [], "listed, so no record is due"
+    assert faults_listed(["inspection_r"], {"inspection_r": RECORD}), (
+        "listed with a record"
+    )
+    assert faults_listed(["inspection_gone"], {"inspection_r": RECORD}), (
+        "listed, no verification"
+    )
+    assert faults_listed(["test_r"], name="test_r", method="test"), (
+        "a test is no inspection"
+    )
+    assert st.growth_faults(["a"], ["a", "b"], st.INSPECTIONS_FILE), "a name gained"
+    methods = {
+        "inspection_a": "inspection",
+        "inspection_b": "analysis",
+        "test_c": "test",
+    }
+    assert st.next_inspections(methods, {}, None) == ["inspection_a", "inspection_b"]
+    assert st.next_inspections(methods, {"inspection_a": RECORD}, None) == [
+        "inspection_b"
+    ]
+    assert st.next_inspections(methods, {}, ["inspection_a"]) == ["inspection_a"], (
+        "a new one is not added"
+    )
 
 
 # ---- noTwoRequirementsStateTheSame ----------------------------------------------------

@@ -15,7 +15,8 @@ package DsommEveryAccountUsesMoreThanOneFactor {
         subject organization : Organization;
     }
 
-    verification def validateEveryAccountUsesMoreThanOneFactor {
+    verification def inspection_every_account_uses_more_than_one_factor {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify everyAccountUsesMoreThanOneFactor; }
     }

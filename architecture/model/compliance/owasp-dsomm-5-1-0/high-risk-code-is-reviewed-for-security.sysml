@@ -15,7 +15,8 @@ package DsommHighRiskCodeIsReviewedForSecurity {
         subject organization : Organization;
     }
 
-    verification def validateHighRiskCodeIsReviewedForSecurity {
+    verification def inspection_high_risk_code_is_reviewed_for_security {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify highRiskCodeIsReviewedForSecurity; }
     }

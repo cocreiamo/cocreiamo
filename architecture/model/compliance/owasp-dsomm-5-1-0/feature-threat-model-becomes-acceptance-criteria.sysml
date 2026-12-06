@@ -15,7 +15,8 @@ package DsommFeatureThreatModelBecomesAcceptanceCriteria {
         subject organization : Organization;
     }
 
-    verification def validateFeatureThreatModelBecomesAcceptanceCriteria {
+    verification def inspection_feature_threat_model_becomes_acceptance_criteria {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify featureThreatModelBecomesAcceptanceCriteria; }
     }

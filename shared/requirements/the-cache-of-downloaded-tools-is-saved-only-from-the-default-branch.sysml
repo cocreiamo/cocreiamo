@@ -8,6 +8,7 @@ package TheCacheOfDownloadedToolsIsSavedOnlyFromTheDefaultBranch {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A cache written from a branch can carry a tampered tool into every later run."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

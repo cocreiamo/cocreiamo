@@ -15,7 +15,8 @@ package DsommVulnerabilitiesPerSeverityAndLayerAreMeasured {
         subject organization : Organization;
     }
 
-    verification def validateVulnerabilitiesPerSeverityAndLayerAreMeasured {
+    verification def inspection_vulnerabilities_per_severity_and_layer_are_measured {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify vulnerabilitiesPerSeverityAndLayerAreMeasured; }
     }

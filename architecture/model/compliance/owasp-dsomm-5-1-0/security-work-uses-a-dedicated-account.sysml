@@ -15,7 +15,8 @@ package DsommSecurityWorkUsesADedicatedAccount {
         subject organization : Organization;
     }
 
-    verification def validateSecurityWorkUsesADedicatedAccount {
+    verification def inspection_security_work_uses_adedicated_account {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityWorkUsesADedicatedAccount; }
     }

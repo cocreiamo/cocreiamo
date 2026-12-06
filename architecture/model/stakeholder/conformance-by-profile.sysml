@@ -9,7 +9,8 @@ package ConformanceByProfile {
         subject organization : Organization;
     }
 
-    verification def validate_conformance_by_profile {
+    verification def inspection__conformance_by_profile {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify conformanceByProfile; }
     }

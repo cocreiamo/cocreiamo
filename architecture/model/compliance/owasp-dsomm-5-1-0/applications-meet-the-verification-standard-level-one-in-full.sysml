@@ -15,7 +15,8 @@ package DsommApplicationsMeetTheVerificationStandardLevelOneInFull {
         subject organization : Organization;
     }
 
-    verification def validateApplicationsMeetTheVerificationStandardLevelOneInFull {
+    verification def inspection_applications_meet_the_verification_standard_level_one_in_full {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify applicationsMeetTheVerificationStandardLevelOneInFull; }
     }

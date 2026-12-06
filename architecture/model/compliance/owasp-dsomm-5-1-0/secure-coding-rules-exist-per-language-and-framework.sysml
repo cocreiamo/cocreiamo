@@ -15,7 +15,8 @@ package DsommSecureCodingRulesExistPerLanguageAndFramework {
         subject organization : Organization;
     }
 
-    verification def validateSecureCodingRulesExistPerLanguageAndFramework {
+    verification def inspection_secure_coding_rules_exist_per_language_and_framework {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify secureCodingRulesExistPerLanguageAndFramework; }
     }

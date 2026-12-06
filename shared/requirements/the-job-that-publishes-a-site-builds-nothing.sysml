@@ -8,6 +8,7 @@ package TheJobThatPublishesASiteBuildsNothing {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "What is published must be the build that was tested, never a second build."; }
+        frame OnlyWhatPassedTheChecksIsReleased::onlyWhatPassedTheChecksIsReleased;
         subject tools : Toolchain;
     }
 

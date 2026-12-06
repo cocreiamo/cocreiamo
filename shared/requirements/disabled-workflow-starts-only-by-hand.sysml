@@ -8,6 +8,7 @@ package DisabledWorkflowStartsOnlyByHand {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A disabled workflow that a push could start would run without its credentials rebound."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

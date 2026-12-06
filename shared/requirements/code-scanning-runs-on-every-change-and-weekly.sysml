@@ -9,6 +9,7 @@ package CodeScanningRunsOnEveryChangeAndWeekly {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "A finding in our code is seen before the merge, and a new rule finds old code within a week."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

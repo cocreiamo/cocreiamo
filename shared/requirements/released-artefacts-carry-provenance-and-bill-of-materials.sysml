@@ -8,6 +8,7 @@ package ReleasedArtefactsCarryProvenanceAndBillOfMaterials {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "An adopter can verify where an artefact came from and what it holds."; }
+        frame OnlyWhatPassedTheChecksIsReleased::onlyWhatPassedTheChecksIsReleased;
         subject tools : Toolchain;
     }
 

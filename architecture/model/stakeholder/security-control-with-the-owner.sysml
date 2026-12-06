@@ -9,7 +9,8 @@ package SecurityControlWithTheOwner {
         subject organization : Organization;
     }
 
-    verification def validate_security_control_with_the_owner {
+    verification def inspection__security_control_with_the_owner {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityControlWithTheOwner; }
     }

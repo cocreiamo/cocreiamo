@@ -8,6 +8,7 @@ package LanguageRuntimesHaveOneVersionEverywhere {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-whole-monorepo-builds-with-bazel-hermetically"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Two versions of a runtime give a check that passes in one place and fails in another."; }
+        frame TheChecksGiveTheSameResultOnEveryMachine::theChecksGiveTheSameResultOnEveryMachine;
         subject tools : Toolchain;
     }
 

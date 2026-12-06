@@ -15,7 +15,8 @@ package Iso12207Clause644 {
         subject organization : Organization;
     }
 
-    verification def validateSystemArchitecture {
+    verification def inspection_system_architecture {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify systemArchitecture; }
     }

@@ -15,7 +15,8 @@ package Iso12207Clause623 {
         subject organization : Organization;
     }
 
-    verification def validatePortfolioManagement {
+    verification def inspection_portfolio_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify portfolioManagement; }
     }

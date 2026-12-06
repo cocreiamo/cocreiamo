@@ -15,7 +15,8 @@ package Iso12207Clause611 {
         subject organization : Organization;
     }
 
-    verification def validateAcquisitionOfProductsAndServices {
+    verification def inspection_acquisition_of_products_and_services {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify acquisitionOfProductsAndServices; }
     }

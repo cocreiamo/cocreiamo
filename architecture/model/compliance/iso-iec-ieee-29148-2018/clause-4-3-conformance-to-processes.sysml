@@ -15,7 +15,8 @@ package Iso29148Clause43 {
         subject organization : Organization;
     }
 
-    verification def validateConformanceToProcessesRestsOnTheLifeCycleProfile {
+    verification def inspection_conformance_to_processes_rests_on_the_life_cycle_profile {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify conformanceToProcessesRestsOnTheLifeCycleProfile; }
     }

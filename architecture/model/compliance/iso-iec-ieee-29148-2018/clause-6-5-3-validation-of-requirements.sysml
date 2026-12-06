@@ -15,7 +15,8 @@ package Iso29148Clause653 {
         subject organization : Organization;
     }
 
-    verification def validateValidationScopeIsTheBaselinedStakeholderRequirements {
+    verification def inspection_validation_scope_is_the_baselined_stakeholder_requirements {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify validationScopeIsTheBaselinedStakeholderRequirements; }
     }

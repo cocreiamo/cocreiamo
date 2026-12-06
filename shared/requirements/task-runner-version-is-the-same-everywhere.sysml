@@ -8,6 +8,7 @@ package TaskRunnerVersionIsTheSameEverywhere {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "A person and the CI run the same tasks the same way."; }
+        frame TheChecksGiveTheSameResultOnEveryMachine::theChecksGiveTheSameResultOnEveryMachine;
         subject tools : Toolchain;
     }
 

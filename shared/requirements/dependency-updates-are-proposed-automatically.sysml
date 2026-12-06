@@ -8,6 +8,7 @@ package DependencyUpdatesAreProposedAutomatically {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "Pins stay exact without going stale."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

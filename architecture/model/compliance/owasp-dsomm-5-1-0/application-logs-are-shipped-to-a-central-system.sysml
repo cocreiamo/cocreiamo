@@ -15,7 +15,8 @@ package DsommApplicationLogsAreShippedToACentralSystem {
         subject organization : Organization;
     }
 
-    verification def validateApplicationLogsAreShippedToACentralSystem {
+    verification def inspection_application_logs_are_shipped_to_acentral_system {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify applicationLogsAreShippedToACentralSystem; }
     }

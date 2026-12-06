@@ -7,6 +7,7 @@ package PublicEndpointsAreScannedDynamically {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-adopt-the-security-workflows-of-the-gap-report"; }
         @Characteristics { type = RequirementType::quality; rationale = "A weakness that shows only in a running response is found without waiting for a person to look."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

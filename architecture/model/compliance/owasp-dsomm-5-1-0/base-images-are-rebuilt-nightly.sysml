@@ -15,7 +15,8 @@ package DsommBaseImagesAreRebuiltNightly {
         subject organization : Organization;
     }
 
-    verification def validateBaseImagesAreRebuiltNightly {
+    verification def inspection_base_images_are_rebuilt_nightly {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify baseImagesAreRebuiltNightly; }
     }

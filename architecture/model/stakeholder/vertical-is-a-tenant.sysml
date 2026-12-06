@@ -9,7 +9,8 @@ package VerticalIsATenant {
         subject organization : Organization;
     }
 
-    verification def validate_vertical_is_a_tenant {
+    verification def inspection__vertical_is_a_tenant {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify verticalIsATenant; }
     }

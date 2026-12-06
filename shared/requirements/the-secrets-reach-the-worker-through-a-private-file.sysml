@@ -9,6 +9,7 @@ package TheSecretsReachTheWorkerThroughAPrivateFile {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-identity-secrets-and-certificates"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A secret in a shared file or an argument can be read by another process or a later step."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

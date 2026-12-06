@@ -7,7 +7,7 @@ package TheJudgeOfALotNeverFixesWhatItFinds {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A judge that fixes judges its own work in the next pass."; status = RequirementStatus::proposed; }
-        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
+        frame WhoeverJudgesAChangeIsIndependentOfWhoeverWroteIt::whoeverJudgesAChangeIsIndependentOfWhoeverWroteIt;
         subject tools : Toolchain;
     }
 

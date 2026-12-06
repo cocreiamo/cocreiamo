@@ -15,7 +15,8 @@ package DsommEverythingThatIsDeployedIsUnderVersionControl {
         subject organization : Organization;
     }
 
-    verification def validateEverythingThatIsDeployedIsUnderVersionControl {
+    verification def inspection_everything_that_is_deployed_is_under_version_control {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify everythingThatIsDeployedIsUnderVersionControl; }
     }

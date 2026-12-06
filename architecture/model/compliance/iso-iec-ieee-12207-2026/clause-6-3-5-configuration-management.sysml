@@ -15,7 +15,8 @@ package Iso12207Clause635 {
         subject organization : Organization;
     }
 
-    verification def validateConfigurationManagement {
+    verification def inspection_configuration_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify configurationManagement; }
     }

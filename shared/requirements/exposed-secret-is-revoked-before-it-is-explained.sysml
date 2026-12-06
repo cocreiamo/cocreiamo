@@ -9,6 +9,7 @@ package ExposedSecretIsRevokedBeforeItIsExplained {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-new-preventive-and-technology-skills-are-approved"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "Revoking first ends the exposure before anyone studies it."; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC 20000-1:2018"; clause = "8.6.1"; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

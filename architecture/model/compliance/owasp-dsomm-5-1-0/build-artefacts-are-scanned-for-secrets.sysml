@@ -15,7 +15,8 @@ package DsommBuildArtefactsAreScannedForSecrets {
         subject organization : Organization;
     }
 
-    verification def validateBuildArtefactsAreScannedForSecrets {
+    verification def inspection_build_artefacts_are_scanned_for_secrets {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify buildArtefactsAreScannedForSecrets; }
     }

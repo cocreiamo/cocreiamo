@@ -8,6 +8,7 @@ package EveryScriptStartsTheInterpreterIsolated {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-tests-for-every-gap-and-tools-over-home-grown-shell"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An interpreter that reads the current directory can run a planted module."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

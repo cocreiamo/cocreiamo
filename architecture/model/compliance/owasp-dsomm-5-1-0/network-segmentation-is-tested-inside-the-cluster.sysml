@@ -15,7 +15,8 @@ package DsommNetworkSegmentationIsTestedInsideTheCluster {
         subject organization : Organization;
     }
 
-    verification def validateNetworkSegmentationIsTestedInsideTheCluster {
+    verification def inspection_network_segmentation_is_tested_inside_the_cluster {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify networkSegmentationIsTestedInsideTheCluster; }
     }

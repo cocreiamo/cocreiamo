@@ -15,7 +15,8 @@ package DsommSourceOfEachComponentIsEvaluatedBeforeTrust {
         subject organization : Organization;
     }
 
-    verification def validateSourceOfEachComponentIsEvaluatedBeforeTrust {
+    verification def inspection_source_of_each_component_is_evaluated_before_trust {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify sourceOfEachComponentIsEvaluatedBeforeTrust; }
     }

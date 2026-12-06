@@ -15,7 +15,8 @@ package DsommEveryRequestIsAuthorisedOnTheServerAndRefusedByDefault {
         subject organization : Organization;
     }
 
-    verification def validateEveryRequestIsAuthorisedOnTheServerAndRefusedByDefault {
+    verification def inspection_every_request_is_authorised_on_the_server_and_refused_by_default {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify everyRequestIsAuthorisedOnTheServerAndRefusedByDefault; }
     }

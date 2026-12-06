@@ -15,7 +15,8 @@ package DsommTrustedUpdatesMergeAfterAGracePeriod {
         subject organization : Organization;
     }
 
-    verification def validateTrustedUpdatesMergeAfterAGracePeriod {
+    verification def inspection_trusted_updates_merge_after_agrace_period {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify trustedUpdatesMergeAfterAGracePeriod; }
     }

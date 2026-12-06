@@ -15,7 +15,8 @@ package DsommDynamicContentOfBrowsersIsCoveredByTheDynamicScan {
         subject organization : Organization;
     }
 
-    verification def validateDynamicContentOfBrowsersIsCoveredByTheDynamicScan {
+    verification def inspection_dynamic_content_of_browsers_is_covered_by_the_dynamic_scan {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify dynamicContentOfBrowsersIsCoveredByTheDynamicScan; }
     }

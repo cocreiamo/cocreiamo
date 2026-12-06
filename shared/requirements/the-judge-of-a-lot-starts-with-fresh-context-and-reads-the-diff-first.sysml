@@ -7,7 +7,7 @@ package TheJudgeOfALotStartsWithFreshContextAndReadsTheDiffFirst {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader"; }
         @Characteristics { type = RequirementType::quality; rationale = "A reader that shares the author's context shares the author's blind spots."; status = RequirementStatus::proposed; }
-        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
+        frame WhoeverJudgesAChangeIsIndependentOfWhoeverWroteIt::whoeverJudgesAChangeIsIndependentOfWhoeverWroteIt;
         subject tools : Toolchain;
     }
 

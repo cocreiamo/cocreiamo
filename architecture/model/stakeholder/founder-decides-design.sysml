@@ -9,7 +9,8 @@ package FounderDecidesDesign {
         subject organization : Organization;
     }
 
-    verification def validate_founder_decides_design {
+    verification def inspection__founder_decides_design {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify founderDecidesDesign; }
     }

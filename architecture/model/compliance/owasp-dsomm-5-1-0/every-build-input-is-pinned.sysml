@@ -15,7 +15,8 @@ package DsommEveryBuildInputIsPinned {
         subject organization : Organization;
     }
 
-    verification def validateEveryBuildInputIsPinned {
+    verification def inspection_every_build_input_is_pinned {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify everyBuildInputIsPinned; }
     }

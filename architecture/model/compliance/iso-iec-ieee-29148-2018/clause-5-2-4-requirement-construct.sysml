@@ -15,7 +15,8 @@ package Iso29148Clause524 {
         subject organization : Organization;
     }
 
-    verification def validateARequirementIsWellFormed {
+    verification def inspection_arequirement_is_well_formed {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify aRequirementIsWellFormed; }
     }

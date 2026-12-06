@@ -9,7 +9,8 @@ package RecordsAreMarkdownInGit {
         subject organization : Organization;
     }
 
-    verification def validate_records_are_markdown_in_git {
+    verification def inspection__records_are_markdown_in_git {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify recordsAreMarkdownInGit; }
     }

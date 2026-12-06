@@ -15,7 +15,8 @@ package Iso29148Clause61 {
         subject organization : Organization;
     }
 
-    verification def validateTheRequirementsProcessesAreRun {
+    verification def inspection_the_requirements_processes_are_run {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify theRequirementsProcessesAreRun; }
     }

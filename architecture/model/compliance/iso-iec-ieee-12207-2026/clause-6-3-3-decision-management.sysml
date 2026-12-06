@@ -15,7 +15,8 @@ package Iso12207Clause633 {
         subject organization : Organization;
     }
 
-    verification def validateDecisionManagement {
+    verification def inspection_decision_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify decisionManagement; }
     }

@@ -15,7 +15,8 @@ package DsommOutputIsEncodedForItsContext {
         subject organization : Organization;
     }
 
-    verification def validateOutputIsEncodedForItsContext {
+    verification def inspection_output_is_encoded_for_its_context {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify outputIsEncodedForItsContext; }
     }

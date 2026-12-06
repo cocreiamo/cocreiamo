@@ -15,7 +15,8 @@ package Iso12207Clause642 {
         subject organization : Organization;
     }
 
-    verification def validateStakeholderNeedsAndRequirements {
+    verification def inspection_stakeholder_needs_and_requirements {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify stakeholderNeedsAndRequirements; }
     }

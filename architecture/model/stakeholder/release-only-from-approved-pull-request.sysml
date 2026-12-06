@@ -9,7 +9,8 @@ package ReleaseOnlyFromApprovedPullRequest {
         subject organization : Organization;
     }
 
-    verification def validate_release_only_from_approved_pull_request {
+    verification def inspection__release_only_from_approved_pull_request {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify releaseOnlyFromApprovedPullRequest; }
     }

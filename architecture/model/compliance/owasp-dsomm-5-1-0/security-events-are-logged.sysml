@@ -15,7 +15,8 @@ package DsommSecurityEventsAreLogged {
         subject organization : Organization;
     }
 
-    verification def validateSecurityEventsAreLogged {
+    verification def inspection_security_events_are_logged {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityEventsAreLogged; }
     }

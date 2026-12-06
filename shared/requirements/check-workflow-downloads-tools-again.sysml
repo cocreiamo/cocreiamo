@@ -18,6 +18,7 @@ package CheckWorkflowDownloadsToolsAgain {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Characteristics { type = RequirementType::quality; rationale = "A bad download must not fail a job whose lock file is right."; }
+        frame TheChecksGiveTheSameResultOnEveryMachine::theChecksGiveTheSameResultOnEveryMachine;
         subject tools : Toolchain;
     }
 

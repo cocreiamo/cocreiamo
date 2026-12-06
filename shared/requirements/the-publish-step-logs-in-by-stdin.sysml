@@ -8,6 +8,7 @@ package ThePublishStepLogsInByStdin {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-identity-secrets-and-certificates"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A token passed as an argument appears in the process list and the logs."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

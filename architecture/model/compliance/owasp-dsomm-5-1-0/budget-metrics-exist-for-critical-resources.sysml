@@ -15,7 +15,8 @@ package DsommBudgetMetricsExistForCriticalResources {
         subject organization : Organization;
     }
 
-    verification def validateBudgetMetricsExistForCriticalResources {
+    verification def inspection_budget_metrics_exist_for_critical_resources {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify budgetMetricsExistForCriticalResources; }
     }

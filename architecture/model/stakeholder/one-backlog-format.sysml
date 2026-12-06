@@ -9,7 +9,8 @@ package OneBacklogFormat {
         subject organization : Organization;
     }
 
-    verification def validate_one_backlog_format {
+    verification def inspection__one_backlog_format {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify oneBacklogFormat; }
     }

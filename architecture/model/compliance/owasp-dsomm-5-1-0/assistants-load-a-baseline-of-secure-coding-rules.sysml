@@ -15,7 +15,8 @@ package DsommAssistantsLoadABaselineOfSecureCodingRules {
         subject organization : Organization;
     }
 
-    verification def validateAssistantsLoadABaselineOfSecureCodingRules {
+    verification def inspection_assistants_load_abaseline_of_secure_coding_rules {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify assistantsLoadABaselineOfSecureCodingRules; }
     }

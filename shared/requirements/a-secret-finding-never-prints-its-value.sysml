@@ -7,6 +7,7 @@ package ASecretFindingNeverPrintsItsValue {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-identity-secrets-and-certificates"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A finding that prints its value copies the secret into a public log."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

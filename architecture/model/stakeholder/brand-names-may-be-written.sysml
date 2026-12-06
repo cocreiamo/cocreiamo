@@ -9,7 +9,8 @@ package BrandNamesMayBeWritten {
         subject organization : Organization;
     }
 
-    verification def validate_brand_names_may_be_written {
+    verification def inspection__brand_names_may_be_written {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify brandNamesMayBeWritten; }
     }

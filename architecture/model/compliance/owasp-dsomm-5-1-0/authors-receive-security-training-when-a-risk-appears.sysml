@@ -15,7 +15,8 @@ package DsommAuthorsReceiveSecurityTrainingWhenARiskAppears {
         subject organization : Organization;
     }
 
-    verification def validateAuthorsReceiveSecurityTrainingWhenARiskAppears {
+    verification def inspection_authors_receive_security_training_when_arisk_appears {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify authorsReceiveSecurityTrainingWhenARiskAppears; }
     }

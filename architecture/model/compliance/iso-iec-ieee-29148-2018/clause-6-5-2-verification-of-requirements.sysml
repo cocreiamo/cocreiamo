@@ -15,7 +15,8 @@ package Iso29148Clause652 {
         subject organization : Organization;
     }
 
-    verification def validateEachRequirementHasAMethodOfVerification {
+    verification def inspection_each_requirement_has_amethod_of_verification {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify eachRequirementHasAMethodOfVerification; }
     }

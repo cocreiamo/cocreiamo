@@ -15,7 +15,8 @@ package Iso12207Clause643 {
         subject organization : Organization;
     }
 
-    verification def validateSystemRequirements {
+    verification def inspection_system_requirements {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify systemRequirements; }
     }

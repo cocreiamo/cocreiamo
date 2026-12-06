@@ -15,7 +15,8 @@ package DsommEnvironmentSettingsAndSecretsComeFromTheSecretsPlatform {
         subject organization : Organization;
     }
 
-    verification def validateEnvironmentSettingsAndSecretsComeFromTheSecretsPlatform {
+    verification def inspection_environment_settings_and_secrets_come_from_the_secrets_platform {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify environmentSettingsAndSecretsComeFromTheSecretsPlatform; }
     }

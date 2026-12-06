@@ -15,7 +15,8 @@ package DsommMetricsAreVisualisedInRealTime {
         subject organization : Organization;
     }
 
-    verification def validateMetricsAreVisualisedInRealTime {
+    verification def inspection_metrics_are_visualised_in_real_time {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify metricsAreVisualisedInRealTime; }
     }

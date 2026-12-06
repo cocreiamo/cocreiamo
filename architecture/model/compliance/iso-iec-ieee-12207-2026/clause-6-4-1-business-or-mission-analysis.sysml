@@ -15,7 +15,8 @@ package Iso12207Clause641 {
         subject organization : Organization;
     }
 
-    verification def validateBusinessOrMissionAnalysis {
+    verification def inspection_business_or_mission_analysis {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify businessOrMissionAnalysis; }
     }

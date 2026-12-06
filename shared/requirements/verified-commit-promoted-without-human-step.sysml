@@ -10,6 +10,7 @@ package VerifiedCommitPromotedWithoutHumanStep {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-a-version-is-published-only-from-an-approved-release-pull-request"; }
         @Characteristics { type = RequirementType::functional; rationale = "A human step in promotion is slow and unverifiable."; }
         frame FounderHasALowCognitiveLoad::founderHasALowCognitiveLoad;
+        frame OnlyWhatPassedTheChecksIsReleased::onlyWhatPassedTheChecksIsReleased;
         subject gate : ReleaseGate;
     }
 

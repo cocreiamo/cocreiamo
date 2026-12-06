@@ -15,7 +15,8 @@ package Iso29148Clause94 {
         subject organization : Organization;
     }
 
-    verification def validateStakeholderRequirementsContentIsKept {
+    verification def inspection_stakeholder_requirements_content_is_kept {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify stakeholderRequirementsContentIsKept; }
     }
