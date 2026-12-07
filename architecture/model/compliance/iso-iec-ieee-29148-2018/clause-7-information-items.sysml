@@ -10,7 +10,8 @@ package Iso29148Clause7 {
     requirement requirementSpecificationsAreProducedAsViews {
         doc /* The organization shall produce the business, stakeholder, system and software requirements specifications as information items, in a form that gives each required content item its own heading. */
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 29148:2018"; clause = "7"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 7 (applicability: tailored)."; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform"; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The organization claims ISO/IEC/IEEE 29148:2018 by clause, and this requirement records its answer to clause 7 (applicability: tailored). The founder approved this wording on 2026-12-06 (decision 2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform)."; }
         @Applicability { applicability = ApplicabilityKind::tailored; rationale = "The clause itself allows a model repository, and rule 15 of the requirements model makes a specification a generated view of the model that is never written by hand. The content of the views is judged in clause 9."; }
         subject organization : Organization;
     }
