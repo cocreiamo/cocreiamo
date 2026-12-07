@@ -61,6 +61,10 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- check --root {
 description = "Write the list of unframed requirements of model/ (it only shrinks)"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate --root {{config_root}} --model model'
 
+[tasks."review:generate"]
+description = "Write the work record of the monthly review of the processes and of the risks (nothing if the month has one)"
+run = 'python3 -I -B mise-tasks/review/monthly_review.py'
+
 [tasks.test]
 description = "Run the tests of the model sources and of the compliance matrix"
 run = "uv run --locked --project $SHARED pytest -q --rootdir . -p no:cacheprovider tests"
