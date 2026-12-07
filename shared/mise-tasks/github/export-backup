@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-#MISE description="Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest"
-#MISE tools={"github:cli/cli"={version="v2.106.1"}, "pipx:github-backup"={version="0.69.1"}}
+#MISE description="Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest; checked, then encrypted with age before upload"
+#MISE tools={"github:cli/cli"={version="v2.106.1"}, "pipx:github-backup"={version="0.69.1"}, "github:FiloSottile/age"={version="v1.3.1"}}
 #USAGE flag "--dry-run" help="Write the archives and the manifest but do not upload them"
 set -euo pipefail
 
 # Needs GH_TOKEN (an installation token); to upload, also R2_ACCOUNT_ID,
-# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET. No value is printed.
+# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET and BACKUP_AGE_RECIPIENT.
+# No value is printed.
 : "${GH_TOKEN:?GH_TOKEN is not set}"
 dry_run="${usage_dry_run:-false}"
 if [[ "$dry_run" != "true" ]]; then
   : "${R2_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?}" "${R2_SECRET_ACCESS_KEY:?}" "${R2_BUCKET:?}"
+  : "${BACKUP_AGE_RECIPIENT:?BACKUP_AGE_RECIPIENT is not set: nothing leaves the runner unencrypted}"
 fi
 
 day="$(date -u +%Y-%m-%d)"
@@ -76,7 +78,24 @@ if [[ "$dry_run" == "true" ]]; then
   exit 0
 fi
 
+# The restore drill runs here, on the plaintext: the runner never holds the
+# key that decrypts, which only the founder keeps.
+usage_dir="$out" "$(dirname "$0")/check-backup"
+
+sealed="$work/sealed"
+mkdir -p "$sealed"
+for f in "$out"/*; do
+  age -r "$BACKUP_AGE_RECIPIENT" -o "$sealed/$(basename "$f").age" "$f"
+done
+
 export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID" AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY" AWS_DEFAULT_REGION=auto
-aws s3 cp "$out" "s3://$R2_BUCKET/github/$day/" --recursive --only-show-errors \
-  --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-echo "uploaded to github/$day/"
+endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+aws s3 cp "$sealed" "s3://$R2_BUCKET/github/$day/" --recursive --only-show-errors --endpoint-url "$endpoint"
+
+expected="$(find "$sealed" -type f | wc -l)"
+stored="$(aws s3 ls "s3://$R2_BUCKET/github/$day/" --endpoint-url "$endpoint" | grep -c '\.age$' || true)"
+if [[ "$stored" != "$expected" ]]; then
+  echo "uploaded $expected files, the bucket holds $stored" >&2
+  exit 1
+fi
+echo "uploaded $expected encrypted files to github/$day/"

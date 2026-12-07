@@ -18,6 +18,11 @@ locals {
   # organization's backup signs in with; its key is handed over by the
   # pipeline (secrets/handovers).
   app_client_id = "Iv23lilczWQ3Po0SKHjh"
+
+  # The public part of the age identity that encrypts every backup before it
+  # leaves the runner; the private part is the founder's alone, in Secret
+  # Manager and offline (configured-by-hand.yaml).
+  age_recipient = "age15u8c9zvwcml3pldg6zl938gjgqfle98cnf97zuamykcfj7eqgewsu5jmrh"
 }
 
 data "cloudflare_account_api_token_permission_groups_list" "item_write" {
@@ -150,6 +155,17 @@ resource "github_actions_environment_variable" "bucket" {
   environment   = github_repository_environment.backup[each.key].environment
   variable_name = "R2_BUCKET"
   value         = cloudflare_r2_bucket.backup[each.key].name
+}
+
+# A repository variable, not an Environment's: the client sites are dumped in
+# the jobs of their own deploy Environments, and a public key gives nothing to
+# a branch that reads it.
+resource "github_actions_variable" "age_recipient" {
+  for_each = local.targets
+
+  repository    = each.value.repository
+  variable_name = "BACKUP_AGE_RECIPIENT"
+  value         = local.age_recipient
 }
 
 resource "github_actions_environment_variable" "app" {
