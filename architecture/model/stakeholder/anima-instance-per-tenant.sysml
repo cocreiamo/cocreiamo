@@ -9,7 +9,7 @@ package AnimaInstancePerTenant {
         subject organization : Organization;
     }
 
-    verification def inspection__anima_instance_per_tenant {
+    verification def inspection_anima_instance_per_tenant {
         @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify animaInstancePerTenant; }

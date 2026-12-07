@@ -9,7 +9,7 @@ package OneInterfaceToTheFounder {
         subject organization : Organization;
     }
 
-    verification def inspection__one_interface_to_the_founder {
+    verification def inspection_one_interface_to_the_founder {
         @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify oneInterfaceToTheFounder; }

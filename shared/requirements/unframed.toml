@@ -5,17 +5,13 @@
 unframed = [
   "R7",
   "aChangedHandoverIsReportedByTheLastCommit",
-  "aGeneratedFileIsNotEditedByTwoChanges",
   "anEmptySecretStopsTheDeployBeforeWrangler",
   "cleanRemovesOnlyTheCaches",
   "componentsAreVersionedIndependently",
-  "recordIdsDoNotCollideAcrossBranches",
   "setupRunsItsStepsInOrder",
-  "stagedFileOverDeclaredSizeIsRefused",
   "theMigrationsAreAppliedBeforeTheCodeThatNeedsThem",
   "theRunTaskServesOnlyAWorkspaceOfTheMonorepo",
   "thirdPartyChangesTouchNoFolder",
   "thirdPartySnapshotsAreRefreshedFromUpstream",
   "tidyRemovesOnlyBranchesWhoseRemoteIsGone",
-  "workIndexEqualsGeneratorOutput",
 ]

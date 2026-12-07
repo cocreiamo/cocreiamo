@@ -9,7 +9,7 @@ package AutonomyByRiskClass {
         subject organization : Organization;
     }
 
-    verification def inspection__autonomy_by_risk_class {
+    verification def inspection_autonomy_by_risk_class {
         @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify autonomyByRiskClass; }

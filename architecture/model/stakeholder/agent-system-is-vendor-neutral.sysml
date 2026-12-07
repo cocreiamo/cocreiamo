@@ -9,7 +9,7 @@ package AgentSystemIsVendorNeutral {
         subject organization : Organization;
     }
 
-    verification def inspection__agent_system_is_vendor_neutral {
+    verification def inspection_agent_system_is_vendor_neutral {
         @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify agentSystemIsVendorNeutral; }

@@ -9,7 +9,7 @@ package ContradictionsResolvedOneByOne {
         subject organization : Organization;
     }
 
-    verification def inspection__contradictions_resolved_one_by_one {
+    verification def inspection_contradictions_resolved_one_by_one {
         @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify contradictionsResolvedOneByOne; }

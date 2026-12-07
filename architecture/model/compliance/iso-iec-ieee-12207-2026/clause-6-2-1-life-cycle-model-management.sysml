@@ -1,7 +1,7 @@
 /* ISO/IEC/IEEE 12207:2026, clause 6.2.1, in the organization's words.
  *
  * Evidence: strategy/operating-model.md; decisions the-flow-of-a-lot-is-written-once, simplification-of-the-agent-system, autonomy-levels-by-risk-class-replace-standing-autonomies; skills running-a-lot, composing-agents, one-way-doors, learning-cycle; requirement every-check-is-requirement; the quarterly review of the processes in risks/README.md.
- * Gap: The assessment of the models (d) is the learning cycle and the quarterly review of the processes, folded into the review of the risks; the first review has not been held. Work: work/2026-12-03-process-and-risk-review-cycle.md (open)
+ * Gap: The assessment of the models (d) is the learning cycle and the quarterly review of the processes, folded into the review of the risks; the first review has not been held; a scheduled job prepares each month's review (requirement theMonthlyReviewIsPreparedByAScheduledJob, workflow review.yml, disabled until its credentials are entered). Work: work/2026-12-03-process-and-risk-review-cycle.md (open)
  */
 package Iso12207Clause621 {
     private import Traceability::*;

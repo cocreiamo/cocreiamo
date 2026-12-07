@@ -81,7 +81,9 @@ pytest_suite(
 component()
 
 # The trace library every model of the monorepo imports.
-exports_files(["requirements/traceability.sysml"])
+exports_files(
+    ["requirements/traceability.sysml"] + glob(["requirements/concerns/*.sysml"]),
+)
 
 model_check(
     first = [

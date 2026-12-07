@@ -9,7 +9,7 @@ package SubtenantsLiveWhereTheBrandChooses {
         subject organization : Organization;
     }
 
-    verification def inspection__subtenants_live_where_the_brand_chooses {
+    verification def inspection_subtenants_live_where_the_brand_chooses {
         @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify subtenantsLiveWhereTheBrandChooses; }

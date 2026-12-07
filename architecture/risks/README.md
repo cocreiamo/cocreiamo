@@ -18,6 +18,7 @@ One file per risk, each with an owner (a role) and a treatment plan, and a revie
 
 - The founder with the copilot reviews the whole register once a quarter, and a risk at once when its treatment's work item is closed or a decision touches it.
 - A review confirms, for each risk, the impact and the likelihood (a record says "to confirm by the founder" until it has been confirmed; all seven are confirmed), whether the treatment worked, and whether the state stays open or becomes closed. A closed risk stays in the register as history.
+- A scheduled job prepares each month a record of the measures, the open risks, the gaps and the changes of the month (`mise run review:generate`, workflow `review.yml`), which the copilot brings to the founder; the quarterly meeting reads the three records of the quarter.
 - The review is recorded in the Review section of each risk, with the date, and opens a work item for each treatment that is missing.
 - A new risk is added to the register when it is recorded; the owner is a role, never a person.
 

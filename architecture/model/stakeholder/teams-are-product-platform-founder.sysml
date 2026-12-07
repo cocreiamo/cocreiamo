@@ -9,7 +9,7 @@ package TeamsAreProductPlatformFounder {
         subject organization : Organization;
     }
 
-    verification def inspection__teams_are_product_platform_founder {
+    verification def inspection_teams_are_product_platform_founder {
         @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify teamsAreProductPlatformFounder; }

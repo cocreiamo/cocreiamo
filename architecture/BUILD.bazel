@@ -3,13 +3,19 @@ load("//shared/bazel:pytest.bzl", "pytest_suite")
 load("//shared/bazel:python_tool.bzl", "python_tool")
 load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
-pytest_suite(mise_only = {"test_model_sources.py": "runs bazelisk"})
+pytest_suite(
+    mise_only = {"test_model_sources.py": "runs bazelisk"},
+    sandboxed_off = {"test_monthly_review.py": "imports the work tool of shared/ by its path in the tree"},
+)
 
 component(deps = ["//shared"])
 
 model_check(
     first = [
         "//shared:requirements/traceability.sysml",
+        "//shared:requirements/concerns/stakeholders.sysml",
+        "//shared:requirements/concerns/founder-knows-the-state-without-asking.sysml",
+        "//shared:requirements/concerns/records-are-not-altered.sysml",
         "model/structure.sysml",
     ],
     srcs = glob(["model/**/*.sysml"]),
@@ -17,7 +23,12 @@ model_check(
 
 model_export(
     name = "model_export",
-    srcs = ["//shared:requirements/traceability.sysml"] + glob(["model/**/*.sysml"]),
+    srcs = [
+        "//shared:requirements/traceability.sysml",
+        "//shared:requirements/concerns/stakeholders.sysml",
+        "//shared:requirements/concerns/founder-knows-the-state-without-asking.sysml",
+        "//shared:requirements/concerns/records-are-not-altered.sysml",
+    ] + glob(["model/**/*.sysml"]),
 )
 
 python_tool(
