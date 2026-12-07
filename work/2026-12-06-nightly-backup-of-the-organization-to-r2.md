@@ -25,9 +25,10 @@ Every night the workflow `backup.yml` copies every repository the backup App rea
 ## Not done here
 
 - The Environment `backup` (entered only from main), its variable and secrets and the R2 bucket are created by `infrastructure/` in a separate change (pull request 74): the App key is handed over as `BACKUP_APP_PRIVATE_KEY` from the App `cocreiamo-updates`, which reaches only the repositories it is installed on. Until that change is applied the workflow cannot run.
-- Decided by the founder on 2026-12-06: the backup covers every repository, read only, with an App of its own, `cocreiamo-backup` (`infrastructure/apps/cocreiamo-backup.json`), installed on all repositories by a person. The export fails when a repository of the organization is not reached. After the App is created: its key goes to `secrets/apply/BACKUP_APP_PRIVATE_KEY.enc.yaml`, and the handover line and the client identifier in `infrastructure/backups/backups.tf` move from `cocreiamo-updates` to it.
+- Decided by the founder on 2026-12-06: the backup covers every repository, read only, with an App of its own, `cocreiamo-backup` (`infrastructure/apps/cocreiamo-backup.json`), installed on all repositories by a person. The export fails when a repository of the organization is not reached. The App was created on 2026-12-07 and the client identifier in `infrastructure/backups/backups.tf` is its own. No person can encrypt with the key of `secrets/apply/`, so its private key is set by the founder straight into the secret `BACKUP_APP_PRIVATE_KEY` of the Environment `backup`, and the handover from `cocreiamo-updates` is removed.
 - Not yet seen: a real run against the organization, in particular that github-backup accepts an installation token.
 
 ## Log
 
 - 2026-12-06: workflow, two tasks and tests added in one pull request.
+- 2026-12-07: every copy is encrypted with age before it leaves the runner (the founder's key in Secret Manager and offline); the restore drill runs before encryption; the App `cocreiamo-backup` created, read only.

@@ -14,10 +14,10 @@ locals {
 
   permission = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_write.result : group.id if group.name == local.item_write])
 
-  # The identifier of the App cocreiamo-updates, which the workflow of the
-  # organization's backup signs in with; its key is handed over by the
-  # pipeline (secrets/handovers).
-  app_client_id = "Iv23lilczWQ3Po0SKHjh"
+  # The identifier of the App cocreiamo-backup, which reads every repository
+  # and writes none; its key is set in the Environment by the founder
+  # (configured-by-hand.yaml), since no person can encrypt for the pipeline.
+  app_client_id = "Iv23liV5UDOQlRtuI8NF"
 
   # The public part of the age identity that encrypts every backup before it
   # leaves the runner; the private part is the founder's alone, in Secret
