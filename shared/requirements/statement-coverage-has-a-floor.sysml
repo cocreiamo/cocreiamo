@@ -21,7 +21,7 @@ package StatementCoverageHasAFloor {
         // takes about 480 s and is not part of the 300 s check); infrastructure and architecture likewise.
         attribute sharedToolsStatementCoveragePercent : ScalarValues::Integer = 79;
         attribute infrastructureToolsStatementCoveragePercent : ScalarValues::Integer = 84;
-        attribute architectureToolsStatementCoveragePercent : ScalarValues::Integer = 87;
+        attribute architectureToolsStatementCoveragePercent : ScalarValues::Integer = 90;
     }
 
     satisfy statementCoverageHasAFloor by toolchain;
