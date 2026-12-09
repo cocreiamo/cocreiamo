@@ -63,8 +63,8 @@ def test_critical_path_of_the_commit_moment_within_budget_detects_violation():
 
 # A folder whose check task still lists commands that take arguments, in sequence; the list
 # only becomes shorter.
-SEQUENTIAL = {"shared", "architecture"}
-ENTRY_TASKS = ("check", "root:check")
+SEQUENTIAL = {"architecture"}
+ENTRY_TASKS = ("check", "static:check", "root:check")
 
 
 def order_faults(tasks, folder, exceptions=frozenset()):
