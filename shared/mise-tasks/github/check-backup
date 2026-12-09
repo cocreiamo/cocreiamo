@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-#MISE description="Restore the latest backup of the organization from Cloudflare R2 and check it: sha256, git fsck, ref counts, JSON"
+#MISE description="Restore the latest backup of the organization from Cloudflare R2 and check it: decrypt with the founder's age identity, then sha256, git fsck, ref counts, JSON"
+#MISE tools={"github:FiloSottile/age"={version="v1.3.1"}}
 #USAGE flag "--dir <dir>" help="Check an already downloaded backup folder instead of downloading the latest from R2"
 set -euo pipefail
 
@@ -20,6 +21,16 @@ if [[ -z "$dir" ]]; then
   dir="$work/download"
   mkdir -p "$dir"
   aws s3 cp "s3://$R2_BUCKET/github/$latest" "$dir" --recursive --only-show-errors --endpoint-url "$endpoint"
+fi
+
+# What is stored is encrypted; the identity that opens it is the founder's
+# (Secret Manager and an offline copy), given as a file for this command only.
+if compgen -G "$dir/*.age" >/dev/null; then
+  : "${AGE_IDENTITY_FILE:?the backup is encrypted: set AGE_IDENTITY_FILE to the age identity of the founder}"
+  for f in "$dir"/*.age; do
+    age -d -i "$AGE_IDENTITY_FILE" -o "${f%.age}" "$f"
+    rm -f "$f"
+  done
 fi
 
 manifest="$dir/manifest.json"

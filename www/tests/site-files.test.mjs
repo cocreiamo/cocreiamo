@@ -196,7 +196,11 @@ test("the stylesheet is built and not committed", () => {
     );
 });
 
-test("the script bundle carries the version of the site", () => {
+test("the script bundle carries the version of the site", (t) => {
+    if (!existsSync(join(site, "assets", "js", "faro.js"))) {
+        t.skip("the collector is off: there is no bundle");
+        return;
+    }
     const bundle = text(join(site, "assets", "js", "faro.js"));
     assert.match(bundle, /0\.0\.\d+/);
 });

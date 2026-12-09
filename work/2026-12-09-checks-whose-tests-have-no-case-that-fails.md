@@ -36,3 +36,4 @@ Verified by: the strengthened R4 red on a test added without companion, green on
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
+- 2026-12-09T00:00Z stabilisation agent: companions added for fourteen of the fifteen (the fifteenth, the deploy workflow named by the folder, is a variant of a base that already has one), each feeding the check a mutated artefact and asserting the fault; R4 is not yet strengthened (45 verification tests, bases and variants, still have no companion: its shrink-only list is the open part, so the item stays open)
