@@ -9,7 +9,8 @@ package OneFilePerRequirement {
         subject organization : Organization;
     }
 
-    verification def validate_one_file_per_requirement {
+    verification def inspection_one_file_per_requirement {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify oneFilePerRequirement; }
     }

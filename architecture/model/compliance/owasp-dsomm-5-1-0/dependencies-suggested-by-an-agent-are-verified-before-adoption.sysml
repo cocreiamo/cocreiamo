@@ -15,7 +15,8 @@ package DsommDependenciesSuggestedByAnAgentAreVerifiedBeforeAdoption {
         subject organization : Organization;
     }
 
-    verification def validateDependenciesSuggestedByAnAgentAreVerifiedBeforeAdoption {
+    verification def inspection_dependencies_suggested_by_an_agent_are_verified_before_adoption {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify dependenciesSuggestedByAnAgentAreVerifiedBeforeAdoption; }
     }

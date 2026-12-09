@@ -13,6 +13,9 @@ component(deps = ["//shared"])
 model_check(
     first = [
         "//shared:requirements/traceability.sysml",
+        "//shared:requirements/concerns/stakeholders.sysml",
+        "//shared:requirements/concerns/founder-knows-the-state-without-asking.sysml",
+        "//shared:requirements/concerns/records-are-not-altered.sysml",
         "model/structure.sysml",
     ],
     srcs = glob(["model/**/*.sysml"]),
@@ -20,7 +23,12 @@ model_check(
 
 model_export(
     name = "model_export",
-    srcs = ["//shared:requirements/traceability.sysml"] + glob(["model/**/*.sysml"]),
+    srcs = [
+        "//shared:requirements/traceability.sysml",
+        "//shared:requirements/concerns/stakeholders.sysml",
+        "//shared:requirements/concerns/founder-knows-the-state-without-asking.sysml",
+        "//shared:requirements/concerns/records-are-not-altered.sysml",
+    ] + glob(["model/**/*.sysml"]),
 )
 
 python_tool(

@@ -15,7 +15,8 @@ package DsommAgentActionsAreRefusedByDefaultAndSensitiveOnesNeedConsent {
         subject organization : Organization;
     }
 
-    verification def validateAgentActionsAreRefusedByDefaultAndSensitiveOnesNeedConsent {
+    verification def inspection_agent_actions_are_refused_by_default_and_sensitive_ones_need_consent {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify agentActionsAreRefusedByDefaultAndSensitiveOnesNeedConsent; }
     }

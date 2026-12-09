@@ -15,7 +15,8 @@ package DsommVirtualizedEnvironmentsAreTestedForUnsafeSettings {
         subject organization : Organization;
     }
 
-    verification def validateVirtualizedEnvironmentsAreTestedForUnsafeSettings {
+    verification def inspection_virtualized_environments_are_tested_for_unsafe_settings {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify virtualizedEnvironmentsAreTestedForUnsafeSettings; }
     }

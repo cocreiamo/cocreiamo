@@ -15,7 +15,8 @@ package DsommCostsAreMonitoredWithAnAlertAndALimit {
         subject organization : Organization;
     }
 
-    verification def validateCostsAreMonitoredWithAnAlertAndALimit {
+    verification def inspection_costs_are_monitored_with_an_alert_and_alimit {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify costsAreMonitoredWithAnAlertAndALimit; }
     }

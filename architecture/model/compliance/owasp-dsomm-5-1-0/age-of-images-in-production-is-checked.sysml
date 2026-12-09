@@ -15,7 +15,8 @@ package DsommAgeOfImagesInProductionIsChecked {
         subject organization : Organization;
     }
 
-    verification def validateAgeOfImagesInProductionIsChecked {
+    verification def inspection_age_of_images_in_production_is_checked {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify ageOfImagesInProductionIsChecked; }
     }

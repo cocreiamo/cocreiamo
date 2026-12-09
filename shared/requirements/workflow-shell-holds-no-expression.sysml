@@ -10,6 +10,7 @@ package WorkflowShellHoldsNoExpression {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::quality; rationale = "An expression in a shell step is an injection point."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

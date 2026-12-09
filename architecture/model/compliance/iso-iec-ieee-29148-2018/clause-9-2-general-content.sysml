@@ -15,7 +15,8 @@ package Iso29148Clause92 {
         subject organization : Organization;
     }
 
-    verification def validateSpecificationsCarryTheirGeneralContent {
+    verification def inspection_specifications_carry_their_general_content {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify specificationsCarryTheirGeneralContent; }
     }

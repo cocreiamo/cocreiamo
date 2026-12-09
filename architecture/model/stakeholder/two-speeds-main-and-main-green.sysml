@@ -10,7 +10,8 @@ package TwoSpeedsMainAndMainGreen {
         subject organization : Organization;
     }
 
-    verification def validate_two_speeds_main_and_main_green {
+    verification def inspection_two_speeds_main_and_main_green {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify twoSpeedsMainAndMainGreen; }
     }

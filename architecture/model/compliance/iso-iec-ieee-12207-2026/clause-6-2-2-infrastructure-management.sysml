@@ -15,7 +15,8 @@ package Iso12207Clause622 {
         subject organization : Organization;
     }
 
-    verification def validateInfrastructureManagement {
+    verification def inspection_infrastructure_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify infrastructureManagement; }
     }

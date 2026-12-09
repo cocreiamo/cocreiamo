@@ -9,7 +9,7 @@ package WorkflowsNeverRunOnPullRequestTarget {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::quality; rationale = "That event runs with a secret on code a stranger wrote."; priority = Priority::essential; stability = Stability::stable; }
-        frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

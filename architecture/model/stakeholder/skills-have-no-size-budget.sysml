@@ -9,7 +9,8 @@ package SkillsHaveNoSizeBudget {
         subject organization : Organization;
     }
 
-    verification def validate_skills_have_no_size_budget {
+    verification def inspection_skills_have_no_size_budget {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify skillsHaveNoSizeBudget; }
     }

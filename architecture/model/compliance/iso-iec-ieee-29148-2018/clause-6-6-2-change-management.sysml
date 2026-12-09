@@ -15,7 +15,8 @@ package Iso29148Clause662 {
         subject organization : Organization;
     }
 
-    verification def validateRequirementChangeIsAssessedApprovedAndBaselined {
+    verification def inspection_requirement_change_is_assessed_approved_and_baselined {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify requirementChangeIsAssessedApprovedAndBaselined; }
     }

@@ -15,7 +15,8 @@ package DsommSecurityToolsRunAtTheirDefaultIntensity {
         subject organization : Organization;
     }
 
-    verification def validateSecurityToolsRunAtTheirDefaultIntensity {
+    verification def inspection_security_tools_run_at_their_default_intensity {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityToolsRunAtTheirDefaultIntensity; }
     }

@@ -85,6 +85,9 @@ depends = [
   "requirements:language",
   "metrics:series-check",
 ]
-# requirements:check-set is not here: every verification that is no test needs a method and a record (model rule 20), and no act of verification has been performed.
-# The trace starts Bazel as the model check does, so it runs after the others.
-run = ["mise run requirements:trace -- --require-attributes"]
+# The trace and the set check start Bazel as the model check does, so they run after the others, one after the other.
+# An inspection that is not done yet waits in model/inspections-pending.toml (model rule 20).
+run = [
+  "mise run requirements:trace -- --require-attributes",
+  "mise run requirements:check-set",
+]

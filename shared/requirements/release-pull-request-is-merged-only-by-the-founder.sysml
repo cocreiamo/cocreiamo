@@ -9,6 +9,7 @@ package ReleasePullRequestIsMergedOnlyByTheFounder {
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "Publishing is a one-way door."; priority = Priority::essential; stability = Stability::stable; }
         frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
+        frame OnlyWhatPassedTheChecksIsReleased::onlyWhatPassedTheChecksIsReleased;
         subject tools : Toolchain;
     }
 

@@ -8,6 +8,7 @@ package AWorkerIsDeployedOnlyAfterItsTests {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Characteristics { type = RequirementType::quality; rationale = "A deployment that skips its tests puts an untested Worker in front of the platform."; }
+        frame OnlyWhatPassedTheChecksIsReleased::onlyWhatPassedTheChecksIsReleased;
         subject tools : Toolchain;
     }
 

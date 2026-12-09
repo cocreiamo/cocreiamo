@@ -8,6 +8,7 @@ package ArtefactsAndDependenciesAreScannedForKnownVulnerabilities {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices"; }
         @Characteristics { type = RequirementType::quality; rationale = "A known vulnerability is found before it ships and after it is disclosed."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

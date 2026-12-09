@@ -15,7 +15,8 @@ package DsommAccountsAreInventoriedWithAnOwner {
         subject organization : Organization;
     }
 
-    verification def validateAccountsAreInventoriedWithAnOwner {
+    verification def inspection_accounts_are_inventoried_with_an_owner {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify accountsAreInventoriedWithAnOwner; }
     }

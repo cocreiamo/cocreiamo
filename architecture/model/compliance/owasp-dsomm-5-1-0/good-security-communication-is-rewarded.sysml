@@ -15,7 +15,8 @@ package DsommGoodSecurityCommunicationIsRewarded {
         subject organization : Organization;
     }
 
-    verification def validateGoodSecurityCommunicationIsRewarded {
+    verification def inspection_good_security_communication_is_rewarded {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify goodSecurityCommunicationIsRewarded; }
     }

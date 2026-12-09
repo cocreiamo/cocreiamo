@@ -8,7 +8,7 @@ package EveryTextFileHasTheOneEncodingAndLineEnding {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-tests-for-every-gap-and-tools-over-home-grown-shell"; }
         @Characteristics { type = RequirementType::quality; rationale = "One encoding and line ending keeps the diffs and the checks the same on every machine."; }
-        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
+        frame TheChecksGiveTheSameResultOnEveryMachine::theChecksGiveTheSameResultOnEveryMachine;
         subject tools : Toolchain;
     }
 

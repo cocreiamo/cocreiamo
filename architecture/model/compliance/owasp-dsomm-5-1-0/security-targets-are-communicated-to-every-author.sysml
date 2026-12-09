@@ -15,7 +15,8 @@ package DsommSecurityTargetsAreCommunicatedToEveryAuthor {
         subject organization : Organization;
     }
 
-    verification def validateSecurityTargetsAreCommunicatedToEveryAuthor {
+    verification def inspection_security_targets_are_communicated_to_every_author {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityTargetsAreCommunicatedToEveryAuthor; }
     }

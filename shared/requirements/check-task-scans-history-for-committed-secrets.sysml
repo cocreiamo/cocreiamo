@@ -10,6 +10,7 @@ package CheckTaskScansHistoryForCommittedSecrets {
         @Source { kind = SourceKind::decision; decision = "2026-11-28-hosted-first-verification"; }
         @Source { kind = SourceKind::clause; 'standard' = "ISO/IEC/IEEE 12207:2026"; clause = "6.4.7"; }
         @Characteristics { type = RequirementType::functional; rationale = "A secret committed once stays in history, so the history is scanned."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

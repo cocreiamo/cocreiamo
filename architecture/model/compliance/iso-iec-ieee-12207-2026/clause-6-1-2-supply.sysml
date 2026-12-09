@@ -15,7 +15,8 @@ package Iso12207Clause612 {
         subject organization : Organization;
     }
 
-    verification def validateSupplyOfProductsAndServices {
+    verification def inspection_supply_of_products_and_services {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify supplyOfProductsAndServices; }
     }

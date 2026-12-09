@@ -159,7 +159,7 @@ pending = [
   "test_a_failed_scheduled_run_opens_or_updates_one_work_record",
   "test_a_check_is_never_deleted_or_weakened_to_make_a_change_pass",
   "test_the_status_site_shows_each_measure_of_the_way_of_working_by_week",
-  "test_the_personal_assistant_is_reachable_for_a_minimum_share_of_each_month",
+  "test_a_message_to_the_assistant_is_never_lost_and_arrives_after_its_return",
   "test_the_runtime_of_the_personal_assistant_is_one_that_its_supplier_supports",
   "test_the_router_decides_recipient_and_channel_from_recorded_rules",
   "test_the_addresses_of_people_and_channels_are_held_outside_every_public_record",

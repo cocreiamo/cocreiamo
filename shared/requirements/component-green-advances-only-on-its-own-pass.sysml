@@ -11,6 +11,7 @@ package ComponentGreenAdvancesOnlyOnItsOwnPass {
         @FitnessFunction { trigger = Trigger::promotion; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-components-are-released-independently-from-their-own-green"; }
         @Characteristics { type = RequirementType::quality; rationale = "A fragile component does not stop the release of the others, and nothing is released from a commit that failed."; }
+        frame OnlyWhatPassedTheChecksIsReleased::onlyWhatPassedTheChecksIsReleased;
         subject tools : Toolchain;
     }
 

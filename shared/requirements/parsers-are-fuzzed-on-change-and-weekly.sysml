@@ -7,6 +7,7 @@ package ParsersAreFuzzedOnChangeAndWeekly {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-adopt-the-security-workflows-of-the-gap-report"; }
         @Characteristics { type = RequirementType::quality; rationale = "A crafted input that crashes a parser is found by the machine before an attacker finds it."; }
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

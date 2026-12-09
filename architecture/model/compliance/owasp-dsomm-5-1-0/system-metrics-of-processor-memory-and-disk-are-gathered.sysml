@@ -15,7 +15,8 @@ package DsommSystemMetricsOfProcessorMemoryAndDiskAreGathered {
         subject organization : Organization;
     }
 
-    verification def validateSystemMetricsOfProcessorMemoryAndDiskAreGathered {
+    verification def inspection_system_metrics_of_processor_memory_and_disk_are_gathered {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify systemMetricsOfProcessorMemoryAndDiskAreGathered; }
     }

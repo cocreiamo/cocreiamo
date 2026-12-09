@@ -15,7 +15,8 @@ package DsommCloudEnvironmentConfigurationIsTested {
         subject organization : Organization;
     }
 
-    verification def validateCloudEnvironmentConfigurationIsTested {
+    verification def inspection_cloud_environment_configuration_is_tested {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify cloudEnvironmentConfigurationIsTested; }
     }

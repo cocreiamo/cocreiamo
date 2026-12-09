@@ -15,7 +15,8 @@ package Iso29148Clause45 {
         subject organization : Organization;
     }
 
-    verification def validateTailoredConformanceIsDeclared {
+    verification def inspection_tailored_conformance_is_declared {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify tailoredConformanceIsDeclared; }
     }

@@ -15,7 +15,8 @@ package DsommInstructionsNameWhenEachSecurityArtefactIsLoaded {
         subject organization : Organization;
     }
 
-    verification def validateInstructionsNameWhenEachSecurityArtefactIsLoaded {
+    verification def inspection_instructions_name_when_each_security_artefact_is_loaded {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify instructionsNameWhenEachSecurityArtefactIsLoaded; }
     }

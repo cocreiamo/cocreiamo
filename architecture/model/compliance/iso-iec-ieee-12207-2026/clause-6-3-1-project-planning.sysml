@@ -15,7 +15,8 @@ package Iso12207Clause631 {
         subject organization : Organization;
     }
 
-    verification def validateProjectPlanning {
+    verification def inspection_project_planning {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify projectPlanning; }
     }

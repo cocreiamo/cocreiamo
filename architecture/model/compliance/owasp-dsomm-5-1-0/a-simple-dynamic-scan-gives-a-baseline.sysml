@@ -15,7 +15,8 @@ package DsommASimpleDynamicScanGivesABaseline {
         subject organization : Organization;
     }
 
-    verification def validateASimpleDynamicScanGivesABaseline {
+    verification def inspection_asimple_dynamic_scan_gives_abaseline {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify aSimpleDynamicScanGivesABaseline; }
     }

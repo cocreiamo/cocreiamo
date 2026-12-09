@@ -15,7 +15,8 @@ package Iso29148Clause525 {
         subject organization : Organization;
     }
 
-    verification def validateQualitiesOfOneRequirement {
+    verification def inspection_qualities_of_one_requirement {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify qualitiesOfOneRequirement; }
     }

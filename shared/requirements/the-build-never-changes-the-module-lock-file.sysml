@@ -7,6 +7,7 @@ package TheBuildNeverChangesTheModuleLockFile {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-the-whole-monorepo-builds-with-bazel-hermetically"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A build that rewrites its lock file hides a change of dependencies."; }
+        frame TheChecksGiveTheSameResultOnEveryMachine::theChecksGiveTheSameResultOnEveryMachine;
         subject tools : Toolchain;
     }
 

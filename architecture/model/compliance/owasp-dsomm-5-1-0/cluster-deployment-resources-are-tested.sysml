@@ -15,7 +15,8 @@ package DsommClusterDeploymentResourcesAreTested {
         subject organization : Organization;
     }
 
-    verification def validateClusterDeploymentResourcesAreTested {
+    verification def inspection_cluster_deployment_resources_are_tested {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify clusterDeploymentResourcesAreTested; }
     }

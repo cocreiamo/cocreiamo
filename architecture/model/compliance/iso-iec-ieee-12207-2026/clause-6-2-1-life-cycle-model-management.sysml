@@ -15,7 +15,8 @@ package Iso12207Clause621 {
         subject organization : Organization;
     }
 
-    verification def validateLifeCycleModelManagement {
+    verification def inspection_life_cycle_model_management {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify lifeCycleModelManagement; }
     }

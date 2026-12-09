@@ -9,7 +9,8 @@ package AutoMergeIsOn {
         subject organization : Organization;
     }
 
-    verification def validate_auto_merge_is_on {
+    verification def inspection_auto_merge_is_on {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify autoMergeIsOn; }
     }

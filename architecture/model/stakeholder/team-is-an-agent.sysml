@@ -10,7 +10,8 @@ package TeamIsAnAgent {
         subject organization : Organization;
     }
 
-    verification def validate_team_is_an_agent {
+    verification def inspection_team_is_an_agent {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify teamIsAnAgent; }
     }

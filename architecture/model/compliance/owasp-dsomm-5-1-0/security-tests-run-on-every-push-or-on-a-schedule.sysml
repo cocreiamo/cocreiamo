@@ -15,7 +15,8 @@ package DsommSecurityTestsRunOnEveryPushOrOnASchedule {
         subject organization : Organization;
     }
 
-    verification def validateSecurityTestsRunOnEveryPushOrOnASchedule {
+    verification def inspection_security_tests_run_on_every_push_or_on_aschedule {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify securityTestsRunOnEveryPushOrOnASchedule; }
     }

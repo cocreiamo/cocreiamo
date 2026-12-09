@@ -15,7 +15,8 @@ package Iso29148Clause523 {
         subject organization : Organization;
     }
 
-    verification def validateNeedsBecomeRequirementsAtEachLevel {
+    verification def inspection_needs_become_requirements_at_each_level {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify needsBecomeRequirementsAtEachLevel; }
     }

@@ -15,7 +15,8 @@ package DsommImagesInProductionHaveAMaximumLifetime {
         subject organization : Organization;
     }
 
-    verification def validateImagesInProductionHaveAMaximumLifetime {
+    verification def inspection_images_in_production_have_amaximum_lifetime {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify imagesInProductionHaveAMaximumLifetime; }
     }

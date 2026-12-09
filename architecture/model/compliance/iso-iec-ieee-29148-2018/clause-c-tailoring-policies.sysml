@@ -15,7 +15,8 @@ package Iso29148AnnexC {
         subject organization : Organization;
     }
 
-    verification def validateContentTailoringFollowsTheTailoringPolicy {
+    verification def inspection_content_tailoring_follows_the_tailoring_policy {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify contentTailoringFollowsTheTailoringPolicy; }
     }

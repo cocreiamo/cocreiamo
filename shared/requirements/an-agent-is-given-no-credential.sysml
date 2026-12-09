@@ -10,6 +10,7 @@ package AnAgentIsGivenNoCredential {
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An agent that holds a credential can act with it outside every boundary."; priority = Priority::essential; stability = Stability::stable; }
         frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
+        frame SecretsAndPipelinesCannotBeTaken::secretsAndPipelinesCannotBeTaken;
         subject tools : Toolchain;
     }
 

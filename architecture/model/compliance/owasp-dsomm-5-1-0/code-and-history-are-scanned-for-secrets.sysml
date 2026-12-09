@@ -15,7 +15,8 @@ package DsommCodeAndHistoryAreScannedForSecrets {
         subject organization : Organization;
     }
 
-    verification def validateCodeAndHistoryAreScannedForSecrets {
+    verification def inspection_code_and_history_are_scanned_for_secrets {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify codeAndHistoryAreScannedForSecrets; }
     }

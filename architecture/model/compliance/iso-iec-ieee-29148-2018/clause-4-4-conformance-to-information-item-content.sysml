@@ -15,7 +15,8 @@ package Iso29148Clause44 {
         subject organization : Organization;
     }
 
-    verification def validateInformationItemContentIsDemonstrated {
+    verification def inspection_information_item_content_is_demonstrated {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify informationItemContentIsDemonstrated; }
     }

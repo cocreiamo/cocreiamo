@@ -15,7 +15,8 @@ package DsommDefectsAreVisualised {
         subject organization : Organization;
     }
 
-    verification def validateDefectsAreVisualised {
+    verification def inspection_defects_are_visualised {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify defectsAreVisualised; }
     }

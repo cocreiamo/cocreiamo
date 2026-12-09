@@ -15,7 +15,8 @@ package Iso29148Clause651 {
         subject organization : Organization;
     }
 
-    verification def validateRequirementsAreAllocatedToSystemElements {
+    verification def inspection_requirements_are_allocated_to_system_elements {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify requirementsAreAllocatedToSystemElements; }
     }

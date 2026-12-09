@@ -7,7 +7,7 @@ package EachNightTheLastBackupIsRestoredIntoAThrowawayDatabase {
         @FitnessFunction { trigger = Trigger::runtime; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-the-four-levels-anima-is-the-instance-an-app-is-a-database"; }
         @Characteristics { type = RequirementType::quality; rationale = "A backup that was never restored is not a backup."; status = RequirementStatus::proposed; }
-        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
+        frame BackupsAreProven::backupsAreProven;
         subject tools : BackupService;
     }
 

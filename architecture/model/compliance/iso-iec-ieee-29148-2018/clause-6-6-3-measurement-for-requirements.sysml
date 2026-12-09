@@ -15,7 +15,8 @@ package Iso29148Clause663 {
         subject organization : Organization;
     }
 
-    verification def validateRequirementsAreMeasured {
+    verification def inspection_requirements_are_measured {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify requirementsAreMeasured; }
     }

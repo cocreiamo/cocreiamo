@@ -15,7 +15,8 @@ package DsommPlansAreReviewedBeforeTheyAreBuilt {
         subject organization : Organization;
     }
 
-    verification def validatePlansAreReviewedBeforeTheyAreBuilt {
+    verification def inspection_plans_are_reviewed_before_they_are_built {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify plansAreReviewedBeforeTheyAreBuilt; }
     }

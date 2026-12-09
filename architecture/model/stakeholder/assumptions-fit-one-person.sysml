@@ -10,7 +10,8 @@ package AssumptionsFitOnePerson {
         subject organization : Organization;
     }
 
-    verification def validate_assumptions_fit_one_person {
+    verification def inspection_assumptions_fit_one_person {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify assumptionsFitOnePerson; }
     }

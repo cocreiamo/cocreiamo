@@ -9,7 +9,8 @@ package HostedFirstVerification {
         subject organization : Organization;
     }
 
-    verification def validate_hosted_first_verification {
+    verification def inspection_hosted_first_verification {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify hostedFirstVerification; }
     }

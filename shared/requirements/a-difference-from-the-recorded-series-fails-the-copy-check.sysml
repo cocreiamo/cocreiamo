@@ -7,7 +7,7 @@ package ADifferenceFromTheRecordedSeriesFailsTheCopyCheck {
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-observability-and-metering-are-capabilities-of-anima"; }
         @Characteristics { type = RequirementType::quality; rationale = "A copy that drifts from its reference misleads whoever reads it."; status = RequirementStatus::proposed; }
-        frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
+        frame RecordsAreNotAltered::recordsAreNotAltered;
         subject tools : ProductObservability;
     }
 

@@ -15,7 +15,8 @@ package DsommApplicationsMeetHalfOfTheVerificationStandardLevelOne {
         subject organization : Organization;
     }
 
-    verification def validateApplicationsMeetHalfOfTheVerificationStandardLevelOne {
+    verification def inspection_applications_meet_half_of_the_verification_standard_level_one {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify applicationsMeetHalfOfTheVerificationStandardLevelOne; }
     }

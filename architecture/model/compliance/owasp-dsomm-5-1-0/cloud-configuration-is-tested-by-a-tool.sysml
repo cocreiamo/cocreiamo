@@ -15,7 +15,8 @@ package DsommCloudConfigurationIsTestedByATool {
         subject organization : Organization;
     }
 
-    verification def validateCloudConfigurationIsTestedByATool {
+    verification def inspection_cloud_configuration_is_tested_by_atool {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify cloudConfigurationIsTestedByATool; }
     }

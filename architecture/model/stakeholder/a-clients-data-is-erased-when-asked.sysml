@@ -10,7 +10,8 @@ package AClientsDataIsErasedWhenAsked {
         subject organization : Organization;
     }
 
-    verification def validate_a_clients_data_is_erased_when_asked {
+    verification def inspection_a_clients_data_is_erased_when_asked {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify aClientsDataIsErasedWhenAsked; }
     }

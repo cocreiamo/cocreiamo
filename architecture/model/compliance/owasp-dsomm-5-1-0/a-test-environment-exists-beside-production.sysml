@@ -15,7 +15,8 @@ package DsommATestEnvironmentExistsBesideProduction {
         subject organization : Organization;
     }
 
-    verification def validateATestEnvironmentExistsBesideProduction {
+    verification def inspection_atest_environment_exists_beside_production {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify aTestEnvironmentExistsBesideProduction; }
     }

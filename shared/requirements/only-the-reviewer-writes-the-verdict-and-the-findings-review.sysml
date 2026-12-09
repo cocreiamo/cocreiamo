@@ -10,6 +10,7 @@ package OnlyTheReviewerWritesTheVerdictAndTheFindingsReview {
         @Source { kind = SourceKind::decision; decision = "2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "An author who writes the verdict judges its own work."; }
         frame AgentsKnowWhatTheyMayDoAlone::agentsKnowWhatTheyMayDoAlone;
+        frame WhoeverJudgesAChangeIsIndependentOfWhoeverWroteIt::whoeverJudgesAChangeIsIndependentOfWhoeverWroteIt;
         subject tools : Toolchain;
     }
 

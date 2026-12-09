@@ -15,7 +15,8 @@ package DsommApplicationsRunInIsolatedEnvironments {
         subject organization : Organization;
     }
 
-    verification def validateApplicationsRunInIsolatedEnvironments {
+    verification def inspection_applications_run_in_isolated_environments {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify applicationsRunInIsolatedEnvironments; }
     }

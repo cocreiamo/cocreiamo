@@ -15,7 +15,8 @@ package Iso29148Clause8 {
         subject organization : Organization;
     }
 
-    verification def validateOutlinesOfSpecificationsAreGuidance {
+    verification def inspection_outlines_of_specifications_are_guidance {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify outlinesOfSpecificationsAreGuidance; }
     }

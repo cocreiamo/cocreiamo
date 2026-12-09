@@ -15,7 +15,8 @@ package DsommFalsePositivesAreMarkedPerArtefact {
         subject organization : Organization;
     }
 
-    verification def validateFalsePositivesAreMarkedPerArtefact {
+    verification def inspection_false_positives_are_marked_per_artefact {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify falsePositivesAreMarkedPerArtefact; }
     }

@@ -15,7 +15,8 @@ package DsommMetricThresholdsRaiseAlerts {
         subject organization : Organization;
     }
 
-    verification def validateMetricThresholdsRaiseAlerts {
+    verification def inspection_metric_thresholds_raise_alerts {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify metricThresholdsRaiseAlerts; }
     }

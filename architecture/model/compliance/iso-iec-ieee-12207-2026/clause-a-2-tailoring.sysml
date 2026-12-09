@@ -15,7 +15,8 @@ package Iso12207AnnexA2 {
         subject organization : Organization;
     }
 
-    verification def validateTailoringProcess {
+    verification def inspection_tailoring_process {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify tailoringProcess; }
     }

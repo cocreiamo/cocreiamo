@@ -15,7 +15,8 @@ package DsommServerSideComponentsAreScannedForKnownVulnerabilities {
         subject organization : Organization;
     }
 
-    verification def validateServerSideComponentsAreScannedForKnownVulnerabilities {
+    verification def inspection_server_side_components_are_scanned_for_known_vulnerabilities {
+        @VerifiedBy { method = VerificationMethod::inspection; }
         subject organization : Organization;
         objective { verify serverSideComponentsAreScannedForKnownVulnerabilities; }
     }
