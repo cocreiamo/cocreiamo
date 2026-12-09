@@ -24,6 +24,7 @@ A site is one repository that builds static pages and publishes them through `se
 5. **It asks the platform and creates nothing**: its bucket, the token that writes that bucket alone and its name on the network are requested with a work record for `infrastructure/` (`agents/platform.md`), which also writes in the Environment `publish` the variable and the three secrets the called workflow reads.
 6. **Its workflow is the caller of `skills/calling-the-site-workflow/SKILL.md`, and nothing else**: that skill holds the caller, why it declares no `concurrency`, and how only the default branch publishes or rolls back.
 7. **No repository of its own is needed for its status page**: the site sends its `status.toml` to the one monitor, `services/status/`, which serves the page at `status.<the site's name>` (`skills/calling-the-site-workflow/SKILL.md`, rule 4; decision [`status-portal-and-no-backstage`](../../../architecture/decisions/2026-12-03-status-portal-and-no-backstage.md), which replaces Upptime).
+8. **The shared workflow and `services/sites/` are the first paved road**: what every site must meet (security headers, the declared Content-Security-Policy, accessibility to WCAG 2.2 AA) is met by default through them, and a readiness item they settle is labelled _paved road_ (`skills/writing-fitness-functions/SKILL.md`, rule 20). Enforcer: the reviewer's reading; not checked.
 
 ## Questions to answer before proposing
 
