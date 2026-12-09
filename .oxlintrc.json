@@ -1,0 +1,25 @@
+{
+    "$schema": "./node_modules/oxlint/configuration_schema.json",
+    "plugins": ["typescript", "unicorn", "oxc"],
+    "categories": {
+        "correctness": "error",
+        "suspicious": "error"
+    },
+    "rules": {
+        "typescript/no-explicit-any": "error",
+        "typescript/no-non-null-assertion": "error",
+        "no-console": "off",
+        "unicorn/no-process-exit": "error"
+    },
+    "ignorePatterns": [
+        "third_party/**",
+        ".worktrees/**",
+        "**/node_modules/**",
+        "**/generated/**",
+        "anima/**",
+        "**/*.js",
+        "**/*.mjs",
+        "**/*.cjs",
+        "**/*.d.ts"
+    ]
+}

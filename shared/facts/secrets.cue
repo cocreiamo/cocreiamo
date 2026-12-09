@@ -1,0 +1,31 @@
+// The secrets each Environment of a repository holds, named once. A workflow that reads a secret
+// takes its name from here (`secretSets`), a typed command reads it through `requireEnv` with the
+// same list, and the unit of infrastructure that writes it takes the same names; a name that is not
+// here does not generate and does not compile.
+package facts
+
+#SecretName: =~"^[A-Z][A-Z0-9_]*$"
+
+secretSets: {
+	// The token and the account that deploy a Worker (infrastructure/sites: deploy_account, deploy_token).
+	workerDeploy: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
+	// The credentials a site workflow publishes a site to its bucket with (services/sites).
+	sitePublish: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
+}
+
+#Environment: {
+	repository: string
+	// The only branches that enter the Environment: a credential goes into an Environment
+	// whose policy admits the main branch alone (infrastructure/sites, precondition).
+	branches:  ["main"]
+	secrets:   [...#SecretName]
+	variables: [...#SecretName]
+}
+
+environments: [string]: #Environment
+environments: {
+	"deploy-sites":  {repository: "cocreiamo", secrets: secretSets.workerDeploy}
+	updates:         {repository: "cocreiamo", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
+	"audit-archive": {repository: "cocreiamo", secrets: [], variables: ["GOOGLE_SERVICE_ACCOUNT"]}
+	"client-sites":  {repository: "cocreiamo-private", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
+}

@@ -1,0 +1,34 @@
+{
+    "$comment": "The one TypeScript configuration of the monorepo's typed code (decision 2026-12-09-yaml-and-hcl-are-wiring-logic-is-typed). A package's tsconfig.json extends it; strict is never switched off.",
+    "compilerOptions": {
+        "target": "es2023",
+        "lib": ["es2023"],
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "types": ["node"],
+        "strict": true,
+        "noUncheckedIndexedAccess": true,
+        "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "verbatimModuleSyntax": true,
+        "erasableSyntaxOnly": true,
+        "allowImportingTsExtensions": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+        "noEmit": true,
+        "skipLibCheck": true
+    },
+    "include": [
+        "shared/core/src",
+        "shared/core/tests",
+        "shared/core/*.ts",
+        "*/tools/src",
+        "*/tools/tests",
+        "services/*/tools/src",
+        "services/*/tools/tests"
+    ]
+}
