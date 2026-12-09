@@ -5,12 +5,11 @@ name: DORA
 # keeps as an artifact and shows in its summary. The job holds only the default token with
 # read rights: no Environment, no App. Committing the report back needs the App of the
 # Environment `updates`, so that step is not here.
-# DISABLED: no schedule, only `workflow_dispatch`, until the founder says to enable it; the
-# schedule to write then is the commented one, and the `failed-run` job below already waits for it.
+# Weekly on Monday; enabled by the founder's decision of 2026-12-09 because it needs no new key.
 
 on:
-  # schedule:
-  #   - cron: "11 6 * * 1"
+  schedule:
+    - cron: "11 6 * * 1"
   workflow_dispatch:
 
 permissions: {}
