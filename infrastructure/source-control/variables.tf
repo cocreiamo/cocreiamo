@@ -33,6 +33,17 @@ variable "audit_archive_branch" {
   }
 }
 
+variable "private_site_deploy_branch" {
+  description = "The one branch whose jobs enter the Environments that deploy a site from the private monorepo."
+  type        = string
+  default     = "main"
+
+  validation {
+    condition     = var.private_site_deploy_branch == "main"
+    error_message = "Only the main branch enters the Environment that deploys a site."
+  }
+}
+
 variable "platform_project" {
   description = "The project of the cloud platform that holds the pipeline identities (the one bootstrap names as local.project)."
   type        = string
