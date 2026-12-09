@@ -20,7 +20,7 @@ def run(workflow, conclusion, start, end=None):
     }
 
 
-def test_frequency_counts_successful_runs_per_week_and_skips_cancelled():
+def test_deployment_frequency_counts_successful_runs_per_week():
     runs = [
         run("apply.yml", "success", "2026-11-30T10:00:00Z"),
         run("deploy-sites.yml", "success", "2026-12-01T10:00:00Z"),
@@ -33,7 +33,7 @@ def test_frequency_counts_successful_runs_per_week_and_skips_cancelled():
     assert table["2026-W48"]["deployment_frequency"] == 0
 
 
-def test_failure_rate_is_failed_over_completed_and_empty_without_runs():
+def test_change_failure_rate_is_failed_over_completed_deployments():
     runs = [
         run("apply.yml", "failure", "2026-12-01T10:00:00Z"),
         run("apply.yml", "success", "2026-12-01T12:00:00Z"),
@@ -44,7 +44,7 @@ def test_failure_rate_is_failed_over_completed_and_empty_without_runs():
     assert table["2026-W48"]["change_failure_rate"] is None
 
 
-def test_restore_is_to_the_next_success_of_the_same_workflow():
+def test_time_to_restore_is_to_the_next_success_of_the_same_workflow():
     runs = [
         run("apply.yml", "failure", "2026-12-01T10:00:00Z"),
         run("deploy-sites.yml", "success", "2026-12-01T10:30:00Z"),
@@ -55,7 +55,7 @@ def test_restore_is_to_the_next_success_of_the_same_workflow():
     assert table["2026-W49"]["open_failures"] == 0
 
 
-def test_a_failure_not_followed_by_a_success_is_open_not_zero():
+def test_time_to_restore_is_to_the_next_success_of_the_same_workflow_detects_violation():
     runs = [
         run("apply.yml", "failure", "2026-12-01T10:00:00Z"),
         run("deploy-sites.yml", "success", "2026-12-01T11:00:00Z"),
@@ -65,7 +65,7 @@ def test_a_failure_not_followed_by_a_success_is_open_not_zero():
     assert row["open_failures"] == 1
 
 
-def test_lead_time_is_first_commit_to_merge_and_ignores_a_pull_without_commit():
+def test_change_lead_time_is_first_commit_to_merge():
     pulls = [
         {"merged": "2026-12-01T12:00:00Z", "first_commit": "2026-12-01T10:00:00Z"},
         {"merged": "2026-12-02T12:00:00Z", "first_commit": "2026-12-02T10:00:00Z"},
@@ -75,13 +75,13 @@ def test_lead_time_is_first_commit_to_merge_and_ignores_a_pull_without_commit():
     assert table["2026-W49"]["change_lead_time_minutes"] == 120
 
 
-def test_a_run_outside_the_period_is_not_counted():
+def test_deployment_frequency_counts_successful_runs_per_week_detects_violation():
     runs = [run("apply.yml", "success", "2026-11-20T10:00:00Z")]
     table = dr.weekly(runs, [], SINCE, UNTIL)
     assert all(row["deployment_frequency"] == 0 for row in table.values())
 
 
-def test_render_leaves_no_data_empty_not_zero():
+def test_change_failure_rate_is_failed_over_completed_deployments_detects_violation():
     table = dr.weekly([], [], SINCE, UNTIL)
     text = dr.render(table, SINCE, UNTIL, None, None)
     assert "| 2026-W48 | 0 |  |  |  | 0 |" in text

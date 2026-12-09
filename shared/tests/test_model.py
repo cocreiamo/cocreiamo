@@ -320,6 +320,7 @@ CHECKS = {
         "changeLeadTimeIsFromFirstCommitToDone",
         "changeFailureRateIsDoneItemsWithALinkedProblemReport",
         "failedDeploymentRecoveryTimeIsProblemReportOpenedToDone",
+        "theFourDoraMeasuresAreReadFromThePipelineRuns",
         "reworkRateIsDoneItemsReopenedOrRejudged",
         "rejectedVerdictsAreCountedFromTheLog",
         "costPerWorkItemIsReadFromEndOfTaskNumbers",
