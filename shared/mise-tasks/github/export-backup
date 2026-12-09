@@ -55,12 +55,14 @@ while IFS= read -r full; do
   refs="$(git -C "$dir/mirror.git" for-each-ref | wc -l)"
   # The maintained tool github-backup writes the JSON. Its own cloning is not
   # asked for (no --repositories, no --all): it would put the token in the URL
-  # and in the config of the clone. It reads the token from `gh auth token`,
-  # which reads GH_TOKEN.
+  # and in the config of the clone. --as-app, because an installation token
+  # cannot read the authenticated user (a 401 on /user, the run of 2026-12-08);
+  # the tool refuses --token-from-gh with it, so the token reaches it on a file
+  # descriptor: never a file on disk, never the command line.
   github-backup "${full%%/*}" --organization --repository "${full#*/}" \
-    --token-from-gh --quiet --output-directory "$dir/data" \
+    --token file:///dev/fd/3 --as-app --quiet --output-directory "$dir/data" \
     --issues --issue-comments --issue-events --pulls --pull-comments --pull-reviews \
-    --labels --milestones --releases
+    --labels --milestones --releases 3<<<"$GH_TOKEN"
   archive="$out/$name.tar.gz"
   tar -C "$work" -czf "$archive" "$name"
   rm -rf "$dir"
