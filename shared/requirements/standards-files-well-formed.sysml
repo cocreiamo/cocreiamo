@@ -10,7 +10,9 @@ package StandardsFilesWellFormed {
              * and roles, no budget. The size of what every session
              * loads is R15. The family of a skill is organization or
              * technology, and a skill named using-<tool> is a
-             * technology skill. */
+             * technology skill. A technology skill ends with a section
+             * Sources whose every entry names a page, what it covers,
+             * the day it was read and the version of the tool. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-standards-are-a-skill"; }
         @Characteristics { type = RequirementType::'interface'; rationale = "Generators and checks read the front matter and sections."; }

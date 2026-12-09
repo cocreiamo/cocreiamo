@@ -21,9 +21,9 @@ How PostgreSQL's `oauth` authentication, libpq and the token validator module be
 ## Rules
 
 1. **Build the validator from the pinned source, never from the nightly package:** `make USE_PGXS=1 && make USE_PGXS=1 install` in a PostgreSQL 18 image with a C++23 compiler; 0 errors over 20 sessions. Not: the nightly package; it was an older version and logged "could not find block containing chunk" at the end of the first session.
-2. **Name the module in both settings.** `shared_preload_libraries` and `oauth_validator_libraries` both name `pg_oidc_validator`; `pg_oidc_validator.authn_field` picks the claim used as identity (default `sub`; `email` and `preferred_username` were used, the second for tokens of people and applications alike).
+2. **Name the module in `oauth_validator_libraries`** (the validator's own README names only this setting; `shared_preload_libraries` was also set in the spike and the README does not say it is needed: Unverified:); `pg_oidc_validator.authn_field` picks the claim used as identity (default `sub`; `email` and `preferred_username` were used, the second for tokens of people and applications alike).
 3. **Write one access rule per role:** `host all <role> all oauth issuer=<url> scope="<scope>" delegate_ident_mapping=1`. A token holding the scope may log in as that role; a token without it is refused; a role with no rule gets "no pg_hba.conf entry"; `session_user` is the shared role and `system_user` is `oauth:<identity>`. Not: expecting the requested role to be checked against the token; the validator never looks at it, the role comes only from the `scope` of the matching rule.
-4. **Never write a rule without a scope.** Not: expecting an empty `scope` to refuse; with no required scope every valid token is authorized.
+4. **Never write a rule without a scope.** Not: expecting an empty `scope` to refuse; with no required scope every valid token is authorized (the validator's README: `scope=""` "disables scope validation"; PostgreSQL's documentation lists `scope` as a required `pg_hba.conf` option and does not say what an empty value means).
 5. **Grant role scopes only to the database's own client.** Not: expecting the audience to be checked; it is not, and a token issued to another client of the same issuer opened a session.
 6. Unverified: **a token without `exp` is refused.** Expiry is checked only if the claim is present.
 7. **Log in with a token already in hand through libpq's `PQsetAuthDataHook` and `PQAUTHDATA_OAUTH_BEARER_TOKEN`.** PostgreSQL's own test client `src/test/modules/oauth_validator/oauth_hook_client` does it (`oauth_hook_client --token TOKEN CONNINFO`; read, not run); a client of a few lines (written and run in a spike, 2026-11-27) did too: a hook that for `type == PQAUTHDATA_OAUTH_BEARER_TOKEN` sets `req->token` from an environment variable, else calls `PQdefaultAuthDataHook`. Not: a connection parameter for a token; libpq has only the device flow built in.
@@ -52,3 +52,9 @@ How PostgreSQL's `oauth` authentication, libpq and the token validator module be
 ## Where the result goes
 
 The rules and the build to the database server's directory in the repository; limits found to its register of gaps. Related skills: `using-keycloak`, `using-openbao`.
+
+## Sources
+
+- https://www.postgresql.org/docs/18/auth-oauth.html: the pg_hba.conf options issuer, scope, map and delegate_ident_mapping, and what the validator must do; it does not say whether the audience or the expiry is checked. Read 2026-12-09, PostgreSQL version 18.
+- https://www.postgresql.org/docs/18/libpq-oauth.html: oauth_issuer, oauth_client_id, PQsetAuthDataHook, PQAUTHDATA_OAUTH_BEARER_TOKEN, PGOAUTHDEBUG=UNSAFE, PGOAUTHCAFILE and the device flow. Read 2026-12-09, PostgreSQL version 18.
+- https://github.com/percona/pg_oidc_validator: authn_field, discovery_url_override, oauth_validator_libraries, the C++23 build requirement and scope="" disabling scope validation; it says nothing of audience or certificate authorities. Read 2026-12-09, pg_oidc_validator version none (the vendored source follows its main branch).
