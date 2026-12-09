@@ -1,0 +1,414 @@
+# Checklist of OpenSSF OSPS Baseline: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+
+[framework]
+id = "osps-baseline"
+name = "OpenSSF OSPS Baseline"
+version = "v2026.08.28"
+read = "2026-12-09"
+
+[[item]]
+id = "OSPS-AC-01.01"
+level = "level-1"
+title = "Multi-factor sign-in for access to sensitive resources"
+verify = "manual"
+
+[[item]]
+id = "OSPS-AC-02.01"
+level = "level-1"
+title = "New collaborators get the lowest permission by default"
+verify = "manual"
+
+[[item]]
+id = "OSPS-AC-03.01"
+level = "level-1"
+title = "No direct commit to the primary branch"
+verify = "scorecard:Branch-Protection"
+
+[[item]]
+id = "OSPS-AC-03.02"
+level = "level-1"
+title = "The primary branch cannot be deleted without confirmation"
+verify = "scorecard:Branch-Protection"
+
+[[item]]
+id = "OSPS-AC-04.01"
+level = "level-2"
+title = "Pipeline tasks get the lowest permission by default"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "OSPS-AC-04.02"
+level = "level-3"
+title = "Each pipeline job holds only the permissions it needs"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "OSPS-BR-01.01"
+level = "level-1"
+title = "Untrusted pipeline metadata is cleaned before use"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "OSPS-BR-01.03"
+level = "level-1"
+title = "Untrusted code never meets privileged credentials"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "OSPS-BR-01.04"
+level = "level-3"
+title = "Inputs of trusted collaborators are cleaned too"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "OSPS-BR-02.01"
+level = "level-2"
+title = "Each release has a unique identifier"
+verify = "manual"
+
+[[item]]
+id = "OSPS-BR-02.02"
+level = "level-3"
+title = "Every release asset is tied to that identifier"
+verify = "manual"
+
+[[item]]
+id = "OSPS-BR-03.01"
+level = "level-1"
+title = "Official addresses are served over encrypted channels"
+verify = "manual"
+
+[[item]]
+id = "OSPS-BR-03.02"
+level = "level-1"
+title = "Distribution channels are protected from tampering"
+verify = "manual"
+
+[[item]]
+id = "OSPS-BR-04.01"
+level = "level-2"
+title = "A changelog is published with each release"
+verify = "manual"
+
+[[item]]
+id = "OSPS-BR-05.01"
+level = "level-2"
+title = "Dependencies are handled by standard tooling"
+verify = "manual"
+evidence = "mise.lock"
+
+[[item]]
+id = "OSPS-BR-06.01"
+level = "level-2"
+title = "Releases are signed or listed in a signed manifest"
+verify = "scorecard:Signed-Releases"
+
+[[item]]
+id = "OSPS-BR-07.01"
+level = "level-1"
+title = "No unencrypted secret is in version control"
+verify = "auto:secrets:check"
+
+[[item]]
+id = "OSPS-BR-07.02"
+level = "level-3"
+title = "A policy of secrets management is written"
+verify = "manual"
+
+[[item]]
+id = "OSPS-DO-01.01"
+level = "level-1"
+title = "User guides describe the basic functions"
+verify = "manual"
+evidence = "README.md"
+
+[[item]]
+id = "OSPS-DO-02.01"
+level = "level-1"
+title = "A guide says how to report a defect"
+verify = "manual"
+evidence = "CONTRIBUTING.md"
+
+[[item]]
+id = "OSPS-DO-03.01"
+level = "level-3"
+title = "Instructions show how to verify the integrity of a release"
+verify = "manual"
+
+[[item]]
+id = "OSPS-DO-03.02"
+level = "level-3"
+title = "Instructions show who made a release"
+verify = "manual"
+
+[[item]]
+id = "OSPS-DO-04.01"
+level = "level-3"
+title = "The scope and duration of support are stated"
+verify = "manual"
+
+[[item]]
+id = "OSPS-DO-05.01"
+level = "level-3"
+title = "The end of security updates is announced"
+verify = "manual"
+
+[[item]]
+id = "OSPS-DO-06.01"
+level = "level-2"
+title = "The choice and tracking of dependencies are described"
+verify = "manual"
+
+[[item]]
+id = "OSPS-DO-07.01"
+level = "level-2"
+title = "Instructions say how to build from source"
+verify = "manual"
+
+[[item]]
+id = "OSPS-GV-01.01"
+level = "level-2"
+title = "The members with access to sensitive resources are listed"
+verify = "manual"
+evidence = "CODEOWNERS"
+
+[[item]]
+id = "OSPS-GV-01.02"
+level = "level-2"
+title = "The roles and duties of members are described"
+verify = "manual"
+evidence = "shared/roles"
+
+[[item]]
+id = "OSPS-GV-02.01"
+level = "level-1"
+title = "A public place for discussion exists"
+verify = "manual"
+
+[[item]]
+id = "OSPS-GV-03.01"
+level = "level-1"
+title = "The way to contribute is explained"
+verify = "manual"
+evidence = "CONTRIBUTING.md"
+
+[[item]]
+id = "OSPS-GV-03.02"
+level = "level-2"
+title = "A contributor guide states what is acceptable"
+verify = "manual"
+evidence = "CONTRIBUTING.md"
+
+[[item]]
+id = "OSPS-GV-04.01"
+level = "level-3"
+title = "A policy reviews collaborators before higher access"
+verify = "manual"
+
+[[item]]
+id = "OSPS-LE-01.01"
+level = "level-2"
+title = "Contributors assert their right to contribute"
+verify = "manual"
+evidence = "CLA.md"
+
+[[item]]
+id = "OSPS-LE-02.01"
+level = "level-1"
+title = "The source licence is an open one"
+verify = "manual"
+evidence = "LICENSE"
+
+[[item]]
+id = "OSPS-LE-02.02"
+level = "level-1"
+title = "The licence of released assets is an open one"
+verify = "manual"
+evidence = "LICENSES"
+
+[[item]]
+id = "OSPS-LE-03.01"
+level = "level-1"
+title = "The source licence sits in a standard licence file"
+verify = "manual"
+evidence = "LICENSE"
+
+[[item]]
+id = "OSPS-LE-03.02"
+level = "level-1"
+title = "The licence travels with released assets"
+verify = "auto:licenses:check"
+
+[[item]]
+id = "OSPS-QA-01.01"
+level = "level-1"
+title = "The repository is public at a stable address"
+verify = "manual"
+evidence = "README.md"
+
+[[item]]
+id = "OSPS-QA-01.02"
+level = "level-1"
+title = "The history of changes is public"
+verify = "manual"
+evidence = "README.md"
+
+[[item]]
+id = "OSPS-QA-02.01"
+level = "level-1"
+title = "The direct dependencies are listed in the repository"
+verify = "manual"
+evidence = "mise.lock"
+
+[[item]]
+id = "OSPS-QA-02.02"
+level = "level-3"
+title = "A bill of materials ships with compiled assets"
+verify = "scorecard:SBOM"
+
+[[item]]
+id = "OSPS-QA-03.01"
+level = "level-2"
+title = "Checks pass or are explicitly bypassed before the primary branch changes"
+verify = "auto:check"
+
+[[item]]
+id = "OSPS-QA-04.01"
+level = "level-1"
+title = "The codebases of the project are listed"
+verify = "manual"
+evidence = "AGENTS.md"
+
+[[item]]
+id = "OSPS-QA-04.02"
+level = "level-3"
+title = "Subprojects meet requirements at least as strict"
+verify = "auto:check"
+
+[[item]]
+id = "OSPS-QA-05.01"
+level = "level-1"
+title = "No generated executable is in version control"
+verify = "scorecard:Binary-Artifacts"
+
+[[item]]
+id = "OSPS-QA-05.02"
+level = "level-1"
+title = "No binary that cannot be reviewed is in version control"
+verify = "scorecard:Binary-Artifacts"
+
+[[item]]
+id = "OSPS-QA-06.01"
+level = "level-2"
+title = "The automated tests run before a change is accepted"
+verify = "auto:test"
+
+[[item]]
+id = "OSPS-QA-06.02"
+level = "level-3"
+title = "It is documented when and how tests run"
+verify = "manual"
+evidence = "shared/skills/running-tests/SKILL.md"
+
+[[item]]
+id = "OSPS-QA-06.03"
+level = "level-3"
+title = "A policy asks for tests with major changes"
+verify = "manual"
+evidence = "shared/skills/running-tests/SKILL.md"
+
+[[item]]
+id = "OSPS-QA-07.01"
+level = "level-3"
+title = "A person other than the author approves before the merge"
+verify = "scorecard:Code-Review"
+
+[[item]]
+id = "OSPS-SA-01.01"
+level = "level-2"
+title = "Design documents show the actors and actions"
+verify = "manual"
+evidence = "architecture/capabilities"
+
+[[item]]
+id = "OSPS-SA-02.01"
+level = "level-2"
+title = "The external interfaces are described"
+verify = "auto:interfaces:check"
+
+[[item]]
+id = "OSPS-SA-03.01"
+level = "level-2"
+title = "A security assessment is done"
+verify = "manual"
+
+[[item]]
+id = "OSPS-SA-03.02"
+level = "level-3"
+title = "Threats and the attack surface are analysed"
+verify = "manual"
+evidence = "architecture/risks"
+
+[[item]]
+id = "OSPS-VM-01.01"
+level = "level-2"
+title = "A disclosure policy with a time frame exists"
+verify = "manual"
+
+[[item]]
+id = "OSPS-VM-02.01"
+level = "level-1"
+title = "Security contacts are published"
+verify = "scorecard:Security-Policy"
+
+[[item]]
+id = "OSPS-VM-03.01"
+level = "level-2"
+title = "A private channel for vulnerability reports exists"
+verify = "manual"
+evidence = "shared/skills/handling-a-reported-vulnerability/SKILL.md"
+
+[[item]]
+id = "OSPS-VM-04.01"
+level = "level-2"
+title = "Discovered vulnerabilities are published"
+verify = "manual"
+
+[[item]]
+id = "OSPS-VM-04.02"
+level = "level-3"
+title = "A statement says which vulnerabilities do not affect us"
+verify = "manual"
+
+[[item]]
+id = "OSPS-VM-05.01"
+level = "level-3"
+title = "A policy sets the limits to fix dependency findings"
+verify = "manual"
+
+[[item]]
+id = "OSPS-VM-05.02"
+level = "level-3"
+title = "A policy fixes dependency violations before a release"
+verify = "manual"
+
+[[item]]
+id = "OSPS-VM-05.03"
+level = "level-3"
+title = "Automatic dependency checks block violations"
+verify = "auto:vulnerabilities:scan"
+
+[[item]]
+id = "OSPS-VM-06.01"
+level = "level-3"
+title = "A policy sets the limits to fix static-analysis findings"
+verify = "manual"
+
+[[item]]
+id = "OSPS-VM-06.02"
+level = "level-3"
+title = "Automatic static analysis blocks violations"
+verify = "manual"
+evidence = ".github/workflows/codeql.yml"

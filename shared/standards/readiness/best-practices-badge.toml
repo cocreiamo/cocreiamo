@@ -1,0 +1,784 @@
+# Checklist of OpenSSF Best Practices Badge: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+
+[framework]
+id = "best-practices-badge"
+name = "OpenSSF Best Practices Badge"
+version = "criteria pages 0, 1 and 2 of 2026-12-09"
+read = "2026-12-09"
+
+[[item]]
+id = "BP-description_good"
+level = "passing"
+title = "Project says what it does, for whom"
+verify = "manual"
+
+[[item]]
+id = "BP-interact"
+level = "passing"
+title = "How to obtain, give feedback and contribute is stated"
+verify = "manual"
+
+[[item]]
+id = "BP-contribution"
+level = "passing"
+title = "The process for contributions is explained"
+verify = "manual"
+evidence = "CONTRIBUTING.md"
+
+[[item]]
+id = "BP-contribution_requirements"
+level = "passing"
+title = "What a contribution must meet is stated"
+verify = "manual"
+evidence = "CONTRIBUTING.md"
+
+[[item]]
+id = "BP-floss_license"
+level = "passing"
+title = "The software is under an open licence"
+verify = "manual"
+evidence = "LICENSE"
+
+[[item]]
+id = "BP-floss_license_osi"
+level = "passing"
+title = "The licence is OSI-approved"
+verify = "manual"
+
+[[item]]
+id = "BP-license_location"
+level = "passing"
+title = "The licence is in a standard place"
+verify = "manual"
+evidence = "LICENSE"
+
+[[item]]
+id = "BP-documentation_basics"
+level = "passing"
+title = "Basic documentation exists"
+verify = "manual"
+
+[[item]]
+id = "BP-documentation_interface"
+level = "passing"
+title = "Documentation covers the external interface"
+verify = "manual"
+
+[[item]]
+id = "BP-sites_https"
+level = "passing"
+title = "Project sites use encrypted transport"
+verify = "manual"
+
+[[item]]
+id = "BP-discussion"
+level = "passing"
+title = "A searchable discussion channel exists"
+verify = "manual"
+
+[[item]]
+id = "BP-english"
+level = "passing"
+title = "Documentation and reports can be handled in English"
+verify = "manual"
+
+[[item]]
+id = "BP-maintained"
+level = "passing"
+title = "The project is maintained"
+verify = "manual"
+
+[[item]]
+id = "BP-repo_public"
+level = "passing"
+title = "The source repository is public"
+verify = "manual"
+evidence = "README.md"
+
+[[item]]
+id = "BP-repo_track"
+level = "passing"
+title = "The repository tracks who changed what and when"
+verify = "manual"
+
+[[item]]
+id = "BP-repo_interim"
+level = "passing"
+title = "Interim versions are visible, not only releases"
+verify = "manual"
+
+[[item]]
+id = "BP-repo_distributed"
+level = "passing"
+title = "A distributed version control tool is used"
+verify = "manual"
+
+[[item]]
+id = "BP-version_unique"
+level = "passing"
+title = "Each release has a unique version"
+verify = "manual"
+
+[[item]]
+id = "BP-version_semver"
+level = "passing"
+title = "Versions follow a common scheme"
+verify = "manual"
+
+[[item]]
+id = "BP-version_tags"
+level = "passing"
+title = "Releases are tagged"
+verify = "manual"
+
+[[item]]
+id = "BP-release_notes"
+level = "passing"
+title = "Each release has notes"
+verify = "manual"
+
+[[item]]
+id = "BP-release_notes_vulns"
+level = "passing"
+title = "Notes name the fixed vulnerabilities"
+verify = "manual"
+
+[[item]]
+id = "BP-report_process"
+level = "passing"
+title = "A process for bug reports exists"
+verify = "manual"
+
+[[item]]
+id = "BP-report_tracker"
+level = "passing"
+title = "A tracker for reports exists"
+verify = "manual"
+
+[[item]]
+id = "BP-report_responses"
+level = "passing"
+title = "Bug reports get a response"
+verify = "manual"
+
+[[item]]
+id = "BP-enhancement_responses"
+level = "passing"
+title = "Enhancement requests get a response"
+verify = "manual"
+
+[[item]]
+id = "BP-report_archive"
+level = "passing"
+title = "Reports are kept in a searchable archive"
+verify = "manual"
+
+[[item]]
+id = "BP-vulnerability_report_process"
+level = "passing"
+title = "A way to report vulnerabilities is published"
+verify = "manual"
+
+[[item]]
+id = "BP-vulnerability_report_private"
+level = "passing"
+title = "Private reports are possible"
+verify = "manual"
+
+[[item]]
+id = "BP-vulnerability_report_response"
+level = "passing"
+title = "A report gets an initial answer in time"
+verify = "manual"
+
+[[item]]
+id = "BP-build"
+level = "passing"
+title = "A working build system exists"
+verify = "manual"
+
+[[item]]
+id = "BP-build_common_tools"
+level = "passing"
+title = "The build uses common tools"
+verify = "manual"
+
+[[item]]
+id = "BP-build_floss_tools"
+level = "passing"
+title = "The build can use open tools"
+verify = "manual"
+
+[[item]]
+id = "BP-test"
+level = "passing"
+title = "An automated test suite exists"
+verify = "auto:test"
+
+[[item]]
+id = "BP-test_invocation"
+level = "passing"
+title = "Tests run in a standard way"
+verify = "manual"
+
+[[item]]
+id = "BP-test_most"
+level = "passing"
+title = "Tests cover most of the code or functions"
+verify = "manual"
+
+[[item]]
+id = "BP-test_continuous_integration"
+level = "passing"
+title = "Tests run in continuous integration"
+verify = "manual"
+evidence = ".github/workflows/ci.yml"
+
+[[item]]
+id = "BP-test_policy"
+level = "passing"
+title = "A policy asks for tests with new functions"
+verify = "manual"
+
+[[item]]
+id = "BP-tests_are_added"
+level = "passing"
+title = "Recent functions came with tests"
+verify = "manual"
+
+[[item]]
+id = "BP-tests_documented_added"
+level = "passing"
+title = "The test policy is documented"
+verify = "manual"
+
+[[item]]
+id = "BP-warnings"
+level = "passing"
+title = "Compiler or linter warnings are enabled"
+verify = "auto:lint"
+
+[[item]]
+id = "BP-warnings_fixed"
+level = "passing"
+title = "Warnings are fixed"
+verify = "manual"
+
+[[item]]
+id = "BP-warnings_strict"
+level = "passing"
+title = "Strict warnings are used where practical"
+verify = "manual"
+
+[[item]]
+id = "BP-know_secure_design"
+level = "passing"
+title = "A developer knows secure design"
+verify = "manual"
+
+[[item]]
+id = "BP-know_common_errors"
+level = "passing"
+title = "A developer knows common errors"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_published"
+level = "passing"
+title = "Only published cryptography is used"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_call"
+level = "passing"
+title = "Cryptography is called, not rewritten"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_floss"
+level = "passing"
+title = "Cryptography can be done with open software"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_keylength"
+level = "passing"
+title = "Key lengths meet current minimums"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_working"
+level = "passing"
+title = "No broken algorithm is the default"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_weaknesses"
+level = "passing"
+title = "No algorithm with known serious weakness is relied on"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_pfs"
+level = "passing"
+title = "Forward secrecy is offered for key agreement"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_password_storage"
+level = "passing"
+title = "Stored passwords are salted and stretched"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_random"
+level = "passing"
+title = "Keys come from a secure random source"
+verify = "manual"
+
+[[item]]
+id = "BP-delivery_mitm"
+level = "passing"
+title = "Delivery resists a man in the middle"
+verify = "manual"
+
+[[item]]
+id = "BP-delivery_unsigned"
+level = "passing"
+title = "No hash is fetched over an unprotected channel"
+verify = "manual"
+
+[[item]]
+id = "BP-vulnerabilities_fixed_60_days"
+level = "passing"
+title = "Medium vulnerabilities are fixed within 60 days"
+verify = "manual"
+
+[[item]]
+id = "BP-vulnerabilities_critical_fixed"
+level = "passing"
+title = "Critical vulnerabilities are fixed quickly"
+verify = "manual"
+
+[[item]]
+id = "BP-no_leaked_credentials"
+level = "passing"
+title = "No valid private credential is public"
+verify = "auto:secrets:check"
+
+[[item]]
+id = "BP-static_analysis"
+level = "passing"
+title = "A static code analysis tool runs"
+verify = "manual"
+evidence = ".github/workflows/codeql.yml"
+
+[[item]]
+id = "BP-static_analysis_common_vulnerabilities"
+level = "passing"
+title = "Analysis looks for common vulnerabilities"
+verify = "manual"
+
+[[item]]
+id = "BP-static_analysis_fixed"
+level = "passing"
+title = "Findings of analysis are fixed"
+verify = "manual"
+
+[[item]]
+id = "BP-static_analysis_often"
+level = "passing"
+title = "Analysis runs on every release at least"
+verify = "manual"
+
+[[item]]
+id = "BP-dynamic_analysis"
+level = "passing"
+title = "A dynamic analysis tool runs"
+verify = "manual"
+
+[[item]]
+id = "BP-dynamic_analysis_unsafe"
+level = "passing"
+title = "Memory-unsafe code is also analysed with a memory tool"
+verify = "manual"
+
+[[item]]
+id = "BP-dynamic_analysis_enable_assertions"
+level = "passing"
+title = "Assertions are enabled in dynamic analysis"
+verify = "manual"
+
+[[item]]
+id = "BP-dynamic_analysis_fixed"
+level = "passing"
+title = "Findings of dynamic analysis are fixed"
+verify = "manual"
+
+[[item]]
+id = "BP-dco"
+level = "silver"
+title = "Contributors assert their right to contribute"
+verify = "manual"
+evidence = "CLA.md"
+
+[[item]]
+id = "BP-governance"
+level = "silver"
+title = "Governance is documented"
+verify = "manual"
+evidence = "AGENTS.md"
+
+[[item]]
+id = "BP-code_of_conduct"
+level = "silver"
+title = "A code of conduct exists"
+verify = "manual"
+evidence = "CODE_OF_CONDUCT.md"
+
+[[item]]
+id = "BP-roles_responsibilities"
+level = "silver"
+title = "Roles and duties are documented"
+verify = "manual"
+evidence = "shared/roles"
+
+[[item]]
+id = "BP-access_continuity"
+level = "silver"
+title = "The project survives the loss of one key person"
+verify = "manual"
+
+[[item]]
+id = "BP-bus_factor"
+level = "silver"
+title = "At least two people could continue the project"
+verify = "manual"
+
+[[item]]
+id = "BP-documentation_roadmap"
+level = "silver"
+title = "A roadmap is published"
+verify = "manual"
+
+[[item]]
+id = "BP-documentation_architecture"
+level = "silver"
+title = "The architecture is documented"
+verify = "manual"
+evidence = "architecture"
+
+[[item]]
+id = "BP-documentation_security"
+level = "silver"
+title = "Security expectations are documented"
+verify = "manual"
+
+[[item]]
+id = "BP-documentation_quick_start"
+level = "silver"
+title = "A quick start exists"
+verify = "manual"
+
+[[item]]
+id = "BP-documentation_current"
+level = "silver"
+title = "Documentation is current"
+verify = "manual"
+
+[[item]]
+id = "BP-documentation_achievements"
+level = "silver"
+title = "The badge is shown in the documentation"
+verify = "manual"
+
+[[item]]
+id = "BP-accessibility_best_practices"
+level = "silver"
+title = "Accessibility practices are followed"
+verify = "manual"
+
+[[item]]
+id = "BP-internationalization"
+level = "silver"
+title = "Internationalisation practices are followed"
+verify = "manual"
+
+[[item]]
+id = "BP-sites_password_security"
+level = "silver"
+title = "Sites store passwords safely"
+verify = "manual"
+
+[[item]]
+id = "BP-maintenance_or_update"
+level = "silver"
+title = "An end-of-support notice or maintenance is stated"
+verify = "manual"
+
+[[item]]
+id = "BP-vulnerability_report_credit"
+level = "silver"
+title = "Reporters of vulnerabilities are credited"
+verify = "manual"
+
+[[item]]
+id = "BP-vulnerability_response_process"
+level = "silver"
+title = "A process answers vulnerability reports"
+verify = "manual"
+
+[[item]]
+id = "BP-coding_standards"
+level = "silver"
+title = "Coding standards are stated"
+verify = "manual"
+evidence = "shared/agents/core.md"
+
+[[item]]
+id = "BP-coding_standards_enforced"
+level = "silver"
+title = "Coding standards are enforced automatically"
+verify = "auto:check"
+
+[[item]]
+id = "BP-build_standard_variables"
+level = "silver"
+title = "The build honours standard variables"
+verify = "manual"
+
+[[item]]
+id = "BP-build_preserve_debug"
+level = "silver"
+title = "The build can keep debug information"
+verify = "manual"
+
+[[item]]
+id = "BP-build_non_recursive"
+level = "silver"
+title = "The build is not recursive in a harmful way"
+verify = "manual"
+
+[[item]]
+id = "BP-build_repeatable"
+level = "silver"
+title = "The build is repeatable"
+verify = "manual"
+
+[[item]]
+id = "BP-installation_common"
+level = "silver"
+title = "Installation uses a common way"
+verify = "manual"
+
+[[item]]
+id = "BP-installation_standard_variables"
+level = "silver"
+title = "Installation honours standard variables"
+verify = "manual"
+
+[[item]]
+id = "BP-installation_development_quick"
+level = "silver"
+title = "A quick development setup exists"
+verify = "manual"
+
+[[item]]
+id = "BP-external_dependencies"
+level = "silver"
+title = "External dependencies are listed"
+verify = "manual"
+
+[[item]]
+id = "BP-dependency_monitoring"
+level = "silver"
+title = "Dependencies are watched for known vulnerabilities"
+verify = "auto:vulnerabilities:scan"
+
+[[item]]
+id = "BP-updateable_reused_components"
+level = "silver"
+title = "Reused components can be updated"
+verify = "manual"
+
+[[item]]
+id = "BP-interfaces_current"
+level = "silver"
+title = "Interface documentation is current"
+verify = "manual"
+
+[[item]]
+id = "BP-automated_integration_testing"
+level = "silver"
+title = "Integration tests run automatically"
+verify = "manual"
+
+[[item]]
+id = "BP-regression_tests_added50"
+level = "silver"
+title = "Half of the fixed defects got a regression test"
+verify = "manual"
+
+[[item]]
+id = "BP-test_statement_coverage80"
+level = "silver"
+title = "Statement coverage reaches 80 percent"
+verify = "manual"
+
+[[item]]
+id = "BP-test_policy_mandated"
+level = "silver"
+title = "The test policy is mandatory"
+verify = "manual"
+
+[[item]]
+id = "BP-implement_secure_design"
+level = "silver"
+title = "Secure design principles are applied"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_algorithm_agility"
+level = "silver"
+title = "Algorithms can be changed"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_credential_agility"
+level = "silver"
+title = "Credentials can be changed without a rebuild"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_used_network"
+level = "silver"
+title = "Network use of cryptography is current"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_tls12"
+level = "silver"
+title = "Transport security is at least version 1.2"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_certificate_verification"
+level = "silver"
+title = "Certificates are verified"
+verify = "manual"
+
+[[item]]
+id = "BP-crypto_verification_private"
+level = "silver"
+title = "Private verification data stays private"
+verify = "manual"
+
+[[item]]
+id = "BP-signed_releases"
+level = "silver"
+title = "Releases are signed"
+verify = "manual"
+
+[[item]]
+id = "BP-version_tags_signed"
+level = "silver"
+title = "Version tags are signed"
+verify = "manual"
+
+[[item]]
+id = "BP-input_validation"
+level = "silver"
+title = "Input is validated against an allow list"
+verify = "manual"
+
+[[item]]
+id = "BP-hardening"
+level = "silver"
+title = "Hardening mechanisms are used"
+verify = "manual"
+
+[[item]]
+id = "BP-assurance_case"
+level = "silver"
+title = "An assurance case is written"
+verify = "manual"
+
+[[item]]
+id = "BP-contributors_unassociated"
+level = "gold"
+title = "Two or more significant contributors are unassociated"
+verify = "manual"
+
+[[item]]
+id = "BP-copyright_per_file"
+level = "gold"
+title = "Each file states its copyright"
+verify = "manual"
+
+[[item]]
+id = "BP-license_per_file"
+level = "gold"
+title = "Each file states its licence"
+verify = "manual"
+
+[[item]]
+id = "BP-small_tasks"
+level = "gold"
+title = "Small tasks are tagged for newcomers"
+verify = "manual"
+
+[[item]]
+id = "BP-require_2FA"
+level = "gold"
+title = "Two-factor sign-in is required of developers"
+verify = "manual"
+
+[[item]]
+id = "BP-secure_2FA"
+level = "gold"
+title = "Two-factor sign-in is resistant to impersonation"
+verify = "manual"
+
+[[item]]
+id = "BP-code_review_standards"
+level = "gold"
+title = "Code review standards are documented"
+verify = "manual"
+
+[[item]]
+id = "BP-two_person_review"
+level = "gold"
+title = "Another person reviews each change"
+verify = "manual"
+
+[[item]]
+id = "BP-build_reproducible"
+level = "gold"
+title = "The build is reproducible"
+verify = "manual"
+
+[[item]]
+id = "BP-test_statement_coverage90"
+level = "gold"
+title = "Statement coverage reaches 90 percent"
+verify = "manual"
+
+[[item]]
+id = "BP-test_branch_coverage80"
+level = "gold"
+title = "Branch coverage reaches 80 percent"
+verify = "manual"
+
+[[item]]
+id = "BP-hardened_site"
+level = "gold"
+title = "The project site sets hardening headers"
+verify = "manual"
+
+[[item]]
+id = "BP-security_review"
+level = "gold"
+title = "A security review of the code was done"
+verify = "manual"
