@@ -80,6 +80,12 @@ async function consume(checks, fetcher, settings = env) {
 
 const HOME = { host: SITE, path: "/", expect: 200 };
 
+/** The schedule has just run, so that the page does not say that the checks have stopped. */
+const ranJustNow = () =>
+    env.DB.prepare("INSERT INTO runs (at) VALUES (?)")
+        .bind(Math.floor(Date.now() / 1000))
+        .run();
+
 /** @param {string} query @param {unknown[]} [values] */
 const rows = async (query, values = []) =>
     (
@@ -240,6 +246,7 @@ describe("the page", () => {
 
     test("test_page_for_watched_site_only", async () => {
         await consume([HOME], answering(200));
+        await ranJustNow();
         const page = await service().fetch(new Request(PAGE), env);
         expect(page.status).toBe(200);
         expect(page.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
@@ -280,6 +287,7 @@ describe("the page", () => {
             .bind(SITE, "Cocreiamo <site>", JSON.stringify(["/"]), 200)
             .run();
         await consume([HOME], answering(200));
+        await ranJustNow();
         await consume([HOME], answering(502));
         const html = await (await service().fetch(new Request(PAGE), env)).text();
         expect(html).toContain("Status of Cocreiamo &lt;site&gt;");
@@ -290,6 +298,7 @@ describe("the page", () => {
 
     test("test_status_as_data", async () => {
         await consume([HOME], answering(200));
+        await ranJustNow();
         const response = await service().fetch(new Request(`${PAGE}status.json`), env);
         expect(response.status).toBe(200);
         expect(response.headers.get("Access-Control-Allow-Origin")).toBe("*");

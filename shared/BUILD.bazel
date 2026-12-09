@@ -52,6 +52,7 @@ pytest_suite(
         "test_hooks.py": "runs the hooks with the machine shell and its temporary root",
         "test_model.py": "starts bazelisk test and bazelisk info, which the running Bazel locks",
         "test_trace.py": "exports its fixture models through a bazelisk build of the pilot tools, which the running Bazel locks",
+        "test_readiness.py": "reads the model exported by bazelisk and the checklists of the tree",
     },
     tree_wide = [
         "test_interfaces.py",

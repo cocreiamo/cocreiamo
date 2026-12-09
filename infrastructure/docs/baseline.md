@@ -25,5 +25,5 @@ A note on what is kept and what is hardened, each claim with its proof. What is 
 ## What this note does not claim
 
 - A restore test: the procedure to bring a state back is written, and no scheduled run restores one to see that it works.
-- A backup of the database of the status pages: no requirement states one, and what the platform keeps for it is unverified here.
+- A backup of the database of the status pages beyond the platform's own point-in-time restore: `requirements/the-status-history-is-restorable.sysml` states the window of that restore and its drill, and a loss noticed after the window is not covered (`architecture/runbooks/restoring-the-status-database.md`).
 - A hardening of the settings of the platforms beyond what is declared as code; what only the platform can show is in `configured-by-hand.yaml` and the recorded gaps.
