@@ -591,6 +591,47 @@ def test_deadlines_register_well_formed_detects_violation():
     )
 
 
+RESTORE_RUNBOOK = (
+    ROOT.parent / "architecture" / "runbooks" / "restoring-the-status-database.md"
+)
+
+
+def restore_faults(runbook, entries, window_seconds):
+    """What a restore of the history of the status pages lacks: commands that name the
+    database, the window the model holds, and a drill in the register of deadlines."""
+    faults = []
+    for command in ("time-travel info status", "time-travel restore status"):
+        if f"d1 {command}" not in runbook:
+            faults.append(f"the runbook does not give `wrangler d1 {command}`")
+    days = window_seconds // 86400
+    if f"{days} days" not in runbook:
+        faults.append(f"the runbook does not say the window of {days} days")
+    if not any(
+        "restore drill of the status database" in e.get("what", "") for e in entries
+    ):
+        faults.append("no restore drill among the deadlines")
+    return faults
+
+
+def test_the_status_history_is_restorable():
+    from test_budgets import thresholds
+
+    held = thresholds()["theStatusHistoryIsRestorable"]["minRestoreWindowSeconds"]
+    assert held[1] in ("s", "SI::s"), held
+    assert not restore_faults(RESTORE_RUNBOOK.read_text(), deadlines(), int(held[0]))
+
+
+def test_the_status_history_is_restorable_detects_violation():
+    runbook = RESTORE_RUNBOOK.read_text()
+    entries = deadlines()
+    assert restore_faults("", entries, 7 * 86400)
+    assert restore_faults(runbook, [], 7 * 86400)
+    assert restore_faults(runbook, entries, 14 * 86400)
+    assert restore_faults(
+        runbook.replace("restore status", "restore other"), entries, 7 * 86400
+    )
+
+
 def by_hand_faults(register):
     faults = [] if register else ["the register is empty"]
     for section, entries in (register or {}).items():
@@ -846,7 +887,8 @@ def test_auto_merge_is_allowed_on_every_repository_detects_violation():
 # ---- The repository keeps no issues ----------------------------------------------
 
 ISSUE_USE = re.compile(
-    r"(^|[\s:])issues:\s*(read|write)|permission-issues|gh\s+issue|gh\s+api\s+\S*/issues",
+    r"(^|[\s:])issues:\s*(?!read\s*$)\S|permission-issues:\s*(?!read\s*$)\S"
+    r"|gh\s+issue|gh\s+api\s+\S*/issues",
     re.MULTILINE,
 )
 
@@ -906,7 +948,13 @@ def test_the_repository_keeps_no_issues_detects_violation():
         settings, {**texts, "w.yml": "permission-issues: write\n"}, renovate
     )
     assert issue_faults(
+        settings, {**texts, "w.yml": "permission-issues: admin\n"}, renovate
+    )
+    assert issue_faults(
         settings, {**texts, "t": "gh issue create --title x\n"}, renovate
+    )
+    assert not issue_faults(
+        settings, {**texts, "w.yml": "permission-issues: read\n"}, renovate
     )
     assert issue_faults(settings, texts, {**renovate, "dependencyDashboard": True})
     assert issue_faults(

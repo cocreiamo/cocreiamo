@@ -47,6 +47,14 @@ jobs:
           permission-workflows: write
           # To propose the fix of a known vulnerability first.
           permission-vulnerability-alerts: read
+          # Read by the tool's first query of a repository and by its checks of a
+          # branch (its documentation, "Running as a GitHub App"). A public
+          # repository answers without them; a private one fails the run with
+          # "platform-unknown-error" (the runs of 2026-12-06 to 2026-12-08).
+          permission-issues: read
+          permission-statuses: read
+          permission-checks: read
+          permission-administration: read
       - uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
         with:
           configurationFile: .github/renovate-global.json

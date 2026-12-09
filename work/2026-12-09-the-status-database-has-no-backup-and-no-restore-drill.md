@@ -37,3 +37,5 @@ Verified by: the requirement's test; two green exports; the recorded drill.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-09T13:30Z backup recorded as D1 Time Travel (7 days on the free plan), runbook architecture/runbooks/restoring-the-status-database.md, monthly drill in infrastructure/deadlines.yaml, requirement theStatusHistoryIsRestorable; open until the first drill is recorded here and the founder decides whether 7 days suffices
+- 2026-12-09T15:00Z the founder decided that 7 days suffice: «si 7 giorni»; open only until the first drill is recorded here

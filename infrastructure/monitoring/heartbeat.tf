@@ -30,6 +30,44 @@ output "drift_ping_url" {
   sensitive   = true
 }
 
+# The status Worker (services/status) calls this check at the end of each run
+# of its schedule. Its page says the checks have stopped after 900 s
+# (requirement thePageSaysWhenTheChecksHaveStopped); the maintainer must be
+# told within that same time, so the period and the grace never add up to more.
+variable "status_period_seconds" {
+  description = "The interval of the schedule of the status Worker."
+  type        = number
+  default     = 300
+}
+
+variable "status_grace_seconds" {
+  description = "How long after the period a missing call is waited for before the maintainer is told."
+  type        = number
+  default     = 600
+
+  validation {
+    condition     = var.status_period_seconds + var.status_grace_seconds <= 900
+    error_message = "The maintainer must be told within the 900 s after which the status page says the checks have stopped."
+  }
+}
+
+resource "healthchecksio_check" "status" {
+  name     = "status-schedule"
+  desc     = "The schedule of the status Worker: it calls this address at the end of each run"
+  tags     = ["status"]
+  timeout  = var.status_period_seconds
+  grace    = var.status_grace_seconds
+  channels = [var.channel]
+}
+
+# Whoever knows this address can say "it ran": it is read from the encrypted
+# state and set by hand as the secret HEARTBEAT_URL of the Worker.
+output "status_ping_url" {
+  description = "The address the status Worker calls when a run of its schedule has ended."
+  value       = healthchecksio_check.status.ping_url
+  sensitive = true
+}
+
 # The other scheduled workflows say so the same way (.github/workflows/heartbeat.yml): one
 # check each, named like the workflow file, with the schedule of its cron. The grace is longer
 # than the run can last (the timeout of its jobs) plus the late start of a busy platform.

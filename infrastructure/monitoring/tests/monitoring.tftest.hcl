@@ -26,11 +26,38 @@ run "a_silent_drift_check_is_noticed_within_a_day" {
   }
 }
 
+run "test_a_stopped_status_schedule_is_noticed_within_the_threshold" {
+  command = plan
+
+  assert {
+    condition     = healthchecksio_check.status.timeout == 300
+    error_message = "The heartbeat expects a call at each run of the schedule, every five minutes."
+  }
+  assert {
+    condition     = healthchecksio_check.status.timeout + healthchecksio_check.status.grace <= 900
+    error_message = "A schedule that stopped must be noticed within the time after which the page says so."
+  }
+  assert {
+    condition     = length(healthchecksio_check.status.channels) == 1
+    error_message = "Somebody must be told."
+  }
+}
+
+run "test_a_stopped_status_schedule_is_noticed_within_the_threshold_detects_violation" {
+  command = plan
+
+  variables {
+    status_grace_seconds = 3600
+  }
+
+  expect_failures = [var.status_grace_seconds]
+}
+
 run "every_scheduled_workflow_is_noticed_when_it_stops" {
   command = plan
 
   assert {
-    condition     = length(healthchecksio_check.workflow) == 12
+    condition     = length(healthchecksio_check.workflow) == 14
     error_message = "Each scheduled workflow has its check."
   }
   assert {
