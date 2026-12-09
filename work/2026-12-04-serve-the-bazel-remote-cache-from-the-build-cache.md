@@ -26,3 +26,4 @@ As ADR 0002 of `services/build-cache` decides: the Worker speaks the Bazel HTTP 
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus)
+- 2026-12-09T00:00Z platform / audit-shared-ci (opus): still open; .bazelrc holds only --disk_cache and no --remote_cache. The client side is split into work/2026-12-09-wire-the-bazel-remote-cache-in-bazelrc-and-ci.md.
