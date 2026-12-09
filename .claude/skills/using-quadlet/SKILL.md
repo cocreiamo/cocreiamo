@@ -27,7 +27,7 @@ How Quadlet units, pods and their systemd wiring behave. Observed on 2026-11-27 
 3. **Read the pod service's journal first when a pod fails.** Not: expecting the container units to show the cause; the generated pod service has `Restart=on-failure` with the default start limit, reaches "start-limit-hit" within a second, and every container unit then fails with result 'dependency'..
 4. **Bring the readiness target back with an upholding drop-in.** `BindsTo=` stops the target when a part leaves the active state, and nothing starts it again when the part is back. Example: a drop-in of `multi-user.target` with `Upholds=<readiness>.target`, and the parts with `StartLimitIntervalSec=0`. Not: a target that stays down after a restarted part..
 5. **Order the starts of the containers of a pod, and let a run-to-completion unit retry.** Observed on 2026-11-27: concurrent `podman run` into one pod together with the cleanup of an exiting container hung the nested podman (a futex wait). List the other units in `After=`, and give a run-to-completion unit `Restart=on-failure`..
-6. **A pod stops when a run-to-completion container ends first, unless its exit policy is set to continue.** `ExitPolicy=continue` in the `.pod` unit. Not: the default, which the generated pod uses (`--exit-policy stop`): when such a container exits and no other container runs yet, the pod stops and every unit of it cascades down..
+6. **A pod stops when a run-to-completion container ends first, unless its exit policy is set to continue.** `ExitPolicy=continue` in the `.pod` unit. Not: the default, which the generated pod uses (`--exit-policy stop`, the Quadlet default in the documentation): when such a container exits and no other container runs yet, the pod stops and every unit of it cascades down..
 7. **Do not give `Tmpfs=` a user id.** Example: `Mount=type=tmpfs,destination=<dir>,tmpfs-mode=1777`. Not: `Tmpfs=<dir>:uid=1000`; the runtime rejects it ("unknown mount option uid")..
 8. **A unit that must act over time stays up and is gated like any other; a failure of it is reported by the readiness check.** A long-running container with `Notify=healthy` that fails ends, and the target leaves the active state; a health command that prints the units that are not active and what each said gives the container engine that output as the answer. A unit is overridden with a drop-in `<unit>.container.d/*.conf` under `/etc/containers/systemd/`. Not: `StartLimitIntervalSec=` in `[Service]` (the unit stopped retrying after five starts). Not: the last lines of a unit's journal as the reason (systemd's own lines); read `journalctl --unit <unit> --identifier <container name>`. Observed on 2026-11-28..
 
@@ -40,3 +40,7 @@ How Quadlet units, pods and their systemd wiring behave. Observed on 2026-11-27 
 ## Where the result goes
 
 Units to the repository's own directories. Related skills: `using-podman`, `using-bootc`.
+
+## Sources
+
+- https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html: Notify=healthy, the Health keys, ExitPolicy of a pod unit (default stop), Tmpfs=, drop-ins, QUADLET_UNIT_DIRS and --dryrun; its last 5 KB (after character 100000) were not read, and it says nothing of start limits or of podman kube play. Read 2026-12-09, podman version none pinned here (documentation of the latest).
