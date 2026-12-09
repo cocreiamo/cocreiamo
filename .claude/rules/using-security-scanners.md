@@ -41,3 +41,11 @@ How gitleaks, trivy and tflint are used in `infrastructure/` (its `mise.toml`, r
 ## Where the result goes
 
 Tools to `mise.toml`, the scans to tasks of the repository and to `check`; ignore files beside what they ignore; a leaked secret to the runbook above. Related skills: `using-mise`, `using-opentofu-terragrunt`, `using-github-actions`, `using-renovate`.
+
+## Sources
+
+- https://trivy.dev/docs/latest/guide/scanner/misconfiguration/: the subcommands that scan misconfiguration, the supported file kinds and --severity; it does not describe --skip-dirs or --exit-code. Read 2026-12-09, trivy version 0.77.0.
+- https://trivy.dev/docs/latest/guide/configuration/filtering/: .trivyignore, the exp: example, .trivyignore.yaml (experimental) and --ignorefile. Read 2026-12-09, trivy version 0.77.0.
+- https://raw.githubusercontent.com/gitleaks/gitleaks/master/README.md: git, dir and stdin, --log-opts, --redact, exit codes, configuration lookup order, allowlists, .gitleaksignore (experimental) and baseline; it also says gitleaks is feature complete and will receive security patches only. Read 2026-12-09, gitleaks version 8.30.1.
+- https://raw.githubusercontent.com/terraform-linters/tflint/master/README.md: plugins, --init, --recursive, --chdir, -c, --minimum-failure-severity, --force and the rulesets. Read 2026-12-09, tflint version 0.66.0.
+- https://raw.githubusercontent.com/terraform-linters/tflint/master/docs/user-guide/config.md: the plugin block and the lookup order of the configuration file (TFLINT_PLUGIN_DIR is not mentioned there). Read 2026-12-09, tflint version 0.66.0.
