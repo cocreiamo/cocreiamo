@@ -106,3 +106,45 @@ resource "github_actions_environment_variable" "mirror_app" {
   variable_name = "BOT_APP_CLIENT_ID"
   value         = "Iv23lilczWQ3Po0SKHjh"
 }
+
+# Where the private monorepo deploys a site: one Environment per site, each
+# entered only from the main branch, so that the credentials of a site's
+# server are read by no other branch. A client site is named by its tenant's
+# codename (ADR-0011), the personal site by what its Environment does. A job
+# that names an Environment that does not exist creates it open to every
+# branch, so these exist before any workflow uses them.
+locals {
+  client_site_codenames = toset(["nimble-harbor", "silver-falcon"])
+
+  private_site_environments = setunion(
+    [for codename in local.client_site_codenames : "deploy-${codename}"],
+    ["publish-personal-site"],
+  )
+}
+
+resource "github_repository_environment" "private_site_deploy" {
+  for_each = local.private_site_environments
+
+  repository  = "cocreiamo-private"
+  environment = each.key
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "private_site_deploy_from_main" {
+  for_each = github_repository_environment.private_site_deploy
+
+  repository     = each.value.repository
+  environment    = each.value.environment
+  branch_pattern = var.private_site_deploy_branch
+
+  lifecycle {
+    postcondition {
+      condition     = self.branch_pattern == "main"
+      error_message = "The deployment policy of a site Environment is the main branch alone."
+    }
+  }
+}
