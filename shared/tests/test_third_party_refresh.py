@@ -90,6 +90,9 @@ def test_third_party_snapshots_are_refreshed_from_upstream_detects_violation(
     # A metadata without a field.
     with pytest.raises(ValueError, match="behind_by"):
         tp.rewrite_metadata(META.replace("behind_by", "other"), "a", "b", 0, 0, "d")
+    # A fix writes the fork of copy.bara.sky into the metadata, and the drift is gone.
+    renamed = repository(tmp_path / "c", SKY.replace("anima-pgvector", "pgvector"))
+    assert tp.fix(renamed) == ["pgvector"] and tp.drift(renamed) == []
     # A name with no workflow.
     assert tp.main(["--root", str(root), "nothing"]) == 1
     assert "no workflow for nothing" in capsys.readouterr().err

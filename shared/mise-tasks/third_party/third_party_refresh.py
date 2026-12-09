@@ -1,11 +1,15 @@
 """Third-party snapshots are refreshed from upstream (requirements/third-party-snapshots-are-refreshed-from-upstream.sysml).
 
   third_party_refresh.py --check [--root DIR]
+  third_party_refresh.py --fix [--root DIR]
   third_party_refresh.py [--root DIR] [--dry-run] NAME...
 
 `--check` compares the forks named in `copy.bara.sky` (the `third_party(...)` lines) with the
 `fork` and `fork_ref` of each `third_party/<name>/METADATA.toml`; a fork renamed in one and not
 the other is a fault. Nothing else in the repository names a fork.
+
+`--fix` writes the `fork` and `fork_ref` of each METADATA.toml from copy.bara.sky, so a rename of a
+fork is made in copy.bara.sky and nowhere else.
 
 With names, it runs the Copybara workflow `third-party-<name>` into a temporary folder, then
 replaces `third_party/<name>/` with it (the METADATA.toml stays) and rewrites the commits, the
@@ -65,6 +69,29 @@ def drift(root):
             for name in sorted(present - set(sky))
         ]
     return faults
+
+
+def fix(root):
+    """Write the fork and its ref of copy.bara.sky into each METADATA.toml; the names changed."""
+    changed = []
+    for name, (fork, ref) in workflows((root / "copy.bara.sky").read_text()).items():
+        meta = root / "third_party" / name / "METADATA.toml"
+        if not meta.is_file():
+            continue
+        before = meta.read_text()
+        text = before
+        for key, value in (("fork", fork), ("fork_ref", ref)):
+            text = re.sub(
+                rf'^({key} = )"[^"]*"',
+                lambda m, v=value: f'{m.group(1)}"{v}"',
+                text,
+                count=1,
+                flags=re.M,
+            )
+        if text != before:
+            meta.write_text(text)
+            changed.append(name)
+    return changed
 
 
 def rewrite_metadata(text, upstream_commit, fork_commit, ahead, behind, today):
@@ -161,12 +188,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("names", nargs="*")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--fix", action="store_true")
     parser.add_argument(
         "--root", default=os.environ.get("MISE_PROJECT_ROOT") or os.getcwd()
     )
     parser.add_argument("--today", default=datetime.now(UTC).date().isoformat())
     args = parser.parse_args(argv)
     root = Path(args.root).resolve()
+    if args.fix:
+        for name in fix(root):
+            print(f"fixed third_party/{name}/METADATA.toml")
+        return 0
     if args.check or not args.names:
         faults = drift(root)
         for fault in faults:
