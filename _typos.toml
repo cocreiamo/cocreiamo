@@ -6,7 +6,12 @@
 # glob never applied. Outside a decision, a quoted misspelling is caught.
 # A client identifier of a GitHub App is a random string, not a word.
 [default]
-extend-ignore-re = ["alls-green", "Iv23[A-Za-z0-9]{16}", "(?m)^words: .*$", "(?m)^- .*\\[words\\]$"]
+extend-ignore-re = [
+  "alls-green",
+  "Iv23[A-Za-z0-9]{16}",
+  "(?m)^words: .*$",
+  "(?m)^- .*\\[words\\]$",
+]
 
 # Italian words of the founder's quotations in files that are not decisions (the operating model, the
 # founder's profile, the personal assistant's reference): the words are right, the check reads them as English.

@@ -9,6 +9,10 @@ inputs:
     description: A JSON file of the headers the site adds to the common ones.
     required: false
     default: ""
+  hosts:
+    description: A JSON file declaring each host the site may name in its policy or its code, with the reason.
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -23,9 +27,9 @@ runs:
       env:
         FOLDER: ${{ inputs.folder }}
         HEADERS: ${{ inputs.headers }}
+        HOSTS: ${{ inputs.hosts }}
       run: |
-        if [ -n "$HEADERS" ]; then
-          node "$GITHUB_ACTION_PATH/../bin/site.mjs" check "$FOLDER" --headers "$HEADERS"
-        else
-          node "$GITHUB_ACTION_PATH/../bin/site.mjs" check "$FOLDER"
-        fi
+        args=("$FOLDER")
+        if [ -n "$HEADERS" ]; then args+=(--headers "$HEADERS"); fi
+        if [ -n "$HOSTS" ]; then args+=(--hosts "$HOSTS"); fi
+        node "$GITHUB_ACTION_PATH/../bin/site.mjs" check "${args[@]}"
