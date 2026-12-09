@@ -371,3 +371,80 @@ def test_the_publish_step_logs_in_by_stdin(tmp_path):
     )
     assert (tmp_path / "stdin").read_text().strip() == "tok-value"
     assert (tmp_path / "copy.args").read_text().strip() == "src@x tgt:1"
+
+
+# ---- deploy-*.yml: a smoke test after the deploy, a rollback when it fails --------------------
+
+WORKERS = ("build-cache", "sites", "status")
+DEPLOY_STEP = {
+    "build-cache": "Deploy with the secrets of the storage",
+    "sites": "run: npx wrangler deploy",
+    "status": "Apply the migrations of the database, then deploy",
+}
+
+
+def deploy_steps(worker):
+    """The step blocks (as text) of the job `deploy` of a deploy workflow."""
+    text = (WORKFLOWS / f"deploy-{worker}.yml").read_text()
+    job = text.split("\n  deploy:\n", 1)[1]
+    return re.split(r"(?m)^      (?=- )", job)[1:]
+
+
+@pytest.mark.parametrize("worker", WORKERS)
+def test_the_smoke_test_is_the_step_after_the_deploy_and_the_rollback_follows_its_failure(
+    worker,
+):
+    steps = deploy_steps(worker)
+    at = next(i for i, s in enumerate(steps) if DEPLOY_STEP[worker] in s)
+    smoke, rollback = steps[at + 1], steps[at + 2]
+    assert "id: smoke" in smoke
+    assert "curl" in smoke and "exit 1" in smoke
+    assert "wrangler rollback" in rollback
+    assert "failure()" in rollback and "steps.smoke.outcome == 'failure'" in rollback
+    assert "wrangler rollback" not in "".join(steps[: at + 2])
+
+
+@pytest.mark.parametrize("worker", WORKERS)
+def test_the_smoke_test_holds_no_secret(worker):
+    smoke = next(s for s in deploy_steps(worker) if "id: smoke" in s)
+    assert "secrets." not in smoke and "CLOUDFLARE_API_TOKEN" not in smoke
+
+
+def smoke_run(tmp_path, worker, code, header, body):
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    stand = StandIns(tmp_path)
+    stand.add(
+        "curl",
+        f"""while [ $# -gt 0 ]; do case "$1" in
+--output) o="$2"; shift;; --dump-header) h="$2"; shift;; esac; shift; done
+printf '%s' '{body}' > "$o"; printf '%s\\n' '{header}' > "$h"; printf '{code}'""",
+    )
+    stand.add("sleep")
+    text = run_text("deploy-" + worker + ".yml", "Smoke test the deployed Worker")
+    return stand, bash(stand, text, tmp_path)
+
+
+def test_the_smoke_test_of_sites_passes_on_a_page_and_fails_on_an_error(tmp_path):
+    _, result = smoke_run(
+        tmp_path / "a", "sites", 200, "Content-Type: text/html", "<html></html>"
+    )
+    assert result.returncode == 0, result.stderr
+    bad, result = smoke_run(
+        tmp_path / "b", "sites", 503, "Content-Type: text/plain", "not published"
+    )
+    assert result.returncode == 1
+    assert len(bad.calls("curl")) == 6, "tried again before it gave up"
+
+
+def test_the_smoke_test_of_status_checks_the_data_of_the_page(tmp_path):
+    good = '{"host":"cocreiamo.com","paths":[]}'
+    _, result = smoke_run(tmp_path / "a", "status", 200, "", good)
+    assert result.returncode == 0, result.stderr
+    _, result = smoke_run(tmp_path / "b", "status", 200, "", '{"error":"x"}')
+    assert result.returncode == 1
+
+
+def test_the_smoke_test_of_build_cache_needs_both_refusals(tmp_path):
+    # The stand-in answers 404 not_found to everything: the 401 probe must fail it.
+    _, result = smoke_run(tmp_path, "build-cache", 404, "", '{"error":"not_found"}')
+    assert result.returncode == 1
