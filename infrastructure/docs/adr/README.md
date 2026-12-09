@@ -29,3 +29,4 @@ told by the tests and by `tests/pending.toml`.
 - [0020](0020-requirements-confirmed-by-the-founder.md) Nine requirements written with the work that built them are confirmed by the founder (accepted)
 - [0021](0021-the-pipeline-approves-an-apply-that-has-no-destroy-and-no-one-way-door.md) The pipeline approves an apply that has no destroy and no one-way door, after the reviewer's verdict (proposed)
 - [0022](0022-the-tenant-is-the-unit-of-infrastructure.md) The tenant is the unit of infrastructure, one cell is one state, built from one template (proposed)
+- [0023](0023-drift-and-pipeline-tools-are-not-adopted.md) No drift or pipeline tool is adopted; the drift check stays our own workflow (proposed)
