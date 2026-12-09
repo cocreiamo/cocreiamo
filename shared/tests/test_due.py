@@ -322,3 +322,135 @@ def test_due_scan_workflow_opens_one_pull_request_only_when_records_are_written_
     assert workflow_faults(good.replace("due/scan-", "x/"))
     assert workflow_faults(good.replace("add-paths: work", "add-paths: ."))
     assert workflow_faults(re.sub(r"(create-pull-request@)[0-9a-f]{40}", r"\1v8", good))
+
+
+# ---- the deadlines of the register are watched every day ----------------------------------
+
+
+def run_scan(root, *args):
+    return subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            str(ROOT / "mise-tasks/due/due_scan.py"),
+            "--root",
+            str(root),
+            *args,
+        ],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+
+
+def test_due_scan_reminds_again_at_seven_days(tmp_path):
+    root = make_repo(tmp_path, {"deadlines.yaml": DEADLINES})
+    assert len(write_scan(root, date(2026, 12, 3))) == 1, "the first, 23 days before"
+    assert write_scan(root, date(2026, 12, 18)) == [], "8 days before: not yet"
+    again = write_scan(root, date(2026, 12, 19))
+    assert len(again) == 1, "7 days before, the first is still open"
+    fields = wt.parse(again[0][1])[0]
+    assert fields["source"].endswith(":2026-12-26:7d")
+    assert fields["priority"] == "high"
+    assert write_scan(root, date(2026, 12, 20)) == [], "once only"
+
+
+def test_due_scan_reminds_again_at_seven_days_detects_violation(tmp_path):
+    root = make_repo(tmp_path, {"deadlines.yaml": DEADLINES})
+    first = write_scan(root, date(2026, 12, 3))
+    path = root / "work" / f"{first[0][0]}.md"
+    path.write_text(path.read_text().replace("state: open", "state: done"))
+    assert write_scan(root, date(2026, 12, 20)) == [], (
+        "a closed record needs no reminder"
+    )
+    (tmp_path / "b").mkdir()
+    other = make_repo(tmp_path / "b", {"deadlines.yaml": DEADLINES})
+    assert len(write_scan(other, date(2026, 12, 20))) == 1, (
+        "first seen late: one record"
+    )
+
+
+def test_due_scan_files_a_past_deadline_as_a_problem_report(tmp_path):
+    root = make_repo(tmp_path, {"deadlines.yaml": DEADLINES})
+    made = write_scan(root, date(2026, 12, 28))
+    fields = wt.parse(made[0][1])[0]
+    assert fields["type"] == "problem-report"
+    assert fields["priority"] == "high"
+
+
+def test_due_scan_files_a_past_deadline_as_a_problem_report_detects_violation(tmp_path):
+    root = make_repo(tmp_path, {"deadlines.yaml": DEADLINES})
+    made = write_scan(root, date(2026, 12, 20))
+    assert wt.parse(made[0][1])[0]["type"] == "work-item", "a future date is no report"
+
+
+def test_due_scan_refuses_a_register_it_cannot_read(tmp_path):
+    cases = {
+        "malformed-date": DEADLINES.replace("2026-12-26", "26/12/2026"),
+        "impossible-date": DEADLINES.replace("2026-12-26", "2026-02-31"),
+        "no-date": DEADLINES.replace("  expires: 2026-12-26\n", ""),
+        "empty-file": "# nothing\n",
+    }
+    for name, text in cases.items():
+        (tmp_path / name).mkdir()
+        root = make_repo(tmp_path / name, {"deadlines.yaml": text})
+        result = run_scan(root, "--today", "2026-12-03")
+        assert result.returncode == 1, name
+        assert "deadlines.yaml" in result.stderr, name
+        assert list((root / "work").iterdir()) == [], f"{name}: nothing is written"
+
+
+def test_due_scan_refuses_a_register_it_cannot_read_detects_violation(tmp_path):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "b").mkdir()
+    root = make_repo(tmp_path / "a", {"deadlines.yaml": DEADLINES})
+    result = run_scan(root, "--today", "2026-12-03")
+    assert result.returncode == 0
+    assert result.stderr == ""
+    bare = make_repo(tmp_path / "b", {})
+    assert run_scan(bare, "--today", "2026-12-03").returncode == 0, (
+        "no register, no error"
+    )
+
+
+def test_due_scan_reads_the_register_of_the_platform_folder():
+    config = ds.load_config(ROOT.parent, "due.toml")
+    register = ROOT.parent / config["deadlines"]["file"]
+    assert register.is_file()
+    assert ds.register_faults(ROOT.parent, config) == []
+    assert ds.deadlines_due(register.read_text(), "x"), "the register holds deadlines"
+
+
+def test_due_scan_reads_the_register_of_the_platform_folder_detects_violation(tmp_path):
+    config = {"deadlines": {"file": "infrastructure/deadlines.yaml"}}
+    assert ds.register_faults(tmp_path, config) == [], "an absent file is skipped"
+    (tmp_path / "infrastructure").mkdir()
+    (tmp_path / "infrastructure/deadlines.yaml").write_text("")
+    assert ds.register_faults(tmp_path, config)
+
+
+def workflow_schedule_faults(text):
+    faults = []
+    if not re.search(r'(?m)^  schedule:\n    - cron: "\d+ \d+ \* \* \*"$', text):
+        faults.append("no daily schedule")
+    if "workflow_dispatch:" not in text:
+        faults.append("it cannot be started by hand")
+    if not re.search(r"(?m)^defaults:\n  run:\n    shell: bash$", text):
+        faults.append("the shell is not bash")
+    if re.search(r"(?m)^#.*\bDISABLED\b", "\n".join(text.splitlines()[:30])):
+        faults.append("it is still marked disabled")
+    return faults
+
+
+def test_due_scan_workflow_runs_every_day():
+    assert workflow_schedule_faults(WORKFLOW.read_text()) == []
+
+
+def test_due_scan_workflow_runs_every_day_detects_violation():
+    good = WORKFLOW.read_text()
+    assert workflow_schedule_faults(
+        good.replace('- cron: "41 5 * * *"', "- cron: weekly")
+    )
+    assert workflow_schedule_faults(good.replace("  schedule:", "  push:"))
+    assert workflow_schedule_faults(good.replace("shell: bash", "shell: sh"))
+    assert workflow_schedule_faults("# DISABLED in the import\n" + good)
