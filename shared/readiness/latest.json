@@ -33,8 +33,8 @@
         "failed-recent": 16,
         "red-over-limit": 4
     },
-    "old-branches": 2,
-    "dead-links": 264,
+    "old-branches": 1,
+    "dead-links": 1220,
     "scorecard": {
         "gaps": 6,
         "score": 5.7
@@ -139,7 +139,7 @@
     "signals": {
         "scheduled-red": ["Audit log", "Backup", "Updates", "Weekly"],
         "immediate": ["Backup"],
-        "commit-moment-over-budget": true,
+        "commit-moment-over-budget": false,
         "secret-finding": false
     }
 }
