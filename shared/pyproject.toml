@@ -23,6 +23,7 @@ pythonpath = [
   "mise-tasks/comments",
   "mise-tasks/coverage",
   "mise-tasks/branches",
+  "mise-tasks/readiness",
   "mise-tasks/flaky",
   "mise-tasks/due",
   "mise-tasks/ci",
