@@ -3,6 +3,9 @@
     "private": true,
     "workspaces": [
         "shared/core",
+        "infrastructure/tools",
+        "architecture/tools",
+        "releases/tools",
         "services/build-cache",
         "services/sites",
         "services/status",
