@@ -325,6 +325,7 @@ CHECKS = {
         "costPerWorkItemIsReadFromEndOfTaskNumbers",
         "dueDatesBecomeWorkItems",
         "dueScanIsIdempotent",
+        "deadlinesAreWatchedEveryDay",
         "closedRecurringRecordGetsItsNextOccurrence",
         "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
@@ -362,7 +363,7 @@ CHECKS = {
         "anIntegrationAnomalyNamesItsInterface",
     ],
     "mise run work:index:check": ["workIndexEqualsGeneratorOutput"],
-    "mise run requirements:trace -- --require-attributes": [
+    "mise run requirements:check-trace": [
         "everyRequirementHasSource",
         "everyVerificationNamesRequirement",
         "everyWorkItemSatisfiesRequirement",
@@ -430,6 +431,15 @@ def check_task_faults(commands, checks, requirements):
     return faults
 
 
+def task_commands(tasks, name):
+    """The commands a part of `check` stands for: `static:check` is the checks that run beside the
+    tests, in a job of its own in CI; any other task is one command."""
+    if name != "static:check":
+        return [f"mise run {name}"]
+    part = tasks[name]
+    return [f"mise run {d}" for d in part["depends"]] + part["run"]
+
+
 def test_R6_every_check_is_a_requirement(model):
     mise = tomllib.loads((ROOT / "mise.toml").read_text())
     root = tomllib.loads((ROOT.parent / "mise.toml").read_text())
@@ -437,8 +447,12 @@ def test_R6_every_check_is_a_requirement(model):
     # the generated files, the root files) are the two halves of the commit moment of the monorepo.
     commands = list(
         dict.fromkeys(
-            [f"mise run {d}" for d in mise["tasks"]["check"].get("depends", [])]
-            + mise["tasks"]["check"]["run"]
+            [
+                command
+                for task in mise["tasks"]["check"]["depends"]
+                for command in task_commands(mise["tasks"], task)
+            ]
+            + mise["tasks"]["check"].get("run", [])
             + [f"mise run {d}" for d in root["tasks"]["root:check"]["depends"]]
         )
     )
