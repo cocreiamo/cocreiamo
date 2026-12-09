@@ -319,6 +319,10 @@ run = "lychee --no-progress --offline --exclude-path third_party --exclude-path 
 description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:branches_check -- --root .'
 
+[tasks."metrics:report-dora"]
+description = "Print the four DORA measures per week, read from the runs of the deploy workflows and the merged pull requests of GitHub; with --write FILE it writes the report (needs a token that reads actions and pull requests)"
+run = 'python3 -I -B "$SHARED/mise-tasks/metrics/dora_report.py" --root .'
+
 [tasks."links:check-external"]
 description = "Check that every link of the documents resolves, those to the outside included"
 run = "lychee --no-progress --exclude-path third_party --exclude-path node_modules --exclude-path .cache --exclude-path .worktrees --exclude-path www/src '**/*.md'"

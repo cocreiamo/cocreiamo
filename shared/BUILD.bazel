@@ -9,6 +9,7 @@ pytest_suite(
         "test_citations.py",
         "test_components_show.py",
         "test_dispatcher.py",
+        "test_dora_report.py",
         "test_due.py",
         "test_flaky.py",
         "test_generate.py",
