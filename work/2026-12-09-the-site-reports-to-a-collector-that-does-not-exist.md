@@ -8,7 +8,7 @@ created: "2026-12-09"
 priority: high
 scope: www
 satisfies: none
-satisfies-reason: "a gap found by the audit of the platform folders; the fix adds the requirement everyHostASiteNamesIsDeclared to services/sites"
+satisfies-reason: "a gap found by the audit of the platform folders; the outcome is a flag and adds the requirement everyHostASiteNamesIsDeclared to services/sites"
 outcome: change
 links: ["work/2026-12-04-harden-and-probe-the-workers-and-the-sites.md"]
 touches:
@@ -38,4 +38,4 @@ Verified by: the two tests with companions; the built site read in a browser wit
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
-- 2026-12-09 fix in a pull request (the one that closes this record), without the policy text changed and without a server: the pages no longer load the collector and the build no longer writes its bundle (the sources in `www/faro/` stay, disabled until an endpoint of ours exists), and the policy allows no connection (`connect-src 'none'`), so the site sends nothing to a name that does not resolve and the privacy text, unchanged, stays true. The decision between removing the text and describing a real collector (the two options above) stays with the founder, and the text is untouched. New requirement `everyHostASiteNamesIsDeclared` in the model of `services/sites` (test and `_detects_violation` companion, the companion seen failing with the check disabled): every host the policy or the scripts and styles of a site name is declared in its `hosts.json` with a reason; `www/hosts.json` declares none.
+- 2026-12-09 the founder decided ([decision](../architecture/decisions/2026-12-09-browser-telemetry-stays-on-by-default-behind-a-flag.md)): «telemtria spenta con feature flag piuttosto. privacy tienila com'è. cioè per me non è giusto che telemetria stia spenta. di default deve essere attiva ANCHE SE IL CAZZO DI ENDPOINT NON FUNZIONA. è voluto che non funziona.» Outcome in the pull request that closes this record: the collector stays on by default, the privacy text is untouched, and a build with `TELEMETRY=off` switches it off (no script tag, no bundle, `connect-src 'none'`, written to `_headers.json`); tests cover both states. New requirement `everyHostASiteNamesIsDeclared` in the model of `services/sites` (test and `_detects_violation` companion): every host the policy or the scripts and styles of a site name is declared in its `hosts.json` with a reason; `www/hosts.json` declares `faro.cocreiamo.com`.

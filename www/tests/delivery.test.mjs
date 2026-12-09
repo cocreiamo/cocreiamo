@@ -3,8 +3,13 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
+import { receiverOrigin } from "../faro/config.js";
+import { headersFor, telemetryOn } from "../faro/flag.js";
+
 const site = "_site";
-const headers = JSON.parse(readFileSync("headers.json", "utf8"));
+const on = telemetryOn(process.env);
+// The headers the build wrote for the state of the flag.
+const headers = JSON.parse(readFileSync("_headers.json", "utf8"));
 
 function pages(dir) {
     return readdirSync(dir).flatMap((name) => {
@@ -18,7 +23,7 @@ const csp = () => {
     const header = [null, headers["Content-Security-Policy"]];
     assert.ok(
         header[1],
-        "headers.json declares the Content-Security-Policy of the site",
+        "_headers.json declares the Content-Security-Policy of the site",
     );
     return Object.fromEntries(
         header[1]
@@ -29,17 +34,14 @@ const csp = () => {
     );
 };
 
-// The telemetry collector (faro/) is switched off until an endpoint of ours exists: the pages load no collector and the policy allows no connection.
-test("no page loads the collector and none loads anything from a CDN", () => {
+test("every page loads the bundled Faro when the collector is on, none when off, and nothing from a CDN", () => {
     const found = pages(site);
     assert.ok(found.length > 0, "the site has pages");
     for (const page of found) {
         const html = readFileSync(page, "utf8");
-        assert.doesNotMatch(
-            html,
-            /<script[^>]+src="[^"]*faro/i,
-            `${page} loads no collector`,
-        );
+        const loader = /<script[^>]+src="\/assets\/js\/faro\.js[^"]*"/;
+        if (on) assert.match(html, loader, `${page} loads /assets/js/faro.js`);
+        else assert.doesNotMatch(html, loader, `${page} loads no collector`);
         assert.doesNotMatch(
             html,
             /unpkg\.com|cdn\.jsdelivr|cdnjs/,
@@ -62,8 +64,31 @@ test("no page runs an inline script", () => {
     }
 });
 
-test("connect-src allows no connection: the site sends nothing anywhere", () => {
-    assert.deepEqual(csp()["connect-src"], ["'none'"]);
+test("connect-src allows exactly the Faro receiver origin when the collector is on, nothing when off", () => {
+    assert.deepEqual(
+        [...csp()["connect-src"]],
+        on ? [receiverOrigin] : ["'none'"],
+    );
+});
+
+test("the committed headers allow the receiver, and the flag off turns the policy to none", () => {
+    const committed = JSON.parse(readFileSync("headers.json", "utf8"));
+    const policy = (h) => h["Content-Security-Policy"];
+    assert.match(
+        policy(committed),
+        new RegExp(`connect-src ${receiverOrigin};`),
+    );
+    assert.deepEqual(headersFor(committed, true), committed);
+    assert.match(policy(headersFor(committed, false)), /connect-src 'none';/);
+    assert.doesNotMatch(policy(headersFor(committed, false)), /faro/);
+});
+
+test("the flag is on unless TELEMETRY is off", () => {
+    assert.equal(telemetryOn({}), true);
+    assert.equal(telemetryOn({ TELEMETRY: "on" }), true);
+    assert.equal(telemetryOn({ TELEMETRY: "" }), true);
+    assert.equal(telemetryOn({ TELEMETRY: "off" }), false);
+    assert.equal(telemetryOn({ TELEMETRY: " OFF " }), false);
 });
 
 test("the CSP allows no inline code, no eval, no wildcard and no foreign script", () => {
@@ -83,6 +108,12 @@ test("the CSP allows no inline code, no eval, no wildcard and no foreign script"
     }
 });
 
-test("the build writes no collector bundle", () => {
-    assert.equal(existsSync("_site/assets/js/faro.js"), false);
+test("the bundle talks to the receiver only, and is absent when the flag is off", () => {
+    if (!on) {
+        assert.equal(existsSync("_site/assets/js/faro.js"), false);
+        return;
+    }
+    const bundle = readFileSync("_site/assets/js/faro.js", "utf8");
+    assert.ok(bundle.includes(receiverOrigin), "the receiver is in the bundle");
+    assert.doesNotMatch(bundle, /sourceMappingURL/);
 });

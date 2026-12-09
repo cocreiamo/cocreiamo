@@ -1,4 +1,4 @@
-// The test of the site under Bazel: the build of `npm run build` (Tailwind, Eleventy) in a copy of the folder, then its tests.
+// The test of the site under Bazel: the build of `npm run build` (Tailwind, Eleventy, the Faro bundle) in a copy of the folder, then its tests, with the collector on and with its flag off.
 // The packages are those of the pnpm lock, linked by Bazel as node_modules of this folder; nothing is installed.
 import { spawnSync } from "node:child_process";
 import {
@@ -59,10 +59,16 @@ run([
     "./src/assets/css/site.css",
     "--minify",
 ]);
-run([bin("@11ty/eleventy", "eleventy")]);
-run([
+const tests = [
     "--test",
     ...readdirSync(join(work, "tests"))
         .filter((f) => f.endsWith(".mjs"))
         .map((f) => join("tests", f)),
-]);
+];
+
+// The site is built and tested with the collector on (the default) and with the flag off.
+for (const TELEMETRY of ["on", "off"]) {
+    run([bin("@11ty/eleventy", "eleventy")], { TELEMETRY });
+    run(["faro/bundle.mjs"], { COMMIT_COUNT: "0", TELEMETRY });
+    run(tests, { TELEMETRY });
+}

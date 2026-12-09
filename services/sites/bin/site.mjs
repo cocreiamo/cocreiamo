@@ -92,7 +92,9 @@ try {
         const headers = at === -1 ? {} : JSON.parse(readFileSync(rest[at + 1], "utf8"));
         const hostsAt = rest.indexOf("--hosts");
         const hosts = hostsAt === -1 ? undefined : JSON.parse(readFileSync(rest[hostsAt + 1], "utf8"));
-        const folder = rest.find((arg, index) => !arg.startsWith("--") && (at === -1 || index !== at + 1) && (hostsAt === -1 || index !== hostsAt + 1));
+        const folder = rest.find(
+            (arg, index) => !arg.startsWith("--") && (at === -1 || index !== at + 1) && (hostsAt === -1 || index !== hostsAt + 1),
+        );
         if (!folder) throw new Error(`${command} needs the folder of the built site`);
         if (command === "check") {
             const faults = await check({ files: filesOf(folder), headers, hosts });

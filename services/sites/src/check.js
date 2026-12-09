@@ -133,8 +133,10 @@ export function declaredHosts(declared) {
     for (const entry of list) {
         const host = typeof entry?.host === "string" ? entry.host.trim().toLowerCase() : "";
         const reason = typeof entry?.reason === "string" ? entry.reason.trim() : "";
-        if (!host || host.includes("*") || /[/:\s]/.test(host)) faults.push(`the declaration names a host that is not a plain host name: ${JSON.stringify(entry?.host)}`);
-        else if (reason.split(/\s+/).filter(Boolean).length < 3) faults.push(`the declared host ${host} has no reason of at least three words`);
+        if (!host || host.includes("*") || /[/:\s]/.test(host))
+            faults.push(`the declaration names a host that is not a plain host name: ${JSON.stringify(entry?.host)}`);
+        else if (reason.split(/\s+/).filter(Boolean).length < 3)
+            faults.push(`the declared host ${host} has no reason of at least three words`);
         else names.add(host);
     }
     return { declared: names, faults };
@@ -148,7 +150,8 @@ export function hostFaults({ files, headers, hosts }) {
     const { declared, faults } = declaredHosts(hosts);
     /** @type {[string, string][]} */
     const named = policyHosts(headers).map((host) => ["the Content-Security-Policy", host]);
-    for (const file of files) if (/\.(?:m?js|css)$/.test(file.path)) for (const host of hostsIn(file.text, file.path)) named.push([file.path, host]);
+    for (const file of files)
+        if (/\.(?:m?js|css)$/.test(file.path)) for (const host of hostsIn(file.text, file.path)) named.push([file.path, host]);
     for (const [where, host] of named) {
         if (!declared.has(host)) faults.push(`${where} names the host ${host}, which the site does not declare with a reason`);
     }

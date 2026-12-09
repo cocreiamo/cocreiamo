@@ -58,7 +58,13 @@ describe("the standards of a site", () => {
 
     test("test_every_host_a_site_names_is_declared", async () => {
         expect(hostFaults({ files: code("fetch('/a')"), headers: connect("'self' data:") })).toEqual([]);
-        expect(hostFaults({ files: code("fetch('https://collector.example/x')"), headers: connect("https://collector.example"), hosts: reasoned })).toEqual([]);
+        expect(
+            hostFaults({
+                files: code("fetch('https://collector.example/x')"),
+                headers: connect("https://collector.example"),
+                hosts: reasoned,
+            }),
+        ).toEqual([]);
         expect(hostFaults({ files: [], headers: connect("collector.example:443"), hosts: reasoned })).toEqual([]);
         const style = [{ path: "a.css", text: "/*! https://tailwindcss.com */ body{margin:0}" }];
         expect(hostFaults({ files: style, headers: connect("'self'") })).toEqual([]);
@@ -70,12 +76,25 @@ describe("the standards of a site", () => {
         const undeclaredPolicy = hostFaults({ files: [], headers: connect("https://faro.example") });
         expect(undeclaredPolicy).toHaveLength(1);
         expect(undeclaredPolicy[0]).toContain("faro.example");
-        expect(hostFaults({ files: code("new WebSocket('wss://live.example/s')"), headers: connect("'self'"), hosts: reasoned })).toHaveLength(1);
+        expect(
+            hostFaults({ files: code("new WebSocket('wss://live.example/s')"), headers: connect("'self'"), hosts: reasoned }),
+        ).toHaveLength(1);
         expect(hostFaults({ files: [], headers: connect("*"), hosts: reasoned })).toHaveLength(1);
-        expect(hostFaults({ files: [], headers: connect("https://collector.example"), hosts: { hosts: [{ host: "collector.example", reason: "" }] } })).toHaveLength(2);
+        expect(
+            hostFaults({
+                files: [],
+                headers: connect("https://collector.example"),
+                hosts: { hosts: [{ host: "collector.example", reason: "" }] },
+            }),
+        ).toHaveLength(2);
         expect(hostFaults({ files: [], headers: {}, hosts: { hosts: "collector.example" } })).toHaveLength(1);
         expect(policyHosts("not headers")).toEqual([]);
-        expect(hostFaults({ files: [{ path: "a.css", text: "@font-face{src:url(https://fonts.example/f.woff2)}" }], headers: connect("'self'") })).toHaveLength(1);
+        expect(
+            hostFaults({
+                files: [{ path: "a.css", text: "@font-face{src:url(https://fonts.example/f.woff2)}" }],
+                headers: connect("'self'"),
+            }),
+        ).toHaveLength(1);
         const site = filesOf({ "index.html": page("<p>home</p>"), "assets/js/app.js": "fetch('https://faro.example/x')" });
         const faults = await check({ files: site, headers: policy });
         expect(faults).toHaveLength(1);
