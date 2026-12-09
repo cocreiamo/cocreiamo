@@ -887,7 +887,8 @@ def test_auto_merge_is_allowed_on_every_repository_detects_violation():
 # ---- The repository keeps no issues ----------------------------------------------
 
 ISSUE_USE = re.compile(
-    r"(^|[\s:])issues:\s*(read|write)|permission-issues|gh\s+issue|gh\s+api\s+\S*/issues",
+    r"(^|[\s:])issues:\s*(?!read\s*$)\S|permission-issues:\s*(?!read\s*$)\S"
+    r"|gh\s+issue|gh\s+api\s+\S*/issues",
     re.MULTILINE,
 )
 
@@ -947,7 +948,13 @@ def test_the_repository_keeps_no_issues_detects_violation():
         settings, {**texts, "w.yml": "permission-issues: write\n"}, renovate
     )
     assert issue_faults(
+        settings, {**texts, "w.yml": "permission-issues: admin\n"}, renovate
+    )
+    assert issue_faults(
         settings, {**texts, "t": "gh issue create --title x\n"}, renovate
+    )
+    assert not issue_faults(
+        settings, {**texts, "w.yml": "permission-issues: read\n"}, renovate
     )
     assert issue_faults(settings, texts, {**renovate, "dependencyDashboard": True})
     assert issue_faults(
