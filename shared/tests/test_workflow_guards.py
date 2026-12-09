@@ -15,6 +15,9 @@ TASK = ROOT / "mise-tasks" / "workflows" / "check"
 GOOD = """name: Good
 on:
   push:
+defaults:
+  run:
+    shell: bash
 permissions:
   contents: read
 jobs:
@@ -32,6 +35,9 @@ GOOD_AGENT = """name: Agent
 on:
   workflow_dispatch:
 permissions: {}
+defaults:
+  run:
+    shell: bash
 jobs:
   write:
     if: vars.AGENTS_ENABLED == 'true'
@@ -93,6 +99,30 @@ def test_workflow_shell_holds_no_expression_detects_violation():
         + "\n        with:\n          script: |\n            core.info('${{ github.event.issue.title }}')",
     )
     assert faults_of("shellExpression", "bad.yml", script)
+
+
+def test_every_workflow_step_runs_bash_with_pipefail():
+    passes("shell")
+    assert check_directory(REPOSITORY, "shell") == []
+
+
+def test_every_workflow_step_runs_bash_with_pipefail_detects_violation():
+    without = GOOD.replace("defaults:\n  run:\n    shell: bash\n", "")
+    assert without != GOOD
+    assert faults_of("shell", "bad.yml", without)
+    for shell in ("sh", "bash -e {0}", "pwsh"):
+        step = GOOD.replace(
+            "      - env:", f"      - shell: {shell}\n        env:", 1
+        )
+        assert faults_of("shell", "bad.yml", step), shell
+        job = GOOD.replace(
+            "    steps:", f"    defaults:\n      run:\n        shell: {shell}\n    steps:", 1
+        )
+        assert faults_of("shell", "bad.yml", job), shell
+    named = GOOD.replace(
+        "      - env:", "      - shell: bash --noprofile --norc -eo pipefail {0}\n        env:", 1
+    )
+    assert faults_of("shell", "good.yml", named) == []
 
 
 def test_workflows_declare_minimal_permissions():

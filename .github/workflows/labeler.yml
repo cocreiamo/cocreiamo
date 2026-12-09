@@ -12,6 +12,10 @@ concurrency:
   group: labeler-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   label:
     if: github.event.pull_request.head.repo.full_name == github.repository

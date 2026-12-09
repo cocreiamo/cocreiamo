@@ -255,6 +255,33 @@ def permission_faults(name, document):
     return faults
 
 
+def shell_faults(name, document):
+    """GitHub runs a `run:` with no `shell:` as `bash -e {0}`, without pipefail: only an explicit
+    `bash` is `bash --noprofile --norc -eo pipefail {0}`. So the workflow declares `bash` for every
+    step, and no job or step names a shell without pipefail."""
+    faults = []
+
+    def lacks_pipefail(shell):
+        return str(shell).strip() != "bash" and "pipefail" not in str(shell)
+
+    defaults = document.get("defaults")
+    run = defaults.get("run") if isinstance(defaults, dict) else None
+    declared = run.get("shell") if isinstance(run, dict) else None
+    if declared != "bash":
+        faults.append(f"{name}: no `defaults: run: shell: bash` at the top")
+    for job_id, job in jobs_of(document).items():
+        if not isinstance(job, dict):
+            continue
+        job_defaults = job.get("defaults")
+        job_run = job_defaults.get("run") if isinstance(job_defaults, dict) else None
+        if isinstance(job_run, dict) and lacks_pipefail(job_run.get("shell", "bash")):
+            faults.append(f"{name}: job {job_id} sets a default shell without pipefail")
+        for step in steps_of(job):
+            if "shell" in step and lacks_pipefail(step["shell"]):
+                faults.append(f"{name}: job {job_id} has a step with a shell without pipefail")
+    return faults
+
+
 def timeout_faults(name, document):
     """A job that calls a reusable workflow has no timeout of its own: the called one has."""
     return [
@@ -405,6 +432,7 @@ GUARDS = {
     "pullRequestTarget": pull_request_target_faults,
     "shellExpression": shell_expression_faults,
     "permissions": permission_faults,
+    "shell": shell_faults,
     "timeout": timeout_faults,
     "agentCheckout": agent_checkout_faults,
     "killSwitch": kill_switch_faults,

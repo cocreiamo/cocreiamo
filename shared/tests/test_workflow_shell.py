@@ -371,3 +371,36 @@ def test_the_publish_step_logs_in_by_stdin(tmp_path):
     )
     assert (tmp_path / "stdin").read_text().strip() == "tok-value"
     assert (tmp_path / "copy.args").read_text().strip() == "src@x tgt:1"
+
+
+# ---- check.yml: a failed task is a failed step -------------------------------------------
+
+TASK = run_text("check.yml", "- id: task")
+
+
+def run_task(tmp_path, shell_flags):
+    """The step of the task, with a `mise` that prints a line and fails, under the given shell."""
+    stand = StandIns(tmp_path)
+    stand.add("mise", 'echo "components=x"; exit 1')
+    return stand.run(
+        ["bash", *shell_flags, "-c", TASK],
+        cwd=tmp_path,
+        GITHUB_OUTPUT=str(tmp_path / "output"),
+        WRITE_OUTPUT="true",
+        TASK="check",
+        ARGUMENTS="",
+    )
+
+
+def test_every_workflow_step_runs_bash_with_pipefail_failed_task_fails_the_step(
+    tmp_path,
+):
+    shell = ["--noprofile", "--norc", "-eo", "pipefail"]
+    assert run_task(tmp_path, shell).returncode == 1
+
+
+def test_every_workflow_step_runs_bash_with_pipefail_failed_task_fails_the_step_detects_violation(
+    tmp_path,
+):
+    """The shell of a step with no `shell:` (`bash -e {0}`) lets the same step pass."""
+    assert run_task(tmp_path, ["-e"]).returncode == 0

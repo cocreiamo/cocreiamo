@@ -16,6 +16,10 @@ concurrency:
   group: updates
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   propose:
     name: Propose updates

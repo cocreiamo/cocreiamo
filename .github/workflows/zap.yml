@@ -13,6 +13,10 @@ on:
 
 permissions: {}
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   targets:
     runs-on: ubuntu-24.04

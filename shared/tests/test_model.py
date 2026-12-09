@@ -406,6 +406,7 @@ CHECKS = {
         "workflowShellHoldsNoExpression",
         "workflowsDeclareMinimalPermissions",
         "everyJobHasTimeout",
+        "everyWorkflowStepRunsBashWithPipefail",
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
         "everyJobHardensItsRunnerFirst",

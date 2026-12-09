@@ -16,6 +16,10 @@ concurrency:
   group: backup
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   backup:
     runs-on: ubuntu-24.04

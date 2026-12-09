@@ -56,6 +56,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   site:
     if: ${{ !inputs.rollback }}

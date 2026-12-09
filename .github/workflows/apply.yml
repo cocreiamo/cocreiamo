@@ -31,6 +31,7 @@ permissions: {}
 
 defaults:
   run:
+    shell: bash
     working-directory: infrastructure
 
 # One run at a time, and a run in progress is never cancelled: two applies

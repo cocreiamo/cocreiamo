@@ -16,6 +16,10 @@ concurrency:
   group: coverage-${{ github.sha }}
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   shared:
     permissions:
