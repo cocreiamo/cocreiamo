@@ -693,6 +693,35 @@ healthchecks_io:
     next_check: "2027-03-09"
     exit: "none: Healthchecks has no interface to write the project and its integration"
 
+trunk_io:
+  - what: the GitHub App of Trunk, installed on 2026-12-09 on the private monorepo only (selected repository), with read access to administration, commit statuses, members, metadata and organization events, and read and write access to actions, checks, code, issues, pull requests and workflows
+    why: the private monorepo has no native merge queue on the current plan, so its queue is Trunk (an allowed provider); the founder approved the install and its permissions in chat on 2026-12-09
+    provider: trunk.io
+    where_set: github app installation
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the private monorepo gets a native merge queue, or the organization's source-control code can declare app installations"
+  - what: the merge queue of the private monorepo on main, created on 2026-12-09, with merge commits (never squash or rebase), batching on (target batch size 4, at most 5 minutes of wait, redundant bisection tests skipped) and the required statuses check and names inherited from the repository's rulesets
+    why: the settings live in the Trunk console; the required statuses come from the rulesets, which are code
+    provider: trunk.io
+    where_set: console
+    owner_role: platform
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: Trunk offers a settings file or an API for these settings; they are then moved into code"
+atlas_cloud:
+  - what: the bot of the Atlas Cloud organization for the pipeline, created by the founder on 2026-12-09; its token is kept by the founder outside every repository until it becomes a secret of the pipeline
+    why: a bot is created only in the Atlas Cloud console (Settings, Bots); the token is shown once
+    provider: atlas cloud
+    where_set: console
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "when: the token is stored as a secret of the pipeline and the drift check of the D1 schemas uses it"
 not_adopted:
   # Evaluated and left out on purpose, so that nobody proposes them again without a new reason.
   - what: a nightly copy of the encrypted state somewhere else
