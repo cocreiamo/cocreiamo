@@ -143,16 +143,30 @@ def test_an_agent_starts_only_under_its_limits_limits_declared():
 # ---- events -----------------------------------------------------------------------------
 
 
-def test_only_a_failed_open_agent_pull_request_is_an_event():
-    state = {"prs": dict(FAILED_PR)}
-    assert [e["id"] for e in d.events_of(state)] == [EVENT_ID]
+def wrong_events(events_of):
+    """The changes to a failed pull request after which `events_of` still reports an event."""
+    assert [e["id"] for e in events_of({"prs": dict(FAILED_PR)})] == [EVENT_ID]
+    wrong = []
     for change in (
         {"state": "CLOSED"},
         {"head_ref": "feature/x"},
         {"checks": {"state": "SUCCESS"}},
     ):
         other = {"prs": {"1": {**FAILED_PR["1"], **change}}}
-        assert d.events_of(other) == [], change
+        if events_of(other):
+            wrong.append(change)
+    return wrong
+
+
+def test_only_a_failed_open_agent_pull_request_is_an_event():
+    assert wrong_events(d.events_of) == []
+
+
+def test_only_a_failed_open_agent_pull_request_is_an_event_detects_violation():
+    def every_pull_request(state):
+        return [{"id": EVENT_ID} for _ in state["prs"]]
+
+    assert len(wrong_events(every_pull_request)) == 3
 
 
 def test_only_a_failed_open_agent_pull_request_is_an_event_identifier():
@@ -190,6 +204,12 @@ def test_the_dispatcher_is_off_until_turned_on(tmp_path):
 def test_the_dispatcher_is_off_until_turned_on_nothing_starts(tmp_path):
     started, launcher = tick(tmp_path, {"prs": FAILED_PR})
     assert started == [] and launcher.calls == []
+
+
+def test_the_dispatcher_is_off_until_turned_on_detects_violation(tmp_path, monkeypatch):
+    monkeypatch.setattr(d, "kill_switch_set", lambda cache: False)
+    started, launcher = tick(tmp_path, {"prs": FAILED_PR})
+    assert started != [] and launcher.calls, "a switch that is ignored starts agents"
 
 
 def test_an_event_starts_an_agent_once(on):

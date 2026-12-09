@@ -213,15 +213,31 @@ MIGRATE = run_text(
 )
 
 
-def test_the_migrations_are_applied_before_the_code_that_needs_them(tmp_path):
+MIGRATE_ORDER = [
+    "wrangler d1 migrations apply status --remote",
+    "wrangler deploy",
+]
+
+
+def migrate_calls(tmp_path, step):
     stand = StandIns(tmp_path)
     stand.add("npx")
-    result = bash(stand, MIGRATE, tmp_path)
+    result = bash(stand, step, tmp_path)
     assert result.returncode == 0
-    assert stand.calls("npx") == [
-        "wrangler d1 migrations apply status --remote",
-        "wrangler deploy",
-    ]
+    return stand.calls("npx")
+
+
+def test_the_migrations_are_applied_before_the_code_that_needs_them(tmp_path):
+    assert migrate_calls(tmp_path, MIGRATE) == MIGRATE_ORDER
+
+
+def test_the_migrations_are_applied_before_the_code_that_needs_them_detects_violation(
+    tmp_path,
+):
+    lines = MIGRATE.splitlines()
+    first, second = (i for i, x in enumerate(lines) if x.startswith("npx wrangler"))
+    lines[first], lines[second] = lines[second], lines[first]
+    assert migrate_calls(tmp_path, "\n".join(lines) + "\n") != MIGRATE_ORDER
 
 
 def test_the_migrations_are_applied_before_the_code_that_needs_them_failed_migration_stops_the_deploy(
@@ -348,6 +364,7 @@ KEY = run_text("check.yml", 'echo "value=$(sed')
 def cache_key(tmp_path, file_text, variable):
     (tmp_path / "keys.toml").write_text(file_text)
     output = tmp_path / "output"
+    output.unlink(missing_ok=True)
     bash(
         StandIns(tmp_path),
         KEY,
@@ -397,14 +414,27 @@ def calls_of_check(workflow_text):
     return found
 
 
+def empty_keys(tmp_path, asked, read):
+    return [
+        (variable, file)
+        for variable, file in asked
+        if cache_key(tmp_path, read(file), variable) == "value="
+    ]
+
+
 def test_every_cache_key_a_workflow_asks_for_is_not_empty(tmp_path):
     asked = []
     for workflow in WORKFLOWS.glob("*.yml"):
         asked += calls_of_check(workflow.read_text())
     assert asked, "the callers of check.yml set a key"
-    for variable, file in asked:
-        text = (ROOT.parent / file).read_text()
-        assert cache_key(tmp_path, text, variable) != "value=", (variable, file)
+    assert empty_keys(tmp_path, asked, lambda f: (ROOT.parent / f).read_text()) == []
+
+
+def test_every_cache_key_a_workflow_asks_for_is_not_empty_detects_violation(tmp_path):
+    asked = [("PINNED", "keys.toml"), ("RENAMED", "keys.toml")]
+    assert empty_keys(tmp_path, asked, lambda f: 'PINNED = "1"\n') == [
+        ("RENAMED", "keys.toml")
+    ]
 
 
 # ---- publish.yml: the one call of the release copy ---------------------------------------------

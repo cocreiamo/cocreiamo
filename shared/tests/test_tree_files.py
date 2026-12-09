@@ -42,18 +42,40 @@ def write(repo, name, text="x"):
     (repo / name).write_text(text)
 
 
-def names(repo):
-    return [str(p) for p in tree_files.repository_files(repo)]
+def names(repo, reader=tree_files.repository_files):
+    return [str(p) for p in reader(repo)]
 
 
-def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones(repo):
+def tracked_and_ignored_files(repo):
     write(repo, ".gitignore", "ignored.txt\n.cache/\n")
     write(repo, "tracked.txt")
     write(repo, "new.txt")
     write(repo, "ignored.txt")
     write(repo, ".cache/x")
     git(repo, "add", ".gitignore", "tracked.txt")
-    assert names(repo) == [".gitignore", "new.txt", "tracked.txt"]
+
+
+READ = [".gitignore", "new.txt", "tracked.txt"]
+
+
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones(repo):
+    tracked_and_ignored_files(repo)
+    assert names(repo) == READ
+
+
+def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones_detects_violation(
+    repo,
+):
+    tracked_and_ignored_files(repo)
+
+    def every_file(root):
+        return sorted(
+            p.relative_to(root)
+            for p in root.rglob("*")
+            if p.is_file() and ".git" not in p.parts
+        )
+
+    assert names(repo, every_file) != READ
 
 
 def test_the_files_a_check_reads_are_the_tracked_and_unignored_ones_vendored_tree(repo):
