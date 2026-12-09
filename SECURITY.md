@@ -18,7 +18,7 @@ is no e-mail address.
 
 What happens after a report:
 
-1. We acknowledge it within 7 days.
+1. You receive an acknowledgement within 7 days.
 2. We assess it and tell you the result within 30 days.
 3. We fix a serious (high or critical) vulnerability within 60 days.
 
