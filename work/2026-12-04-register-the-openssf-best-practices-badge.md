@@ -26,3 +26,4 @@ Fill the passing level of the Best Practices badge from the gap report of 2026-1
 ## Log
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
+- 2026-12-09T00:00Z platform / audit-shared-ci (opus): Scorecard of cocreiamo/cocreiamo reads CII-Best-Practices 0 and an overall 5.7; the exceptions and the OSPS Baseline level 1 are in work/2026-12-09-scorecard-5-7-and-the-osps-baseline-level-1-have-no-owner.md.
