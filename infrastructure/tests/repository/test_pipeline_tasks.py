@@ -1054,8 +1054,16 @@ def unsealable(task_texts, rules):
     is dropped, not kept (the audit log of the edge platform, 2026-12-06 to 2026-12-08)."""
     import re
 
-    names = {m for text in task_texts for m in re.findall(r"^\s*seal ([a-z0-9-]+)\s*$", text, re.M)}
-    return sorted(n for n in names if not any(re.match(r, f".cache/pipeline/log/{n}.log") for r in rules))
+    names = {
+        m
+        for text in task_texts
+        for m in re.findall(r"^\s*seal ([a-z0-9-]+)\s*$", text, re.MULTILINE)
+    }
+    return sorted(
+        n
+        for n in names
+        if not any(re.match(r, f".cache/pipeline/log/{n}.log") for r in rules)
+    )
 
 
 def sops_rules():
@@ -1070,5 +1078,7 @@ def test_every_sealed_log_has_a_creation_rule():
 
 
 def test_every_sealed_log_has_a_creation_rule_detects_violation():
-    assert unsealable(["seal edge-audit\n"], [r"^\.cache/pipeline/log/[a-z]+\.log$"]) == ["edge-audit"]
+    assert unsealable(
+        ["seal edge-audit\n"], [r"^\.cache/pipeline/log/[a-z]+\.log$"]
+    ) == ["edge-audit"]
     assert unsealable(["seal plan\n"], [r"^\.cache/pipeline/log/[a-z]+\.log$"]) == []
