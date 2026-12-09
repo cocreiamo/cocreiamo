@@ -8,4 +8,5 @@ package Stakeholders {
     part def FactoryAgents;
     part def AiAssistant;
     part def Subtenants;
+    part def Tenants;
 }

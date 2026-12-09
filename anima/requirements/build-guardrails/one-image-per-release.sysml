@@ -4,13 +4,12 @@ package OneImagePerRelease {
 
     requirement oneImagePerRelease {
         doc /* Each release shall produce exactly one container image. */
+        frame TenantsStartFastOnAStandardInstance::tenantsStartFastOnAStandardInstance;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-anima-always-runs-as-one-container-image"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "One image is one thing to sign, scan, copy and run."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "One image is one thing to sign, scan, copy and run."; status = RequirementStatus::proposed; }
         subject sys : System;
     }
-
-    satisfy oneImagePerRelease by anima;
 
     verification def test_one_image_per_release {
         subject sys : System;

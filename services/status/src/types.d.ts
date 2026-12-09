@@ -55,7 +55,7 @@ export interface Interval {
 export interface Status {
     host: string;
     name: string;
-    overall: "up" | "partial" | "down" | "unknown";
+    overall: "up" | "partial" | "down" | "unknown" | "stale";
     checkedAt: number | null;
     paths: {
         path: string;

@@ -1,6 +1,8 @@
 import { createHash } from "crypto";
 import { readFileSync } from "fs";
 
+import { telemetryOn } from "./faro/flag.js";
+
 export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("src/assets");
     eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
@@ -9,6 +11,7 @@ export default function (eleventyConfig) {
     });
 
     eleventyConfig.addGlobalData("lang", "en");
+    eleventyConfig.addGlobalData("telemetry", () => telemetryOn(process.env));
 
     eleventyConfig.addGlobalData("cssHash", () => {
         const css = readFileSync("./src/assets/css/site.css");

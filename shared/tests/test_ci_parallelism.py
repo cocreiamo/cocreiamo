@@ -124,6 +124,8 @@ GENERATED = {
     "infrastructure/docs/adr/README.md",
     "infrastructure/docs/architecture.md",
     "infrastructure/tests/pending.toml",
+    "shared/readiness/latest.json",
+    "shared/readiness/latest.md",
     "shared/requirements/baseline.toml",
     "shared/requirements/inspections-pending.toml",
     "shared/requirements/unframed.toml",

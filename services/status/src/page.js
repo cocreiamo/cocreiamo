@@ -37,10 +37,11 @@ const HEADLINE = {
     partial: "Some addresses are down",
     down: "The site is down",
     unknown: "Not checked yet",
+    stale: "The checks have stopped: the state of the site is not known",
 };
 
-/** @param {boolean | null} up */
-const stateWord = (up) => (up === null ? "not checked yet" : up ? "up" : "down");
+/** @param {boolean | null} up @param {boolean} stale */
+const stateWord = (up, stale) => (up === null ? (stale ? "not checked" : "not checked yet") : up ? "up" : "down");
 
 /** @param {Status} status */
 export function render(status) {
@@ -55,7 +56,7 @@ export function render(status) {
                 })
                 .join("");
             return `<section class="address">
-<h2><span class="dot ${entry.up === null ? "none" : entry.up ? "good" : "bad"}" aria-hidden="true"></span>${escape(entry.path)} <span class="state">${stateWord(entry.up)}${entry.since !== null ? ` since ${time(entry.since)}` : ""}</span></h2>
+<h2><span class="dot ${entry.up === null ? "none" : entry.up ? "good" : "bad"}" aria-hidden="true"></span>${escape(entry.path)} <span class="state">${stateWord(entry.up, status.overall === "stale")}${entry.since !== null ? ` since ${time(entry.since)}` : ""}</span></h2>
 <p class="average">${average === null ? "No data yet" : `${average.toFixed(2)}% over the last ${entry.days.length} days`}</p>
 <ol class="bars" aria-label="Uptime of each of the last ${entry.days.length} days, oldest first">${bars}</ol>
 </section>`;
@@ -103,7 +104,7 @@ export const STYLE = `:root{--bg:#fff;--fg:#1f2328;--muted:#59636e;--card:#f6f8f
 main{max-width:52rem;margin:0 auto;padding:2rem 1rem}footer{max-width:52rem;margin:0 auto;padding:0 1rem 2rem;color:var(--muted)}
 a{color:inherit}h1{font-size:1.6rem;margin:0 0 .5rem}h2{font-size:1.05rem;margin:0 0 .25rem}
 .overall{font-weight:600;padding:.75rem 1rem;border-radius:.5rem;background:var(--card);border-left:.4rem solid var(--none)}
-.overall.up{border-color:var(--good)}.overall.partial{border-color:var(--poor)}.overall.down{border-color:var(--bad)}
+.overall.up{border-color:var(--good)}.overall.partial{border-color:var(--poor)}.overall.down{border-color:var(--bad)}.overall.stale{border-color:var(--poor)}
 .checked,.average,.state{color:var(--muted);font-weight:400}.address{margin:1.5rem 0}
 .dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.5rem;background:var(--none)}
 .bars{display:flex;gap:2px;list-style:none;margin:.25rem 0 0;padding:0}.bars li{flex:1;height:1.75rem;border-radius:2px;background:var(--none)}
