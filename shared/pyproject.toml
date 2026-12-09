@@ -25,6 +25,7 @@ pythonpath = [
   "mise-tasks/branches",
   "mise-tasks/flaky",
   "mise-tasks/due",
+  "mise-tasks/third_party",
   "mise-tasks/ci",
   "mise-tasks/factory",
   "mise-tasks/lots",

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+#MISE description="Run one third-party workflow of copy.bara.sky: the fork, as it is at its ref, into a local folder (the pull request is opened by third_party:update's caller)"
+#MISE tools={java="temurin-25.0.5+8.0.LTS", "github:google/copybara"={version="v20261123", rename_exe="copybara_deploy.jar"}}
+#USAGE arg "<workflow>" help="The workflow, third-party-<name>, as named in copy.bara.sky"
+#USAGE arg "<folder_flag>" help="--folder-dir"
+#USAGE arg "<folder>" help="The empty folder that receives the snapshot"
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+jar="$(command -v copybara_deploy.jar)"
+
+# --force: each run is a whole snapshot, with no record of an earlier one.
+java -jar "$jar" migrate "$root/copy.bara.sky" "${usage_workflow:?}" \
+  --force --folder-dir "${usage_folder:?}" \
+  --git-committer-name "Cocreiamo Mirror" --git-committer-email "info@cocreiamo.com" \
+  --output-root "$root/.cache/copybara"

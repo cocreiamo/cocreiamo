@@ -17,6 +17,7 @@ pytest_suite(
         "test_promote.py",
         "test_review.py",
         "test_task_names.py",
+        "test_third_party_refresh.py",
         "test_tree_files.py",
         "test_work.py",
         "test_workflow_guards.py",
@@ -124,6 +125,11 @@ python_tool(
     name = "due_scan",
     main = "mise-tasks/due/due_scan.py",
     data = ["mise-tasks/work/work_tool.py"],
+)
+
+python_tool(
+    name = "third_party_refresh",
+    main = "mise-tasks/third_party/third_party_refresh.py",
 )
 
 python_tool(

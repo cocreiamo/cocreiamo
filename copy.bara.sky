@@ -62,5 +62,54 @@ def import_pull_requests(folder, repository):
         transformations = [core.move("", folder)],
     )
 
+# The snapshots of third-party code (third_party/README.md): one workflow per fork
+# writes the fork, as it is at the ref named here, into a folder that
+# `mise run third_party:update <name>` then copies to third_party/<name>/ in a
+# pull request, with its METADATA.toml. Copybara never touches the monorepo
+# itself here: the folder destination is a local directory.
+#
+# This list is the only place a fork is named for the refresh; a renamed fork
+# changes its URL here and in METADATA.toml, nothing else
+# (the check `mise run third_party:update --check` compares the two).
+def third_party(name, fork, ref):
+    core.workflow(
+        name = "third-party-" + name,
+        origin = git.origin(url = fork + ".git", ref = ref),
+        destination = folder.destination(),
+        origin_files = glob(["**"]),
+        authoring = authoring.overwrite(MIRROR_AUTHOR),
+        mode = "SQUASH",
+    )
+
 mirror("anima", "anima")
 import_pull_requests("anima", "anima")
+
+third_party("Backlog.md", "https://github.com/cocreiamo/Backlog.md", "main")
+third_party("IvorySQL", "https://github.com/cocreiamo/IvorySQL", "master")
+third_party("cnpg-plugin-pgbackrest", "https://github.com/cocreiamo/cnpg-plugin-pgbackrest", "main")
+third_party("distribution", "https://github.com/cocreiamo/distribution", "main")
+third_party("ivorysql_docs", "https://github.com/cocreiamo/ivorysql_docs", "v5.6")
+third_party("keycloak-phone-provider", "https://github.com/cocreiamo/keycloak-phone-provider", "main")
+third_party("keycloak", "https://github.com/cocreiamo/anima-keycloak", "main")
+third_party("loki", "https://github.com/cocreiamo/loki", "main")
+third_party("mailpit", "https://github.com/cocreiamo/anima-mailpit", "develop")
+third_party("mimir", "https://github.com/cocreiamo/mimir", "main")
+third_party("openbao", "https://github.com/cocreiamo/anima-openbao", "main")
+third_party("opentelemetry-js", "https://github.com/cocreiamo/opentelemetry-js", "main")
+third_party("opentofu", "https://github.com/cocreiamo/anima-opentofu", "main")
+third_party("packages.groonga.org", "https://github.com/cocreiamo/packages.groonga.org", "main")
+third_party("pg-schema-diff", "https://github.com/cocreiamo/pg-schema-diff", "main")
+third_party("pg_oidc_validator", "https://github.com/cocreiamo/anima-pg-oidc-validator", "main")
+third_party("pgbackrest", "https://github.com/cocreiamo/anima-pgbackrest", "main")
+third_party("pgnodemx", "https://github.com/cocreiamo/pgnodemx", "master")
+third_party("pgroonga", "https://github.com/cocreiamo/pgroonga", "main")
+third_party("pgvector", "https://github.com/cocreiamo/anima-pgvector", "master")
+third_party("postgres", "https://github.com/cocreiamo/anima-postgres", "master")
+third_party("postgrest-openapi", "https://github.com/cocreiamo/postgrest-openapi", "main")
+third_party("postgrest", "https://github.com/cocreiamo/postgrest", "main")
+third_party("pyroscope", "https://github.com/cocreiamo/pyroscope", "main")
+third_party("refine", "https://github.com/cocreiamo/refine", "main")
+third_party("terraform-provider-keycloak", "https://github.com/cocreiamo/anima-terraform-provider-keycloak", "main")
+third_party("terraform-provider-postgresql", "https://github.com/cocreiamo/anima-terraform-provider-postgresql", "main")
+third_party("terraform-provider-vault", "https://github.com/cocreiamo/anima-terraform-provider-vault", "main")
+third_party("yarp", "https://github.com/cocreiamo/anima-yarp", "main")
