@@ -1,9 +1,10 @@
 ---
 type: work-item
-state: open
+state: done
 owner: platform
 assignee:
 author: platform / audit-parallelism (sonnet) from cocreiamo
+closed: "2026-12-09"
 created: "2026-12-04"
 priority: normal
 scope: .
@@ -23,3 +24,4 @@ Findings 5 and 10 of the audit. `root:check` runs twelve `mise run` lines in seq
 ## Log
 
 - 2026-12-04T15:00Z opened by platform / audit-parallelism (sonnet)
+- 2026-12-09T12:00Z platform / stabilise-work-records (sonnet) from cocreiamo: verified in the files: `root:check` in `mise.toml` has no `run` list and lists its fourteen checks in `depends` (none waits for another); `format:check` runs `prettier --check --cache --cache-location=.cache/prettier`; `shared/tests/test_ci_parallelism.py` (`test_check_tasks_need_no_order`, with its negative test) fails a `check`, `static:check` or `root:check` that lists commands one after another. The wall-clock figure was not re-measured here; the structure the acceptance asks for is in place. Closed (done); no release or apply, so no activation line.
