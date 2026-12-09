@@ -267,8 +267,10 @@ def test_an_agent_is_given_no_credential_home_stops_every_start(on):
     assert started == [] and launcher.calls == []
 
 
-def test_two_dispatchers_never_run_together(tmp_path):
-    with d.locked(tmp_path):
+def second_dispatcher_exit(tmp_path, locked):
+    """The exit of a second process that tries the lock while `locked(tmp_path)` is held:
+    7 when it is refused."""
+    with locked(tmp_path):
         probe = subprocess.run(
             [
                 sys.executable,
@@ -282,7 +284,22 @@ def test_two_dispatchers_never_run_together(tmp_path):
             ],
             check=False,
         )
-    assert probe.returncode == 7
+    return probe.returncode
+
+
+def test_two_dispatchers_never_run_together(tmp_path):
+    assert second_dispatcher_exit(tmp_path, d.locked) == 7
+
+
+def test_two_dispatchers_never_run_together_detects_violation(tmp_path):
+    import contextlib
+
+    @contextlib.contextmanager
+    def no_lock(cache):
+        (tmp_path / "lock").touch()
+        yield
+
+    assert second_dispatcher_exit(tmp_path, no_lock) != 7
 
 
 # ---- the command line ---------------------------------------------------------------------
