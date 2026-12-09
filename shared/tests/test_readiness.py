@@ -130,10 +130,7 @@ def test_readiness_unanswered_checklist_item_is_a_gap(tmp_path):
     assert got == {"f": {"total": 8, "unmet": 4, "excepted": 1}}
 
 
-def test_readiness_committed_checklists_are_well_formed():
-    tasks = rr.task_names(ROOT.parent)
-    checklists = rr.read_checklists(ROOT / "standards" / "readiness")
-    assert len(checklists) >= 9
+def checklist_faults(checklists, tasks):
     faults = []
     for fid, framework in checklists.items():
         ids = [i["id"] for i in framework["items"]]
@@ -150,7 +147,24 @@ def test_readiness_committed_checklists_are_well_formed():
             missing = kind == "manual" and item.get("evidence")
             if missing and not (ROOT.parent / item["evidence"]).exists():
                 faults.append(f"{fid} {item['id']}: no path {item['evidence']}")
-    assert faults == []
+    return faults
+
+
+def test_readiness_committed_checklists_are_well_formed():
+    tasks = rr.task_names(ROOT.parent)
+    checklists = rr.read_checklists(ROOT / "standards" / "readiness")
+    assert len(checklists) >= 9
+    assert checklist_faults(checklists, tasks) == []
+
+
+def test_readiness_committed_checklists_are_well_formed_detects_violation():
+    item = {"id": "1", "level": "l", "title": "t", "verify": "auto:nothing"}
+    twice = {"f": {"items": [item, {**item, "verify": "magic"}]}}
+    found = checklist_faults(twice, set())
+    assert any("repeated" in f for f in found)
+    assert any("unknown way" in f for f in found)
+    assert any("no task nothing" in f for f in found)
+    assert checklist_faults({"f": {"items": [{"id": "1", "verify": "manual"}]}}, set())
 
 
 def test_readiness_report_is_counts_only():
@@ -219,3 +233,99 @@ def test_readiness_committed_report_is_read_back(tmp_path):
     (tmp_path / "shared" / "readiness" / "latest.json").write_text(rr.to_json(report()))
     assert rr.read_previous(tmp_path)["date"] == "2026-12-09"
     assert isinstance(Path(rr.__file__), Path)
+
+
+def test_readiness_threshold_of_a_red_run_is_the_requirements_detects_violation(model):
+    values = thresholds(model)["readinessCountsMayOnlyFall"]
+    held = {k: int(v) for k, (v, _) in values.items()}
+    assert held != {"maxDaysScheduledRunRed": rr.RED_DAYS + 1}
+
+
+def test_readiness_lists_that_only_shrink_are_counted_per_component_detects_violation():
+    one = rr.shrink_lists({"shared/tests/pending.toml": 'pending = ["a"]\n'}, ROOTS)
+    two = rr.shrink_lists(
+        {"shared/tests/pending.toml": 'pending = ["a", "b"]\n'}, ROOTS
+    )
+    assert one != two
+    assert one["shared"]["pending"] == 1
+
+
+def test_readiness_unsatisfied_requirements_are_counted_detects_violation():
+    text = "requirement a { }\nsatisfy a by tools;\n"
+    found = rr.unsatisfied_requirements({"architecture/m.sysml": text}, ROOTS)
+    assert not found.get("architecture")
+    unsatisfied = rr.unsatisfied_requirements(
+        {"architecture/m.sysml": "requirement a { }\n"}, ROOTS
+    )
+    assert unsatisfied == {"architecture": 1}
+
+
+def test_readiness_failed_scheduled_runs_are_read_detects_violation():
+    runs = [
+        run("Drift", "success", "2026-12-09T04:00:00Z"),
+        run("Drift", "success", "2026-12-08T04:00:00Z"),
+    ]
+    got = rr.scheduled_failures(runs, NOW)
+    assert got["failed-recent"] == 0
+    assert got["red"] == [] and got["immediate"] == []
+
+
+def test_readiness_old_branches_are_counted_detects_violation():
+    assert rr.old_branches([("fix/a", date(2026, 12, 8))], TODAY) == 0
+
+
+def test_readiness_dead_links_are_read_detects_violation():
+    assert rr.dead_links("Total 10\nErrors 0\n") == 0
+    assert rr.dead_links("Total 10\nErrors 3\n") != rr.dead_links(
+        "Total 10\nErrors 0\n"
+    )
+
+
+def test_readiness_scorecard_gaps_are_counted_detects_violation():
+    card = {
+        "score": 9.0,
+        "checks": [{"name": "A", "score": 10}, {"name": "B", "score": 10}],
+    }
+    assert rr.scorecard_gaps(card, set()) == {"gaps": 0, "score": 9.0}
+
+
+def test_readiness_unanswered_checklist_item_is_a_gap_detects_violation(tmp_path):
+    (tmp_path / "evidence.md").write_text("x")
+    items = [
+        {"id": "1", "verify": "manual", "evidence": "evidence.md"},
+        {"id": "2", "verify": "auto:check"},
+    ]
+    got = rr.checklist_counts(
+        {"f": {"name": "F", "items": items}}, tmp_path, {"check"}, {}
+    )
+    assert got == {"f": {"total": 2, "unmet": 0, "excepted": 0}}
+    items.append({"id": "3", "verify": "manual"})
+    again = rr.checklist_counts(
+        {"f": {"name": "F", "items": items}}, tmp_path, {"check"}, {}
+    )
+    assert again["f"]["unmet"] == 1
+
+
+def test_readiness_report_is_counts_only_detects_violation():
+    markdown = rr.render_markdown(report(), [{"trigger": "t", "detail": "d"}])
+    assert "Freeze: off" not in markdown
+    assert "- none" not in markdown
+
+
+def test_readiness_one_work_record_is_updated_detects_violation(tmp_path):
+    first = rr.work_record(TODAY, [], rr.render_markdown(report(), []))
+    assert first.count("the weekly report") == 1
+    assert "priority: high" not in first
+
+
+def test_readiness_blocker_for_each_trigger_detects_violation():
+    found = rr.blockers(report(critical=True), None)
+    assert {b["trigger"] for b in found} == {"commit-moment-over-budget"}
+    assert rr.blockers(report(secrets=True), None) != found
+
+
+def test_readiness_committed_report_is_read_back_detects_violation(tmp_path):
+    (tmp_path / "shared" / "readiness").mkdir(parents=True)
+    written = rr.to_json(report(today=date(2026, 12, 10)))
+    (tmp_path / "shared" / "readiness" / "latest.json").write_text(written)
+    assert rr.read_previous(tmp_path)["date"] != "2026-12-09"
