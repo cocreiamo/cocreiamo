@@ -65,8 +65,7 @@ def test_every_test_file_is_run_by_a_target_detects_violation(tmp_path):
     assert uncovered(tmp_path) == ["pkg/tests/test_b.py"]
 
 
-def test_every_test_file_is_run_by_a_target_or_by_the_test_task():
-    """The test task runs exactly the files the build keeps out of Bazel, each of which exists."""
+def mise_only_module():
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(
@@ -75,9 +74,29 @@ def test_every_test_file_is_run_by_a_target_or_by_the_test_task():
     )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    return module
+
+
+def listed_but_missing(folder, listed):
+    return [name for name in listed if not (folder / name).is_file()]
+
+
+def test_every_test_file_is_run_by_a_target_or_by_the_test_task_detects_violation(
+    tmp_path,
+):
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "tests" / "test_here.py").write_text("")
+    assert listed_but_missing(
+        tmp_path, ["tests/test_here.py", "tests/test_renamed.py"]
+    ) == ["tests/test_renamed.py"]
+
+
+def test_every_test_file_is_run_by_a_target_or_by_the_test_task():
+    """The test task runs exactly the files the build keeps out of Bazel, each of which exists."""
+    module = mise_only_module()
     listed = module.mise_only_files((MONOREPO / "shared" / "BUILD.bazel").read_text())
     assert listed, "the build of shared keeps no test out of Bazel"
-    assert all((MONOREPO / "shared" / name).is_file() for name in listed), listed
+    assert listed_but_missing(MONOREPO / "shared", listed) == []
     build = 'pytest_suite(\n    hermetic = ["test_a.py"],\n    mise_only = {\n        "test_b.py": "runs bazelisk",\n    },\n)\n'
     assert module.mise_only_files(build) == ["tests/test_b.py"]
     assert module.mise_only_files('pytest_suite(hermetic = ["test_a.py"])') is None
