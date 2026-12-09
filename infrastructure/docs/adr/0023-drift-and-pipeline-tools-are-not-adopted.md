@@ -1,7 +1,8 @@
 ---
 number: 23
 title: "No drift or pipeline tool is adopted; the drift check stays our own workflow"
-status: proposed
+status: accepted
+accepted: 2026-12-09
 date: 2026-12-09
 decision-makers:
   - founder
