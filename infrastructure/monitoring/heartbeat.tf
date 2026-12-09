@@ -39,10 +39,12 @@ locals {
     "audit-log"   = { schedule = "41 4 * * *", grace = 7200 }
     "backup"      = { schedule = "17 2 * * *", grace = 14400 }
     "codeql"      = { schedule = "17 4 * * 1", grace = 7200 }
+    "due"         = { schedule = "41 5 * * *", grace = 7200 }
     "fuzzing"     = { schedule = "11 3 * * 4", grace = 7200 }
     "interfaces"  = { schedule = "17 4 * * *", grace = 7200 }
     "mirror"      = { schedule = "41 * * * *", grace = 3600 }
     "osv-scanner" = { schedule = "41 5 * * 2", grace = 7200 }
+    "readiness"   = { schedule = "47 5 * * 1", grace = 7200 }
     "scorecard"   = { schedule = "17 5 * * 1", grace = 7200 }
     "trivy"       = { schedule = "29 4 * * 3", grace = 7200 }
     "updates"     = { schedule = "23 4 * * *", grace = 7200 }
