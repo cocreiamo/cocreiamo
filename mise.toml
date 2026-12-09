@@ -319,6 +319,10 @@ run = "lychee --no-progress --offline --exclude-path third_party --exclude-path 
 description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:branches_check -- --root .'
 
+[tasks."readiness:report"]
+description = "Print the weekly readiness report: counts only of every list that may only fall, the scheduled runs, the Scorecard and the framework checklists, compared with the last committed report; with --write it writes the report and the one work record"
+run = 'python3 -I -B "$SHARED/mise-tasks/readiness/readiness_report.py" --root .'
+
 [tasks."links:check-external"]
 description = "Check that every link of the documents resolves, those to the outside included"
 run = "lychee --no-progress --exclude-path third_party --exclude-path node_modules --exclude-path .cache --exclude-path .worktrees --exclude-path www/src '**/*.md'"

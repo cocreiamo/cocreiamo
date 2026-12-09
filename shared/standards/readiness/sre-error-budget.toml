@@ -1,0 +1,65 @@
+# Checklist of Google SRE error budget policy: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+
+[framework]
+id = "sre-error-budget"
+name = "Google SRE error budget policy"
+version = "workbook example policy, no version"
+read = "2026-12-09"
+
+[[item]]
+id = "EBP-01"
+level = "must"
+title = "A service level objective is declared for each service, with its window"
+verify = "manual"
+
+[[item]]
+id = "EBP-02"
+level = "must"
+title = "The budget left is read each week from counts, not from feeling"
+verify = "auto:readiness:report"
+
+[[item]]
+id = "EBP-03"
+level = "must"
+title = "Budget not exhausted: changes and releases go on as usual"
+verify = "auto:readiness:report"
+
+[[item]]
+id = "EBP-04"
+level = "must"
+title = "Budget exhausted: only stabilisation, security fixes and the most urgent defects go out (the freeze)"
+verify = "auto:readiness:report"
+
+[[item]]
+id = "EBP-05"
+level = "must"
+title = "The freeze lifts when the written counts reach zero"
+verify = "auto:readiness:report"
+
+[[item]]
+id = "EBP-06"
+level = "must"
+title = "The exceptions to the freeze are listed beforehand: a cause outside the service, users out of scope, errors counted wrongly"
+verify = "manual"
+
+[[item]]
+id = "EBP-07"
+level = "should"
+title = "One incident that eats a large share of the budget needs a postmortem with a top-priority action"
+verify = "manual"
+evidence = "shared/skills/responding-to-an-incident/SKILL.md"
+
+[[item]]
+id = "EBP-08"
+level = "should"
+title = "One class of outage that eats a large share over a quarter needs a top-priority item in the next plan"
+verify = "manual"
+
+[[item]]
+id = "EBP-09"
+level = "must"
+title = "A disagreement on how the budget is counted goes to one named decider"
+verify = "manual"
+evidence = "architecture/decisions/2026-12-09-stabilise-everything-around-the-products-before-new-features.md"
