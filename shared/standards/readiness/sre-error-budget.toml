@@ -43,6 +43,7 @@ id = "EBP-06"
 level = "must"
 title = "The exceptions to the freeze are listed beforehand: a cause outside the service, users out of scope, errors counted wrongly"
 verify = "manual"
+evidence = "shared/skills/keeping-readiness/SKILL.md"
 
 [[item]]
 id = "EBP-07"

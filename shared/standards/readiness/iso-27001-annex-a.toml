@@ -27,6 +27,7 @@ id = "A.5.3"
 level = "organizational"
 title = "Segregation of duties"
 verify = "manual"
+evidence = "shared/requirements/only-the-reviewer-writes-the-verdict-and-the-findings-review.sysml"
 
 [[item]]
 id = "A.5.4"
@@ -81,6 +82,7 @@ id = "A.5.12"
 level = "organizational"
 title = "Classification of information"
 verify = "manual"
+evidence = "shared/principles/secret-if-it-fails-when-known.md"
 
 [[item]]
 id = "A.5.13"
@@ -111,18 +113,21 @@ id = "A.5.17"
 level = "organizational"
 title = "Authentication information"
 verify = "manual"
+evidence = "infrastructure/docs/adr/0005-secrets-in-the-repository.md"
 
 [[item]]
 id = "A.5.18"
 level = "organizational"
 title = "Access rights"
 verify = "manual"
+evidence = "CODEOWNERS"
 
 [[item]]
 id = "A.5.19"
 level = "organizational"
 title = "Information security in supplier relationships"
 verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
 
 [[item]]
 id = "A.5.20"
@@ -135,6 +140,7 @@ id = "A.5.21"
 level = "organizational"
 title = "Managing information security in the ICT supply chain"
 verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
 
 [[item]]
 id = "A.5.22"
@@ -147,6 +153,7 @@ id = "A.5.23"
 level = "organizational"
 title = "Information security for use of cloud services"
 verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
 
 [[item]]
 id = "A.5.24"
@@ -160,6 +167,7 @@ id = "A.5.25"
 level = "organizational"
 title = "Assessment and decision on information security events"
 verify = "manual"
+evidence = "shared/skills/responding-to-an-incident/SKILL.md"
 
 [[item]]
 id = "A.5.26"
@@ -180,6 +188,7 @@ id = "A.5.28"
 level = "organizational"
 title = "Collection of evidence"
 verify = "manual"
+evidence = ".github/workflows/audit-log.yml"
 
 [[item]]
 id = "A.5.29"
@@ -210,6 +219,7 @@ id = "A.5.33"
 level = "organizational"
 title = "Protection of records"
 verify = "manual"
+evidence = ".github/workflows/backup.yml"
 
 [[item]]
 id = "A.5.34"
@@ -284,6 +294,7 @@ id = "A.6.8"
 level = "people"
 title = "Information security event reporting"
 verify = "manual"
+evidence = "SECURITY.md"
 
 [[item]]
 id = "A.7.1"
@@ -380,12 +391,14 @@ id = "A.8.2"
 level = "technological"
 title = "Privileged access rights"
 verify = "manual"
+evidence = "shared/requirements/every-path-that-governs-the-platform-has-a-founder-owner.sysml"
 
 [[item]]
 id = "A.8.3"
 level = "technological"
 title = "Information access restriction"
 verify = "manual"
+evidence = "shared/requirements/every-path-that-governs-the-platform-has-a-founder-owner.sysml"
 
 [[item]]
 id = "A.8.4"
@@ -429,6 +442,7 @@ id = "A.8.10"
 level = "technological"
 title = "Information deletion"
 verify = "manual"
+evidence = "infrastructure/docs/runbooks/decommissioning.md"
 
 [[item]]
 id = "A.8.11"
@@ -441,6 +455,7 @@ id = "A.8.12"
 level = "technological"
 title = "Data leakage prevention"
 verify = "manual"
+evidence = ".gitleaks.toml"
 
 [[item]]
 id = "A.8.13"
@@ -467,6 +482,7 @@ id = "A.8.16"
 level = "technological"
 title = "Monitoring activities"
 verify = "manual"
+evidence = "services/status"
 
 [[item]]
 id = "A.8.17"
@@ -515,6 +531,7 @@ id = "A.8.24"
 level = "technological"
 title = "Use of cryptography"
 verify = "manual"
+evidence = "infrastructure/docs/adr/0004-state-storage-and-encryption.md"
 
 [[item]]
 id = "A.8.25"
@@ -528,12 +545,14 @@ id = "A.8.26"
 level = "technological"
 title = "Application security requirements"
 verify = "manual"
+evidence = "architecture/strategy/security-case.md"
 
 [[item]]
 id = "A.8.27"
 level = "technological"
 title = "Secure system architecture and engineering principles"
 verify = "manual"
+evidence = "architecture/strategy/security-case.md"
 
 [[item]]
 id = "A.8.28"

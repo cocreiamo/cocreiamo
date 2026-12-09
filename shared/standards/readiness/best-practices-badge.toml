@@ -13,12 +13,14 @@ id = "BP-description_good"
 level = "passing"
 title = "Project says what it does, for whom"
 verify = "manual"
+evidence = "README.md"
 
 [[item]]
 id = "BP-interact"
 level = "passing"
 title = "How to obtain, give feedback and contribute is stated"
 verify = "manual"
+evidence = "CONTRIBUTING.md"
 
 [[item]]
 id = "BP-contribution"
@@ -46,6 +48,7 @@ id = "BP-floss_license_osi"
 level = "passing"
 title = "The licence is OSI-approved"
 verify = "manual"
+evidence = "LICENSE"
 
 [[item]]
 id = "BP-license_location"
@@ -59,6 +62,7 @@ id = "BP-documentation_basics"
 level = "passing"
 title = "Basic documentation exists"
 verify = "manual"
+evidence = "README.md"
 
 [[item]]
 id = "BP-documentation_interface"
@@ -83,6 +87,7 @@ id = "BP-english"
 level = "passing"
 title = "Documentation and reports can be handled in English"
 verify = "manual"
+evidence = "architecture/decisions/2026-12-03-everything-written-is-english.md"
 
 [[item]]
 id = "BP-maintained"
@@ -102,6 +107,7 @@ id = "BP-repo_track"
 level = "passing"
 title = "The repository tracks who changed what and when"
 verify = "manual"
+evidence = ".git-blame-ignore-revs"
 
 [[item]]
 id = "BP-repo_interim"
@@ -114,6 +120,7 @@ id = "BP-repo_distributed"
 level = "passing"
 title = "A distributed version control tool is used"
 verify = "manual"
+evidence = ".gitattributes"
 
 [[item]]
 id = "BP-version_unique"
@@ -180,36 +187,42 @@ id = "BP-vulnerability_report_process"
 level = "passing"
 title = "A way to report vulnerabilities is published"
 verify = "manual"
+evidence = "SECURITY.md"
 
 [[item]]
 id = "BP-vulnerability_report_private"
 level = "passing"
 title = "Private reports are possible"
 verify = "manual"
+evidence = "SECURITY.md"
 
 [[item]]
 id = "BP-vulnerability_report_response"
 level = "passing"
 title = "A report gets an initial answer in time"
 verify = "manual"
+evidence = "SECURITY.md"
 
 [[item]]
 id = "BP-build"
 level = "passing"
 title = "A working build system exists"
 verify = "manual"
+evidence = "mise.toml"
 
 [[item]]
 id = "BP-build_common_tools"
 level = "passing"
 title = "The build uses common tools"
 verify = "manual"
+evidence = "MODULE.bazel"
 
 [[item]]
 id = "BP-build_floss_tools"
 level = "passing"
 title = "The build can use open tools"
 verify = "manual"
+evidence = "MODULE.bazel"
 
 [[item]]
 id = "BP-test"
@@ -222,12 +235,14 @@ id = "BP-test_invocation"
 level = "passing"
 title = "Tests run in a standard way"
 verify = "manual"
+evidence = "CONTRIBUTING.md"
 
 [[item]]
 id = "BP-test_most"
 level = "passing"
 title = "Tests cover most of the code or functions"
 verify = "manual"
+evidence = "shared/requirements/statement-coverage-has-a-floor.sysml"
 
 [[item]]
 id = "BP-test_continuous_integration"
@@ -241,6 +256,7 @@ id = "BP-test_policy"
 level = "passing"
 title = "A policy asks for tests with new functions"
 verify = "manual"
+evidence = "CONTRIBUTING.md"
 
 [[item]]
 id = "BP-tests_are_added"
@@ -253,6 +269,7 @@ id = "BP-tests_documented_added"
 level = "passing"
 title = "The test policy is documented"
 verify = "manual"
+evidence = "CONTRIBUTING.md"
 
 [[item]]
 id = "BP-warnings"
@@ -277,6 +294,7 @@ id = "BP-know_secure_design"
 level = "passing"
 title = "A developer knows secure design"
 verify = "manual"
+evidence = "architecture/strategy/security-case.md"
 
 [[item]]
 id = "BP-know_common_errors"
@@ -355,12 +373,14 @@ id = "BP-vulnerabilities_fixed_60_days"
 level = "passing"
 title = "Medium vulnerabilities are fixed within 60 days"
 verify = "manual"
+evidence = "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md"
 
 [[item]]
 id = "BP-vulnerabilities_critical_fixed"
 level = "passing"
 title = "Critical vulnerabilities are fixed quickly"
 verify = "manual"
+evidence = "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md"
 
 [[item]]
 id = "BP-no_leaked_credentials"
@@ -380,6 +400,7 @@ id = "BP-static_analysis_common_vulnerabilities"
 level = "passing"
 title = "Analysis looks for common vulnerabilities"
 verify = "manual"
+evidence = ".github/workflows/codeql.yml"
 
 [[item]]
 id = "BP-static_analysis_fixed"
@@ -392,12 +413,14 @@ id = "BP-static_analysis_often"
 level = "passing"
 title = "Analysis runs on every release at least"
 verify = "manual"
+evidence = ".github/workflows/codeql.yml"
 
 [[item]]
 id = "BP-dynamic_analysis"
 level = "passing"
 title = "A dynamic analysis tool runs"
 verify = "manual"
+evidence = ".github/workflows/fuzzing.yml"
 
 [[item]]
 id = "BP-dynamic_analysis_unsafe"
@@ -462,6 +485,7 @@ id = "BP-documentation_roadmap"
 level = "silver"
 title = "A roadmap is published"
 verify = "manual"
+evidence = "work"
 
 [[item]]
 id = "BP-documentation_architecture"
@@ -475,6 +499,7 @@ id = "BP-documentation_security"
 level = "silver"
 title = "Security expectations are documented"
 verify = "manual"
+evidence = "architecture/strategy/security-case.md"
 
 [[item]]
 id = "BP-documentation_quick_start"
@@ -517,18 +542,21 @@ id = "BP-maintenance_or_update"
 level = "silver"
 title = "An end-of-support notice or maintenance is stated"
 verify = "manual"
+evidence = "SECURITY.md"
 
 [[item]]
 id = "BP-vulnerability_report_credit"
 level = "silver"
 title = "Reporters of vulnerabilities are credited"
 verify = "manual"
+evidence = "SECURITY.md"
 
 [[item]]
 id = "BP-vulnerability_response_process"
 level = "silver"
 title = "A process answers vulnerability reports"
 verify = "manual"
+evidence = "shared/skills/handling-a-reported-vulnerability/SKILL.md"
 
 [[item]]
 id = "BP-coding_standards"
@@ -584,12 +612,14 @@ id = "BP-installation_development_quick"
 level = "silver"
 title = "A quick development setup exists"
 verify = "manual"
+evidence = "CONTRIBUTING.md"
 
 [[item]]
 id = "BP-external_dependencies"
 level = "silver"
 title = "External dependencies are listed"
 verify = "manual"
+evidence = "package-lock.json"
 
 [[item]]
 id = "BP-dependency_monitoring"
@@ -602,18 +632,21 @@ id = "BP-updateable_reused_components"
 level = "silver"
 title = "Reused components can be updated"
 verify = "manual"
+evidence = ".github/renovate.json"
 
 [[item]]
 id = "BP-interfaces_current"
 level = "silver"
 title = "Interface documentation is current"
 verify = "manual"
+evidence = "shared/mise-tasks/interfaces"
 
 [[item]]
 id = "BP-automated_integration_testing"
 level = "silver"
 title = "Integration tests run automatically"
 verify = "manual"
+evidence = ".github/workflows/ci.yml"
 
 [[item]]
 id = "BP-regression_tests_added50"
@@ -632,12 +665,14 @@ id = "BP-test_policy_mandated"
 level = "silver"
 title = "The test policy is mandatory"
 verify = "manual"
+evidence = "CONTRIBUTING.md"
 
 [[item]]
 id = "BP-implement_secure_design"
 level = "silver"
 title = "Secure design principles are applied"
 verify = "manual"
+evidence = "architecture/strategy/security-case.md"
 
 [[item]]
 id = "BP-crypto_algorithm_agility"
@@ -704,6 +739,7 @@ id = "BP-assurance_case"
 level = "silver"
 title = "An assurance case is written"
 verify = "manual"
+evidence = "architecture/strategy/security-case.md"
 
 [[item]]
 id = "BP-contributors_unassociated"
@@ -716,12 +752,14 @@ id = "BP-copyright_per_file"
 level = "gold"
 title = "Each file states its copyright"
 verify = "manual"
+evidence = "REUSE.toml"
 
 [[item]]
 id = "BP-license_per_file"
 level = "gold"
 title = "Each file states its licence"
 verify = "manual"
+evidence = "REUSE.toml"
 
 [[item]]
 id = "BP-small_tasks"
@@ -746,6 +784,7 @@ id = "BP-code_review_standards"
 level = "gold"
 title = "Code review standards are documented"
 verify = "manual"
+evidence = "shared/roles/reviewer.md"
 
 [[item]]
 id = "BP-two_person_review"
@@ -776,6 +815,7 @@ id = "BP-hardened_site"
 level = "gold"
 title = "The project site sets hardening headers"
 verify = "manual"
+evidence = "www/headers.json"
 
 [[item]]
 id = "BP-security_review"
