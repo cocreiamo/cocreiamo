@@ -8,6 +8,7 @@ package AGeneratedFileIsNotEditedByTwoChanges {
              * it, so that two changes never edit it; the register of the
              * committed files that carry a generated marker in their first two
              * lines only becomes shorter. */
+        frame CollidingWork::collidingWork;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-04-ci-and-checks-run-in-parallel-and-generated-files-are-not-committed"; }
         @Characteristics { type = RequirementType::quality; rationale = "Every change that adds a record rewrote the same index, so parallel changes conflicted on it."; }

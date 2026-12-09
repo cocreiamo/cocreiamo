@@ -34,12 +34,15 @@ that bucket alone, so the repository of one site cannot touch another.
 ## Checking a site
 
 ```sh
-site check _site --headers headers.json
+site check _site --headers headers.json --hosts hosts.json
 ```
 
 What every site must hold, whoever built it: a declared
-`Content-Security-Policy` with a `default-src`, an `index.html`, and no page
-that loads a script, a style, an image or a frame from another host. The
+`Content-Security-Policy` with a `default-src`, an `index.html`, no page
+that loads a script, a style, an image or a frame from another host, and every
+host that its policy or its scripts and styles name declared in `hosts.json`,
+`{ "hosts": [{ "host": "...", "reason": "..." }] }` (a site that names none
+declares an empty list). The
 requirements are in `model/sites.sysml` (package `SiteStandards`); a site
 carries no model of its own. From a workflow:
 
@@ -48,6 +51,7 @@ carries no model of its own. From a workflow:
   with:
     folder: _site
     headers: headers.json
+    hosts: hosts.json
 ```
 
 ## Publishing from a workflow

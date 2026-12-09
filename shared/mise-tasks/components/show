@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Print components=<JSON list> of the components with a Bazel target a change affects, between its merge base with a revision and HEAD; with --tests, also tests=<the affected test targets>"
+#MISE description="Print components=<JSON list> of the components with a Bazel target a change affects, between its merge base with a revision and HEAD; checks=<JSON list of {folder, task}>, the jobs that check them; with --tests, also tests=<the affected test targets>"
 #USAGE arg "<base>" help="The revision to compare with, for example origin/main"
 #USAGE flag "--tests" help="Also print tests=<the test targets the change affects, separated by spaces>, from the same comparison; `none` when no test is affected, `//...` when the change cannot be compared"
 #
@@ -25,4 +25,13 @@ if merge=$(git merge-base "$base" HEAD 2> /dev/null); then
   fi
 fi
 echo "components=$(echo "$components" | jq -R . | jq -sc 'map(select(length > 0))')"
+# A folder that declares the task `static:check` runs its checks and its tests as two parallel jobs
+# (`static:check` and `test`); the others run `check`, which is the whole of it.
+for component in $components; do
+  if grep -q '^\[tasks\."static:check"\]' "$component/mise.toml" 2> /dev/null; then
+    printf '{"folder":"%s","task":"static:check"}\n{"folder":"%s","task":"test"}\n' "$component" "$component"
+  else
+    printf '{"folder":"%s","task":"check"}\n' "$component"
+  fi
+done | jq -sr '"checks=\(tojson)"'
 if [ "${usage_tests:-false}" = true ]; then echo "tests=$tests"; fi

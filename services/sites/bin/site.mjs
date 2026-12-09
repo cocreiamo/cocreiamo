@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// site check <folder> [--headers <file.json>]     what the site lacks of what every site must hold
+// site check <folder> [--headers <file.json>] [--hosts <file.json>]   what the site lacks of what every site must hold
 // site publish <folder> [--headers <file.json>] [--prefix <pr-N/>]
 //                                                  upload a built site and make it live; with
 //                                                  a prefix, under it, as a preview of a pull request
@@ -92,15 +92,21 @@ try {
     if (command === "check" || command === "publish") {
         const at = rest.indexOf("--headers");
         const headers = at === -1 ? {} : JSON.parse(readFileSync(rest[at + 1], "utf8"));
+        const hostsAt = rest.indexOf("--hosts");
+        const hosts = hostsAt === -1 ? undefined : JSON.parse(readFileSync(rest[hostsAt + 1], "utf8"));
         const pre = rest.indexOf("--prefix");
         const prefix = pre === -1 ? "" : rest[pre + 1];
         if (pre !== -1 && !/^pr-[1-9][0-9]{0,8}\/$/.test(prefix ?? "")) throw new Error("--prefix must be pr-<number>/");
         const folder = rest.find(
-            (arg, index) => !arg.startsWith("--") && (at === -1 || index !== at + 1) && (pre === -1 || index !== pre + 1),
+            (arg, index) =>
+                !arg.startsWith("--") &&
+                (at === -1 || index !== at + 1) &&
+                (hostsAt === -1 || index !== hostsAt + 1) &&
+                (pre === -1 || index !== pre + 1),
         );
         if (!folder) throw new Error(`${command} needs the folder of the built site`);
         if (command === "check") {
-            const faults = await check({ files: filesOf(folder), headers });
+            const faults = await check({ files: filesOf(folder), headers, hosts });
             for (const fault of faults) console.error(fault);
             if (faults.length) throw new Error(`${faults.length} faults: the site is not what every site must be`);
             console.log("the site holds what every site must hold");
@@ -117,7 +123,7 @@ try {
         for (const version of await versions(store)) console.log(version === live ? `${version}  live` : version);
     } else {
         throw new Error(
-            "usage: site check <folder> [--headers <file.json>] | site publish <folder> [--headers <file.json>] [--prefix <pr-N/>] | site rollback [<version>] | site versions",
+            "usage: site check <folder> [--headers <file.json>] [--hosts <file.json>] | site publish <folder> [--headers <file.json>] [--prefix <pr-N/>] | site rollback [<version>] | site versions",
         );
     }
 } catch (error) {

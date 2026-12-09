@@ -4,13 +4,12 @@ package ConfigIsCheckedAgainstASchema {
 
     requirement configIsCheckedAgainstASchema {
         doc /* The build shall check the files of config/ against a schema. */
+        frame TenantsStartFastOnAStandardInstance::tenantsStartFastOnAStandardInstance;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "unknown"; }
-        @Characteristics { type = RequirementType::'functional'; rationale = "A description that is checked before it runs cannot start an instance in a state nobody meant."; }
+        @Characteristics { type = RequirementType::'functional'; rationale = "A description that is checked before it runs cannot start an instance in a state nobody meant."; status = RequirementStatus::proposed; }
         subject sys : System;
     }
-
-    satisfy configIsCheckedAgainstASchema by anima;
 
     verification def test_config_is_checked_against_a_schema {
         subject sys : System;

@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-#MISE description="Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest"
-#MISE tools={"github:cli/cli"={version="v2.106.1"}, "pipx:github-backup"={version="0.69.1"}}
+#MISE description="Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest; checked, then encrypted with age before upload"
+#MISE tools={"github:cli/cli"={version="v2.106.1"}, "pipx:github-backup"={version="0.69.1"}, "github:FiloSottile/age"={version="v1.3.1"}}
 #USAGE flag "--dry-run" help="Write the archives and the manifest but do not upload them"
 set -euo pipefail
 
 # Needs GH_TOKEN (an installation token); to upload, also R2_ACCOUNT_ID,
-# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET. No value is printed.
+# R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET and BACKUP_AGE_RECIPIENT.
+# No value is printed.
 : "${GH_TOKEN:?GH_TOKEN is not set}"
 dry_run="${usage_dry_run:-false}"
 if [[ "$dry_run" != "true" ]]; then
   : "${R2_ACCOUNT_ID:?}" "${R2_ACCESS_KEY_ID:?}" "${R2_SECRET_ACCESS_KEY:?}" "${R2_BUCKET:?}"
+  : "${BACKUP_AGE_RECIPIENT:?BACKUP_AGE_RECIPIENT is not set: nothing leaves the runner unencrypted}"
 fi
 
 day="$(date -u +%Y-%m-%d)"
@@ -32,6 +34,16 @@ if [[ -z "$repos" ]]; then
   exit 1
 fi
 
+# The backup covers every repository of the organization: one the installation
+# does not reach fails the run, so a repository is never missing unseen.
+org="${GITHUB_REPOSITORY_OWNER:?GITHUB_REPOSITORY_OWNER is not set}"
+missing="$(comm -13 <(sort <<<"$repos") <(gh api --paginate "/orgs/$org/repos?per_page=100" --jq '.[].full_name' | sort))"
+if [[ -n "$missing" ]]; then
+  echo "the installation does not reach these repositories of the organization:" >&2
+  echo "$missing" >&2
+  exit 1
+fi
+
 entries="$work/entries.jsonl"
 : >"$entries"
 while IFS= read -r full; do
@@ -43,12 +55,14 @@ while IFS= read -r full; do
   refs="$(git -C "$dir/mirror.git" for-each-ref | wc -l)"
   # The maintained tool github-backup writes the JSON. Its own cloning is not
   # asked for (no --repositories, no --all): it would put the token in the URL
-  # and in the config of the clone. It reads the token from `gh auth token`,
-  # which reads GH_TOKEN.
+  # and in the config of the clone. --as-app, because an installation token
+  # cannot read the authenticated user (a 401 on /user, the run of 2026-12-08);
+  # the tool refuses --token-from-gh with it, so the token reaches it on a file
+  # descriptor: never a file on disk, never the command line.
   github-backup "${full%%/*}" --organization --repository "${full#*/}" \
-    --token-from-gh --quiet --output-directory "$dir/data" \
+    --token file:///dev/fd/3 --as-app --quiet --output-directory "$dir/data" \
     --issues --issue-comments --issue-events --pulls --pull-comments --pull-reviews \
-    --labels --milestones --releases
+    --labels --milestones --releases 3<<<"$GH_TOKEN"
   archive="$out/$name.tar.gz"
   tar -C "$work" -czf "$archive" "$name"
   rm -rf "$dir"
@@ -66,7 +80,24 @@ if [[ "$dry_run" == "true" ]]; then
   exit 0
 fi
 
+# The restore drill runs here, on the plaintext: the runner never holds the
+# key that decrypts, which only the founder keeps.
+usage_dir="$out" "$(dirname "$0")/check-backup"
+
+sealed="$work/sealed"
+mkdir -p "$sealed"
+for f in "$out"/*; do
+  age -r "$BACKUP_AGE_RECIPIENT" -o "$sealed/$(basename "$f").age" "$f"
+done
+
 export AWS_ACCESS_KEY_ID="$R2_ACCESS_KEY_ID" AWS_SECRET_ACCESS_KEY="$R2_SECRET_ACCESS_KEY" AWS_DEFAULT_REGION=auto
-aws s3 cp "$out" "s3://$R2_BUCKET/github/$day/" --recursive --only-show-errors \
-  --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-echo "uploaded to github/$day/"
+endpoint="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+aws s3 cp "$sealed" "s3://$R2_BUCKET/github/$day/" --recursive --only-show-errors --endpoint-url "$endpoint"
+
+expected="$(find "$sealed" -type f | wc -l)"
+stored="$(aws s3 ls "s3://$R2_BUCKET/github/$day/" --endpoint-url "$endpoint" | grep -c '\.age$' || true)"
+if [[ "$stored" != "$expected" ]]; then
+  echo "uploaded $expected files, the bucket holds $stored" >&2
+  exit 1
+fi
+echo "uploaded $expected encrypted files to github/$day/"

@@ -28,6 +28,10 @@ on:
         description: JSON file of the headers the site adds to the common ones; empty for none
         type: string
         default: headers.json
+      hosts:
+        description: JSON file declaring each host the site may name, with its reason; empty or absent for none
+        type: string
+        default: hosts.json
       rollback:
         description: Roll the live site back instead of building it; for a run a person starts
         type: boolean
@@ -103,6 +107,7 @@ jobs:
         with:
           folder: ${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}
           headers: ${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}
+          hosts: ${{ inputs.hosts != '' && hashFiles(format('{0}/{1}', inputs.working-directory, inputs.hosts)) != '' && format('{0}/{1}', inputs.working-directory, inputs.hosts) || '' }}
       # The performance, accessibility and size budgets of a site that declares them.
       - if: hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''
         working-directory: ${{ inputs.working-directory }}

@@ -458,6 +458,11 @@ def drift_faults(drift):
         faults.append(
             "a difference is not recorded as a pull request holding the summary"
         )
+    # Only the plan decides: a later step of the job that fails (the search of
+    # the logs) is no difference of the resources.
+    condition = str(report.get("if", ""))
+    if "needs.drift.result" in condition or "needs.drift.outputs.plan" not in condition:
+        faults.append("a step other than the plan makes a failure a drift")
     token = [s for s in steps if "create-github-app-token" in s.get("uses", "")]
     asked = {k for s in token for k in s.get("with", {}) if k.startswith("permission-")}
     if asked != {"permission-contents", "permission-pull-requests"}:
@@ -499,6 +504,11 @@ def test_drift_reported_detects_violation():
     assert changed(lambda c: c["jobs"]["report"].update(environment="plan"))
     assert changed(lambda c: c["jobs"]["report"].update(needs="other"))
     assert changed(no_sign_in)
+    assert changed(
+        lambda c: c["jobs"]["report"].update(
+            {"if": "always() && needs.drift.result == 'failure'"}
+        )
+    )
 
     def wide_token(copied):
         step = next(

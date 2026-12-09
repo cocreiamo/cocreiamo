@@ -6,6 +6,7 @@ package OnlyAFailedOpenAgentPullRequestIsAnEvent {
         doc /* The dispatcher shall read as an event only a failed check of an
              * open pull request of an agent, an event whose subject is an
              * identifier and an event whose kind names a role. */
+        frame UntrustedInstruction::untrustedInstruction;
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege"; }
         @Characteristics { type = RequirementType::functional; rationale = "Text from outside must never become the command or the subject of an agent."; }
