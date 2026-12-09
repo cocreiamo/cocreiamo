@@ -14,7 +14,7 @@ labels: []
 
 # Merge settings: the platform must agree with repositories.json (auto-merge on, merged branch deleted)
 
-The summary of the plan before the apply of 2026-12-03 said that `allow_auto_merge` and `delete_branch_on_merge` differed from `repositories.json` for build-cache, cocreiamo-www, iambilotta-www, infrastructure, publish, rogita, sites and status.
+The summary of the plan before the apply of 2026-12-03 said that `allow_auto_merge` and `delete_branch_on_merge` differed from `repositories.json` for build-cache, cocreiamo-www, mellow-river-www, infrastructure, publish, rogita, sites and status.
 
 ## Which side is right
 

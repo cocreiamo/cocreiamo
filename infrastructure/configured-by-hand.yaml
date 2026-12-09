@@ -1,6 +1,7 @@
 # Everything configured by hand on a managed platform (requirement R35). Rule: nothing configured by hand stays
 # undeclared here. An entry leaves this file when the code adopts it.
 #
+# In the quoted words below the name of the personal site is replaced by its codename in square brackets (2026-12-09).
 # No secret and no identifier of an account or a resource: names and reasons only. A tenant is named by its
 # codename (ADR-0011). Carried over from the previous repository on 2026-11-27 and to be confirmed platform by
 # platform as each is adopted; the entries about the cluster, the registry and the runners of that repository
@@ -103,8 +104,8 @@ github:
     why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
   - what: the creation of the repository cocreiamo/cocreiamo-private (the private monorepo), by command line on 2026-12-03, private, created empty and then imported with its history, issues and wiki off, description set
     why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
-  - what: the deletion of the repositories cocreiamo/rogita, cocreiamo/iambilotta-www, cocreiamo/anima-installations, the old cocreiamo/anima and the forks terraform-provider-github and opentelemetry-js, on 2026-12-05, each saved locally first (their content lives in the monorepos or in third_party/)
-    why: deleting a repository is a person's act and a plan never does it (prevent_destroy); the founder decided on 2026-12-03 for rogita and on 2026-12-05 for the rest («ELIMINA iambilotta-www e rogita», «elimina anima-installations», and the decisions 2026-12-05-anima-restarts-from-the-monorepo and 2026-12-05-the-roadmap-publishes-from-the-monorepo)
+  - what: the deletion of the repositories cocreiamo/rogita, cocreiamo/mellow-river-www, cocreiamo/anima-installations, the old cocreiamo/anima and the forks terraform-provider-github and opentelemetry-js, on 2026-12-05, each saved locally first (their content lives in the monorepos or in third_party/)
+    why: deleting a repository is a person's act and a plan never does it (prevent_destroy); the founder decided on 2026-12-03 for rogita and on 2026-12-05 for the rest («ELIMINA [mellow-river]-www e rogita», «elimina anima-installations», and the decisions 2026-12-05-anima-restarts-from-the-monorepo and 2026-12-05-the-roadmap-publishes-from-the-monorepo)
   - what: the dependency graph of the repository cocreiamo/architecture (Settings, Advanced Security, Dependency graph, enabled)
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)

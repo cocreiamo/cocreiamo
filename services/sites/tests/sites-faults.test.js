@@ -6,11 +6,12 @@ import { publish, rollback } from "../src/publish.js";
 import { contentType, resolve } from "../src/serve.js";
 import { filesOf, storeOf } from "./store.js";
 
+// The binding SITE_IAMBILOTTA_WWW is a real resource that the pipeline renames: work/2026-12-09-rename-the-bucket-of-the-personal-site-to-its-codename.md
 const HOST = "cocreiamo.com";
 // The pointer a Worker has read is kept per bucket for the life of the module. The tests that move
 // the clock into the future use a bucket of their own, so that no other test finds a pointer that
 // looks younger than the time it asks at.
-const CLOCK_HOST = "iambilotta.com";
+const CLOCK_HOST = "mellow-river.example";
 const store = () => storeOf(env.SITE_COCREIAMO_WWW);
 const clocked = () => storeOf(env.SITE_IAMBILOTTA_WWW);
 const pages = (/** @type {string} */ home) => filesOf({ "index.html": home, "404.html": "lost" });

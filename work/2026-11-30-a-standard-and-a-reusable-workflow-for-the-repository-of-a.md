@@ -20,7 +20,7 @@ labels: []
 
 Asked by the founder on 2026-11-30, written by the platform's agent (Claude). Proposed homes are for the standards' owner to decide.
 
-**Context.** The organization now serves static sites of clients from one Worker (`cocreiamo/sites`): each site is a repository that builds its pages and publishes them to its own bucket with the action of that repository. The first two are `cocreiamo-www` and `iambilotta-www`. More will follow, all alike.
+**Context.** The organization now serves static sites of clients from one Worker (`cocreiamo/sites`): each site is a repository that builds its pages and publishes them to its own bucket with the action of that repository. The first two are `cocreiamo-www` and `mellow-river-www`. More will follow, all alike.
 
 **What is asked of the shared repository.**
 

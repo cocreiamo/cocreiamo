@@ -6,8 +6,9 @@ import { KEEP, prune, publish, rollback, versions } from "../src/publish.js";
 import { cacheControl, contentType, resolve } from "../src/serve.js";
 import { filesOf, storeOf } from "./store.js";
 
+// The binding SITE_IAMBILOTTA_WWW is a real resource that the pipeline renames: work/2026-12-09-rename-the-bucket-of-the-personal-site-to-its-codename.md
 const HOST = "cocreiamo.com";
-const OTHER = "iambilotta.com";
+const OTHER = "mellow-river.example";
 const store = () => storeOf(env.SITE_COCREIAMO_WWW);
 const other = () => storeOf(env.SITE_IAMBILOTTA_WWW);
 

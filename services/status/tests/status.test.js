@@ -37,7 +37,7 @@ beforeEach(async () => {
     }
     await seed({
         "cocreiamo.com": site("cocreiamo/cocreiamo-www", true),
-        "iambilotta.com": site("cocreiamo/iambilotta-www", true),
+        "mellow-river.example": site("cocreiamo/mellow-river-www", true),
         "roadmap.cocreiamo.com": site("cocreiamo/anima", false),
     });
 });
@@ -120,15 +120,15 @@ async function expectForbidden(claims, condition) {
 describe("watching", () => {
     test("test_every_site_scheduled", async () => {
         await env.DB.prepare("INSERT INTO configs (host, name, paths, expect, updated_at) VALUES (?, ?, ?, ?, 0)")
-            .bind("iambilotta.com", "A site", JSON.stringify(["/", "/about/"]), 204)
+            .bind("mellow-river.example", "A site", JSON.stringify(["/", "/about/"]), 204)
             .run();
         const { sent, queue } = fakeQueue();
         const done = await schedule({ ...env, CHECKS: queue }, 1_000_000);
         const checks = sent.flatMap((message) => message.body.checks);
         expect(checks).toEqual([
             { host: "cocreiamo.com", path: "/", expect: 200 },
-            { host: "iambilotta.com", path: "/", expect: 204 },
-            { host: "iambilotta.com", path: "/about/", expect: 204 },
+            { host: "mellow-river.example", path: "/", expect: 204 },
+            { host: "mellow-river.example", path: "/about/", expect: 204 },
         ]);
         expect(done).toEqual({ checks: 3, messages: 1 });
         // The site not yet published is not on the list.
@@ -345,8 +345,8 @@ describe("configuration", () => {
         // A site of the list that is not watched is not configured.
         await expectForbidden({ repository: "cocreiamo/anima" }, "repository");
         // Every publication sends to one address: the token's repository chooses the site.
-        expect((await configure(await sign({ repository: "cocreiamo/iambilotta-www" }), { name: "Other" })).status).toBe(204);
-        expect(await rows("SELECT host, name FROM configs")).toEqual([{ host: "iambilotta.com", name: "Other" }]);
+        expect((await configure(await sign({ repository: "cocreiamo/mellow-river-www" }), { name: "Other" })).status).toBe(204);
+        expect(await rows("SELECT host, name FROM configs")).toEqual([{ host: "mellow-river.example", name: "Other" }]);
         // A repository the list gives to two watched sites configures neither.
         await seed({ "other.example": site(good.repository, true) });
         const response = await configure(await sign(), {});

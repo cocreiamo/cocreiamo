@@ -12,6 +12,8 @@
     "r2_buckets": [
         { "binding": "SITE_COCREIAMO_WWW", "bucket_name": "site-cocreiamo-www" },
         { "binding": "SITE_ANIMA_ROADMAP", "bucket_name": "site-anima-roadmap" },
+        // The personal site, tenant mellow-river: the names of this bucket and binding still carry the old
+        // name until the pipeline renames them (work/2026-12-09-rename-the-bucket-of-the-personal-site-to-its-codename.md).
         { "binding": "SITE_IAMBILOTTA_WWW", "bucket_name": "site-iambilotta-www" },
     ],
 }
