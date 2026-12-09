@@ -50,3 +50,8 @@ How the notation, the validator and the exporter of the Pilot Implementation beh
 ## Where the result goes
 
 The conventions for requirements to `requirements/requirements-model.md` and the repository's own skills; the validating and exporting rules to `shared/bazel/sysml.bzl` (used by each folder's `BUILD.bazel`), the reader to the repository's test helper. Related skills: `using-mise`.
+
+## Sources
+
+- https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation: the repository README covers installing and building only; it says nothing of the interactive shell, the exporter or exit status, so rules 2 and 6 rest on what was observed. Read 2026-12-09, pilot version 0.63.1 (release 2026-09.1; the release 2026-10 was published 2026-12-02 and is not adopted).
+- https://api.github.com/repos/Systems-Modeling/SysML-v2-Pilot-Implementation/releases: the list of releases, which confirms that 2026-09.1 exists (published 2026-10-28). Read 2026-12-09, pilot version 0.63.1.

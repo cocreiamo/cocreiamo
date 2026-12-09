@@ -25,6 +25,16 @@ description = "Check the language of the requirements: no vague term, no escape 
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:language_tool -- --root {{config_root}} --model requirements'
 dir = "{{config_root}}"
 
+[tasks."requirements:check-set"]
+description = "Check the requirements as a set: concerns and their framing, assumptions, records, duplicates, thresholds and the baseline"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- check --root {{config_root}} --model requirements'
+dir = "{{config_root}}"
+
+[tasks."requirements:generate-lists"]
+description = "Write the list of unframed requirements (it only shrinks) and the baseline (a new or changed entry needs --decision <id>)"
+run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate --root {{config_root}} --model requirements'
+dir = "{{config_root}}"
+
 [tasks."requirements:view"]
 description = "Render the requirements as one Markdown view in .cache/views/ (never committed)"
 run = 'bazelisk run --run_under="cd $PWD &&" //shared:view_tool -- --root {{config_root}} --model requirements'
@@ -40,5 +50,6 @@ depends = [
   "model:check",
   "requirements:trace",
   "requirements:language",
+  "requirements:check-set",
   "naming:check",
 ]

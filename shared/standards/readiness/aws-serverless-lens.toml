@@ -1,0 +1,70 @@
+# Checklist of AWS Well-Architected Serverless Applications Lens: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+
+[framework]
+id = "aws-serverless-lens"
+name = "AWS Well-Architected Serverless Applications Lens"
+version = "publication of 2022-07-14"
+read = "2026-12-09"
+
+[[item]]
+id = "SERVERLESS-0"
+level = "must"
+title = "No server of ours exists: every part runs on a managed, pay-per-use service"
+verify = "manual"
+evidence = "architecture/decisions/2026-12-09-stabilise-everything-around-the-products-before-new-features.md"
+
+[[item]]
+id = "OPS-1"
+level = "must"
+title = "The health of the application is understood: metrics, alerts, structured logs and traces"
+verify = "manual"
+
+[[item]]
+id = "OPS-2"
+level = "must"
+title = "The lifecycle is managed: configuration, tests and deployments are automatic"
+verify = "auto:check"
+
+[[item]]
+id = "SEC-1"
+level = "must"
+title = "Access to the API is controlled by a managed authoriser"
+verify = "manual"
+
+[[item]]
+id = "SEC-2"
+level = "must"
+title = "Each function has its own role at the least privilege"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "SEC-3"
+level = "must"
+title = "Application security is in place: input validation, dependency scan, no secret in code"
+verify = "auto:secrets:check"
+
+[[item]]
+id = "REL-1"
+level = "must"
+title = "Inbound request rates are regulated"
+verify = "manual"
+
+[[item]]
+id = "REL-2"
+level = "must"
+title = "Resilience is built in: retries, idempotency, dead-letter handling"
+verify = "manual"
+
+[[item]]
+id = "PERF-1"
+level = "should"
+title = "Performance is tried at steady and burst rates and the configuration tuned"
+verify = "manual"
+
+[[item]]
+id = "COST-1"
+level = "should"
+title = "Cost is optimised and watched against a budget"
+verify = "manual"

@@ -1,0 +1,61 @@
+# Checklist of SLSA Build track: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+
+[framework]
+id = "slsa"
+name = "SLSA Build track"
+version = "v1.0"
+read = "2026-12-09"
+
+[[item]]
+id = "SLSA-L1-1"
+level = "build-l1"
+title = "The build follows one consistent process"
+verify = "manual"
+evidence = "shared/skills/releasing-a-component/SKILL.md"
+
+[[item]]
+id = "SLSA-L1-2"
+level = "build-l1"
+title = "Provenance exists: platform, process and top-level inputs of the build"
+verify = "manual"
+evidence = ".github/actions/attest-worker"
+
+[[item]]
+id = "SLSA-L1-3"
+level = "build-l1"
+title = "Provenance is distributed to the consumers of the artefact"
+verify = "manual"
+
+[[item]]
+id = "SLSA-L2-1"
+level = "build-l2"
+title = "The build runs on a hosted platform, not on a workstation"
+verify = "manual"
+evidence = ".github/workflows/publish.yml"
+
+[[item]]
+id = "SLSA-L2-2"
+level = "build-l2"
+title = "Provenance is signed by the build platform"
+verify = "manual"
+evidence = ".github/actions/attest-worker"
+
+[[item]]
+id = "SLSA-L2-3"
+level = "build-l2"
+title = "Consumers verify the signature of the provenance before use"
+verify = "manual"
+
+[[item]]
+id = "SLSA-L3-1"
+level = "build-l3"
+title = "Runs of the build cannot influence one another"
+verify = "manual"
+
+[[item]]
+id = "SLSA-L3-2"
+level = "build-l3"
+title = "The signing material is out of reach of the steps a project defines"
+verify = "manual"

@@ -2,8 +2,9 @@ name: Backup
 
 # Copies every repository of the organization (all refs, plus issues, pull
 # requests, their comments, releases, labels and milestones) to Cloudflare R2
-# under github/<date>/, then restores the copy and checks it. It runs every
-# night, and by hand. Never Google Cloud Storage: R2 only.
+# under github/<date>/. The copy is restored and checked on the runner, then
+# encrypted with age before it leaves: the runner holds only the public
+# recipient, never the key that decrypts. It runs every night, and by hand. Never Google Cloud Storage: R2 only.
 
 on:
   schedule:
@@ -54,6 +55,7 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
+          BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
       - run: mise run //shared:github:check-backup
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}

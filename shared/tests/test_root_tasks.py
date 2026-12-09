@@ -24,8 +24,12 @@ def commands_of(name):
 
 def run_task(stand, name, cwd, **env):
     """Every command of the task in turn, stopping at the first that fails, as mise does."""
+    return run_commands(stand, commands_of(name), cwd, **env)
+
+
+def run_commands(stand, commands, cwd, **env):
     result = None
-    for command in commands_of(name):
+    for command in commands:
         result = stand.run(["bash", "-c", "-o", "errexit", command], cwd=cwd, **env)
         if result.returncode != 0:
             break
@@ -216,48 +220,125 @@ def test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails
 # ---- hooks ------------------------------------------------------------------------------------
 
 
-def test_every_installed_hook_names_a_task_that_exists_four_hooks(repo):
+HOOKS = ("pre-commit", "commit-msg", "pre-push", "post-merge")
+
+
+def hooks_not_installed(repo, commands):
+    """The hooks that running `commands` in `repo` leaves missing or not executable."""
     stand = StandIns(repo.parent / "stand")
-    result = run_task(stand, "hooks:install", repo)
+    result = run_commands(stand, commands, repo)
     assert result.returncode == 0, result.stderr
-    for hook in ("pre-commit", "commit-msg", "pre-push", "post-merge"):
+    missing = []
+    for hook in HOOKS:
         path = repo / ".git" / "hooks" / hook
-        assert path.is_file() and os.access(path, os.X_OK), hook
-        assert f"mise run {hook}" in path.read_text() or hook in path.read_text()
+        if not (path.is_file() and os.access(path, os.X_OK)):
+            missing.append(hook)
+        else:
+            assert f"mise run {hook}" in path.read_text() or hook in path.read_text()
+    return missing
+
+
+def test_every_installed_hook_names_a_task_that_exists_four_hooks(repo):
+    assert hooks_not_installed(repo, commands_of("hooks:install")) == []
+
+
+def test_every_installed_hook_names_a_task_that_exists_four_hooks_detects_violation(
+    repo,
+):
+    kept = [c for c in commands_of("hooks:install") if "post-merge" not in c]
+    assert len(kept) == len(HOOKS) - 1
+    assert hooks_not_installed(repo, kept) == ["post-merge"]
+
+
+def tasks_not_found(commands):
+    return [c for c in commands if c.rsplit("--task ", 1)[1].strip() not in TASKS]
 
 
 def test_every_installed_hook_names_a_task_that_exists():
-    for command in commands_of("hooks:install"):
-        task = command.rsplit("--task ", 1)[1].strip()
-        assert task in TASKS, command
+    assert tasks_not_found(commands_of("hooks:install")) == []
+
+
+def test_every_installed_hook_names_a_task_that_exists_detects_violation():
+    renamed = [
+        c.replace("--task pre-push", "--task no-such-task")
+        for c in commands_of("hooks:install")
+    ]
+    assert tasks_not_found(renamed) == [
+        "mise generate git-pre-commit --write --hook pre-push --task no-such-task"
+    ]
 
 
 # ---- setup, update ------------------------------------------------------------------------------
 
 
-def test_setup_runs_its_steps_in_order(stand, tmp_path):
-    for tool in ("mise", "bazelisk"):
+SETUP_CALLS = {
+    "mise": ["install", "run hooks:install", "run //shared:setup"],
+    "bazelisk": ["fetch //..."],
+}
+
+
+def setup_calls(stand, tmp_path, commands):
+    for tool in SETUP_CALLS:
         stand.add(tool)
     # Both tools are the stand-ins: the commands are run as the task lists them, in order.
-    for command in commands_of("setup"):
+    for command in commands:
         assert stand.run(["bash", "-c", command], cwd=tmp_path).returncode == 0
-    assert stand.calls("mise") == ["install", "run hooks:install", "run //shared:setup"]
-    assert stand.calls("bazelisk") == ["fetch //..."]
+    return {tool: stand.calls(tool) for tool in SETUP_CALLS}
+
+
+def test_setup_runs_its_steps_in_order(stand, tmp_path):
+    assert setup_calls(stand, tmp_path, commands_of("setup")) == SETUP_CALLS
+
+
+def test_setup_runs_its_steps_in_order_detects_violation(stand, tmp_path):
+    reversed_steps = list(reversed(commands_of("setup")))
+    assert setup_calls(stand, tmp_path, reversed_steps) != SETUP_CALLS
+
+
+UPDATE_CALLS = {
+    "bazelisk": ["mod deps --lockfile_mode=update"],
+    "uv": ["lock"],
+    "pnpm": ["import"],
+    "mise": ["lock", "run generate"],
+}
+
+
+def update_faults(stand, tmp_path, commands):
+    """Why `commands` do not refresh the locks and then regenerate, or [] when they do."""
+    for tool in [*UPDATE_CALLS, "npm"]:
+        stand.add(tool)
+    faults = []
+    if commands[-1] != "mise run generate":
+        faults.append("the generated files come last")
+    for command in commands:
+        assert stand.run(["bash", "-c", command], cwd=tmp_path).returncode == 0
+    for tool, calls in UPDATE_CALLS.items():
+        if stand.calls(tool) != calls:
+            faults.append(f"{tool}: {stand.calls(tool)}")
+    steps = [c.split()[0] for c in commands]
+    if steps.index("pnpm") < steps.index("npm"):
+        faults.append("the pnpm lock is imported before the npm lock it follows")
+    return faults
 
 
 def test_update_regenerates_the_files_after_the_locks(stand, tmp_path):
-    for tool in ("mise", "uv", "npm", "pnpm", "bazelisk"):
-        stand.add(tool)
+    assert update_faults(stand, tmp_path, commands_of("update")) == []
+
+
+def test_update_regenerates_the_files_after_the_locks_detects_violation(
+    stand, tmp_path
+):
     commands = commands_of("update")
-    assert commands[-1] == "mise run generate", "the generated files come last"
-    for command in commands:
-        assert stand.run(["bash", "-c", command], cwd=tmp_path).returncode == 0
-    assert stand.calls("bazelisk") == ["mod deps --lockfile_mode=update"]
-    assert stand.calls("uv") == ["lock"]
-    assert stand.calls("pnpm") == ["import"], (
-        "the pnpm lock follows the npm lock it is imported from"
+    generate_first = [commands[-1], *commands[:-1]]
+    assert "the generated files come last" in update_faults(
+        stand, tmp_path, generate_first
     )
-    assert stand.calls("mise") == ["lock", "run generate"]
+    pnpm_first = [c for c in commands if c.startswith("pnpm")] + [
+        c for c in commands if not c.startswith("pnpm")
+    ]
+    assert "the pnpm lock is imported before the npm lock it follows" in update_faults(
+        StandIns(tmp_path / "other"), tmp_path, pnpm_first
+    )
 
 
 # ---- release:prepare, deploy, run: the components they name -----------------------------------------
@@ -271,33 +352,73 @@ def components():
     return list(config["packages"]), manifest
 
 
+def component_faults(root, folders, manifest):
+    faults = []
+    if sorted(folders) != sorted(manifest):
+        faults.append("config and manifest name different folders")
+    for folder in folders:
+        build = root / folder / "BUILD.bazel"
+        if not build.is_file() or "component(" not in build.read_text():
+            faults.append(f"{folder} has no //{folder}:component to promote")
+    return faults
+
+
 def test_every_component_has_a_manifest_entry_and_a_build_target():
     folders, manifest = components()
     assert folders
-    assert sorted(folders) == sorted(manifest), (
-        "config and manifest name the same folders"
+    assert component_faults(MONOREPO, folders, manifest) == []
+
+
+def test_every_component_has_a_manifest_entry_and_a_build_target_detects_violation(
+    tmp_path,
+):
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "BUILD.bazel").write_text('component(name = "a")\n')
+    (tmp_path / "b").mkdir()
+    (tmp_path / "b" / "BUILD.bazel").write_text("# no target\n")
+    assert component_faults(tmp_path, ["a", "b", "c"], {"a": "1", "b": "1"}) == [
+        "config and manifest name different folders",
+        "b has no //b:component to promote",
+        "c has no //c:component to promote",
+    ]
+
+
+def release_call(stand, tmp_path, commands):
+    stand.add("release-please")
+    result = run_commands(
+        stand, commands, tmp_path, usage_component="services/status", GH_TOKEN="t"
     )
-    for folder in folders:
-        build = (MONOREPO / folder / "BUILD.bazel").read_text()
-        assert "component(" in build, f"{folder} has no //{folder}:component to promote"
+    assert result.returncode == 0, result.stderr
+    (call,) = stand.calls("release-please")
+    return call
+
+
+def release_faults(call):
+    expected = (
+        "--target-branch=green/services/status",
+        "--config-file=release-please-config.json",
+        "--manifest-file=.release-please-manifest.json",
+    )
+    return [flag for flag in expected if flag not in call]
 
 
 def test_a_release_pull_request_is_made_from_the_green_ref_of_the_component(
     stand, tmp_path
 ):
-    stand.add("release-please")
-    result = run_task(
-        stand,
-        "release:prepare",
-        tmp_path,
-        usage_component="services/status",
-        GH_TOKEN="t",
-    )
-    assert result.returncode == 0, result.stderr
-    (call,) = stand.calls("release-please")
-    assert "--target-branch=green/services/status" in call
-    assert "--config-file=release-please-config.json" in call
-    assert "--manifest-file=.release-please-manifest.json" in call
+    call = release_call(stand, tmp_path, commands_of("release:prepare"))
+    assert release_faults(call) == []
+
+
+def test_a_release_pull_request_is_made_from_the_green_ref_of_the_component_detects_violation(
+    stand, tmp_path
+):
+    from_main = [
+        c.replace('"green/${usage_component}"', "main")
+        for c in commands_of("release:prepare")
+    ]
+    assert from_main != commands_of("release:prepare")
+    call = release_call(stand, tmp_path, from_main)
+    assert release_faults(call) == ["--target-branch=green/services/status"]
 
 
 # A component that is deployed by another workflow, named with the reason.
@@ -338,17 +459,37 @@ def test_every_component_has_the_deploy_workflow_the_deploy_task_starts_named_by
     assert stand.calls("gh") == ["workflow run deploy-status.yml"]
 
 
+def not_workspaces(root, workspaces):
+    return [f for f in workspaces if not (root / f / "package.json").is_file()]
+
+
+def run_call(stand, tmp_path, commands):
+    stand.add("npm")
+    result = run_commands(stand, commands, tmp_path, usage_folder="www")
+    assert result.returncode == 0
+    return stand.calls("npm")
+
+
 def test_the_run_task_serves_only_a_workspace_of_the_monorepo(stand, tmp_path):
     import json
 
-    stand.add("npm")
     workspaces = json.loads((MONOREPO / "package.json").read_text())["workspaces"]
     assert "www" in workspaces
-    result = run_task(stand, "run", tmp_path, usage_folder="www")
-    assert result.returncode == 0
-    assert stand.calls("npm") == ["run dev --workspace www"]
-    for folder in workspaces:
-        assert (MONOREPO / folder / "package.json").is_file(), folder
+    assert run_call(stand, tmp_path, commands_of("run")) == ["run dev --workspace www"]
+    assert not_workspaces(MONOREPO, workspaces) == []
+
+
+def test_the_run_task_serves_only_a_workspace_of_the_monorepo_detects_violation(
+    stand, tmp_path
+):
+    (tmp_path / "site").mkdir()
+    (tmp_path / "site" / "package.json").write_text("{}")
+    assert not_workspaces(tmp_path, ["site", "gone"]) == ["gone"]
+    unscoped = [
+        c.replace(' --workspace "${usage_folder}"', "") for c in commands_of("run")
+    ]
+    assert unscoped != commands_of("run")
+    assert run_call(stand, tmp_path, unscoped) != ["run dev --workspace www"]
 
 
 # ---- links:check, vulnerabilities:scan -----------------------------------------------------------
@@ -377,12 +518,25 @@ def test_the_link_check_finds_a_dead_relative_link(tmp_path):
     assert dead.returncode != 0
 
 
-def test_the_vulnerability_scan_fails_on_a_finding(stand, tmp_path):
+def scan_faults(stand, tmp_path, commands):
     stand.add("trivy")
-    run_task(stand, "vulnerabilities:scan", tmp_path)
+    run_commands(stand, commands, tmp_path)
     (call,) = stand.calls("trivy")
-    assert "--exit-code 1" in call and "--scanners vuln" in call
-    assert "--skip-dirs third_party" in call
+    wanted = ("--exit-code 1", "--scanners vuln", "--skip-dirs third_party")
+    return [flag for flag in wanted if flag not in call]
+
+
+def test_the_vulnerability_scan_fails_on_a_finding(stand, tmp_path):
+    assert scan_faults(stand, tmp_path, commands_of("vulnerabilities:scan")) == []
+
+
+def test_the_vulnerability_scan_fails_on_a_finding_detects_violation(stand, tmp_path):
+    reports_only = [
+        c.replace("--exit-code 1", "--exit-code 0")
+        for c in commands_of("vulnerabilities:scan")
+    ]
+    assert reports_only != commands_of("vulnerabilities:scan")
+    assert scan_faults(stand, tmp_path, reports_only) == ["--exit-code 1"]
 
 
 # ---- adr:check -----------------------------------------------------------------------------------------
