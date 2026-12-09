@@ -722,6 +722,25 @@ atlas_cloud:
     status: pending
     next_check: "2026-12-23"
     exit: "when: the token is stored as a secret of the pipeline and the drift check of the D1 schemas uses it"
+ssh_keys:
+  - what: the SSH key deploy-client-sites (ed25519, SHA256 fingerprint of its public half in the hosting panel), created on 2026-12-09 for the deploy of the client sites nimble-harbor and silver-falcon; its public half is authorised on their shared hosting account, its private half exists only as the secret SERVER_SSH_KEY of the Environments deploy-<client> of the private monorepo, and no copy was kept
+    why: the hosting panel has no interface the code can use to authorise a key, and the private half was written once into the Environments and destroyed
+    provider: hosting of the client sites
+    where_set: hosting panel (public half) and GitHub Environments (private half)
+    owner_role: platform
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the hosting offers an interface for keys, or the client sites move to a hosting described by code; a lost or leaked key is replaced by a new one, never copied"
+  - what: the SSH key github-actions-deploy, authorised on the same hosting account on 2026-04-14, used by the old deploy workflow of the two client repositories; its private half is a secret of those repositories and no other copy exists
+    why: it stays until both client sites deploy from the private monorepo with deploy-client-sites, then it is removed from the hosting panel
+    provider: hosting of the client sites
+    where_set: hosting panel
+    owner_role: platform
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "when: silver-falcon deploys from the private monorepo; the key is then removed from the hosting panel and the secret from the client repositories, and this entry goes"
 not_adopted:
   # Evaluated and left out on purpose, so that nobody proposes them again without a new reason.
   - what: a nightly copy of the encrypted state somewhere else
