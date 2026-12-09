@@ -1,0 +1,8 @@
+{
+    "hosts": [
+        {
+            "host": "faro.cocreiamo.com",
+            "reason": "The browser telemetry collector (www/faro). The endpoint does not resolve yet, on purpose; the founder decided on 2026-12-09 to keep the collector on by default."
+        }
+    ]
+}

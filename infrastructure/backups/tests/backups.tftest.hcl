@@ -62,6 +62,13 @@ run "every_credential_lands_in_the_environment_of_its_repository" {
     condition     = github_actions_environment_variable.app.repository == "cocreiamo" && github_actions_environment_variable.app.environment == "backup"
     error_message = "The App identifier goes to the Environment of the organization's backup only."
   }
+  assert {
+    condition = (
+      length(github_actions_variable.age_recipient) == 2 &&
+      alltrue([for v in github_actions_variable.age_recipient : v.variable_name == "BACKUP_AGE_RECIPIENT" && startswith(v.value, "age1")])
+    )
+    error_message = "Both repositories that write backups hold the public age recipient, and nothing else under that name."
+  }
 }
 
 run "only_the_main_branch_enters_a_backup_environment" {

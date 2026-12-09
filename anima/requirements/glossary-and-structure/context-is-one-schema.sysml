@@ -4,13 +4,12 @@ package ContextIsOneSchema {
 
     requirement contextIsOneSchema {
         doc /* A context shall be exactly one schema of a database. */
+        frame TenantsStartFastOnAStandardInstance::tenantsStartFastOnAStandardInstance;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "unknown"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "The boundary of a bounded context is then a boundary the database itself knows."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "The boundary of a bounded context is then a boundary the database itself knows."; status = RequirementStatus::proposed; }
         subject sys : System;
     }
-
-    satisfy contextIsOneSchema by anima;
 
     verification def test_context_is_one_schema {
         subject sys : System;
