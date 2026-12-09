@@ -327,6 +327,7 @@ CHECKS = {
         "dueScanIsIdempotent",
         "deadlinesAreWatchedEveryDay",
         "aHandMadeConfigurationIsRecheckedByItsNextCheckDate",
+        "everyDeadlineOfASchemaIsReadByAnAdapterOfTheDueScan",
         "closedRecurringRecordGetsItsNextOccurrence",
         "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",

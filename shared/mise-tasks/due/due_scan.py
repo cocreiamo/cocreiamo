@@ -305,17 +305,60 @@ def settings(config, source):
     }
 
 
+# The port is a list of `Due`; each source of dates has one adapter that reads its file into
+# that list. `reads` names the schema field(s) the adapter takes a date from, as
+# (schema file of shared/schemas/, field); a dated field of a schema that no adapter reads
+# is a deadline nobody watches (`unwatched_deadlines`). A source with no schema (a
+# deadline in a rotation file, the front matter of a work record) reads nothing here.
+ADAPTERS = {
+    "deadlines": (deadlines_due, (("deadlines.schema.json", "expires"),)),
+    "rotations": (rotations_due, ()),
+    "dispensations": (dispensations_due, ()),
+    "flaky": (flaky_due, ()),
+    BY_HAND: (by_hand_due, (("configured-by-hand.schema.json", "next_check"),)),
+}
+DEADLINE_REF = "definitions.schema.json#/definitions/deadline"
+DATE_FIELDS = ("next_check", "expires", "due")
+
+
+def dated_fields(schema):
+    """The names of the properties of a schema, at any depth, that hold a deadline: those
+    that use the shared `deadline` definition or are named like a date to watch. (`renew`
+    is the action to take, a text, not a date.)"""
+    found = set()
+
+    def walk(node):
+        if isinstance(node, dict):
+            for name, sub in (node.get("properties") or {}).items():
+                if name in DATE_FIELDS or (
+                    isinstance(sub, dict) and sub.get("$ref") == DEADLINE_REF
+                ):
+                    found.add(name)
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk(schema)
+    return found
+
+
+def unwatched_deadlines(schemas, adapters=ADAPTERS):
+    """[(schema file, field)] of the deadlines of {file: schema} that no adapter reads."""
+    read = {pair for _, reads in adapters.values() for pair in reads}
+    return sorted(
+        (name, field)
+        for name, schema in schemas.items()
+        for field in dated_fields(schema)
+        if (name, field) not in read
+    )
+
+
 def collect(root, config, records, today):
     """[(Due, lead days)] of everything every enabled source holds, due or not yet."""
     out = []
-    readers = {
-        "deadlines": deadlines_due,
-        "rotations": rotations_due,
-        "dispensations": dispensations_due,
-        "flaky": flaky_due,
-        BY_HAND: by_hand_due,
-    }
-    for source, reader in readers.items():
+    for source, (reader, _) in ADAPTERS.items():
         conf = settings(config, source)
         path = Path(root) / conf["file"]
         if conf["enabled"] and path.is_file():

@@ -4,6 +4,7 @@ The logic is a function of its inputs, the clock included; each companion test f
 deliberately wrong input. The scan runs over repositories made in a temporary directory.
 """
 
+import json
 import re
 import subprocess
 import sys
@@ -531,3 +532,44 @@ def test_due_scan_reads_the_inventory_of_the_platform_folder_detects_violation(
     assert ds.register_faults(tmp_path, config), "no valid date watches nothing"
     path.write_text("")
     assert ds.register_faults(tmp_path, config)
+
+
+# ---- everyDeadlineOfASchemaIsReadByAnAdapterOfTheDueScan -------------------------
+
+
+def schemas_of_the_folder():
+    folder = ROOT / "schemas"
+    return {
+        path.name: json.loads(path.read_text())
+        for path in sorted(folder.glob("*.schema.json"))
+    }
+
+
+def test_every_deadline_of_a_schema_is_read_by_an_adapter_of_the_due_scan():
+    schemas = schemas_of_the_folder()
+    assert ds.dated_fields(schemas["configured-by-hand.schema.json"]) == {"next_check"}
+    assert ds.dated_fields(schemas["deadlines.schema.json"]) == {"expires"}
+    assert ds.unwatched_deadlines(schemas) == []
+    for name in ("configured-by-hand.schema.json", "deadlines.schema.json"):
+        text = json.dumps(schemas[name])
+        assert ds.DEADLINE_REF in text, f"{name} uses the shared deadline definition"
+
+
+def test_every_deadline_of_a_schema_is_read_by_an_adapter_of_the_due_scan_detects_violation():
+    ref = {"$ref": ds.DEADLINE_REF}
+    schemas = {
+        "new.schema.json": {"type": "array", "items": {"properties": {"review_by": ref}}},
+        "named.schema.json": {"properties": {"next_check": {"type": "string"}}},
+        "text.schema.json": {"properties": {"renew": {"type": "string"}}},
+    }
+    assert ds.unwatched_deadlines(schemas) == [
+        ("named.schema.json", "next_check"),
+        ("new.schema.json", "review_by"),
+    ], "a field that uses the definition or is named like a date, with no adapter"
+    adapters = {"x": (lambda *_: [], (("new.schema.json", "review_by"),))}
+    assert ds.unwatched_deadlines({"new.schema.json": schemas["new.schema.json"]}, adapters) == []
+    real = schemas_of_the_folder()
+    without = {k: v for k, v in ds.ADAPTERS.items() if k != ds.BY_HAND}
+    assert ds.unwatched_deadlines(real, without) == [
+        ("configured-by-hand.schema.json", "next_check")
+    ], "an adapter taken away leaves its schema field unwatched"

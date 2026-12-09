@@ -9,10 +9,7 @@
         "properties": {
             "what": { "type": "string", "minLength": 1 },
             "tenant": { "type": "string", "pattern": "^[a-z]+-[a-z]+$" },
-            "expires": {
-                "type": "string",
-                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
-            },
+            "expires": { "$ref": "definitions.schema.json#/definitions/deadline" },
             "renew": { "type": "string", "minLength": 1 }
         }
     }
