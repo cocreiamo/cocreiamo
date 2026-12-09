@@ -6,6 +6,9 @@
   tenant: hidden-quartz
   expires: 2026-12-26
   renew: check that the renewal happened
+- what: restore drill of the status database (D1 Time Travel), monthly
+  expires: 2027-01-09
+  renew: follow the drill of architecture/runbooks/restoring-the-status-database.md, record it in the Log of the work item, then move this date one month on
 - what: domain 1, registered at Namecheap, auto-renew
   tenant: mellow-river
   expires: 2027-01-14

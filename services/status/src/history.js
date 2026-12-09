@@ -9,6 +9,8 @@ import { watchOf } from "./sites.js";
 export const DAYS = 90;
 const DAY = 86_400;
 const INCIDENTS_SHOWN = 20;
+// Three intervals of the schedule: pageSaysWhenChecksStopped holds the threshold and its reason.
+export const STALE_AFTER_SECONDS = 900;
 
 /** @typedef {import("./types").Event} Event */
 /** @typedef {import("./types").Interval} Interval */
@@ -105,16 +107,28 @@ export async function statusOf(env, host, now) {
         .filter((incident) => (incident.end ?? now) >= since)
         .sort((a, b) => b.start - a.start)
         .slice(0, INCIDENTS_SHOWN);
-    const known = paths.filter((entry) => entry.up !== null);
-    const overall =
-        known.length === 0 ? "unknown" : known.every((entry) => entry.up) ? "up" : known.some((entry) => entry.up) ? "partial" : "down";
     const lastRun = /** @type {{ at: number | null }[]} */ (run.results)[0]?.at ?? null;
+    const stale = lastRun === null || now - lastRun > STALE_AFTER_SECONDS;
+    // What was last seen is not what is: with no recent run no address is said to be up or down.
+    const shown = stale ? paths.map((entry) => ({ ...entry, up: null, since: null })) : paths;
+    const known = shown.filter((entry) => entry.up !== null);
+    const overall = stale
+        ? paths.some((entry) => entry.up !== null)
+            ? "stale"
+            : "unknown"
+        : known.length === 0
+          ? "unknown"
+          : known.every((entry) => entry.up)
+            ? "up"
+            : known.some((entry) => entry.up)
+              ? "partial"
+              : "down";
     return {
         host,
         name: watch.name,
         overall,
         checkedAt: lastRun,
-        paths: paths.map(({ path, up, since, days }) => ({ path, up, since, days })),
+        paths: shown.map(({ path, up, since, days }) => ({ path, up, since, days })),
         incidents,
     };
 }
