@@ -3,7 +3,7 @@ package EveryWorkflowStepRunsBashWithPipefail {
     private import Traceability::*;
 
     requirement everyWorkflowStepRunsBashWithPipefail {
-        doc /* Every workflow shall declare at the top `defaults: run: shell: bash`, and no job or step shall name a shell without pipefail, so that a failure on the left of a pipe fails the step. */
+        doc /* Every workflow shall declare at the top `defaults: run: shell: bash` and name in no job or step a shell without pipefail, so that a failure on the left of a pipe fails the step. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-workflow-security-checks"; }
         @Characteristics { type = RequirementType::quality; rationale = "A step with no shell runs bash -e without pipefail, so a failed task piped to tee passes and a check that ran nothing reports success."; }

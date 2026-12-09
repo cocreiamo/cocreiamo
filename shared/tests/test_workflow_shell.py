@@ -392,14 +392,14 @@ def run_task(tmp_path, shell_flags):
     )
 
 
-def test_every_workflow_step_runs_bash_with_pipefail_failed_task_fails_the_step(
+def test_every_workflow_step_runs_bash_with_pipefail(
     tmp_path,
 ):
     shell = ["--noprofile", "--norc", "-eo", "pipefail"]
     assert run_task(tmp_path, shell).returncode == 1
 
 
-def test_every_workflow_step_runs_bash_with_pipefail_failed_task_fails_the_step_detects_violation(
+def test_every_workflow_step_runs_bash_with_pipefail_detects_violation(
     tmp_path,
 ):
     """The shell of a step with no `shell:` (`bash -e {0}`) lets the same step pass."""
