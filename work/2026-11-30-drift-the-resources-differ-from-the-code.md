@@ -49,7 +49,7 @@ labels: ["drift"]
 
 Addresses and actions only. The detail is in the encrypted artifact of the run: `mise run plan:show -- <run id>`.
 
-Run: https://github.com/cocreiamo/infrastructure/actions/runs/46451101560
+Run: github.com/cocreiamo/infrastructure/actions/runs/46451101560 (repository deleted; its history is in the private archive)
 
 ## Comments
 

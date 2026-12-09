@@ -49,7 +49,7 @@ does no harm.
    issue form adapted from Keycloak (both Apache-2.0).
 4. Contributions are accepted under the organization's contributor
    agreement, the same text as
-   [`CLA.md` of `anima`](https://github.com/cocreiamo/anima/blob/main/CLA.md),
+   [`CLA.md` of the monorepo](https://github.com/cocreiamo/cocreiamo/blob/main/CLA.md),
    signed on the first pull request with CLA Assistant, which is connected
    to the whole organization.
 5. The licence does not grant rights to the COCREIAMO trademark. No separate
