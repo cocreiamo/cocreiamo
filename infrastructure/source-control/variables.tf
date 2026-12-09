@@ -49,3 +49,75 @@ variable "platform_project" {
   type        = string
   default     = "cocreiamo-infrastructure"
 }
+
+variable "forks" {
+  description = "The forks of third-party projects the organization keeps, by the name each has for its upstream, with the name each has on the platform today."
+  type        = map(string)
+  default = {
+    "Backlog.md"                    = "Backlog.md"
+    "IvorySQL"                      = "IvorySQL"
+    "cnpg-plugin-pgbackrest"        = "cnpg-plugin-pgbackrest"
+    "distribution"                  = "distribution"
+    "dpv"                           = "dpv"
+    "ivorysql_docs"                 = "ivorysql_docs"
+    "keycloak"                      = "anima-keycloak"
+    "keycloak-phone-provider"       = "keycloak-phone-provider"
+    "loki"                          = "loki"
+    "mailpit"                       = "anima-mailpit"
+    "mimir"                         = "mimir"
+    "openbao"                       = "anima-openbao"
+    "opentofu"                      = "anima-opentofu"
+    "packages.groonga.org"          = "packages.groonga.org"
+    "pg-schema-diff"                = "pg-schema-diff"
+    "pg_oidc_validator"             = "anima-pg-oidc-validator"
+    "pgbackrest"                    = "anima-pgbackrest"
+    "pgnodemx"                      = "pgnodemx"
+    "pgroonga"                      = "pgroonga"
+    "pgvector"                      = "anima-pgvector"
+    "postgres"                      = "anima-postgres"
+    "postgrest"                     = "postgrest"
+    "postgrest-openapi"             = "postgrest-openapi"
+    "pyroscope"                     = "pyroscope"
+    "refine"                        = "refine"
+    "terraform-provider-keycloak"   = "anima-terraform-provider-keycloak"
+    "terraform-provider-postgresql" = "anima-terraform-provider-postgresql"
+    "terraform-provider-vault"      = "anima-terraform-provider-vault"
+    "yarp"                          = "anima-yarp"
+  }
+}
+
+variable "adopted_forks" {
+  description = "The keys of var.forks that already exist and are imported into the state by the plan"
+  type        = set(string)
+  default = [
+    "Backlog.md",
+    "IvorySQL",
+    "cnpg-plugin-pgbackrest",
+    "distribution",
+    "dpv",
+    "ivorysql_docs",
+    "keycloak",
+    "keycloak-phone-provider",
+    "loki",
+    "mailpit",
+    "mimir",
+    "openbao",
+    "opentofu",
+    "packages.groonga.org",
+    "pg-schema-diff",
+    "pg_oidc_validator",
+    "pgbackrest",
+    "pgnodemx",
+    "pgroonga",
+    "pgvector",
+    "postgres",
+    "postgrest",
+    "postgrest-openapi",
+    "pyroscope",
+    "refine",
+    "terraform-provider-keycloak",
+    "terraform-provider-postgresql",
+    "terraform-provider-vault",
+    "yarp",
+  ]
+}

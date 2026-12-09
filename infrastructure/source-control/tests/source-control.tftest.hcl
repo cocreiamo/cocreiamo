@@ -10,6 +10,7 @@ variables {
 
   # A simulated provider cannot import.
   adopted_repositories = []
+  adopted_forks        = []
 }
 
 # Part of R21: a job gets no more than it asks for.
@@ -405,5 +406,22 @@ run "a_mirror_is_never_rewritten_or_deleted" {
       ])
     ])
     error_message = "The default branch of a mirror must refuse rewriting and deletion."
+  }
+}
+
+# The forks the organization keeps are declared by the code, each under the
+# name of its upstream (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream),
+# and none is ever destroyed by a plan.
+run "every_fork_is_declared_by_the_code" {
+  command = plan
+
+  assert {
+    condition     = length(github_repository.fork) == 29
+    error_message = "The 29 forks of the organization must be declared."
+  }
+
+  assert {
+    condition     = alltrue([for key, fork in github_repository.fork : fork.name == var.forks[key]])
+    error_message = "A fork must carry the name the code gives it."
   }
 }
