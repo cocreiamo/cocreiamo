@@ -12,6 +12,10 @@ npm run build    # the site in _site/
 npm test
 ```
 
+## Telemetry
+
+The browser collector (`faro/`) is on by default, even while its endpoint does not resolve yet, which is on purpose. A build with `TELEMETRY=off` switches it off: no script tag, no bundle, and `_headers.json`, which the build writes for the flag, allows no connection (`connect-src 'none'`). `headers.json` is the policy of the default; a run with the flag off must publish and check `_headers.json`, which the shared workflow does not yet take from the environment.
+
 ## Publishing
 
 A push to `main` builds, tests and publishes: the workflow calls the shared

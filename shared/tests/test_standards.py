@@ -357,6 +357,10 @@ SKILL_SECTIONS = [
     "## Questions to answer before proposing",
     "## Where the result goes",
 ]
+SOURCES_HEADING = "## Sources"
+SOURCE_ENTRY = re.compile(
+    r"^- https?://\S+: .+ Read \d{4}-\d{2}-\d{2}, .*version \S.*\.$"
+)
 CHARTER_KEYS = {
     "name",
     "description",
@@ -388,9 +392,27 @@ def skill_faults(stem, text):
             "technology skill, and only such a skill is"
         )
     headings = [line for line in text.splitlines() if line.startswith("## ")]
-    if headings != SKILL_SECTIONS:
+    technology = metadata["family"] == "technology"
+    sourced = SOURCES_HEADING in headings
+    expected = SKILL_SECTIONS + [SOURCES_HEADING] * (technology or sourced)
+    if headings != expected:
         faults.append(f"sections are {headings}")
+    if sourced:
+        faults += source_entry_faults(text)
     return faults
+
+
+def source_entry_faults(text):
+    """The entries of `## Sources`: a URL, what it covers, the day read and the
+    version of the tool (skills/writing-standards/SKILL.md, rule 21)."""
+    section = text.split(SOURCES_HEADING + "\n", 1)[1]
+    lines = [line for line in section.splitlines() if line.strip()]
+    faults = [
+        f"Sources entry is malformed: {line!r}"
+        for line in lines
+        if not SOURCE_ENTRY.match(line)
+    ]
+    return faults or ([] if lines else ["Sources lists no page"])
 
 
 def charter_faults(stem, text):
@@ -473,9 +495,20 @@ def test_R21_standards_files_well_formed_detects_violation():
     assert skill_faults("s", GOOD_SKILL.replace("## Rules\n", ""))
     assert skill_faults("s", GOOD_SKILL.replace("organization", "product"))
     technology = GOOD_SKILL.replace("organization", "technology")
-    assert skill_faults("using-s", technology.replace("name: s", "name: using-s")) == []
     assert skill_faults("s", technology)
     assert skill_faults("using-s", GOOD_SKILL.replace("name: s", "name: using-s"))
+    sourced = technology.replace("name: s", "name: using-s") + (
+        "\n## Sources\n\n- https://example.org/a: what it covers. "
+        "Read 2026-12-09, s version 1.2.3.\n"
+    )
+    assert skill_faults("using-s", sourced) == []
+    assert skill_faults("using-s", technology.replace("name: s", "name: using-s"))
+    assert skill_faults("using-s", sourced.replace("Read 2026-12-09", "Read today"))
+    assert skill_faults("using-s", sourced.replace(", s version 1.2.3", ""))
+    assert skill_faults("using-s", sourced.replace("- https://example.org/a", "- a"))
+    assert skill_faults("using-s", sourced.split("- https")[0])
+    assert skill_faults("s", GOOD_SKILL + "\n## Sources\n")
+    assert skill_faults("s", sourced.replace("technology", "organization")) == []
     assert charter_faults("c", GOOD_CHARTER) == []
     assert charter_faults("c", GOOD_CHARTER.replace("draft", "final"))
     assert charter_faults("x", GOOD_CHARTER)

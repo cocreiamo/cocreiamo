@@ -23,14 +23,24 @@ When an identity becomes a GitHub App of its own, and what it holds. The rules w
 4. **The key lives where only the default branch reaches it:** an Environment entered only from the default branch, handed over by the pipeline. Not a secret of the organization or of a repository, which a workflow of any branch reads.
 5. **Name it `<organization>-<what it does>`.** App names are unique across all of GitHub; the prefix makes ours unmistakable and free to take. The rest says the capability, not the tool that uses it today.
 6. **Create it by hand, declared.** An App and its key are made in the browser, from a manifest where possible; the key goes straight into the secrets command without being shown, and the App is listed in the register of things configured by hand.
-7. **An App's installation token can sign in to the registry but cannot push a package of the organization** (`skills/using-github-repositories/SKILL.md`, rule 5).
+7. **A tool run with an installation token is told that it is one.** An installation token is for the App, not for a user, and `GET /user` does not answer for it; a tool that signs in as a user calls it first and gets 401. Read the documentation of each tool for its app mode before the tool is used in glue: `github-backup` needs `--as-app` with an installation token passed by `-t` (it then lists the repositories the installation reaches, private ones included), refuses `--token-from-gh` and `-t`/`-f` together with `--app-id` (which implies `--as-app`), and does not refresh a token passed with `-t` (1 hour; for a longer run give `--app-id` and `--app-private-key`, which makes it refresh them; `openssl` must be on the `PATH`). Observed 2026-12-09: without `--as-app` the call failed with 401. The page of GitHub does not say which endpoints refuse an installation token ("Some REST API endpoints do not accept installation access tokens"; check each endpoint): Unverified: that `GET /user` is among them.
+8. **A token is narrowed at creation, never beyond what the tool's own documentation lists.** The `repositories` and `permissions` of the request narrow it (up to 500 repositories; omitted, it holds every permission of the App); it cannot hold a permission the App lacks, and it expires after 1 hour. A token narrowed below what a tool needs fails on a private repository and not on a public one (`skills/using-renovate/SKILL.md`, rule 10).
+9. **An App's installation token can sign in to the registry but cannot push a package of the organization** (`skills/using-github-repositories/SKILL.md`, rule 5).
 
 ## Questions to answer before proposing
 
 - Which rule must tell this identity apart, if any?
 - Where will the key be read, and from which branches?
 - Could a narrowed token of an App that exists do the job?
+- Does the tool's documentation name an app mode, and the permissions it needs?
 
 ## Where the result goes
 
 The App and its installation in the units of `infrastructure/`, asked for with a work record for it; its key as an Environment secret; what is made by hand in its register of things configured by hand.
+
+## Sources
+
+- https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/authenticating-as-a-github-app-installation: what an installation token can do, its expiry, narrowing by repositories and permissions. Read 2026-12-09, version none (hosted service).
+- https://docs.github.com/en/rest/apps/apps: the endpoints of Apps, the JWT-only ones and the creation of an installation token. Read 2026-12-09, version none (hosted service).
+- https://github.com/josegonzalez/python-github-backup: the authentication options and the section on GitHub Apps. Read 2026-12-09, github-backup version 0.69.1 (latest release of 2026-11-27).
+- https://docs.renovatebot.com/modules/platform/github/: the permissions of the App that runs Renovate. Read 2026-12-09, Renovate version 45.6.3 pinned (the page documents 45.24.5).

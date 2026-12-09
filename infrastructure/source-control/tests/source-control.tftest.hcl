@@ -322,6 +322,56 @@ run "the_audit_archive_environment_admits_only_main_detects_violation" {
   expect_failures = [var.audit_archive_branch]
 }
 
+# Every deploy of a client site, and the publication of the personal site, run
+# from an Environment of the private monorepo that only the main branch enters,
+# one per site, named by the tenant's codename (ADR-0011) or by its function.
+run "each_private_site_deploy_is_entered_from_main_only" {
+  command = plan
+
+  assert {
+    condition = toset(keys(github_repository_environment.private_site_deploy)) == toset([
+      "deploy-nimble-harbor",
+      "deploy-silver-falcon",
+      "publish-personal-site",
+    ])
+    error_message = "There is one Environment per client site, named deploy-<codename>, and one for the personal site."
+  }
+
+  assert {
+    condition = alltrue([
+      for environment in values(github_repository_environment.private_site_deploy) : alltrue([
+        environment.repository == "cocreiamo-private",
+        environment.deployment_branch_policy[0].custom_branch_policies,
+        !environment.deployment_branch_policy[0].protected_branches,
+      ])
+    ])
+    error_message = "Each site Environment of the private monorepo is entered by a custom branch rule alone."
+  }
+
+  assert {
+    condition     = toset(keys(github_repository_environment_deployment_policy.private_site_deploy_from_main)) == toset(keys(github_repository_environment.private_site_deploy))
+    error_message = "Each site Environment has exactly one branch rule."
+  }
+
+  assert {
+    condition = alltrue([
+      for policy in values(github_repository_environment_deployment_policy.private_site_deploy_from_main) :
+      policy.branch_pattern == "main"
+    ])
+    error_message = "The branch rule of each site Environment names the main branch alone."
+  }
+}
+
+run "a_site_deploy_cannot_be_opened_to_another_branch" {
+  command = plan
+
+  variables {
+    private_site_deploy_branch = "*"
+  }
+
+  expect_failures = [var.private_site_deploy_branch]
+}
+
 # The green refs and the release tags of the components are never deleted or
 # moved, for everyone.
 run "green_refs_and_release_tags_are_never_moved_or_deleted" {

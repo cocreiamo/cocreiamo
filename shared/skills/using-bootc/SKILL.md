@@ -27,7 +27,7 @@ How an image on a bootc base, with inner images and nested podman, behaves. Obse
 6. **Mask the units that fail harmlessly in a container.** Not: expecting a clean boot; `bootloader-update`, `polkit`, `systemd-oomd`, `systemd-resolved` and `var-lib-nfs-rpc_pipefs.mount` fail. Unverified: whether masking them in the image gives a clean container run; in the product repository they were not yet masked, so a container run still reported them failed..
 7. **Health checks of the inner containers work with the two capabilities of rule 5.** Observed on 2026-11-27: inner containers became healthy through their declared checks, a readiness target was reached, and a failing check restarted its container (`HealthOnFailure=kill` with `Restart=always`). Not: the earlier finding that checks never passed; that was the missing second capability.
 8. **Running such an image with its health check needs no full privilege; keep the options of the run in one declared list that a test refuses to exceed.** Observed on 2026-11-30 on a hosted runner: with `SYS_ADMIN`, `SYS_PTRACE`, `/dev/fuse` and volumes the engine inside reached `healthy`. The device is for the fuse overlay fallback. `--pids-limit 0` is needed: without it the inner runtime fails with "controller pids is not available under .../cgroup.controllers", although the outer container's cgroup holds `pids`; why was not read. Not: `--privileged`. Unverified: a Docker launcher whose daemon runs as root (`SYS_ADMIN` would then be real), Testcontainers inside the image.
-9. Unverified: `bootc-image-builder`, a read-only root (it failed together with podman secrets), a TPM or `systemd-creds`, and a rootless inner podman under `systemctl --user`. Logically bound images need a booted host with root podman (read, not run)..
+9. Unverified: `bootc-image-builder`, a read-only root (it failed together with podman secrets), a TPM or `systemd-creds`, and a rootless inner podman under `systemctl --user`. The documentation of logically bound images says: an image is bound by a symlink in `/usr/lib/bootc/bound-images.d` to a Quadlet `.image` or `.container` file; the images are pulled at `bootc upgrade` or `bootc switch`; at `bootc install` they must be in `/var/lib/containers`; bootc cannot be run as non-root. It does not state that a booted host or root podman is needed (the earlier statement of both is dropped); none of this was run..
 
 ## Questions to answer before proposing
 
@@ -38,3 +38,9 @@ How an image on a bootc base, with inner images and nested podman, behaves. Obse
 ## Where the result goes
 
 The image and its build to the repository's own directories. Related skills: `using-podman`, `using-quadlet`.
+
+## Sources
+
+- https://bootc.dev/bootc/: what bootc is, stable CLI, the ostree and composefs backends. Read 2026-12-09, bootc version none pinned (the base image ships it).
+- https://bootc.dev/bootc/bootc-logically-bound-images.7.html: bound images, their symlinks, when they are pulled. Read 2026-12-09, bootc version none pinned (the base image ships it).
+- https://bootc.dev/bootc/bootc-building-images.7.html: building derived images and `bootc container lint`; not read, the page answered 404, so rules 1 to 8 rest on observation. Read 2026-12-09, bootc version none pinned.
