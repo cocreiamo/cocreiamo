@@ -150,3 +150,15 @@ jobs:
             The daily drift check found that the resources differ from the code. The record `${{ steps.record.outputs.record }}` holds the plan summary (addresses and actions only, ADR-0008); the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}.
 
             While this pull request is open, the check updates it and opens no other. The record stays open until a plan of every unit reports no difference.
+
+  # A failed scheduled run is told to someone: one work record, updated while it is open
+  # (skills/scheduling-checks, the guard scheduledFailure).
+  failed-run:
+    needs: [drift, report]
+    if: ${{ always() && github.event_name == 'schedule' && ((needs.drift.result == 'failure' && needs.drift.outputs.summary != 'true') || needs.report.result == 'failure') }}
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml # zizmor: ignore[self-repository] the workflow of this commit, which is the code under review
+    secrets: inherit # zizmor: ignore[secrets-inherit] the job names the Environment `updates`, whose App key only the default branch reads (using-github-actions, rule 11)

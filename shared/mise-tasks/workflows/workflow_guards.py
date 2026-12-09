@@ -34,6 +34,7 @@ ALLOWED_LIST = Path("infrastructure") / "source-control" / "organization.tf"
 GITHUB_OWNED = {"actions", "github"}
 # The job that the rule of main requires (rules.tf of infrastructure names it).
 REQUIRED_JOB = "required"
+REPORTER = "scheduled-failure.yml"
 KEY = re.compile(r"""^('[^']*'|"[^"]*"|[^\s'"#\-][^:]*|-[^\s:][^:]*):(?:\s+(.*))?$""")
 
 
@@ -401,6 +402,44 @@ def allowed_action_faults(name, document, patterns):
     return faults
 
 
+def scheduled_failure_faults(name, document):
+    """A workflow that runs on a schedule has a job that calls the reusable workflow which opens
+    the work record of a failed run; it waits for every other job and runs whatever they did,
+    for the schedule only. The good case is declared; a workflow without it is the fault."""
+    if "schedule" not in triggers(document) or name == REPORTER:
+        return []
+    jobs = jobs_of(document)
+    callers = {
+        job_id: job
+        for job_id, job in jobs.items()
+        if isinstance(job, dict) and str(job.get("uses", "")).endswith(f"/{REPORTER}")
+    }
+    if not callers:
+        return [
+            (
+                f"{name}: runs on a schedule and has no job that calls {REPORTER}; add the job "
+                "of drift.yml's `failed-run`, so a failed scheduled run opens a work record"
+            )
+        ]
+    faults = []
+    for job_id, job in callers.items():
+        needs = job.get("needs") or []
+        if isinstance(needs, str):
+            needs = [n.strip() for n in needs.strip("[]").split(",") if n.strip()]
+        needs = set(needs)
+        others = set(jobs) - set(callers)
+        if others - needs:
+            faults.append(
+                f"{name}: job {job_id} does not wait for {sorted(others - needs)}; "
+                "list every other job in its needs"
+            )
+        condition = str(job.get("if", ""))
+        for part in ("always()", "github.event_name == 'schedule'", "failure"):
+            if part not in condition:
+                faults.append(f"{name}: the if of job {job_id} lacks {part!r}")
+    return faults
+
+
 GUARDS = {
     "pullRequestTarget": pull_request_target_faults,
     "shellExpression": shell_expression_faults,
@@ -411,6 +450,7 @@ GUARDS = {
     "hostedRunner": runner_faults,
     "mergeQueue": merge_queue_faults,
     "hardenedRunner": hardened_runner_faults,
+    "scheduledFailure": scheduled_failure_faults,
 }
 ALLOWED_GUARD = "allowedActions"
 

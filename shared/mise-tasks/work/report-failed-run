@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+#MISE description="Write the failure of a scheduled run as a problem report for the pull request the workflow opens, or updates when one is open"
+#
+# The one mechanism by which a failed scheduled run is told to someone
+# (skills/scheduling-checks). It writes a record under work/ and says the branch in
+# GITHUB_OUTPUT; the step that follows commits it, signed, and opens or updates the pull
+# request. One record exists per workflow, found by its `source` field: an open pull request
+# of the workflow is updated, else a record already open on the default branch gets a new
+# line, else a record is opened. A line names the failed jobs and steps, never a value.
+#
+# Needs GH_TOKEN (to read the run and the open pull requests), GITHUB_REPOSITORY,
+# GITHUB_RUN_ID, GITHUB_WORKFLOW and GITHUB_SERVER_URL. Run from the root of the repository.
+set -euo pipefail
+
+repo="${GITHUB_REPOSITORY:?}"
+run_id="${GITHUB_RUN_ID:?}"
+workflow="${GITHUB_WORKFLOW:?}"
+run="${GITHUB_SERVER_URL:?}/$repo/actions/runs/$run_id"
+base="${DEFAULT_BRANCH:-main}"
+now="$(date -u +%Y-%m-%dT%H:%MZ)"
+day="${now%%T*}"
+who="platform / scheduled-run-report (none)"
+slug="$(tr '[:upper:]' '[:lower:]' <<<"$workflow" | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//')"
+source="scheduled-run:$slug"
+
+failed="$(gh api "repos/$repo/actions/runs/$run_id/jobs" --paginate \
+    --jq '.jobs[] | select(.conclusion == "failure") | .name + (if ([.steps[]? | select(.conclusion == "failure")] | length) > 0 then " (" + ([.steps[] | select(.conclusion == "failure") | .name] | join(", ")) + ")" else "" end)' |
+    tr '\n' ';' | sed 's/;$//; s/;/; /g')"
+failed="${failed:-no job is marked failed}"
+line="- $now, $who: failed, $failed, $run."
+
+open="$(gh pr list --repo "$repo" --state open --base "$base" --json number,headRefName \
+    --jq "[.[] | select(.headRefName | test(\"^failed-run/$slug-[0-9]{4}-[0-9]{2}-[0-9]{2}\$\"))] | first // empty")"
+branch="failed-run/$slug-$day"
+record="work/$day-scheduled-run-$slug-failed.md"
+before=""
+if [ -n "$open" ]; then
+    branch="$(jq -r .headRefName <<<"$open")"
+    record="work/${branch: -10}-scheduled-run-$slug-failed.md"
+    before="$(gh api "repos/$repo/contents/$record?ref=$branch" --jq .content | base64 -d)"
+else
+    for path in work/*.md; do
+        [ -f "$path" ] || continue
+        if grep -qx "source: \"$source\"" "$path" && grep -qE '^state: (open|in-progress)$' "$path"; then
+            record="$path"
+            before="$(cat "$path")"
+            break
+        fi
+    done
+fi
+
+mkdir -p work
+if [ -n "$before" ]; then
+    printf '%s\n%s\n' "$before" "$line" >"$record"
+else
+    cat >"$record" <<TEXT
+---
+type: problem-report
+state: open
+owner: platform
+author: $who
+created: "$day"
+priority: high
+outcome: change
+source: "$source"
+---
+
+# A scheduled run of $workflow failed
+
+## Description
+
+A scheduled run of the workflow \`$workflow\` failed (skills/scheduling-checks). Every later failure of it adds a line to the Log and opens no other record. It is closed when the cause is fixed and a scheduled run is green again.
+
+## Evidence
+
+$failed, $run.
+
+## Log
+
+$line
+TEXT
+fi
+
+{
+    echo "branch=$branch"
+    echo "record=$record"
+    echo "title=chore: record the failed scheduled run of $workflow"
+} >>"${GITHUB_OUTPUT:-/dev/null}"

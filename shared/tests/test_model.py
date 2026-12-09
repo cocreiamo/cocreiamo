@@ -276,7 +276,7 @@ def test_R5_fitness_markers_complete_detects_violation():
 # ---- R6: every command of the check task is the check of a requirement ----------
 
 SCRIPTS = (
-    "mise-tasks/secrets/check mise-tasks/workflows/check"
+    "mise-tasks/secrets/check mise-tasks/workflows/check mise-tasks/work/report-failed-run"
     " hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python"
     " hooks/refuse-github-polling hooks/lib/commands.sh"
     " hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/components/update-imports mise-tasks/security/show-zap-targets mise-tasks/github/export-backup mise-tasks/github/check-backup"
@@ -410,6 +410,7 @@ CHECKS = {
         "everyJobHasTimeout",
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
+        "aFailedScheduledRunOpensOrUpdatesOneWorkRecord",
         "everyJobHardensItsRunnerFirst",
         "everyActionIsOnTheOrganizationsAllowedList",
     ],
