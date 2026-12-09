@@ -136,7 +136,7 @@ Exit: the three Apps exist and the coordinator one is gone, issues are off, the 
 
 ### Phase 4: the sites family
 
-sites, cocreiamo-www, iambilotta-www, status, build-cache and publish adopt the operating model (consumer alignment, `work/`, requirements one file each, traceability).
+sites, cocreiamo-www, mellow-river-www, status, build-cache and publish adopt the operating model (consumer alignment, `work/`, requirements one file each, traceability).
 
 Exit: each repository of the family passes the shared checks and keeps its backlog in `work/`.
 
