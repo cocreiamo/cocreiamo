@@ -6,6 +6,8 @@ words: "«ricorda breakglass deve sempre essere possibile almeno per noi come pr
 supersedes: none
 authorises: []
 scope: "the organization's repositories, their workflows and rulesets"
+class: "none: no standing authorisation is granted"
+end: "until revoked"
 alternatives:
   - "No break-glass, every change through a pull request: not chosen, a block that breaks the checks would also block the pull request that removes it."
   - "A standing bypass of the rulesets for the owners: not chosen, a bypass used every day stops being an exception; the way out is used only when the normal path is blocked, and is logged."
