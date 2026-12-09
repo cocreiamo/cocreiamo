@@ -213,15 +213,31 @@ MIGRATE = run_text(
 )
 
 
-def test_the_migrations_are_applied_before_the_code_that_needs_them(tmp_path):
+MIGRATE_ORDER = [
+    "wrangler d1 migrations apply status --remote",
+    "wrangler deploy",
+]
+
+
+def migrate_calls(tmp_path, step):
     stand = StandIns(tmp_path)
     stand.add("npx")
-    result = bash(stand, MIGRATE, tmp_path)
+    result = bash(stand, step, tmp_path)
     assert result.returncode == 0
-    assert stand.calls("npx") == [
-        "wrangler d1 migrations apply status --remote",
-        "wrangler deploy",
-    ]
+    return stand.calls("npx")
+
+
+def test_the_migrations_are_applied_before_the_code_that_needs_them(tmp_path):
+    assert migrate_calls(tmp_path, MIGRATE) == MIGRATE_ORDER
+
+
+def test_the_migrations_are_applied_before_the_code_that_needs_them_detects_violation(
+    tmp_path,
+):
+    lines = MIGRATE.splitlines()
+    first, second = (i for i, x in enumerate(lines) if x.startswith("npx wrangler"))
+    lines[first], lines[second] = lines[second], lines[first]
+    assert migrate_calls(tmp_path, "\n".join(lines) + "\n") != MIGRATE_ORDER
 
 
 def test_the_migrations_are_applied_before_the_code_that_needs_them_failed_migration_stops_the_deploy(
@@ -348,6 +364,7 @@ KEY = run_text("check.yml", 'echo "value=$(sed')
 def cache_key(tmp_path, file_text, variable):
     (tmp_path / "keys.toml").write_text(file_text)
     output = tmp_path / "output"
+    output.unlink(missing_ok=True)
     bash(
         StandIns(tmp_path),
         KEY,
@@ -397,14 +414,27 @@ def calls_of_check(workflow_text):
     return found
 
 
+def empty_keys(tmp_path, asked, read):
+    return [
+        (variable, file)
+        for variable, file in asked
+        if cache_key(tmp_path, read(file), variable) == "value="
+    ]
+
+
 def test_every_cache_key_a_workflow_asks_for_is_not_empty(tmp_path):
     asked = []
     for workflow in WORKFLOWS.glob("*.yml"):
         asked += calls_of_check(workflow.read_text())
     assert asked, "the callers of check.yml set a key"
-    for variable, file in asked:
-        text = (ROOT.parent / file).read_text()
-        assert cache_key(tmp_path, text, variable) != "value=", (variable, file)
+    assert empty_keys(tmp_path, asked, lambda f: (ROOT.parent / f).read_text()) == []
+
+
+def test_every_cache_key_a_workflow_asks_for_is_not_empty_detects_violation(tmp_path):
+    asked = [("PINNED", "keys.toml"), ("RENAMED", "keys.toml")]
+    assert empty_keys(tmp_path, asked, lambda f: 'PINNED = "1"\n') == [
+        ("RENAMED", "keys.toml")
+    ]
 
 
 # ---- publish.yml: the one call of the release copy ---------------------------------------------
@@ -469,24 +499,62 @@ def deploy_steps(worker):
     return re.split(r"(?m)^      (?=- )", job)[1:]
 
 
+def deploy_faults(steps, worker):
+    """What lacks to a deploy: the smoke test as the step after it and a rollback that
+    follows only the failure of that smoke test."""
+    faults = []
+    at = next(i for i, s in enumerate(steps) if DEPLOY_STEP[worker] in s)
+    smoke, rollback = ([*steps[at + 1 : at + 3], "", ""])[:2]
+    if "id: smoke" not in smoke or "curl" not in smoke or "exit 1" not in smoke:
+        faults.append("the step after the deploy is not the smoke test")
+    if "wrangler rollback" not in rollback:
+        faults.append("the step after the smoke test is not the rollback")
+    if (
+        "failure()" not in rollback
+        or "steps.smoke.outcome == 'failure'" not in rollback
+    ):
+        faults.append("the rollback does not follow the failure of the smoke test")
+    if "wrangler rollback" in "".join(steps[: at + 2]):
+        faults.append("a rollback comes before the smoke test")
+    return faults
+
+
 @pytest.mark.parametrize("worker", WORKERS)
 def test_the_smoke_test_is_the_step_after_the_deploy_and_the_rollback_follows_its_failure(
     worker,
 ):
+    assert deploy_faults(deploy_steps(worker), worker) == []
+
+
+@pytest.mark.parametrize("worker", WORKERS)
+def test_the_smoke_test_is_the_step_after_the_deploy_and_the_rollback_follows_its_failure_detects_violation(
+    worker,
+):
     steps = deploy_steps(worker)
     at = next(i for i, s in enumerate(steps) if DEPLOY_STEP[worker] in s)
-    smoke, rollback = steps[at + 1], steps[at + 2]
-    assert "id: smoke" in smoke
-    assert "curl" in smoke and "exit 1" in smoke
-    assert "wrangler rollback" in rollback
-    assert "failure()" in rollback and "steps.smoke.outcome == 'failure'" in rollback
-    assert "wrangler rollback" not in "".join(steps[: at + 2])
+    assert deploy_faults([*steps[: at + 1], *steps[at + 2 :]], worker)
+    swapped = [*steps[: at + 1], steps[at + 2], steps[at + 1], *steps[at + 3 :]]
+    assert deploy_faults(swapped, worker)
+    always = steps[at + 2].replace("steps.smoke.outcome == 'failure'", "true")
+    assert deploy_faults([*steps[: at + 2], always, *steps[at + 3 :]], worker)
+
+
+def holds_a_secret(smoke):
+    return "secrets." in smoke or "CLOUDFLARE_API_TOKEN" in smoke
 
 
 @pytest.mark.parametrize("worker", WORKERS)
 def test_the_smoke_test_holds_no_secret(worker):
     smoke = next(s for s in deploy_steps(worker) if "id: smoke" in s)
-    assert "secrets." not in smoke and "CLOUDFLARE_API_TOKEN" not in smoke
+    assert not holds_a_secret(smoke)
+
+
+@pytest.mark.parametrize("worker", WORKERS)
+def test_the_smoke_test_holds_no_secret_detects_violation(worker):
+    smoke = next(s for s in deploy_steps(worker) if "id: smoke" in s)
+    assert holds_a_secret(
+        smoke + "\n  env:\n    T: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n"
+    )
 
 
 def smoke_run(tmp_path, worker, code, header, body):
@@ -526,4 +594,23 @@ def test_the_smoke_test_of_status_checks_the_data_of_the_page(tmp_path):
 def test_the_smoke_test_of_build_cache_needs_both_refusals(tmp_path):
     # The stand-in answers 404 not_found to everything: the 401 probe must fail it.
     _, result = smoke_run(tmp_path, "build-cache", 404, "", '{"error":"not_found"}')
+    assert result.returncode == 1
+
+
+def test_the_smoke_test_of_sites_passes_on_a_page_and_fails_on_an_error_detects_violation(
+    tmp_path,
+):
+    _, result = smoke_run(tmp_path, "sites", 500, "Content-Type: text/plain", "error")
+    assert result.returncode == 1
+
+
+def test_the_smoke_test_of_status_checks_the_data_of_the_page_detects_violation(
+    tmp_path,
+):
+    _, result = smoke_run(tmp_path, "status", 200, "", "{}")
+    assert result.returncode == 1
+
+
+def test_the_smoke_test_of_build_cache_needs_both_refusals_detects_violation(tmp_path):
+    _, result = smoke_run(tmp_path, "build-cache", 500, "", '{"error":"x"}')
     assert result.returncode == 1

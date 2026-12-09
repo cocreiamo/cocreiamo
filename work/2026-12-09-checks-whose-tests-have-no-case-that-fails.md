@@ -3,7 +3,7 @@ id: "2026-12-09-checks-whose-tests-have-no-case-that-fails"
 scope: .
 title: "Fifteen verification tests of shared/ have no companion that feeds them a violation"
 type: work-item
-state: open
+state: done
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: normal
@@ -37,3 +37,5 @@ Verified by: the strengthened R4 red on a test added without companion, green on
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
 - 2026-12-09T00:00Z stabilisation agent: companions added for fourteen of the fifteen (the fifteenth, the deploy workflow named by the folder, is a variant of a base that already has one), each feeding the check a mutated artefact and asserting the fault; R4 is not yet strengthened (45 verification tests, bases and variants, still have no companion: its shrink-only list is the open part, so the item stays open)
+- 2026-12-09T00:00Z stabilisation agent: R4 now reads every test of shared/tests (not only test_R*): a test with no companion must be a case of one that has it or be in the shrink-only EXCEPTIONS list of test_model.py, now 8 names (from 45) in two families whose every case is itself a refusal; companions added for clean, tidy, pre-commit, link check, migrations, cache key, ADR check, dispatcher switch, events, tree files; a defect of the cache-key helper (an output file never emptied between calls, hiding an empty key) fixed. Acceptance: met except the list is 8, not 0
+- 2026-12-09T00:00Z stabilisation agent: the two dispatcher families each got a companion per test; the exception list of R4 is empty. Acceptance met; closed

@@ -5,7 +5,9 @@ package EveryCheckSeenToFail {
     requirement <'R4'> everyCheckSeenToFail {
         doc /* Every test that verifies a requirement shall have a case
              * that feeds the check a deliberately wrong input and shows
-             * that the check reports the fault. */
+             * that the check reports the fault. A test that is a case of a
+             * test that has one is covered; any other test without one is
+             * named in a list that only shrinks. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-11-28-fitness-functions-are-architectural"; }
         @Characteristics { type = RequirementType::quality; rationale = "A check never seen to fail may be checking nothing."; }

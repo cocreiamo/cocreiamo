@@ -72,7 +72,8 @@ def repo(tmp_path):
 # ---- clean ---------------------------------------------------------------------------------
 
 
-def test_clean_removes_only_the_caches(stand, repo):
+def clean_faults(stand, repo, commands):
+    """The paths a clean by `commands` removes that it must keep, or keeps that it must remove."""
     stand.add("bazelisk")
     removed = ["a/.cache/x", "a/b/.ruff_cache/x", ".pytest_cache/x", ".cache/x"]
     kept = [
@@ -90,13 +91,24 @@ def test_clean_removes_only_the_caches(stand, repo):
     (repo / "docs").mkdir()
     (repo / "docs" / ".cache").write_text("tracked")
     git(repo, "add", "docs/.cache", "plain/file.txt")
-    result = run_task(stand, "clean", repo)
+    result = run_commands(stand, commands, repo)
     assert result.returncode == 0, result.stderr
     assert stand.calls("bazelisk") == ["clean"]
-    for name in removed:
-        assert not (repo / name).exists(), name
-    for name in kept + ["docs/.cache"]:
-        assert (repo / name).exists(), name
+    return [n for n in removed if (repo / n).exists()] + [
+        n for n in kept + ["docs/.cache"] if not (repo / n).exists()
+    ]
+
+
+def test_clean_removes_only_the_caches(stand, repo):
+    assert clean_faults(stand, repo, commands_of("clean")) == []
+
+
+def test_clean_removes_only_the_caches_detects_violation(stand, repo):
+    careless = [
+        c.replace(" ':(exclude,glob)third_party/**'", "") for c in commands_of("clean")
+    ]
+    assert careless != commands_of("clean")
+    assert clean_faults(stand, repo, careless) == ["third_party/p/.cache/x"]
 
 
 def test_clean_removes_only_the_caches_tracked_file_inside(stand, repo):
@@ -111,7 +123,7 @@ def test_clean_removes_only_the_caches_tracked_file_inside(stand, repo):
 # ---- git:tidy -------------------------------------------------------------------------------
 
 
-def test_tidy_removes_only_branches_whose_remote_is_gone(stand, tmp_path):
+def tidy_survivors(stand, tmp_path, commands):
     remote = tmp_path / "remote.git"
     subprocess.run(
         ["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True
@@ -131,11 +143,31 @@ def test_tidy_removes_only_branches_whose_remote_is_gone(stand, tmp_path):
     worktree = tmp_path / "wt-merged"
     git(clone, "worktree", "add", "-q", str(worktree), "merged")
     git(remote, "branch", "-D", "merged")
-    result = run_task(stand, "git:tidy", clone)
-    assert result.returncode == 0, result.stderr
+    result = run_commands(stand, commands, clone)
     branches = git(clone, "branch", "--format=%(refname:short)").stdout.split()
-    assert sorted(branches) == ["alive", "local-only", "main"]
-    assert not worktree.exists()
+    return result.returncode, sorted(branches), worktree.exists()
+
+
+def test_tidy_removes_only_branches_whose_remote_is_gone(stand, tmp_path):
+    assert tidy_survivors(stand, tmp_path, commands_of("git:tidy")) == (
+        0,
+        ["alive", "local-only", "main"],
+        False,
+    )
+
+
+def test_tidy_removes_only_branches_whose_remote_is_gone_detects_violation(
+    stand, tmp_path
+):
+    everything = [
+        c.replace('$2 == "[gone]"', '$2 != "[gone]"') for c in commands_of("git:tidy")
+    ]
+    assert everything != commands_of("git:tidy")
+    assert tidy_survivors(stand, tmp_path, everything) != (
+        0,
+        ["alive", "local-only", "main"],
+        False,
+    )
 
 
 def test_tidy_removes_only_branches_whose_remote_is_gone_checked_out_branch(
@@ -186,14 +218,33 @@ def test_the_pre_commit_hook_gives_each_formatter_only_its_files_empty_index(
     )
 
 
-def test_the_pre_commit_hook_gives_each_formatter_only_its_files(formatters, repo):
+def hook_calls(formatters, repo, commands):
     stage(repo, **{"a.toml": "a = 1\n", "b.py": "x = 1\n", "c.md": "# c\n"})
-    result = run_task(formatters, "pre-commit", repo)
+    result = run_commands(formatters, commands, repo)
     assert result.returncode == 0, result.stderr
-    assert formatters.calls("taplo") == ["fmt --check a.toml"]
-    ruff = formatters.calls("ruff")
-    assert ruff == ["check b.py", "format --check b.py"]
-    assert formatters.calls("prettier") == ["--check --ignore-unknown a.toml b.py c.md"]
+    return {t: formatters.calls(t) for t in ("taplo", "ruff", "prettier")}
+
+
+HOOK_CALLS = {
+    "taplo": ["fmt --check a.toml"],
+    "ruff": ["check b.py", "format --check b.py"],
+    "prettier": ["--check --ignore-unknown a.toml b.py c.md"],
+}
+
+
+def test_the_pre_commit_hook_gives_each_formatter_only_its_files(formatters, repo):
+    assert hook_calls(formatters, repo, commands_of("pre-commit")) == HOOK_CALLS
+
+
+def test_the_pre_commit_hook_gives_each_formatter_only_its_files_detects_violation(
+    formatters, repo
+):
+    unfiltered = [
+        c.replace("grep -E '\\.toml$' | ", "") for c in commands_of("pre-commit")
+    ]
+    assert unfiltered != commands_of("pre-commit")
+    calls = hook_calls(formatters, repo, unfiltered)
+    assert calls["taplo"] != HOOK_CALLS["taplo"]
     assert formatters.calls("typos") == ["a.toml b.py c.md"]
 
 
@@ -495,10 +546,9 @@ def test_the_run_task_serves_only_a_workspace_of_the_monorepo_detects_violation(
 # ---- links:check, vulnerabilities:scan -----------------------------------------------------------
 
 
-def test_the_link_check_finds_a_dead_relative_link(tmp_path):
+def link_check_finds_dead_link(tmp_path, command):
     (tmp_path / "ok.md").write_text("[a](other.md)\n")
     (tmp_path / "other.md").write_text("x\n")
-    command = commands_of("links:check")[0]
     clean = subprocess.run(
         ["bash", "-c", command],
         cwd=tmp_path,
@@ -515,7 +565,18 @@ def test_the_link_check_finds_a_dead_relative_link(tmp_path):
         text=True,
         check=False,
     )
-    assert dead.returncode != 0
+    return dead.returncode != 0
+
+
+def test_the_link_check_finds_a_dead_relative_link(tmp_path):
+    assert link_check_finds_dead_link(tmp_path, commands_of("links:check")[0])
+
+
+def test_the_link_check_finds_a_dead_relative_link_detects_violation(tmp_path):
+    command = commands_of("links:check")[0]
+    blind = command.replace("'**/*.md'", "'**/*.nothing'")
+    assert blind != command
+    assert not link_check_finds_dead_link(tmp_path, blind)
 
 
 def scan_faults(stand, tmp_path, commands):
@@ -574,15 +635,27 @@ def adr_folder(root, name, text):
     (folder / "docs" / "adr" / "0001-a-decision.md").write_text(text)
 
 
-def test_every_adr_of_a_folder_is_well_formed(stand, tmp_path):
+def adr_check(stand, tmp_path, commands):
     adr_folder(tmp_path, "good", GOOD_ADR)
     adr_folder(tmp_path, "bad", "garbage\n")
     (tmp_path / "none").mkdir()
-    result = run_task(stand, "adr:check", tmp_path, FOLDERS="good bad none")
+    return run_commands(stand, commands, tmp_path, FOLDERS="good bad none")
+
+
+def test_every_adr_of_a_folder_is_well_formed(stand, tmp_path):
+    result = adr_check(stand, tmp_path, commands_of("adr:check"))
     assert result.returncode != 0, (
         "a malformed record in one folder fails the task for all"
     )
     assert "bad" in result.stderr + result.stdout
+
+
+def test_every_adr_of_a_folder_is_well_formed_detects_violation(stand, tmp_path):
+    forgiving = [c.replace("|| status=1", "|| true") for c in commands_of("adr:check")]
+    assert forgiving != commands_of("adr:check")
+    assert adr_check(stand, tmp_path, forgiving).returncode == 0, (
+        "a task that forgets a failed folder passes a malformed record"
+    )
 
 
 def test_every_adr_of_a_folder_is_well_formed_passes_when_well_formed(stand, tmp_path):

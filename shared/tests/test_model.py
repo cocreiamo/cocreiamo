@@ -172,32 +172,38 @@ def test_R3_every_test_verifies_a_requirement_detects_violation():
 
 # ---- R4: every check seen to fail ---------------------------------------------------
 
-# Verifications that have no companion that shows them failing, each with the
-# reason, in this one place.
+# Verification tests that have no companion that shows them failing, each with the
+# reason, in this one place. The list only shrinks: a test is added to it never, and
+# a name whose test gains a companion (or is renamed) must leave it. It is empty.
 EXCEPTIONS = {}
 
 
 def checks_without_companion(names, exceptions):
-    """Faults of the pairing of checks and companions: a check without its
-    companion, a companion without its check, an exception that is not needed."""
-    checks = {
-        n for n in names if n.startswith("test_R") and not n.endswith(NEGATIVE_SUFFIX)
-    }
+    """Faults of the pairing of verification tests and companions: a test with no
+    companion, that is not an exception and is not a case (a name that extends the
+    name of a test that has a companion); a companion without its test; an exception
+    that is not needed."""
+    checks = {n for n in names if not n.endswith(NEGATIVE_SUFFIX)}
     companions = {n for n in names if n.endswith(NEGATIVE_SUFFIX)}
+    guarded = {c.removesuffix(NEGATIVE_SUFFIX) for c in companions} & checks
+
+    def covered(n):
+        return n in guarded or any(n.startswith(f"{b}_") for b in guarded)
+
     faults = [
         f"{n} has no {n + NEGATIVE_SUFFIX}"
         for n in sorted(checks)
-        if n + NEGATIVE_SUFFIX not in companions and n not in exceptions
+        if not covered(n) and n not in exceptions
     ]
     faults += [
         f"{c} has no check named {c.removesuffix(NEGATIVE_SUFFIX)}"
         for c in sorted(companions)
-        if c.startswith("test_R") and c.removesuffix(NEGATIVE_SUFFIX) not in checks
+        if c.removesuffix(NEGATIVE_SUFFIX) not in checks
     ]
     faults += [
-        f"exception {n} is not a check, or has a companion, or has no reason"
+        f"exception {n} is not a test, or is covered, or has no reason"
         for n, reason in sorted(exceptions.items())
-        if n not in checks or n + NEGATIVE_SUFFIX in companions or not reason
+        if n not in checks or covered(n) or not reason
     ]
     return faults
 
@@ -216,7 +222,13 @@ def test_R4_every_check_seen_to_fail_detects_violation():
     assert checks_without_companion({check}, {check: "why"}) == []
     assert checks_without_companion({check}, {check: ""})
     assert checks_without_companion({check, companion}, {check: "why"})
-    assert checks_without_companion({"test_helper_x"}, {}) == []
+    # a test that verifies something other than a test_R is held to it too
+    assert checks_without_companion({"test_the_thing_is_checked"}, {})
+    # a case of a test that has a companion is covered; a case of one without is not
+    base = "test_the_thing_is_checked"
+    cases = {base, base + NEGATIVE_SUFFIX, base + "_empty_input"}
+    assert checks_without_companion(cases, {}) == []
+    assert checks_without_companion({base, base + "_empty_input"}, {})
 
 
 # ---- R5: fitness-function markers (the pilot reports no fault of them) ---------
