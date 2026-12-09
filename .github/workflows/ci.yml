@@ -108,19 +108,21 @@ jobs:
       mise-version: 2026.11.16
       timeout-minutes: 15
 
-  # The checks of each affected component that are not yet Bazel targets: the model, the lint, the trace.
+  # The checks of each affected component that are not yet Bazel targets: the model, the lint, the trace. A folder with the task
+  # `static:check` (shared/) is two jobs, its checks and its tests, which run together (running-tests rule 5); each has the whole budget.
   folders:
     needs: changes
     if: needs.changes.outputs.components != '[]'
     strategy:
       fail-fast: false
       matrix:
-        folder: ${{ fromJSON(needs.changes.outputs.components) }}
+        include: ${{ fromJSON(needs.changes.outputs.checks) }}
     permissions:
       contents: read
     uses: ./.github/workflows/check.yml # zizmor: ignore[self-repository]
     with:
       folder: ${{ matrix.folder }}
+      task: ${{ matrix.task }}
       mise-version: 2026.11.16
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION

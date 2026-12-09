@@ -31,3 +31,4 @@ Done when one page names the components with their objectives and the steps, and
 ## Log
 
 - 2026-12-04T09:53Z opened by author / architecture-profile-dsomm (sonnet) from cocreiamo: gap of the profile of OWASP DSOMM 5.1.0
+- 2026-12-09T11:00Z audit / platform-folders (sonnet) from cocreiamo: audit of the platform folders (major): Finding: the state, every key and every encrypted secret depend on one Google Cloud project, and the decision recorded in `configured-by-hand.yaml` not to copy the state covers the state but not the keys. The plan must say what is lost for good if the project is suspended or deleted and what the founder keeps outside it. Work started in `a-lost-google-project-has-no-recovery-path-in-the-open` and `state-restore-has-never-been-drilled`.

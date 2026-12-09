@@ -33,3 +33,4 @@ A key that only reads lists the checks without the identifier that the provider 
 ## Log
 
 - 2026-12-03, platform / phase-3-work-records (opus): moved here from `gaps.toml`, entry GAP-008; the entry is deleted.
+- 2026-12-09T11:00Z audit / platform-folders (sonnet) from cocreiamo: audit of the platform folders (major): Finding: because of this gap the unit `monitoring/` is left out of what the pipeline compares, so the one heartbeat that watches the drift check is itself unwatched: a change made in the console, or a deleted check, shows at no plan. See `heartbeats-for-every-scheduled-run`; a way is to adopt the check through a key with the permission to read it and then put the unit back.
