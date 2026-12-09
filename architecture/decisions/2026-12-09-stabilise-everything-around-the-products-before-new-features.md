@@ -6,6 +6,8 @@ words: '«si per tutto» (to the readiness report, the error-budget-style policy
 supersedes: none
 authorises: []
 scope: "the public and private monorepos, except anima and features of client sites not asked for"
+class: "none: no standing authorisation is granted"
+end: "event: the freeze is lifted by the counts of the stabilisation policy"
 alternatives:
   - "A maturity scorecard product (Backstage Tech Insights, Cortex, OpsLevel): not chosen, Backstage needs a server of ours and the others are hosted services; the report is generated from the checks that exist."
   - "Stabilise by feeling, case by case: not chosen, the freeze lifts on counts written beforehand, as an error-budget policy does."
