@@ -416,8 +416,10 @@ def scheduled_failure_faults(name, document):
     }
     if not callers:
         return [
-            f"{name}: runs on a schedule and has no job that calls {REPORTER}; add the job "
-            "of drift.yml's `failed-run`, so a failed scheduled run opens a work record"
+            (
+                f"{name}: runs on a schedule and has no job that calls {REPORTER}; add the job "
+                "of drift.yml's `failed-run`, so a failed scheduled run opens a work record"
+            )
         ]
     faults = []
     for job_id, job in callers.items():
