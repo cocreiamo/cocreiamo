@@ -1044,3 +1044,31 @@ def test_code_test_tests_every_directory_that_holds_a_tftest_file_passes_detects
     tree.stand.add("tofu", "exit 1")
     with pytest.raises(AssertionError):
         test_code_test_tests_every_directory_that_holds_a_tftest_file_passes(tree)
+
+
+# ---- Every sealed log has a rule that encrypts it ----------------------------------------
+
+
+def unsealable(task_texts, rules):
+    """The names given to `seal` whose log path no creation rule of SOPS matches: such a log
+    is dropped, not kept (the audit log of the edge platform, 2026-12-06 to 2026-12-08)."""
+    import re
+
+    names = {m for text in task_texts for m in re.findall(r"^\s*seal ([a-z0-9-]+)\s*$", text, re.M)}
+    return sorted(n for n in names if not any(re.match(r, f".cache/pipeline/log/{n}.log") for r in rules))
+
+
+def sops_rules():
+    import re
+
+    return re.findall(r"path_regex: (\S+)", (ROOT / ".sops.yaml").read_text())
+
+
+def test_every_sealed_log_has_a_creation_rule():
+    texts = [p.read_text() for p in (ROOT / "mise-tasks").rglob("*") if p.is_file()]
+    assert unsealable(texts, sops_rules()) == []
+
+
+def test_every_sealed_log_has_a_creation_rule_detects_violation():
+    assert unsealable(["seal edge-audit\n"], [r"^\.cache/pipeline/log/[a-z]+\.log$"]) == ["edge-audit"]
+    assert unsealable(["seal plan\n"], [r"^\.cache/pipeline/log/[a-z]+\.log$"]) == []
