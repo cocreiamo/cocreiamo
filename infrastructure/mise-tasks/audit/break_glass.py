@@ -51,7 +51,7 @@ def load(path):
 
 def instant(text):
     """A moment from an ISO text with or without the Z."""
-    return datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+    return datetime.fromisoformat(str(text))
 
 
 def suite_findings(repository, suites, since):
