@@ -499,24 +499,62 @@ def deploy_steps(worker):
     return re.split(r"(?m)^      (?=- )", job)[1:]
 
 
+def deploy_faults(steps, worker):
+    """What lacks to a deploy: the smoke test as the step after it and a rollback that
+    follows only the failure of that smoke test."""
+    faults = []
+    at = next(i for i, s in enumerate(steps) if DEPLOY_STEP[worker] in s)
+    smoke, rollback = ([*steps[at + 1 : at + 3], "", ""])[:2]
+    if "id: smoke" not in smoke or "curl" not in smoke or "exit 1" not in smoke:
+        faults.append("the step after the deploy is not the smoke test")
+    if "wrangler rollback" not in rollback:
+        faults.append("the step after the smoke test is not the rollback")
+    if (
+        "failure()" not in rollback
+        or "steps.smoke.outcome == 'failure'" not in rollback
+    ):
+        faults.append("the rollback does not follow the failure of the smoke test")
+    if "wrangler rollback" in "".join(steps[: at + 2]):
+        faults.append("a rollback comes before the smoke test")
+    return faults
+
+
 @pytest.mark.parametrize("worker", WORKERS)
 def test_the_smoke_test_is_the_step_after_the_deploy_and_the_rollback_follows_its_failure(
     worker,
 ):
+    assert deploy_faults(deploy_steps(worker), worker) == []
+
+
+@pytest.mark.parametrize("worker", WORKERS)
+def test_the_smoke_test_is_the_step_after_the_deploy_and_the_rollback_follows_its_failure_detects_violation(
+    worker,
+):
     steps = deploy_steps(worker)
     at = next(i for i, s in enumerate(steps) if DEPLOY_STEP[worker] in s)
-    smoke, rollback = steps[at + 1], steps[at + 2]
-    assert "id: smoke" in smoke
-    assert "curl" in smoke and "exit 1" in smoke
-    assert "wrangler rollback" in rollback
-    assert "failure()" in rollback and "steps.smoke.outcome == 'failure'" in rollback
-    assert "wrangler rollback" not in "".join(steps[: at + 2])
+    assert deploy_faults([*steps[: at + 1], *steps[at + 2 :]], worker)
+    swapped = [*steps[: at + 1], steps[at + 2], steps[at + 1], *steps[at + 3 :]]
+    assert deploy_faults(swapped, worker)
+    always = steps[at + 2].replace("steps.smoke.outcome == 'failure'", "true")
+    assert deploy_faults([*steps[: at + 2], always, *steps[at + 3 :]], worker)
+
+
+def holds_a_secret(smoke):
+    return "secrets." in smoke or "CLOUDFLARE_API_TOKEN" in smoke
 
 
 @pytest.mark.parametrize("worker", WORKERS)
 def test_the_smoke_test_holds_no_secret(worker):
     smoke = next(s for s in deploy_steps(worker) if "id: smoke" in s)
-    assert "secrets." not in smoke and "CLOUDFLARE_API_TOKEN" not in smoke
+    assert not holds_a_secret(smoke)
+
+
+@pytest.mark.parametrize("worker", WORKERS)
+def test_the_smoke_test_holds_no_secret_detects_violation(worker):
+    smoke = next(s for s in deploy_steps(worker) if "id: smoke" in s)
+    assert holds_a_secret(
+        smoke + "\n  env:\n    T: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n"
+    )
 
 
 def smoke_run(tmp_path, worker, code, header, body):
@@ -556,4 +594,23 @@ def test_the_smoke_test_of_status_checks_the_data_of_the_page(tmp_path):
 def test_the_smoke_test_of_build_cache_needs_both_refusals(tmp_path):
     # The stand-in answers 404 not_found to everything: the 401 probe must fail it.
     _, result = smoke_run(tmp_path, "build-cache", 404, "", '{"error":"not_found"}')
+    assert result.returncode == 1
+
+
+def test_the_smoke_test_of_sites_passes_on_a_page_and_fails_on_an_error_detects_violation(
+    tmp_path,
+):
+    _, result = smoke_run(tmp_path, "sites", 500, "Content-Type: text/plain", "error")
+    assert result.returncode == 1
+
+
+def test_the_smoke_test_of_status_checks_the_data_of_the_page_detects_violation(
+    tmp_path,
+):
+    _, result = smoke_run(tmp_path, "status", 200, "", "{}")
+    assert result.returncode == 1
+
+
+def test_the_smoke_test_of_build_cache_needs_both_refusals_detects_violation(tmp_path):
+    _, result = smoke_run(tmp_path, "build-cache", 500, "", '{"error":"x"}')
     assert result.returncode == 1
