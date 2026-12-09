@@ -44,14 +44,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          mise run metrics:report-dora -- --write dora.md
-          cat dora.md >> "$GITHUB_STEP_SUMMARY"
+          mise run metrics:report-dora | tee dora.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: dora
           path: dora.md
           if-no-files-found: error
-          retention-days: 90
+          retention-days: 7
 
   # A failed scheduled run is told to someone: one work record, updated while it is open
   # (skills/scheduling-checks, the guard scheduledFailure).

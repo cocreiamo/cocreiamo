@@ -69,7 +69,7 @@ def moment(text):
     """The aware datetime of an ISO 8601 text (a trailing Z allowed), or None."""
     try:
         parsed = datetime.fromisoformat(text)
-    except AttributeError, ValueError:
+    except AttributeError, TypeError, ValueError:
         return None
     return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
 
