@@ -164,14 +164,14 @@ def case_guard_passes():
     unscheduled = GOOD_SCHEDULED.replace("schedule:", "push:", 1).replace(
         '    - cron: "17 4 * * *"\n', ""
     )
-    unscheduled = re.sub(r"  failed-run:.*", "", unscheduled, flags=re.S)
+    unscheduled = re.sub(r"  failed-run:.*", "", unscheduled, flags=re.DOTALL)
     assert faults_of("scheduledFailure", "plain.yml", unscheduled) == []
     assert REUSABLE.is_file()
     assert "workflow_call:" in REUSABLE.read_text()
 
 
 def case_guard_detects_violation():
-    without = re.sub(r"  failed-run:.*", "", GOOD_SCHEDULED, flags=re.S)
+    without = re.sub(r"  failed-run:.*", "", GOOD_SCHEDULED, flags=re.DOTALL)
     assert faults_of("scheduledFailure", "nightly.yml", without)
     for broken in (
         GOOD_SCHEDULED.replace("needs: [check, other]", "needs: [check]"),

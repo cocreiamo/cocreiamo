@@ -25,3 +25,16 @@ run "a_silent_drift_check_is_noticed_within_a_day" {
     error_message = "Somebody must be told."
   }
 }
+
+run "every_scheduled_workflow_is_noticed_when_it_stops" {
+  command = plan
+
+  assert {
+    condition     = length(healthchecksio_check.workflow) == 12
+    error_message = "Each scheduled workflow has its check."
+  }
+  assert {
+    condition     = alltrue([for check in healthchecksio_check.workflow : check.grace <= 6 * 3600 && length(check.channels) == 1])
+    error_message = "A schedule that stopped must be noticed within hours, and somebody must be told."
+  }
+}

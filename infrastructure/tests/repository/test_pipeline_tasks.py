@@ -305,6 +305,46 @@ def test_the_heartbeat_calls_only_the_address_of_the_service_other_address(tree,
     assert tree.stand.calls("curl") == []
 
 
+def hand_over(tree, urls):
+    tree.stand.add(
+        "terragrunt", f"printf '%s' '{urls}'" if urls is not None else "exit 1"
+    )
+    tree.stand.add("gh")
+    tree.write("monitoring/terragrunt.hcl")
+    return tree.run("pipeline/heartbeat-handover")
+
+
+def test_the_heartbeat_addresses_reach_only_the_environment_through_stdin(tree):
+    urls = (
+        '{"backup":"https://hc-ping.com/0a1b-2c","mirror":"https://hc-ping.com/3d4e"}'
+    )
+    result = hand_over(tree, urls)
+    assert result.returncode == 0, result.stderr
+    (call,) = tree.stand.calls("gh")
+    assert "secret set HEARTBEAT_URLS" in call and "--env updates" in call
+    assert "hc-ping" not in call + result.stdout + result.stderr
+
+
+@pytest.mark.parametrize(
+    "urls",
+    [
+        "{}",
+        "[]",
+        '{"a":"http://hc-ping.com/0a"}',
+        '{"a":"https://example.org/0a"}',
+        "",
+        None,
+    ],
+)
+def test_the_heartbeat_addresses_reach_only_the_environment_through_stdin_other_address(
+    tree, urls
+):
+    result = hand_over(tree, urls)
+    assert result.returncode == 1
+    assert "no addresses yet" in result.stderr
+    assert tree.stand.calls("gh") == []
+
+
 # ---- pipeline:plan --------------------------------------------------------------------------------
 
 
@@ -853,6 +893,22 @@ def test_the_heartbeat_calls_only_the_address_of_the_service_other_address_detec
     with pytest.raises((AssertionError, ValueError, OSError)):
         test_the_heartbeat_calls_only_the_address_of_the_service_other_address(
             tree, "http://hc-ping.com/0a1b"
+        )
+
+
+def test_the_heartbeat_addresses_reach_only_the_environment_through_stdin_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_heartbeat_addresses_reach_only_the_environment_through_stdin(tree)
+
+
+def test_the_heartbeat_addresses_reach_only_the_environment_through_stdin_other_address_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_the_heartbeat_addresses_reach_only_the_environment_through_stdin_other_address(
+            tree, "{}"
         )
 
 

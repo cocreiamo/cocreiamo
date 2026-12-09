@@ -35,6 +35,9 @@ GITHUB_OWNED = {"actions", "github"}
 # The job that the rule of main requires (rules.tf of infrastructure names it).
 REQUIRED_JOB = "required"
 REPORTER = "scheduled-failure.yml"
+HEARTBEAT = "heartbeat.yml"
+HEARTBEAT_STEP = "mise run pipeline:heartbeat"
+HEARTBEAT_UNIT = Path("infrastructure") / "monitoring" / "heartbeat.tf"
 KEY = re.compile(r"""^('[^']*'|"[^"]*"|[^\s'"#\-][^:]*|-[^\s:][^:]*):(?:\s+(.*))?$""")
 
 
@@ -416,8 +419,10 @@ def scheduled_failure_faults(name, document):
     }
     if not callers:
         return [
-            f"{name}: runs on a schedule and has no job that calls {REPORTER}; add the job "
-            "of drift.yml's `failed-run`, so a failed scheduled run opens a work record"
+            (
+                f"{name}: runs on a schedule and has no job that calls {REPORTER}; add the "
+                "job of drift.yml's `failed-run`, so a failed scheduled run opens a work record"
+            )
         ]
     faults = []
     for job_id, job in callers.items():
@@ -438,6 +443,103 @@ def scheduled_failure_faults(name, document):
     return faults
 
 
+def heartbeat_callers(document):
+    return {
+        job_id: job
+        for job_id, job in jobs_of(document).items()
+        if isinstance(job, dict) and str(job.get("uses", "")).endswith(f"/{HEARTBEAT}")
+    }
+
+
+def scheduled_heartbeat_faults(name, document):
+    """A workflow that runs on a schedule pings its heartbeat at the end of a run that went well:
+    a job that calls the reusable workflow, waits for every other job, names its own workflow and
+    runs for the schedule only when a job succeeded and none failed; or a step that runs the
+    heartbeat task of the platform. The good case is declared; a workflow without it is the fault."""
+    if "schedule" not in triggers(document) or name in (REPORTER, HEARTBEAT):
+        return []
+    jobs = jobs_of(document)
+    for job in jobs.values():
+        if any(HEARTBEAT_STEP in str(step.get("run", "")) for step in steps_of(job)):
+            return []
+    callers = heartbeat_callers(document)
+    if not callers:
+        return [
+            (
+                f"{name}: runs on a schedule and tells no heartbeat; add the job "
+                f"`heartbeat` that calls {HEARTBEAT}, so a schedule that stops is noticed"
+            )
+        ]
+    faults = []
+    reporters = {
+        job_id
+        for job_id, job in jobs.items()
+        if isinstance(job, dict) and str(job.get("uses", "")).endswith(f"/{REPORTER}")
+    }
+    for job_id, job in callers.items():
+        needs = job.get("needs") or []
+        if isinstance(needs, str):
+            needs = [n.strip() for n in needs.strip("[]").split(",") if n.strip()]
+        others = set(jobs) - set(callers) - reporters
+        if others - set(needs):
+            faults.append(
+                f"{name}: job {job_id} does not wait for {sorted(others - set(needs))}; "
+                "list every other job in its needs"
+            )
+        condition = str(job.get("if", ""))
+        for part in (
+            "always()",
+            "github.event_name == 'schedule'",
+            "contains(needs.*.result, 'success')",
+            "!contains(needs.*.result, 'failure')",
+        ):
+            if part not in condition:
+                faults.append(f"{name}: the if of job {job_id} lacks {part!r}")
+        given = job.get("with")
+        if not isinstance(given, dict) or str(given.get("check")) != Path(name).stem:
+            faults.append(
+                f"{name}: job {job_id} must pass `check: {Path(name).stem}`, the name of the "
+                "check in infrastructure/monitoring/"
+            )
+    return faults
+
+
+def heartbeat_table(text):
+    """The checks of the scheduled workflows declared in the unit: name to (schedule, grace)."""
+    return {
+        m.group(1): (m.group(2), int(m.group(3)))
+        for m in re.finditer(
+            r'"([\w-]+)"\s*=\s*\{\s*schedule\s*=\s*"([^"]+)",\s*grace\s*=\s*(\d+)\s*\}',
+            text,
+        )
+    }
+
+
+def heartbeat_table_faults(name, document, table):
+    """A workflow that calls the heartbeat has a check declared in code, with its cron."""
+    if not heartbeat_callers(document):
+        return []
+    crons = []
+    on = document.get("on", document.get(True))
+    schedule = on.get("schedule") if isinstance(on, dict) else None
+    for entry in schedule if isinstance(schedule, list) else []:
+        if isinstance(entry, dict):
+            crons.append(str(entry.get("cron")))
+    check = table.get(Path(name).stem)
+    if check is None:
+        return [
+            f"{name}: has no check in {HEARTBEAT_UNIT.as_posix()}; declare it there"
+        ]
+    if crons != [check[0]]:
+        return [
+            (
+                f"{name}: its cron {crons} is not the schedule {check[0]!r} of its check "
+                f"in {HEARTBEAT_UNIT.as_posix()}"
+            )
+        ]
+    return []
+
+
 GUARDS = {
     "pullRequestTarget": pull_request_target_faults,
     "shellExpression": shell_expression_faults,
@@ -449,11 +551,12 @@ GUARDS = {
     "mergeQueue": merge_queue_faults,
     "hardenedRunner": hardened_runner_faults,
     "scheduledFailure": scheduled_failure_faults,
+    "scheduledHeartbeat": scheduled_heartbeat_faults,
 }
 ALLOWED_GUARD = "allowedActions"
 
 
-def faults_of(guard, name, text, patterns=None):
+def faults_of(guard, name, text, patterns=None, table=None):
     """The faults of one guard in one workflow, or of every guard when none is named. The list of
     allowed actions is read only when its patterns are given."""
     try:
@@ -466,6 +569,8 @@ def faults_of(guard, name, text, patterns=None):
     faults = [fault for g in guards for fault in GUARDS[g](name, document)]
     if guard is None and patterns is not None:
         faults += allowed_action_faults(name, document, patterns)
+    if guard in (None, "scheduledHeartbeat") and table is not None:
+        faults += heartbeat_table_faults(name, document, table)
     return faults
 
 
@@ -474,9 +579,11 @@ def check_directory(root, guard=None):
     directory = base / "workflows"
     listed = Path(root) / ALLOWED_LIST
     patterns = allowed_patterns(listed.read_text()) if listed.is_file() else None
+    unit = Path(root) / HEARTBEAT_UNIT
+    table = heartbeat_table(unit.read_text()) if unit.is_file() else None
     faults = []
     for path in sorted([*directory.glob("*.yml"), *directory.glob("*.yaml")]):
-        faults += faults_of(guard, path.name, path.read_text(), patterns)
+        faults += faults_of(guard, path.name, path.read_text(), patterns, table)
     # A composite action runs inside the jobs that call it: its steps use actions too.
     if guard in (None, ALLOWED_GUARD) and patterns is not None:
         for path in sorted((base / "actions").glob("*/action.yml")):

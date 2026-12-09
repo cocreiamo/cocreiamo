@@ -61,10 +61,22 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
 
+  # The schedule is noticed when it stops: the heartbeat is told at the end of a run that
+  # went well (skills/scheduling-checks, the guard scheduledHeartbeat).
+  heartbeat:
+    needs: [backup]
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml # zizmor: ignore[self-repository] the workflow of this commit, which is the code under review
+    with:
+      check: backup
+    secrets: inherit # zizmor: ignore[secrets-inherit] the job names the Environment `updates`, whose addresses only the default branch reads (using-github-actions, rule 11)
+
   # A failed scheduled run is told to someone: one work record, updated while it is open
   # (skills/scheduling-checks, the guard scheduledFailure).
   failed-run:
-    needs: [backup]
+    needs: [backup, heartbeat]
     if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
     permissions:
       actions: read

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+#MISE description="Hand the addresses of the heartbeats of the scheduled workflows to the Environment updates; no value is printed"
+#
+# Run by the maintainer after the unit monitoring/ is applied by hand (GAP-008): the addresses
+# are in its encrypted state and go through a pipe to the secret HEARTBEAT_URLS, never to a file.
+set -euo pipefail
+
+# shellcheck source=mise-tasks/pipeline/lib.sh
+source "$(dirname "$0")/lib.sh"
+cd "$root/monitoring"
+sign_in
+credentials plan
+
+urls="$(terragrunt run --non-interactive --log-level error -- output -json workflow_ping_urls 2>/dev/null)" || urls=""
+if ! printf '%s' "$urls" | jq -e 'length > 0 and all(.[]; test("^https://hc-ping\\.com/[0-9a-f-]+$"))' >/dev/null 2>&1; then
+    echo "the heartbeats have no addresses yet: nothing is handed over" >&2
+    exit 1
+fi
+printf '%s' "$urls" | gh secret set HEARTBEAT_URLS --repo "${GITHUB_REPOSITORY:-cocreiamo/cocreiamo}" --env updates >/dev/null
+echo "the addresses of the heartbeats were handed to the Environment updates"

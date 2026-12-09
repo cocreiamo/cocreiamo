@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+#MISE description="Tell the heartbeat of a scheduled workflow that its run has ended well; the address is never printed"
+#
+# Called by .github/workflows/heartbeat.yml, at the end of a successful scheduled run
+# (skills/scheduling-checks). HEARTBEAT_URLS is a JSON object of the Environment `updates`
+# that gives each workflow its address; the checks are declared in infrastructure/monitoring/.
+# Usage: ping-heartbeat <workflow name>
+set -euo pipefail
+
+check="${1:?the workflow name}"
+url="$(printf '%s' "${HEARTBEAT_URLS:-}" | jq -r --arg check "$check" '.[$check] // empty' 2>/dev/null)" || url=""
+if [[ ! "$url" =~ ^https://hc-ping\.com/[0-9a-f-]+$ ]]; then
+    echo "the heartbeat of $check has no address yet: nothing is told" >&2
+    exit 1
+fi
+curl --fail --silent --show-error --max-time 10 --retry 3 --output /dev/null "$url"
+echo "the heartbeat of $check was told"

@@ -1,0 +1,43 @@
+name: Heartbeat
+
+# The one place where a scheduled workflow says it has run to the end (skills/scheduling-checks):
+# something outside GitHub expects the ping at the time of the schedule and tells the maintainer
+# when it does not come, as when the platform has disabled the schedule. Every workflow with a
+# schedule calls this one from a job that waits for its other jobs; the guard `scheduledHeartbeat`
+# of shared/mise-tasks/workflows fails one that does not. The addresses are a secret of the
+# Environment `updates`, which only the default branch enters, where a schedule runs; the checks
+# are declared in infrastructure/monitoring/.
+
+on:
+  workflow_call:
+    inputs:
+      check:
+        description: The name of the workflow, as its check is named in infrastructure/monitoring/
+        required: true
+        type: string
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ping:
+    name: Ping the heartbeat
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    environment: updates
+    permissions:
+      contents: read
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          HEARTBEAT_URLS: ${{ secrets.HEARTBEAT_URLS }}
+          CHECK: ${{ inputs.check }}
+        run: shared/mise-tasks/workflows/ping-heartbeat "$CHECK"
