@@ -18,7 +18,7 @@ recorded_by: copilot
 
 The words were said in Italian on 2026-12-09.
 
-The Pro plan costs 9 USD per seat per month (https://atlasgo.io/pricing, read 2026-12-09), so one seat fits the budget of about 50 EUR a month ([record](2026-12-09-every-readiness-checklist-is-triaged-with-the-founder-and-met-before-anima.md)). Atlas sends no database data (https://atlasgo.io/cli/data-privacy) and runs offline (https://atlasgo.io/faq/atlas-without-cloud), which keeps it compatible with [new data stays in the EU](2026-12-09-new-data-stays-in-the-eu.md). That wrangler applies Atlas's directory format is unverified until read from their documentation ([read the documentation before writing glue](2026-12-09-read-the-documentation-before-writing-glue.md)).
+The Pro plan costs 9 USD per seat per month (https://atlasgo.io/pricing, read 2026-12-09), so one seat fits the budget of about 50 EUR a month ([record](2026-12-09-every-readiness-checklist-is-triaged-with-the-founder-and-met-before-anima.md)). Atlas sends no database data (https://atlasgo.io/cli/data-privacy) and runs offline (https://atlasgo.io/faq/atlas-without-cloud), which keeps it compatible with [new data stays in the EU](2026-12-09-new-data-stays-in-the-eu.md). Proven locally on 2026-12-09 (atlas v1.4.5, wrangler 4.172.1): `atlas migrate diff` writes the migrations and `wrangler d1 migrations apply --local` applies them; wrangler ignores `atlas.sum`. The Flyway and golang-migrate formats do not fit, because wrangler would also run their undo (down) files. The documentation was not read for this ([read the documentation before writing glue](2026-12-09-read-the-documentation-before-writing-glue.md)); the local run is the evidence.
 
 ## Undo
 
