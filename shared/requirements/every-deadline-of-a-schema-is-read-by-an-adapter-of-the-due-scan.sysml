@@ -2,6 +2,8 @@ package EveryDeadlineOfASchemaIsReadByAnAdapterOfTheDueScan {
     private import Shared::*;
     private import Traceability::*;
 
+    // Design approved by the founder in the chat, 2026-12-09, after the explanation of one deadlines
+    // port, one adapter per source, a shared schema definition and this check: «si ok».
     requirement everyDeadlineOfASchemaIsReadByAnAdapterOfTheDueScan {
         doc /* Every field of a schema of the repository that uses the shared deadline definition,
              * or is named next_check, expires or due, shall be read by one adapter of the due
