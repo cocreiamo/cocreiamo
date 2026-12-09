@@ -174,20 +174,8 @@ def test_R3_every_test_verifies_a_requirement_detects_violation():
 
 # Verification tests that have no companion that shows them failing, each with the
 # reason, in this one place. The list only shrinks: a test is added to it never, and
-# a name whose test gains a companion (or is renamed) must leave it.
-EXCEPTIONS = {
-    name: "each case of its family is itself a refusal: it asserts that nothing starts"
-    for name in (
-        "test_an_agent_is_given_no_credential_bus_of_the_launcher_only",
-        "test_an_agent_is_given_no_credential_home",
-        "test_an_agent_is_given_no_credential_home_stops_every_start",
-        "test_an_agent_is_given_no_credential_launched_agent",
-        "test_an_agent_starts_only_under_its_limits_concurrency",
-        "test_an_agent_starts_only_under_its_limits_limits_declared",
-        "test_an_agent_starts_only_under_its_limits_memory_limit",
-        "test_an_agent_starts_only_under_its_limits_scopes_unknown",
-    )
-}
+# a name whose test gains a companion (or is renamed) must leave it. It is empty.
+EXCEPTIONS = {}
 
 
 def checks_without_companion(names, exceptions):

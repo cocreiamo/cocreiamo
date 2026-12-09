@@ -100,10 +100,19 @@ def test_an_agent_is_given_no_credential_environment_detects_violation():
     assert d.env_faults(d.build_env({"PATH": "/usr/bin", "LANG": "C"}, "/h")) == []
 
 
+def launcher_faults(launcher):
+    faults = [
+        k for k in ("DBUS_SESSION_BUS_ADDRESS", "XDG_RUNTIME_DIR") if k not in launcher
+    ]
+    return faults + [k for k in ("GH_TOKEN", "SSH_AUTH_SOCK") if k in launcher]
+
+
 def test_an_agent_is_given_no_credential_bus_of_the_launcher_only():
-    launcher = d.launcher_env(SECRET_ENVIRONMENT)
-    assert "DBUS_SESSION_BUS_ADDRESS" in launcher and "XDG_RUNTIME_DIR" in launcher
-    assert "GH_TOKEN" not in launcher and "SSH_AUTH_SOCK" not in launcher
+    assert launcher_faults(d.launcher_env(SECRET_ENVIRONMENT)) == []
+
+
+def test_an_agent_is_given_no_credential_bus_of_the_launcher_only_detects_violation():
+    assert launcher_faults(dict(SECRET_ENVIRONMENT)) == ["GH_TOKEN", "SSH_AUTH_SOCK"]
 
 
 def test_an_agent_is_given_no_credential_home(tmp_path):
@@ -119,25 +128,65 @@ def test_an_agent_is_given_no_credential_home(tmp_path):
         assert route in found
 
 
+def test_an_agent_is_given_no_credential_home_detects_violation(tmp_path):
+    assert d.HOME_ROUTES
+    for number, route in enumerate(d.HOME_ROUTES):
+        home = tmp_path / str(number)
+        (home / route).parent.mkdir(parents=True)
+        (home / route).write_text("x")
+        assert d.home_faults(home), route
+
+
 # ---- the command that starts an agent ---------------------------------------------------
+
+
+def limit_faults(command):
+    limit = POLICY["local"]["memory_max_megabytes"]
+    faults = []
+    if command[:4] != ["systemd-run", "--user", "--scope", "--quiet"]:
+        faults.append("not a scope of the user's service manager")
+    if f"MemoryMax={limit}M" not in command:
+        faults.append("no memory limit")
+    after = command[command.index("env") :]
+    if after[:2] != ["env", "-i"]:
+        faults.append("the environment is not exactly the one built")
+    if after[2:4] != ["HOME=/h", "PATH=/p"]:
+        faults.append("the environment is not the one given")
+    if after[4:] != POLICY["runtime"][POLICY["local"]["runtime"]]["command"]:
+        faults.append("not the command of the runtime")
+    return faults
 
 
 def test_an_agent_starts_only_under_its_limits_memory_limit():
     command = d.launch_command(POLICY, "factory-agent-x", {"HOME": "/h", "PATH": "/p"})
-    limit = POLICY["local"]["memory_max_megabytes"]
-    assert command[:4] == ["systemd-run", "--user", "--scope", "--quiet"]
-    assert f"MemoryMax={limit}M" in command
-    after = command[command.index("env") :]
-    assert after[:2] == ["env", "-i"], (
-        "the agent's environment is exactly the one built"
-    )
-    assert after[2:4] == ["HOME=/h", "PATH=/p"]
-    assert after[4:] == POLICY["runtime"][POLICY["local"]["runtime"]]["command"]
+    assert limit_faults(command) == []
+
+
+def test_an_agent_starts_only_under_its_limits_memory_limit_detects_violation():
+    command = d.launch_command(POLICY, "factory-agent-x", {"HOME": "/h", "PATH": "/p"})
+    unlimited = [a for a in command if not a.startswith("MemoryMax=")]
+    assert limit_faults(unlimited) == ["no memory limit"]
+    inherited = [a for a in command if a != "-i"]
+    assert "the environment is not exactly the one built" in limit_faults(inherited)
+
+
+def limits_missing(policy):
+    return [
+        key
+        for key in ("memory_max_megabytes", "concurrency")
+        if not policy["local"].get(key, 0) > 0
+    ]
 
 
 def test_an_agent_starts_only_under_its_limits_limits_declared():
-    assert POLICY["local"]["memory_max_megabytes"] > 0
-    assert POLICY["local"]["concurrency"] > 0
+    assert limits_missing(POLICY) == []
+
+
+def test_an_agent_starts_only_under_its_limits_limits_declared_detects_violation():
+    assert limits_missing({"local": {"concurrency": 0}}) == [
+        "memory_max_megabytes",
+        "concurrency",
+    ]
 
 
 # ---- events -----------------------------------------------------------------------------
@@ -238,32 +287,60 @@ def test_an_event_starts_an_agent_once_failed_start_not_retried(on):
     assert again == [] and launcher.calls == []
 
 
-def test_an_agent_is_given_no_credential_launched_agent(on):
+def launched_agent_faults(on):
     environment = {**SECRET_ENVIRONMENT, "PATH": "/usr/bin", "LANG": "C"}
     _, launcher = tick(on, {"prs": FAILED_PR}, environ=environment)
     (call,) = launcher.calls
     agent = dict(
         a.split("=", 1) for a in call["command"] if "=" in a and a[0].isupper()
     )
-    assert d.env_faults(agent) == []
-    assert "GH_TOKEN" not in call["command"] and "GH_TOKEN" not in " ".join(
-        call["command"]
-    )
-    assert "GH_TOKEN" not in call["env"] and "SSH_AUTH_SOCK" not in call["env"]
-    assert "x" not in call["prompt"].split(), "the prompt carries identifiers only"
+    faults = d.env_faults(agent)
+    if "GH_TOKEN" in " ".join(call["command"]):
+        faults.append("a token in the command")
+    if "GH_TOKEN" in call["env"] or "SSH_AUTH_SOCK" in call["env"]:
+        faults.append("a credential in the environment of the launcher")
+    if "x" in call["prompt"].split():
+        faults.append("the prompt carries more than identifiers")
+    return faults
 
 
-def test_an_agent_starts_only_under_its_limits_concurrency(on):
-    limit = POLICY["local"]["concurrency"]
+def test_an_agent_is_given_no_credential_launched_agent(on):
+    assert launched_agent_faults(on) == []
+
+
+def test_an_agent_is_given_no_credential_launched_agent_detects_violation(
+    on, monkeypatch
+):
+    monkeypatch.setattr(d, "build_env", lambda source, home: dict(source))
+    monkeypatch.setattr(d, "launcher_env", lambda source: dict(source))
+    assert launched_agent_faults(on)
+
+
+LIMIT = POLICY["local"]["concurrency"]
+
+
+def concurrency_faults(on):
+    limit = LIMIT
     events = [
         {"id": f"e{n}", "kind": "agent-ready", "subject": f"pr-{n}"}
         for n in range(limit + 3)
     ]
     started, _ = tick(on, {"events": events})
-    assert len(started) == limit
+    faults = [] if len(started) == limit else ["more than the limit started"]
     full = {f"factory-agent-e{n}" for n in range(limit)}
     later, _ = tick(on, {"events": events}, scopes=lambda: full, now=lambda: 10**12)
-    assert later == [], "active scopes count, whoever's ledger they are in"
+    return faults + ([] if later == [] else ["active scopes are not counted"])
+
+
+def test_an_agent_starts_only_under_its_limits_concurrency(on):
+    assert concurrency_faults(on) == []
+
+
+def test_an_agent_starts_only_under_its_limits_concurrency_detects_violation(
+    on, monkeypatch
+):
+    monkeypatch.setitem(POLICY["local"], "concurrency", LIMIT + 10)
+    assert "more than the limit started" in concurrency_faults(on)
 
 
 def test_only_a_failed_open_agent_pull_request_is_an_event_role(on):
@@ -280,11 +357,28 @@ def test_an_agent_starts_only_under_its_limits_scopes_unknown(on):
     assert started == [] and launcher.calls == []
 
 
+def test_an_agent_starts_only_under_its_limits_scopes_unknown_detects_violation(on):
+    started, launcher = tick(on, {"prs": FAILED_PR}, scopes=lambda: set())
+    assert started != [] and launcher.calls, (
+        "an unreadable count read as nothing active starts the agent"
+    )
+
+
 def test_an_agent_is_given_no_credential_home_stops_every_start(on):
     (on / "home").mkdir()
     (on / "home" / ".netrc").write_text("machine x")
     started, launcher = tick(on, {"prs": FAILED_PR})
     assert started == [] and launcher.calls == []
+
+
+def test_an_agent_is_given_no_credential_home_stops_every_start_detects_violation(
+    on, monkeypatch
+):
+    (on / "home").mkdir()
+    (on / "home" / ".netrc").write_text("machine x")
+    monkeypatch.setattr(d, "home_faults", lambda home: [])
+    started, _ = tick(on, {"prs": FAILED_PR})
+    assert started != [], "a home that is not looked at starts the agent"
 
 
 def second_dispatcher_exit(tmp_path, locked):
