@@ -2,7 +2,7 @@
 id: "2026-12-09-worktrees-and-branches-have-a-lifecycle-and-the-disk-has-a-budget"
 date: "2026-12-09"
 decided: "The disk of the founder (467 GB) filled up. The causes are three: every worktree of the monorepo (about 45 at once, made by the agents under .claude/worktrees/ and by the session under .worktrees/) holds a full checkout with third_party/ (1.7 GB, and growing with every fork imported); the cache of Bazel was 18 GB; and worktrees and branches had no lifecycle (the tidy task removed only branches whose upstream was gone, and the branches of agents have none). The fix is at the root: a new worktree is checked out without third_party/ by a sparse checkout in cone mode, the caches of Bazel are shared and bounded, worktrees and local branches have a lifecycle, and the disk has a budget. All of it is a requirement of shared/ with a test; the requirements are the documentation."
-words: "«risolvilo alla radice … riusciamo a fare fine tuning opinionato di bazel etc perché ciò non riaccada? sicuramente c'è il modo giusto di fare ciò in trunk based development. worktree e branch devono avere lifecycle. tutto ciò diventa requisito soddisfatto o meno. i requisiti sono la documentazione»"
+words: "«risolvilo alla radice … riusciamo a fare fine tuning opinionato di bazel etc perché ciò non riaccada? sicuramente c'è il modo giusto di fare ciò in trunk based development. worktree e branch devono avere lifecycle. tutto ciò diventa requisito soddisfatto o meno. i requisiti sono la documentazione», then «si va bene» to seven days as the longest life of a local branch without a pull request and 60 GB as the budget of the disk"
 supersedes: none
 authorises: []
 scope: ""
