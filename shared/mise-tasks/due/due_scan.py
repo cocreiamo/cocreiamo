@@ -20,6 +20,12 @@ record written.
                  record with `due` that is within its lead time (to take up)
   when           a `future` record with a line `When: <stem>, ...` whose work items are all done
 
+A dated source (not `work`, not `when`) is reminded once more, `reminder-days` (default 7)
+before its date, when the record of the first filing is still open: a second record whose
+source ends in `:<days>d`. A `deadlines.yaml` or `rotations.yaml` that holds no entry, or an
+entry without a valid date, fails the scan before anything is written: a register that is
+read as empty watches nothing.
+
 `due.toml` (default, optional) sets `lead-days` (default 30), `owner` (default `platform`) and,
 per source, a `[source]` table with `file`, `lead-days` and `enabled`. A source whose file is
 absent is skipped. Standard library only; each decision is a function of its inputs.
@@ -40,6 +46,8 @@ import work_tool as wt
 
 AUTHOR = "platform / due-scan (script)"
 DEFAULT_LEAD = 30
+DEFAULT_REMINDER = 7
+DATED = ("deadline", "rotation", "dispensation", "flaky")
 FILES = {
     "deadlines": "deadlines.yaml",
     "rotations": "rotations.yaml",
@@ -59,7 +67,8 @@ def slug_of(text):
 class Due:
     """One thing that is due: where it comes from, when, and what to do."""
 
-    def __init__(self, source, day, title, what, action, link=None):
+    def __init__(self, source, day, title, what, action, link=None, urgent=False):
+        self.urgent = urgent
         self.source, self.day, self.title = source, day, title
         self.what, self.action, self.link = what, action, link
 
@@ -282,20 +291,78 @@ def collect(root, config, records, today):
     return out
 
 
+def register_faults(root, config):
+    """What makes a register unreadable: no entry at all, or an entry without what or
+    without a real date. A file that is absent or switched off is not a fault."""
+    checks = {"deadlines": ("expires",), "rotations": ("rotated",)}
+    faults = []
+    for source, keys in checks.items():
+        conf = settings(config, source)
+        path = Path(root) / conf["file"]
+        if not conf["enabled"] or not path.is_file():
+            continue
+        entries = yaml_list(path.read_text())
+        if not entries:
+            faults.append(
+                f"{conf['file']}: no entry; a register read as empty watches nothing"
+            )
+        for number, entry in enumerate(entries, 1):
+            if not entry.get("what"):
+                faults.append(f"{conf['file']}: entry {number} has no `what`")
+            for key in keys:
+                if wt.day_of(entry.get(key)) is None:
+                    faults.append(
+                        f"{conf['file']}: entry {number} ({entry.get('what', '?')}):"
+                        f" `{key}` is not a date yyyy-mm-dd"
+                    )
+    return faults
+
+
+def reminders(collected, taken_states, config, today):
+    """[(Due, lead)] of the dated things whose first record is still open and whose date is
+    within the reminder time: the same thing, filed again under a source ending `:<n>d`."""
+    days = int(config.get("reminder-days", DEFAULT_REMINDER))
+    out = []
+    for due, _ in collected:
+        if due.source.split(":")[0] not in DATED:
+            continue
+        if taken_states.get(due.source) not in OPEN_STATES:
+            continue
+        if not today <= due.day <= today + timedelta(days=days):
+            continue
+        out.append(
+            (
+                Due(
+                    f"{due.source}:{days}d",
+                    due.day,
+                    f"Within {days} days: {due.title}",
+                    due.what,
+                    due.action,
+                    due.link,
+                    urgent=True,
+                ),
+                days,
+            )
+        )
+    return out
+
+
 def scan(root, config, today):
     """[(stem, text)] of the new records to write, none for a source filed already."""
     records = wt.read_records(root)
-    taken = {
-        str(p[0]["source"])
-        for p in (wt.parse(t) for _, t in records)
-        if p and "source" in p[0]
+    parsed_records = [p for p in (wt.parse(t) for _, t in records) if p]
+    states = {
+        str(p[0]["source"]): p[0].get("state")
+        for p in parsed_records
+        if "source" in p[0]
     }
+    taken = set(states)
     stems = {stem for stem, _ in records}
     owner = config.get("owner", "platform")
     made = []
-    for due, lead in sorted(
-        collect(root, config, records, today), key=lambda e: (e[0].day, e[0].source)
-    ):
+    collected = collect(root, config, records, today)
+    collected += reminders(collected, states, config, today)
+    for due, lead in sorted(collected, key=lambda e: (e[0].day, e[0].source)):
         if due.day > today + timedelta(days=lead) or due.source in taken:
             continue
         taken.add(due.source)
@@ -322,7 +389,7 @@ def scan(root, config, today):
                     " its source no longer names that date.",
                     due=str(due.day),
                     source=due.source,
-                    priority="high" if overdue else "normal",
+                    priority="high" if overdue or due.urgent else "normal",
                     evidence=f"{due.what} The date has passed (today is {today}).",
                     reason="the date is written in a source that no change of the"
                     " repository is waiting on",
@@ -355,6 +422,11 @@ def main(argv=None):
         config = load_config(root, args.config)
     except tomllib.TOMLDecodeError as error:
         print(f"due:scan: {args.config}: {error}", file=sys.stderr)
+        return 1
+    faults = register_faults(root, config)
+    if faults:
+        for fault in faults:
+            print(f"due:scan: {fault}", file=sys.stderr)
         return 1
     for stem, text in scan(root, config, today):
         if not args.dry_run:

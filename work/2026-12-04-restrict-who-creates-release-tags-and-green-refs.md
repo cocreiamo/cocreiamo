@@ -26,3 +26,4 @@ The founder asked that the tags `<component>-v*` and the green refs `green/*` of
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / branch-governance (sonnet) from cocreiamo
+- 2026-12-09T11:00Z audit / platform-folders (sonnet) from cocreiamo: audit of the platform folders (info): Not met (read through the API on 2026-12-09): the rulesets `green-refs` and `release-tags` hold only the rules deletion and no force push and have no bypass actor, so creation is not restricted to the App that promotes; a ruleset with a creation rule and the App as the only bypass is a person's step. The main ruleset has no bypass actor either, which is part of `every-automatic-block-of-the-infrastructure-needs-a-break-glass`.
