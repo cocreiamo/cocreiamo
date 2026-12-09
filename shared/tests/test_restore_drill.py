@@ -26,7 +26,9 @@ def step():
 @pytest.fixture
 def drill(tmp_path):
     stand = StandIns(tmp_path)
-    answer = json.dumps({"payload": {"data": base64.b64encode(IDENTITY.encode()).decode()}})
+    answer = json.dumps(
+        {"payload": {"data": base64.b64encode(IDENTITY.encode()).decode()}}
+    )
     stand.file("answer.json", answer)
     stand.add("curl", 'cat > "$FAKE_DIR/stdin"; cat "$FAKE_DIR/answer.json"')
     stand.add(
@@ -61,16 +63,26 @@ def test_the_restore_drill_opens_the_backup_with_an_identity_that_is_wiped(drill
     assert (stand.dir / "mode").read_text().strip() == "600"
     path = (stand.dir / "path").read_text().strip()
     assert path.startswith(str(runner_temp)), "inside the runner's temp"
-    assert (stand.dir / "tmpdir").read_text().strip() == os.path.dirname(path), "the backup is unpacked beside it"
+    assert (stand.dir / "tmpdir").read_text().strip() == os.path.dirname(path), (
+        "the backup is unpacked beside it"
+    )
     assert list(runner_temp.iterdir()) == [], "nothing is left when the step ends"
-    seen = result.stdout + result.stderr + "".join(stand.calls("curl")) + "".join(stand.calls("mise"))
+    seen = (
+        result.stdout
+        + result.stderr
+        + "".join(stand.calls("curl"))
+        + "".join(stand.calls("mise"))
+    )
     assert IDENTITY not in seen and TOKEN not in seen
     assert f"Authorization: Bearer {TOKEN}" in (stand.dir / "stdin").read_text()
-    assert "/locations/europe-west1/secrets/backup-age-identity/versions/latest:access" in stand.calls("curl")[0]
+    assert (
+        "/locations/europe-west1/secrets/backup-age-identity/versions/latest:access"
+        in stand.calls("curl")[0]
+    )
 
 
 def test_a_failed_check_still_wipes_the_identity(drill):
-    stand, runner_temp = drill
+    _stand, runner_temp = drill
     result = run_drill(drill, CHECK_EXIT="1")
     assert result.returncode != 0
     assert list(runner_temp.iterdir()) == []
@@ -141,7 +153,7 @@ def run_report(report, open_pr):
 
 
 def test_a_failed_drill_is_recorded_as_a_work_item_on_a_branch_of_its_own(report):
-    stand, work, output = report
+    _stand, work, output = report
     result = run_report(report, "")
     assert result.returncode == 0, result.stderr
     out = dict(line.split("=", 1) for line in output.read_text().splitlines())
