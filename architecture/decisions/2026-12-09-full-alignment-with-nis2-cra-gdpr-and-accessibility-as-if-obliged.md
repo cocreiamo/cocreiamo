@@ -18,7 +18,7 @@ recorded_by: copilot
 
 The words were said in Italian on 2026-12-09.
 
-Scope of each part: NIS2 as a model for the organization's own security measures; the CRA for every product distributed, from the first release; the GDPR as processor for client sites; WCAG 2.2 AA as a floor for every site built. Legal references are written from memory of the texts and are unverified until read from the official sources when the controls are written.
+Scope of each part: NIS2 as a model for the organization's own security measures; the CRA for every product distributed, from the first release; the GDPR as processor for client sites; WCAG 2.2 AA as a floor for every site built. The CRA reporting deadlines (Art. 14) and the GDPR breach notification (Art. 33) were read from the official texts on 2026-12-09 and are cited in [the notification record](2026-12-09-a-security-address-and-written-notification-procedures.md); the other articles named here (NIS2 Art. 2(1), EAA Art. 4(5), CRA Art. 13(8), GDPR Art. 30(2)) are unverified until read when their controls are written.
 
 The founder's «si ok» to the list of already decided items (secrets in SOPS with Google Cloud KMS, administrators through Cloudflare Access with Google, the active scanners with their fixed patch times, lean observability until anima, a nightly encrypted backup to R2) is recorded in [the right shape from day 0](2026-12-09-the-right-shape-is-built-from-day-zero.md).
 
