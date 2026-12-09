@@ -325,6 +325,7 @@ CHECKS = {
         "costPerWorkItemIsReadFromEndOfTaskNumbers",
         "dueDatesBecomeWorkItems",
         "dueScanIsIdempotent",
+        "deadlinesAreWatchedEveryDay",
         "closedRecurringRecordGetsItsNextOccurrence",
         "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",
