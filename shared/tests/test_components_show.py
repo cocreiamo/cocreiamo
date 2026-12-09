@@ -43,25 +43,49 @@ def show(tmp_path, affected, history=True, components=COMPONENTS):
     return result, stand
 
 
+def components_line(result):
+    return result.stdout.strip().splitlines()[0]
+
+
+def checks_line(result):
+    return next(
+        line for line in result.stdout.splitlines() if line.startswith("checks=")
+    )
+
+
 def test_a_change_touches_only_the_folders_it_lies_in(tmp_path):
     result, _ = show(
         tmp_path, "//services/status:test\n//services/status:lint\n//shared/bazel:x\n"
     )
     assert result.returncode == 0, result.stderr
-    assert result.stdout.strip() == 'components=["services/status"]'
+    assert components_line(result) == 'components=["services/status"]'
+    assert checks_line(result) == 'checks=[{"folder":"services/status","task":"check"}]'
 
 
 def test_a_change_touches_only_the_folders_it_lies_in_detects_violation(tmp_path):
     result, _ = show(tmp_path, "//www:site\n//services/sites:test\n")
-    assert result.stdout.strip() == 'components=["services/sites","www"]'
+    assert components_line(result) == 'components=["services/sites","www"]'
     assert "services/status" not in result.stdout
+    # A folder that declares `static:check` is two jobs, its checks and its tests.
+    stand = StandIns(tmp_path / "split")
+    stand.add("bazelisk", "printf 'www\\n'")
+    stand.add("target-determinator", "printf '//www:site\\n'")
+    (tmp_path / "split-repo").mkdir()
+    root = repository(tmp_path / "split-repo")
+    (root / "www").mkdir()
+    (root / "www" / "mise.toml").write_text('[tasks."static:check"]\nrun = "true"\n')
+    split = stand.run([TASK], cwd=root, usage_base="base")
+    assert checks_line(split) == (
+        'checks=[{"folder":"www","task":"static:check"},{"folder":"www","task":"test"}]'
+    )
 
 
 def test_a_change_that_cannot_be_compared_touches_every_component(tmp_path):
     result, stand = show(tmp_path, "//www:site\n", history=False)
     assert result.returncode == 0, result.stderr
     assert (
-        result.stdout.strip() == 'components=["services/sites","services/status","www"]'
+        components_line(result)
+        == 'components=["services/sites","services/status","www"]'
     )
     assert stand.calls("target-determinator") == []
 
@@ -70,7 +94,7 @@ def test_a_change_that_cannot_be_compared_touches_every_component_detects_violat
     tmp_path,
 ):
     compared, _ = show(tmp_path, "//www:site\n", history=True)
-    assert compared.stdout.strip() == 'components=["www"]'
+    assert components_line(compared) == 'components=["www"]'
 
 
 def third_party_faults(ignored, folders):
@@ -110,10 +134,8 @@ def test_the_comparison_is_made_once_for_components_and_tests(tmp_path):
     # A name with a plus is no word of the query language: each label is quoted.
     assert f'"{label}"' in (tmp_path / "query").read_text()
     lines = result.stdout.strip().splitlines()
-    assert lines == [
-        'components=["services/status","www"]',
-        "tests=//www:t //services/status:t",
-    ]
+    assert lines[0] == 'components=["services/status","www"]'
+    assert lines[-1] == "tests=//www:t //services/status:t"
     assert len(stand.calls("target-determinator")) == 1
 
 
