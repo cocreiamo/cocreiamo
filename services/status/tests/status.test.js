@@ -81,7 +81,10 @@ async function consume(checks, fetcher, settings = env) {
 const HOME = { host: SITE, path: "/", expect: 200 };
 
 /** The schedule has just run, so that the page does not say that the checks have stopped. */
-const ranJustNow = () => env.DB.prepare("INSERT INTO runs (at) VALUES (?)").bind(Math.floor(Date.now() / 1000)).run();
+const ranJustNow = () =>
+    env.DB.prepare("INSERT INTO runs (at) VALUES (?)")
+        .bind(Math.floor(Date.now() / 1000))
+        .run();
 
 /** @param {string} query @param {unknown[]} [values] */
 const rows = async (query, values = []) =>

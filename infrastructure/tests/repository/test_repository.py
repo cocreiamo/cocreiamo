@@ -606,7 +606,9 @@ def restore_faults(runbook, entries, window_seconds):
     days = window_seconds // 86400
     if f"{days} days" not in runbook:
         faults.append(f"the runbook does not say the window of {days} days")
-    if not any("restore drill of the status database" in e.get("what", "") for e in entries):
+    if not any(
+        "restore drill of the status database" in e.get("what", "") for e in entries
+    ):
         faults.append("no restore drill among the deadlines")
     return faults
 
@@ -625,7 +627,9 @@ def test_the_status_history_is_restorable_detects_violation():
     assert restore_faults("", entries, 7 * 86400)
     assert restore_faults(runbook, [], 7 * 86400)
     assert restore_faults(runbook, entries, 14 * 86400)
-    assert restore_faults(runbook.replace("restore status", "restore other"), entries, 7 * 86400)
+    assert restore_faults(
+        runbook.replace("restore status", "restore other"), entries, 7 * 86400
+    )
 
 
 def by_hand_faults(register):

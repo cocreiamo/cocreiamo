@@ -16,7 +16,15 @@ export default defineConfig({
         cloudflareTest({
             wrangler: { configPath: "./wrangler.jsonc" },
             // The migrations reach the tests as a binding, applied before each file.
-            miniflare: { bindings: { TEST_MIGRATIONS: migrations, CONTRACT_SITES_WORKFLOW: contract, MODEL_STALENESS: staleness, HEARTBEAT_URL: "https://hc-ping.com/00000000-0000-0000-0000-000000000000", ...bindingsOf(import.meta.dirname) } },
+            miniflare: {
+                bindings: {
+                    TEST_MIGRATIONS: migrations,
+                    CONTRACT_SITES_WORKFLOW: contract,
+                    MODEL_STALENESS: staleness,
+                    HEARTBEAT_URL: "https://hc-ping.com/00000000-0000-0000-0000-000000000000",
+                    ...bindingsOf(import.meta.dirname),
+                },
+            },
         }),
     ],
     test: {

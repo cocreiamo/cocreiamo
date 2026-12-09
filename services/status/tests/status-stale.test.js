@@ -20,7 +20,10 @@ beforeEach(async () => {
 async function seen(age) {
     await env.DB.batch([
         env.DB.prepare("INSERT INTO state (host, path, up, since) VALUES (?, '/', 1, ?)").bind(SITE, NOW - 86_400),
-        env.DB.prepare("INSERT INTO events (host, path, up, at, status_code, reason) VALUES (?, '/', 1, ?, 200, NULL)").bind(SITE, NOW - 86_400),
+        env.DB.prepare("INSERT INTO events (host, path, up, at, status_code, reason) VALUES (?, '/', 1, ?, 200, NULL)").bind(
+            SITE,
+            NOW - 86_400,
+        ),
         ...(age === null ? [] : [env.DB.prepare("INSERT INTO runs (at) VALUES (?)").bind(NOW - age)]),
     ]);
 }
@@ -115,7 +118,9 @@ describe("a schedule that tells it is alive", () => {
         };
         await scheduled({ HEARTBEAT_URL: BEAT }, fetcher);
         const afterOne = calls.length;
-        await scheduled({ HEARTBEAT_URL: BEAT, CHECKS: { sendBatch: () => Promise.reject(new Error("queue down")) } }, fetcher).catch(() => {});
+        await scheduled({ HEARTBEAT_URL: BEAT, CHECKS: { sendBatch: () => Promise.reject(new Error("queue down")) } }, fetcher).catch(
+            () => {},
+        );
         return afterOne === 1 && calls.length === 1 && calls[0].runs === 1 && calls[0].url === BEAT;
     }
 
@@ -131,7 +136,12 @@ describe("a schedule that tells it is alive", () => {
         // No address: nothing is called, the run still ends.
         await run({ HEARTBEAT_URL: undefined }, fetcher);
         // An address that is not the service's is never called.
-        for (const other of ["http://hc-ping.com/0a1b", "https://example.org/0a1b", "https://hc-ping.com/0a1b?x=1", "https://hc-ping.com.evil.test/0a1b"])
+        for (const other of [
+            "http://hc-ping.com/0a1b",
+            "https://example.org/0a1b",
+            "https://hc-ping.com/0a1b?x=1",
+            "https://hc-ping.com.evil.test/0a1b",
+        ])
             await run({ HEARTBEAT_URL: other }, fetcher);
         expect(calls).toEqual([]);
         // A heartbeat that cannot be reached does not fail the run.
