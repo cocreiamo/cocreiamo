@@ -16,7 +16,7 @@ How Testcontainers for Python behaves on rootless podman, which has no daemon. O
 
 ## Rules
 
-1. **Start podman's own API service for the session, on a short absolute socket.** `podman system service` on a socket named by the run under `$XDG_RUNTIME_DIR`. The test started a container, read from it, and nothing was left behind. Not: a long path; a Unix socket path is limited to 108 bytes and podman rejects a relative `unix://` URL..
+1. **Start podman's own API service for the session, on a short absolute socket.** `podman system service` on a socket named by the run under `$XDG_RUNTIME_DIR`; the service exits after 5 seconds without a request unless given `--time 0` (documentation of the command). The test started a container, read from it, and nothing was left behind. Not: a long path; a Unix socket path is limited to 108 bytes and podman rejects a relative `unix://` URL..
 2. **Point Testcontainers at it with `DOCKER_HOST=unix://<that socket>`, and wait for the socket (`[ -S "$SOCK" ]`) before starting the tests.** Not: expecting a daemon to exist; none does..
 3. **Stop the service and delete the socket afterwards, in a trap.** Example: `trap 'kill $SVC; wait $SVC; rm -f "$SOCK"' EXIT`..
 4. **With the reaper, run it privileged and give it the socket; without it, disable it.** Example: `TESTCONTAINERS_RYUK_PRIVILEGED=true` and `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=<that socket>`; or `TESTCONTAINERS_RYUK_DISABLED=true`. Not: expecting the reaper to reach the socket unprivileged; rootless podman needed it privileged because it mounts the socket..
@@ -33,3 +33,10 @@ How Testcontainers for Python behaves on rootless podman, which has no daemon. O
 ## Where the result goes
 
 Tests to `tests/system/`, the fixtures in its `conftest.py`. Related skills: `using-podman`, `using-bootc`, `running-tests`.
+
+## Sources
+
+- https://golang.testcontainers.org/system_requirements/using_podman/: the Go module's use of Podman, DOCKER_HOST, the socket and Ryuk privileged; it names neither TESTCONTAINERS_RYUK_DISABLED nor podman system service. Read 2026-12-09, testcontainers version none pinned here (documentation of the latest).
+- https://java.testcontainers.org/features/configuration/: Ryuk disabling, the socket override and the Ryuk image property (the Java library, as the Python page is thin). Read 2026-12-09, testcontainers version none pinned here (documentation of the latest).
+- https://testcontainers-python.readthedocs.io/en/latest/: the environment variables TESTCONTAINERS_RYUK_DISABLED, TESTCONTAINERS_RYUK_PRIVILEGED, TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE and RYUK_CONTAINER_IMAGE; it does not describe DockerContainer, HttpWaitStrategy or Podman. Read 2026-12-09, testcontainers-python version 4.15.0.
+- https://docs.podman.io/en/latest/markdown/podman-system-service.1.html: the unix:// endpoint form, absolute examples only, and the 5-second inactivity timeout (--time). Read 2026-12-09, podman version none pinned here (documentation of the latest).
