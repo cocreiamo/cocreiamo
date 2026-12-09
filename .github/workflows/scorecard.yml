@@ -29,3 +29,15 @@ jobs:
           results_file: results.sarif
           results_format: sarif
           publish_results: true
+
+  # A failed scheduled run is told to someone: one work record, updated while it is open
+  # (skills/scheduling-checks, the guard scheduledFailure).
+  failed-run:
+    needs: [analysis]
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml # zizmor: ignore[self-repository] the workflow of this commit, which is the code under review
+    secrets: inherit # zizmor: ignore[secrets-inherit] the job names the Environment `updates`, whose App key only the default branch reads (using-github-actions, rule 11)
