@@ -39,3 +39,4 @@ Verified by: the tests; the recorded trial.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-09T12:00Z a smoke test (with retries, no secret) and a rollback step conditioned on its failure added after the deploy of each of the three Workers; runbook `architecture/runbooks/rolling-back-a-worker.md`; tests in `shared/tests/test_workflow_shell.py` (the smoke test is the step after the deploy, the rollback follows its failure, each smoke test passes and fails against stand-ins). Open: the trial of the rollback on `sites` with a deliberately failing smoke test on a branch (it deploys, so it needs the founder's yes); the record stays open until it is logged here. PR #113 does not touch these workflows.
