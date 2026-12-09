@@ -25,15 +25,15 @@ Facts below were read from each project's own documentation or repository on 202
 
 ### Our drift glue today (counted on 2026-12-09)
 
-| Piece | Lines | Only drift? |
-| --- | --- | --- |
-| `.github/workflows/drift.yml` | 152 | yes |
-| `infrastructure/mise-tasks/pipeline/drift-report` (the report writer) | 80 | yes |
-| `pipeline/plan` | 96 | no: also the plan of a pull request and of a merge |
-| `pipeline/lib.sh` (sign in, credentials, seal) | 84 | no |
-| `pipeline/summary.jq` | 26 | no (the ADR-0008 summary) |
-| `pipeline/leak-check` | 130 | no (searches public logs for values) |
-| `pipeline/heartbeat` | 20 | no (tells the monitor outside the platform that the check ran) |
+| Piece                                                                 | Lines | Only drift?                                                    |
+| --------------------------------------------------------------------- | ----- | -------------------------------------------------------------- |
+| `.github/workflows/drift.yml`                                         | 152   | yes                                                            |
+| `infrastructure/mise-tasks/pipeline/drift-report` (the report writer) | 80    | yes                                                            |
+| `pipeline/plan`                                                       | 96    | no: also the plan of a pull request and of a merge             |
+| `pipeline/lib.sh` (sign in, credentials, seal)                        | 84    | no                                                             |
+| `pipeline/summary.jq`                                                 | 26    | no (the ADR-0008 summary)                                      |
+| `pipeline/leak-check`                                                 | 130   | no (searches public logs for values)                           |
+| `pipeline/heartbeat`                                                  | 20    | no (tells the monitor outside the platform that the check ran) |
 
 The most a drift tool can remove is the first two rows, 232 lines. The other 356 lines serve the plan and apply too, and the ADR-0008 summary and the heartbeat are needed whatever runs the plan.
 
