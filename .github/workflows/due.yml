@@ -4,11 +4,13 @@ name: Due
 # each thing that falls due and opens ONE pull request with them, through a maintained action
 # that signs the commit with the App that proposes updates; nothing found leaves nothing
 # (skills/scheduling-checks).
-# DISABLED in the import: no schedule, only `workflow_dispatch`, until the Environment `updates`
-# is entered from this repository (its App credentials, as in drift.yml). With it, replace the
-# trigger by the schedule `cron: "41 5 * * *"` and keep `workflow_dispatch`.
+# The Environment `updates` holds the App credentials (as in drift.yml), so it runs every day.
+# A deadline is filed 30 days before and again 7 days before while its record is open; a register
+# that cannot be read fails the run (shared/mise-tasks/due/due_scan.py).
 
 on:
+  schedule:
+    - cron: "41 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,10 @@ permissions:
 defaults:
   run:
     shell: bash
+
+concurrency:
+  group: due
+  cancel-in-progress: false
 
 jobs:
   scan:
