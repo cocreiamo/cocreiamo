@@ -90,12 +90,30 @@ def test_check_task_scans_history_for_committed_secrets_detects_violation(tmp_pa
     assert scan(empty).returncode != 0, "an empty history was not scanned"
 
 
-def test_a_secret_finding_never_prints_its_value_scan(tmp_path):
+def printed_value(task, tmp_path):
+    """The output of `task` over a history that holds a secret, and the secret."""
     value = secret_value()
     leaked = repository(tmp_path / "leaked", ("token.txt", f"token = {value}\n"))
-    result = scan(leaked)
-    output = result.stdout + result.stderr
+    result = subprocess.run(
+        [str(task), str(leaked)], check=False, capture_output=True, text=True
+    )
     assert result.returncode != 0
-    assert "leaks found: 1" in output
+    assert "leaks found: 1" in result.stdout + result.stderr
+    return result.stdout + result.stderr, value
+
+
+def test_a_secret_finding_never_prints_its_value_scan(tmp_path):
+    output, value = printed_value(TASK, tmp_path)
     assert value not in output
     assert value[:12] not in output, "not even a part of it"
+
+
+def test_a_secret_finding_never_prints_its_value_scan_detects_violation(tmp_path):
+    text = TASK.read_text()
+    unredacted = text.replace(" --redact", " --verbose")
+    assert unredacted != text
+    task = tmp_path / "check"
+    task.write_text(unredacted)
+    task.chmod(0o755)
+    output, value = printed_value(task, tmp_path)
+    assert value in output, "a verbose scan without --redact prints the secret"
