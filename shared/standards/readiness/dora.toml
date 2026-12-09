@@ -96,6 +96,7 @@ id = "DORA-C09"
 level = "capability"
 title = "Database change management"
 verify = "manual"
+evidence = "services/status/migrations"
 
 [[item]]
 id = "DORA-C10"
@@ -121,12 +122,14 @@ id = "DORA-C13"
 level = "capability"
 title = "Monitoring and observability"
 verify = "manual"
+evidence = "services/status"
 
 [[item]]
 id = "DORA-C14"
 level = "capability"
 title = "Proactive failure notification"
 verify = "manual"
+evidence = "architecture/decisions/2026-11-29-a-failed-scheduled-run-opens-an-issue.md"
 
 [[item]]
 id = "DORA-C15"
@@ -171,6 +174,7 @@ id = "DORA-C21"
 level = "capability"
 title = "Work in process limits"
 verify = "manual"
+evidence = "architecture/decisions/2026-11-29-the-pull-rule-limit-is-six.md"
 
 [[item]]
 id = "DORA-C22"

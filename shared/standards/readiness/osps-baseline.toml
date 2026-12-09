@@ -116,6 +116,7 @@ id = "OSPS-BR-07.02"
 level = "level-3"
 title = "A policy of secrets management is written"
 verify = "manual"
+evidence = "shared/principles/secret-if-it-fails-when-known.md"
 
 [[item]]
 id = "OSPS-DO-01.01"
@@ -148,6 +149,7 @@ id = "OSPS-DO-04.01"
 level = "level-3"
 title = "The scope and duration of support are stated"
 verify = "manual"
+evidence = "SECURITY.md"
 
 [[item]]
 id = "OSPS-DO-05.01"
@@ -160,12 +162,14 @@ id = "OSPS-DO-06.01"
 level = "level-2"
 title = "The choice and tracking of dependencies are described"
 verify = "manual"
+evidence = "shared/skills/using-renovate/SKILL.md"
 
 [[item]]
 id = "OSPS-DO-07.01"
 level = "level-2"
 title = "Instructions say how to build from source"
 verify = "manual"
+evidence = "CONTRIBUTING.md"
 
 [[item]]
 id = "OSPS-GV-01.01"
@@ -387,6 +391,7 @@ id = "OSPS-VM-05.01"
 level = "level-3"
 title = "A policy sets the limits to fix dependency findings"
 verify = "manual"
+evidence = "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md"
 
 [[item]]
 id = "OSPS-VM-05.02"
@@ -405,6 +410,7 @@ id = "OSPS-VM-06.01"
 level = "level-3"
 title = "A policy sets the limits to fix static-analysis findings"
 verify = "manual"
+evidence = "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md"
 
 [[item]]
 id = "OSPS-VM-06.02"

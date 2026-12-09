@@ -121,6 +121,7 @@ id = "PRR-SEC-1"
 level = "must"
 title = "A security design review is done before launch"
 verify = "manual"
+evidence = "architecture/strategy/security-case.md"
 
 [[item]]
 id = "PRR-SEC-2"
@@ -139,6 +140,7 @@ id = "PRR-EXT-1"
 level = "should"
 title = "Third-party systems and their limits are listed"
 verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
 
 [[item]]
 id = "PRR-ROLL-1"
