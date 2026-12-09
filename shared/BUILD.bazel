@@ -38,6 +38,7 @@ pytest_suite(
         "test_root_tasks.py": "runs mise and pnpm",
         "test_ci_parallelism.py": "reads the whole tree",
         "test_branches.py": "reads the whole tree and the history of the repository",
+        "test_worktrees.py": "runs git over scratch repositories and reads the requirement model",
         "test_parallelism.py": "reads the whole tree",
         "test_lots.py": "reads the whole tree",
         "test_requirement_quality.py": "reads the whole tree and runs the tools of the machine",
@@ -132,6 +133,11 @@ python_tool(
 )
 
 python_tool(
+    name = "worktrees_tool",
+    main = "mise-tasks/worktrees/worktrees_tool.py",
+)
+
+python_tool(
     name = "flaky_check",
     main = "mise-tasks/flaky/flaky_check.py",
     data = ["mise-tasks/work/work_tool.py"],
@@ -207,6 +213,7 @@ python_tool(
 python_tool(
     name = "setup_tool",
     main = "mise-tasks/setup/setup_tool.py",
+    data = ["mise-tasks/worktrees/worktrees_tool.py"],
 )
 
 python_tool(

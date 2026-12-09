@@ -14,7 +14,7 @@ package EveryInstalledHookNamesATaskThatExists {
 
     satisfy everyInstalledHookNamesATaskThatExists by toolchain;
 
-    verification def test_every_installed_hook_names_a_task_that_exists_four_hooks {
+    verification def test_every_installed_hook_names_a_task_that_exists_every_hook {
         subject tools : Toolchain;
         objective { verify everyInstalledHookNamesATaskThatExists; }
     }

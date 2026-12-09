@@ -228,16 +228,25 @@ fi
 '''
 
 [tasks."git:tidy"]
-description = "Remove the local worktrees and branches whose remote branch is gone (merged)"
-run = '''
-git fetch --prune --quiet
-git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | while read -r branch; do
-  path=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')
-  [ -n "$path" ] && git worktree remove "$path"
-  git branch -D "$branch"
-done
-git worktree prune
-'''
+description = "Remove the worktrees and local branches whose work is finished (merged or closed, or without a pull request past the limit) and the Bazel output bases whose workspace is gone; only what is clean and already on the remote, never by force"
+run = 'python3 -I -B "$SHARED/mise-tasks/worktrees/worktrees_tool.py" tidy'
+
+[tasks."disk:check"]
+description = "Report what the worktrees and the caches use and fail over the budget of the model"
+run = 'python3 -I -B "$SHARED/mise-tasks/worktrees/worktrees_tool.py" disk'
+
+[tasks."bazel:clean"]
+description = "Remove the Bazel output bases whose workspace is gone and whose server is not running"
+run = 'python3 -I -B "$SHARED/mise-tasks/worktrees/worktrees_tool.py" orphans'
+
+[tasks."third_party:set"]
+description = "Include folders of third_party/ in this worktree, which checks out none of them by default"
+usage = 'arg "<names>" help="The folders of third_party/, for example postgres" var=#true'
+run = 'python3 -I -B "$SHARED/mise-tasks/worktrees/worktrees_tool.py" third-party ${usage_names}'
+
+[tasks."session:tidy"]
+description = "Run at the start of a session: tidy what is finished, then report the disk"
+run = ["mise run git:tidy", "mise run disk:check"]
 
 [tasks."pre-commit"]
 description = "Git pre-commit hook: formatting and spelling of the staged files"
@@ -263,13 +272,18 @@ depends = ["secrets:check"]
 description = "Git post-merge hook: remove what was merged"
 depends = ["git:tidy"]
 
+[tasks."post-checkout"]
+description = "Git post-checkout hook: a new worktree is checked out without third_party/"
+run = 'python3 -I -B "$SHARED/mise-tasks/worktrees/worktrees_tool.py" sparse'
+
 [tasks."hooks:install"]
-description = "Install the four git hooks of the monorepo"
+description = "Install the five git hooks of the monorepo"
 run = [
   "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
   "mise generate git-pre-commit --write --hook commit-msg --task commit-msg",
   "mise generate git-pre-commit --write --hook pre-push --task pre-push",
   "mise generate git-pre-commit --write --hook post-merge --task post-merge",
+  "mise generate git-pre-commit --write --hook post-checkout --task post-checkout",
 ]
 
 [tasks.test]

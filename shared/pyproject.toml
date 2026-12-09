@@ -35,6 +35,7 @@ pythonpath = [
   "mise-tasks/schemas",
   "mise-tasks/work",
   "mise-tasks/workflows",
+  "mise-tasks/worktrees",
 ]
 cache_dir = ".cache/pytest"
 

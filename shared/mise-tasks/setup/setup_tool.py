@@ -14,6 +14,10 @@ import sys
 from pathlib import Path
 
 SHARED = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / "worktrees")]
+
+import worktrees_tool
+
 ADAPTER = "hooks/adapters/claude/pre-bash"
 SETTINGS = ".claude/settings.json"
 
@@ -61,6 +65,63 @@ def claude_drift(settings, command, adapter_path):
     return faults
 
 
+SESSION_COMMAND = "mise run session:tidy"
+
+
+def session_entry(command=SESSION_COMMAND):
+    return {"hooks": [{"type": "command", "command": command}]}
+
+
+def has_session_entry(settings, command=SESSION_COMMAND):
+    groups = settings.get("hooks", {}).get("SessionStart", [])
+    return any(
+        {"type": "command", "command": command} in group.get("hooks", [])
+        for group in groups
+    )
+
+
+def top_level_directories(project):
+    """The tracked top-level directories of HEAD, [] outside a git repository."""
+    out = subprocess.run(
+        ["git", "-C", str(project), "ls-tree", "-d", "--name-only", "HEAD"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return [line for line in out.stdout.splitlines() if line]
+
+
+def with_worktree_settings(settings, directories):
+    """The settings with the session entry and the folders a worktree of Claude Code checks out
+    (`worktree.sparsePaths`: the folders to include, so every top-level folder but the excluded);
+    everything else is left as it is."""
+    result = json.loads(json.dumps(settings))
+    if not has_session_entry(result):
+        result.setdefault("hooks", {}).setdefault("SessionStart", []).append(
+            session_entry()
+        )
+    if directories:
+        result.setdefault("worktree", {})["sparsePaths"] = (
+            worktrees_tool.sparse_directories(directories)
+        )
+    return result
+
+
+def worktree_drift(settings, directories):
+    """What no longer matches: the session entry, or a top-level folder missing from the list."""
+    faults = []
+    if not has_session_entry(settings):
+        faults.append(
+            f"{SETTINGS} does not hold the SessionStart entry {SESSION_COMMAND}"
+        )
+    wanted = worktrees_tool.sparse_directories(directories) if directories else None
+    if wanted is not None and settings.get("worktree", {}).get("sparsePaths") != wanted:
+        faults.append(
+            f"{SETTINGS} worktree.sparsePaths is not the list of top-level folders"
+        )
+    return faults
+
+
 def read_settings(path):
     path = Path(path)
     return json.loads(path.read_text()) if path.exists() else {}
@@ -70,7 +131,9 @@ def install_claude(project, shared=SHARED):
     command = adapter_command(project, shared)
     path = Path(project) / SETTINGS
     settings = read_settings(path)
-    result = merged(settings, command)
+    result = with_worktree_settings(
+        merged(settings, command), top_level_directories(project)
+    )
     if result != settings:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(result, indent=2) + "\n")
@@ -106,6 +169,9 @@ def main(argv):
         read_settings(project / SETTINGS),
         adapter_command(project),
         SHARED / ADAPTER,
+    )
+    faults += worktree_drift(
+        read_settings(project / SETTINGS), top_level_directories(project)
     )
     if run_lefthook(project, "check-install") != 0:
         faults.append("the git hooks are not installed or no longer match lefthook.yml")

@@ -111,6 +111,17 @@ def test_clean_removes_only_the_caches_tracked_file_inside(stand, repo):
 # ---- git:tidy -------------------------------------------------------------------------------
 
 
+def tidy_env(stand, tmp_path):
+    """The environment of a tidy run: no pull request is known (gh fails) and the output bases of
+    Bazel are those of a scratch directory, never the machine's."""
+    stand.add("gh", "exit 1")
+    stand.add("bazelisk")
+    return {
+        "SHARED": str(MONOREPO / "shared"),
+        "BAZEL_USER_ROOT": str(tmp_path / "bazel"),
+    }
+
+
 def test_tidy_removes_only_branches_whose_remote_is_gone(stand, tmp_path):
     remote = tmp_path / "remote.git"
     subprocess.run(
@@ -131,7 +142,7 @@ def test_tidy_removes_only_branches_whose_remote_is_gone(stand, tmp_path):
     worktree = tmp_path / "wt-merged"
     git(clone, "worktree", "add", "-q", str(worktree), "merged")
     git(remote, "branch", "-D", "merged")
-    result = run_task(stand, "git:tidy", clone)
+    result = run_task(stand, "git:tidy", clone, **tidy_env(stand, tmp_path))
     assert result.returncode == 0, result.stderr
     branches = git(clone, "branch", "--format=%(refname:short)").stdout.split()
     assert sorted(branches) == ["alive", "local-only", "main"]
@@ -156,7 +167,7 @@ def test_tidy_removes_only_branches_whose_remote_is_gone_checked_out_branch(
     git(clone, "checkout", "-q", "-b", "current")
     git(clone, "push", "-q", "-u", "origin", "current")
     git(remote, "branch", "-D", "current")
-    run_task(stand, "git:tidy", clone)
+    run_task(stand, "git:tidy", clone, **tidy_env(stand, tmp_path))
     assert "current" in git(clone, "branch", "--format=%(refname:short)").stdout.split()
 
 
@@ -220,7 +231,7 @@ def test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails
 # ---- hooks ------------------------------------------------------------------------------------
 
 
-HOOKS = ("pre-commit", "commit-msg", "pre-push", "post-merge")
+HOOKS = ("pre-commit", "commit-msg", "pre-push", "post-merge", "post-checkout")
 
 
 def hooks_not_installed(repo, commands):
@@ -238,11 +249,11 @@ def hooks_not_installed(repo, commands):
     return missing
 
 
-def test_every_installed_hook_names_a_task_that_exists_four_hooks(repo):
+def test_every_installed_hook_names_a_task_that_exists_every_hook(repo):
     assert hooks_not_installed(repo, commands_of("hooks:install")) == []
 
 
-def test_every_installed_hook_names_a_task_that_exists_four_hooks_detects_violation(
+def test_every_installed_hook_names_a_task_that_exists_every_hook_detects_violation(
     repo,
 ):
     kept = [c for c in commands_of("hooks:install") if "post-merge" not in c]
