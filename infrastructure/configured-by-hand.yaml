@@ -13,7 +13,12 @@
 #   owner_role  founder (a person's sign-in or decision) or platform (the role that keeps it true)
 #   api         none, partial or full: whether an API can read or write it
 #   status      current, pending (not done yet) or leaving (goes by itself)
-#   next_check  the date after which someone reads it back against the platform ("YYYY-MM-DD")
+#   next_check  the date after which someone reads it back against the platform ("YYYY-MM-DD").
+#               Dates were confirmed by the founder on 2026-12-09 («si ok»): 2027-03-09 (a quarter
+#               ahead) for a current entry, 2026-12-23 (two weeks) for a pending or leaving one.
+#               The daily due scan (due.toml, shared/mise-tasks/due/due_scan.py) opens a work item
+#               "check <entry>: still by hand? exit still valid?" in a pull request from that day
+#               on; whoever checks writes the next date, or the code adopts the entry
 #   exit        how it leaves this file: "none: <reason>", "when: <named event or gap>" or
 #               "work: <work record>" (a gap record counts as a work record; once it closes the
 #               entry must be adopted by the code or take another exit)

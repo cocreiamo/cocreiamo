@@ -16,6 +16,9 @@ record written.
   dispensations  `strategy/dispensations.md`: a list item whose line holds `Ends: yyyy-mm-dd`;
                  the text before that field names the dispensation
   flaky          `tests/flaky.toml`: the `expires` of each entry
+  configured-by-hand  `infrastructure/configured-by-hand.yaml` (set in `due.toml`): the
+                 entries, in any section, that carry a `next_check`; due on that date, never
+                 earlier (lead 0), as "check <entry>: still by hand? exit still valid?"
   work           a record with `due` that is overdue (a problem report), and a `future`
                  record with `due` that is within its lead time (to take up)
   when           a `future` record with a line `When: <stem>, ...` whose work items are all done
@@ -48,11 +51,14 @@ AUTHOR = "platform / due-scan (script)"
 DEFAULT_LEAD = 30
 DEFAULT_REMINDER = 7
 DATED = ("deadline", "rotation", "dispensation", "flaky")
+# Not in DATED: a hand-made entry is due on its day and is not reminded before it.
+BY_HAND = "configured-by-hand"
 FILES = {
     "deadlines": "deadlines.yaml",
     "rotations": "rotations.yaml",
     "dispensations": "strategy/dispensations.md",
     "flaky": "tests/flaky.toml",
+    BY_HAND: "infrastructure/configured-by-hand.yaml",
 }
 SOURCES = (*FILES, "work", "when")
 ENDS = re.compile(r"\bEnds: (\d{4}-\d{2}-\d{2})\b")
@@ -84,9 +90,10 @@ def yaml_list(text):
         line = raw.split(" #", 1)[0] if " #" in raw else raw
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        if line.startswith("- "):
+        dash = re.match(r"^( *)- ", line)
+        if dash:
             entries.append({})
-            line = "  " + line[2:]
+            line = dash[1] + "  " + line[len(dash[0]) :]
         found = re.match(r"^ +([A-Za-z0-9_-]+):\s*(.*)$", line)
         if found and entries:
             value = found[2].strip()
@@ -188,6 +195,31 @@ def flaky_due(text, name="tests/flaky.toml"):
     return found
 
 
+def by_hand_due(text, name="infrastructure/configured-by-hand.yaml"):
+    """An entry of the inventory of what is configured by hand whose `next_check` is a date.
+    It is due on that day (the lead time of its source is 0): read back against the platform."""
+    found = []
+    for entry in yaml_list(text):
+        day = wt.day_of(entry.get("next_check"))
+        what = entry.get("what")
+        if day is None or not what:
+            continue
+        found.append(
+            Due(
+                f"by-hand:{slug_of(what)}:{day}",
+                day,
+                f"Check {what}: still by hand? exit still valid?",
+                f"The hand-made configuration `{what}` is to be read back against the"
+                f" platform on {day} (next_check).",
+                "Read it back against the platform: is it still by hand, is its exit still"
+                " valid? Then write the new next_check, or adopt it by the code, or"
+                " remove the entry.",
+                name,
+            )
+        )
+    return found
+
+
 def work_due(records, today, lead):
     """The `due` of the records themselves: an open record that is overdue, and a future
     record whose date is within the lead time."""
@@ -264,7 +296,12 @@ def settings(config, source):
     return {
         "enabled": table.get("enabled", True),
         "file": table.get("file", FILES.get(source)),
-        "lead": int(table.get("lead-days", config.get("lead-days", DEFAULT_LEAD))),
+        "lead": int(
+            table.get(
+                "lead-days",
+                0 if source == BY_HAND else config.get("lead-days", DEFAULT_LEAD),
+            )
+        ),
     }
 
 
@@ -276,6 +313,7 @@ def collect(root, config, records, today):
         "rotations": rotations_due,
         "dispensations": dispensations_due,
         "flaky": flaky_due,
+        BY_HAND: by_hand_due,
     }
     for source, reader in readers.items():
         conf = settings(config, source)
@@ -315,6 +353,13 @@ def register_faults(root, config):
                         f"{conf['file']}: entry {number} ({entry.get('what', '?')}):"
                         f" `{key}` is not a date yyyy-mm-dd"
                     )
+    conf = settings(config, BY_HAND)
+    path = Path(root) / conf["file"]
+    if conf["enabled"] and path.is_file() and not by_hand_due(path.read_text()):
+        faults.append(
+            f"{conf['file']}: no entry with a `next_check` date; a register read as"
+            " empty watches nothing"
+        )
     return faults
 
 

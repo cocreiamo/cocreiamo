@@ -326,6 +326,7 @@ CHECKS = {
         "dueDatesBecomeWorkItems",
         "dueScanIsIdempotent",
         "deadlinesAreWatchedEveryDay",
+        "aHandMadeConfigurationIsRecheckedByItsNextCheckDate",
         "closedRecurringRecordGetsItsNextOccurrence",
         "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",

@@ -48,6 +48,25 @@ expires = "2026-12-08"
 """
 
 
+BY_HAND = """\
+# The inventory. Sections hold indented lists.
+secrets:
+  - what: a first credential
+    why: it must exist before the code
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a credential must exist"
+hosting:
+  - what: a shared host
+    status: leaving
+    next_check: "2026-12-03"
+    exit: "when: it expires"
+not_adopted:
+  - what: a nightly copy
+    why: evaluated and left out
+"""
+
+
 WAITS = (
     "## Description\n\nWhen: 2026-11-04-gate\n\n## Log\n\n- 2026-11-03T00:00Z opened\n"
 )
@@ -454,3 +473,61 @@ def test_due_scan_workflow_runs_every_day_detects_violation():
     assert workflow_schedule_faults(good.replace("  schedule:", "  push:"))
     assert workflow_schedule_faults(good.replace("shell: bash", "shell: sh"))
     assert workflow_schedule_faults("# DISABLED in the import\n" + good)
+
+
+# ---- aHandMadeConfigurationIsRecheckedByItsNextCheckDate ------------------------
+
+
+def test_due_scan_rechecks_a_hand_made_configuration_on_its_next_check(tmp_path):
+    root = make_repo(tmp_path, {"infrastructure/configured-by-hand.yaml": BY_HAND})
+    config = {"configured-by-hand": {"file": "infrastructure/configured-by-hand.yaml"}}
+    made = ds.scan(root, config, TODAY)
+    assert sources_of(made) == ["by-hand:a-shared-host:2026-12-03"], "today, not 2027"
+    fields, body = wt.parse(made[0][1])
+    assert "Check a shared host: still by hand? exit still valid?" in body
+    assert fields["type"] == "work-item", "due today is not yet overdue"
+    for stem, text in made:
+        (root / "work" / f"{stem}.md").write_text(text)
+    assert ds.scan(root, config, TODAY) == [], "filed once"
+    later = ds.scan(root, config, date(2027, 3, 9))
+    assert "by-hand:a-first-credential:2027-03-09" in sources_of(later)
+    by_hand = [t for _, t in later if "by-hand:" in wt.parse(t)[0]["source"]]
+    assert wt.parse(by_hand[0])[0]["type"] == "work-item"
+    past = ds.scan(root, config, date(2027, 3, 12))
+    by_hand = [t for _, t in past if "by-hand:" in wt.parse(t)[0]["source"]]
+    assert wt.parse(by_hand[0])[0]["type"] == "problem-report", "a past date"
+
+
+def test_due_scan_rechecks_a_hand_made_configuration_on_its_next_check_detects_violation(
+    tmp_path,
+):
+    root = make_repo(tmp_path, {"infrastructure/configured-by-hand.yaml": BY_HAND})
+    config = {"configured-by-hand": {"file": "infrastructure/configured-by-hand.yaml"}}
+    assert ds.scan(root, config, date(2026, 12, 2)) == [], "a date to come opens nothing"
+    off = {"configured-by-hand": {**config["configured-by-hand"], "enabled": False}}
+    assert ds.scan(root, off, TODAY) == [], "a source switched off is not read"
+
+
+def test_due_scan_reads_the_inventory_of_the_platform_folder():
+    config = ds.load_config(ROOT.parent, "due.toml")
+    register = ROOT.parent / config["configured-by-hand"]["file"]
+    assert register.is_file()
+    assert ds.register_faults(ROOT.parent, config) == []
+    entries = ds.by_hand_due(register.read_text(), "x")
+    assert len(entries) == len(
+        [e for e in ds.yaml_list(register.read_text()) if "next_check" in e]
+    ), "every entry that has a next_check is read"
+    assert entries
+
+
+def test_due_scan_reads_the_inventory_of_the_platform_folder_detects_violation(
+    tmp_path,
+):
+    config = {"configured-by-hand": {"file": "infrastructure/configured-by-hand.yaml"}}
+    assert ds.register_faults(tmp_path, config) == [], "an absent file is skipped"
+    (tmp_path / "infrastructure").mkdir()
+    path = tmp_path / "infrastructure/configured-by-hand.yaml"
+    path.write_text("secrets:\n  - what: x\n    next_check: soon\n")
+    assert ds.register_faults(tmp_path, config), "no valid date watches nothing"
+    path.write_text("")
+    assert ds.register_faults(tmp_path, config)
