@@ -26,3 +26,4 @@ Budgets of the clouds and the status checks of `infrastructure/monitoring` notif
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus)
+- 2026-12-09T11:00Z audit / platform-folders (sonnet) from cocreiamo: audit of the platform folders (major): Finding: the status Worker has no path to the maintainer. A site that goes down is shown on a page and recorded in the database, and nothing opens a record or sends a message; the only message the maintainer can receive from the platform's own checks is the drift heartbeat. The page also keeps showing the last state when the checks stop (record `the-status-page-says-up-when-the-checks-have-stopped`). Acceptance added: a site down for more than fifteen minutes, and checks stale for more than fifteen minutes, each produce one record (or one message) and only one until it recovers.
