@@ -156,6 +156,13 @@ jobs:
           restore-keys: |
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-
+      # The exports of the model fixtures of the tests (`.cache/model-exports`): each is a run of the pilot of tens of seconds on a loaded runner, and each file is named by the digest of every input of its export (`_export_key` of sysml_reader.py), so a stale entry is never read, only unused. The key names the files that make the fixtures and the digest.
+      - id: exports-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/model-exports
+          key: model-exports-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'shared/bazel/sysml_export.py', 'shared/bazel/sysml_pilot.py', 'shared/mise-tasks/requirements/sysml_reader.py', 'shared/requirements/traceability.sysml', 'shared/tests/test_trace.py') }}
+          restore-keys: model-exports-${{ runner.os }}-${{ runner.arch }}-
       - id: task
         run: |
           read -ra arguments <<< "$ARGUMENTS"
@@ -184,6 +191,12 @@ jobs:
         with:
           path: ~/.cache/bazel-repo
           key: ${{ steps.bazel-restore.outputs.cache-primary-key }}
+      - id: exports-save
+        if: success() && steps.exports-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/model-exports
+          key: ${{ steps.exports-restore.outputs.cache-primary-key }}
       - id: bazel-disk-save
         if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
