@@ -5,9 +5,11 @@
 # platform's, left as it is, because a fork only follows its upstream and
 # nothing is merged into it.
 #
-# Each fork is keyed by the name of its upstream, which is the name it ends up
-# with (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream); the value
-# of var.forks is the name it has today. Once the plan has imported them the
+# Each fork is keyed by the name of its upstream, which is the name it carries
+# (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream); the value of
+# var.forks is the name it had when it was imported, the id the import block
+# reads. A fork that was named otherwise is renamed in place by the plan, and
+# the platform redirects the old address. Once the plan has imported them the
 # import block does nothing; a simulated provider cannot import, so the tests
 # set the list empty.
 import {
@@ -20,7 +22,7 @@ import {
 resource "github_repository" "fork" {
   for_each = var.forks
 
-  name = each.value
+  name = each.key
 
   lifecycle {
     # A repository is never deleted by a plan: deleting one is a person's act.

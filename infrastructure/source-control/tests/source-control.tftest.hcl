@@ -421,7 +421,16 @@ run "every_fork_is_declared_by_the_code" {
   }
 
   assert {
-    condition     = alltrue([for key, fork in github_repository.fork : fork.name == var.forks[key]])
-    error_message = "A fork must carry the name the code gives it."
+    condition     = alltrue([for key, fork in github_repository.fork : fork.name == key])
+    error_message = "A fork must carry the name of its upstream."
+  }
+}
+
+run "twelve_forks_are_renamed_to_their_upstream" {
+  command = plan
+
+  assert {
+    condition     = length([for key, fork in github_repository.fork : key if var.forks[key] != key]) == 12
+    error_message = "Twelve forks carried a product prefix and are renamed."
   }
 }

@@ -51,7 +51,7 @@ variable "platform_project" {
 }
 
 variable "forks" {
-  description = "The forks of third-party projects the organization keeps, by the name each has for its upstream, with the name each has on the platform today."
+  description = "The forks of third-party projects the organization keeps, by the name each has for its upstream, with the name each had on the platform when the code adopted it (the id of its import)."
   type        = map(string)
   default = {
     "Backlog.md"                    = "Backlog.md"
