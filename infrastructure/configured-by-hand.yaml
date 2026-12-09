@@ -293,9 +293,9 @@ github:
     where_set: command line
     owner_role: founder
     api: full
-    status: pending
+    status: current
     next_check: "2026-12-23"
-    exit: "work: work/2026-12-04-turn-on-private-vulnerability-reporting.md"
+    exit: "none: the provider has no resource for it; the setting was turned on and read back on 2026-12-09 (the work record is closed)"
   - what: the restriction of who may create a release tag (`<component>-v*`) or a green ref (`green/*`) of the public monorepo, to the App that promotes
     why: who bypasses a ruleset is shown only to an identity that can write it (GAP-009), so the code cannot declare the bypass without a difference at every plan; the code holds the rules that forbid deletion and force push (rulesets green-refs and release-tags), the creation rule is set by the pipeline like agent-tags of the product; decided by the founder on 2026-12-04, not set yet
     provider: github
