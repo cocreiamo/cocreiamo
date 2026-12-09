@@ -88,8 +88,13 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["cocreiamo-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
-    error_message = "Nobody bypasses the rules of a main branch."
+    condition = alltrue([
+      for name in ["cocreiamo-main", "cocreiamo-private-main"] :
+      length(github_repository_ruleset.this[name].bypass_actors) == 1 &&
+      github_repository_ruleset.this[name].bypass_actors[0].actor_type == "OrganizationAdmin" &&
+      github_repository_ruleset.this[name].bypass_actors[0].bypass_mode == "pull_request"
+    ])
+    error_message = "Nobody bypasses the rules of a main branch but the owners of the organization, through a pull request."
   }
   assert {
     condition = alltrue([
@@ -269,7 +274,7 @@ run "the_monorepo_main_rule_is_enforced" {
       github_repository_ruleset.this["cocreiamo-main"].rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"]),
       github_repository_ruleset.this["cocreiamo-main"].rules[0].required_status_checks[0].required_check[*].context == tolist(["required"]),
       length(github_repository_ruleset.this["cocreiamo-main"].rules[0].merge_queue) == 1,
-      length(github_repository_ruleset.this["cocreiamo-main"].bypass_actors) == 0,
+      github_repository_ruleset.this["cocreiamo-main"].bypass_actors[*].bypass_mode == tolist(["pull_request"]),
       github_repository_ruleset.this["cocreiamo-main"].enforcement == "active",
     ])
     error_message = "The monorepo's main rule must be the standard one, enforced once its history is in."
@@ -356,4 +361,67 @@ run "a_mirror_is_never_rewritten_or_deleted" {
     ])
     error_message = "The default branch of a mirror must refuse rewriting and deletion."
   }
+}
+
+# The break-glass of the owners (decisions 2026-12-09-every-automatic-block-has-a-break-glass-for-the-owners
+# and 2026-12-09-keep-our-own-pipeline-and-a-break-glass-from-existing-tools):
+# every rule that gates a merge names the role of the organization's owners
+# as the one actor that bypasses, in the mode pull_request and never `always`.
+run "test_the_owners_bypass_a_main_rule_only_through_a_pull_request" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name in ["cocreiamo-main", "cocreiamo-private-main"] : alltrue([
+        length(github_repository_ruleset.this[name].bypass_actors) == 1,
+        github_repository_ruleset.this[name].bypass_actors[0].actor_type == "OrganizationAdmin",
+        github_repository_ruleset.this[name].bypass_actors[0].bypass_mode == "pull_request",
+      ])
+    ])
+    error_message = "A main rule must let only the role of the organization's owners bypass it, and only in the mode pull_request."
+  }
+  assert {
+    condition = alltrue([
+      for name, rule in github_repository_ruleset.this :
+      alltrue([for actor in rule.bypass_actors : actor.bypass_mode == "pull_request" && actor.actor_type == "OrganizationAdmin"])
+    ])
+    error_message = "No rule of the code lets anyone bypass in another mode or as another actor."
+  }
+}
+
+# The rules that only forbid rewriting or deleting stay without a bypass, for
+# everyone: a bypass in the mode pull_request means nothing to them.
+run "the_rules_that_forbid_rewriting_have_no_bypass" {
+  command = plan
+
+  assert {
+    condition = alltrue(concat(
+      [for name, rule in github_repository_ruleset.green_refs : length(rule.bypass_actors) == 0],
+      [for name, rule in github_repository_ruleset.release_tags : length(rule.bypass_actors) == 0],
+      [for name, rule in github_repository_ruleset.mirror : length(rule.bypass_actors) == 0],
+    ))
+    error_message = "The rules of the green refs, the release tags and the mirrors have no bypass."
+  }
+}
+
+# The failure cases: the modes that would make the way out a standing one, or
+# one that leaves no entry in the log, are refused before anything is planned.
+run "test_a_bypass_mode_always_is_refused" {
+  command = plan
+
+  variables {
+    break_glass_bypass_mode = "always"
+  }
+
+  expect_failures = [var.break_glass_bypass_mode]
+}
+
+run "test_a_bypass_mode_exempt_is_refused" {
+  command = plan
+
+  variables {
+    break_glass_bypass_mode = "exempt"
+  }
+
+  expect_failures = [var.break_glass_bypass_mode]
 }

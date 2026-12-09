@@ -123,6 +123,10 @@ github:
     why: the platform shows how a repository merges pull requests only to an identity that can write to it, so the identity that plans would see a difference at every plan (GAP-007); the rules of the branches are described by the code
   - what: the archived repositories
     why: nothing changes on them, and GitHub refuses to read their settings
+  - what: the repository variable BREAK_GLASS_AUDIT of the monorepo, set to "on" to start the daily check of the uses of the break-glass
+    why: the check reads the audit log of the organization and the log of the access manager, which need permissions that a person gives first (work record `work/2026-12-09-the-break-glass-needs-permissions-and-two-follow-ups.md`); a variable is changed by a person's sign-in, so the founder starts the check when they are given
+  - what: the bypass list of the rule of each main branch, as the plan sees it (the code declares the owners' role in the mode pull request)
+    why: the platform shows who bypasses a rule only to an identity that can write it, so the identity that plans reads the list as empty (GAP-009); the follow-up that ignores the list in the plan is in the record named above
 
 google_workspace:
   # The whole directory is configured by hand (ADR-0012): the only provider that describes it is archived.

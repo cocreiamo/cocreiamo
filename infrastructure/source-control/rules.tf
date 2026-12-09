@@ -1,7 +1,8 @@
 # The rules of the protected branches (requirement R20): a branch changes
 # only through a pull request whose checks pass, its history is never
 # rewritten or deleted, and every commit on it is signed. Nobody
-# bypasses the rules of a main branch.
+# bypasses the rules of a main branch, except the owners of the organization
+# in the way out of the break-glass (below).
 #
 # The settings of a repository are not here: the platform shows how a
 # repository merges pull requests only to an identity that can write to it,
@@ -47,6 +48,7 @@ locals {
       checks        = integration.checks
       up_to_date    = false
       queue         = false
+      break_glass   = false
     }
   })
 
@@ -63,6 +65,7 @@ locals {
       checks        = ["required"]
       up_to_date    = false
       queue         = true
+      break_glass   = true
     }
     # The private monorepo: a pull request, the review of its threads and the
     # checks `check` and `names` of its workflows (decision
@@ -80,6 +83,7 @@ locals {
       checks        = ["check", "names"]
       up_to_date    = false
       queue         = false
+      break_glass   = true
     }
   }
 }
@@ -96,6 +100,25 @@ resource "github_repository_ruleset" "this" {
     ref_name {
       include = each.value.branches
       exclude = []
+    }
+  }
+
+  # The break-glass of the owners (decisions 2026-12-09-every-automatic-block-has-a-break-glass-for-the-owners
+  # and 2026-12-09-keep-our-own-pipeline-and-a-break-glass-from-existing-tools):
+  # the role of the organization's owners, and only when they open a pull
+  # request, so that the use is a pull request with its trail, never a push
+  # past the rule. The mode is a variable that refuses anything else.
+  #
+  # GAP-009: the identity that plans reads this list as empty, so until the
+  # list is ignored in the plan (a follow-up change, see
+  # docs/runbooks/break-glass.md) every plan of this unit shows it as a change.
+  dynamic "bypass_actors" {
+    for_each = each.value.break_glass ? [1] : []
+
+    content {
+      actor_type  = "OrganizationAdmin"
+      actor_id    = 1
+      bypass_mode = var.break_glass_bypass_mode
     }
   }
 

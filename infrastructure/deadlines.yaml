@@ -22,6 +22,9 @@
   tenant: silver-falcon
   expires: 2027-02-21
   renew: check that the renewal happened
+- what: quarterly drill of the break-glass of the owners (a rule bypass through a pull request, a grant of the access manager, the alert that follows)
+  expires: 2027-03-09
+  renew: run the drill of architecture/runbooks/break-glass.md, write its result in the work record the check opened, then move this date three months on and repeat it every three months
 - what: domain 1, registered at Hostinger, auto-renew
   tenant: swift-lagoon
   expires: 2027-04-14

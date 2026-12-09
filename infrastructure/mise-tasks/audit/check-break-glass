@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+#MISE description="Read the last day of uses of the break-glass (rule bypasses, rulesets changed by hand, grants of the access manager) and write a work record for them"
+#
+# Usage: check-break-glass <output directory of the records> [run url]
+#
+# It reads with the identity of the daily read of the audit log (the cloud log bucket that
+# receives the entries of the access manager) and with the App that only reads (the rule
+# suites and the audit log of the organization). Any call that fails fails the task: a use
+# that could not be looked for is never read as no use. The record names what, where and
+# when, never who or why (break_glass.py).
+set -euo pipefail
+
+# shellcheck source=mise-tasks/pipeline/lib.sh
+source "$(dirname "$0")/../pipeline/lib.sh"
+cd "$root"
+records="${1:?the directory of the records}"
+run="${2:-a run of the daily check}"
+sign_in
+credentials plan
+github_token
+
+fetched="$(mktemp -d)"
+trap 'rm -rf "$fetched"' EXIT
+
+for repository in cocreiamo cocreiamo-private; do
+    gh api "repos/cocreiamo/$repository/rulesets/rule-suites?rule_suite_result=bypass&time_period=day&per_page=100" \
+        >"$fetched/suites-$repository.json"
+done
+
+for action in protected_branch.policy_override repository_ruleset.create repository_ruleset.update repository_ruleset.destroy; do
+    gh api "orgs/cocreiamo/audit-log?phrase=action:$action&include=web&per_page=100" \
+        >"$fetched/audit-$action.json"
+done
+
+gcloud logging read 'protoPayload.serviceName="privilegedaccessmanager.googleapis.com"' \
+    --project=cocreiamo-infrastructure --location=eu --bucket=audit-log --view=_AllLogs \
+    --freshness=2d --format=json >"$fetched/pam.json"
+
+python3 -I -B "$(dirname "$0")/break_glass.py" "$fetched" "$records" --run "$run"
