@@ -9,6 +9,7 @@ mock_provider "cloudflare" {
     defaults = {
       result = [
         { id = "11111111111111111111111111111111", name = "Workers R2 Storage Bucket Item Write", category = "", is_selectable = true, scopes = [] },
+        { id = "22222222222222222222222222222222", name = "Workers R2 Storage Bucket Item Read", category = "", is_selectable = true, scopes = [] },
       ]
     }
   }
@@ -109,4 +110,53 @@ run "the_two_backups_never_share_a_bucket" {
   }
 
   expect_failures = [var.buckets]
+}
+
+run "test_the_restore_drill_token_reads_the_organizations_bucket_alone" {
+  command = plan
+
+  assert {
+    condition = (
+      length(cloudflare_account_token.restore_drill.policies) == 1 &&
+      keys(jsondecode(cloudflare_account_token.restore_drill.policies[0].resources)) == ["com.cloudflare.edge.r2.bucket.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_default_backup-github"]
+    )
+    error_message = "The token of the drill names the bucket of the organization's backup and nothing else."
+  }
+  assert {
+    condition     = [for group in cloudflare_account_token.restore_drill.policies[0].permission_groups : group.id] == ["22222222222222222222222222222222"]
+    error_message = "The token of the drill holds the permission that reads objects and no permission that writes."
+  }
+  assert {
+    condition     = local.read_permission != local.permission
+    error_message = "The read permission is not the write permission."
+  }
+}
+
+run "test_the_restore_drill_holds_credentials_that_only_read_and_only_main_reaches" {
+  command = plan
+
+  assert {
+    condition = (
+      github_repository_environment.restore_drill.repository == "cocreiamo" &&
+      github_repository_environment.restore_drill.environment == "restore-drill" &&
+      github_repository_environment.restore_drill.deployment_branch_policy[0].custom_branch_policies &&
+      !github_repository_environment.restore_drill.deployment_branch_policy[0].protected_branches &&
+      github_repository_environment_deployment_policy.restore_drill_from_main.branch_pattern == "main"
+    )
+    error_message = "Only the main branch enters the Environment of the restore drill."
+  }
+  assert {
+    condition = (
+      toset(keys(github_actions_environment_secret.restore_drill)) == toset(["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]) &&
+      alltrue([for s in github_actions_environment_secret.restore_drill : s.repository == "cocreiamo" && s.environment == "restore-drill"])
+    )
+    error_message = "The three credentials of the read go to the Environment of the drill and to no other."
+  }
+  assert {
+    condition = (
+      github_actions_environment_variable.restore_drill["R2_BUCKET"].value == "backup-github" &&
+      github_actions_environment_variable.restore_drill["GOOGLE_SERVICE_ACCOUNT"].value == "backup-restore@cocreiamo-infrastructure.iam.gserviceaccount.com"
+    )
+    error_message = "The drill reads the bucket of the organization's backup and becomes the identity that reads the age identity, and no other."
+  }
 }

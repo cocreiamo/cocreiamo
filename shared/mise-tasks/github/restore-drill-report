@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+#MISE description="Write a failed restore drill as a work item for the pull request the workflow opens, or updates when one is open"
+#USAGE arg "<run_url>" help="The address of the failed run"
+#USAGE arg "<failed_step>" help="What failed, in words: never a value read from the backup or from a secret"
+set -euo pipefail
+
+# The same shape as the drift report of infrastructure/ (scheduling-checks, rule 1): the task
+# writes the record in the working tree and says the branch in GITHUB_OUTPUT; the step after it
+# commits it, signed, and opens or updates the pull request. Needs GH_TOKEN and GITHUB_REPOSITORY.
+run="${usage_run_url:?the address of the run}"
+failed="${usage_failed_step:?what failed}"
+repo="${GITHUB_REPOSITORY:?}"
+now="$(date -u +%Y-%m-%dT%H:%MZ)"
+day="${now%%T*}"
+who="platform / restore-drill (none)"
+
+open="$(gh pr list --repo "$repo" --state open --base main --json number,headRefName \
+  --jq '[.[] | select(.headRefName | startswith("restore-drill/"))] | first // empty')"
+branch="restore-drill/$day"
+log="- $now, $who: opened by the weekly restore drill, $failed, $run."
+if [[ -n "$open" ]]; then
+  branch="$(jq -r .headRefName <<<"$open")"
+  day="${branch#restore-drill/}"
+  before="$(gh api "repos/$repo/contents/work/$day-the-restore-drill-failed.md?ref=$branch" --jq .content | base64 -d)"
+  log="$(sed -n '/^## Log$/,$p' <<<"$before" | tail -n +3)"
+  log="$log"$'\n'"- $now, $who: failed again, $failed, $run."
+fi
+
+record="work/$day-the-restore-drill-failed.md"
+mkdir -p work
+cat >"$record" <<TEXT
+---
+type: work-item
+state: open
+owner: platform
+assignee:
+author: $who from cocreiamo
+created: "$day"
+priority: high
+scope: infrastructure
+satisfies: none
+satisfies-reason: "a failure of the weekly restore drill; the stored backups may not be restorable"
+outcome: change
+links: []
+touches:
+  - ".github/workflows/restore-drill.yml"
+---
+
+# The weekly restore drill failed
+
+## Description
+
+The weekly restore drill could not open the latest stored backup of the organization and check it: $failed. Until it passes, the backups are not known to be restorable. Triage by \`skills/triaging-a-failed-run/SKILL.md\`; the run is $run. This record is closed when a later run passes.
+
+## Log
+
+$log
+TEXT
+
+{
+  echo "branch=$branch"
+  echo "day=$day"
+  echo "record=$record"
+} >>"${GITHUB_OUTPUT:-/dev/null}"

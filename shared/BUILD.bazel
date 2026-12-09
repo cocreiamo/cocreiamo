@@ -15,6 +15,7 @@ pytest_suite(
         "test_metrics.py",
         "test_naming.py",
         "test_promote.py",
+        "test_restore_drill.py",
         "test_review.py",
         "test_task_names.py",
         "test_tree_files.py",
