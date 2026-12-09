@@ -13,7 +13,7 @@ package StatementCoverageHasAFloor {
         // the measure of 2026-12-04 rounded down (sites 98.41, status 94.05, build-cache 100), on a developer
         // machine of 16 vCPU and 14 GB.
         attribute sitesWorkerStatementCoveragePercent : ScalarValues::Integer = 98;
-        attribute statusWorkerStatementCoveragePercent : ScalarValues::Integer = 94;
+        attribute statusWorkerStatementCoveragePercent : ScalarValues::Integer = 95;
         attribute buildCacheWorkerStatementCoveragePercent : ScalarValues::Integer = 100;
         // Statements of mise-tasks/ of each folder, run in the process of its tests (a tool that a test
         // starts as a command is not seen), rounded down as the ratchet job read them: shared 79.19 on

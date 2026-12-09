@@ -2,7 +2,7 @@ import { createRemoteJWKSet, errors, jwtVerify } from "jose";
 
 import { failedCondition } from "./claims.js";
 import { statusOf } from "./history.js";
-import { consume, schedule } from "./monitor.js";
+import { consume, schedule, tellHeartbeat } from "./monitor.js";
 import { render, STYLE } from "./page.js";
 import { checkedConfig, listSites, siteOfRepository, siteOfStatusHost } from "./sites.js";
 
@@ -114,6 +114,7 @@ export function worker(keys, fetcher = (input, init) => fetch(input, init)) {
         /** @param {ScheduledController} controller @param {Env} env */
         async scheduled(controller, env) {
             await schedule(env, Math.floor(controller.scheduledTime / 1000));
+            await tellHeartbeat(env, fetcher);
         },
 
         /** @param {MessageBatch<{ checks: import("./types").Check[] }>} batch @param {Env} env */
