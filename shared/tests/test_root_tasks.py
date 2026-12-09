@@ -587,6 +587,14 @@ def scan_faults(stand, tmp_path, commands):
     return [flag for flag in wanted if flag not in call]
 
 
+def scan_faults(stand, tmp_path, commands):
+    stand.add("trivy")
+    run_commands(stand, commands, tmp_path)
+    (call,) = stand.calls("trivy")
+    wanted = ("--exit-code 1", "--scanners vuln", "--skip-dirs third_party")
+    return [flag for flag in wanted if flag not in call]
+
+
 def test_the_vulnerability_scan_fails_on_a_finding(stand, tmp_path):
     assert scan_faults(stand, tmp_path, commands_of("vulnerabilities:scan")) == []
 

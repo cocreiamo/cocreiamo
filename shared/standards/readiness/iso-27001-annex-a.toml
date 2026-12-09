@@ -1,0 +1,597 @@
+# Checklist of ISO/IEC 27001:2022 Annex A (numbers and titles only): one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+
+[framework]
+id = "iso-27001-annex-a"
+name = "ISO/IEC 27001:2022 Annex A (numbers and titles only)"
+version = "edition 2022"
+read = "2026-12-09"
+
+[[item]]
+id = "A.5.1"
+level = "organizational"
+title = "Policies for information security"
+verify = "manual"
+evidence = "shared/agents/core.md"
+
+[[item]]
+id = "A.5.2"
+level = "organizational"
+title = "Information security roles and responsibilities"
+verify = "manual"
+evidence = "shared/roles"
+
+[[item]]
+id = "A.5.3"
+level = "organizational"
+title = "Segregation of duties"
+verify = "manual"
+evidence = "shared/requirements/only-the-reviewer-writes-the-verdict-and-the-findings-review.sysml"
+
+[[item]]
+id = "A.5.4"
+level = "organizational"
+title = "Management responsibilities"
+verify = "manual"
+
+[[item]]
+id = "A.5.5"
+level = "organizational"
+title = "Contact with authorities"
+verify = "manual"
+
+[[item]]
+id = "A.5.6"
+level = "organizational"
+title = "Contact with special interest groups"
+verify = "manual"
+
+[[item]]
+id = "A.5.7"
+level = "organizational"
+title = "Threat intelligence"
+verify = "manual"
+
+[[item]]
+id = "A.5.8"
+level = "organizational"
+title = "Information security in project management"
+verify = "manual"
+
+[[item]]
+id = "A.5.9"
+level = "organizational"
+title = "Inventory of information and other associated assets"
+verify = "auto:interfaces:check"
+
+[[item]]
+id = "A.5.10"
+level = "organizational"
+title = "Acceptable use of information and other associated assets"
+verify = "manual"
+
+[[item]]
+id = "A.5.11"
+level = "organizational"
+title = "Return of assets"
+verify = "manual"
+
+[[item]]
+id = "A.5.12"
+level = "organizational"
+title = "Classification of information"
+verify = "manual"
+evidence = "shared/principles/secret-if-it-fails-when-known.md"
+
+[[item]]
+id = "A.5.13"
+level = "organizational"
+title = "Labelling of information"
+verify = "manual"
+
+[[item]]
+id = "A.5.14"
+level = "organizational"
+title = "Information transfer"
+verify = "manual"
+
+[[item]]
+id = "A.5.15"
+level = "organizational"
+title = "Access control"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "A.5.16"
+level = "organizational"
+title = "Identity management"
+verify = "manual"
+
+[[item]]
+id = "A.5.17"
+level = "organizational"
+title = "Authentication information"
+verify = "manual"
+evidence = "infrastructure/docs/adr/0005-secrets-in-the-repository.md"
+
+[[item]]
+id = "A.5.18"
+level = "organizational"
+title = "Access rights"
+verify = "manual"
+evidence = "CODEOWNERS"
+
+[[item]]
+id = "A.5.19"
+level = "organizational"
+title = "Information security in supplier relationships"
+verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
+
+[[item]]
+id = "A.5.20"
+level = "organizational"
+title = "Addressing information security within supplier agreements"
+verify = "manual"
+
+[[item]]
+id = "A.5.21"
+level = "organizational"
+title = "Managing information security in the ICT supply chain"
+verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
+
+[[item]]
+id = "A.5.22"
+level = "organizational"
+title = "Monitoring, review and change management of supplier services"
+verify = "manual"
+
+[[item]]
+id = "A.5.23"
+level = "organizational"
+title = "Information security for use of cloud services"
+verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
+
+[[item]]
+id = "A.5.24"
+level = "organizational"
+title = "Information security incident management planning and preparation"
+verify = "manual"
+evidence = "shared/skills/responding-to-an-incident/SKILL.md"
+
+[[item]]
+id = "A.5.25"
+level = "organizational"
+title = "Assessment and decision on information security events"
+verify = "manual"
+evidence = "shared/skills/responding-to-an-incident/SKILL.md"
+
+[[item]]
+id = "A.5.26"
+level = "organizational"
+title = "Response to information security incidents"
+verify = "manual"
+evidence = "shared/skills/responding-to-an-incident/SKILL.md"
+
+[[item]]
+id = "A.5.27"
+level = "organizational"
+title = "Learning from information security incidents"
+verify = "manual"
+evidence = "shared/skills/learning-cycle/SKILL.md"
+
+[[item]]
+id = "A.5.28"
+level = "organizational"
+title = "Collection of evidence"
+verify = "manual"
+evidence = ".github/workflows/audit-log.yml"
+
+[[item]]
+id = "A.5.29"
+level = "organizational"
+title = "Information security during disruption"
+verify = "manual"
+
+[[item]]
+id = "A.5.30"
+level = "organizational"
+title = "ICT readiness for business continuity"
+verify = "manual"
+
+[[item]]
+id = "A.5.31"
+level = "organizational"
+title = "Legal, statutory, regulatory and contractual requirements"
+verify = "manual"
+
+[[item]]
+id = "A.5.32"
+level = "organizational"
+title = "Intellectual property rights"
+verify = "auto:licenses:check"
+
+[[item]]
+id = "A.5.33"
+level = "organizational"
+title = "Protection of records"
+verify = "manual"
+evidence = ".github/workflows/backup.yml"
+
+[[item]]
+id = "A.5.34"
+level = "organizational"
+title = "Privacy and protection of PII"
+verify = "manual"
+evidence = "PRIVACY.md"
+
+[[item]]
+id = "A.5.35"
+level = "organizational"
+title = "Independent review of information security"
+verify = "manual"
+
+[[item]]
+id = "A.5.36"
+level = "organizational"
+title = "Compliance with policies, rules and standards for information security"
+verify = "manual"
+
+[[item]]
+id = "A.5.37"
+level = "organizational"
+title = "Documented operating procedures"
+verify = "manual"
+evidence = "architecture/runbooks"
+
+[[item]]
+id = "A.6.1"
+level = "people"
+title = "Screening"
+verify = "manual"
+
+[[item]]
+id = "A.6.2"
+level = "people"
+title = "Terms and conditions of employment"
+verify = "manual"
+
+[[item]]
+id = "A.6.3"
+level = "people"
+title = "Information security awareness, education and training"
+verify = "manual"
+
+[[item]]
+id = "A.6.4"
+level = "people"
+title = "Disciplinary process"
+verify = "manual"
+
+[[item]]
+id = "A.6.5"
+level = "people"
+title = "Responsibilities after termination or change of employment"
+verify = "manual"
+
+[[item]]
+id = "A.6.6"
+level = "people"
+title = "Confidentiality or non-disclosure agreements"
+verify = "manual"
+
+[[item]]
+id = "A.6.7"
+level = "people"
+title = "Remote working"
+verify = "manual"
+
+[[item]]
+id = "A.6.8"
+level = "people"
+title = "Information security event reporting"
+verify = "manual"
+evidence = "SECURITY.md"
+
+[[item]]
+id = "A.7.1"
+level = "physical"
+title = "Physical security perimeters"
+verify = "manual"
+
+[[item]]
+id = "A.7.2"
+level = "physical"
+title = "Physical entry"
+verify = "manual"
+
+[[item]]
+id = "A.7.3"
+level = "physical"
+title = "Securing offices, rooms and facilities"
+verify = "manual"
+
+[[item]]
+id = "A.7.4"
+level = "physical"
+title = "Physical security monitoring"
+verify = "manual"
+
+[[item]]
+id = "A.7.5"
+level = "physical"
+title = "Protecting against physical and environmental threats"
+verify = "manual"
+
+[[item]]
+id = "A.7.6"
+level = "physical"
+title = "Working in secure areas"
+verify = "manual"
+
+[[item]]
+id = "A.7.7"
+level = "physical"
+title = "Clear desk and clear screen"
+verify = "manual"
+
+[[item]]
+id = "A.7.8"
+level = "physical"
+title = "Equipment siting and protection"
+verify = "manual"
+
+[[item]]
+id = "A.7.9"
+level = "physical"
+title = "Security of assets off-premises"
+verify = "manual"
+
+[[item]]
+id = "A.7.10"
+level = "physical"
+title = "Storage media"
+verify = "manual"
+
+[[item]]
+id = "A.7.11"
+level = "physical"
+title = "Supporting utilities"
+verify = "manual"
+
+[[item]]
+id = "A.7.12"
+level = "physical"
+title = "Cabling security"
+verify = "manual"
+
+[[item]]
+id = "A.7.13"
+level = "physical"
+title = "Equipment maintenance"
+verify = "manual"
+
+[[item]]
+id = "A.7.14"
+level = "physical"
+title = "Secure disposal or re-use of equipment"
+verify = "manual"
+
+[[item]]
+id = "A.8.1"
+level = "technological"
+title = "User endpoint devices"
+verify = "manual"
+
+[[item]]
+id = "A.8.2"
+level = "technological"
+title = "Privileged access rights"
+verify = "manual"
+evidence = "shared/requirements/every-path-that-governs-the-platform-has-a-founder-owner.sysml"
+
+[[item]]
+id = "A.8.3"
+level = "technological"
+title = "Information access restriction"
+verify = "manual"
+evidence = "shared/requirements/every-path-that-governs-the-platform-has-a-founder-owner.sysml"
+
+[[item]]
+id = "A.8.4"
+level = "technological"
+title = "Access to source code"
+verify = "manual"
+evidence = "CODEOWNERS"
+
+[[item]]
+id = "A.8.5"
+level = "technological"
+title = "Secure authentication"
+verify = "manual"
+
+[[item]]
+id = "A.8.6"
+level = "technological"
+title = "Capacity management"
+verify = "manual"
+
+[[item]]
+id = "A.8.7"
+level = "technological"
+title = "Protection against malware"
+verify = "manual"
+
+[[item]]
+id = "A.8.8"
+level = "technological"
+title = "Management of technical vulnerabilities"
+verify = "auto:vulnerabilities:scan"
+
+[[item]]
+id = "A.8.9"
+level = "technological"
+title = "Configuration management"
+verify = "auto:generate:check"
+
+[[item]]
+id = "A.8.10"
+level = "technological"
+title = "Information deletion"
+verify = "manual"
+evidence = "infrastructure/docs/runbooks/decommissioning.md"
+
+[[item]]
+id = "A.8.11"
+level = "technological"
+title = "Data masking"
+verify = "manual"
+
+[[item]]
+id = "A.8.12"
+level = "technological"
+title = "Data leakage prevention"
+verify = "manual"
+evidence = ".gitleaks.toml"
+
+[[item]]
+id = "A.8.13"
+level = "technological"
+title = "Information backup"
+verify = "manual"
+evidence = ".github/workflows/backup.yml"
+
+[[item]]
+id = "A.8.14"
+level = "technological"
+title = "Redundancy of information processing facilities"
+verify = "manual"
+
+[[item]]
+id = "A.8.15"
+level = "technological"
+title = "Logging"
+verify = "manual"
+evidence = ".github/workflows/audit-log.yml"
+
+[[item]]
+id = "A.8.16"
+level = "technological"
+title = "Monitoring activities"
+verify = "manual"
+evidence = "services/status"
+
+[[item]]
+id = "A.8.17"
+level = "technological"
+title = "Clock synchronization"
+verify = "manual"
+
+[[item]]
+id = "A.8.18"
+level = "technological"
+title = "Use of privileged utility programs"
+verify = "manual"
+
+[[item]]
+id = "A.8.19"
+level = "technological"
+title = "Installation of software on operational systems"
+verify = "manual"
+
+[[item]]
+id = "A.8.20"
+level = "technological"
+title = "Networks security"
+verify = "manual"
+
+[[item]]
+id = "A.8.21"
+level = "technological"
+title = "Security of network services"
+verify = "manual"
+
+[[item]]
+id = "A.8.22"
+level = "technological"
+title = "Segregation of networks"
+verify = "manual"
+
+[[item]]
+id = "A.8.23"
+level = "technological"
+title = "Web filtering"
+verify = "manual"
+
+[[item]]
+id = "A.8.24"
+level = "technological"
+title = "Use of cryptography"
+verify = "manual"
+evidence = "infrastructure/docs/adr/0004-state-storage-and-encryption.md"
+
+[[item]]
+id = "A.8.25"
+level = "technological"
+title = "Secure development life cycle"
+verify = "manual"
+evidence = "shared/agents/core.md"
+
+[[item]]
+id = "A.8.26"
+level = "technological"
+title = "Application security requirements"
+verify = "manual"
+evidence = "architecture/strategy/security-case.md"
+
+[[item]]
+id = "A.8.27"
+level = "technological"
+title = "Secure system architecture and engineering principles"
+verify = "manual"
+evidence = "architecture/strategy/security-case.md"
+
+[[item]]
+id = "A.8.28"
+level = "technological"
+title = "Secure coding"
+verify = "auto:lint"
+
+[[item]]
+id = "A.8.29"
+level = "technological"
+title = "Security testing in development and acceptance"
+verify = "auto:test"
+
+[[item]]
+id = "A.8.30"
+level = "technological"
+title = "Outsourced development"
+verify = "manual"
+
+[[item]]
+id = "A.8.31"
+level = "technological"
+title = "Separation of development, test and production environments"
+verify = "manual"
+
+[[item]]
+id = "A.8.32"
+level = "technological"
+title = "Change management"
+verify = "auto:workflows:check"
+
+[[item]]
+id = "A.8.33"
+level = "technological"
+title = "Test information"
+verify = "manual"
+
+[[item]]
+id = "A.8.34"
+level = "technological"
+title = "Protection of information systems during audit testing"
+verify = "manual"
