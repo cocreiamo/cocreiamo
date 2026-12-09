@@ -4,13 +4,12 @@ package EntityIsPrefixedTable {
 
     requirement entityIsPrefixedTable {
         doc /* An entity shall be one table named <aggregate>_<name> with a foreign key column <aggregate>_id that references its aggregate. */
+        frame TenantsStartFastOnAStandardInstance::tenantsStartFastOnAStandardInstance;
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "unknown"; }
-        @Characteristics { type = RequirementType::'constraint'; rationale = "Provisional, to be reviewed by the founder: the form of an entity is to be designed with the founder; the prefix shows to which aggregate it belongs."; }
+        @Characteristics { type = RequirementType::'constraint'; rationale = "Provisional, to be reviewed by the founder: the form of an entity is to be designed with the founder; the prefix shows to which aggregate it belongs."; status = RequirementStatus::proposed; }
         subject sys : System;
     }
-
-    satisfy entityIsPrefixedTable by anima;
 
     verification def test_entity_is_prefixed_table {
         subject sys : System;

@@ -12,10 +12,8 @@ package Anima {
         attribute trigger : Trigger [1];
     }
 
+    // The product: a database on PostgreSQL, one container image per release. No part of
+    // this type exists: the product is frozen and every requirement is proposed and unsatisfied.
     part def System;
-
-    part anima : System {
-        doc /* The product: a database on PostgreSQL, one container image per release. */
-    }
 
 }
