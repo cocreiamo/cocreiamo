@@ -28,3 +28,4 @@ To do, after the apply that creates it:
 ## Log
 
 - 2026-12-03, platform / monorepo-repository (opus): created with the pull request that creates the repository.
+- 2026-12-09T11:00Z audit / platform-folders (sonnet) from cocreiamo: audit of the platform folders (info): Checked on 2026-12-09: steps 1, 2 and 4 are met (history pushed, the rule on the main branch active and requiring the shared check and the queue). Steps 3, 5 and 6 need the founder's confirmation in chat (installations of the Apps, the dependency graph, a run of the updates workflow that finds the repository); the updates workflow still fails on its schedule (see the record on scheduled runs). Proposal: close once the founder confirms step 3.
