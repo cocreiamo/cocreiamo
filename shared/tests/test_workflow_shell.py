@@ -117,26 +117,67 @@ echo "$f" > "$FAKE_DIR/path"
     return stand, runner_temp
 
 
-def deploy(storage, **secrets):
+def deploy(storage, step=None, **secrets):
     stand, runner_temp = storage
-    return bash(stand, SECRETS_STEP, stand.dir, RUNNER_TEMP=str(runner_temp), **secrets)
+    return bash(
+        stand, step or SECRETS_STEP, stand.dir, RUNNER_TEMP=str(runner_temp), **secrets
+    )
+
+
+def secrets_file_faults(storage, step):
+    """What is wrong with the way `step` hands the secrets to the Worker, or [] when nothing."""
+    stand, runner_temp = storage
+    result = deploy(storage, step, **FULL)
+    assert result.returncode == 0, result.stderr
+    faults = []
+    if not stand.calls("npx")[0].startswith("wrangler deploy --secrets-file "):
+        faults.append("the secrets are not given as a file")
+    if (stand.dir / "mode").read_text().strip() != "600":
+        faults.append("the file is readable by others")
+    if json.loads((stand.dir / "content").read_text()) != FULL:
+        faults.append("the file does not hold the secrets")
+    path = (stand.dir / "path").read_text().strip()
+    if not path.startswith(str(runner_temp)):
+        faults.append("the file is inside the checkout")
+    if os.path.exists(path):
+        faults.append("the file is not removed when the step ends")
+    if "s3cr3t-value" in result.stdout + result.stderr + "".join(stand.calls("npx")):
+        faults.append("a secret is printed or passed as an argument")
+    return faults
 
 
 def test_the_secrets_reach_the_worker_through_a_private_file(
     storage,
 ):
-    stand, runner_temp = storage
-    result = deploy(storage, **FULL)
-    assert result.returncode == 0, result.stderr
-    assert stand.calls("npx")[0].startswith("wrangler deploy --secrets-file ")
-    assert (stand.dir / "mode").read_text().strip() == "600"
-    assert json.loads((stand.dir / "content").read_text()) == FULL
-    path = (stand.dir / "path").read_text().strip()
-    assert path.startswith(str(runner_temp)), "outside the checkout"
-    assert not os.path.exists(path), "removed when the step ends"
-    assert "s3cr3t-value" not in result.stdout + result.stderr + "".join(
-        stand.calls("npx")
-    )
+    assert secrets_file_faults(storage, SECRETS_STEP) == []
+
+
+@pytest.mark.parametrize(
+    "old, new, fault",
+    [
+        (
+            "trap 'rm -f \"$secrets_file\"' EXIT",
+            "true",
+            "the file is not removed when the step ends",
+        ),
+        (
+            '--tmpdir="$RUNNER_TEMP"',
+            "--tmpdir=.",
+            "the file is inside the checkout",
+        ),
+        (
+            "npx wrangler",
+            'chmod 644 "$secrets_file"; npx wrangler',
+            "the file is readable by others",
+        ),
+    ],
+)
+def test_the_secrets_reach_the_worker_through_a_private_file_detects_violation(
+    storage, old, new, fault
+):
+    broken = SECRETS_STEP.replace(old, new)
+    assert broken != SECRETS_STEP
+    assert fault in secrets_file_faults(storage, broken)
 
 
 @pytest.mark.parametrize("missing", sorted(FULL))
@@ -232,6 +273,18 @@ def history(tmp_path):
     return repo
 
 
+def reported(history, path, step):
+    (history / path).parent.mkdir(exist_ok=True)
+    with open(history / path, "a") as handle:
+        handle.write("b\n")
+    git(history, "add", ".")
+    git(history, "commit", "-qm", "second")
+    output = history / "output"
+    result = bash(StandIns(history.parent), step, history, GITHUB_OUTPUT=str(output))
+    assert result.returncode == 0, result.stderr
+    return (output.read_text() if output.exists() else "") == "changed=true\n"
+
+
 @pytest.mark.parametrize(
     "path, changed",
     [
@@ -242,20 +295,26 @@ def history(tmp_path):
     ],
 )
 def test_a_changed_handover_is_reported_by_the_last_commit(history, path, changed):
-    (history / path).parent.mkdir(exist_ok=True)
-    with open(history / path, "a") as handle:
-        handle.write("b\n")
-    git(history, "add", ".")
-    git(history, "commit", "-qm", "second")
-    output = history / "output"
-    result = bash(StandIns(history.parent), CHANGE, history, GITHUB_OUTPUT=str(output))
-    assert result.returncode == 0, result.stderr
-    assert (output.read_text() if output.exists() else "") == (
-        "changed=true\n" if changed else ""
-    )
+    assert reported(history, path, CHANGE) == changed
+
+
+def test_a_changed_handover_is_reported_by_the_last_commit_detects_violation(history):
+    blind = CHANGE.replace(" secrets/apply", "")
+    assert blind != CHANGE
+    assert not reported(history, "secrets/apply/a.yaml", blind)
 
 
 # ---- plan.yml and drift.yml: is there a summary ---------------------------------------------
+
+
+def summary_flag(tmp_path, step, content):
+    if content is not None:
+        (tmp_path / ".cache" / "pipeline").mkdir(parents=True)
+        (tmp_path / ".cache" / "pipeline" / "summary.md").write_text(content)
+    output = tmp_path / "output"
+    result = bash(StandIns(tmp_path), step, tmp_path, GITHUB_OUTPUT=str(output))
+    assert result.returncode == 0
+    return output.read_text()
 
 
 @pytest.mark.parametrize("workflow", ["drift.yml"])
@@ -266,13 +325,18 @@ def test_the_summary_flag_is_true_only_for_a_non_empty_file(
     tmp_path, workflow, content, found
 ):
     step = run_text(workflow, "id: summary")
-    if content is not None:
-        (tmp_path / ".cache" / "pipeline").mkdir(parents=True)
-        (tmp_path / ".cache" / "pipeline" / "summary.md").write_text(content)
-    output = tmp_path / "output"
-    result = bash(StandIns(tmp_path), step, tmp_path, GITHUB_OUTPUT=str(output))
-    assert result.returncode == 0
-    assert output.read_text() == f"found={found}\n"
+    assert summary_flag(tmp_path, step, content) == f"found={found}\n"
+
+
+def test_the_summary_flag_is_true_only_for_a_non_empty_file_detects_violation(
+    tmp_path,
+):
+    step = run_text("drift.yml", "id: summary")
+    exists = step.replace("[ -s ", "[ -e ")
+    assert exists != step
+    assert summary_flag(tmp_path, exists, "") == "found=true\n", (
+        "a step that tests the existence of the file reports an empty summary"
+    )
 
 
 # ---- check.yml: the key of the cache ----------------------------------------------------------
@@ -349,7 +413,8 @@ def test_every_cache_key_a_workflow_asks_for_is_not_empty(tmp_path):
 PUBLISH = run_text("publish.yml", "SOURCE_IMAGE: ${{ inputs.source }}")
 
 
-def test_the_publish_step_logs_in_by_stdin(tmp_path):
+def publish_faults(tmp_path, step):
+    """What is wrong with how `step` logs in and copies, or [] when nothing."""
     stand = StandIns(tmp_path)
     stand.add("skopeo", 'cat > "$FAKE_DIR/stdin"')
     (tmp_path / "releases").mkdir()
@@ -358,7 +423,7 @@ def test_the_publish_step_logs_in_by_stdin(tmp_path):
     copy.chmod(copy.stat().st_mode | stat.S_IXUSR)
     result = bash(
         stand,
-        PUBLISH,
+        step,
         tmp_path,
         TOKEN="tok-value",
         SOURCE_IMAGE="src@x",
@@ -366,11 +431,25 @@ def test_the_publish_step_logs_in_by_stdin(tmp_path):
         GITHUB_ACTOR="bot",
     )
     assert result.returncode == 0, result.stderr
-    assert "tok-value" not in "".join(stand.calls("skopeo")), (
-        "the token is never an argument"
-    )
-    assert (tmp_path / "stdin").read_text().strip() == "tok-value"
-    assert (tmp_path / "copy.args").read_text().strip() == "src@x tgt:1"
+    faults = []
+    if "tok-value" in "".join(stand.calls("skopeo")):
+        faults.append("the token is an argument")
+    stdin = tmp_path / "stdin"
+    if not stdin.exists() or stdin.read_text().strip() != "tok-value":
+        faults.append("the token does not reach the login by stdin")
+    if (tmp_path / "copy.args").read_text().strip() != "src@x tgt:1":
+        faults.append("the copy is not given the source and the target")
+    return faults
+
+
+def test_the_publish_step_logs_in_by_stdin(tmp_path):
+    assert publish_faults(tmp_path, PUBLISH) == []
+
+
+def test_the_publish_step_logs_in_by_stdin_detects_violation(tmp_path):
+    by_argument = PUBLISH.replace('--password-stdin <<<"$TOKEN"', '--password "$TOKEN"')
+    assert by_argument != PUBLISH
+    assert "the token is an argument" in publish_faults(tmp_path, by_argument)
 
 
 # ---- plan.yml: when a plan has nothing to plan, the check passes saying so -------------------
