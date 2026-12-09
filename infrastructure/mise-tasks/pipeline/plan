@@ -17,10 +17,21 @@ set -euo pipefail
 # shellcheck source=mise-tasks/pipeline/lib.sh
 source "$(dirname "$0")/lib.sh"
 cd "$root"
+
+# A reader of the job log sees the unit or the stage that failed, never a value (ADR-0008).
+# What is printed is the names the code already makes public, with no workflow command in it.
+stage=start
+plain() { tr -d '\r%' | tr '\n' ';' | sed 's/::/: :/g'; }
+set -E
+trap 'if [ "$?" != 0 ]; then echo "::error title=Plan failed::stopped at the stage: $stage (detail in the encrypted artifact of the run)"; fi' ERR
+
 rm -rf "$out"
 mkdir -p "$out/artifact/plans" "$out/json" "$out/log"
+stage=sign-in
 sign_in
+stage=credentials
 credentials plan
+stage=planning
 
 # Terragrunt keeps a copy of each unit in .cache/, and would take the copies
 # for units.
@@ -41,8 +52,10 @@ terragrunt run --all --non-interactive "${filter[@]}" \
     -- plan -input=false -lock=false >"$out/log/plan.log" 2>&1 || status=$?
 # What failed, without the detail OpenTofu printed (ADR-0008).
 if [ "$status" != 0 ]; then "$(dirname "$0")/show-diagnostics" "$out/log/plan.log" "$out/report.json"; fi
+stage=sealing
 seal plan
 results
+stage=summary
 
 # The summary, unit by unit. A plan made with --affected is under "@HEAD/".
 : >"$out/artifact/units"
@@ -79,6 +92,19 @@ wait "$apps_pid" || apps=$?
     cat "$apps_text"
 } >>"$out/summary.md"
 if [ "$apps" != 0 ]; then status=1; fi
+
+# Where the run is read from: one line for each unit that failed, one for the Apps.
+if [ -s "$out/report.json" ]; then
+    jq -r '.[] | select(.Result == "failed") | .Name' "$out/report.json" | while read -r name; do
+        echo "::error title=Plan of $(plain <<<"$name")::the plan failed for the unit $(plain <<<"$name") (the errors are above and in the encrypted artifact)"
+    done
+fi
+if [ "$apps" != 0 ]; then
+    echo "::error title=Apps differ from their files::$(plain <"$apps_text")"
+fi
+if [ "$status" != 0 ] && [ "$apps" = 0 ] && ! { [ -s "$out/report.json" ] && jq -e 'any(.[]; .Result == "failed")' "$out/report.json" >/dev/null; }; then
+    echo "::error title=Plan failed::OpenTofu failed before any unit ran (the errors are in the encrypted artifact)"
+fi
 rm -f "$apps_text"
 
 # Whether the pipeline may approve the apply by itself (ADR-0021). Only the plan

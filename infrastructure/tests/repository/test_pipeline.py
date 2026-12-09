@@ -230,8 +230,13 @@ def planned_faults(plan, texts):
     """`plan` is the workflow of a pull request; `texts` {name: text} of all."""
     faults = []
     job = plan["jobs"].get("plan", {"steps": []})
-    if "pull_request" not in plan["on"]:
+    if "workflow_call" not in plan["on"]:
+        faults.append("the plan is not a workflow the CI calls")
+    ci = texts.get("ci.yml", "")
+    if "uses: ./.github/workflows/plan.yml" not in ci:
         faults.append("a pull request starts no plan")
+    elif not re.search(r"(?s)  required:.*?needs:\s*\[[^\]]*\bplan\b", ci):
+        faults.append("a red plan does not stop a merge")
     if job.get("environment") != "plan":
         faults.append("the plan is not made with the identity that only reads")
     if "mise run pipeline:plan --affected" not in commands(job):
@@ -265,6 +270,17 @@ def test_every_change_planned_detects_violation():
     changed = copy.deepcopy(plan)
     changed["on"] = {"push": None}
     assert planned_faults(changed, texts)
+
+    assert planned_faults(
+        plan, {**texts, "ci.yml": texts["ci.yml"].replace("        plan,\n", "")}
+    )
+    assert planned_faults(
+        plan,
+        {
+            **texts,
+            "ci.yml": texts["ci.yml"].replace("workflows/plan.yml", "workflows/x.yml"),
+        },
+    )
 
     changed = copy.deepcopy(plan)
     changed["jobs"]["plan"]["environment"] = "apply"

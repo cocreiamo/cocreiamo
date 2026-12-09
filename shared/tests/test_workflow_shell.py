@@ -371,3 +371,101 @@ def test_the_publish_step_logs_in_by_stdin(tmp_path):
     )
     assert (tmp_path / "stdin").read_text().strip() == "tok-value"
     assert (tmp_path / "copy.args").read_text().strip() == "src@x tgt:1"
+
+
+# ---- plan.yml: when a plan has nothing to plan, the check passes saying so -------------------
+
+
+SCOPE = run_text("plan.yml", "id: scope")
+
+
+@pytest.fixture
+def planned_repo(tmp_path):
+    repo = tmp_path / "repo"
+    for name in (
+        "infrastructure/dns/main.tf",
+        "infrastructure/docs/a.md",
+        "www/index.html",
+    ):
+        (repo / name).parent.mkdir(parents=True, exist_ok=True)
+        (repo / name).write_text("a\n")
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "first")
+    return repo
+
+
+def head(repo):
+    return subprocess.run(
+        ["git", "-C", str(repo), "rev-parse", "HEAD"],
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
+def scope(repo, text=SCOPE, **env):
+    """(the line written to the output, the line the step prints)."""
+    output = repo.parent / "output"
+    output.write_text("")
+    result = bash(
+        StandIns(repo.parent),
+        text,
+        repo,
+        GITHUB_OUTPUT=str(output),
+        GITHUB_WORKSPACE=str(repo),
+        **{
+            "EVENT": "pull_request",
+            "REPOSITORY": "o/r",
+            "HEAD_REPOSITORY": "o/r",
+            **env,
+        },
+    )
+    assert result.returncode == 0, result.stderr
+    return output.read_text().strip(), result.stdout.strip()
+
+
+def change(repo, path):
+    base = head(repo)
+    (repo / path).parent.mkdir(parents=True, exist_ok=True)
+    with open(repo / path, "a") as handle:
+        handle.write("b\n")
+    git(repo, "add", ".")
+    git(repo, "commit", "-qm", "second")
+    return base
+
+
+@pytest.mark.parametrize(
+    "path, env, expected",
+    [
+        ("infrastructure/dns/main.tf", {}, "run=true"),
+        (".github/workflows/plan.yml", {}, "run=true"),
+        ("infrastructure/docs/a.md", {}, "run=false"),
+        ("infrastructure/dns/README.md", {}, "run=false"),
+        ("infrastructure/tests/test_x.py", {}, "run=false"),
+        ("www/index.html", {}, "run=false"),
+        ("infrastructure/dns/main.tf", {"HEAD_REPOSITORY": "fork/r"}, "run=false"),
+        ("infrastructure/dns/main.tf", {"EVENT": "push"}, "run=false"),
+        ("www/index.html", {"BASE": ""}, "run=true"),
+        ("www/index.html", {"BASE": "0" * 40}, "run=true"),
+    ],
+)
+def test_a_plan_runs_only_for_a_change_a_plan_reads(planned_repo, path, env, expected):
+    base = change(planned_repo, path)
+    found, said = scope(planned_repo, **{"BASE": base, **env})
+    assert found == expected
+    assert (found == "run=false") == bool(
+        re.search("no units changed|fork|Apply", said)
+    )
+
+
+def test_a_plan_runs_only_for_a_change_a_plan_reads_detects_violation(planned_repo):
+    base = change(planned_repo, "infrastructure/docs/a.md")
+    unfiltered = re.sub(r"\(top,exclude(,glob)?\)", "(top)", SCOPE)
+    assert unfiltered != SCOPE
+    assert scope(planned_repo, unfiltered, BASE=base)[0] == "run=true"
+    base = change(planned_repo, "infrastructure/dns/main.tf")
+    open_to_forks = SCOPE.replace('[ "$HEAD_REPOSITORY" != "$REPOSITORY" ]', "false")
+    assert open_to_forks != SCOPE
+    found, _ = scope(planned_repo, open_to_forks, BASE=base, HEAD_REPOSITORY="fork/r")
+    assert found == "run=true"

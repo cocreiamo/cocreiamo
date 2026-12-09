@@ -1,33 +1,29 @@
 name: Plan
 
-# Every pull request from a branch of this repository gets a plan of the
-# units it changes and a public summary of it (ADR 0007, 0008): addresses and
-# actions, never a value. The job signs in as the identity that only reads
-# (ADR 0006). A pull request from a fork gets nothing: no plan, no token.
+# Called by `ci.yml`, whose job `required` waits for it: a red plan blocks a merge, in the
+# pull request and in the merge queue. The job always runs and always ends in success or
+# failure; the step `scope` says when there is nothing to plan, and the steps after it wait
+# on its answer. A plan of the units a change touches is made with the identity that only
+# reads (ADR 0006, 0007, 0008): addresses and actions, never a value. A pull request from a
+# fork gets no plan and no token.
 
 on:
-  pull_request:
-    # The pipeline is one folder of the monorepo: a pull request that changes
-    # nothing in it has nothing to plan.
-    paths:
-      - "infrastructure/**"
-      - ".github/workflows/plan.yml"
-      - ".github/actions/install-tools/**"
+  workflow_call:
 
 permissions: {}
 
 defaults:
   run:
+    shell: bash
     working-directory: infrastructure
 
 concurrency:
-  group: plan-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: plan-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   plan:
     name: Plan of the changed units
-    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     environment: plan
@@ -43,24 +39,59 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: ./.github/actions/install-tools # zizmor: ignore[self-repository] the action of this commit, which is the code under review
+      # The pipeline is one folder of the monorepo: a change that touches nothing a plan reads
+      # has nothing to plan, and the job then succeeds saying so. A doubt runs the plan.
+      - id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          REPOSITORY: ${{ github.repository }}
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+        run: |
+          run=true
+          reason="a plan of the units this change touches"
+          if [ "$EVENT" = push ]; then
+            run=false
+            reason="a push to the main branch is planned by the Apply workflow"
+          elif [ "$EVENT" = pull_request ] && [ "$HEAD_REPOSITORY" != "$REPOSITORY" ]; then
+            run=false
+            reason="a pull request from a fork gets no plan and no token"
+          elif [ -n "$BASE" ] && changed="$(git -C "$GITHUB_WORKSPACE" diff --name-only "$BASE" HEAD -- \
+            ':(top)infrastructure' \
+            ':(top,exclude)infrastructure/docs' ':(top,exclude)infrastructure/skills' \
+            ':(top,exclude)infrastructure/model' ':(top,exclude)infrastructure/tests' \
+            ':(top,exclude,glob)infrastructure/**/*.md' \
+            ':(top,exclude)infrastructure/configured-by-hand.yaml' \
+            ':(top,exclude)infrastructure/deadlines.yaml' \
+            ':(top).github/workflows/plan.yml' ':(top).github/actions/install-tools')"; then
+            if [ -z "$changed" ]; then
+              run=false
+              reason="no units changed: nothing this change touches is read by a plan"
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "Plan of the changed units: $reason"
+      - if: steps.scope.outputs.run == 'true'
+        uses: ./.github/actions/install-tools # zizmor: ignore[self-repository] the action of this commit, which is the code under review
         with:
           folder: infrastructure
           mise-version: 2026.11.16
-      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+      - if: steps.scope.outputs.run == 'true'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           workload_identity_provider: ${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
           service_account: ${{ vars.GOOGLE_SERVICE_ACCOUNT }}
       # The second cloud platform, by federation: the role of this Environment.
-      - if: vars.AWS_ROLE_ARN != ''
+      - if: steps.scope.outputs.run == 'true' && vars.AWS_ROLE_ARN != ''
         uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: eu-central-1
-      - run: mise run pipeline:plan --affected
+      - if: steps.scope.outputs.run == 'true'
+        run: mise run pipeline:plan --affected
       # The artifact holds encrypted files only: anyone signed in to GitHub
       # can download it.
-      - if: always()
+      - if: always() && steps.scope.outputs.run == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: plan
@@ -68,7 +99,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7
-      - if: always() && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''
+      - if: always() && github.event_name == 'pull_request' && steps.scope.outputs.run == 'true' && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PULL_REQUEST: ${{ github.event.pull_request.number }}

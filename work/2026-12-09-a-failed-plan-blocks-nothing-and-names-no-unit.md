@@ -38,3 +38,4 @@ Verified by: a branch with a deliberately broken unit showing the named unit; th
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-09 platform (opus) from cocreiamo: decision of item 2: Plan is part of what `required` needs, with no change to the ruleset (it already requires `required`). `plan.yml` is called by `ci.yml` (job `plan`), runs in the pull request and in the merge queue, and succeeds saying why when there is nothing to plan (fork, push, a change no plan reads, which includes `infrastructure/docs/**`). Items 1, 3 and 4 done: the plan task prints one error line per failed unit, per difference of the Apps and per stage; tests in `infrastructure/tests/repository/test_pipeline_tasks.py` and `shared/tests/test_workflow_shell.py`. Cause found: the failures of 4 of the last 5 pull requests were all one Apps difference, an App installed whose file was only on an open pull request.

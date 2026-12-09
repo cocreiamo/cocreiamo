@@ -399,6 +399,61 @@ def test_a_difference_of_an_app_is_a_failure_and_of_a_merge_setting_a_change(tre
     assert "difference" in (tree.root / ".cache/pipeline/summary.md").read_text()
 
 
+def annotations(result):
+    """The error annotations a run prints: what a reader of the job log sees first."""
+    return [line for line in result.stdout.splitlines() if line.startswith("::error ")]
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log(tree):
+    plan_tree(tree, {"dns": PLAN})
+    tree.stand.add(
+        "terragrunt",
+        """for ((i=1; i<=$#; i++)); do
+  [ "${!i}" = --report-file ] && j=$((i+1)) && report="${!j}"
+done
+echo '[{"Name":"edge/zone","Result":"failed"},{"Name":"dns","Result":"succeeded"}]' > "$report"
+exit 1
+""",
+    )
+    result = tree.run("pipeline/plan", MARKER_OUTPUT="")
+    assert result.returncode == 1
+    (found,) = annotations(result)
+    assert "edge/zone" in found
+    assert "the plan failed" in found
+    assert "dns" not in found, "only the unit that failed"
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_difference_of_an_app(
+    tree,
+):
+    plan_tree(tree, {"dns": PLAN})
+    tree.replace("apps", "echo 'apps/demo.json: no installation'; exit 1")
+    result = tree.run("pipeline/plan", MARKER_OUTPUT="")
+    assert result.returncode == 1
+    (found,) = annotations(result)
+    assert "Apps differ from their files" in found
+    assert "apps/demo.json: no installation" in found
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_stage(tree):
+    plan_tree(tree, {"dns": PLAN})
+    tree.stand.add("sops", "exit 1")
+    result = tree.run("pipeline/plan", MARKER_OUTPUT="")
+    assert result.returncode != 0
+    (found,) = annotations(result)
+    assert "credentials" in found
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_no_command_injection(
+    tree,
+):
+    plan_tree(tree, {"dns": PLAN})
+    tree.replace("apps", "echo 'x::error::stop-commands'; exit 1")
+    result = tree.run("pipeline/plan", MARKER_OUTPUT="")
+    assert len(annotations(result)) == 1
+    assert "x::error::" not in result.stdout
+
+
 # ---- pipeline:apps ---------------------------------------------------------------------------------
 
 
@@ -1044,3 +1099,35 @@ def test_code_test_tests_every_directory_that_holds_a_tftest_file_passes_detects
     tree.stand.add("tofu", "exit 1")
     with pytest.raises(AssertionError):
         test_code_test_tests_every_directory_that_holds_a_tftest_file_passes(tree)
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_failed_plan_names_the_unit_and_the_reason_in_the_log(tree)
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_difference_of_an_app_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_difference_of_an_app(
+            tree
+        )
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_stage_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_stage(tree)
+
+
+def test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_no_command_injection_detects_violation(
+    sabotage, tree
+):
+    with pytest.raises((AssertionError, ValueError, OSError)):
+        test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_no_command_injection(
+            tree
+        )

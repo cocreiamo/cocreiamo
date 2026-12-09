@@ -28,17 +28,18 @@ sign_in() {
 # change, which only the identity that applies can decrypt. No value is
 # printed or written to a file.
 credentials() {
-    local pair file
+    local pair file decrypted
+    # Decrypted first: the failure of sops inside a process substitution would be lost.
+    decrypted="$(sops decrypt --output-type json "$root/secrets/plan.enc.yaml")"
     while IFS= read -r -d '' pair; do
         export "${pair?}"
-    done < <(sops decrypt --output-type json "$root/secrets/plan.enc.yaml" |
-        jq -j 'to_entries[] | "\(.key)=\(.value)\u0000"')
+    done < <(jq -j 'to_entries[] | "\(.key)=\(.value)\u0000"' <<<"$decrypted")
     if [ "$1" = apply ]; then
         for file in "$root"/secrets/apply/*.enc.yaml; do
+            decrypted="$(sops decrypt --output-type json "$file")"
             while IFS= read -r -d '' pair; do
                 export "${pair?}"
-            done < <(sops decrypt --output-type json "$file" |
-                jq -j 'to_entries[] | "\(.key)=\(.value)\u0000"')
+            done < <(jq -j 'to_entries[] | "\(.key)=\(.value)\u0000"' <<<"$decrypted")
         done
     fi
 }
