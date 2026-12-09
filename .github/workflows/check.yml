@@ -21,6 +21,9 @@ on:
       components:
         description: The components the task named, when it writes them
         value: ${{ jobs.check.outputs.components }}
+      checks:
+        description: The jobs that check the components the task named (a list of folder and task), when it writes them
+        value: ${{ jobs.check.outputs.checks }}
       tests:
         description: The affected test targets the task named, when it writes them
         value: ${{ jobs.check.outputs.tests }}
@@ -71,6 +74,7 @@ jobs:
     timeout-minutes: ${{ inputs.timeout-minutes }}
     outputs:
       components: ${{ steps.task.outputs.components }}
+      checks: ${{ steps.task.outputs.checks }}
       tests: ${{ steps.task.outputs.tests }}
     permissions:
       contents: read
