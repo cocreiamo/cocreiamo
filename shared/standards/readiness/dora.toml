@@ -1,0 +1,224 @@
+# Checklist of DORA capabilities and the software delivery metrics: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+
+[framework]
+id = "dora"
+name = "DORA capabilities and the software delivery metrics"
+version = "metrics page of 2026-12-09, five metrics"
+read = "2026-12-09"
+
+[[item]]
+id = "DORA-M1"
+level = "metric"
+title = "Change lead time is measured"
+verify = "auto:metrics:report"
+
+[[item]]
+id = "DORA-M2"
+level = "metric"
+title = "Deployment frequency is measured"
+verify = "auto:metrics:report"
+
+[[item]]
+id = "DORA-M3"
+level = "metric"
+title = "Failed deployment recovery time is measured"
+verify = "auto:metrics:report"
+
+[[item]]
+id = "DORA-M4"
+level = "metric"
+title = "Change fail rate is measured"
+verify = "auto:metrics:report"
+
+[[item]]
+id = "DORA-M5"
+level = "metric"
+title = "Deployment rework rate is measured"
+verify = "auto:metrics:report"
+
+[[item]]
+id = "DORA-C01"
+level = "capability"
+title = "Version control"
+verify = "manual"
+evidence = "README.md"
+
+[[item]]
+id = "DORA-C02"
+level = "capability"
+title = "Trunk-based development"
+verify = "manual"
+evidence = "shared/skills/working-modes/SKILL.md"
+
+[[item]]
+id = "DORA-C03"
+level = "capability"
+title = "Working in small batches"
+verify = "manual"
+evidence = "shared/skills/running-a-lot/SKILL.md"
+
+[[item]]
+id = "DORA-C04"
+level = "capability"
+title = "Continuous integration"
+verify = "auto:check"
+
+[[item]]
+id = "DORA-C05"
+level = "capability"
+title = "Continuous delivery"
+verify = "manual"
+evidence = "shared/skills/releasing-a-component/SKILL.md"
+
+[[item]]
+id = "DORA-C06"
+level = "capability"
+title = "Deployment automation"
+verify = "manual"
+evidence = ".github/workflows/apply.yml"
+
+[[item]]
+id = "DORA-C07"
+level = "capability"
+title = "Test automation"
+verify = "auto:test"
+
+[[item]]
+id = "DORA-C08"
+level = "capability"
+title = "Test data management"
+verify = "manual"
+
+[[item]]
+id = "DORA-C09"
+level = "capability"
+title = "Database change management"
+verify = "manual"
+
+[[item]]
+id = "DORA-C10"
+level = "capability"
+title = "Streamlining change approval"
+verify = "manual"
+evidence = "shared/skills/verifying-in-the-merge-queue/SKILL.md"
+
+[[item]]
+id = "DORA-C11"
+level = "capability"
+title = "Code maintainability"
+verify = "auto:lint"
+
+[[item]]
+id = "DORA-C12"
+level = "capability"
+title = "Documentation quality"
+verify = "auto:links:check"
+
+[[item]]
+id = "DORA-C13"
+level = "capability"
+title = "Monitoring and observability"
+verify = "manual"
+
+[[item]]
+id = "DORA-C14"
+level = "capability"
+title = "Proactive failure notification"
+verify = "manual"
+
+[[item]]
+id = "DORA-C15"
+level = "capability"
+title = "Monitoring systems to inform business decisions"
+verify = "manual"
+
+[[item]]
+id = "DORA-C16"
+level = "capability"
+title = "Pervasive security"
+verify = "auto:secrets:check"
+
+[[item]]
+id = "DORA-C17"
+level = "capability"
+title = "Flexible infrastructure"
+verify = "manual"
+evidence = "infrastructure"
+
+[[item]]
+id = "DORA-C18"
+level = "capability"
+title = "Loosely coupled teams"
+verify = "manual"
+evidence = "shared/agents"
+
+[[item]]
+id = "DORA-C19"
+level = "capability"
+title = "Empowering teams to choose tools"
+verify = "manual"
+
+[[item]]
+id = "DORA-C20"
+level = "capability"
+title = "Visibility of work in the value stream"
+verify = "auto:work:index:check"
+
+[[item]]
+id = "DORA-C21"
+level = "capability"
+title = "Work in process limits"
+verify = "manual"
+
+[[item]]
+id = "DORA-C22"
+level = "capability"
+title = "Visual management"
+verify = "manual"
+
+[[item]]
+id = "DORA-C23"
+level = "capability"
+title = "Customer feedback"
+verify = "manual"
+
+[[item]]
+id = "DORA-C24"
+level = "capability"
+title = "Team experimentation"
+verify = "manual"
+
+[[item]]
+id = "DORA-C25"
+level = "capability"
+title = "Platform engineering"
+verify = "manual"
+evidence = "shared/agents/platform.md"
+
+[[item]]
+id = "DORA-C26"
+level = "capability"
+title = "Learning culture"
+verify = "manual"
+evidence = "shared/skills/learning-cycle/SKILL.md"
+
+[[item]]
+id = "DORA-C27"
+level = "capability"
+title = "Generative organisational culture"
+verify = "manual"
+
+[[item]]
+id = "DORA-C28"
+level = "capability"
+title = "Transformational leadership"
+verify = "manual"
+
+[[item]]
+id = "DORA-C29"
+level = "capability"
+title = "Clear and communicated stance on AI"
+verify = "manual"
+evidence = "architecture/strategy"
