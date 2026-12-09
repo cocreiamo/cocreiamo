@@ -46,6 +46,7 @@ pytest_suite(
         "test_lots.py": "runs bazelisk",
         "test_model.py": "runs bazelisk",
         "test_parallelism.py": "reads the model exported by bazelisk",
+        "test_readiness.py": "reads the model exported by bazelisk and the checklists of the tree",
         "test_requirement_quality.py": "runs bazelisk",
         "test_set.py": "runs bazelisk and git",
         "test_security_scans.py": "runs the configuration scanner of the machine",

@@ -388,7 +388,8 @@ def skill_faults(stem, text):
             "technology skill, and only such a skill is"
         )
     headings = [line for line in text.splitlines() if line.startswith("## ")]
-    if headings != SKILL_SECTIONS:
+    sourced = headings[-1:] == ["## Sources"]
+    if headings != SKILL_SECTIONS + ["## Sources"] * sourced:
         faults.append(f"sections are {headings}")
     return faults
 
@@ -476,6 +477,8 @@ def test_R21_standards_files_well_formed_detects_violation():
     assert skill_faults("using-s", technology.replace("name: s", "name: using-s")) == []
     assert skill_faults("s", technology)
     assert skill_faults("using-s", GOOD_SKILL.replace("name: s", "name: using-s"))
+    assert skill_faults("s", GOOD_SKILL + "\n## Sources\n") == []
+    assert skill_faults("s", GOOD_SKILL.replace("## Rules", "## Sources"))
     assert charter_faults("c", GOOD_CHARTER) == []
     assert charter_faults("c", GOOD_CHARTER.replace("draft", "final"))
     assert charter_faults("x", GOOD_CHARTER)
