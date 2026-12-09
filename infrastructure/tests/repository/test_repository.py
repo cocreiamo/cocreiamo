@@ -591,7 +591,58 @@ def test_deadlines_register_well_formed_detects_violation():
     )
 
 
-HAND_FIELDS = {"what", "why", "provider", "where_set", "owner_role", "api", "status", "next_check", "exit"}
+RESTORE_RUNBOOK = (
+    ROOT.parent / "architecture" / "runbooks" / "restoring-the-status-database.md"
+)
+
+
+def restore_faults(runbook, entries, window_seconds):
+    """What a restore of the history of the status pages lacks: commands that name the
+    database, the window the model holds, and a drill in the register of deadlines."""
+    faults = []
+    for command in ("time-travel info status", "time-travel restore status"):
+        if f"d1 {command}" not in runbook:
+            faults.append(f"the runbook does not give `wrangler d1 {command}`")
+    days = window_seconds // 86400
+    if f"{days} days" not in runbook:
+        faults.append(f"the runbook does not say the window of {days} days")
+    if not any(
+        "restore drill of the status database" in e.get("what", "") for e in entries
+    ):
+        faults.append("no restore drill among the deadlines")
+    return faults
+
+
+def test_the_status_history_is_restorable():
+    from test_budgets import thresholds
+
+    held = thresholds()["theStatusHistoryIsRestorable"]["minRestoreWindowSeconds"]
+    assert held[1] in ("s", "SI::s"), held
+    assert not restore_faults(RESTORE_RUNBOOK.read_text(), deadlines(), int(held[0]))
+
+
+def test_the_status_history_is_restorable_detects_violation():
+    runbook = RESTORE_RUNBOOK.read_text()
+    entries = deadlines()
+    assert restore_faults("", entries, 7 * 86400)
+    assert restore_faults(runbook, [], 7 * 86400)
+    assert restore_faults(runbook, entries, 14 * 86400)
+    assert restore_faults(
+        runbook.replace("restore status", "restore other"), entries, 7 * 86400
+    )
+
+
+HAND_FIELDS = {
+    "what",
+    "why",
+    "provider",
+    "where_set",
+    "owner_role",
+    "api",
+    "status",
+    "next_check",
+    "exit",
+}
 WORK_RECORD = re.compile(r"work/[\w.-]+\.md")
 
 
@@ -611,23 +662,37 @@ def by_hand_faults(register, state=record_state):
             faults.append(f"{section}: empty")
         for entry in entries or []:
             if section == "not_adopted":
-                if set(entry) != {"what", "why"} or not (entry["what"] and entry["why"]):
+                if set(entry) != {"what", "why"} or not (
+                    entry["what"] and entry["why"]
+                ):
                     faults.append(f"{section}: an entry does not say what and why")
                 continue
             name = str(entry.get("what", ""))[:50]
             if set(entry) != HAND_FIELDS or not all(entry.values()):
-                faults.append(f"{section}: {name}: the fields are not exactly {sorted(HAND_FIELDS)}")
+                faults.append(
+                    f"{section}: {name}: the fields are not exactly {sorted(HAND_FIELDS)}"
+                )
                 continue
             if not re.match(r"^(none|when|work): \S", entry["exit"]):
-                faults.append(f"{section}: {name}: exit is not none, when or work with a text")
+                faults.append(
+                    f"{section}: {name}: exit is not none, when or work with a text"
+                )
             for record in WORK_RECORD.findall(entry["exit"]):
                 found = state(record)
                 if found is None:
-                    faults.append(f"{section}: {name}: exit names {record}, which does not exist")
+                    faults.append(
+                        f"{section}: {name}: exit names {record}, which does not exist"
+                    )
                 elif found in ("closed", "done", "resolved"):
-                    faults.append(f"{section}: {name}: exit names {record}, which is closed")
-            if entry["exit"].startswith("work: ") and not WORK_RECORD.search(entry["exit"]):
-                faults.append(f"{section}: {name}: exit says work and names no work record")
+                    faults.append(
+                        f"{section}: {name}: exit names {record}, which is closed"
+                    )
+            if entry["exit"].startswith("work: ") and not WORK_RECORD.search(
+                entry["exit"]
+            ):
+                faults.append(
+                    f"{section}: {name}: exit says work and names no work record"
+                )
     return faults
 
 
@@ -651,7 +716,9 @@ def test_by_hand_register_well_formed_detects_violation():
     assert not by_hand_faults({section: [entry]})
     assert by_hand_faults({section: [{k: v for k, v in entry.items() if k != "exit"}]})
     assert by_hand_faults({section: [{**entry, "exit": "someday"}]})
-    assert by_hand_faults({section: [{**entry, "exit": "work: work/no-such-record.md"}]})
+    assert by_hand_faults(
+        {section: [{**entry, "exit": "work: work/no-such-record.md"}]}
+    )
     assert by_hand_faults({section: [{**entry, "exit": "work: later"}]})
     gap = "work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md"
     assert not by_hand_faults({section: [{**entry, "exit": f"when: {gap} closes"}]})

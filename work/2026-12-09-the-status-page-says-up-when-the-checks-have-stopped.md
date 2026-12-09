@@ -36,3 +36,4 @@ Verified by: the requirement's test and its companion.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-09T13:30Z the page and the data say "stale" over fifteen minutes (requirement thePageSaysWhenTheChecksHaveStopped, tests and companion); the schedule tells a heartbeat declared in infrastructure/monitoring (applied by hand: the secret HEARTBEAT_URL and the check are hand steps, listed in the pull request); open until they are done

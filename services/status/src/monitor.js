@@ -52,6 +52,31 @@ export async function schedule(env, now) {
     return { checks: checks.length, messages: messages.length };
 }
 
+// The only address the heartbeat is told at: the monitoring service's.
+const HEARTBEAT = /^https:\/\/hc-ping\.com\/[0-9a-f-]+$/;
+
+/**
+ * Tells the heartbeat that a run of the schedule has ended. It never fails
+ * the run: a heartbeat that cannot be reached is a silence the service
+ * itself reports.
+ *
+ * @param {Env} env @param {typeof fetch} fetcher
+ */
+export async function tellHeartbeat(env, fetcher) {
+    const url = env.HEARTBEAT_URL;
+    if (!url || !HEARTBEAT.test(url)) {
+        console.error(JSON.stringify({ event: "heartbeat_not_told", reason: url ? "address_not_the_services" : "no_address" }));
+        return;
+    }
+    try {
+        const response = await fetcher(url, { method: "GET", signal: AbortSignal.timeout(TIMEOUT_MS) });
+        await response.body?.cancel();
+        if (!response.ok) console.error(JSON.stringify({ event: "heartbeat_not_told", reason: `status_${response.status}` }));
+    } catch {
+        console.error(JSON.stringify({ event: "heartbeat_not_told", reason: "unreachable" }));
+    }
+}
+
 /**
  * One check: the address answers with the status it is expected to.
  *

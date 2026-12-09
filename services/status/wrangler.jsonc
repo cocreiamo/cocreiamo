@@ -18,6 +18,9 @@
     // identifier is written here after the first apply.
     "kv_namespaces": [{ "binding": "SITES", "id": "aa7cb00efe4041a485c626cc009d31ff" }],
     "triggers": { "crons": ["*/5 * * * *"] },
+    // The address the schedule calls when a run has ended: the heartbeat of
+    // infrastructure/monitoring, a secret set by hand after the check is applied (see heartbeat.tf there).
+    "secrets": { "required": ["HEARTBEAT_URL"] },
     "d1_databases": [
         {
             "binding": "DB",

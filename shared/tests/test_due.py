@@ -503,7 +503,9 @@ def test_due_scan_rechecks_a_hand_made_configuration_on_its_next_check_detects_v
 ):
     root = make_repo(tmp_path, {"infrastructure/configured-by-hand.yaml": BY_HAND})
     config = {"configured-by-hand": {"file": "infrastructure/configured-by-hand.yaml"}}
-    assert ds.scan(root, config, date(2026, 12, 2)) == [], "a date to come opens nothing"
+    assert ds.scan(root, config, date(2026, 12, 2)) == [], (
+        "a date to come opens nothing"
+    )
     off = {"configured-by-hand": {**config["configured-by-hand"], "enabled": False}}
     assert ds.scan(root, off, TODAY) == [], "a source switched off is not read"
 
