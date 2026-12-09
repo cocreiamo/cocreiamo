@@ -26,3 +26,4 @@ Finding 1 of the audit. A CI run takes 284 s to 295 s from start to green becaus
 ## Log
 
 - 2026-12-04T15:00Z opened by platform / audit-parallelism (sonnet)
+- 2026-12-09T00:00Z platform / audit-shared-ci (opus): the median of the runs of ci.yml on main (2026-12-02 to 2026-12-08) is 384 s, range 352 to 441 s; the weekly critical-path job failed on 2026-12-07. Cause read in run 48266231832: changes (131 s) then affected (230 s) in series. Details and levers in work/2026-12-09-the-ci-critical-path-is-384-seconds-against-300.md.
