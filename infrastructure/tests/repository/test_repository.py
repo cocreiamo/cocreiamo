@@ -591,14 +591,43 @@ def test_deadlines_register_well_formed_detects_violation():
     )
 
 
-def by_hand_faults(register):
+HAND_FIELDS = {"what", "why", "provider", "where_set", "owner_role", "api", "status", "next_check", "exit"}
+WORK_RECORD = re.compile(r"work/[\w.-]+\.md")
+
+
+def record_state(name):
+    """The state line of a work record of the monorepo, or None when it does not exist."""
+    path = ROOT.parent / name
+    if not path.exists():
+        return None
+    found = re.search(r"^state:\s*(\S+)", path.read_text(), re.MULTILINE)
+    return found.group(1).strip("\"'") if found else "unknown"
+
+
+def by_hand_faults(register, state=record_state):
     faults = [] if register else ["the register is empty"]
     for section, entries in (register or {}).items():
         if not entries:
             faults.append(f"{section}: empty")
         for entry in entries or []:
-            if set(entry) != {"what", "why"} or not (entry["what"] and entry["why"]):
-                faults.append(f"{section}: an entry does not say what and why")
+            if section == "not_adopted":
+                if set(entry) != {"what", "why"} or not (entry["what"] and entry["why"]):
+                    faults.append(f"{section}: an entry does not say what and why")
+                continue
+            name = str(entry.get("what", ""))[:50]
+            if set(entry) != HAND_FIELDS or not all(entry.values()):
+                faults.append(f"{section}: {name}: the fields are not exactly {sorted(HAND_FIELDS)}")
+                continue
+            if not re.match(r"^(none|when|work): \S", entry["exit"]):
+                faults.append(f"{section}: {name}: exit is not none, when or work with a text")
+            for record in WORK_RECORD.findall(entry["exit"]):
+                found = state(record)
+                if found is None:
+                    faults.append(f"{section}: {name}: exit names {record}, which does not exist")
+                elif found in ("closed", "done", "resolved"):
+                    faults.append(f"{section}: {name}: exit names {record}, which is closed")
+            if entry["exit"].startswith("work: ") and not WORK_RECORD.search(entry["exit"]):
+                faults.append(f"{section}: {name}: exit says work and names no work record")
     return faults
 
 
@@ -607,7 +636,7 @@ def by_hand():
 
 
 def test_by_hand_register_well_formed():
-    """The register of R35 can be read: every entry says what and why."""
+    """The register of R35 can be read: every entry says what and why, and how it leaves."""
     assert not by_hand_faults(by_hand())
 
 
@@ -618,6 +647,17 @@ def test_by_hand_register_well_formed_detects_violation():
     assert by_hand_faults({**register, section: []})
     assert by_hand_faults({**register, section: [{"what": "a setting"}]})
     assert by_hand_faults({**register, section: [{"what": "a setting", "why": ""}]})
+    entry = register[section][0]
+    assert not by_hand_faults({section: [entry]})
+    assert by_hand_faults({section: [{k: v for k, v in entry.items() if k != "exit"}]})
+    assert by_hand_faults({section: [{**entry, "exit": "someday"}]})
+    assert by_hand_faults({section: [{**entry, "exit": "work: work/no-such-record.md"}]})
+    assert by_hand_faults({section: [{**entry, "exit": "work: later"}]})
+    gap = "work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md"
+    assert not by_hand_faults({section: [{**entry, "exit": f"when: {gap} closes"}]})
+    assert by_hand_faults(
+        {section: [{**entry, "exit": f"when: {gap} closes"}]}, state=lambda _: "closed"
+    )
 
 
 # ---- The state store and the keys cannot be removed -----------------------

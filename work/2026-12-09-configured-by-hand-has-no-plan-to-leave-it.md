@@ -38,3 +38,4 @@ Verified by: the tests with companions; the printed list.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-09T14:00Z by platform (sonnet): items 1, 2 and 3 done. Every entry of infrastructure/configured-by-hand.yaml now carries provider, where_set, owner_role, api, status, next_check and exit; the test fails on a missing field, a missing or closed work record; `mise run inventory:show` prints the entries by exit. Item 4 (test_R35, comparing the inventory of production with the register) is not done, so the record stays open. next_check dates are a first proposal (a quarter ahead, two weeks for pending and leaving entries) for the founder to confirm.

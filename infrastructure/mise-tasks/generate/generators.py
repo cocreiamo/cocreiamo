@@ -247,8 +247,39 @@ def inventory():
             "| ---- | ---------- |",
         ]
         lines += [f"| `{name}` | {text} |" for name, text in chart[table].items()]
-    lines.append("")
+    lines += ["", *by_hand_lines()]
     return "\n".join(lines)
+
+
+def by_hand_lines():
+    """The entries of configured-by-hand.yaml, grouped by how they leave: none, when, work."""
+    import yaml  # only the inventory needs it: run it with `uv run`
+
+    register = yaml.safe_load((ROOT / "configured-by-hand.yaml").read_text())
+    entries = [
+        (section, entry)
+        for section, items in register.items()
+        if section != "not_adopted"
+        for entry in items
+    ]
+    lines = ["## Configured by hand", ""]
+    for kind in ("none", "when", "work"):
+        chosen = [e for e in entries if e[1]["exit"].split(":")[0] == kind]
+        lines += [f"{kind}: {len(chosen)} of {len(entries)}"]
+    for kind, title in (
+        ("none", "Stays by hand (reason in the register)"),
+        ("when", "Leaves when an event happens"),
+        ("work", "Leaves by a work record"),
+    ):
+        lines += ["", f"### {title}", ""]
+        for section, entry in entries:
+            if entry["exit"].split(":")[0] == kind:
+                lines.append(
+                    f"- [{entry['status']}] {entry['provider']}, {entry['where_set']}, "
+                    f"{entry['owner_role']}: {entry['what']} ({entry['exit']})"
+                )
+    lines.append("")
+    return lines
 
 
 def stale(generated, read):

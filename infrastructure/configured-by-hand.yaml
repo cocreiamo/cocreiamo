@@ -6,173 +6,688 @@
 # platform as each is adopted; the entries about the cluster, the registry and the runners of that repository
 # are gone with them.
 #
-# Each entry: what it is, and why it is not described as code.
+# Each entry of a section other than not_adopted says:
+#   what, why   what it is, and why it is not described as code
+#   provider    the platform it lives on
+#   where_set   console, browser, command line, api, platform (made by it), workstation
+#   owner_role  founder (a person's sign-in or decision) or platform (the role that keeps it true)
+#   api         none, partial or full: whether an API can read or write it
+#   status      current, pending (not done yet) or leaving (goes by itself)
+#   next_check  the date after which someone reads it back against the platform ("YYYY-MM-DD")
+#   exit        how it leaves this file: "none: <reason>", "when: <named event or gap>" or
+#               "work: <work record>" (a gap record counts as a work record; once it closes the
+#               entry must be adopted by the code or take another exit)
+# `mise run inventory:show` prints the entries by exit.
 
 secrets_and_keys:
   - what: the first credential of each platform (the token or App key the code itself authenticates with)
     why: something must exist before the code can run; it is created in the platform's console and stored in secrets/
+    provider: all
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a credential must exist before the code that uses it"
   - what: the Cloudflare token that creates the other Cloudflare tokens
     why: a token created by another token may not manage tokens (verified on 2026-11-01 in the previous repository; to verify again). It changes tokens and nothing else; the permissions it gives the pipeline's tokens are declared in secrets/token-permissions and given by the job that applies
+    provider: cloudflare
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: Cloudflare lets a token create tokens (the check is repeated at next_check)"
   - what: the Cloudflare account global API key, never used by the code
     why: it belongs to the founder's sign-in
+    provider: cloudflare
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: it is the founder's sign-in key and the code never holds it"
 
 created_by_hand_to_import:
   - what: this repository
     why: it had to exist before its own settings could be described (ADR-0009); created on 2026-11-27
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the repository must exist before its own settings; the code adopted it on 2026-12-03"
   - what: the Google Cloud project that holds state and keys, its key ring and four keys
     why: the secrets of the previous repository had to be re-encrypted before anything else (ADR-0009); created on 2026-11-27, adopted by bootstrap/
+    provider: google_cloud
+    where_set: console
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: adopted by bootstrap/ already; the entry stays as the history of how it began"
   - what: the security settings of this repository
     why: the guardrails came before the code; applied on 2026-11-27
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: adopted by the code where the provider allows it; the rest is gap 7 and 9"
 
 cloudflare:
   - what: the certificate authority of the account for SSH access
     why: the provider has no resource for it; not used while no machine exists
+    provider: cloudflare
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the provider has a resource for the SSH certificate authority"
   - what: the Cloudflare One Client enrolled on the founder's workstation
     why: it is a device, not a resource
+    provider: cloudflare
+    where_set: workstation
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: it is a device of a person, not a resource"
   - what: the budget alert created by Cloudflare and the alert for leaked service tokens
     why: the provider rejects these two alert types
+    provider: cloudflare
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the provider accepts these two alert types"
   - what: the built-in sign-in method of Zero Trust, limited to account members
     why: created by Cloudflare, cannot be removed
+    provider: cloudflare
+    where_set: platform
+    owner_role: platform
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: created by Cloudflare and cannot be removed"
   - what: reports of mail authentication (DMARC) enabled on every zone
     why: the provider has no resource for it; enabled in the dashboard
+    provider: cloudflare
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the provider has a resource for DMARC reports"
   - what: four rulesets of zones that hold no rule, left from the previous cluster
     why: they do nothing; adopting them would describe nothing
+    provider: cloudflare
+    where_set: platform
+    owner_role: platform
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: they hold no rule; the next zone cleanup deletes them"
   - what: domain registrations at Cloudflare Registrar
     why: the registrar has no interface to manage registrations
+    provider: cloudflare
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the registrar has no interface to manage registrations"
 
 domain_registrars:
   - what: registrations at Namecheap, GoDaddy and Hostinger, with auto-renew on for every domain that is kept
     why: none of them is managed by the code; the dates are in deadlines.yaml
+    provider: registrars
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: a registrar with an interface replaces them, or the domain leaves (dates in deadlines.yaml)"
 
 hosting:
   - what: shared hosting at Hostinger of the sites of two tenants, left to expire
     why: it is being left; its deadline is in deadlines.yaml
+    provider: hostinger
+    where_set: console
+    owner_role: founder
+    api: none
+    status: leaving
+    next_check: "2026-12-23"
+    exit: "when: the hosting of the two sites expires (deadlines.yaml)"
   - what: the Hostinger application installed on the GitHub organization for selected repositories, and an SSH key of Hostinger on the founder's GitHub account
     why: both go when the two sites leave Hostinger
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: none
+    status: leaving
+    next_check: "2026-12-23"
+    exit: "when: the hosting of the two sites expires (deadlines.yaml)"
 
 github:
   - what: "organization settings without an interface: two-factor sign-in required with secure methods only, personal access tokens forbidden, spending limits at zero"
     why: GitHub offers no interface for them
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: GitHub offers an interface for the organization security settings"
   - what: how long logs and artifacts of Actions are kept
     why: the provider has no resource for it
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the provider has a resource for the retention of Actions logs"
   - what: the GitHub Apps of the organization, their permissions and their private keys
     why: an App and its key can only be created in the browser, and only a person's sign-in changes which repositories an installation sees
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the App cocreiamo-infrastructure, which administers the organization and its repositories
     why: it is the identity that applies changes to GitHub; its key is in secrets/apply/
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the App cocreiamo-infrastructure-plan, which only reads
     why: it is the identity that plans and checks drift; its key is in secrets/plan.enc.yaml
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the App cocreiamo-updates, which writes contents, pull requests and workflows to propose updates (dependencies and release versions)
     why: created as cocreiamo-bot and renamed on 2026-12-01 for what it does; its key is in secrets/apply/, and the pipeline hands it to the Environments that propose updates (secrets/handovers). Its installation reaches only the repositories it updates, chosen by hand on 2026-12-01, and on 2026-12-04 widened to the private monorepo and the two repositories of the client sites it mirrors to, by the founder's decision (which repositories an installation reaches is changed only by a person, architecture/learnings/2026-11-29-app-installation-reach-needs-a-person.md)
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the App cocreiamo-promote, which writes contents on the repositories that keep a branch of commits that passed every check
     why: created on 2026-11-28; a ruleset can exempt an App and not the token of a workflow; its key is in secrets/apply/, and the pipeline hands it to the Environment that promotes (secrets/handovers); the secret of the organization that held it was deleted on 2026-11-30
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the Apps cocreiamo-ai-author and cocreiamo-ai-reviewer of the organization's autonomous AI agents (record `work/2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the.md`), installed on the product's repository alone
     why: created on 2026-12-01 from their manifests; on 2026-12-03 the founder renamed the writer to author, lowered the permissions to the least each role needs (the author no issues, the reviewer pull requests read) and deleted the coordinator App, because coordination is a workflow and not an identity; their keys are in secrets/apply/ (the author's file keeps the name of the writer it was), and the pipeline hands each to the Environment of its role (secrets/handovers). No API edits an existing App (GAP-010)
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the App cocreiamo-ai-assistant, the AI assistant of a person (contents and pull requests write, metadata read; no reviews, no workflows, no administration)
     why: an App and its key are created in the browser from its manifest, and only a person's sign-in chooses the repositories of an installation (GAP-010). It is created and not yet installed; the founder installs it on the repositories that have a `work/`. Its key is generated once and stays on the assistant's own host, never in a workflow, an Environment or this repository, so it is not in secrets/handovers
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the App cocreiamo-fork-sync, which writes contents and workflow files on the mirror forks only
     why: created on 2026-11-28; the token of a workflow reaches its own repository only; its key is in secrets/apply/, and the pipeline hands it to the Environment that refreshes the forks (secrets/handovers)
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the rule of the product's promoted branch, which only the App that promotes may move (no rewriting, no deletion, signed commits, updates restricted, that App as the only one that bypasses)
     why: the platform shows who bypasses a rule only to an identity that can write it, so the identity that plans would see a difference at every plan (GAP-009); set by the pipeline on 2026-11-29, then let go by the code
+    provider: github
+    where_set: api
+    owner_role: platform
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-29-gap-009-github-hides-ruleset-bypass-from-a-reader.md"
   - what: the rule agent-tags of the product (record `work/2026-12-01-confine-the-apps-of-the-products-ai-agents-to-the-branches.md`), which refuses creating, moving or deleting a tag to all but the founder and the App that promotes
     why: who bypasses a ruleset is shown only to an identity that can write it (GAP-009); set on 2026-12-01. Its companion on every branch, agent-branches, stopped the merge queue and was deleted that day (architecture/learnings/2026-12-01-a-ruleset-on-every-branch-stops-the-merge-queue.md)
+    provider: github
+    where_set: api
+    owner_role: platform
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-29-gap-009-github-hides-ruleset-bypass-from-a-reader.md"
   - what: private vulnerability reporting of the public monorepo (the Security tab takes reports in private), turned on
     why: the provider (integrations/github 6.13.0) has no resource or attribute for it; SECURITY.md sends reporters to it; decided by the founder on 2026-12-04, work record `work/2026-12-04-turn-on-private-vulnerability-reporting.md`; to be done by a person with the sign-in of an administrator (`gh api -X PUT repos/cocreiamo/cocreiamo/private-vulnerability-reporting`) and read back
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: pending
+    next_check: "2026-12-23"
+    exit: "work: work/2026-12-04-turn-on-private-vulnerability-reporting.md"
   - what: the restriction of who may create a release tag (`<component>-v*`) or a green ref (`green/*`) of the public monorepo, to the App that promotes
     why: who bypasses a ruleset is shown only to an identity that can write it (GAP-009), so the code cannot declare the bypass without a difference at every plan; the code holds the rules that forbid deletion and force push (rulesets green-refs and release-tags), the creation rule is set by the pipeline like agent-tags of the product; decided by the founder on 2026-12-04, not set yet
+    provider: github
+    where_set: api
+    owner_role: platform
+    api: partial
+    status: pending
+    next_check: "2026-12-23"
+    exit: "work: work/2026-11-29-gap-009-github-hides-ruleset-bypass-from-a-reader.md"
   - what: the App cocreiamo-backup, which reads every repository of the organization (contents, pull requests and metadata, read only) for the nightly backup, and its installation on all repositories of the organization
     why: an App and its key are created in the browser from its manifest, and only a person's sign-in chooses the repositories of an installation (GAP-010); "all repositories" is chosen so that a new repository is backed up without a change here; its key is generated once and set by the founder straight into the secret BACKUP_APP_PRIVATE_KEY of the Environment backup alone, never shown and never in a file of the repository, because no person can encrypt with the key of secrets/apply/; created on 2026-12-07; decided by the founder on 2026-12-06 (decision 2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform, C3)
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the Secret Manager interface turned on in the project of the infrastructure, and its secret backup-age-identity, which holds the age identity that decrypts the nightly backups (of the organization and of the client sites)
     why: the key that opens the backups must survive the loss of GitHub and of R2, so it lives at a third provider and in an offline copy kept by the founder; its value is never in code nor in a state, and no identity of the pipeline holds a role on it; created on 2026-12-07 by the founder's sign-in, the founder's word «ok secret manager fai tutto tu»
+    provider: google_cloud
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the key that opens the backups must live at a provider that survives the loss of GitHub and R2, and no pipeline identity may hold a role on it"
   - what: the repositories each of those two Apps is installed on
     why: the platform lets only a person's sign-in change them, not an App, so the pipeline cannot (GAP-010); set on 2026-11-28
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the secrets and variables of the organization that hand those two Apps, and the bot, to the workflows that use them (identifier, client identifier and key of each)
     why: a secret of the platform is written by its owner; set on 2026-11-28
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a secret is written by its owner; the pipeline hands the Apps' keys to the Environments (secrets/handovers)"
   - what: immutable releases turned on for the product, and the mirror fork of its HTTP entry point
     why: settings and creation of a repository are configured by hand (GAP-007); done on 2026-11-28
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
   - what: the repository that publishes released images, created public with its first commit
     why: the creation of a repository is configured by hand (GAP-007); created by the founder on 2026-11-29 (ADR-0013)
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
   - what: the repository of the Worker that serves the sites, and the repositories of the first two sites, created public on 2026-11-30
     why: creating a repository is an act of the owner; the rules of their main branches are described by the code
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
   - what: the repository of the Worker of the status pages (ADR-0017), created public on 2026-12-01
     why: the creation of a repository is configured by hand (GAP-007)
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
   - what: the repository of the Worker of the build cache, created public on 2026-11-30
     why: creating a repository is an act of the owner; its bucket, its name and its tokens are described by the code (ADR-0015)
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
   - what: the repository of the organization's architecture (cocreiamo/architecture), created public with its first commit under the AGPL like the others
     why: the creation of a repository is configured by hand (GAP-007); the founder decided on 2026-12-03; it must exist before this change is merged, because the apply sets its merge settings and its main rule and fails on a repository that does not exist
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
   - what: the creation of the repository cocreiamo/cocreiamo (the monorepo), by command line on 2026-12-03, public and empty, issues and wiki off, description set
     why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a person's act, and the code adopts the repository from then on"
   - what: the creation of the repository cocreiamo/cocreiamo-private (the private monorepo), by command line on 2026-12-03, private, created empty and then imported with its history, issues and wiki off, description set
     why: the creation of a repository is a person's act (GAP-007); the code adopts it with an import block in source-control/repositories.tf and describes it from then on
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a person's act, and the code adopts the repository from then on"
   - what: the deletion of the repositories cocreiamo/rogita, cocreiamo/iambilotta-www, cocreiamo/anima-installations, the old cocreiamo/anima and the forks terraform-provider-github and opentelemetry-js, on 2026-12-05, each saved locally first (their content lives in the monorepos or in third_party/)
     why: deleting a repository is a person's act and a plan never does it (prevent_destroy); the founder decided on 2026-12-03 for rogita and on 2026-12-05 for the rest («ELIMINA iambilotta-www e rogita», «elimina anima-installations», and the decisions 2026-12-05-anima-restarts-from-the-monorepo and 2026-12-05-the-roadmap-publishes-from-the-monorepo)
+    provider: github
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: deleting a repository is a person's act and a plan never does it (prevent_destroy); the entry is the record of it"
   - what: the dependency graph of the repository cocreiamo/architecture (Settings, Advanced Security, Dependency graph, enabled)
     why: the required check "pull-request / Dependency review" fails there with Forbidden on the dependency-review API while it passes on the other repositories; the organization default for new repositories is on, the repository setting has no description in the code (GAP-007) and the API offers no way to read it, so it is set by hand and the founder confirms it
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the repository setting is readable by the API, or the code describes it (GAP-007)"
   - what: the repositories that the installations of the Apps cocreiamo-updates, cocreiamo-ai-author, cocreiamo-ai-reviewer and cocreiamo-ai-assistant reach, for the repository cocreiamo (the monorepo)
     why: the platform lets only a person's sign-in change them, not an App (GAP-010); the steps are in `work/2026-12-03-bring-the-monorepo-repository-into-service.md`. cocreiamo-updates was installed on it on 2026-12-04, so that the drift check can record a difference
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the repository cocreiamo/anima in the installation of the App cocreiamo-updates, which writes the mirror of anima/ (workflow Mirror)
     why: the platform lets only a person's sign-in change an installation (GAP-010); the old repository was deleted and a new one created on 2026-12-05 (decision 2026-12-05-anima-restarts-from-the-monorepo), so it was added in the interface, in the founder's browser, on 2026-12-05 (decision 2026-12-05-the-roadmap-publishes-from-the-monorepo)
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the Apps cocreiamo-ai-author, cocreiamo-ai-reviewer, cocreiamo-ai-assistant and cocreiamo-promote, which exist with no installation since the old repository cocreiamo/anima, their only one, was deleted on 2026-12-05
     why: their files in apps/ declare them not installed; they are installed again, by the founder, when the product's agents and promotion come back in the monorepo
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the installations of the Apps cocreiamo-infrastructure and cocreiamo-infrastructure-plan on the repository cocreiamo (the monorepo)
     why: the platform lets only a person's sign-in change which repositories an installation reaches, not an App (GAP-010); done on 2026-12-04 so that the pipeline, which now runs from the monorepo, can plan and apply to GitHub
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the role each repository holds on a released package for its workflows (the repository that publishes writes it, the product reads it)
     why: the access of a package is a setting of its page, with no description in the code; set on 2026-11-29 and, for the product, lowered to reading on 2026-11-30 after a release was seen published through the repository that publishes (ADR-0013)
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the provider has a resource for the access of a package"
   - what: a new package of the organization is public by default
     why: decided by the founder on 2026-11-28; the visibility of a package is a setting with no description in the code. Seen on 2026-11-30, when two mirrored packages were created public with no act by hand
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "when: the provider has a resource for the default visibility of packages"
   - what: the App cocreiamo-runners, which registers self-hosted runners on selected repositories
     why: kept although no runner of ours exists today, because it may serve again
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the Hostinger application, installed on selected repositories
     why: it deploys the sites of two tenants; it goes when they leave Hostinger
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: leaving
+    next_check: "2026-12-23"
+    exit: "when: the hosting of the two sites expires (deadlines.yaml)"
   - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`, `cocreiamo-private`) are created by the code, and only their merge settings are set from repositories.json
     why: the platform shows how a repository merges pull requests only to an identity that can write to it, so the identity that plans would see a difference at every plan (GAP-007); the rules of the branches are described by the code
+    provider: github
+    where_set: console
+    owner_role: founder
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
+  - what: the rule of the main branch of the two repositories the client sites are deployed from, which only the App that proposes updates may move (updates restricted, no deletion, no force push), and the repository variable SITES_SYNC_TO_MAIN of the private monorepo
+    why: set on 2026-12-04 after the dry run of the mirror found both trees identical (founder's «sì, continua, fai da solo»); the client repositories are not managed by this code, and the private monorepo has no pipeline of its own yet. The first sync to main pushed nothing.
+    provider: github
+    where_set: api
+    owner_role: platform
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-29-gap-009-github-hides-ruleset-bypass-from-a-reader.md"
   - what: the archived repositories
     why: nothing changes on them, and GitHub refuses to read their settings
+    provider: github
+    where_set: platform
+    owner_role: platform
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: GitHub refuses to read the settings of an archived repository, and nothing changes on it"
 
 google_workspace:
   # The whole directory is configured by hand (ADR-0012): the only provider that describes it is archived.
   - what: the founder's user, the only one, with the public addresses of the company as aliases of its mailbox
     why: no maintained provider describes users
+    provider: google_workspace
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: ADR-0012: no maintained provider describes users"
   - what: the role of super administrator, held by the founder alone
     why: no maintained provider describes roles of administration
+    provider: google_workspace
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: ADR-0012: no maintained provider describes roles of administration"
   - what: the two domains of the directory, a primary one and a secondary one
     why: no maintained provider describes domains; their DNS records are described with the zones
+    provider: google_workspace
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: ADR-0012: no maintained provider describes domains"
   - what: the groups abuse and postmaster, which anyone may write to and whose only member is the founder
     why: the platform refuses these two addresses as aliases, and no maintained provider describes the settings of a group
+    provider: google_workspace
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: ADR-0012: the platform refuses these addresses as aliases and no maintained provider describes groups"
   - what: recovery email and phone of the founder
     why: personal data, never in git
+    provider: google_workspace
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: personal data, never in git"
   - what: the organizational unit and the role assignments that Google creates by itself
     why: managed by Google
+    provider: google_workspace
+    where_set: platform
+    owner_role: platform
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: created and managed by Google"
   - what: the rules of the alert center
     why: no interface
+    provider: google_workspace
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the alert center has no interface to write its rules"
 
 google_cloud:
   - what: the first widening of the attribute condition of the provider `github` of the federation pool, by `gcloud`, to accept the repository id of the monorepo besides the old one (the same condition `bootstrap/identity.tf` now describes)
     why: the pipeline cannot sign in from the monorepo before it is trusted, and the unit that describes the trust is applied by hand, from the same monorepo; done on 2026-12-04 and then confirmed by the first apply of the bootstrap, which reports no difference on it. The old repository id leaves the condition in a later change
+    provider: google_cloud
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the bootstrap describes the condition now and reports no difference; the entry stays as the history of how the trust began"
   - what: the billing account and its payment profile
     why: no interface; the roles on it are described by the code
+    provider: google_cloud
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the billing account has no interface to create it; the roles on it are described by the code"
   - what: the consent screen and the client of the Google sign-in used by Cloudflare Access
     why: a client and its consent screen can only be created in the browser; created on 2026-11-28 in the project of the bootstrap, for members of the organization only, with its id and secret in secrets/apply/
+    provider: google_cloud
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a client and its consent screen can only be created in the browser"
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline
     why: no change to what the pipeline may do is applied by the pipeline (ADR-0009), and the bootstrap cannot reach this platform by hand without a stored credential; their trust was pointed at the repository cocreiamo/infrastructure and its two Environments on 2026-11-28; on 2026-12-04, for the clean cut to the monorepo, it was widened by hand to also accept the subjects of cocreiamo/cocreiamo for the Environments plan, apply and apply-auto, and on 2026-12-05 the subjects of the deleted repository cocreiamo/infrastructure were removed by hand from the trust of both roles (read back, the reading role trusts only the Environment plan of the monorepo and the changing role only apply and apply-auto)
+    provider: aws
+    where_set: console
+    owner_role: founder
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: ADR-0009: no change to what the pipeline may do is applied by the pipeline"
   - what: who receives the bounces and complaints of sent mail
     why: a person's address, confirmed from that person's mailbox
+    provider: aws
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a person's address, confirmed from that person's mailbox"
   - what: the root user and its passkey
     why: it is the owner's sign-in
+    provider: aws
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: it is the owner's sign-in"
   - what: the request to leave the mail sandbox
     why: made in the console; it was under review on 2026-11-10
+    provider: aws
+    where_set: console
+    owner_role: founder
+    api: none
+    status: leaving
+    next_check: "2026-12-23"
+    exit: "none: a console request; the entry goes when the answer arrives (under review on 2026-11-10)"
 
 healthchecks_io:
   - what: the check that expects the daily drift check, after its creation by the code on 2026-11-28
     why: the key that only reads cannot read a check back, so the unit that describes it is left out of the pipeline (GAP-008); a change is made in the console and copied to monitoring/
+    provider: healthchecks.io
+    where_set: console
+    owner_role: platform
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md"
   - what: the checks of the previous repository, which watched things that no longer exist
     why: to be removed by hand when the founder says so
+    provider: healthchecks.io
+    where_set: console
+    owner_role: founder
+    api: full
+    status: pending
+    next_check: "2026-12-23"
+    exit: "none: the founder says when; the entry goes with the removal"
   - what: the project and its email integration
     why: no interface to write them
+    provider: healthchecks.io
+    where_set: console
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: Healthchecks has no interface to write the project and its integration"
 
-  - what: the rule of the main branch of the two repositories the client sites are deployed from, which only the App that proposes updates may move (updates restricted, no deletion, no force push), and the repository variable SITES_SYNC_TO_MAIN of the private monorepo
-    why: set on 2026-12-04 after the dry run of the mirror found both trees identical (founder's «sì, continua, fai da solo»); the client repositories are not managed by this code, and the private monorepo has no pipeline of its own yet. The first sync to main pushed nothing.
 not_adopted:
   # Evaluated and left out on purpose, so that nobody proposes them again without a new reason.
   - what: a nightly copy of the encrypted state somewhere else
