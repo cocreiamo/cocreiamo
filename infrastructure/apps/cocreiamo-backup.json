@@ -1,0 +1,16 @@
+{
+    "name": "cocreiamo-backup",
+    "url": "https://github.com/cocreiamo",
+    "description": "Reads every repository of the organization for the nightly backup: read only, never writes.",
+    "public": false,
+    "hook_attributes": {
+        "url": "https://github.com/cocreiamo",
+        "active": false
+    },
+    "default_permissions": {
+        "contents": "read",
+        "metadata": "read",
+        "pull_requests": "read"
+    },
+    "default_events": []
+}
