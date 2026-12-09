@@ -196,11 +196,6 @@ test("the stylesheet is built and not committed", () => {
     );
 });
 
-test("the script bundle carries the version of the site", () => {
-    const bundle = text(join(site, "assets", "js", "faro.js"));
-    assert.match(bundle, /0\.0\.\d+/);
-});
-
 test("the stylesheet link names a hash that changes with the stylesheet", () => {
     const page = text(join(site, "index.html"));
     const hash = /assets\/css\/site\.css\?v=([0-9a-f]{8})/.exec(page)?.[1];

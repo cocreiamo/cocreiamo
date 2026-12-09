@@ -8,7 +8,7 @@ created: "2026-12-09"
 priority: high
 scope: www
 satisfies: none
-satisfies-reason: "a gap found by the audit of the platform folders; it satisfies no requirement and may add or complete some"
+satisfies-reason: "a gap found by the audit of the platform folders; the fix adds the requirement everyHostASiteNamesIsDeclared to services/sites"
 outcome: change
 links: ["work/2026-12-04-harden-and-probe-the-workers-and-the-sites.md"]
 touches:
@@ -38,3 +38,4 @@ Verified by: the two tests with companions; the built site read in a browser wit
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-09 fix in a pull request (the one that closes this record), without the policy text changed and without a server: the pages no longer load the collector and the build no longer writes its bundle (the sources in `www/faro/` stay, disabled until an endpoint of ours exists), and the policy allows no connection (`connect-src 'none'`), so the site sends nothing to a name that does not resolve and the privacy text, unchanged, stays true. The decision between removing the text and describing a real collector (the two options above) stays with the founder, and the text is untouched. New requirement `everyHostASiteNamesIsDeclared` in the model of `services/sites` (test and `_detects_violation` companion, the companion seen failing with the check disabled): every host the policy or the scripts and styles of a site name is declared in its `hosts.json` with a reason; `www/hosts.json` declares none.
