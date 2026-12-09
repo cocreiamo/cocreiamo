@@ -1,0 +1,3 @@
+# Where the scan reads the deadlines register of this repository (shared/mise-tasks/due/due_scan.py).
+[deadlines]
+file = "infrastructure/deadlines.yaml"
