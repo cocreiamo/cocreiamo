@@ -8,6 +8,8 @@ lockfile = true
 [tools]
 # The git hook manager (hooks/README.md).
 lefthook = "2.2.4"
+# The shell parser of the hooks that read a command (shared/tools/src/lib/shell-commands.ts): its syntax tree as JSON.
+shfmt = "3.14.1"
 
 [tasks."model:check"]
 description = "Validate the SysML v2 requirements model"
