@@ -1,5 +1,5 @@
 // Running the SysML v2 Pilot Implementation: the library unpacked, its directories aliased, a process run.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { mkdtempSync, readdirSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
@@ -8,9 +8,7 @@ const TIMEOUT_MS = 300_000;
 
 /** Unpacks the pilot's library and returns its directory. The exporter looks some library files up by URL-encoded path, and the directories of the library have spaces in their names (GAP-002): each such directory gets an alias with the encoded name. */
 export function unpackLibrary(archive: string, into: string): string {
-    const done = spawnSync("tar", ["-xf", archive, "-C", into], {
-        encoding: "utf8",
-    });
+    const done = commandRunner.run("tar", ["-xf", archive, "-C", into], {});
     if (done.status !== 0)
         throw new Error(`cannot unpack ${archive}: ${done.stderr}`);
     const library = join(into, "sysml.library");
@@ -49,8 +47,7 @@ export function run(
 ): PilotRun {
     const [program, ...args] = command;
     if (program === undefined) throw new Error("no command to run");
-    const done = spawnSync(program, args, {
-        encoding: "utf8",
+    const done = commandRunner.run(program, args, {
         timeout: TIMEOUT_MS,
         maxBuffer: 256 * 1024 * 1024,
         ...(options.cwd === undefined ? {} : { cwd: options.cwd }),

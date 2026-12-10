@@ -102,6 +102,6 @@ describe("the list of in-house components", () => {
 
     test("the scan finds the Workers of the monorepo", () => {
         expect(real.found).toContain("services/sites/src/index.ts");
-        expect(real.found.length).toBeGreaterThan(80);
+        expect(real.found.length).toBe(Object.keys(entries).length);
     });
 });

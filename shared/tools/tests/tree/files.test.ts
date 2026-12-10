@@ -30,6 +30,7 @@ import {
     typosFindings,
     zizmorFindings,
 } from "../../src/lib/tool-output.ts";
+import { reuseLint } from "../helpers/reuse.ts";
 import { runTool } from "../helpers/run-tool.ts";
 
 // The tools read the whole tree: a licence check or a spelling pass takes longer than a unit test.
@@ -59,7 +60,7 @@ function repository(): string {
 
 describe("R7: every file licensed", () => {
     test("test_R7_every_file_licensed", () => {
-        const result = runTool("reuse", ["lint", "--json"], ROOT);
+        const result = reuseLint(ROOT, ["--json"]);
         expect(reuseFindings(result.stdout)).toEqual([]);
         expect(result.status).toBe(0);
     });
@@ -72,11 +73,7 @@ describe("R7: every file licensed", () => {
             join(directory, "unlicensed.txt"),
             "no copyright, no licence\n",
         );
-        const result = runTool(
-            "reuse",
-            ["--root", directory, "lint", "--json"],
-            directory,
-        );
+        const result = reuseLint(directory, ["--json"], ["--root", directory]);
         const findings = reuseFindings(result.stdout);
         expect(findings).toContain(
             `missing_copyright_info: ${join(directory, "unlicensed.txt")}`,

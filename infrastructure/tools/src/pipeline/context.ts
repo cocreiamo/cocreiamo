@@ -1,7 +1,7 @@
 // What every command of the pipeline shares: the one object that holds what a command touches
 // outside its own memory (programs, the network, the environment, the printed lines), so a test
 // hands it fakes and nothing real ever starts.
-import { spawnSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { appendFileSync } from "node:fs";
 
 export interface ExecResult {
@@ -88,8 +88,7 @@ export function realContext(root: string, cwd = process.cwd()): Context {
         cwd,
         env: { ...process.env },
         exec(program, args, options = {}) {
-            const result = spawnSync(program, [...args], {
-                encoding: "utf8",
+            const result = commandRunner.run(program, [...args], {
                 cwd: options.cwd ?? cwd,
                 env: environmentOf(context, options.env),
                 maxBuffer: 256 * 1024 * 1024,
