@@ -10,7 +10,7 @@ import {
     run,
     type RawEntry,
 } from "../src/lib/flaky.ts";
-import { dayOf } from "../src/lib/work.ts";
+import { dayOf } from "../../core/src/work.ts";
 import { tempDir } from "./helpers/work-records.ts";
 
 const day = (value: string): Date => {

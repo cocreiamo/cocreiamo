@@ -23,7 +23,7 @@ import {
     run as runCommand,
     UsageError,
     verdictCallFaults,
-} from "../src/lib/lots.ts";
+} from "../../core/src/lots.ts";
 import { StandIns } from "./helpers/standins.ts";
 
 vi.setConfig({ testTimeout: 60000 });

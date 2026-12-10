@@ -15,7 +15,7 @@ import {
     readRecords,
     recordFaults,
     recordsFaults,
-} from "../src/lib/work.ts";
+} from "../../core/src/work.ts";
 import { makeRepo, record, tempDir } from "./helpers/work-records.ts";
 
 const day = (value: string): Date => {

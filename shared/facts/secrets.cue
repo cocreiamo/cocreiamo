@@ -28,4 +28,9 @@ environments: {
 	updates:         {repository: "cocreiamo", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
 	"audit-archive": {repository: "cocreiamo", secrets: [], variables: ["GOOGLE_SERVICE_ACCOUNT"]}
 	"client-sites":  {repository: "cocreiamo-private", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
+	// The Environments only the infrastructure creates: they hold no secret in the repository.
+	mirror:          {repository: "cocreiamo", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
+	"deploy-status": {repository: "cocreiamo", secrets: []}
+	backup:          {repository: "cocreiamo", secrets: []}
+	"sites-backup":  {repository: "cocreiamo-private", secrets: []}
 }

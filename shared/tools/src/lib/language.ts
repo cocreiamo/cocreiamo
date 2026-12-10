@@ -20,7 +20,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 import { parseTomlText } from "../../../core/src/index.ts";
-import { exportModel, requirementDocs } from "./sysml.ts";
+import { exportModel, requirementDocs } from "../../../core/src/sysml.ts";
 
 export const RULES = [
     "vague",

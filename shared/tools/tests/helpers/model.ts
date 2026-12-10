@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { exportModel, type Model } from "../../src/lib/sysml.ts";
+import { exportModel, type Model } from "../../../core/src/sysml.ts";
 
 /** The folder `shared/`. */
 export const ROOT = resolve(import.meta.dirname, "../../..");

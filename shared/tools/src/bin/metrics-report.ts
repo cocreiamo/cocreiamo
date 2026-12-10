@@ -11,7 +11,7 @@ import {
     securityTotals,
     seriesFaults,
 } from "../lib/metrics.ts";
-import { dayOf, isoDay } from "../lib/work.ts";
+import { dayOf, isoDay } from "../../../core/src/work.ts";
 
 await main(() => {
     const { values } = parseArgs({

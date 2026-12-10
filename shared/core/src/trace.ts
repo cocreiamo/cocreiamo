@@ -260,6 +260,23 @@ export function verificationFaults(
     return faults;
 }
 
+/** Each verification that is a test names a test of the tree, or is listed as pending (tests/pending.toml). */
+export function testFaults(
+    verificationNames: Iterable<string>,
+    titles: ReadonlySet<string>,
+    pending: ReadonlySet<string>,
+): string[] {
+    return [...verificationNames]
+        .filter(
+            (name) =>
+                name.startsWith("test_") &&
+                !titles.has(name) &&
+                !pending.has(name),
+        )
+        .toSorted(byText)
+        .map((name) => `${name}: no test of the tree has this title`);
+}
+
 /** The work records: a work-item satisfies requirements of the model or says `satisfies: none` and why. */
 export function workFaults(
     records: readonly RecordText[],
@@ -305,6 +322,11 @@ export interface TraceOptions {
     readonly adrDir?: string;
     readonly required?: boolean;
     readonly riskDir?: string;
+    /** The titles of the tests of the tree and the verifications still pending: each test verification must name one. */
+    readonly tests?: {
+        readonly titles: ReadonlySet<string>;
+        readonly pending: ReadonlySet<string>;
+    };
 }
 
 /** Checks the trace of the model in `modelDir` (relative to `root`). */
@@ -320,6 +342,14 @@ export function run(root: string, options: TraceOptions = {}): number {
     let faults = sourced.faults;
     let warnings = sourced.warnings;
     faults.push(...verificationFaults(verifications(model), names));
+    if (options.tests !== undefined)
+        faults.push(
+            ...testFaults(
+                verifications(model).keys(),
+                options.tests.titles,
+                options.tests.pending,
+            ),
+        );
     faults.push(
         ...attributeFaults(
             ids,

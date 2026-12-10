@@ -633,9 +633,7 @@ describe("theSecretScanUsesTheWholeDefaultRuleSet", () => {
 /** The scripts that run the scanner: the task script, or the typed command that replaced it. */
 function secretScanSources(): string[] {
     return FILES.filter(
-        (f) =>
-            f === "shared/mise-tasks/secrets/check" ||
-            (f.startsWith("shared/tools/src/") && /secrets/.test(f)),
+        (f) => f.startsWith("shared/tools/src/") && /secrets/.test(f),
     );
 }
 

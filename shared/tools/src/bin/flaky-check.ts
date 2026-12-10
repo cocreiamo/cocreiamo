@@ -4,7 +4,7 @@ import { parseArgs } from "node:util";
 
 import { main } from "../../../core/src/index.ts";
 import { run } from "../lib/flaky.ts";
-import { dayOf, isoDay } from "../lib/work.ts";
+import { dayOf, isoDay } from "../../../core/src/work.ts";
 
 await main(() => {
     const { values } = parseArgs({

@@ -15,7 +15,13 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 import { parseTomlText } from "../../../core/src/index.ts";
-import { dayOf, isoDay, parse, readRecords, text } from "./work.ts";
+import {
+    dayOf,
+    isoDay,
+    parse,
+    readRecords,
+    text,
+} from "../../../core/src/work.ts";
 
 export const FIELDS = [
     "test",

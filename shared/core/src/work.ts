@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
-import { capture } from "../../../core/src/index.ts";
+import { capture } from "./exec.ts";
 
 export const TYPES = [
     "work-item",

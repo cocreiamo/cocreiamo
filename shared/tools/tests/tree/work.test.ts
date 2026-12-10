@@ -2,7 +2,7 @@ import { resolve } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { runCheck, runIndex } from "../../src/lib/work.ts";
+import { runCheck, runIndex } from "../../../core/src/work.ts";
 
 const root = resolve(import.meta.dirname, "../../../..");
 

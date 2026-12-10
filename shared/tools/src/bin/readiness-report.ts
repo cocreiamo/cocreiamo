@@ -9,7 +9,7 @@ import {
     renderMarkdown,
     writeAll,
 } from "../lib/readiness.ts";
-import { dayOf, isoDay } from "../lib/work.ts";
+import { dayOf, isoDay } from "../../../core/src/work.ts";
 
 await main(async () => {
     const { values } = parseArgs({

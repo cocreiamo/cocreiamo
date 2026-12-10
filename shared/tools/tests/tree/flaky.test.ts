@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { expect, test } from "vitest";
 
 import { run } from "../../src/lib/flaky.ts";
-import { dayOf } from "../../src/lib/work.ts";
+import { dayOf } from "../../../core/src/work.ts";
 
 const root = resolve(import.meta.dirname, "../../../..");
 

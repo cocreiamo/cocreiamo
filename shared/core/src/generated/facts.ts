@@ -79,6 +79,30 @@ export const facts = {
             secrets: [],
             variables: ["BOT_APP_CLIENT_ID"],
         },
+        mirror: {
+            repository: "cocreiamo",
+            branches: ["main"],
+            secrets: [],
+            variables: ["BOT_APP_CLIENT_ID"],
+        },
+        "deploy-status": {
+            repository: "cocreiamo",
+            branches: ["main"],
+            secrets: [],
+            variables: [],
+        },
+        backup: {
+            repository: "cocreiamo",
+            branches: ["main"],
+            secrets: [],
+            variables: [],
+        },
+        "sites-backup": {
+            repository: "cocreiamo-private",
+            branches: ["main"],
+            secrets: [],
+            variables: [],
+        },
     },
     clients: {
         "mellow-river": {

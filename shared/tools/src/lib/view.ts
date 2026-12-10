@@ -17,7 +17,7 @@ import {
     requirementDocs,
     sources,
     verifications,
-} from "./sysml.ts";
+} from "../../../core/src/sysml.ts";
 
 export type Fields = Readonly<Record<string, string | null | undefined>>;
 

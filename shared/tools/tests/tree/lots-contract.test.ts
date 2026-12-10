@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 import { capture } from "../../../core/src/index.ts";
-import { newSideLines } from "../../src/lib/lots.ts";
+import { newSideLines } from "../../../core/src/lots.ts";
 
 test("the new side of a real unified diff is what the tool places findings on", () => {
     const dir = mkdtempSync(join(tmpdir(), "lots-contract-"));

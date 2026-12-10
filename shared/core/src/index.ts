@@ -28,3 +28,9 @@ export type { Facts } from "./generated/facts.ts";
 export type { SchemaName, SchemaTypes } from "./generated/schema-types.ts";
 export type { RequirementName } from "./generated/requirements.ts";
 export { companionName, snake, testName } from "./requirements.ts";
+// The readers of the requirements model, the work records and the lots, one namespace each.
+export * as sysml from "./sysml.ts";
+export * as trace from "./trace.ts";
+export * as work from "./work.ts";
+export * as lots from "./lots.ts";
+export { testTitles, titlesOf } from "./test-titles.ts";

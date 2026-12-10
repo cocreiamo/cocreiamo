@@ -15,7 +15,7 @@ import {
     pushCommand,
     recordFaults,
     trailerFaults,
-} from "../src/lib/work.ts";
+} from "../../core/src/work.ts";
 
 const GOOD = `---
 type: work-item

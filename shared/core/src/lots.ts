@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { FileError } from "../../../core/src/index.ts";
+import { FileError } from "./errors.ts";
 
 export const VERDICT_CONTEXT = "judge/verdict";
 export const PROOF_CONTEXT = "judge/proof";

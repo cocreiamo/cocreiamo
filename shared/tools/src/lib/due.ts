@@ -33,7 +33,7 @@ import {
     titleOf,
     titleSlug,
     type RecordText,
-} from "./work.ts";
+} from "../../../core/src/work.ts";
 
 export const AUTHOR = "platform / due-scan (script)";
 const DEFAULT_LEAD = 30;

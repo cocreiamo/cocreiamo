@@ -6,7 +6,7 @@ import { expect } from "vitest";
 import { pair } from "../helpers/pair.ts";
 import { verifies } from "../../../core/src/testing.ts";
 import { deadlinesDue, loadConfig, registerFaults } from "../../src/lib/due.ts";
-import { recordsFaults, readRecords } from "../../src/lib/work.ts";
+import { recordsFaults, readRecords } from "../../../core/src/work.ts";
 
 const root = resolve(import.meta.dirname, "../../../..");
 const workflow = (): string =>

@@ -33,7 +33,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { capture } from "../../../core/src/index.ts";
-import { closeCommentFaults, BLOCK } from "./lots.ts";
+import { closeCommentFaults, BLOCK } from "../../../core/src/lots.ts";
 import {
     dayOf,
     isoDay,
@@ -41,7 +41,7 @@ import {
     readRecords,
     type Fields,
     type FieldValue,
-} from "./work.ts";
+} from "../../../core/src/work.ts";
 
 const VERDICT =
     /^- \S+ verdict (accepted|rejected) by [a-z0-9]+(-[a-z0-9]+)* \/ \S+ \([a-z0-9.-]+\)\s*$/;

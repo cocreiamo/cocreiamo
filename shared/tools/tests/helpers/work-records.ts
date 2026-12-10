@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
-import type { RecordText } from "../../src/lib/work.ts";
+import type { RecordText } from "../../../core/src/work.ts";
 
 export function record(
     stem = "2026-12-01-a-record",

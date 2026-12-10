@@ -29,7 +29,7 @@ import {
     verificationFaults,
     workFaults,
     type Marker,
-} from "../../src/lib/trace.ts";
+} from "../../../core/src/trace.ts";
 import {
     characteristics,
     enumerationValues,
@@ -39,11 +39,11 @@ import {
     requirementNames,
     sources,
     verifications,
-} from "../../src/lib/sysml.ts";
+} from "../../../core/src/sysml.ts";
 import { describeSource, render, select } from "../../src/lib/view.ts";
 import { pair } from "../helpers/pair.ts";
 import { MONOREPO, ROOT, model } from "../helpers/model.ts";
-import { readRecords } from "../../src/lib/work.ts";
+import { readRecords } from "../../../core/src/work.ts";
 
 const BIN = (name: string): string =>
     join(import.meta.dirname, "../../src/bin", `${name}.ts`);

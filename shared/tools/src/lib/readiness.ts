@@ -232,7 +232,7 @@ export function shrinkLists(
     return out;
 }
 
-const REQUIREMENT = /^\s*requirement\s+(?!def\b)(\w+)\s*\{/gm;
+const REQUIREMENT = /^\s*requirement\s+(?:<[^>]*>\s*)?(?!def\b)(\w+)\s*\{/gm;
 const SATISFY = /^\s*satisfy\s+(\w+)\s+by\b/gm;
 
 /** {component: n} of requirements of `.sysml` files that no `satisfy` statement names. */

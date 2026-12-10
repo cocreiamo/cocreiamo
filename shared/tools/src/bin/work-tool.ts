@@ -12,7 +12,7 @@ import {
     runIndex,
     runNext,
     trailerFaults,
-} from "../lib/work.ts";
+} from "../../../core/src/work.ts";
 
 function report(faults: readonly string[]): void {
     for (const fault of faults) console.error(fault);

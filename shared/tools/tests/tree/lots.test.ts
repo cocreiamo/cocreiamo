@@ -37,7 +37,7 @@ import {
     verdictFaults,
     type PullRequest,
     type RollupEntry,
-} from "../../src/lib/lots.ts";
+} from "../../../core/src/lots.ts";
 
 const ROOT = resolve(import.meta.dirname, "../../..");
 const template = (name: string): string =>

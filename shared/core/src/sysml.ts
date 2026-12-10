@@ -17,7 +17,7 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 
-import { capture } from "../../../core/src/index.ts";
+import { capture } from "./exec.ts";
 
 /** A reference to another element of the export. */
 export interface Ref {

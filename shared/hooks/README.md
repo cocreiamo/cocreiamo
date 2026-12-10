@@ -38,10 +38,10 @@ A rule about words alone (a forbidden command or flag) belongs in the rule file 
 
 ## The adapters
 
-| Tool        | Adapter                                           | Installed by                                                              |
-| ----------- | ------------------------------------------------- | ------------------------------------------------------------------------- |
+| Tool        | Adapter                                         | Installed by                                                              |
+| ----------- | ----------------------------------------------- | ------------------------------------------------------------------------- |
 | Claude Code | `tools/src/bin/hook-pre-bash.ts`, run by `node` | `mise run setup`: one entry in the committed `.claude/settings.json`      |
-| git         | `lefthook.yml`, run by lefthook                   | `mise run setup`: `lefthook install`; it runs `git diff --cached --check` |
+| git         | `lefthook.yml`, run by lefthook                 | `mise run setup`: `lefthook install`; it runs `git diff --cached --check` |
 
 `mise run setup` is idempotent; `mise run setup:check` fails, naming what drifted, when an installed adapter no longer matches its source. Where a repository generates its `.claude/settings.json`, the generator writes the same entry and `setup:check` finds it missing when it does not. A product calls `shared/mise-tasks/setup/install` and writes its own `lefthook.yml` with the same calls by the path `shared/hooks/...`. The file `.claude/settings.local.json` stays for what a person overrides for themselves.
 

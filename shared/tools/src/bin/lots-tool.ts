@@ -1,7 +1,12 @@
 // lots-tool check | status | cost | post-findings PR SHA FILE | set-verdict PR SHA STATE TEXT | close PR FILE
 // (skills/running-a-lot/SKILL.md, skills/judging-a-lot/SKILL.md). The last three write to the platform.
 import { main } from "../../../core/src/index.ts";
-import { parseCommand, realGh, run, UsageError } from "../lib/lots.ts";
+import {
+    parseCommand,
+    realGh,
+    run,
+    UsageError,
+} from "../../../core/src/lots.ts";
 
 await main(() => {
     try {
