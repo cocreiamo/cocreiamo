@@ -286,6 +286,14 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "infrastructure/tools/src/bin/caches-prepare.ts": {
+            purpose:
+                "Creates the cache folders the [env] of infrastructure/mise.toml names, which OpenTofu refuses to start without",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "infrastructure/tools/src/bin/code-test.ts": {
             purpose:
                 "The typed command code-test of infrastructure/tools; purpose to be written by the census",
