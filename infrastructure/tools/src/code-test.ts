@@ -7,6 +7,7 @@ import { spawn } from "../../../shared/core/src/process.ts";
 import { mkdirSync, readdirSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join, relative } from "node:path";
+import { prepareFolders } from "./pipeline/context.ts";
 
 export interface Outcome {
     readonly status: number;
@@ -98,6 +99,7 @@ export function realTofu(root: string): Tofu {
                 unit.replace(/^\.\//, ""),
             );
             mkdirSync(data, { recursive: true });
+            prepareFolders(process.env);
             const child = spawn(
                 "tofu",
                 [`-chdir=${join(root, unit)}`, ...args],

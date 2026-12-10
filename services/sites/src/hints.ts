@@ -81,7 +81,11 @@ export async function links(files: SiteFile[]): Promise<Links> {
         for (const sheet of stylesheets(file.path, await text(file))) {
             const css = byPath.get(sheet);
             if (!css) continue;
-            if (!fontsOf.has(sheet)) fontsOf.set(sheet, fonts(sheet, await text(css)).filter((font) => byPath.has(font)));
+            if (!fontsOf.has(sheet))
+                fontsOf.set(
+                    sheet,
+                    fonts(sheet, await text(css)).filter((font) => byPath.has(font)),
+                );
             assets.push(sheet, ...(fontsOf.get(sheet) ?? []));
         }
         let value = "";
@@ -100,7 +104,8 @@ export function cleanLinks(value: unknown): Links {
     if (value === undefined || value === null) return {};
     if (typeof value !== "object" || Array.isArray(value)) throw new Error("links must be an object of page and value");
     for (const [page, link] of Object.entries(value)) {
-        if (typeof link !== "string" || /[\r\n]/.test(link) || /[\r\n]/.test(page)) throw new Error(`the link of ${page} must be one line of text`);
+        if (typeof link !== "string" || /[\r\n]/.test(link) || /[\r\n]/.test(page))
+            throw new Error(`the link of ${page} must be one line of text`);
     }
     return { ...value } as Links;
 }
