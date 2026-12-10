@@ -53,7 +53,6 @@ export const GIT_HOOKS: ReadonlySet<string> = new Set([
 /** Names given before the rule, each renamed in a later change; the list only shrinks. */
 export const LEGACY: ReadonlySet<string> = new Set([
     // The tasks of the typed commands of the workflows, named for what the command does; each is renamed to a standard verb in a later change.
-    "ci:cache-key",
     "ci:stop-bazel",
     "copy",
     "due:records",
@@ -61,7 +60,6 @@ export const LEGACY: ReadonlySet<string> = new Set([
     "pipeline:comment-plan",
     "pipeline:detect-handover",
     "pipeline:summarize",
-    "pull-request:adopt",
     "release:copy",
     "release:describe",
     "release:sign",

@@ -37,11 +37,8 @@ function workflowFaults(text: string): string[] {
         faults.push("a pull request is made outside the action");
     if (!text.includes("add-paths: work"))
         faults.push("the files committed are not limited to work/");
-    if (
-        !text.includes("mise run //:pull-request:adopt") ||
-        !text.includes("due/scan-")
-    )
-        faults.push("an open pull request of the scan is not looked for");
+    if (!text.includes("branch: due/scan\n"))
+        faults.push("the pull request does not keep one fixed branch");
     if (text.includes("gh pr comment"))
         faults.push("it makes noise outside the one pull request");
     return faults;
@@ -71,7 +68,7 @@ verifies(
             `${good}\n gh api repos/x/git/refs\n`,
             good.replaceAll("sign-commits: true", "sign-commits: false"),
             `${good}\n gh pr create\n`,
-            good.replaceAll("due/scan-", "x/"),
+            good.replaceAll("branch: due/scan\n", "branch: x\n"),
             good.replaceAll("add-paths: work", "add-paths: ."),
             good.replace(/(create-pull-request@)[0-9a-f]{40}/, "$1v8"),
         ])

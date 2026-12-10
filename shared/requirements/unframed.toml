@@ -4,12 +4,9 @@
 # the list when it frames a concern; none is added.
 unframed = [
   "R7",
-  "aChangedHandoverIsReportedByTheLastCommit",
-  "anEmptySecretStopsTheDeployBeforeWrangler",
   "cleanRemovesOnlyTheCaches",
   "componentsAreVersionedIndependently",
   "setupRunsItsStepsInOrder",
-  "theMigrationsAreAppliedBeforeTheCodeThatNeedsThem",
   "theRunTaskServesOnlyAWorkspaceOfTheMonorepo",
   "thirdPartyChangesTouchNoFolder",
   "thirdPartySnapshotsAreRefreshedFromUpstream",
