@@ -159,20 +159,19 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Moves the green/ reference of a component forward after its tests pass"
-		keeps:       "about twenty lines of git logic"
-		replaced_by: "target-determinator for the affected components"
-		remaining:   "the shrink to the git logic is not done"
+		keeps:       "the order of the gate: the tests and checks of the component and of its dependencies, then the push"
+		replaced_by: "one git push of HEAD to green/<folder>, which git refuses when it is not a fast-forward and which creates the ref when it is missing (the three calls to the refs API are gone); Bazel queries name the packages and tests"
+		remaining:   ""
 		alternatives: [
-			{name: "target-determinator", url: "https://github.com/bazel-contrib/target-determinator", read: "2026-12-10"},
+			{name: "git push (fast-forward only without --force)", url: "https://git-scm.com/docs/git-push", read: "2026-12-10"},
+			{name: "GitHub REST API, git references", url: "https://docs.github.com/en/rest/git/refs", read: "2026-12-10"},
 		]
 	}
 	"shared/tools/src/bin/components-show.ts": {
-		verdict:     "shrink"
-		owner_role:  "platform"
-		purpose:     "Says which components a change touches"
-		keeps:       "the mapping from affected Bazel targets to components"
-		replaced_by: "target-determinator, already used for the affected tests"
-		remaining:   "the component walk of lib/components.ts is still here"
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Says which components a change touches, the jobs that check them and the test targets it affects, from one comparison"
+		reason:     "target-determinator already computes the affected targets; what stays is the folder of each affected target among the declared components, the static:check split of a folder and the test query. Reading the affected :component targets instead was rejected: a component target holds its dependencies, so a change of shared/ would touch every folder, against the requirement that a change touches only the folders it lies in"
 		alternatives: [
 			{name: "target-determinator", url: "https://github.com/bazel-contrib/target-determinator", read: "2026-12-10"},
 		]
@@ -181,9 +180,9 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Brings pull requests of a mirror back into the monorepo"
-		keeps:       "a thin adapter for the token and the labels"
-		replaced_by: "Copybara does the copy"
-		remaining:   "the copy logic of lib/mirror.ts is still here"
+		keeps:       "the loop over the labelled pull requests of the mirror (Copybara's github_pr_origin imports one pull request per run), closing those merged in the monorepo, and the token in the environment of the children only"
+		replaced_by: "Copybara imports each pull request (required_labels); gh pr comment --edit-last --create-if-none keeps one announcement (the marker and the reading of comments are gone); one gh pr list reads state and address"
+		remaining:   ""
 		alternatives: [
 			{name: "Copybara", url: "https://github.com/google/copybara", read: "2026-12-10"},
 		]
@@ -192,9 +191,9 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Copies a folder to its public repository"
-		keeps:       "a thin adapter for the token and the labels"
-		replaced_by: "Copybara does the copy"
-		remaining:   "the copy logic of lib/mirror.ts is still here"
+		keeps:       "the token in the environment of Copybara only, and its exit 4 (nothing to migrate) read as success"
+		replaced_by: "Copybara does the whole copy (copy.bara.sky)"
+		remaining:   ""
 		alternatives: [
 			{name: "Copybara", url: "https://github.com/google/copybara", read: "2026-12-10"},
 		]

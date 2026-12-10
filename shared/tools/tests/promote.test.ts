@@ -1,12 +1,13 @@
 // components:promote: the green ref of a component advances only on its own pass.
 //
-// The command runs against stand-ins for `bazelisk`, `mise`, `git` and `gh`: a red test or a red
-// check must leave the ref untouched, which shows as no call to `gh api`.
+// The command runs against stand-ins for `bazelisk` and `mise`, and the real git on a clone of a
+// local origin: a red test or a red check must leave the green ref of the origin untouched.
+import { spawnSync } from "../../core/src/process.ts";
 import { rmSync } from "node:fs";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
-import { scratch } from "./helpers/scratch-repo.ts";
+import { git, scratch } from "./helpers/scratch-repo.ts";
 import { StandIns } from "./helpers/standins.ts";
 
 const PROMOTE = resolve(
@@ -16,11 +17,28 @@ const PROMOTE = resolve(
     "bin",
     "components-promote.ts",
 );
-const SHA = "0123456789abcdef0123456789abcdef01234567";
 const PACKAGES = "services/status\nshared";
 
 let directory = "";
+let work = "";
+let origin = "";
 let tools: StandIns;
+
+/** The commit a ref names in a repository, or "" when there is none. */
+function commitOf(repository: string, ref: string): string {
+    const result = spawnSync(
+        "git",
+        ["-C", repository, "rev-parse", "--verify", "-q", ref],
+        {
+            encoding: "utf8",
+        },
+    );
+    return result.status === 0 ? result.stdout.trim() : "";
+}
+
+const GREEN = "refs/heads/green/services/status";
+const green = () => commitOf(origin, GREEN);
+const head = () => commitOf(work, "HEAD");
 
 beforeEach(() => {
     directory = scratch();
@@ -37,14 +55,12 @@ esac`,
         "mise",
         'grep -qxF "$2" "$FAKE_DIR/red_checks" 2>/dev/null && exit 1; exit 0',
     );
-    tools.add("git", `echo ${SHA}`);
-    tools.add(
-        "gh",
-        `case "$*" in
-  *--method*) exit 0;;
-  *) [ -f "$FAKE_DIR/ref_exists" ];;
-esac`,
-    );
+    origin = join(directory, "origin");
+    work = join(directory, "work");
+    git(directory, "init", "-q", "--bare", "-b", "main", origin);
+    git(directory, "clone", "-q", origin, work);
+    git(work, "commit", "-q", "--allow-empty", "-m", "first");
+    git(work, "push", "-q", "origin", "HEAD:main");
     tools.file("packages", `${PACKAGES}\n`);
     tools.file("tests", "//shared:test_a\n//services/status:test_b\n");
 });
@@ -54,12 +70,10 @@ afterEach(() => {
 
 function promote(folder = "services/status") {
     return tools.run([process.execPath, PROMOTE, folder], {
-        env: { GITHUB_REPOSITORY: "o/r" },
+        cwd: work,
+        env: { GH_TOKEN: "t" },
     });
 }
-
-const writes = () =>
-    tools.calls("gh").filter((call) => call.includes("--method"));
 
 describe("component green advances only on its own pass", () => {
     test("test_component_green_advances_only_on_its_own_pass", () => {
@@ -73,7 +87,8 @@ describe("component green advances only on its own pass", () => {
             "run //services/status:check",
             "run //shared:check",
         ]);
-        expect(result.stdout).toContain(`green/services/status -> ${SHA}`);
+        expect(result.stdout).toContain(`green/services/status -> ${head()}`);
+        expect(green()).toBe(head());
     });
 
     test("test_component_green_advances_only_on_its_own_pass_detects_violation", () => {
@@ -81,7 +96,7 @@ describe("component green advances only on its own pass", () => {
         tools.file("red_test");
         const result = promote();
         expect(result.status).not.toBe(0);
-        expect(writes()).toEqual([]);
+        expect(green()).toBe("");
         expect(tools.calls("mise"), "no check runs after a red test").toEqual(
             [],
         );
@@ -91,7 +106,7 @@ describe("component green advances only on its own pass", () => {
         tools.file("red_checks", "//shared:check\n");
         const result = promote();
         expect(result.status).not.toBe(0);
-        expect(writes()).toEqual([]);
+        expect(green()).toBe("");
     });
 
     test("test_component_green_advances_only_on_its_own_pass_no_test", () => {
@@ -104,26 +119,18 @@ describe("component green advances only on its own pass", () => {
         expect(tools.calls("mise")).toHaveLength(2);
     });
 
-    test("test_component_green_advances_only_on_its_own_pass_new_ref", () => {
-        expect(promote().status).toBe(0);
-        const [call, ...others] = writes();
-        expect(others).toEqual([]);
-        expect(call).toContain("--method POST");
-        expect(`${call ?? ""} `).toContain("git/refs ");
-        expect(call).toContain(`sha=${SHA}`);
-        expect(call).toContain("ref=refs/heads/green/services/status");
-    });
-
     test("test_component_green_advances_only_on_its_own_pass_existing_ref_without_force", () => {
-        tools.file("ref_exists");
         expect(promote().status).toBe(0);
-        const [call, ...others] = writes();
-        expect(others).toEqual([]);
-        expect(call).toContain("--method PATCH");
-        expect(call).toContain("git/refs/heads/green/services/status");
-        expect(
-            call,
-            "a ref that is not a fast-forward must be refused",
-        ).toContain("force=false");
+        const before = green();
+        git(work, "commit", "-q", "--allow-empty", "-m", "second");
+        expect(promote().status).toBe(0);
+        expect(green(), "a fast-forward advances the ref").toBe(head());
+        expect(green()).not.toBe(before);
+        // A green ref that is not an ancestor of HEAD is never moved: the push is not forced.
+        git(work, "checkout", "-q", "--detach", before);
+        git(work, "commit", "-q", "--allow-empty", "-m", "elsewhere");
+        const moved = green();
+        expect(promote().status).not.toBe(0);
+        expect(green()).toBe(moved);
     });
 });

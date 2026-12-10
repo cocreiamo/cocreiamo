@@ -106,11 +106,11 @@ const VOCABULARIES = [
     { pkg: "./shared/ci", step: '{task: "x"}' },
 ] as const;
 
-/** Whether CUE accepts a job of a vocabulary with `fields` added to a minimal one, and `step` as its only step. */
+/** Whether CUE accepts a job of a vocabulary with `fields` added to a minimal one, and `steps` (its own step by default). */
 function cueAccepts(
     { pkg, step }: (typeof VOCABULARIES)[number],
     fields: string,
-    steps = step,
+    steps: string = step,
 ): boolean {
     const job = `#Job & {timeoutMinutes: 5, permissions: {}, steps: [${steps}], ${fields}}`;
     const result = spawnSync("cue", ["export", pkg, "-e", `(${job}).out`], {

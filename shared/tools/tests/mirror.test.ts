@@ -49,14 +49,12 @@ const runMirror = (token?: string) =>
         env: token === undefined ? {} : { MIRROR_TOKEN: token },
     });
 
-function stubGh(state: string, comments: string): void {
+function stubGh(state: string): void {
     stand.add(
         "gh",
         `case "$*" in
   "pr list --repo cocreiamo/anima --label import"*) echo '[{"number":5}]';;
-  "pr list --repo cocreiamo/cocreiamo --head import/anima-pr-5 --state all --json state") echo '[{"state":"${state}"}]';;
-  "pr list --repo cocreiamo/cocreiamo --head import/anima-pr-5 --state all --json url") echo '[{"url":"https://example.invalid/1"}]';;
-  "pr view 5 --repo cocreiamo/anima --json comments") echo '${comments}';;
+  "pr list --repo cocreiamo/cocreiamo --head import/anima-pr-5 --state all --json state,url") echo '[{"state":"${state}","url":"https://example.invalid/1"}]';;
 esac`,
     );
 }
@@ -107,7 +105,7 @@ describe("components:update-mirror", () => {
 
 describe("components:update-imports", () => {
     test("a pull request merged in the monorepo is closed on the mirror, and Copybara does not run", () => {
-        stubGh("MERGED", '{"comments":[]}');
+        stubGh("MERGED");
         expect(runImports().status).toBe(0);
         expect(writes()).toHaveLength(1);
         expect(writes()[0]).toContain(
@@ -116,24 +114,22 @@ describe("components:update-imports", () => {
         expect(stand.calls("java")).toEqual([]);
     });
 
-    test("an imported pull request is announced once", () => {
-        stubGh("OPEN", '{"comments":[]}');
+    test("an imported pull request is announced once: a second run edits the one comment", () => {
+        stubGh("OPEN");
         expect(runImports().status).toBe(0);
         expect(stand.calls("java")).toHaveLength(1);
-        expect(writes()[0]).toContain(
-            "pr comment 5 --repo cocreiamo/anima --body <!-- imported-into-the-monorepo -->",
-        );
-        const announced =
-            '{"comments":[{"body":"<!-- imported-into-the-monorepo -->\\nx"}]}';
         stand.file("java_exit", "4\n");
-        stubGh("OPEN", announced);
-        const before = writes().length;
         expect(runImports().status).toBe(0);
-        expect(writes()).toHaveLength(before);
+        const announcements = writes();
+        expect(announcements).toHaveLength(2);
+        for (const call of announcements)
+            expect(call).toContain(
+                "pr comment 5 --repo cocreiamo/anima --edit-last --create-if-none --body Imported into the monorepo",
+            );
     });
 
     test("a failed import is reported and does not stop the others", () => {
-        stubGh("OPEN", '{"comments":[]}');
+        stubGh("OPEN");
         stand.file("java_exit", "2\n");
         const result = runImports();
         expect(result.status).toBe(0);
@@ -144,7 +140,7 @@ describe("components:update-imports", () => {
     });
 
     test("without the token the command stops before it reads anything", () => {
-        stubGh("OPEN", '{"comments":[]}');
+        stubGh("OPEN");
         const result = stand.run([process.execPath, IMPORTS, "anima"], {
             cwd: repo,
             env: { MIRROR_TOKEN: "" },
