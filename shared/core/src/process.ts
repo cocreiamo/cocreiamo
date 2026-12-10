@@ -158,7 +158,7 @@ export interface RunResult {
     readonly error?: Error;
 }
 
-/** Runs `program` with `args` and returns its status and both streams as text: the front door for a tool that only wants to know what a program said. */
+/** Runs `program` with `args` and returns its status and both streams as text (empty for a stream given to the parent with `stdio`): the front door for a tool that only wants to know what a program said. */
 export function run(
     program: string,
     args: readonly string[] = [],
@@ -170,8 +170,8 @@ export function run(
     });
     return {
         status: result.status,
-        stdout: result.stdout,
-        stderr: result.stderr,
+        stdout: result.stdout ?? "",
+        stderr: result.stderr ?? "",
         ...(result.error === undefined ? {} : { error: result.error }),
     };
 }

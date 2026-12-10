@@ -10,6 +10,7 @@ NODE_PATH="$PWD/node_modules" npx esbuild "$SRC/cocreiamo/shared/tools/fuzz/work
   --bundle --platform=node --format=cjs --define:import.meta.dirname=__dirname \
   --outfile=workflow_reader_fuzzer.js
 compile_javascript_fuzzer workflow-reader workflow_reader_fuzzer.js --sync
-# The wrapper is named after the bundle (no dot allowed, and not the project folder's name); the honggfuzz
-# compilers the base image leaves in $OUT/src look like fuzz targets to the runner and are removed.
-rm -rf "$OUT/src"
+# The wrapper is named after the bundle (no dot allowed, and not the project folder's name). The coverage build
+# copies $SRC into $OUT/src after this file ends, and the honggfuzz compilers the base image keeps in $SRC would
+# then look like fuzz targets to the runner; Jazzer.js does not use honggfuzz, so it is removed at the source.
+rm -rf "$SRC/honggfuzz"
