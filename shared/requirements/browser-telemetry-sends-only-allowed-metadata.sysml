@@ -3,7 +3,7 @@ package BrowserTelemetrySendsOnlyAllowedMetadata {
     private import Traceability::*;
 
     requirement browserTelemetrySendsOnlyAllowedMetadata {
-        doc /* The browser telemetry of a site shall send only the fields of an allowlist of metadata (the page path without query or fragment, timings, the type and code of an error, trace and session ids), shall capture no console output and no free-text error message, and shall declare the share of sessions it samples. */
+        doc /* The browser telemetry of a site shall send only the fields of an allowlist of metadata: the page path without query or fragment, timings, the type of an error, and trace and session ids; no console output, no free-text error message, and a declared share of sampled sessions. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-10-content-ledger-and-logs-are-three-flows-apart"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A filter that removes what it knows lets through the next field that carries what a visitor typed; an allowlist states the good case."; status = RequirementStatus::proposed; }

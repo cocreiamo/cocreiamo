@@ -1,7 +1,7 @@
 ---
 layout: page.njk
-# A person who reports a concern leaves no trace of the visit (requirement aReportingPageLoadsNoTelemetry).
-telemetry: false
+# A page through which a person reports a concern: no telemetry and no referrer (requirement aReportingPageLoadsNoTelemetry).
+reporting: true
 title: Whistleblowing
 description: How to report a concern to Cocreiamo.
 alt: /it/whistleblowing/

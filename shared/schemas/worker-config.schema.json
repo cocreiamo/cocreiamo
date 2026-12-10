@@ -5,22 +5,54 @@
     "additionalProperties": false,
     "required": ["name", "main", "compatibility_date", "workers_dev"],
     "properties": {
-        "$schema": { "type": "string" },
-        "name": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-        "main": { "type": "string" },
+        "$schema": {
+            "type": "string"
+        },
+        "name": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "main": {
+            "type": "string"
+        },
         "compatibility_date": {
             "type": "string",
             "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
         },
-        "workers_dev": { "const": false },
+        "workers_dev": {
+            "const": false
+        },
         "observability": {
             "type": "object",
             "additionalProperties": false,
-            "properties": { "enabled": { "type": "boolean" } }
+            "required": ["enabled", "head_sampling_rate", "logs"],
+            "properties": {
+                "enabled": {
+                    "type": "boolean"
+                },
+                "head_sampling_rate": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                },
+                "logs": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["invocation_logs"],
+                    "properties": {
+                        "invocation_logs": {
+                            "const": false,
+                            "description": "The invocation log records the URL with its query and the request headers: off (shared/principles/content-ledger-and-logs-are-three-flows.md)"
+                        }
+                    }
+                }
+            }
         },
         "vars": {
             "type": "object",
-            "additionalProperties": { "type": ["string", "number", "boolean"] }
+            "additionalProperties": {
+                "type": ["string", "number", "boolean"]
+            }
         },
         "secrets": {
             "type": "object",
@@ -42,8 +74,13 @@
                 "additionalProperties": false,
                 "required": ["binding", "id"],
                 "properties": {
-                    "binding": { "$ref": "#/definitions/binding" },
-                    "id": { "type": "string", "pattern": "^[0-9a-f]{32}$" }
+                    "binding": {
+                        "$ref": "#/definitions/binding"
+                    },
+                    "id": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{32}$"
+                    }
                 }
             }
         },
@@ -54,7 +91,9 @@
                 "additionalProperties": false,
                 "required": ["binding", "bucket_name"],
                 "properties": {
-                    "binding": { "$ref": "#/definitions/binding" },
+                    "binding": {
+                        "$ref": "#/definitions/binding"
+                    },
                     "bucket_name": {
                         "type": "string",
                         "pattern": "^[a-z0-9][a-z0-9-]*$"
@@ -69,13 +108,19 @@
                 "additionalProperties": false,
                 "required": ["binding", "database_name", "database_id"],
                 "properties": {
-                    "binding": { "$ref": "#/definitions/binding" },
-                    "database_name": { "type": "string" },
+                    "binding": {
+                        "$ref": "#/definitions/binding"
+                    },
+                    "database_name": {
+                        "type": "string"
+                    },
                     "database_id": {
                         "type": "string",
                         "pattern": "^[0-9a-f-]{36}$"
                     },
-                    "migrations_dir": { "type": "string" }
+                    "migrations_dir": {
+                        "type": "string"
+                    }
                 }
             }
         },
@@ -90,14 +135,21 @@
                         "additionalProperties": false,
                         "required": ["binding", "queue"],
                         "properties": {
-                            "binding": { "$ref": "#/definitions/binding" },
-                            "queue": { "type": "string" }
+                            "binding": {
+                                "$ref": "#/definitions/binding"
+                            },
+                            "queue": {
+                                "type": "string"
+                            }
                         }
                     }
                 },
                 "consumers": {
                     "type": "array",
-                    "items": { "type": "object", "required": ["queue"] }
+                    "items": {
+                        "type": "object",
+                        "required": ["queue"]
+                    }
                 }
             }
         },
@@ -105,11 +157,19 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
-                "crons": { "type": "array", "items": { "type": "string" } }
+                "crons": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                }
             }
         }
     },
     "definitions": {
-        "binding": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }
+        "binding": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+        }
     }
 }

@@ -3,7 +3,7 @@ package TheProductObservabilityHoldsEveryLineOfTheMetricsSeries {
     private import Traceability::*;
 
     requirement theProductObservabilityHoldsEveryLineOfTheMetricsSeries {
-        doc /* The native observability of the product shall show every line of the metrics series by reading the recorded series, which is its one source of truth, and shall keep no copy of it. */
+        doc /* The native observability of the product shall show every line of the metrics series by reading the recorded series, its one source of truth, with no copy of it. */
         @FitnessFunction { trigger = Trigger::review; }
         @Source { kind = SourceKind::decision; decision = "2026-12-10-content-ledger-and-logs-are-three-flows-apart"; }
         @Characteristics { type = RequirementType::functional; rationale = "One fact kept twice is two sources of truth; the product reads the series the organization keeps."; status = RequirementStatus::proposed; }
