@@ -25,3 +25,6 @@ shared/references/templates/adr-madr.md
 bazel-*/
 # The contract a consumer test writes (Pact).
 services/*/contracts/
+
+# The ADR index of a service, as `adrs generate toc` writes it (shared/tools/src/lib/service-generate.ts).
+services/*/docs/adr/README.md

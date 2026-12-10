@@ -7,4 +7,4 @@ considered and why each lost. An ADR in the status "proposed" describes
 the intended system, not the present one: what is built and verified is
 told by the tests and by `tests/pending.toml`.
 
-- [0001](0001-one-monitor-for-every-site-that-keeps-only-changes.md) One monitor for every site, which keeps only the changes of state (proposed)
+* [1. One monitor for every site, which keeps only the changes of state](0001-one-monitor-for-every-site-that-keeps-only-changes.md)
