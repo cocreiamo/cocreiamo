@@ -276,11 +276,7 @@ run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk tes
 
 [tasks.setup]
 description = "Make a fresh clone ready in one command: the tools, the git hooks (lefthook, by //shared:setup), the agent adapters and the Bazel modules"
-run = [
-  "mise install",
-  "mise run //shared:setup",
-  "bazelisk fetch //...",
-]
+run = ["mise install", "mise run //shared:setup", "bazelisk fetch //..."]
 
 [tasks.update]
 description = "Refresh every lock file from its manifest, then the files generated from them"
