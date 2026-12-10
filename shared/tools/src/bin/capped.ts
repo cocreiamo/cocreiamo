@@ -6,7 +6,7 @@
 import { main } from "../../../core/src/command.ts";
 import { spawnSync } from "../../../core/src/process.ts";
 
-export const TASKS_MAX = "1500";
+export const TASKS_MAX = "2500";
 export const MEMORY_MAX = "8G";
 /** Two hours: a full build of a cold cache is long, and a hang is not allowed to be longer. */
 const LIMIT_MS = 2 * 60 * 60 * 1000;

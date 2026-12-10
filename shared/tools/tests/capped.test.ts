@@ -11,7 +11,7 @@ test("a command runs under a scope with the cap where systemd-run is, and as it 
     );
     const capped = cappedCommand(command, {}, true);
     expect(capped.slice(0, 3)).toEqual(["systemd-run", "--user", "--scope"]);
-    expect(capped.join(" ")).toContain("TasksMax=1500");
+    expect(capped.join(" ")).toContain("TasksMax=2500");
     expect(capped.join(" ")).toContain("MemoryMax=8G");
     expect(capped.slice(-3)).toEqual(["--", "npm", "test"]);
 });
