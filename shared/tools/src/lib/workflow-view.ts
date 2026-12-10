@@ -10,6 +10,8 @@ export interface StepView {
     readonly condition: string;
     /** `with`, as the values the YAML holds. */
     readonly with: Readonly<Record<string, unknown>>;
+    /** `env`, as the values the YAML holds. */
+    readonly env: Readonly<Record<string, unknown>>;
 }
 
 export interface JobView {
@@ -81,11 +83,13 @@ function triggersOf(document: Mapping): Set<string> {
 
 function stepOf(step: Mapping): StepView {
     const withValue = step["with"];
+    const envValue = step["env"];
     return {
         uses: textOfValue(step["uses"]),
         run: textOfValue(step["run"]),
         condition: textOfValue(step["if"]),
         with: isMapping(withValue) ? withValue : {},
+        env: isMapping(envValue) ? envValue : {},
     };
 }
 
