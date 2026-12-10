@@ -124,7 +124,7 @@ github:
     why: kept although no runner of ours exists today, because it may serve again
   - what: the Hostinger application, installed on selected repositories
     why: it deploys the sites of two tenants; it goes when they leave Hostinger
-  - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`, `cocreiamo-private`) are created by the code, and only their merge settings are set from repositories.json
+  - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`, `cocreiamo-private`) are created by the code, and only their merge settings are set from repositories.json; the forks of third-party projects (`source-control/forks.tf`) are adopted by the code, which sets only their name, the rest of each is the platform's; the founder renamed twelve of them by hand to the name of their upstream on 2026-12-10 (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream), before the code adopted them
     why: the platform shows how a repository merges pull requests only to an identity that can write to it, so the identity that plans would see a difference at every plan (GAP-007); the rules of the branches are described by the code
   - what: the archived repositories
     why: nothing changes on them, and GitHub refuses to read their settings
