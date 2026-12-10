@@ -50,7 +50,8 @@ resource "cloudflare_zone_setting" "hsts" {
     }
     # A browser told to use HTTPS for every subdomain fails on one that does
     # not serve it: only names the edge answers, under the edge's certificate,
-    # which covers the zone and one level below it.
+    # which covers the zone and one level below it. A name with an underscore
+    # (DKIM, DMARC, a verification) is not a host a browser visits.
     precondition {
       condition = !each.value.include_subdomains || alltrue([
         for record in values(var.records) :
@@ -58,7 +59,7 @@ resource "cloudflare_zone_setting" "hsts" {
           record.name == var.zones[each.key].name ||
           (endswith(record.name, ".${var.zones[each.key].name}") && !strcontains(trimsuffix(record.name, ".${var.zones[each.key].name}"), "."))
         )
-        if record.zone == each.key && contains(["A", "AAAA", "CNAME"], record.type)
+        if record.zone == each.key && contains(["A", "AAAA", "CNAME"], record.type) && !strcontains(record.name, "_")
       ])
       error_message = "A zone covers its subdomains only when every name it answers on the web is served by the edge, one level below the zone at most."
     }

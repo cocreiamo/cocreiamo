@@ -388,6 +388,7 @@ run "a_zone_covers_its_subdomains_when_the_edge_serves_every_web_name" {
       "plain-example-0/A/0000000000"     = { zone = "plain-example-0", name = "example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = true }
       "plain-example-0/CNAME/0000000001" = { zone = "plain-example-0", name = "www.example.org", type = "CNAME", content = "example.org", ttl = 1, proxied = true }
       "plain-example-0/MX/0000000002"    = { zone = "plain-example-0", name = "example.org", type = "MX", content = "mx.example.net", ttl = 1, proxied = false, priority = 10 }
+      "plain-example-0/CNAME/0000000003" = { zone = "plain-example-0", name = "s1._domainkey.example.org", type = "CNAME", content = "s1.dkim.example.net", ttl = 1, proxied = false }
     }
   }
 
