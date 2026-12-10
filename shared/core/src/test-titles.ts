@@ -60,11 +60,11 @@ function* testFiles(directory: string): Generator<string> {
             continue;
         const path = join(directory, entry.name);
         if (entry.isDirectory()) yield* testFiles(path);
-        else if (entry.name.endsWith(".test.ts")) yield path;
+        else if (/\.(?:node-)?test\.ts$/.test(entry.name)) yield path;
     }
 }
 
-/** The titles of every `*.test.ts` under `root`. */
+/** The titles of every `*.test.ts` (Vitest) and `*.node-test.ts` (node:test) under `root`. */
 export function testTitles(root: string): Set<string> {
     const all = new Set<string>();
     for (const path of testFiles(root))

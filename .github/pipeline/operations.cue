@@ -76,6 +76,7 @@ heartbeatWorkflow: #Workflow & {
 		"""
 	on:          {}
 	permissions: {}
+	accepts: ["self-repository"]
 	jobs: ping: #Job & {
 		name:           "Ping the heartbeat"
 		runsOn:         "ubuntu-26.04"

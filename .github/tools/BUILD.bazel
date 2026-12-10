@@ -30,6 +30,7 @@ vitest.vitest_test(
         ":files",
         ":node_modules",
         "//shared/core:sources",
+        "//:workflows_in_output",
     ],
     size = "medium",
 )

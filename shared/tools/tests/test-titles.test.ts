@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 
 import { requirementsOf } from "../../core/src/requirements.ts";
 import { testFaults } from "../../core/src/trace.ts";
-import { titlesOf } from "../../core/src/test-titles.ts";
+import { testTitles, titlesOf } from "../../core/src/test-titles.ts";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -38,4 +38,12 @@ test("a requirement written with an identifier before its name is read", () => {
         "aThing",
         "bThing",
     ]);
+});
+
+test("the titles of the tree include the tests of the node:test runner", () => {
+    const dir = mkdtempSync(join(tmpdir(), "titles-"));
+    writeFileSync(join(dir, "a.test.ts"), 'test("test_one", f);\n');
+    writeFileSync(join(dir, "b.node-test.ts"), 'test("test_two", f);\n');
+    writeFileSync(join(dir, "c.ts"), 'test("test_three", f);\n');
+    expect([...testTitles(dir)].toSorted()).toEqual(["test_one", "test_two"]);
 });

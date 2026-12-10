@@ -8,6 +8,7 @@ rules:
   self-repository:
     ignore:
       - scheduled-failure.yml
+      - heartbeat.yml
       - restore-drill.yml
       - dora.yml
       - break-glass-audit.yml
