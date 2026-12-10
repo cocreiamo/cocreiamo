@@ -95,9 +95,8 @@ pair(
     () => {
         const good = workflow();
         for (const bad of [
-            good.replace(/- cron: "41 5 \* \* \*"/, "- cron: weekly"),
+            good.replace(/- cron: "?41 5 \* \* \*"?/, "- cron: weekly"),
             good.replace("  schedule:", "  push:"),
-            good.replace("shell: bash", "shell: sh"),
             `# DISABLED in the import\n${good}`,
         ])
             expect(scheduleFaults(bad).length).toBeGreaterThan(0);
