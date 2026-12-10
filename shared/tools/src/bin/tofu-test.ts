@@ -1,6 +1,6 @@
 // tofu-test: tests one OpenTofu unit against simulated providers: no backend, no state, no credential
 // (shared/bazel/tofu.bzl). Imports only Node, as it runs in a Bazel sandbox.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { realpathSync } from "node:fs";
 import { join } from "node:path";
 
@@ -15,7 +15,7 @@ const env = {
     TF_DATA_DIR: join(process.env["TEST_TMPDIR"] ?? "", "tofu"),
     HOME: process.env["TEST_TMPDIR"] ?? "",
 };
-const init = spawnSync(
+const init = commandRunner.run(
     tofu,
     [
         `-chdir=${unit}`,
@@ -28,8 +28,10 @@ const init = spawnSync(
 );
 if (init.status === 0) {
     process.exitCode =
-        spawnSync(tofu, [`-chdir=${unit}`, "test"], { env, stdio: "inherit" })
-            .status ?? 1;
+        commandRunner.run(tofu, [`-chdir=${unit}`, "test"], {
+            env,
+            stdio: "inherit",
+        }).status ?? 1;
 } else {
     process.exitCode = init.status ?? 1;
 }

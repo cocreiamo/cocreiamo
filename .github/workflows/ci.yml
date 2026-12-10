@@ -41,7 +41,7 @@ jobs:
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}
-          allowed-skips: folders, whole-tree, www-site
+          allowed-skips: folders, www-site
   changes:
     permissions:
       contents: read
@@ -111,9 +111,6 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.changes.outputs.checks) }}
   whole-tree:
-    if: ${{ !contains(fromJSON(needs.changes.outputs.components), 'shared') }}
-    needs:
-      - changes
     permissions:
       contents: read
     uses: ./.github/workflows/check.yml
@@ -122,8 +119,17 @@ jobs:
       mise-version: 2026.11.16
       folder: shared
       task: test
+      arguments: --shard=${{ matrix.shard }}/4
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+          - 1
+          - 2
+          - 3
+          - 4
   www-site:
     if: contains(fromJSON(needs.changes.outputs.components), 'www')
     needs:

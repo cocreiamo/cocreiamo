@@ -1,6 +1,6 @@
 // Runs a tool of the machine for a test that reads the whole tree: the verdict is the exit status and
 // the machine-readable output, never the text a person reads.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 
 export interface ToolResult {
     readonly status: number;
@@ -14,9 +14,8 @@ export function runTool(
     cwd: string,
     input?: string,
 ): ToolResult {
-    const result = spawnSync(program, [...args], {
+    const result = commandRunner.run(program, [...args], {
         cwd,
-        encoding: "utf8",
         maxBuffer: 256 * 1024 * 1024,
         ...(input === undefined ? {} : { input }),
     });

@@ -1,6 +1,6 @@
 // The small questions the pipeline's workflows ask of the files a step left: whether a handover changed,
 // whether a summary was written, and what to say of it.
-import { spawnSync } from "../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../shared/core/src/process.ts";
 import { readFileSync, statSync } from "node:fs";
 
 import { FileError, capture, stream } from "../../../shared/core/src/index.ts";
@@ -32,7 +32,7 @@ export function handoverChangedOutput(
     directory: string,
     paths: readonly string[] = handoverPaths,
 ): string {
-    const result = spawnSync(
+    const result = commandRunner.run(
         "git",
         ["diff", "--quiet", "HEAD~1", "--", ...paths],
         { cwd: directory },

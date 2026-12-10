@@ -2,7 +2,7 @@
 // by more than a point (requirement coverageFloorsFollowTheMeasure).
 import { writeFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { spawnSync } from "../../core/src/process.ts";
+import { commandRunner } from "../../core/src/process.ts";
 import { afterEach, describe, expect, test } from "vitest";
 
 import {
@@ -21,7 +21,7 @@ afterEach(() => {
 });
 
 const ratchet = (...args: string[]) =>
-    spawnSync(process.execPath, [BIN, ...args], { encoding: "utf8" });
+    commandRunner.run(process.execPath, [BIN, ...args]);
 
 describe("the ratchet of a coverage floor", () => {
     test("a measure within a point of the floor is not a fault", () => {

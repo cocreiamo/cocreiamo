@@ -1,7 +1,7 @@
 // The names of the repository and the register of their classes. The logic is in
 // src/lib/naming-check.ts, a function of its inputs; each companion test feeds it a deliberately
 // wrong input.
-import { spawnSync } from "../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";
@@ -16,11 +16,11 @@ import {
     ratchetFaults,
     readRegister,
     registerFaults,
-} from "../src/lib/naming-check.ts";
-import { verifies } from "../../core/src/testing.ts";
-import { scratch, scratchRepo, write } from "./helpers/scratch-repo.ts";
+} from "../../src/lib/naming-check.ts";
+import { verifies } from "../../../core/src/testing.ts";
+import { scratch, scratchRepo, write } from "../helpers/scratch-repo.ts";
 
-const SHARED = resolve(import.meta.dirname, "../..");
+const SHARED = resolve(import.meta.dirname, "../../..");
 const REGISTER = join(SHARED, "standards", "naming.toml");
 const ENTRY = join(SHARED, "tools/src/bin/naming-check.ts");
 
@@ -223,9 +223,7 @@ test("test_R29_every_name_belongs_to_its_class_detects_violation", () => {
     // What git ignores is not the repository's own: its names are not checked.
     write(repo, ".gitignore", "dist/\n");
     write(repo, "dist/skills/Ignored_Name/SKILL.md", "x\n");
-    const result = spawnSync(process.execPath, [ENTRY, "--root", repo], {
-        encoding: "utf8",
-    });
+    const result = commandRunner.run(process.execPath, [ENTRY, "--root", repo]);
     expect(result.status).not.toBe(0);
     expect(result.stdout).toContain("skills/Wrong_Name");
     expect(result.stdout).toContain("rename it");

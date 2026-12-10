@@ -1,4 +1,4 @@
-import { spawnSync } from "../../core/src/process.ts";
+import { commandRunner } from "../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,
@@ -122,9 +122,7 @@ function repository(): string {
 }
 
 function run(root: string, ...args: string[]) {
-    return spawnSync(process.execPath, [BIN, "--root", root, ...args], {
-        encoding: "utf8",
-    });
+    return commandRunner.run(process.execPath, [BIN, "--root", root, ...args]);
 }
 
 const history = (...pairs: [string, string | null][]): History => pairs;

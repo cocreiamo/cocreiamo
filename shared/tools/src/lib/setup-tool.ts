@@ -5,7 +5,7 @@
 // `.claude/settings.json` (committed, shared by every clone and worktree), which names the adapter
 // script of this repository. What the entry is, how it is merged and when it has drifted are
 // functions of their inputs; the tests feed them deliberately wrong settings.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,
@@ -128,7 +128,7 @@ export function installClaude(
 
 /** Runs lefthook in the project and returns its exit status. */
 export function runLefthook(project: string, ...args: string[]): number {
-    const result = spawnSync("lefthook", args, {
+    const result = commandRunner.run("lefthook", args, {
         cwd: project,
         stdio: "inherit",
     });
@@ -137,8 +137,6 @@ export function runLefthook(project: string, ...args: string[]): number {
 
 /** The top of the working tree that holds the current directory, or the current directory. */
 export function projectDirectory(): string {
-    const top = spawnSync("git", ["rev-parse", "--show-toplevel"], {
-        encoding: "utf8",
-    });
+    const top = commandRunner.run("git", ["rev-parse", "--show-toplevel"], {});
     return resolve(top.status === 0 ? top.stdout.trim() || "." : ".");
 }

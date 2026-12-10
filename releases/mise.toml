@@ -13,4 +13,4 @@ run = "node tools/src/bin/copy.ts"
 [tasks.check]
 description = "Run every check"
 depends = ["//:typed:install"]
-run = "npm test --workspace releases/tools"
+run = "npm test --workspace tools"

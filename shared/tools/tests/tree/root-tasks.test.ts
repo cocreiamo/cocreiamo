@@ -2,7 +2,7 @@
 // text, in a temporary repository, with stand-ins for the outside tools.
 //
 // A task is read with the TOML loader, so the test runs what is written there and not a copy of it.
-import { execFileSync, spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     accessSync,
     constants,
@@ -82,23 +82,25 @@ const runTask = (
 
 /** Runs git in `directory` with an identity and without signing; returns its standard output. */
 function git(directory: string, ...args: string[]): string {
-    return execFileSync(
-        "git",
-        [
-            "-C",
-            directory,
-            "-c",
-            "user.name=t",
-            "-c",
-            "user.email=t@e.test",
-            "-c",
-            "commit.gpgsign=false",
-            "-c",
-            "protocol.file.allow=always",
-            ...args,
-        ],
-        { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] },
-    );
+    const all = [
+        "-C",
+        directory,
+        "-c",
+        "user.name=t",
+        "-c",
+        "user.email=t@e.test",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "protocol.file.allow=always",
+        ...args,
+    ];
+    const result = commandRunner.run("git", all, {
+        stdio: ["ignore", "pipe", "pipe"],
+    });
+    if (result.status !== 0)
+        throw new Error(`git ${all.join(" ")} failed: ${result.stderr}`);
+    return result.stdout;
 }
 
 let tmp = "";
@@ -605,7 +607,7 @@ describe("the components the release, deploy and run tasks name", () => {
 // ---- links:check, vulnerabilities:scan --------------------------------------------------------
 
 function bash(command: string, cwd: string): number | null {
-    return spawnSync("bash", ["-c", command], { cwd, encoding: "utf8" }).status;
+    return commandRunner.run("bash", ["-c", command], { cwd }).status;
 }
 
 function linkCheckFindsDeadLink(command: string): boolean {
