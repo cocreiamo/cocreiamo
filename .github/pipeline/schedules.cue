@@ -263,7 +263,7 @@ ledgerWorkflow: #Workflow & {
 					CLOUDFLARE_ANALYTICS_TOKEN: "${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }}"
 					R2_BUCKET:                  "${{ vars.R2_BUCKET }}"
 				}
-				run: "mise run //shared:ledger:record"
+				run: "mise run //shared:ledger:export-usage"
 			},
 			#Run & {
 				env: {

@@ -1,4 +1,4 @@
-// `mise run //shared:ledger:record [-- --day YYYY-MM-DD]`
+// `mise run //shared:ledger:export-usage [-- --day YYYY-MM-DD]`
 // Appends to the metering ledger the records of a day (the day before, in UTC, by default): one object
 // per producer that is on, written once; a day already written is kept as it is. No value is printed.
 import { mkdtempSync } from "node:fs";
