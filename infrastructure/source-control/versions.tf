@@ -9,7 +9,7 @@ terraform {
     # The github provider has no resource for private vulnerability reporting
     # (checked in 6.13.0): the platform's interface sets it.
     restapi = {
-      source  = "Mastercard/restapi"
+      source  = "mastercard/restapi"
       version = "3.0.0"
     }
   }
