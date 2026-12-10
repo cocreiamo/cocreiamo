@@ -5,11 +5,11 @@ package ACostOrStatusAlarmBecomesAWorkRecord {
     requirement aCostOrStatusAlarmBecomesAWorkRecord {
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-09-the-readiness-triage-is-approved-as-recommended-and-the-structure-comes-first"; }
-        doc /* The daily drift check shall read every heartbeat that is down and
-             * every threshold of the budget that was crossed, and shall write
-             * them as a problem report in one pull request, updated while it is
-             * open, naming shares of the budget and never an amount; a service
-             * it cannot read shall fail the step. */
+        doc /* The daily drift check shall write every heartbeat that is down
+             * and every threshold of the budget that was crossed as a problem
+             * report in one pull request, updated while it is open, naming
+             * shares of the budget and never an amount, and failing the step
+             * when a service cannot be read. */
         subject repo : Repository;
     }
 

@@ -8,7 +8,7 @@ package EveryZoneEnforcesHttpsAndModernTls {
         doc /* The cell module shall set, for every zone it holds, the redirection
              * of every request in clear to HTTPS, TLS 1.2 as the lowest version
              * accepted, TLS 1.3 offered and a Strict-Transport-Security header
-             * of six months at least, and shall refuse a zone whose header covers
+             * of six months at least, refusing a zone whose header covers
              * its subdomains while a name it answers on the web is not served
              * by the edge or lies more than one level below the zone. */
         subject repo : Repository;
