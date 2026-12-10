@@ -1,5 +1,4 @@
 load("@aspect_rules_js//js:defs.bzl", "js_library")
-load("@pypi//:requirements.bzl", "requirement")
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:pytest.bzl", "pytest_suite")
 load("//shared/bazel:python_tool.bzl", "python_tool")
@@ -7,86 +6,22 @@ load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
 pytest_suite(
     hermetic = [
-        "test_citations.py",
-        "test_components_show.py",
-        "test_dispatcher.py",
-        "test_due.py",
-        "test_flaky.py",
-        "test_generate.py",
-        "test_metrics.py",
-        "test_naming.py",
-        "test_promote.py",
-        "test_review.py",
-        "test_task_names.py",
-        "test_tree_files.py",
-        "test_work.py",
-        "test_workflow_guards.py",
-        "test_workflow_moments.py",
         "test_workflow_shell.py",
-        "test_workflows.py",
     ],
     sandboxed_off = {
-        "test_interfaces.py": "reads the descriptors of the whole tree",
-        "test_practice.py": "reads the tracked files of the whole tree",
-        "test_coverage_floor.py": "reads the configuration of every Worker in the tree",
-        "test_schemas.py": "reads the tracked files of the whole tree and runs the validator of the machine",
-        "test_public_addresses.py": "reads the tracked files of the whole tree",
-        "test_security_policy.py": "reads the tracked files of the whole tree",
-        "test_text_language.py": "reads the tracked files of the whole tree",
-        "test_secrets.py": "runs the secret scanner of the machine",
         "test_test_coverage.py": "reads the whole tree to find the test files",
-        "test_records.py": "runs adrs",
-        "test_root_tasks.py": "runs mise and pnpm",
         "test_ci_parallelism.py": "reads the whole tree",
-        "test_branches.py": "reads the whole tree and the history of the repository",
-        "test_parallelism.py": "reads the whole tree",
-        "test_lots.py": "reads the whole tree",
-        "test_requirement_quality.py": "reads the whole tree and runs the tools of the machine",
         "test_set.py": "reads the whole tree and the history of the repository",
-        "test_standards.py": "reads the whole tree",
-        "test_files.py": "runs the linters and the licence check of the machine over the whole tree",
-        "test_security_scans.py": "runs the configuration scanner of the machine",
     },
     mise_only = {
-        "test_comments.py": "runs the mise task comments:check, which is a bazelisk run: Bazel inside Bazel",
-        "test_hooks.py": "runs the hooks with the machine shell and its temporary root",
         "test_model.py": "starts bazelisk test and bazelisk info, which the running Bazel locks",
-        "test_trace.py": "exports its fixture models through a bazelisk build of the pilot tools, which the running Bazel locks",
-        "test_readiness.py": "reads the model exported by bazelisk and the checklists of the tree",
     },
     tree_wide = [
-        "test_interfaces.py",
-        "test_practice.py",
-        "test_schemas.py",
-        "test_public_addresses.py",
-        "test_security_policy.py",
-        "test_text_language.py",
-        "test_secrets.py",
         "test_test_coverage.py",
         "test_ci_parallelism.py",
-        "test_branches.py",
-        "test_parallelism.py",
-        "test_lots.py",
-        "test_requirement_quality.py",
         "test_set.py",
-        "test_standards.py",
-        "test_files.py",
-        "test_security_scans.py",
     ],
     data = ["//:mise.toml", "//:workflows", ":model_export"],
-    test_data = {
-        "test_coverage_floor.py": [
-            "//%s:%s" % (folder, name)
-            for folder, names in {
-                "infrastructure": ["pyproject.toml", "mise.toml"],
-                "architecture": ["coverage.toml", "mise.toml"],
-                "services/sites": ["vitest.config.js", "mise.toml"],
-                "services/status": ["vitest.config.js", "mise.toml"],
-                "services/build-cache": ["vitest.config.js", "mise.toml"],
-            }.items()
-            for name in names
-        ],
-    },
 )
 
 component()
@@ -115,103 +50,9 @@ model_export(
 
 # The tools the mise tasks run (`bazelisk run //shared:<tool> -- <arguments>`).
 python_tool(
-    name = "comments_check",
-    main = "mise-tasks/comments/comments_check.py",
-    data = ["mise-tasks/tree_files.py"],
-)
-
-python_tool(
-    name = "due_scan",
-    main = "mise-tasks/due/due_scan.py",
-    data = ["mise-tasks/work/work_tool.py"],
-)
-
-python_tool(
-    name = "branches_check",
-    main = "mise-tasks/branches/branches_check.py",
-)
-
-python_tool(
-    name = "flaky_check",
-    main = "mise-tasks/flaky/flaky_check.py",
-    data = ["mise-tasks/work/work_tool.py"],
-)
-
-python_tool(
-    name = "generate_tool",
-    main = "mise-tasks/generate/generate_tool.py",
-)
-
-python_tool(
-    name = "interfaces_check",
-    main = "mise-tasks/interfaces/interfaces_check.py",
-    deps = [requirement("pyyaml")],
-)
-
-python_tool(
-    name = "schemas_check",
-    main = "mise-tasks/schemas/schemas_check.py",
-    data = ["mise-tasks/tree_files.py"],
-)
-
-python_tool(
-    name = "lots_tool",
-    main = "mise-tasks/lots/lots_tool.py",
-)
-
-python_tool(
-    name = "metrics_report",
-    main = "mise-tasks/metrics/metrics_report.py",
-    data = [
-        "mise-tasks/lots/lots_tool.py",
-        "mise-tasks/work/work_tool.py",
-    ],
-)
-
-python_tool(
-    name = "naming_check",
-    main = "mise-tasks/naming/naming_check.py",
-    data = ["mise-tasks/tree_files.py"],
-)
-
-python_tool(
-    name = "language_tool",
-    main = "mise-tasks/requirements/language_tool.py",
-    data = ["mise-tasks/requirements/sysml_reader.py"],
-)
-
-python_tool(
-    name = "trace_tool",
-    main = "mise-tasks/requirements/trace_tool.py",
-    data = [
-        "mise-tasks/requirements/sysml_reader.py",
-        "mise-tasks/work/work_tool.py",
-    ],
-)
-
-python_tool(
     name = "set_tool",
     main = "mise-tasks/requirements/set_tool.py",
     data = ["mise-tasks/requirements/sysml_reader.py"],
-)
-
-python_tool(
-    name = "view_tool",
-    main = "mise-tasks/requirements/view_tool.py",
-    data = [
-        "mise-tasks/requirements/language_tool.py",
-        "mise-tasks/requirements/sysml_reader.py",
-    ],
-)
-
-python_tool(
-    name = "setup_tool",
-    main = "mise-tasks/setup/setup_tool.py",
-)
-
-python_tool(
-    name = "work_tool",
-    main = "mise-tasks/work/work_tool.py",
 )
 
 # The JSON Schemas of the configuration files: the typed code reads them and generates its types from them.

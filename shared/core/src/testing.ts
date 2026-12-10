@@ -35,3 +35,17 @@ export function fitness<Input, Violation>(
         );
     });
 }
+
+/**
+ * Declares, for one requirement, a test and its companion whose bodies are written out, for a
+ * check that does not reduce to one input and its violations (a command that runs in a temporary
+ * repository, several wrong inputs fed one after the other). The names are those of `fitness`.
+ */
+export function verifies(
+    requirement: RequirementName,
+    holds: () => void | Promise<void>,
+    detectsViolation: () => void | Promise<void>,
+): void {
+    test(testName(requirement), holds);
+    test(companionName(requirement), detectsViolation);
+}

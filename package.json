@@ -3,6 +3,7 @@
     "private": true,
     "workspaces": [
         "shared/core",
+        "shared/tools",
         "services/build-cache",
         "services/sites",
         "services/status",

@@ -46,6 +46,7 @@ npm.npm_translate_lock(
         "//:package.json",
         "//:pnpm-workspace.yaml",
         "//shared/core:package.json",
+        "//shared/tools:package.json",
         "//services/build-cache:package.json",
         "//services/sites:package.json",
         "//services/status:package.json",

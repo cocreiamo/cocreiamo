@@ -449,12 +449,12 @@ scope = "organization"
 check = "static"
 
 [test]
-discover = 'grep:tests/**/*.py#^\s*def (test_\w+)'
+discover = 'grep:tests/**/*.test.ts#["\x27\x60](test_\w+)["\x27\x60]'
 grammar = "test_<requirement name in snake case>[_<what it checks>]"
 pattern = '^test_(?!.*_detects_violation$)[a-z][a-z0-9]*(_[a-z0-9]+)*$'
 legacy_pattern = '^test_R[0-9]+(_[0-9]+)*_(?!.*_detects_violation$)[a-z][a-z0-9]*(_[a-z0-9]+)*$'
 legacy_end = "event: the tests of the requirements that carry a number are renamed by the name of the requirement"
-legacy_max = 30
+legacy_max = 0
 example = "test_every_requirement_verified"
 counter_example = "testEveryRequirementVerified"
 max_length = 100
@@ -474,12 +474,12 @@ scope = "organization"
 check = "static"
 
 [test-companion]
-discover = 'grep:tests/**/*.py#^\s*def (test_\w+)'
+discover = 'grep:tests/**/*.test.ts#["\x27\x60](test_\w+)["\x27\x60]'
 grammar = "<name of the test>_detects_violation"
 pattern = '^test_[a-z][a-z0-9]*(_[a-z0-9]+)*_detects_violation$'
 legacy_pattern = '^test_R[0-9]+(_[0-9]+)*_[a-z][a-z0-9]*(_[a-z0-9]+)*_detects_violation$'
 legacy_end = "event: the tests of the requirements that carry a number are renamed by the name of the requirement"
-legacy_max = 30
+legacy_max = 0
 example = "test_every_requirement_verified_detects_violation"
 counter_example = "test_every_requirement_verified_fails"
 max_length = 120
@@ -488,11 +488,11 @@ scope = "organization"
 check = "static"
 
 [test-file]
-discover = "glob:tests/**/*.py"
-grammar = "test_<topic>.py for tests, <topic>.py for a helper, conftest.py; snake case"
-pattern = '^[a-z][a-z0-9]*(_[a-z0-9]+)*\.py$'
-example = "test_workflow_steps.py"
-counter_example = "TestWorkflowSteps.py"
+discover = "glob:tests/**/*.test.ts"
+grammar = "<topic>.test.ts for tests; kebab case"
+pattern = '^[a-z][a-z0-9]*(-[a-z0-9]+)*\.test\.ts$'
+example = "workflow-steps.test.ts"
+counter_example = "TestWorkflowSteps.ts"
 max_length = 64
 owner = "platform"
 scope = "organization"
