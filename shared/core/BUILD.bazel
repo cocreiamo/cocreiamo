@@ -43,6 +43,7 @@ js_library(
         "src/**",
         "package.json",
     ]),
+    deps = ["//:tsconfig"],
     visibility = ["//visibility:public"],
 )
 
