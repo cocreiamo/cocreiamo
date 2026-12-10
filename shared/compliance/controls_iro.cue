@@ -114,6 +114,15 @@ controls: {
 					"requirement": "aWrittenProcedureNotifiesAuthoritiesAndClientsWithinTheLegalClocks"
 					"todo":        "Runbook and notification templates in shared/skills, linked from SECURITY.md; existence and link checked by a small test under shared/tests; yearly tabletop drill recorded as a work record. Test: Automated: the runbook exists, holds the 24h/72h/one-month fields, and SECURITY.md links it. Manual: yearly tabletop drill with timed 24h and 72h steps, recorded in work/."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aWrittenProcedureNotifiesAuthoritiesAndClientsWithinTheLegalClocks"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -203,6 +212,15 @@ controls: {
 					"requirement": "clientsAndAffectedPeopleAreToldWithoutUndueDelayOfAnIncidentOrThreat"
 					"todo":        "Notice template in shared/skills plus a notification clause in the DPA template (processor, Art. 28 and 33(2)); work record per advisory. Test: Automated: records:check that the template and the DPA clause exist. Manual: each new DPA checked at signature; quarterly check of recipient notices after critical advisories."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "clientsAndAffectedPeopleAreToldWithoutUndueDelayOfAnIncidentOrThreat"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -285,10 +303,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyIncidentRecordCarriesClassificationSignificanceAndReportClocks"
-			"todo":        "One incident schema checked by the existing work:check / records:check tool (shared:work_tool), extended with the required fields; runs on commit. Test: work:check fails an incident record lacking classification, significance, aware-at, Art. 33(5) fields on personal-data incidents, or a final-report due/link or reason."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyIncidentRecordCarriesClassificationSignificanceAndReportClocks"
+					"todo":        "One incident schema checked by the existing work:check / records:check tool (shared:work_tool), extended with the required fields; runs on commit. Test: work:check fails an incident record lacking classification, significance, aware-at, Art. 33(5) fields on personal-data incidents, or a final-report due/link or reason."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyIncidentRecordCarriesClassificationSignificanceAndReportClocks"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -365,6 +397,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "incidentReportingContactsArePublishedAndReviewedYearly"
 					"todo":        "SECURITY.md and security.txt; www/tests/site-files.test.mjs extended to check the alias. Test: Test fails when SECURITY.md or the site files lack the alias; yearly manual review of the contact list."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "incidentReportingContactsArePublishedAndReviewedYearly"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}

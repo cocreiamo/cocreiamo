@@ -119,6 +119,11 @@ facts: [#Slug]: #Fact
 	kind:  "parts"
 	parts: [#Evidence, #Evidence, ...#Evidence]
 } | {
+	// The client sites' part of a control the organization has too: each client project's own
+	// statement of applicability counts it, the organization's never does (architecture/decisions/2026-12-10-client-sites-never-count-against-the-organization.md).
+	kind:     "client-sites"
+	evidence: #Evidence
+} | {
 	// No evidence exists yet: always unmet, and says what to build.
 	kind:        "pending"
 	planned:     #EvidenceKind

@@ -101,6 +101,15 @@ controls: {
 					"requirement": "cryptographyIsUsedByAWrittenRuleWithATest"
 					"todo":        "SOPS with Google Cloud KMS keys, rotation declared in OpenTofu, mise task … Test: Fitness function: sops rules cover every encrypted file and key rotation is declared; scheduled internet.nl/Observatory …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "cryptographyIsUsedByAWrittenRuleWithATest"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -232,6 +241,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "everyDatastoreHasAnEncryptedBackupAndATestedRestoreWithin24Hours"
 					"todo":        "backup.yml nightly encrypted backup to R2 (EU); the nightly restore into a throwaway database (existing requirement each-night-the-last-backup-is-restored-into-a-throwaway-database) supplies the measured … Test: Test fails when the last restore is older than 24h or its duration exceeds 24h; yearly drill (manual)"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyDatastoreHasAnEncryptedBackupAndATestedRestoreWithin24Hours"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -573,10 +591,8 @@ controls: {
 					"todo":        "Decision record (ADR) in architecture/decisions per year, plus a due.toml recurrence that opens the work … Test: records:check fails when the latest approval decision is older than 13 months; manual: founder confirms the summary in …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "theFounderApprovesTheSecurityPoliciesAndRisksEachYear"
-					"todo":        "Decision record (ADR) in architecture/decisions per year, plus a due.toml recurrence that opens the work … Test: records:check fails when the latest approval decision is older than 13 months; manual: founder confirms the summary in …"
+					"kind":        "attestation"
+					"attestation": "the-security-policies-and-risks-are-approved"
 				},
 			]
 		}
@@ -666,6 +682,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "vulnerabilitiesAreHandledAndDisclosedByAWrittenProcedure"
 					"todo":        "SECURITY.md with the alias, the 24h/72h text and the support period; scanners Renovate, CodeQL, Scorecard, OSV, Trivy, ZAP, gitleaks (existing vulnerability-report-is-taken-privately-and-acknowledged covers the intake) Test: Mise task that fails when SECURITY.md lacks the alias, the 24h/72h text or the support period; scanner workflows …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "vulnerabilitiesAreHandledAndDisclosedByAWrittenProcedure"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}

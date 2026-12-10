@@ -38,7 +38,8 @@ No status and no applicability is written by hand. Each item of a catalog points
 7. **Exceptions (edge I)** are records with the item, the owner role, the reason, a compensating control, the founder's quoted words, the decision that holds them and `expires`. An excepted item is counted apart, never as met, and only while it is otherwise unmet and before it expires.
 8. **Parameters (edge J).** A control that several frameworks parameterise lists `by_framework` and `strictest` (`min` or `max`); CUE computes `value`, which the component definition writes as OSCAL `set-parameters`.
 9. **The gate of a pull request (edge M and point 3).** `compliance:check` compares the item structure with the committed snapshot (`readiness/compliance.json`, written by `mise run compliance:generate`) and with the base: an item that starts to apply (a new fact, a new component, a new item of a new catalog version, edge N) and is not met or excepted fails the change, naming the item and what to do; an item that stops applying, loses a real evidence or leaves its catalog fails unless a record of `weakenings` names it and a decision of the founder that names it too. The paths are owned by the founder in `CODEOWNERS`.
-10. **The weekly run** (`mise run compliance:report`, from the readiness workflow) reads the platform (the last successful runs, the certificates, the Scorecard), writes the OSCAL assessment results and the statement of applicability (edge P: generated, never written by hand), and the readiness record names what lapses within 30 days (attestations, provider reviews, private records, exceptions, fact reviews).
+10. **The client sites are worlds apart.** Their controls belong to each client project's own statement of applicability and never count against the organization: a control that applies to both marks its client-site part `client-sites`, which the organization's count leaves out (decision `2026-12-10-client-sites-never-count-against-the-organization`).
+11. **The weekly run** (`mise run compliance:report`, from the readiness workflow) reads the platform (the last successful runs, the certificates, the Scorecard), writes the OSCAL assessment results and the statement of applicability (edge P: generated, never written by hand), and the readiness record names what lapses within 30 days (attestations, provider reviews, private records, exceptions, fact reviews).
 
 ## Questions to answer before proposing
 
@@ -49,7 +50,7 @@ No status and no applicability is written by hand. Each item of a catalog points
 
 ## Where the result goes
 
-The model to `compliance/`; the engine and its tests to `tools/`; the requirements to `requirements/` (`complianceItemsAreComputedFromFacts`, `complianceEvidenceCountsOnlyWhileItHolds`, `aNegativeFactIsCheckedByItsDetectors`, `anItemThatStartsToApplyHoldsTheChange`, `weakeningAComplianceItemNeedsAFounderDecision`, `anExceptionIsCountedApartAndNeverMet`, `theAuditorOutputIsGeneratedFromTheAssessment`); the founder's answers and approvals to decision records of `architecture/decisions/`.
+The model to `compliance/`; the engine and its tests to `tools/`; the requirements to `requirements/` (`complianceItemsAreComputedFromFacts`, `complianceEvidenceCountsOnlyWhileItHolds`, `aNegativeFactIsCheckedByItsDetectors`, `anItemThatStartsToApplyHoldsTheChange`, `weakeningAComplianceItemNeedsAFounderDecision`, `anExceptionIsCountedApartAndNeverMet`, `theAuditorOutputIsGeneratedFromTheAssessment`, `theOrganizationNeverCountsAClientSitePart`); the founder's answers and approvals to decision records of `architecture/decisions/`.
 
 ## Sources
 

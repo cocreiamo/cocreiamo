@@ -26,10 +26,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "aKnownExploitedVulnerabilityInOurInventoryOpensAWorkRecord"
-			"todo":        "Weekly GitHub Actions workflow kev-check.yml in shared/ that matches the KEV catalog against the OSV scanner and SBOM inventory output and opens a work record in work/; client sites covered through the same inventory. Yearly manual review of threat sources. Test: Fitness function kev-check_detects_violation: a fixture inventory containing a KEV-listed component must make the workflow open a record; a clean fixture must not."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "aKnownExploitedVulnerabilityInOurInventoryOpensAWorkRecord"
+					"todo":        "Weekly GitHub Actions workflow kev-check.yml in shared/ that matches the KEV catalog against the OSV scanner and SBOM inventory output and opens a work record in work/; client sites covered through the same inventory. Yearly manual review of threat sources. Test: Fitness function kev-check_detects_violation: a fixture inventory containing a KEV-listed component must make the workflow open a record; a clean fixture must not."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aKnownExploitedVulnerabilityInOurInventoryOpensAWorkRecord"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

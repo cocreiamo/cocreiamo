@@ -42,6 +42,15 @@ controls: {
 					"requirement": "aClientsDataIsKeptForADeclaredPeriod"
 					"todo":        "Scheduled mise task over engagement records plus a check that the R2 backup bucket in infrastructure/ carries a lifecycle rule. Test: Scheduled task and lifecycle check; yearly review of retention periods."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aClientsDataIsKeptForADeclaredPeriod"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -145,6 +154,15 @@ controls: {
 					"requirement": "aDataSubjectRequestIsAnsweredWithinOneMonth"
 					"todo":        "One runbook with steps for rectification, erasure, restriction and objection, plus a request log; PRIVACY.md states the rights and the request address. Test: Pytest in architecture/tests checking PRIVACY.md for the rights and the contact; yearly dry-run request recorded in a work record."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aDataSubjectRequestIsAnsweredWithinOneMonth"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -178,10 +196,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "aPersonCanHaveInaccurateDataRectified"
-			"todo":        "PRIVACY.md grants correction, but no procedure names where each store is corrected (Google Workspace profile, mail provider, CLA record, GitHub is the user's own). Add a 'rectification' section to the request runbook as a per-store table next to erasure.md, including the duty of Art. 19 to tell recipients. For anima, rectification must be a first-class operation in the data model, tested. Verify: manual: covered by the yearly dry run of the request runbook; for anima, an automated test of the update …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "aPersonCanHaveInaccurateDataRectified"
+					"todo":        "PRIVACY.md grants correction, but no procedure names where each store is corrected (Google Workspace profile, mail provider, CLA record, GitHub is the user's own). Add a 'rectification' section to the request runbook as a per-store table next to erasure.md, including the duty of Art. 19 to tell recipients. For anima, rectification must be a first-class operation in the data model, tested. Verify: manual: covered by the yearly dry run of the request runbook; for anima, an automated test of the update …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aPersonCanHaveInaccurateDataRectified"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -214,10 +246,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "aPersonCanObtainAccessAndACopyOfTheirData"
-			"todo":        "PRIVACY.md grants the right to see data and receive a copy, but there is no procedure to assemble the copy. Extend the data subject request runbook with an 'access' section that follows the stores table of erasure.md (GitHub, CLA Assistant, Google Workspace Admin export through Google Takeout, Cloudflare, mail provider) and returns a machine-readable file (JSON or CSV) by a secure link. For client sites, the DPA obliges assisting the controller within five working days. For anima, require an export endpoint in the design from day 0. Verify: proposed: the same runbook with a yearly dry run recorded as a work record; for anima, an automated test of the export …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "aPersonCanObtainAccessAndACopyOfTheirData"
+					"todo":        "PRIVACY.md grants the right to see data and receive a copy, but there is no procedure to assemble the copy. Extend the data subject request runbook with an 'access' section that follows the stores table of erasure.md (GitHub, CLA Assistant, Google Workspace Admin export through Google Takeout, Cloudflare, mail provider) and returns a machine-readable file (JSON or CSV) by a secure link. For client sites, the DPA obliges assisting the controller within five working days. For anima, require an export endpoint in the design from day 0. Verify: proposed: the same runbook with a yearly dry run recorded as a work record; for anima, an automated test of the export …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aPersonCanObtainAccessAndACopyOfTheirData"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -280,6 +326,15 @@ controls: {
 					"requirement": "aProductCollectsOnlyTheDataItsPurposeNeeds"
 					"todo":        "One mise task (privacy:fields-check) comparing the register of declared fields with the Atlas schema output (anima) and the site build host/field list (www/hosts.json check, client template). Test: Automated: the task fails on an undeclared field or host; manual: founder reviews the register at each release."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aProductCollectsOnlyTheDataItsPurposeNeeds"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -311,10 +366,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "consentIsProvableAndAsEasyToWithdrawAsToGive"
-			"todo":        "Today no processing rests on consent (PRIVACY.md and the Art. 30 record name legitimate interest or contract only). Add one requirement that states the rule: no consent-based processing without a provable, withdrawable consent record. Add a test on the client-site template that fails if a non-essential cookie, tracker or embed is loaded before a consent banner choice, with equal-weight accept and reject buttons and a withdraw link in the footer. Prefer cookieless Cloudflare analytics so no consent is needed. For client WordPress sites, make the cookie plugin settings part of the per-client DPA checklist. Verify: proposed: Playwright check in the site template CI that loads each page with a clean profile and fails on any cookie or third-party request before consent; manual: founder reviews each new processing record for its legal basis, at each new …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "consentIsProvableAndAsEasyToWithdrawAsToGive"
+					"todo":        "Today no processing rests on consent (PRIVACY.md and the Art. 30 record name legitimate interest or contract only). Add one requirement that states the rule: no consent-based processing without a provable, withdrawable consent record. Add a test on the client-site template that fails if a non-essential cookie, tracker or embed is loaded before a consent banner choice, with equal-weight accept and reject buttons and a withdraw link in the footer. Prefer cookieless Cloudflare analytics so no consent is needed. For client WordPress sites, make the cookie plugin settings part of the per-client DPA checklist. Verify: proposed: Playwright check in the site template CI that loads each page with a clean profile and fails on any cookie or third-party request before consent; manual: founder reviews each new processing record for its legal basis, at each new …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "consentIsProvableAndAsEasyToWithdrawAsToGive"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -401,6 +470,15 @@ controls: {
 					"requirement": "dataProtectionByDesignAndDefaultIsAGateOfEverySiteAndProduct"
 					"todo":        "CI check in the client-site template failing on third-party hosts or cookies, plus a design review checklist for each new processing. Test: CI check; checklist recorded per new processing."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "dataProtectionByDesignAndDefaultIsAGateOfEverySiteAndProduct"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -450,6 +528,15 @@ controls: {
 					"requirement": "everyCollectionOfPersonalDataLinksACompletePrivacyNotice"
 					"todo":        "PRIVACY.md covers controller, purposes, legal basis, recipients, retention and rights for the CLA and the build cache, but it still says the cache processor, logs and retention are 'not yet confirmed' (incomplete Art. 13(1)(e),(f) and 13(2)(a)). Close those gaps (Cloudflare DPA and EU log retention) before the cache is the default. Add a requirement that every public page that collects data (www forms, status, contact) links a notice, and a test that the notice lists all Art. 13 fields. For client sites, the notice template is delivered with the site, since the client is controller. Founder confirmation in chat before merge applies (legal-text requirement). Verify: proposed: mise task that checks PRIVACY.md headings against an Art. 13 field list and that every www page with a form links the notice; manual: review when a processing record is …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyCollectionOfPersonalDataLinksACompletePrivacyNotice"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -493,6 +580,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "everyProcessingHasARecordedPurpose"
 					"todo":        "Pytest in architecture/tests over the Art. 30 record (purpose present, equal to notice). Test: Pytest; quarterly purpose review with the register review."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyProcessingHasARecordedPurpose"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -538,6 +634,15 @@ controls: {
 					"requirement": "everyProcessingIsDescribedInACompletePrivacyNotice"
 					"todo":        "Shared notice-completeness test generalising www/tests/privacy.test.mjs, run on every commit; wording follows legal-text-is-merged-only-after-the-founder-reads-it. Test: Automated notice-completeness test; manual: founder confirms the notice summary in chat."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyProcessingIsDescribedInACompletePrivacyNotice"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -573,10 +678,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyProcessingRecordDeclaresItsSpecialCategoryStatus"
-			"todo":        "The Art. 30 record states that no special category is processed, which is a statement and not a control. Add a requirement that every new processing record declares its Art. 9 condition or the statement 'none', and a schema check on the record file (records-of-processing.md converted to a structured table or TOML) that fails when the field is empty. For client sites, put a DPA clause that the client does not collect special-category data through forms we build (contact forms with a free-text health field are the typical case). For anima, the data model review must classify fields before the first release. Verify: proposed: mise task privacy:check that parses the record and fails on a missing Art. 9 field; manual: review of form fields on each new client site at …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyProcessingRecordDeclaresItsSpecialCategoryStatus"
+					"todo":        "The Art. 30 record states that no special category is processed, which is a statement and not a control. Add a requirement that every new processing record declares its Art. 9 condition or the statement 'none', and a schema check on the record file (records-of-processing.md converted to a structured table or TOML) that fails when the field is empty. For client sites, put a DPA clause that the client does not collect special-category data through forms we build (contact forms with a free-text health field are the typical case). For anima, the data model review must classify fields before the first release. Verify: proposed: mise task privacy:check that parses the record and fails on a missing Art. 9 field; manual: review of form fields on each new client site at …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyProcessingRecordDeclaresItsSpecialCategoryStatus"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -619,6 +738,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "everyProcessorRelationshipHasASignedDataProcessingAgreement"
 					"todo":        "mise task privacy:dpa-check failing when a processor or client folder lacks a DPA reference. Test: Task in CI; founder confirms vendor DPAs yearly."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyProcessorRelationshipHasASignedDataProcessingAgreement"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -665,6 +793,15 @@ controls: {
 					"requirement": "newProcessingOfPersonalDataIsScreenedForHighRiskBeforeItStarts"
 					"todo":        "mise task privacy:dpia-screening-check on records that add a personal-data store. Test: Task fails when a new store has no screening; DPIA reviewed when processing changes."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "newProcessingOfPersonalDataIsScreenedForHighRiskBeforeItStarts"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -693,10 +830,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "personalDataIsExportableInAMachineReadableFormat"
-			"todo":        "Export procedure in the request runbook producing JSON or CSV; reuse the export of a-clients-data-can-leave-at-the-end for client datasets. Test: Manual yearly check: export one sample record and one client dataset and open it without special software."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "personalDataIsExportableInAMachineReadableFormat"
+					"todo":        "Export procedure in the request runbook producing JSON or CSV; reuse the export of a-clients-data-can-leave-at-the-end for client datasets. Test: Manual yearly check: export one sample record and one client dataset and open it without special software."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "personalDataIsExportableInAMachineReadableFormat"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -773,6 +924,15 @@ controls: {
 					"requirement": "personalDataStoresAreProtectedAndRestorable"
 					"todo":        "Composes existing requirements (stored-data-is-encrypted-at-rest, each-night-the-last-backup-is-restored-into-a-throwaway-database) with a risk-register link per store; gitleaks and CodeQL in CI. Test: Nightly restore test, a check that each store has a risk entry; yearly risk review (ISO/IEC 27005, 3x3)."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "personalDataStoresAreProtectedAndRestorable"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -814,6 +974,15 @@ controls: {
 					"requirement": "recipientsAreToldOfARectificationErasureOrRestriction"
 					"todo":        "Request runbook step listing every processor row of records-of-processing.md, checked by a test. Test: Pytest: every processor row of the record is named in the runbook; manual: each logged request lists recipients notified."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "recipientsAreToldOfARectificationErasureOrRestriction"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -853,10 +1022,17 @@ controls: {
 					"todo":        "Assessment record plus a mise check that it exists and is younger than 12 months, wired to the weekly readiness report. Test: Mise check on record age; founder re-assesses yearly."
 				},
 				{
-					"kind":        "pending"
-					"planned":     "periodic"
-					"requirement": "theNeedForADataProtectionOfficerIsAssessedAndRecordedEveryYear"
-					"todo":        "Assessment record plus a mise check that it exists and is younger than 12 months, wired to the weekly readiness report. Test: Mise check on record age; founder re-assesses yearly."
+					"kind":        "attestation"
+					"attestation": "no-data-protection-officer-is-needed-this-year"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "theNeedForADataProtectionOfficerIsAssessedAndRecordedEveryYear"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}

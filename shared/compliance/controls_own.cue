@@ -134,10 +134,8 @@ controls: {
 					"todo":        "mise task | … Test: proposed: mise task sites:plugin-denylist in cocreiamo-private, run by …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "aClientSiteAdmitsOnlyReviewedPluginsFromTrustedSources"
-					"todo":        "mise task | … Test: proposed: mise task sites:plugin-denylist in cocreiamo-private, run by …"
+					"kind":        "attestation"
+					"attestation": "client-site-plugins-come-from-trusted-sources"
 				},
 			]
 		}
@@ -318,6 +316,15 @@ controls: {
 					"requirement": "aConsumerReachesOnlyTheDataAndFieldsItHoldsPermissionFor"
 					"todo":        "manual review with a dated work record | … Test: proposed: contract test per API resource posting extra and forbidden fields and asserting rejection; manual: review at the start …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aConsumerReachesOnlyTheDataAndFieldsItHoldsPermissionFor"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -342,10 +349,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "aCookieASiteSetsCarriesTheAgreedAttributesOrNoneIsSet"
-			"todo":        "manual review with a dated work record | services/sites/tests, … Test: proposed: same Set-Cookie test, regex ^__Host- on …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "aCookieASiteSetsCarriesTheAgreedAttributesOrNoneIsSet"
+					"todo":        "manual review with a dated work record | services/sites/tests, … Test: proposed: same Set-Cookie test, regex ^__Host- on …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aCookieASiteSetsCarriesTheAgreedAttributesOrNoneIsSet"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -404,10 +425,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "aDecisionThatAddsAPaidServiceStatesItsMonthlyCost"
-			"todo":        "manual review with a dated work … Test: fitness-function proposed: extend the existing decision front-matter check so a decision that names a provider or plan fails …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "aDecisionThatAddsAPaidServiceStatesItsMonthlyCost"
+					"todo":        "manual review with a dated work … Test: fitness-function proposed: extend the existing decision front-matter check so a decision that names a provider or plan fails …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aDecisionThatAddsAPaidServiceStatesItsMonthlyCost"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -615,6 +650,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "aMonthlyCostReportWithAllocationForecastAndUnitCostsReachesTheFounder"
 					"todo":        "mise task; scheduled workflow | infrastructure/**/*.tf, … Test: fitness-function proposed: report generator fails when the forecast section is missing; manual: founder confirms the forecast …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aMonthlyCostReportWithAllocationForecastAndUnitCostsReachesTheFounder"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -880,10 +924,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "aResponseWithNonPublicDataIsNeverCached"
-			"todo":        "vitest | services/sites/tests, … Test: fitness-function: a contract test in services/sites/tests (proposed) run by …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "aResponseWithNonPublicDataIsNeverCached"
+					"todo":        "vitest | services/sites/tests, … Test: fitness-function: a contract test in services/sites/tests (proposed) run by …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aResponseWithNonPublicDataIsNeverCached"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -1037,6 +1095,15 @@ controls: {
 					"requirement": "aSiteServesAndDeploysOnlyAllowedFiles"
 					"todo":        "mise task; vitest | … Test: proposed: vitest test in services/sites/tests/sites.test.js (a .bak, .sql, .env, .map file is refused by resolve and by the …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aSiteServesAndDeploysOnlyAllowedFiles"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -1078,6 +1145,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "aTestEnvironmentExistsBesideProduction"
 					"todo":        "manual review with a dated work … Test: manual: confirm a preview URL exists on a sample pull request each quarter; proposed automatic check: a workflows:check guard …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aTestEnvironmentExistsBesideProduction"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -1268,6 +1344,15 @@ controls: {
 					"requirement": "accessAndAssetsAreRemovedWithinADayWhenAPersonOrClientLeaves"
 					"todo":        "manual review with a dated work … Test: manual: on every offboarding follow the runbook and record it in a work record; annual review that no access outlives its …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "accessAndAssetsAreRemovedWithinADayWhenAPersonOrClientLeaves"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -1301,10 +1386,17 @@ controls: {
 					"todo":        "drift.yml; scheduled workflow | infrastructure/organization/*.tf, … Test: automated: proposed generated-file freshness check in mise run generate, failing when the team input and MAINTAINERS.md differ; …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "accessIsGrantedByDeclaredRoleWithLeastPrivilegeAndReviewedAgainstLiveState"
-					"todo":        "drift.yml; scheduled workflow | infrastructure/organization/*.tf, … Test: automated: proposed generated-file freshness check in mise run generate, failing when the team input and MAINTAINERS.md differ; …"
+					"kind":        "attestation"
+					"attestation": "access-was-reviewed-within-three-months"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "accessIsGrantedByDeclaredRoleWithLeastPrivilegeAndReviewedAgainstLiveState"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -1371,10 +1463,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "accessibilityExemptionsAreNeverClaimedWithoutADocumentedAssessment"
-			"todo":        "Record a founder decision as an ADR in architecture/decisions/ that the organization does not rely on Art. 14(1) for any site it builds (WCAG 2.2 AA on every site), so the register of relied-on exemptions is empty. Add an Annex VI assessment template in shared/ for a rare non-conformant third-party component, filled copies kept 5 years in the private monorepo. There is no accessibility requirement in shared/requirements yet (only agent-job requirements exist), so create the new requirement file named below with its test, and link the ADR and template from it. Verify: manual: yearly and on every new site, a human checks that no accessibility statement claims an exemption without a stored assessment; proposed CI check (grep in the www and freelance site builds) failing if an accessibility page mentions 'disproportionate burden' or 'fundamental alteration' without a matching assessment …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "accessibilityExemptionsAreNeverClaimedWithoutADocumentedAssessment"
+					"todo":        "Record a founder decision as an ADR in architecture/decisions/ that the organization does not rely on Art. 14(1) for any site it builds (WCAG 2.2 AA on every site), so the register of relied-on exemptions is empty. Add an Annex VI assessment template in shared/ for a rare non-conformant third-party component, filled copies kept 5 years in the private monorepo. There is no accessibility requirement in shared/requirements yet (only agent-job requirements exist), so create the new requirement file named below with its test, and link the ADR and template from it. Verify: manual: yearly and on every new site, a human checks that no accessibility statement claims an exemption without a stored assessment; proposed CI check (grep in the www and freelance site builds) failing if an accessibility page mentions 'disproportionate burden' or 'fundamental alteration' without a matching assessment …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "accessibilityExemptionsAreNeverClaimedWithoutADocumentedAssessment"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -1401,10 +1507,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "anAccessibilityNonConformityIsCorrectedAndNotifiedToTheAuthority"
-			"todo":        "manual review with a dated work … Test: manual: yearly check that a conformity file exists for each live site and the latest reports are …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "anAccessibilityNonConformityIsCorrectedAndNotifiedToTheAuthority"
+					"todo":        "manual review with a dated work … Test: manual: yearly check that a conformity file exists for each live site and the latest reports are …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "anAccessibilityNonConformityIsCorrectedAndNotifiedToTheAuthority"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -1544,6 +1664,15 @@ controls: {
 					"requirement": "anUnexpectedErrorOrFailingDependencyNeverLeaksOrGrantsAccess"
 					"todo":        "vitest | … Test: proposed: vitest fail-closed tests for build-cache and status configure, run on every …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "anUnexpectedErrorOrFailingDependencyNeverLeaksOrGrantsAccess"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -1562,10 +1691,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "anUnusedResourceIsFoundMonthlyAndRemoved"
-			"todo":        "scheduled … Test: proposed: scheduled workflow orphan-resources-report that fails when a live resource is not in …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "anUnusedResourceIsFoundMonthlyAndRemoved"
+					"todo":        "scheduled … Test: proposed: scheduled workflow orphan-resources-report that fails when a live resource is not in …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "anUnusedResourceIsFoundMonthlyAndRemoved"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -1637,6 +1780,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "anUploadFeatureDeclaresAndEnforcesTypeSizeArchiveLimitsAndScanning"
 					"todo":        "mise … Test: proposed fitness function: a mise task that fails when a declared upload feature lacks the documentation section; until then …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "anUploadFeatureDeclaresAndEnforcesTypeSizeArchiveLimitsAndScanning"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -1917,6 +2069,15 @@ controls: {
 					"requirement": "authenticationAuthorisationDenialsSecurityEventsAndErrorsAreLogged"
 					"todo":        "vitest | services/build-cache/tests, … Test: proposed: vitest in services/build-cache/tests and services/status/tests that a 401/403 emits an authz_denied …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "authenticationAuthorisationDenialsSecurityEventsAndErrorsAreLogged"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -1997,10 +2158,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "browserMessageHandlersValidateOriginAndShape"
-			"todo":        "Semgrep Test: proposed: Semgrep rule for message listeners without an origin check, run by the shared CI workflow over www/, services/ and …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "browserMessageHandlersValidateOriginAndShape"
+					"todo":        "Semgrep Test: proposed: Semgrep rule for message listeners without an origin check, run by the shared CI workflow over www/, services/ and …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "browserMessageHandlersValidateOriginAndShape"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -2018,10 +2193,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "browserStorageOfOurSitesHoldsNoSensitiveData"
-			"todo":        "manual review with a dated work record | … Test: fitness-function: extend www/tests/privacy.test.mjs into a shared storage-inspecting check over every site build (proposed)"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "browserStorageOfOurSitesHoldsNoSensitiveData"
+					"todo":        "manual review with a dated work record | … Test: fitness-function: extend www/tests/privacy.test.mjs into a shared storage-inspecting check over every site build (proposed)"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "browserStorageOfOurSitesHoldsNoSensitiveData"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -2042,8 +2231,22 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "test"
-			"requirement": "buildFilesNotPublic"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "test"
+					"requirement": "buildFilesNotPublic"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "buildFilesNotPublic"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -2074,6 +2277,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "builtSiteOutputHasNoGestureMotionTimingOrShortcutBarrier"
 					"todo":        "Playwright; ESLint | … Test: fitness-function: proposed grep check for devicemotion/deviceorientation in built …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "builtSiteOutputHasNoGestureMotionTimingOrShortcutBarrier"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -2145,6 +2357,15 @@ controls: {
 					"requirement": "checkTaskScansHistoryForCommittedSecrets"
 					"todo":        "gitleaks; … Test: auto:secrets:check plus proposed per-service malformed-input …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "checkTaskScansHistoryForCommittedSecrets"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -2183,6 +2404,15 @@ controls: {
 					"requirement": "clientSideAssetsAreSelfHostedOrIntegrityCheckedAndSensitiveDataReachesOnly"
 					"todo":        "Semgrep | www/tests/site-files.test.mjs, … Test: existing: www/tests/delivery.test.mjs CSP test; proposed: shared check that fails on external script or link tags without …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "clientSideAssetsAreSelfHostedOrIntegrityCheckedAndSensitiveDataReachesOnly"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -2210,10 +2440,9 @@ controls: {
 					"todo":        "mise … Test: manual: at each client review, confirm in the host panel that plain FTP is disabled. Automated part: a mise task that greps …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "by-hand"
-					"requirement": "clientSiteFilesAreTransferredOnlyOverEncryptedChannels"
-					"todo":        "mise … Test: manual: at each client review, confirm in the host panel that plain FTP is disabled. Automated part: a mise task that greps …"
+					"kind":        "by-hand"
+					"entry":       "shared hosting at Hostinger of client sites, left to expire"
+					"attestation": "client-site-files-travel-only-over-sftp-or-ssh"
 				},
 			]
 		}
@@ -2355,6 +2584,15 @@ controls: {
 					"requirement": "cloudAuditLogIsKeptFourHundredDaysInEurope"
 					"todo":        "manual review with a dated work … Test: auto: existing fitness functions of the audit-log requirements (commit trigger) plus the scheduled audit-log.yml run; proposed: …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "cloudAuditLogIsKeptFourHundredDaysInEurope"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -2414,6 +2652,15 @@ controls: {
 					"planned":     "test"
 					"requirement": "codeLinted"
 					"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "codeLinted"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -2535,6 +2782,15 @@ controls: {
 					"requirement": "costAndStatusAlertsBecomeWorkRecords"
 					"todo":        "mise task; vitest; Healthchecks; scheduled workflow | services/*/wrangler.jsonc, … Test: auto: unit test of the audit-log reader's anomaly rule; manual: weekly look at the status page and work …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "costAndStatusAlertsBecomeWorkRecords"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -2611,10 +2867,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "cspViolationsAreReportedToAnEuEndpoint"
-			"todo":        "manual review with a dated work record | … Test: automated: policyFaults in services/sites/src/check.js fails when a CSP of an in-scope site has no report-to/report-uri; client …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "cspViolationsAreReportedToAnEuEndpoint"
+					"todo":        "manual review with a dated work record | … Test: automated: policyFaults in services/sites/src/check.js fails when a CSP of an in-scope site has no report-to/report-uri; client …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "cspViolationsAreReportedToAnEuEndpoint"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -2635,10 +2905,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "customerFeedbackIsRecordedAndLinkedToTheWorkItChanges"
-			"todo":        "Feedback is currently the founder's aggregated informal summary (stakeholders.md) and public issue forms. Write a requirement that every client site and product has a named feedback channel (issue form for products, a contact route for client sites), and that the aggregated feedback summary is a dated record at least quarterly, linked from the work it changed. Reuse the existing GitHub issue forms; adopt no survey tool. Verify: manual: founder reviews that the quarterly feedback summary record exists and cites the work it produced (quarterly, via the due-dates mechanism)"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "customerFeedbackIsRecordedAndLinkedToTheWorkItChanges"
+					"todo":        "Feedback is currently the founder's aggregated informal summary (stakeholders.md) and public issue forms. Write a requirement that every client site and product has a named feedback channel (issue form for products, a contact route for client sites), and that the aggregated feedback summary is a dated record at least quarterly, linked from the work it changed. Reuse the existing GitHub issue forms; adopt no survey tool. Verify: manual: founder reviews that the quarterly feedback summary record exists and cites the work it produced (quarterly, via the due-dates mechanism)"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "customerFeedbackIsRecordedAndLinkedToTheWorkItChanges"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -2822,10 +3106,17 @@ controls: {
 					"todo":        "ZAP; drift.yml; curl probe; scheduled workflow | infrastructure/*.tf, … Test: proposed: scheduled workflow reading GET /orgs/{org} two_factor_requirement_enabled and failing when …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "everyAdministratorSignsInWithAPasskeyThroughTheSingleIdentityProviderAndEvery"
-					"todo":        "ZAP; drift.yml; curl probe; scheduled workflow | infrastructure/*.tf, … Test: proposed: scheduled workflow reading GET /orgs/{org} two_factor_requirement_enabled and failing when …"
+					"kind":        "attestation"
+					"attestation": "every-console-of-ours-asks-a-second-factor"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "attestation"
+						"requirement": "clientWordpressAdministratorsHavePersonalNamesGeneratedPasswordsAndTwoStepSign"
+						"todo":        "Two-step sign-in on the WordPress administrators of the client sites: not now (the founder, 2026-12-10)."
+					}
 				},
 			]
 		}
@@ -2861,6 +3152,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "everyApplicationHasItsOwnHostname"
 					"todo":        "manual review with a dated work record | … Test: automated: a hostname-uniqueness check in services/sites (one site per host) plus manual review when anima adds an …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyApplicationHasItsOwnHostname"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -2906,6 +3206,15 @@ controls: {
 					"requirement": "everyAssetAndDataSetIsInventoriedAndClassifiedWithHandlingRules"
 					"todo":        "mise task | shared/mise-tasks/schemas, … Test: proposed: the A.5.9 register check fails on a row without a valid level; manual: annual review of the …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyAssetAndDataSetIsInventoriedAndClassifiedWithHandlingRules"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -2940,6 +3249,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "everyAuthenticationPathOfAnimaIsDeclaredStrongAndResistsAbuse"
 					"todo":        "mise task; Playwright; gitleaks; Keycloak … Test: fitness-function (proposed): test of lockout after N failed logins; until anima exists, …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyAuthenticationPathOfAnimaIsDeclaredStrongAndResistsAbuse"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -3138,6 +3456,15 @@ controls: {
 					"requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
 					"todo":        "mise task | … Test: auto:check (mise task root:check, run in .github/workflows/ci.yml)"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -3195,6 +3522,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "everyConnectionIsEncryptedWithNoPlaintextFallback"
 					"todo":        "mise task | services/sites/tests/check.test.js, … Test: existing: services/sites/tests/check.test.js (extend with ws:// rejection); runs in CI for every site …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyConnectionIsEncryptedWithNoPlaintextFallback"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -3256,6 +3592,15 @@ controls: {
 					"requirement": "everyDependencyPinned"
 					"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyDependencyPinned"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -3277,10 +3622,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyDeployedComponentDeclaresItsExpectedLoadAndIsLoadTested"
-			"todo":        "mise task; … Test: proposed: mise task capacity:check that fails if a component with a deployment has no capacity note; review once a …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyDeployedComponentDeclaresItsExpectedLoadAndIsLoadTested"
+					"todo":        "mise task; … Test: proposed: mise task capacity:check that fails if a component with a deployment has no capacity note; review once a …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyDeployedComponentDeclaresItsExpectedLoadAndIsLoadTested"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -3342,10 +3701,21 @@ controls: {
 					"todo":        "manual review with a dated work … Test: manual: yearly review of media inventory; each disposal leaves a work record with the wipe …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "periodic"
-					"requirement": "everyDeviceUsedForWorkIsEncryptedLockedUpdatedAndWipedOnDisposal"
-					"todo":        "manual review with a dated work … Test: manual: yearly review of media inventory; each disposal leaves a work record with the wipe …"
+					"kind":        "attestation"
+					"attestation": "work-devices-are-encrypted-locked-and-updated"
+				},
+				{
+					"kind":        "attestation"
+					"attestation": "a-retired-device-is-wiped"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyDeviceUsedForWorkIsEncryptedLockedUpdatedAndWipedOnDisposal"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -3437,6 +3807,15 @@ controls: {
 					"requirement": "everyExternalServiceIsRegisteredWithItsLimitsFailurePlanAndExitRoute"
 					"todo":        "mise task; Semgrep | … Test: auto (proposed): test that every provider in versions.tf appears in the register; manual: yearly review of supplier terms and …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyExternalServiceIsRegisteredWithItsLimitsFailurePlanAndExitRoute"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -3493,6 +3872,15 @@ controls: {
 					"requirement": "everyFileHasTypeAndCacheRule"
 					"todo":        "manual review with a dated work record | … Test: existing: services/sites/tests/sites.test.js (test_every_file_has_type_and_cache_rule); proposed: broaden the charset assertion …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyFileHasTypeAndCacheRule"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -3533,6 +3921,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "everyIdentityIsRegisteredWithAnOwnerAndIssuedThroughOneProvider"
 					"todo":        "manual review with a dated work … Test: proposed: extend inventory:show generator to fail on an account without owner/purpose/exception flag; manual: quarterly check in …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyIdentityIsRegisteredWithAnOwnerAndIssuedThroughOneProvider"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -3575,6 +3972,15 @@ controls: {
 					"requirement": "everyInputOfAServiceIsValidatedAgainstItsDeclaredAllowlistSchema"
 					"todo":        "mise task; vitest; CodeQL; ESLint | … Test: automated: CodeQL (codeql.yml) plus proposed vitest case with a __proto__ …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyInputOfAServiceIsValidatedAgainstItsDeclaredAllowlistSchema"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -3616,6 +4022,15 @@ controls: {
 					"requirement": "everyKeptRecordAndDataClassHasARetentionAndAProtectedCopy"
 					"todo":        "mise task; conftest | … Test: fitness-function: conftest policy over infrastructure/*.tf failing when a bucket lacks a lifecycle or retention rule (proposed)"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyKeptRecordAndDataClassHasARetentionAndAProtectedCopy"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -3637,10 +4052,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "everyLanguageInTheRepositoriesHasANamedStyleGuide"
-			"todo":        "manual review with a dated work … Test: manual: CONTRIBUTING.md names a guide for each language found in the repo, reviewed when a language is added; the enforcement is …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "attestation"
+					"requirement": "everyLanguageInTheRepositoriesHasANamedStyleGuide"
+					"todo":        "manual review with a dated work … Test: manual: CONTRIBUTING.md names a guide for each language found in the repo, reviewed when a language is added; the enforcement is …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyLanguageInTheRepositoriesHasANamedStyleGuide"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -3703,6 +4132,15 @@ controls: {
 					"requirement": "everyMailDomainPublishesSpfDkimAndAnEnforcingDmarcPolicy"
 					"todo":        "mise task; tofu test; checkdmarc | … Test: proposed: weekly mise task mail:check (checkdmarc) failing on missing …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyMailDomainPublishesSpfDkimAndAnEnforcingDmarcPolicy"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -3762,10 +4200,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyMailServerOfOursPassesTheMailTlsScan"
-			"todo":        "mise task; internet.nl; … Test: proposed: weekly mise task mail:check running sslyze against each …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyMailServerOfOursPassesTheMailTlsScan"
+					"todo":        "mise task; internet.nl; … Test: proposed: weekly mise task mail:check running sslyze against each …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyMailServerOfOursPassesTheMailTlsScan"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -3789,10 +4241,22 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "everyMonthlyInvoiceIsReconciledAgainstDeclaredServices"
-			"todo":        "Add a monthly runbook under architecture/runbooks/ to reconcile the Google Cloud, Cloudflare, GitHub and domain invoices against the declared services list, and record the cost per client site. Chargeback to clients is flat inside the service fee: record that as the declared exception for the freelance tenants (business-model.md says billing is not part of day one for the platform). Verify: manual: monthly, founder ticks the reconciliation in a work record; later a mise task comparing the services list with provider …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "attestation"
+					"attestation": "the-invoices-are-reconciled-every-month"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyMonthlyInvoiceIsReconciledAgainstDeclaredServices"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -3829,6 +4293,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "everyOperatedComponentHasATestedRunbook"
 					"todo":        "mise task; scheduled … Test: proposed: mise task runbooks:check (each deployed component links a failure-modes runbook); manual: review …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyOperatedComponentHasATestedRunbook"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -3881,10 +4354,8 @@ controls: {
 					"todo":        "Write one short English cost policy under shared/policy/ (one per ISO 27001 theme style) stating the EUR 50/month ceiling, the guardrails already in code (google_billing_budget at 50%/100%/forecast in spending.tf, GitHub spending limit zero) and the cost risks in the architecture/risks/ ISO 27005 register. Add requirement 'every paid service has a declared monthly cap' with a test that scans infrastructure/*.tf for budget/limit resources plus a manual list of Cloudflare and SaaS plans. Map this item to it. Verify: manual: monthly, founder confirms the policy lists every paid service and its cap; plus existing infrastructure/bootstrap/tests/bootstrap.tftest.hcl (spending_is_reported_to_every_contact) for the budget …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "everyPaidServiceHasADeclaredMonthlyCap"
-					"todo":        "Write one short English cost policy under shared/policy/ (one per ISO 27001 theme style) stating the EUR 50/month ceiling, the guardrails already in code (google_billing_budget at 50%/100%/forecast in spending.tf, GitHub spending limit zero) and the cost risks in the architecture/risks/ ISO 27005 register. Add requirement 'every paid service has a declared monthly cap' with a test that scans infrastructure/*.tf for budget/limit resources plus a manual list of Cloudflare and SaaS plans. Map this item to it. Verify: manual: monthly, founder confirms the policy lists every paid service and its cap; plus existing infrastructure/bootstrap/tests/bootstrap.tftest.hcl (spending_is_reported_to_every_contact) for the budget …"
+					"kind":        "attestation"
+					"attestation": "every-paid-service-has-a-cap-at-its-provider"
 				},
 			]
 		}
@@ -4004,10 +4475,28 @@ controls: {
 					"todo":        "mise … Test: auto: proposed test over the Art. 30 register (legal basis present, balancing-test link where Art. 6(1)(f)); manual: review with …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "everyProcessingOfPersonalDataHasARecordABasisAndADpa"
-					"todo":        "mise … Test: auto: proposed test over the Art. 30 register (legal basis present, balancing-test link where Art. 6(1)(f)); manual: review with …"
+					"kind":        "attestation"
+					"attestation": "a-record-of-processing-is-kept"
+				},
+				{
+					"kind":        "attestation"
+					"attestation": "each-client-site-has-a-processing-contract"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind": "parts"
+						"parts": [
+							{
+								"kind":        "attestation"
+								"attestation": "a-record-of-processing-is-kept"
+							},
+							{
+								"kind":        "attestation"
+								"attestation": "each-client-site-has-a-processing-contract"
+							},
+						]
+					}
 				},
 			]
 		}
@@ -4046,6 +4535,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "everyPublicDynamicEndpointHasARequestRateLimit"
 					"todo":        "conftest; k6 | infrastructure/edge/tests, … Test: proposed: tofu plan test in infrastructure/edge/tests asserting a rate limit ruleset exists for each Worker …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyPublicDynamicEndpointHasARequestRateLimit"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -4087,6 +4585,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "everyPublicHostnamePassesTheWeeklyTlsScan"
 					"todo":        "ZAP; testssl.sh; internet.nl; MDN Observatory | infrastructure/doors.toml, … Test: proposed: the same internet.nl scan as the other web TLS …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyPublicHostnamePassesTheWeeklyTlsScan"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -4245,6 +4752,15 @@ controls: {
 					"requirement": "everyReleasedComponentHasADatedSecurityAssessmentAndThreatModel"
 					"todo":        "mise … Test: automated: every-test-verifies-requirement and workflow checks exist; add a check that every new component directory has a …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyReleasedComponentHasADatedSecurityAssessmentAndThreatModel"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4378,6 +4894,15 @@ controls: {
 					"requirement": "everyResponseCarriesSecurityHeaders"
 					"todo":        "mise task; vitest; ZAP | services/sites/tests/sites.test.js, … Test: existing services/sites/tests/sites.test.js (extend); proposed post-deploy curl check per …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyResponseCarriesSecurityHeaders"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4399,10 +4924,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyResponseReturnsOnlyItsDeclaredFields"
-			"todo":        "vitest | services/sites/contracts, … Test: fitness-function: contract tests of each Worker response against a JSON schema (proposed, extends services/sites/contracts)"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyResponseReturnsOnlyItsDeclaredFields"
+					"todo":        "vitest | services/sites/contracts, … Test: fitness-function: contract tests of each Worker response against a JSON schema (proposed, extends services/sites/contracts)"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyResponseReturnsOnlyItsDeclaredFields"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -4472,6 +5011,15 @@ controls: {
 					"requirement": "everySecurityPolicyIsShortAndEnforcedByNamedRequirements"
 					"todo":        "mise … Test: proposed: mise task policies:check in check.yml; existing: weekly readiness …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everySecurityPolicyIsShortAndEnforcedByNamedRequirements"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4516,6 +5064,15 @@ controls: {
 					"requirement": "everyServedZoneEnforcesHttpsHstsAndModernTlsFromCode"
 					"todo":        "mise task; Trivy; ZAP; tofu test | infrastructure/modules/cell/tests/cell.tftest.hcl, … Test: auto: tofu test on zone settings (proposed) plus scheduled ZAP and internet.nl/Observatory …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyServedZoneEnforcesHttpsHstsAndModernTlsFromCode"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4547,6 +5104,15 @@ controls: {
 					"planned":     "by-hand"
 					"requirement": "everyServedZoneIsDnssecSigned"
 					"todo":        "The cell module manages cloudflare_zone_dnssec per zone with status from the encrypted inputs (the zone comment says the DS record is published by hand at the registrar), but the tests use dnssec = disabled and nothing forces active. Add a variable validation in modules/cell/variables.tf requiring dnssec = active for every zone of a served site, and a documented registrar DS step. Verify: proposed: tofu test assertion in infrastructure/modules/cell/tests/cell.tftest.hcl that dnssec is active, plus weekly internet.nl …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyServedZoneIsDnssecSigned"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -4619,10 +5185,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyServiceHasADeclaredSloAndIsMeasuredAgainstIt"
-			"todo":        "mise task; Lighthouse CI; k6; Healthchecks | .github/workflows/site.yml, … Test: proposed fitness function: mise run requirements:check fails when a service in services/ or a site in freelance/ has no SLO …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyServiceHasADeclaredSloAndIsMeasuredAgainstIt"
+					"todo":        "mise task; Lighthouse CI; k6; Healthchecks | .github/workflows/site.yml, … Test: proposed fitness function: mise run requirements:check fails when a service in services/ or a site in freelance/ has no SLO …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyServiceHasADeclaredSloAndIsMeasuredAgainstIt"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -4701,6 +5281,15 @@ controls: {
 					"requirement": "everySitePassesTheAutomatedWcag22AaScanOnEveryChange"
 					"todo":        "Playwright; axe-core; scheduled workflow | … Test: auto: lhci in .github/workflows/site.yml asserting …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everySitePassesTheAutomatedWcag22AaScanOnEveryChange"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4733,6 +5322,15 @@ controls: {
 					"requirement": "everySitePassesTheWcag22AaBrowserBehaviourTests"
 					"todo":        "Playwright; axe-core | .github/workflows/site.yml, … Test: automated proposal: Playwright test comparing accessible names of repeated components across built pages; manual review at …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everySitePassesTheWcag22AaBrowserBehaviourTests"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4764,6 +5362,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "everySitePassesTheWcag22AaManualReviewBeforeRelease"
 					"todo":        "axe-core Test: manual: submit each form with invalid input at release; axe-core in lhci as …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everySitePassesTheWcag22AaManualReviewBeforeRelease"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -4835,6 +5442,15 @@ controls: {
 					"requirement": "everySitePublishesACurrentAccessibilityStatementWithAReachableSupportChannel"
 					"todo":        "manual review with a dated work record | www/tests/site-files.test.mjs, … Test: proposed: extend www/tests/site-files.test.mjs to assert the accessibility page names a contact and an alternative accessible …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everySitePublishesACurrentAccessibilityStatementWithAReachableSupportChannel"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4905,6 +5521,15 @@ controls: {
 					"requirement": "everyZoneIsDnssecSignedAndRestrictsCertificateIssuance"
 					"todo":        "mise task; tofu test; internet.nl | … Test: proposed: mise task dns:mail-check (delv of every MX target)"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyZoneIsDnssecSignedAndRestrictsCertificateIssuance"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -4943,10 +5568,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "everythingNeededToRebuildIsInVersionControl"
-			"todo":        "Add a quarterly inventory check that every deployed system (each client site, Cloudflare and OpenTofu config, WordPress export or config) has its source or config in one of the two monorepos; WordPress content itself is the known gap, so close it with a scheduled export of each retained WordPress site into the private monorepo or the encrypted R2 backup, then mark met. Verify: manual: once a quarter list every deployed system and confirm its source or config is in a monorepo; existing CI required job covers commit signing and PR …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "everythingNeededToRebuildIsInVersionControl"
+					"todo":        "Add a quarterly inventory check that every deployed system (each client site, Cloudflare and OpenTofu config, WordPress export or config) has its source or config in one of the two monorepos; WordPress content itself is the known gap, so close it with a scheduled export of each retained WordPress site into the private monorepo or the encrypted R2 backup, then mark met. Verify: manual: once a quarter list every deployed system and confirm its source or config is in a monorepo; existing CI required job covers commit signing and PR …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everythingNeededToRebuildIsInVersionControl"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5030,8 +5669,22 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "test"
-			"requirement": "folderServedByItsIndexPage"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "test"
+					"requirement": "folderServedByItsIndexPage"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "folderServedByItsIndexPage"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5052,10 +5705,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "by-hand"
-			"requirement": "httpMessageFramingIsNeverBuiltByHand"
-			"todo":        "vitest; ZAP | shared/mise-tasks/security/show-zap-targets, … Test: proposed: weekly scheduled probe of www and status targets listed by shared/mise-tasks/security/show-zap-targets."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "by-hand"
+					"requirement": "httpMessageFramingIsNeverBuiltByHand"
+					"todo":        "vitest; ZAP | shared/mise-tasks/security/show-zap-targets, … Test: proposed: weekly scheduled probe of www and status targets listed by shared/mise-tasks/security/show-zap-targets."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "httpMessageFramingIsNeverBuiltByHand"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5094,10 +5761,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "inboundMailTransportSecurityIsEnforcedByMtaSts"
-			"todo":        "manual review with a dated work … Test: manual: follows the dane_exists exception review, …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "inboundMailTransportSecurityIsEnforcedByMtaSts"
+					"todo":        "manual review with a dated work … Test: manual: follows the dane_exists exception review, …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "inboundMailTransportSecurityIsEnforcedByMtaSts"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5142,10 +5823,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "informationMovesOnlyOverNamedEncryptedChannels"
-			"todo":        "manual review with a dated work … Test: manual: annual policy review; existing automated tests of the edge TLS requirement and the secret scan back the technical …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "informationMovesOnlyOverNamedEncryptedChannels"
+					"todo":        "manual review with a dated work … Test: manual: annual policy review; existing automated tests of the edge TLS requirement and the secret scan back the technical …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "informationMovesOnlyOverNamedEncryptedChannels"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5217,6 +5912,15 @@ controls: {
 					"requirement": "keysLiveInAManagedKeyServiceWithADocumentedLifeCycle"
 					"todo":        "mise task; Trivy; tofu test; OpenTofu | infrastructure/bootstrap/*.tf, … Test: automated: tofu test on zone settings (min_tls_version, always_use_https) plus the existing key-service and state-encryption …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "keysLiveInAManagedKeyServiceWithADocumentedLifeCycle"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -5261,6 +5965,15 @@ controls: {
 					"requirement": "knownVulnerabilitiesArePatchedWithinTheFixedTimes"
 					"todo":        "mise task; OSV-Scanner; ZAP; Renovate | … Test: fitness-function: scheduled workflow comparing open OSV and Renovate findings against the patch times (proposed, extends the …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "knownVulnerabilitiesArePatchedWithinTheFixedTimes"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -5282,10 +5995,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "launchesHappenOnlyInTheResponseWindow"
-			"todo":        "manual review with a dated work record | … Test: proposed: unit test of the window guard script in shared/mise-tasks with a case that fails on a Friday; no manual …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "launchesHappenOnlyInTheResponseWindow"
+					"todo":        "manual review with a dated work record | … Test: proposed: unit test of the window guard script in shared/mise-tasks with a case that fails on a Friday; no manual …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "launchesHappenOnlyInTheResponseWindow"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5395,6 +6122,15 @@ controls: {
 					"requirement": "logoutIsVisibleAndClearsAuthenticatedDataFromTheBrowser"
 					"todo":        "Playwright Test: manual: confirm at the first authenticated screen of anima; then an end-to-end Playwright test (proposed)"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "logoutIsVisibleAndClearsAuthenticatedDataFromTheBrowser"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -5429,6 +6165,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "logsAreStructuredCorrelatableAndFreeOfCredentialsAndPersonalData"
 					"todo":        "vitest; Semgrep; ESLint | … Test: proposed: vitest in services/*/tests asserting logged JSON has ts, service, event, outcome and no …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "logsAreStructuredCorrelatableAndFreeOfCredentialsAndPersonalData"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -5613,10 +6358,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "noCodeDisablesTlsCertificateVerification"
-			"todo":        "Semgrep; … Test: Semgrep rule in the check task (to adopt) failing on disabled certificate …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "noCodeDisablesTlsCertificateVerification"
+					"todo":        "Semgrep; … Test: Semgrep rule in the check task (to adopt) failing on disabled certificate …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "noCodeDisablesTlsCertificateVerification"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5637,10 +6396,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "noComponentRunsInDebugModeInProduction"
-			"todo":        "ZAP; … Test: proposed: conftest/rego rule on every wrangler.jsonc and WordPress wp-config (WP_DEBUG=false); ZAP baseline …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "noComponentRunsInDebugModeInProduction"
+					"todo":        "ZAP; … Test: proposed: conftest/rego rule on every wrangler.jsonc and WordPress wp-config (WP_DEBUG=false); ZAP baseline …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "noComponentRunsInDebugModeInProduction"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5737,10 +6510,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "noServiceTrustsAClientSettableHeader"
-			"todo":        "mise task | … Test: proposed: mise task grep that forbids x-forwarded-for in services/**; manual: at anima …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "noServiceTrustsAClientSettableHeader"
+					"todo":        "mise task | … Test: proposed: mise task grep that forbids x-forwarded-for in services/**; manual: at anima …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "noServiceTrustsAClientSettableHeader"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5764,10 +6551,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "noUnmanagedComputeOrNetworkResourceExists"
-			"todo":        "mise task; Trivy; tofu test; conftest | infrastructure/*.tf, … Test: proposed fitness function in infrastructure/tests: fail when a network-type resource is added without a requirement; existing …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "noUnmanagedComputeOrNetworkResourceExists"
+					"todo":        "mise task; Trivy; tofu test; conftest | infrastructure/*.tf, … Test: proposed fitness function in infrastructure/tests: fail when a network-type resource is added without a requirement; existing …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "noUnmanagedComputeOrNetworkResourceExists"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5814,6 +6615,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "nobodyGetsAccessWithoutARecordedScreeningSignedTermsAndConfidentiality"
 					"todo":        "mise task | … Test: proposed: access:check (shared with A.6.1) verifies each non-founder account has a signed terms file; manual: yearly review of …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "nobodyGetsAccessWithoutARecordedScreeningSignedTermsAndConfidentiality"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -5884,6 +6694,15 @@ controls: {
 					"requirement": "onlyPublishedVettedCryptographicAlgorithmsAndLibrariesAreUsed"
 					"todo":        "mise task; CodeQL; Semgrep | … Test: proposed fitness function: Semgrep ruleset in CI failing on custom crypto or banned …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "onlyPublishedVettedCryptographicAlgorithmsAndLibrariesAreUsed"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -5902,8 +6721,22 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "test"
-			"requirement": "onlyReadingMethodsAnswered"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "test"
+					"requirement": "onlyReadingMethodsAnswered"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "onlyReadingMethodsAnswered"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5937,6 +6770,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "outboundCallsAndRedirectsReachOnlyAllowlistedDestinations"
 					"todo":        "vitest | services/status/tests, … Test: existing: services/sites/tests/sites.test.js (308 test); proposed test for off-host …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "outboundCallsAndRedirectsReachOnlyAllowlistedDestinations"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -5972,6 +6814,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "outputIsEncodedForItsContextAndInputIsDecodedOnce"
 					"todo":        "vitest; CodeQL; Semgrep; ESLint | services/status/tests/status-properties.test.js, … Test: proposed: ESLint config in shared lint run by mise run lint; fails on …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "outputIsEncodedForItsContextAndInputIsDecodedOnce"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -6035,10 +6886,8 @@ controls: {
 					"provider": "hostinger"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "physicalSecurityIsInheritedFromCertifiedProvidersOrExcludedWithAReason"
-					"todo":        "The founder's words that no premises of the organization hold its systems or its data beyond the work devices, which their own control covers: then the physical items are the providers' alone."
+					"kind":        "attestation"
+					"attestation": "no-premises-beyond-the-work-devices"
 				},
 			]
 		}
@@ -6162,6 +7011,15 @@ controls: {
 						},
 					]
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "publicEndpointsAreScannedDynamically"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -6259,6 +7117,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "publicNamesAreReachableOverIpv6AndRpkiCoveredRoutes"
 					"todo":        "mise task; … Test: proposed: mise task dns:mail-check (dig MX, then AAAA of each target), …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "publicNamesAreReachableOverIpv6AndRpkiCoveredRoutes"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -6525,6 +7392,15 @@ controls: {
 					"requirement": "rollbackRestoresThePreviousDigest"
 					"todo":        "manual review with a dated work … Test: proposed: workflow rollback drill on a staging Worker plus gradual-deployment config; existing: promote.yml and the rollback …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "rollbackRestoresThePreviousDigest"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -6587,6 +7463,15 @@ controls: {
 					"requirement": "secureDesignPrinciplesAndVulnerabilityClassesNameTheirRequirementAndTest"
 					"todo":        "mise … Test: automated: check that each component model lists the ASVS items it claims and each has a test; unmet ASVS count tracked by the …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "secureDesignPrinciplesAndVulnerabilityClassesNameTheirRequirementAndTest"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -6605,10 +7490,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "sensitiveDataNeverTravelsInAUrl"
-			"todo":        "CodeQL; Semgrep; … Test: proposed: Semgrep rule run in the check task and in CodeQL workflow; ZAP baseline passive rule Information Disclosure - …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "sensitiveDataNeverTravelsInAUrl"
+					"todo":        "CodeQL; Semgrep; … Test: proposed: Semgrep rule run in the check task and in CodeQL workflow; ZAP baseline passive rule Information Disclosure - …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "sensitiveDataNeverTravelsInAUrl"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -6640,10 +7539,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "servedDomainsPassTheInternetNlWebsiteTest"
-			"todo":        "Zones are full Cloudflare zones (type = full in infrastructure/modules/cell/zones.tf), so the authoritative name servers are Cloudflare's, which should publish AAAA, but the repo does not prove it. Run the internet.nl test for www, status and each client domain by a scheduled mise task (mise run readiness:internet-nl). Use the internet.nl batch API only if access is granted (it needs a batch account, not assumed free); otherwise call the public per-domain test or self-host the open-source Internet.nl checker only if cost allows. Keep the result as evidence. Verify: proposed: weekly internet.nl check from mise task readiness:internet-nl over the zone list, failing on this …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "servedDomainsPassTheInternetNlWebsiteTest"
+					"todo":        "Zones are full Cloudflare zones (type = full in infrastructure/modules/cell/zones.tf), so the authoritative name servers are Cloudflare's, which should publish AAAA, but the repo does not prove it. Run the internet.nl test for www, status and each client domain by a scheduled mise task (mise run readiness:internet-nl). Use the internet.nl batch API only if access is granted (it needs a batch account, not assumed free); otherwise call the public per-domain test or self-host the open-source Internet.nl checker only if cost allows. Keep the result as evidence. Verify: proposed: weekly internet.nl check from mise task readiness:internet-nl over the zone list, failing on this …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "servedDomainsPassTheInternetNlWebsiteTest"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -6751,6 +7664,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "sitesUseOnlySupportedClientTechnologyAndDocumentUnsupportedBrowserBehaviour"
 					"todo":        "OSV-Scanner | … Test: existing: CSP test in www/tests/delivery.test.mjs (object-src); proposed OSV-Scanner on front-end lockfiles; manual: per client …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "sitesUseOnlySupportedClientTechnologyAndDocumentUnsupportedBrowserBehaviour"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -7006,6 +7928,15 @@ controls: {
 					"requirement": "testsUseSyntheticDataAndNeverProductionOrPersonalData"
 					"todo":        "mise task; … Test: auto (proposed): gitleaks custom rule and a mise task 'fixtures:check' that fails on dump-like files in tests/; manual: the …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "testsUseSyntheticDataAndNeverProductionOrPersonalData"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -7115,10 +8046,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "theEnvironmentalFootprintOfAProductIsConsideredInItsDesign"
-			"todo":        "manual review with a dated work … Test: manual: founder confirms yearly that ADRs of new products state the carbon …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "theEnvironmentalFootprintOfAProductIsConsideredInItsDesign"
+					"todo":        "manual review with a dated work … Test: manual: founder confirms yearly that ADRs of new products state the carbon …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "theEnvironmentalFootprintOfAProductIsConsideredInItsDesign"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -7164,10 +8109,8 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "theProjectContinuesWithinAWeekIfTheFounderIsLost"
-			"todo":        "manual review with a dated work … Test: manual: once a year the founder confirms the deputy can open the recovery record and run the continuity runbook; the risk record …"
+			"kind":        "attestation"
+			"attestation": "the-continuity-plan-is-written"
 		}
 		"params": {}
 	}
@@ -7331,10 +8274,8 @@ controls: {
 			"component": "public-monorepo"
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "theVisionAndPrinciplesAreReviewedOnceAYear"
-			"todo":        "Reword the item to the vision dimension, which is the only one meaningful with a team of one: cite architecture/strategy/vision.md as the written, communicated direction and record the other four dimensions (communication, stimulation, support, recognition) as a declared exception 'single-person organization, no team to survey' in dora.toml. Reopen it when a second contributor joins, and then run the DORA team survey once a year. Verify: manual: once a year, and at the first hire, the founder checks that vision.md is current and that the exception still holds (no second contributor); the readiness report counts the item as gap if the evidence path or exception is …"
+			"kind":        "attestation"
+			"attestation": "the-vision-and-principles-were-reread-in-2026"
 		}
 		"params": {}
 	}
@@ -7477,6 +8418,15 @@ controls: {
 					"requirement": "unguessableValuesComeFromASecureRandomGeneratorWith128Bits"
 					"todo":        "mise task; CodeQL; Semgrep; … Test: proposed: CodeQL insecure-randomness query as a required check in anima CI; manual until anima exists: not applicable …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "unguessableValuesComeFromASecureRandomGeneratorWith128Bits"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -7515,6 +8465,15 @@ controls: {
 					"requirement": "untrustedInputReachesAnInterpreterOnlyAsBoundData"
 					"todo":        "mise task; CodeQL; Semgrep; ESLint | services/*/src, … Test: proposed: ESLint plus semgrep rule in mise run …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "untrustedInputReachesAnInterpreterOnlyAsBoundData"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -7536,10 +8495,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "userFacingTextIsLocalizableOrDeclaredNotApplicable"
-			"todo":        "manual review with a dated work … Test: manual: at each release of a user-facing product, a human checks that strings are in a catalogue; for sites, pa11y/axe check of …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "attestation"
+					"requirement": "userFacingTextIsLocalizableOrDeclaredNotApplicable"
+					"todo":        "manual review with a dated work … Test: manual: at each release of a user-facing product, a human checks that strings are in a catalogue; for sites, pa11y/axe check of …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "userFacingTextIsLocalizableOrDeclaredNotApplicable"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

@@ -68,6 +68,15 @@ controls: {
 					"requirement": "aClientsDataIsErasedWhenAsked"
 					"todo":        "One written disposal runbook (erasure and device retirement) in the public monorepo; one dated disposal record per event in the monthly review record; runbook reviewed yearly. Test: Manual: after each client exit or device retirement, check that a dated disposal record exists; review the runbook yearly."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aClientsDataIsErasedWhenAsked"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -120,10 +129,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyPieceOfSoftwareInUseIsListedWithItsVersion"
-			"todo":        "Software in use is pinned (mise.lock, uv.lock, pnpm-lock.yaml) but there is no inventory to read. Add a generated software inventory to inventory:show built from mise.lock and the lock files, and make the release build emit an SBOM (CycloneDX via syft) as a SLSA 3 attestation, as the DSOMM requirement already says. For client WordPress sites, list core, theme and plugin versions per site in the private monorepo, generated from wp-cli output. Verify: proposed: mise task failing when a lock file or tool pin is missing from the generated software inventory; SBOM presence checked in the release …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyPieceOfSoftwareInUseIsListedWithItsVersion"
+					"todo":        "Software in use is pinned (mise.lock, uv.lock, pnpm-lock.yaml) but there is no inventory to read. Add a generated software inventory to inventory:show built from mise.lock and the lock files, and make the release build emit an SBOM (CycloneDX via syft) as a SLSA 3 attestation, as the DSOMM requirement already says. For client WordPress sites, list core, theme and plugin versions per site in the private monorepo, generated from wp-cli output. Verify: proposed: mise task failing when a lock file or tool pin is missing from the generated software inventory; SBOM presence checked in the release …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyPieceOfSoftwareInUseIsListedWithItsVersion"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -173,10 +196,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "networkInfrastructureIsSupportedAndPatched"
-			"todo":        "Monthly review of the asset inventory for network devices and their firmware support status, recorded in the monthly review record. Test: Manual: each month the review record lists every network device with its support status."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "attestation"
+					"requirement": "networkInfrastructureIsSupportedAndPatched"
+					"todo":        "Monthly review of the asset inventory for network devices and their firmware support status, recorded in the monthly review record. Test: Manual: each month the review record lists every network device with its support status."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "networkInfrastructureIsSupportedAndPatched"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -203,10 +240,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "noSoftwareInUseIsPastItsSuppliersEndOfSupport"
-			"todo":        "Renovate, OSV and Trivy keep versions current but nothing states a support end date. Add an end-of-life check (endoflife.date API) over the tools in mise.toml, runtimes and the WordPress/PHP versions of client sites, failing the weekly run when a version is within 90 days of end of life or past it; generalise the single proposed assistant-runtime requirement to every pinned runtime. This also serves the CRA five-year support period. Verify: proposed: scheduled mise task querying endoflife.date for each pinned product, red on EOL within 90 …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "noSoftwareInUseIsPastItsSuppliersEndOfSupport"
+					"todo":        "Renovate, OSV and Trivy keep versions current but nothing states a support end date. Add an end-of-life check (endoflife.date API) over the tools in mise.toml, runtimes and the WordPress/PHP versions of client sites, failing the weekly run when a version is within 90 days of end of life or past it; generalise the single proposed assistant-runtime requirement to every pinned runtime. This also serves the CRA five-year support period. Verify: proposed: scheduled mise task querying endoflife.date for each pinned product, red on EOL within 90 …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "noSoftwareInUseIsPastItsSuppliersEndOfSupport"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

@@ -25,10 +25,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "aKnownVulnerabilityIsPatchedWithinItsSeverityTime"
-			"todo":        "mise task vulnerabilities:overdue reading open Dependabot/OSV/CodeQL alerts via the repository API, run daily in the readiness workflow; opens one work record per late alert. Test: The task fails on any open alert older than its severity limit (fixture with one late and one in-time alert)."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "aKnownVulnerabilityIsPatchedWithinItsSeverityTime"
+					"todo":        "mise task vulnerabilities:overdue reading open Dependabot/OSV/CodeQL alerts via the repository API, run daily in the readiness workflow; opens one work record per late alert. Test: The task fails on any open alert older than its severity limit (fixture with one late and one in-time alert)."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aKnownVulnerabilityIsPatchedWithinItsSeverityTime"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -75,6 +89,15 @@ controls: {
 					"requirement": "dependencyUpdatesAreProposedAutomatically"
 					"todo":        "Renovate with the shared preset including the vulnerability-alert rule, in every repository; WordPress auto-updates enabled per client site. Test: Existing test_dependency_updates_are_proposed_automatically, extended with a check that each repository's renovate config extends the shared preset; monthly manual check of WordPress auto-updates."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "dependencyUpdatesAreProposedAutomatically"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -95,10 +118,22 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "operatingSystemsInUseUpdateThemselvesOrAreDeclaredOutOfScope"
-			"todo":        "A declared list of operating systems (laptop, hosts of client WordPress sites) with automatic-update setting or out-of-scope reason, checked monthly via a work record. Test: Monthly manual check recorded in a work record; automatic check that every listed system has a setting or declaration."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "attestation"
+					"attestation": "work-devices-are-encrypted-locked-and-updated"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "operatingSystemsInUseUpdateThemselvesOrAreDeclaredOutOfScope"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -161,10 +196,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "vulnerabilityManagementPolicyNamesScannersScopeAndCadence"
-			"todo":        "A short English policy file in shared/ whose frontmatter lists the requirements it points to; a scheduled yearly review work record opened by the existing scheduled-run workflow. Test: A check that the policy file exists, names every scanner of the toolchain and links to existing requirement files; plus the yearly review record (manual)."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "vulnerabilityManagementPolicyNamesScannersScopeAndCadence"
+					"todo":        "A short English policy file in shared/ whose frontmatter lists the requirements it points to; a scheduled yearly review work record opened by the existing scheduled-run workflow. Test: A check that the policy file exists, names every scanner of the toolchain and links to existing requirement files; plus the yearly review record (manual)."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "vulnerabilityManagementPolicyNamesScannersScopeAndCadence"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

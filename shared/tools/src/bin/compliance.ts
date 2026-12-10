@@ -73,6 +73,16 @@ await main(async () => {
             "shared/readiness/statement-of-applicability.md",
             statementOfApplicability(done.model, done.assessed, today),
         );
+        writeText(
+            root,
+            "shared/readiness/client-sites/statement-of-applicability.md",
+            statementOfApplicability(
+                done.model,
+                done.clientSites,
+                today,
+                "client-sites",
+            ),
+        );
         process.stdout.write(
             `${JSON.stringify(countsOf(done.assessed), null, 2)}\n`,
         );
@@ -81,7 +91,7 @@ await main(async () => {
 
     const done = await assessTree(root, today, null);
     if (command === "generate") {
-        writeText(root, SNAPSHOT_PATH, snapshotText(done.model, done.assessed));
+        writeText(root, SNAPSHOT_PATH, snapshotText(done));
         writeText(
             root,
             `${OSCAL_DIR}/component-definition.json`,
@@ -104,7 +114,7 @@ await main(async () => {
         exists,
         text,
     );
-    const current = snapshot(done.model, done.assessed);
+    const current = snapshot(done.model, done.assessed, done.clientSites);
     const committed = committedSnapshot(root);
     if (
         committed === null ||
