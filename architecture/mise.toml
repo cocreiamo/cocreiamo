@@ -6,14 +6,6 @@
 # mise.lock records the download URL and checksum of every tool below.
 lockfile = true
 
-[env]
-# uv must use the Python pinned above, never one it downloads itself.
-UV_PYTHON_PREFERENCE = "only-system"
-# Everything generated or cached lives in .cache/, the one ignored directory.
-UV_PROJECT_ENVIRONMENT = "{{config_root}}/.cache/venv"
-PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
-# The same as in shared/mise.toml.
-
 [tasks."records:check"]
 description = "Check the decisions, the learnings, the authorisations and the review reports with the shared checks (requirements R17 to R20, R22, R24, R26 of shared/requirements/shared.sysml)"
 # The checks are those of shared/tests/test_standards.py; RECORDS_ROOT tells them
@@ -30,8 +22,7 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report -- --check-
 description = "Validate model/ with the SysML v2 pilot, check that every requirement has a source and is verified, and run the tests of that check"
 run = [
   "bazelisk test //architecture:model_check",
-  'bazelisk run --run_under="cd $PWD &&" //architecture:model_sources',
-  "python -I -m unittest discover -s tests",
+  "node tools/src/bin/model-sources.ts",
 ]
 
 [tasks."model:export"]
@@ -43,7 +34,8 @@ run = [
 
 [tasks."model:matrix"]
 description = "Print the compliance matrix, a view generated from the requirements of model/compliance"
-run = 'bazelisk run --run_under="cd $PWD &&" //architecture:model_sources -- matrix'
+depends = ["//:typed:install"]
+run = "node tools/src/bin/model-sources.ts matrix"
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements of model/ and the work records that satisfy them"
@@ -63,18 +55,13 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate --roo
 
 [tasks."review:generate"]
 description = "Write the work record of the monthly review of the processes and of the risks (nothing if the month has one)"
-run = 'python3 -I -B mise-tasks/review/monthly_review.py'
+depends = ["//:typed:install"]
+run = "node tools/src/bin/monthly-review.ts"
 
 [tasks.test]
-description = "Run the tests of the model sources and of the compliance matrix"
-run = "uv run --locked --project $SHARED pytest -q --rootdir . -p no:cacheprovider tests"
-
-[tasks.test-coverage]
-description = "Run the tests with the coverage of the statements of mise-tasks/; fails below the floor of coverage.toml or more than a point above it"
-run = [
-  'uv run --locked --project $SHARED pytest -q --rootdir . --cov --cov-config=coverage.toml --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider tests',
-  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" pytest .cache/coverage.json coverage.toml',
-]
+description = "Run the tests of the model sources, the compliance matrix, the monthly review and the typed records"
+depends = ["//:typed:install"]
+run = "npm test --workspace architecture/tools"
 
 [tasks.check]
 description = "Run every check"

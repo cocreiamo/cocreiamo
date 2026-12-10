@@ -16,7 +16,7 @@ the skill [infrastructure-github-apps](../../skills/infrastructure-github-apps/S
    through the manifest flow: a form posting the file to
    `https://github.com/organizations/cocreiamo/settings/apps/new`, one
    click, and the code it returns exchanged for the App's key, which is
-   piped to `mise run secrets:set` unseen. The key is never shown.
+   piped to `mise run secrets:set -- <NAME>` unseen. The key is never shown.
 3. The founder installs it on the repositories it needs, and only those.
 4. The App is recorded in `configured-by-hand.yaml`, and its key handed to
    its Environment (`secrets/handovers`).

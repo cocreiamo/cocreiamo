@@ -4,6 +4,9 @@
     "workspaces": [
         "shared/core",
         "shared/tools",
+        "infrastructure/tools",
+        "architecture/tools",
+        "releases/tools",
         "services/build-cache",
         "services/sites",
         "services/status",

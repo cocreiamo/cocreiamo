@@ -1,6 +1,6 @@
 # One uv workspace for the Python of the monorepo: one uv.lock, one Python version (the root mise.toml).
 [tool.uv.workspace]
-members = ["infrastructure", "shared"]
+members = ["shared"]
 
 [tool.ruff]
 extend-exclude = [".cache", "node_modules", "third_party", "bazel-*"]

@@ -4,6 +4,10 @@
 # (ADR-0022).
 
 locals {
+  # The Environment of the deploy and the names of its two secrets, from facts.secretSets.workerDeploy
+  # (infrastructure/names/names.cue, generated into deploy.generated.json).
+  deploy = jsondecode(file("${path.module}/deploy.generated.json"))
+
   # The names of the permissions as the platform lists them.
   permissions = {
     worker_script = "Workers Scripts Write"
@@ -68,7 +72,7 @@ resource "github_repository_environment" "deploy" {
 resource "github_repository_environment_deployment_policy" "deploy_from_main" {
   repository     = module.contract.worker_repository
   environment    = github_repository_environment.deploy.environment
-  branch_pattern = "main"
+  branch_pattern = local.deploy.branch
 
   lifecycle {
     postcondition {
@@ -81,7 +85,7 @@ resource "github_repository_environment_deployment_policy" "deploy_from_main" {
 resource "github_actions_environment_secret" "deploy_account" {
   repository  = module.contract.worker_repository
   environment = github_repository_environment.deploy.environment
-  secret_name = "CLOUDFLARE_ACCOUNT_ID"
+  secret_name = local.deploy.secrets.account
   value       = local.account_id
 
   lifecycle {
@@ -99,7 +103,7 @@ resource "github_actions_environment_secret" "deploy_account" {
 resource "github_actions_environment_secret" "deploy_token" {
   repository  = module.contract.worker_repository
   environment = github_repository_environment.deploy.environment
-  secret_name = "CLOUDFLARE_API_TOKEN"
+  secret_name = local.deploy.secrets.token
   value       = cloudflare_account_token.deploy.value
 
   lifecycle {

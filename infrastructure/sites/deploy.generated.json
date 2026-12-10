@@ -1,0 +1,9 @@
+{
+    "repository": "cocreiamo",
+    "environment": "deploy-sites",
+    "branch": "main",
+    "secrets": {
+        "account": "CLOUDFLARE_ACCOUNT_ID",
+        "token": "CLOUDFLARE_API_TOKEN"
+    }
+}

@@ -53,7 +53,7 @@ Five units depend on the shape of one file of `dns`, one on the file of `sites` 
 1. **No contract.** The reader assumes the keys of another unit's file (`zones`, `account_id`, `sites`). A rename in `dns` breaks the plan of `sites`, `email`, `edge`, `build-cache` and `status` without the plan of `dns` noticing. READ: the five reads above.
 2. **No order, except one.** Only `status` declares that `dns` applies first. A new zone and a new site in one pull request work only if the units apply in the right order, and `sites`, `email` and `edge` do not say so. READ: the one `dependencies` block.
 3. **A change is not one thing.** Adding a tenant is a change to the inputs of `dns`, `sites`, `email`, `edge` and `status`, in five encrypted files, planned as five units. A pull request that fails in the fourth leaves the first three applied. READ: five input files, five units; the half-applied case is ASSUMED, to be shown by a trial in which the plan of the last unit fails after the first applies.
-4. **Affected detection may miss a read.** The plan of a pull request takes `--filter '[origin/main...HEAD]'` (`mise-tasks/pipeline/plan`), which selects units by changed files. A change to `dns/inputs.enc.yaml` changes `dns`; whether it also selects `sites` that decrypts that file from outside its directory is ASSUMED not, to be decided by one trial. The plan after a merge covers every unit (ADR-0007, rule 5), so the gap is in the review, not in the apply.
+4. **Affected detection may miss a read.** The plan of a pull request takes `--filter '[origin/main...HEAD]'` (`infrastructure/tools/src/pipeline/plan.ts`), which selects units by changed files. A change to `dns/inputs.enc.yaml` changes `dns`; whether it also selects `sites` that decrypts that file from outside its directory is ASSUMED not, to be decided by one trial. The plan after a merge covers every unit (ADR-0007, rule 5), so the gap is in the review, not in the apply.
 
 The blast radius is wide on the other side too. One apply of `dns` touches the zones of every tenant; one failed apply of `sites` leaves every site's token in whatever state it reached; the state of a layer holds every tenant's resource, so a lock or a corruption stops all of them.
 
@@ -218,7 +218,7 @@ Recommended: rotate, tested first on the company's own site. It also rotates the
 ### 5.4 What a plan must show, at each step
 
 - Step 3: only `import` actions; no create, update, destroy or replace, except the rotation in 5.3, which shows as a create of the token and an update of three secrets.
-- Step 4: a resource leaves the state, with the action the `removed` block yields (ASSUMED: shown as `forget`; one trial decides, and `pipeline:classify` and `summary.jq` must know it before the first apply, or the plan goes to the founder as an unknown action, which is the safe default of ADR-0021).
+- Step 4: a resource leaves the state, with the action the `removed` block yields (ASSUMED: shown as `forget`; one trial decides, and `pipeline:classify` and `infrastructure/tools/src/pipeline/summary.ts` must know it before the first apply, or the plan goes to the founder as an unknown action, which is the safe default of ADR-0021).
 - Always: no `delete` in the JSON of any plan, checked by the existing destroy guard; the public summary shows addresses and actions only (ADR-0008), and the keys of the cells are codenames.
 
 ### 5.5 Rollback
@@ -237,7 +237,7 @@ In steps, not days; each is a pull request or a trial.
 4. The scaffold task for a new cell, the requirements and their checks (section 6), the update of `architecture.toml` and `docs/architecture.md` (units become cells). 2 steps.
 5. The first cell, the company's own, with its imports and removals, and the approval by the founder. 1 step, repeated for each of the other tenants: 1 step each, a handful.
 6. Cleanup of the empty units and the old state objects. 1 step.
-7. The change to `pipeline:classify` and `summary.jq` if the trial shows an unknown action. 1 step.
+7. The change to `pipeline:classify` and `infrastructure/tools/src/pipeline/summary.ts` if the trial shows an unknown action. 1 step.
 
 About 11 steps plus one per tenant. The longest wait is the founder's approval of each import and of the token destroys.
 

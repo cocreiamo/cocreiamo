@@ -4,6 +4,10 @@
 # `sites`).
 
 locals {
+  # The names of the three secrets a site publishes with, from facts.secretSets.sitePublish
+  # (infrastructure/names/names.cue, generated into names.generated.json).
+  publish = jsondecode(file("${path.module}/names.generated.json")).site_publish
+
   # The name of the permission as the platform lists it.
   bucket_items_permission = "Workers R2 Storage Bucket Item Write"
   bucket_items            = one([for group in data.cloudflare_account_api_token_permission_groups_list.bucket_items.result : group.id if group.name == local.bucket_items_permission])
@@ -46,12 +50,12 @@ resource "cloudflare_account_token" "publish" {
 locals {
   secrets = {
     for key, site in var.sites : key => {
-      R2_ACCOUNT_ID        = module.contract.account_id
-      R2_ACCESS_KEY_ID     = cloudflare_account_token.publish[key].id
-      R2_SECRET_ACCESS_KEY = sha256(cloudflare_account_token.publish[key].value)
+      (local.publish.account)    = module.contract.account_id
+      (local.publish.access_key) = cloudflare_account_token.publish[key].id
+      (local.publish.secret_key) = sha256(cloudflare_account_token.publish[key].value)
     }
   }
-  secret_names = toset(["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"])
+  secret_names = toset(values(local.publish))
 
   in_repository  = { for key, site in var.sites : key => site if site.environment == null }
   in_environment = { for key, site in var.sites : key => site if site.environment != null }
@@ -69,24 +73,24 @@ resource "github_actions_secret" "account" {
   for_each = local.in_repository
 
   repository  = each.value.repository
-  secret_name = "R2_ACCOUNT_ID"
-  value       = local.secrets[each.key].R2_ACCOUNT_ID
+  secret_name = local.publish.account
+  value       = local.secrets[each.key][local.publish.account]
 }
 
 resource "github_actions_secret" "access_key" {
   for_each = local.in_repository
 
   repository  = each.value.repository
-  secret_name = "R2_ACCESS_KEY_ID"
-  value       = local.secrets[each.key].R2_ACCESS_KEY_ID
+  secret_name = local.publish.access_key
+  value       = local.secrets[each.key][local.publish.access_key]
 }
 
 resource "github_actions_secret" "secret_key" {
   for_each = local.in_repository
 
   repository  = each.value.repository
-  secret_name = "R2_SECRET_ACCESS_KEY"
-  value       = local.secrets[each.key].R2_SECRET_ACCESS_KEY
+  secret_name = local.publish.secret_key
+  value       = local.secrets[each.key][local.publish.secret_key]
 }
 
 # The same, for a site that keeps its token in an Environment: a job enters

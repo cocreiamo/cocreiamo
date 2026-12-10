@@ -1,31 +1,6 @@
 load("//shared/bazel:component.bzl", "component")
-load("//shared/bazel:python_tool.bzl", "python_tool")
 load("//shared/bazel:sysml.bzl", "model_check", "model_export")
-load("//shared/bazel:pytest.bzl", "pytest_suite")
 load("//shared/bazel:tofu.bzl", "tofu_suite")
-
-pytest_suite(
-    hermetic = [
-        "test_cells.py",
-        "test_classify.py",
-        "test_dependencies.py",
-        "test_units.py",
-    ],
-    sandboxed_off = {
-        "test_adopted_texts.py": "reads the tracked files of the whole tree",
-    },
-    mise_only = {
-        "test_budgets.py": "runs bazelisk",
-        "test_cells_trial.py": "runs terragrunt and tofu on a throwaway tree",
-        "test_pipeline.py": "runs tofu",
-        "test_pipeline_tasks.py": "runs git in a copy of the tasks",
-        "test_repository.py": "runs mise tasks that run bazelisk",
-        "test_tasks.py": "runs the tasks of the pipeline",
-        "test_traceability.py": "runs bazelisk",
-    },
-    data = ["//:mise.toml", "//:workflows", "//shared:files"],
-    directory = "tests/repository",
-)
 
 tofu_suite(
     units = [
@@ -56,9 +31,4 @@ model_check(
 model_export(
     name = "model_export",
     srcs = glob(["requirements/**/*.sysml"]),
-)
-
-python_tool(
-    name = "classify_tool",
-    main = "mise-tasks/pipeline/classify_tool.py",
 )

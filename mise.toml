@@ -235,8 +235,7 @@ run = [
   "cue fmt --check ./...",
   "cue vet ./...",
   "node shared/core/src/bin/vet.ts .",
-  "npm test --workspace shared/core",
-  "npm test --workspace shared/tools",
+  "npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools",
 ]
 
 [tasks.lint]
