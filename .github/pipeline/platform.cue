@@ -230,7 +230,7 @@ driftWorkflow: #Workflow & {
 				#Run & {run: "mise run pipeline:heartbeat"},
 				// The alarms that otherwise only send an e-mail, a heartbeat down or a budget threshold crossed,
 				// become a work record like a difference (requirement aCostOrStatusAlarmBecomesAWorkRecord).
-				#Run & {id: "alarms", "if": "always()", run: "mise run pipeline:read-alarms -- .cache/pipeline/alarms.md"},
+				#Run & {id: "alarms", "if": "always()", run: "mise run pipeline:fetch-alarms -- .cache/pipeline/alarms.md"},
 				#Use & {
 					"if": "always() && steps.alarms.outputs.found == 'true'"
 					uses: actions.uploadArtifact.uses

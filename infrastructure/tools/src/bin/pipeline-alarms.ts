@@ -1,4 +1,4 @@
-// `mise run pipeline:read-alarms -- <evidence file>`
+// `mise run pipeline:fetch-alarms -- <evidence file>`
 import { main } from "../../../../shared/core/src/index.ts";
 import { alarms } from "../pipeline/alarms.ts";
 import { realContext, rootOf } from "../pipeline/context.ts";
