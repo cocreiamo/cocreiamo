@@ -6,11 +6,11 @@ Approved by the founder on 2026-12-10 (decision `2026-12-10-content-ledger-and-l
 
 Data moves in three flows. Each is the single source of truth of one thing, and none holds what another holds.
 
-| Flow                     | Holds                                                                                                                                                           | Never holds                                       | Kept                                       |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
-| Content                  | The application content of a tenant: prompts, responses, documents, the state of a case. In the tenant's database and storage.                                  | -                                                 | As the tenant's contract says              |
-| Audit and metering ledger | Structured metadata only: timestamp, `trace_id`, actor id, tenant id, billing tenant, node or tool, model, tokens in and out, cost, outcome. Immutable.         | Any text of a user, any content                   | Long, immutable (the audit archives: 400 days) |
-| Logs                     | Infrastructure debugging only: errors, exceptions, timeouts, latencies, and the `trace_id` that finds the record in the ledger.                                  | Any text of a user: no body, no query, no prompt  | Short, as the platform's plan gives          |
+| Flow                      | Holds                                                                                                                                                   | Never holds                                      | Kept                                           |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------------------------------- |
+| Content                   | The application content of a tenant: prompts, responses, documents, the state of a case. In the tenant's database and storage.                          | -                                                | As the tenant's contract says                  |
+| Audit and metering ledger | Structured metadata only: timestamp, `trace_id`, actor id, tenant id, billing tenant, node or tool, model, tokens in and out, cost, outcome. Immutable. | Any text of a user, any content                  | Long, immutable (the audit archives: 400 days) |
+| Logs                      | Infrastructure debugging only: errors, exceptions, timeouts, latencies, and the `trace_id` that finds the record in the ledger.                         | Any text of a user: no body, no query, no prompt | Short, as the platform's plan gives            |
 
 What a reader of a log needs about a request is found by its `trace_id` in the ledger, and what the ledger needs about the content is found by its id in the tenant's store; nothing is copied from one flow into another. A fact kept twice is two sources of truth: one of them goes.
 
