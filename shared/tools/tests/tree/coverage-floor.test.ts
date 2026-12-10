@@ -188,6 +188,29 @@ test("test_statement_coverage_has_a_floor_detects_violation", () => {
     expect(componentFaults("pytest", python, mise, 50, false)).toEqual([]);
     expect(componentFaults("pytest", python, mise, 51, false)).not.toEqual([]);
     expect(componentFaults("pytest", "", mise, 50, false)).not.toEqual([]);
+    // A floor Vitest raises itself (thresholds.autoUpdate) needs no ratchet call.
+    {
+        const noRatchet =
+            '[tasks.check]\ndepends = []\n[tasks.test-coverage]\nrun = "npm"\n';
+        const on =
+            "coverage: { thresholds: { statements: 95, autoUpdate: true } }";
+        expect(
+            componentFaults("vitest", on, noRatchet, 94, false, true),
+        ).toEqual([]);
+        expect(
+            componentFaults("vitest", on, noRatchet, 96, false, true),
+        ).not.toEqual([]);
+        expect(
+            componentFaults(
+                "vitest",
+                "coverage: { thresholds: { statements: 95 } }",
+                noRatchet,
+                94,
+                false,
+                true,
+            ),
+        ).not.toEqual([]);
+    }
 });
 
 test("test_coverage_floors_follow_the_measure", () => {
@@ -206,24 +229,4 @@ test("test_coverage_floors_follow_the_measure_detects_violation", () => {
     expect(ratchetFaults(97.9, 98), "below the floor").not.toEqual([]);
     expect(ratchetFaults(99.1, 98), "a floor left behind").not.toEqual([]);
     expect(ratchetFaults(90.0, undefined), "no floor").not.toEqual([]);
-});
-
-test("test_vitest_raises_the_floor_itself_detects_violation", () => {
-    const mise =
-        '[tasks.check]\ndepends = []\n[tasks.test-coverage]\nrun = "npm"\n';
-    const on = "coverage: { thresholds: { statements: 95, autoUpdate: true } }";
-    expect(componentFaults("vitest", on, mise, 94, false, true)).toEqual([]);
-    expect(componentFaults("vitest", on, mise, 96, false, true)).not.toEqual(
-        [],
-    );
-    expect(
-        componentFaults(
-            "vitest",
-            "coverage: { thresholds: { statements: 95 } }",
-            mise,
-            94,
-            false,
-            true,
-        ),
-    ).not.toEqual([]);
 });
