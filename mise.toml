@@ -169,32 +169,37 @@ run = 'node "$SHARED/tools/src/bin/work-tool.ts" index --check --root .'
 
 [tasks."schemas:check"]
 description = "Check that every configuration file that is not code has a schema (shared/schemas/map.toml) and matches it"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:schemas_check -- --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/schemas-check.ts" --root .'
 
 [tasks."interfaces:check"]
 description = "Check the map of the interfaces: every component declares its descriptor, every consumer names a declared provider, every interface has a contract test"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:interfaces_check -- check --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/interfaces-check.ts" check --root .'
 
 [tasks."interfaces:test"]
 description = "Run the contract test of every provider against its consumers, across the folders (the scheduled check)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:interfaces_check -- test --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/interfaces-check.ts" test --root .'
 
 [tasks."naming:check"]
 description = "Check the names of every folder against the organization's register and the folder's own"
+depends = ["typed:install"]
 run = '''
 status=0
 for d in $FOLDERS; do
   [ -f "$d/naming.toml" ] || continue
-  bazelisk run --run_under="cd $PWD &&" //shared:naming_check -- --root "$d" || status=1
+  node "$SHARED/tools/src/bin/naming-check.ts" --root "$d" || status=1
 done
 exit $status
 '''
 
 [tasks."comments:check"]
 description = "Check the comments of every folder: no commented-out code, no to-do without an id"
+depends = ["typed:install"]
 run = '''
 status=0
-for d in $FOLDERS; do bazelisk run --run_under="cd $PWD &&" //shared:comments_check -- --root "$d" || status=1; done
+for d in $FOLDERS; do node "$SHARED/tools/src/bin/comments-check.ts" --root "$d" || status=1; done
 exit $status
 '''
 
