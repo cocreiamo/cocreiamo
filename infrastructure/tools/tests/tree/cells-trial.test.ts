@@ -4,7 +4,7 @@
 // action a `removed` block has in a plan, and whether a failed cell stops the others. What it
 // cannot answer is anything about a real provider; that is tried on the first cell the pipeline
 // applies, which the founder approves.
-import { execFileSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import {
     mkdirSync,
     mkdtempSync,
@@ -43,19 +43,13 @@ function run(
     args: string[],
     cwd: string,
 ): { status: number; stdout: string } {
-    try {
-        return {
-            status: 0,
-            stdout: execFileSync(command, args, {
-                cwd,
-                encoding: "utf8",
-                stdio: ["ignore", "pipe", "pipe"],
-            }),
-        };
-    } catch (error) {
-        const failure = error as { status?: number; stdout?: string };
-        return { status: failure.status ?? 1, stdout: failure.stdout ?? "" };
-    }
+    const result = commandRunner.run(command, args, {
+        cwd,
+        stdio: ["ignore", "pipe", "pipe"],
+    });
+    return result.status === 0 && result.error === undefined
+        ? { status: 0, stdout: result.stdout }
+        : { status: result.status ?? 1, stdout: result.stdout };
 }
 
 function write(path: string, text: string): void {

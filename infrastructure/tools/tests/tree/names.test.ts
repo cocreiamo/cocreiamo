@@ -1,5 +1,5 @@
 // The real units of infrastructure/: no name that shared/facts or names.cue owns is written in them.
-import { execFileSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -10,10 +10,12 @@ import { handWrittenNames } from "../../src/names/hand-written.ts";
 const folder = resolve(import.meta.dirname, "../../..");
 
 function unitFiles(): Record<string, string> {
-    const listed = execFileSync("git", ["ls-files", "*.tf", "*.hcl"], {
+    const result = commandRunner.run("git", ["ls-files", "*.tf", "*.hcl"], {
         cwd: folder,
-        encoding: "utf8",
-    })
+    });
+    if (result.status !== 0)
+        throw new Error(`git ls-files failed: ${result.stderr}`);
+    const listed = result.stdout
         .split("\n")
         .filter(
             (file) =>
