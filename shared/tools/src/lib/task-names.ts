@@ -56,6 +56,7 @@ export const LEGACY: ReadonlySet<string> = new Set([
     "ci:stop-bazel",
     "copy",
     "due:records",
+    "git:regenerate",
     "metrics:week",
     "pipeline:comment-plan",
     "pipeline:detect-handover",
