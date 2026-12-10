@@ -13,5 +13,6 @@ generated: "shared/core/src/generated/facts.ts": {
 		secretSets:   facts.secretSets
 		environments: facts.environments
 		clients:      facts.clients
+		inHouse:      facts.inHouse
 	}
 }
