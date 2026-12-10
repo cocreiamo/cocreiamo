@@ -132,19 +132,20 @@ export function plannedFaults(
 ): string[] {
     const faults: string[] = [];
     const job = plan.jobs["plan"] ?? { steps: [] };
-    if (!("pull_request" in plan.on))
+    if (!("workflow_call" in plan.on))
+        faults.push("the plan is not a workflow the CI calls");
+    const ci = texts["ci.yml"] ?? "";
+    if (!ci.includes("uses: ./.github/workflows/plan.yml"))
         faults.push("a pull request starts no plan");
+    else if (
+        !/ {2}required:[\s\S]*?needs:\n(?: {6}- .*\n)*? {6}- plan\n/.test(ci)
+    )
+        faults.push("a red plan does not stop a merge");
     if (job.environment !== "plan")
         faults.push("the plan is not made with the identity that only reads");
-    if (!commands(job).includes("mise run pipeline:plan --affected"))
+    if (!commands(job).includes("mise run pipeline:plan -- --affected"))
         faults.push("the changed units are not planned");
-    if (
-        !commands(job).some(
-            (c) =>
-                c.includes("gh pr comment") &&
-                c.includes(".cache/pipeline/summary.md"),
-        )
-    )
+    if (!commands(job).includes("mise run //:pipeline:comment-plan"))
         faults.push("the summary is not written on the pull request");
     // Never the trigger that gives a fork the secrets of the repository.
     for (const [name, text] of Object.entries(texts))
@@ -166,10 +167,25 @@ variant(
         const push = clone(plan);
         push.on = { push: null };
         expect(plannedFaults(push, texts).length).toBeGreaterThan(0);
+        const ci = texts["ci.yml"] ?? "";
+        expect(ci).toContain("      - plan\n");
+        expect(
+            plannedFaults(plan, {
+                ...texts,
+                "ci.yml": ci.replace("      - plan\n", ""),
+            }),
+            "a plan that no required job waits for blocks nothing",
+        ).toContain("a red plan does not stop a merge");
+        expect(
+            plannedFaults(plan, {
+                ...texts,
+                "ci.yml": ci.replace("workflows/plan.yml", "workflows/x.yml"),
+            }),
+        ).toContain("a pull request starts no plan");
         const applying = clone(plan);
         (applying.jobs["plan"] as Job).environment = "apply";
         expect(plannedFaults(applying, texts).length).toBeGreaterThan(0);
-        for (const fragment of ["pipeline:plan", "gh pr comment"]) {
+        for (const fragment of ["pipeline:plan", "comment-plan"]) {
             const changed = clone(plan);
             without(changed.jobs["plan"] as Job, fragment);
             expect(

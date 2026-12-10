@@ -28,6 +28,7 @@ jobs:
       - affected
       - links
       - vulnerabilities
+      - plan
       - folders
       - whole-tree
       - www-site
@@ -42,6 +43,12 @@ jobs:
         with:
           jobs: ${{ toJSON(needs) }}
           allowed-skips: folders, whole-tree, www-site
+  plan:
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    uses: ./.github/workflows/plan.yml
   changes:
     permissions:
       contents: read

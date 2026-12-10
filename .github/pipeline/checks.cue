@@ -135,12 +135,17 @@ ciWorkflow: #Workflow & {
 			"when":         "always()"
 			timeoutMinutes: 5
 			permissions:    {}
-			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "folders", "whole-tree", "www-site"]
+			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "plan", "folders", "whole-tree", "www-site"]
 			steps: [
 				harden,
 				// A skipped job is a component the change did not reach.
 				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "folders, whole-tree, www-site"}},
 			]
+		}
+		// The plan of the units a change touches (plan.yml): it succeeds saying so when there is nothing to plan, so a red plan is the only reason it blocks. It runs in the merge queue too.
+		plan: #Call & {
+			reusable:    planReusable
+			permissions: {contents: "read", "id-token": "write", "pull-requests": "write"}
 		}
 		// The components and the test targets the change affects, from one comparison; a change that cannot be compared (the first push) affects every component and every test.
 		changes: #Check & {

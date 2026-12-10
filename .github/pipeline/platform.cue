@@ -3,33 +3,45 @@
 // of its Environment and runs the typed tasks of infrastructure/ and of the root.
 package pipeline
 
-import "list"
+import (
+	"list"
+
+	"cocreiamo.dev/monorepo/shared/ci"
+)
 
 #infrastructure: "infrastructure"
 
-// The second cloud platform is entered by federation, when the Environment has a role for it.
-_cloudSignIn: [
-	#Use & {
-		uses: actions.googleAuth.uses
-		with: {
-			workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}"
-			service_account:            "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"
-		}
-	},
-	#Use & {
-		"if": "vars.AWS_ROLE_ARN != ''"
-		uses: actions.awsCredentials.uses
-		with: {
-			"role-to-assume": "${{ vars.AWS_ROLE_ARN }}"
-			"aws-region":     "eu-central-1"
-		}
-	},
-]
+// The second cloud platform is entered by federation, when the Environment has a role for it. `only` is the
+// condition a step must also meet (the plan signs in only when it has something to plan).
+#CloudSignIn: {
+	only: string | *""
+	steps: [
+		#Use & {
+			if only != "" {"if": only}
+			uses: actions.googleAuth.uses
+			with: {
+				workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}"
+				service_account:            "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"
+			}
+		},
+		#Use & {
+			"if": [if only != "" {"\(only) && vars.AWS_ROLE_ARN != ''"}, "vars.AWS_ROLE_ARN != ''"][0]
+			uses: actions.awsCredentials.uses
+			with: {
+				"role-to-assume": "${{ vars.AWS_ROLE_ARN }}"
+				"aws-region":     "eu-central-1"
+			}
+		},
+	]
+}
+
+_cloudSignIn: (#CloudSignIn & {}).steps
 
 // The artifact of the plan holds encrypted files only: anyone signed in to GitHub can download it.
 _artifact: {for n in ["plan", "apply"] {
 	(n): #Use & {
-		"if": "always()"
+		_when: string | *"always()"
+		"if":  _when
 		uses: actions.uploadArtifact.uses
 		with: {
 			name:                   n
@@ -45,22 +57,34 @@ _planArtifact: _artifact.plan
 
 _runnerOfPlatform: "ubuntu-26.04"
 
+// plan.yml: called by ci.yml, whose job `required` waits for it, so a red plan blocks a merge, in the pull request and in
+// the merge queue. It always ends in success or failure; the step `scope` says when there is nothing to plan.
+planReusable: ci.#Reusable & {
+	file:    ".github/workflows/plan.yml"
+	inputs:  {}
+	secrets: {from: "none", names: []}
+}
+
+_planScoped: "steps.scope.outputs.run == 'true'"
+
 planWorkflow: #Workflow & {
-	name: "Plan"
+	reusable: planReusable
+	name:     "Plan"
 	about: """
-		Every pull request from a branch of this repository gets a plan of the units it changes and a
-		public summary of it (ADR 0007, 0008): addresses and actions, never a value. The job signs in
-		as the identity that only reads (ADR 0006). A pull request from a fork gets nothing: no plan,
-		no token.
+		Called by `ci.yml`, whose job `required` waits for it: a red plan blocks a merge, in the pull
+		request and in the merge queue. The job always runs and always ends in success or failure; the
+		step `scope` says when there is nothing to plan (a pull request from a fork, a push, a change no
+		plan reads), and the steps after it wait on its answer. A plan of the units a change touches is
+		made with the identity that only reads (ADR 0006, 0007, 0008): addresses and actions, never a
+		value.
 		"""
-	on: pull_request: paths: ["infrastructure/**", ".github/workflows/plan.yml", ".github/actions/install-tools/**"]
+	on:                       {}
 	permissions:              {}
 	defaultsWorkingDirectory: #infrastructure
-	concurrency:              {group: "plan-${{ github.event.pull_request.number }}", cancelInProgress: true}
+	concurrency:              {group: "plan-${{ github.event.pull_request.number || github.sha }}", cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
 	accepts:                  ["self-repository"]
 	jobs: plan: #Job & {
 		name:           "Plan of the changed units"
-		when:           "github.event.pull_request.head.repo.full_name == github.repository"
 		runsOn:         _runnerOfPlatform
 		timeoutMinutes: 10
 		environment:    "plan"
@@ -69,11 +93,22 @@ planWorkflow: #Workflow & {
 			harden,
 			#Checkout & {with: {"fetch-depth": 0}},
 			installTools.infrastructure,
-		], _cloudSignIn, [
-			#Run & {run: "mise run pipeline:plan -- --affected"},
-			_planArtifact,
+			// The pipeline is one folder of the monorepo: a change that touches nothing a plan reads has nothing to plan, and the job then succeeds saying so. A doubt runs the plan.
 			#Run & {
-				"if": "always() && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
+				id: "scope"
+				env: {
+					EVENT:           "${{ github.event_name }}"
+					REPOSITORY:      "${{ github.repository }}"
+					HEAD_REPOSITORY: "${{ github.event.pull_request.head.repo.full_name }}"
+					BASE:            "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"
+				}
+				run: "mise run pipeline:scope"
+			},
+		], (#CloudSignIn & {only: _planScoped}).steps, [
+			#Run & {"if": _planScoped, run: "mise run pipeline:plan -- --affected"},
+			_planArtifact & {_when: "always() && \(_planScoped)"},
+			#Run & {
+				"if": "always() && github.event_name == 'pull_request' && \(_planScoped) && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
 				env:  {GH_TOKEN: "${{ github.token }}", PULL_REQUEST: "${{ github.event.pull_request.number }}"}
 				run:  "mise run //:pipeline:comment-plan"
 			},
