@@ -18,6 +18,10 @@ extend-ignore-re = [
 [default.extend-words]
 coordinatore = "coordinatore"
 rendere = "rendere"
+# The acronym of the Italian national cybersecurity agency, in the compliance catalog and the watch.
+ACN = "ACN"
+# The prefix of the threat-management domain of the Secure Controls Framework, in the readiness checklists.
+THR = "THR"
 
 [type.decision]
 extend-glob = ["20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md"]
