@@ -26,6 +26,8 @@ function audits(text: string): string[] {
             [
                 "--offline",
                 "--no-progress",
+                "--color",
+                "never",
                 "--format",
                 "plain",
                 join(dir, "w.yml"),
