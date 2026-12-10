@@ -67,7 +67,7 @@ run = "node tools/src/bin/monthly-review.ts"
 [tasks.test]
 description = "Run the tests of the model sources, the compliance matrix, the monthly review and the typed records"
 depends = ["//:typed:install"]
-run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace architecture/tools"
+run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools"
 
 [tasks.check]
 description = "Run every check"
@@ -88,6 +88,4 @@ run = [
 [tasks.test-coverage]
 description = "Run the tests of the typed commands with the coverage of the statements of tools/src; fails below the floor of tools/vitest.config.ts. Slow: not part of check; the coverage workflow runs it. Vitest rewrites the floor when the measure rises (thresholds.autoUpdate)"
 depends = ["//:typed:install"]
-run = [
-  "npm run coverage --workspace architecture/tools",
-]
+run = ["npm run coverage --workspace tools"]

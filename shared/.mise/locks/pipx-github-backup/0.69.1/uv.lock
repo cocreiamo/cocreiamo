@@ -3,7 +3,7 @@ revision = 5
 requires-python = ">=3.11"
 
 [options]
-exclude-newer = "2026-12-09T11:52:26.350921367Z"
+exclude-newer = "2026-12-09T11:54:32.682308305Z"
 
 [[package]]
 name = "github-backup"

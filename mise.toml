@@ -24,8 +24,6 @@ lockfile = true
 
 [tools]
 # The one set of versions of the tools every folder uses; a folder's own mise.toml pins only the tools only it uses.
-python = "3.15.2"
-uv = "0.13.10"
 node = "26.13.1"
 pnpm = "12.26.0"
 "aqua:bazelbuild/bazelisk" = "1.31.0"
@@ -33,7 +31,6 @@ lychee = "0.24.2"
 trivy = "0.77.0"
 "npm:release-please" = "17.11.2"
 java = "temurin-21.0.13+9.0.LTS"
-"pipx:reuse" = "6.3.0"
 "npm:prettier" = "3.10.1"
 "github:joshrotenberg/adrs" = "0.13.0"
 gitleaks = "8.30.1"
@@ -51,7 +48,8 @@ jq = "1.8.2"
 [env]
 # The shared standards and tasks, at any depth: every folder reads them from here.
 SHARED = "{{config_root}}/shared"
-UV_PYTHON_PREFERENCE = "only-system"
+# The REUSE linter, as its project ships it with no install of Python here: the official image, by digest.
+REUSE_IMAGE = "docker.io/fsfe/reuse:6.3.0@sha256:2748d04c2adeb747c9a44831bc99a9cbfd7bf7ff6fc371a4b63204944e3e47b6"
 # Bazel starts from the Java the tools pin, whatever the shell of the person or the agent exports.
 JAVA_HOME = { value = "{{ tools.java.path }}", tools = true }
 FOLDERS = "architecture infrastructure releases services/build-cache services/sites services/status shared www"
@@ -93,8 +91,9 @@ run = [
 [tasks."licenses:check"]
 description = "Check that every file states its licence and copyright"
 # After the install: `reuse` lists the ignored files once, at its start, so a node_modules that appears while it walks would be read as files of the repository.
+# As the user of the checkout, so git in the image owns the repository it reads.
 depends = ["typed:install"]
-run = "reuse lint"
+run = 'docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/data" --workdir /data "$REUSE_IMAGE" lint'
 
 [tasks."third_party:check"]
 description = "Every folder of third_party/ carries a METADATA.toml (its upstream, the commit it is based on, its licence and our patches)"
@@ -275,11 +274,7 @@ run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk tes
 
 [tasks.setup]
 description = "Make a fresh clone ready in one command: the tools, the git hooks (lefthook, by //shared:setup), the agent adapters and the Bazel modules"
-run = [
-  "mise install",
-  "mise run //shared:setup",
-  "bazelisk fetch //...",
-]
+run = ["mise install", "mise run //shared:setup", "bazelisk fetch //..."]
 
 [tasks.update]
 description = "Refresh every lock file from its manifest, then the files generated from them"

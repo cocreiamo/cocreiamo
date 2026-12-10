@@ -55,6 +55,7 @@ resource "github_actions_organization_permissions" "this" {
       "anchore/sbom-action@*",
       "aquasecurity/trivy-action@*",
       "aws-actions/configure-aws-credentials@*",
+      "burnett01/rsync-deployments@*",
       "cocreiamo/*",
       "docker/login-action@*",
       "fsfe/reuse-action@*",
