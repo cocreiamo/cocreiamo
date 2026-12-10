@@ -9,6 +9,7 @@ import { expect, test } from "vitest";
 
 import { parseYamlText } from "../../../../shared/core/src/index.ts";
 import {
+    clientCountsInText,
     codenameFaults,
     encryptedFaults,
     namesInClear,
@@ -80,6 +81,15 @@ test("test_no_client_name_in_clear_detects_violation", () => {
             "b.md": "of cocreiamo itself",
         }),
     ).toEqual({ "a.md": 1 });
+    const count = (...words: string[]): string => words.join(" ");
+    expect(
+        clientCountsInText({
+            "a.md": `status pages for ${count("the", "two", "client sites")}`,
+            "b.md": `«al momento ho ${count("2", "clienti")}»`,
+            "c.md": `${count("both", "clients")} run WordPress`,
+            "d.md": "a page for each of the client sites",
+        }),
+    ).toEqual({ "a.md": 1, "b.md": 1, "c.md": 1 });
 });
 
 const encrypted = Object.keys(repositoryTexts())

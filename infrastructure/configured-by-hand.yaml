@@ -46,10 +46,10 @@ domain_registrars:
     why: none of them is managed by the code; the dates are in deadlines.yaml
 
 hosting:
-  - what: shared hosting at Hostinger of the sites of two tenants, left to expire
+  - what: shared hosting at Hostinger of client sites, left to expire
     why: it is being left; its deadline is in deadlines.yaml
   - what: the Hostinger application installed on the GitHub organization for selected repositories, and an SSH key of Hostinger on the founder's GitHub account
-    why: both go when the two sites leave Hostinger
+    why: both go when the client sites leave Hostinger
 
 github:
   - what: "organization settings without an interface: two-factor sign-in required with secure methods only, personal access tokens forbidden, spending limits at zero"
@@ -123,7 +123,7 @@ github:
   - what: the App cocreiamo-runners, which registers self-hosted runners on selected repositories
     why: kept although no runner of ours exists today, because it may serve again
   - what: the Hostinger application, installed on selected repositories
-    why: it deploys the sites of two tenants; it goes when they leave Hostinger
+    why: it deploys client sites; it goes when they leave Hostinger
   - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`, `cocreiamo-private`) are created by the code, and only their merge settings are set from repositories.json
     why: the platform shows how a repository merges pull requests only to an identity that can write to it, so the identity that plans would see a difference at every plan (GAP-007); the rules of the branches are described by the code
   - what: the archived repositories
