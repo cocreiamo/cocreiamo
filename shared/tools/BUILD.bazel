@@ -238,6 +238,7 @@ ts_project(
         "tests/tree/workflow-guards.test.ts",
         "tests/tree/workflow-rules-by-vendor.test.ts",
         "tests/tree/workflow-shell.test.ts",
+        "tests/tree/workflow-tasks.test.ts",
         "tests/tree/workflows.test.ts",
         "tests/work.test.ts",
         "tests/workflow-guards.test.ts",
