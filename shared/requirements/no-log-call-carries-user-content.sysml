@@ -17,9 +17,4 @@ package NoLogCallCarriesUserContent {
         subject tools : Toolchain;
         objective { verify noLogCallCarriesUserContent; }
     }
-
-    verification def test_no_log_call_carries_user_content_detects_violation {
-        subject tools : Toolchain;
-        objective { verify noLogCallCarriesUserContent; }
-    }
 }

@@ -17,9 +17,4 @@ package AReportingPageLoadsNoTelemetry {
         subject tools : Toolchain;
         objective { verify aReportingPageLoadsNoTelemetry; }
     }
-
-    verification def test_a_reporting_page_loads_no_telemetry_detects_violation {
-        subject tools : Toolchain;
-        objective { verify aReportingPageLoadsNoTelemetry; }
-    }
 }

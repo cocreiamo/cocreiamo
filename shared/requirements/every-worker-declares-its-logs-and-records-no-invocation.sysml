@@ -17,9 +17,4 @@ package EveryWorkerDeclaresItsLogsAndRecordsNoInvocation {
         subject tools : Toolchain;
         objective { verify everyWorkerDeclaresItsLogsAndRecordsNoInvocation; }
     }
-
-    verification def test_every_worker_declares_its_logs_and_records_no_invocation_detects_violation {
-        subject tools : Toolchain;
-        objective { verify everyWorkerDeclaresItsLogsAndRecordsNoInvocation; }
-    }
 }

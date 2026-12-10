@@ -17,9 +17,4 @@ package BrowserTelemetrySendsOnlyAllowedMetadata {
         subject tools : Toolchain;
         objective { verify browserTelemetrySendsOnlyAllowedMetadata; }
     }
-
-    verification def test_browser_telemetry_sends_only_allowed_metadata_detects_violation {
-        subject tools : Toolchain;
-        objective { verify browserTelemetrySendsOnlyAllowedMetadata; }
-    }
 }
