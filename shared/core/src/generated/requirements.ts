@@ -298,6 +298,7 @@ export type RequirementName =
     | "everyFileLicensed"
     | "everyGapRegistered"
     | "everyHostASiteNamesIsDeclared"
+    | "everyInHouseComponentIsJustified"
     | "everyInstalledHookNamesATaskThatExists"
     | "everyInstallReadsItsLockFile"
     | "everyInternalSystemRequiresAuthentication"
