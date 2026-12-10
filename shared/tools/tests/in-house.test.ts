@@ -102,6 +102,14 @@ describe("the list of in-house components", () => {
 
     test("the scan finds the Workers of the monorepo", () => {
         expect(real.found).toContain("services/sites/src/index.ts");
-        expect(real.found.length).toBeGreaterThan(80);
+        expect(real.found).toEqual(
+            Object.keys(entries)
+                .filter(
+                    (path) =>
+                        /(^|\/)bin\/[^/]+\.ts$/.test(path) ||
+                        /^services\/[^/]+\/src\/index\.ts$/.test(path),
+                )
+                .toSorted(),
+        );
     });
 });

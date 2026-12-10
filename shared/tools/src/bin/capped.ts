@@ -4,7 +4,7 @@
 // cap) and where it is not, the command runs as it is. The cap belongs to the tooling: the root tasks
 // that run tests or builds start them through this, so nobody has to remember it.
 import { main } from "../../../core/src/command.ts";
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 
 export const TASKS_MAX = "2500";
 export const MEMORY_MAX = "8G";
@@ -43,15 +43,19 @@ if (import.meta.main) {
         const command = process.argv.slice(at < 0 ? 2 : at + 1);
         if (command.length === 0)
             throw new Error("usage: capped.ts -- <command> [arguments]");
-        const probe = spawnSync("systemd-run", ["--user", "--version"], {
-            stdio: "ignore",
-        });
+        const probe = commandRunner.run(
+            "systemd-run",
+            ["--user", "--version"],
+            {
+                stdio: "ignore",
+            },
+        );
         const [program, ...args] = cappedCommand(
             command,
             process.env,
             probe.status === 0,
         );
-        const result = spawnSync(program ?? "", args, {
+        const result = commandRunner.run(program ?? "", args, {
             stdio: "inherit",
             timeout: LIMIT_MS,
         });
