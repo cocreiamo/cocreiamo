@@ -17,8 +17,8 @@ test("a command runs under a scope with the cap where systemd-run is, and as it 
 });
 
 test("a local Bazel build or test takes the local configuration, CI and other commands never", () => {
-    const test_ = ["bazelisk", "test", "//..."];
-    expect(withLocalConfig(test_, {})).toEqual([
+    const bazelTest = ["bazelisk", "test", "//..."];
+    expect(withLocalConfig(bazelTest, {})).toEqual([
         "bazelisk",
         "test",
         "--config=local",
@@ -27,7 +27,7 @@ test("a local Bazel build or test takes the local configuration, CI and other co
     expect(
         withLocalConfig(["bazel", "--output_base=/x", "build", "//a"], {}),
     ).toEqual(["bazel", "--output_base=/x", "build", "--config=local", "//a"]);
-    expect(withLocalConfig(test_, { CI: "true" })).toEqual(test_);
+    expect(withLocalConfig(bazelTest, { CI: "true" })).toEqual(bazelTest);
     expect(withLocalConfig(["bazelisk", "query", "//..."], {})).toEqual([
         "bazelisk",
         "query",

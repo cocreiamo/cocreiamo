@@ -60,7 +60,7 @@ SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64ba
 description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file (they share no file they write, so they run together)"
 depends = [
   "licenses:check",
-  "licenses:default-check",
+  "licenses:check-default",
   "third_party:check",
   "workflows:check",
   "secrets:check",
@@ -95,7 +95,7 @@ description = "Check that every file states its licence and copyright"
 depends = ["typed:install"]
 run = 'docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/data" --workdir /data "$REUSE_IMAGE" lint'
 
-[tasks."licenses:default-check"]
+[tasks."licenses:check-default"]
 description = "Check that a repository whose licence is not the default declares the departure in its REUSE.toml"
 depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/licence-default-check.ts" --root .'

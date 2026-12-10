@@ -29,4 +29,4 @@ Acceptance: the check, its requirement and its companion exist; rule 1 of the sk
 ## Log
 
 - 2026-12-10T00:00Z opened by enabling / skill-intent
-- 2026-12-10T12:30Z done by enabling / checks: The check licenses:default-check (shared/tools/src/lib/licence-default.ts) fails a REUSE.toml that states a licence other than AGPL-3.0-or-later without a Departs from line; requirement aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture, its test and its companion exist; rule 1 of the skill is deleted from prose and rule 2 stays.
+- 2026-12-10T12:30Z done by enabling / checks: The check licenses:check-default (shared/tools/src/lib/licence-default.ts) fails a REUSE.toml that states a licence other than AGPL-3.0-or-later without a Departs from line; requirement aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture, its test and its companion exist; rule 1 of the skill is deleted from prose and rule 2 stays.

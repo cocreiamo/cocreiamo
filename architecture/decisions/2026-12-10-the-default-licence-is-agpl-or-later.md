@@ -26,6 +26,6 @@ The licence check of the work record 2026-12-10 needed the default stated once. 
 
 ## Decision
 
-1. The default is AGPL-3.0-or-later; the check `licenses:default-check` and the REUSE declarations name it.
+1. The default is AGPL-3.0-or-later; the check `licenses:check-default` and the REUSE declarations name it.
 2. A folder that departs from it says so in its own REUSE.toml with a line `# Departs from AGPL-3.0-or-later: <reason>`. The only departure of a folder of this repository is `releases/` (Apache-2.0): tools and actions that others include in their own projects, so they need a permissive licence.
 3. Files adopted from other projects keep their upstream licence (an `override` annotation); that is not a departure of the repository.

@@ -519,7 +519,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "findingsCarryTypeLocationAndScenario",
     ],
     "mise run licenses:check": ["R7"],
-    "mise run licenses:default-check": [
+    "mise run licenses:check-default": [
         "aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture",
     ],
     "mise run workflows:check": [
