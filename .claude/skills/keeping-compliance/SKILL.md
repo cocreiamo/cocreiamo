@@ -50,6 +50,7 @@ No status and no applicability is written by hand. Each item of a catalog points
 
 ## Questions to answer before proposing
 
+- Which component does the item belong to: the organization, the platform (the monorepos, the CI, the pipeline, the hosting) or a project (a product, a client site)? An item that belongs to several has evidence for each, and a client site's part is marked `client-sites` (the levels: `architecture/compliance/how-compliance-is-organized.md`, the list: `architecture/compliance/components.md`).
 - Which fact makes this item apply, and can a detector or a component show it instead of a question to the founder?
 - Which kind of evidence proves it, and can it fail?
 - Does the change make an item stop applying or lose evidence, and is there a decision of the founder that names it?

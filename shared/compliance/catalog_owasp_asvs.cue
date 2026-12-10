@@ -1715,7 +1715,7 @@ catalogs: {
 			"V6.8.4": {
 				"title":   "The identity provider's authentication strength is verified"
 				"level":   "level-2"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrator-signs-in-through-one-identity-provider"
 				"narrows": {
 					"all": [
 						{
@@ -1952,7 +1952,7 @@ catalogs: {
 			"V8.2.4": {
 				"title":   "Adaptive controls use environmental and contextual attributes"
 				"level":   "level-3"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrator-signs-in-through-one-identity-provider"
 				"narrows": {
 					"any": [
 						{
@@ -2013,7 +2013,7 @@ catalogs: {
 			"V8.4.2": {
 				"title":   "Administrative interfaces have several layers of security"
 				"level":   "level-3"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrator-signs-in-through-one-identity-provider"
 				"narrows": {
 					"any": [
 						{
@@ -3290,7 +3290,7 @@ catalogs: {
 			"V13.4.5": {
 				"title":   "Internal documentation and monitoring endpoints are not exposed"
 				"level":   "level-2"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrator-signs-in-through-one-identity-provider"
 				"narrows": {
 					"any": [
 						{

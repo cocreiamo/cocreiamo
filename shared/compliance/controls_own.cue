@@ -3054,8 +3054,8 @@ controls: {
 		}
 		"params": {}
 	}
-	"every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every": {
-		"title": "Every administrator signs in with a passkey through the single identity provider and every admin surface sits behind access."
+	"every-administrative-account-signs-in-with-a-passkey-or-a-second-factor": {
+		"title": "Every administrative account of the organization signs in with a passkey or a second factor."
 		"scf":   []
 		"applies": {
 			"any": [
@@ -3100,14 +3100,94 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "everyAdministratorSignsInWithAPasskeyThroughTheSingleIdentityProviderAndEvery"
-					"todo":        "ZAP; drift.yml; curl probe; scheduled workflow | infrastructure/*.tf, … Test: proposed: scheduled workflow reading GET /orgs/{org} two_factor_requirement_enabled and failing when …"
+					"kind": "attestation"
+					"attestation": "every-console-of-ours-asks-a-second-factor"
 				},
 				{
-					"kind":        "attestation"
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "attestation"
+						"requirement": "clientWordpressAdministratorsHavePersonalNamesGeneratedPasswordsAndTwoStepSign"
+						"todo":        "Two-step sign-in on the WordPress administrators of the client sites: not now (the founder, 2026-12-10)."
+					}
+				},
+			]
+		}
+		"params": {}
+	}
+	"every-administrator-signs-in-through-one-identity-provider": {
+		"title": "Every administrator signs in to every console of the organization through one identity provider, Google Workspace, and every admin surface of ours sits behind access."
+		"scf":   []
+		"applies": {
+			"any": [
+				{
+					"all": [
+						{
+							"any": [
+								{
+									"component": "organization"
+								},
+								{
+									"component": "product"
+								},
+							]
+						},
+						{
+							"detected": "oauth-or-oidc"
+						},
+					]
+				},
+				{
+					"component": "client-site"
+				},
+				{
+					"component": "organization"
+				},
+				{
+					"component": "private-monorepo"
+				},
+				{
+					"component": "product"
+				},
+				{
+					"component": "public-monorepo"
+				},
+				{
+					"component": "worker"
+				},
+			]
+		}
+		"evidence": {
+			"kind": "parts"
+			"parts": [
+				{
+					"kind": "attestation"
 					"attestation": "every-console-of-ours-asks-a-second-factor"
+				},
+				{
+					"kind": "pending"
+					"planned": "test"
+					"requirement": "googleCloudGrantsRolesOnlyToAccountsOfTheWorkspaceDirectory"
+					"todo": "Google Cloud: its consoles are entered with the Workspace account by construction, and the organization policy iam.allowedPolicyMemberDomains already refuses a role to an account of another directory (infrastructure/organization/tests/organization.tftest.hcl, run roles_only_to_accounts_of_known_directories). Test: give that run a requirement of the model and a failing companion (a plan with the list open); then this part is test evidence."
+				},
+				{
+					"kind": "pending"
+					"planned": "test"
+					"requirement": "cloudflareDashboardSignInGoesThroughTheWorkspace"
+					"todo": "Cloudflare: dashboard single sign-on is free on every plan since 2025-09-25 and takes an identity provider of Cloudflare Zero Trust, Google Workspace among them; it needs the email domain verified by a TXT record, and while the connector is on no password sign-in is left. The connector has no OpenTofu resource, so it is configured through the API as an entry of infrastructure/configured-by-hand.yaml. Test: a weekly read-only GET of /accounts/{account_id}/sso_connectors that fails when the connector of the company domain is missing or disabled."
+				},
+				{
+					"kind": "pending"
+					"planned": "test"
+					"requirement": "githubOrganizationRequiresASecondFactor"
+					"todo": "GitHub: single sign-on of an organization through SAML needs GitHub Enterprise Cloud, and the organization is on the Team plan. Proposed to the founder, not accepted: an exception for this part, with a passkey on every member as the compensating control. Test of the compensating control: a scheduled read of GET /orgs/{org} that fails when two_factor_requirement_enabled is false."
+				},
+				{
+					"kind": "pending"
+					"planned": "by-hand"
+					"requirement": "hostingerSignInIsLinkedToTheWorkspace"
+					"todo": "Hostinger: Google can be linked as a social sign-in of the account, but nothing lets the account require it, so the password stays. Proposed to the founder, not accepted: link the Workspace account, and an exception for what Hostinger cannot enforce, with a passkey or second factor on the account as the compensating control."
 				},
 				{
 					"kind": "client-sites"

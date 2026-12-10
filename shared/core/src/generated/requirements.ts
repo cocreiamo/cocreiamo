@@ -629,6 +629,7 @@ export type RequirementName =
     | "theBranchOfAMergedPullRequestIsDeleted"
     | "theBuildNeverChangesTheModuleLockFile"
     | "theCacheOfDownloadedToolsIsSavedOnlyFromTheDefaultBranch"
+    | "theComponentsOfComplianceArePublishedFromTheModel"
     | "theContractTestsOfEveryProviderRunAgainstItsConsumers"
     | "theDispatcherIsOffUntilTurnedOn"
     | "theDispatcherSendsOneNoticeWhenTheCapIsReached"
