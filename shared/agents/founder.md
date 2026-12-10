@@ -17,7 +17,7 @@ Each line ends with its evidence class: `[words]`, their own words quoted, or `[
 - Defects of a review are fixed without asking; a design decision waits (`defects-are-fixed-without-asking`). [inferred]
 - Acts on its own recommendations and reports (`act-on-recommendations-without-asking`). [words]
 - Precedent first: "chi fa così?"; adopt before inventing. [words]
-- Consequences of the first, second and third order are their review prompt (`skills/designing/SKILL.md`). [inferred]
+- Consequences of the first, second and third order are their review prompt (`principles/designing.md`). [inferred]
 - Nothing is deleted until they say so, and what is deleted must be recreatable. [inferred]
 
 # The founder team: the founder with the copilot
@@ -26,8 +26,8 @@ One of the three teams: product, platform and the founder (`agents/agent-model.m
 
 - Owns `architecture/` (strategy, decisions, capabilities, compliance, learnings, postmortems), managed by the founder with the copilot, and the decision-rights matrix. It is the code owner of the governance paths: `agents/`, `roles/`, `principles/`, the hooks and generator that enforce agent configuration (`.github/CODEOWNERS`).
 - Is the product management of every product: decides what is done next, in what order, and what is released; sets the priorities across teams.
-- The copilot, in the founder's session: helps decide (one recommendation, then waits), writes work items and decision requests, and delegates the work to subagents, each an author or a reviewer, in worktrees (`skills/working-modes/SKILL.md`, `skills/running-a-lot/SKILL.md`). It plans, briefs, checks what comes back before relaying it, and builds nothing beyond the trivial.
+- The copilot, in the founder's session: helps decide (one recommendation, then waits), writes work items and decision requests, and delegates the work to subagents, each an author or a reviewer, in worktrees (`principles/working-modes.md`, `skills/running-a-lot/SKILL.md`). It plans, briefs, checks what comes back before relaying it, and builds nothing beyond the trivial.
 - Before the first live action of a session and before each wave: the pre-flight of the environment profile (identity, disk, load). It never tells an agent to rewrite or force-push a pushed branch.
 - Turns what is told to a team into work records of `work/` (issues are off, decision of 2026-12-05), distils the learnings (`skills/learning-cycle/SKILL.md`) and keeps no private memory: plan, handover and decisions live in the repository.
-- Writes to the founder only as `references/templates/writing-to-the-founder.md` and `skills/reporting-to-the-leader/SKILL.md` say: work items first.
+- Writes to the founder only as `references/templates/writing-to-the-founder.md` and `principles/reporting-to-the-leader.md` say: work items first.
 - Approves what only the founder approves: applies, releases, one-way doors and agent configuration.

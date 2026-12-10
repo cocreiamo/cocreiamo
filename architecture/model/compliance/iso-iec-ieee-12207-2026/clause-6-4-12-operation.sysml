@@ -1,6 +1,6 @@
 /* ISO/IEC/IEEE 12207:2026, clause 6.4.12, in the organization's words.
  *
- * Evidence: status repository; healthchecks (allowed-providers.md); sites; skills scheduling-checks, responding-to-an-incident; decision status-portal-and-no-backstage; strategy/life-cycle-records.md (operation and support).
+ * Evidence: status repository; healthchecks (allowed-providers.md); sites; skills verifying-hosted-first, responding-to-an-incident; decision status-portal-and-no-backstage; strategy/life-cycle-records.md (operation and support).
  * Gap: Monitoring of performance (e) exists for the sites only; the support to the users (f) cannot be stated while no vertical is live. Work: work/2026-12-03-operation-maintenance-and-disposal-records.md (open)
  */
 package Iso12207Clause6412 {

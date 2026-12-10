@@ -4,7 +4,7 @@
 # risks, the gaps and the changes of the month, and opens ONE pull request with it, through a
 # maintained action that signs the commit with the App that proposes updates. The copilot brings
 # the record to the founder in chat; a month that has its record gets no second one
-# (skills/scheduling-checks). DISABLED in the import: no schedule, only `workflow_dispatch`, until the
+# (skills/verifying-hosted-first). DISABLED in the import: no schedule, only `workflow_dispatch`, until the
 # Environment `updates` is entered from this repository; with it, the schedule is
 # `cron: "17 6 1 * *"` (the first of each month).
 name: Review

@@ -133,6 +133,7 @@ export type RequirementName =
     | "aSimpleDynamicScanGivesABaseline"
     | "aSiteOrACacheIsAnsweredOnlyAtANameOfAZoneWeHold"
     | "aSiteRepositoryHoldsNoRequirementsModelOfItsOwn"
+    | "aSkillIsATaskWithAProcedure"
     | "assistantIdentityHoldsNoAdministratorPower"
     | "assistantsLoadABaselineOfSecureCodingRules"
     | "assumptionsFitOnePerson"

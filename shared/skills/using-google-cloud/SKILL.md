@@ -1,6 +1,6 @@
 ---
 name: using-google-cloud
-description: "Use when running gcloud or giving anything access to Google Cloud: gcloud configurations and which one is ours, the project property, IAM roles at least privilege, service accounts and their keys, and Workload Identity Federation from GitHub Actions."
+description: "Use when running gcloud or giving anything access to Google Cloud: which gcloud configuration to run under, the project property, IAM roles at least privilege, service accounts and their keys, and Workload Identity Federation from GitHub Actions."
 metadata:
   family: technology
   paths: ".github/workflows/**, **/*.tf, **/terragrunt.hcl, mise.toml"

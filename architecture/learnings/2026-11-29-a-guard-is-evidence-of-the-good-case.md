@@ -6,5 +6,5 @@ observed: "Three lots of one product each wrote a guard as a list of ways to fai
 evidence:
   - "Judgements of three lots of a product repository on 2026-11-29; the counts of passes are the coordinator's, from the review threads."
 proposed_home: "skill: designing-guards"
-status: "promoted to skills/designing-guards/SKILL.md at #20"
+status: "promoted to skills/writing-fitness-functions/SKILL.md at #20"
 ---

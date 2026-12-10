@@ -6,5 +6,5 @@ observed: "Entries of a product's component register were hidden from every read
 evidence:
   - "A judgement of a lot of a product repository on 2026-11-29; the finding named the hidden entries and the check that no longer saw them."
 proposed_home: "skill: designing-guards"
-status: "promoted to skills/designing-guards/SKILL.md at #20"
+status: "promoted to skills/writing-fitness-functions/SKILL.md at #20"
 ---

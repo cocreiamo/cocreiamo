@@ -13,7 +13,7 @@ satisfies-reason: "found by the audit of shared, the workflows and architecture;
 outcome: change
 links: []
 touches:
-  - "shared/skills/handling-denials/SKILL.md"
+  - "shared/principles/handling-denials.md"
   - "architecture/runbooks/"
   - "shared/hooks/README.md"
 ---

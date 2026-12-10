@@ -15,7 +15,7 @@ touches: []
 
 ## Description
 
-Claiming a work record is pushing its branch `work/<record file stem>`, which stays as visible proof of the claim (`skills/working-modes/SKILL.md`). A deleted or force-pushed `work/*` branch rewrites that proof. The setting is the platform's and needs the founder's approval before it is applied (`AGENTS.md`): a ruleset on every repository that has a `work/`, protecting the branches `work/*` from deletion and from force push.
+Claiming a work record is pushing its branch `work/<record file stem>`, which stays as visible proof of the claim (`principles/working-modes.md`). A deleted or force-pushed `work/*` branch rewrites that proof. The setting is the platform's and needs the founder's approval before it is applied (`AGENTS.md`): a ruleset on every repository that has a `work/`, protecting the branches `work/*` from deletion and from force push.
 
 Acceptance (rewritten 2026-12-09, founder: «si ok»): the ruleset exists as code in the platform repository; a force push to a `work/*` branch is refused; deletion after merge is allowed.
 

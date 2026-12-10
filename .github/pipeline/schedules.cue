@@ -155,7 +155,7 @@ readinessWorkflow: #Workflow & {
 	about: """
 		Once a week the readiness report counts every gap that may only fall, compares it with the report
 		committed last and writes ONE work record in work/, through ONE pull request that a lasting report
-		updates (skills/keeping-readiness, skills/scheduling-checks). Counts only: the repository is public.
+		updates (skills/keeping-readiness, skills/verifying-hosted-first). Counts only: the repository is public.
 		The job holds the App that proposes updates, in the Environment only the default branch enters, as
 		drift.yml does.
 		"""
@@ -275,7 +275,7 @@ dueWorkflow: #Workflow & {
 		The dates written in files become work records: once a day the shared scan writes a record for
 		each thing that falls due and opens ONE pull request with them, through a maintained action
 		that signs the commit with the App that proposes updates; nothing found leaves nothing
-		(skills/scheduling-checks). The Environment `updates` holds the App credentials (as in drift.yml),
+		(skills/verifying-hosted-first). The Environment `updates` holds the App credentials (as in drift.yml),
 		so it runs every day. A deadline is filed 30 days before and again 7 days before while its record
 		is open; a register that cannot be read fails the run (mise run due:records).
 		"""
@@ -321,7 +321,7 @@ reviewWorkflow: #Workflow & {
 		risks, the gaps and the changes of the month, and opens ONE pull request with it, through a
 		maintained action that signs the commit with the App that proposes updates. The copilot brings
 		the record to the founder in chat; a month that has its record gets no second one
-		(skills/scheduling-checks). DISABLED in the import: no schedule, only `workflow_dispatch`, until the
+		(skills/verifying-hosted-first). DISABLED in the import: no schedule, only `workflow_dispatch`, until the
 		Environment `updates` is entered from this repository; with it, the schedule is
 		`cron: "17 6 1 * *"` (the first of each month).
 		"""

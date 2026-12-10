@@ -1,6 +1,6 @@
 ---
 name: naming
-description: "Use when naming anything (a file, command, test, requirement, branch, commit, workflow, variable, label, image, capability) or adding a class of names: the one formula of each class and its check."
+description: "Use when creating a name of any kind (a file, command, test, requirement, branch, commit, workflow, variable, label, image, capability), adding a class of names, or when `mise run naming:check` fails: the formula of each class."
 paths:
   - "standards/naming.toml"
   - "mise-tasks/naming/**"

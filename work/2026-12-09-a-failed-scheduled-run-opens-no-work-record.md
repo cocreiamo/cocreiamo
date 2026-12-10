@@ -15,7 +15,7 @@ links: ["work/2026-12-04-wire-cost-and-status-alerts-to-the-backlog.md"]
 touches:
   - ".github/workflows/"
   - "shared/tests/test_workflows.py"
-  - "shared/skills/scheduling-checks/SKILL.md"
+  - "shared/skills/verifying-hosted-first/SKILL.md"
 ---
 
 # Only the drift workflow opens a work record when it fails; the other twelve scheduled ones do not

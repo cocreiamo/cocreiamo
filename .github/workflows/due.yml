@@ -2,7 +2,7 @@
 # The dates written in files become work records: once a day the shared scan writes a record for
 # each thing that falls due and opens ONE pull request with them, through a maintained action
 # that signs the commit with the App that proposes updates; nothing found leaves nothing
-# (skills/scheduling-checks). The Environment `updates` holds the App credentials (as in drift.yml),
+# (skills/verifying-hosted-first). The Environment `updates` holds the App credentials (as in drift.yml),
 # so it runs every day. A deadline is filed 30 days before and again 7 days before while its record
 # is open; a register that cannot be read fails the run (mise run due:records).
 name: Due
