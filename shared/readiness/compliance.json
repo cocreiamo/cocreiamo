@@ -2036,6 +2036,227 @@
                     "evidence": ["pending:periodic"]
                 }
             }
+        },
+        "gdpr": {
+            "version": "Regulation (EU) 2016/679",
+            "items": {
+                "GDPR-5-1a": {
+                    "control": "every-processing-is-described-in-a-complete-privacy-notice",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-5-1b": {
+                    "control": "every-processing-has-a-recorded-purpose",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-5-1c": {
+                    "control": "a-product-collects-only-the-data-its-purpose-needs",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-5-1d": {
+                    "control": "a-data-subject-request-is-answered-within-one-month",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-5-1e": {
+                    "control": "a-clients-data-is-kept-for-a-declared-period",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:aClientsDataIsKeptForADeclaredPeriod"
+                    ]
+                },
+                "GDPR-5-1f": {
+                    "control": "personal-data-stores-are-protected-and-restorable",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-5-2": {
+                    "control": "every-legal-and-contractual-duty-maps-to-one-requirement-with-a-test",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-6": {
+                    "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-7": {
+                    "control": "consent-is-provable-and-as-easy-to-withdraw-as-to-give",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "GDPR-9": {
+                    "control": "every-processing-record-declares-its-special-category-status",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "GDPR-12": {
+                    "control": "a-data-subject-request-is-answered-within-one-month",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-13": {
+                    "control": "every-collection-of-personal-data-links-a-complete-privacy-notice",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-14": {
+                    "control": "data-obtained-from-other-sources-is-declared-and-notified",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-15": {
+                    "control": "a-person-can-obtain-access-and-a-copy-of-their-data",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "GDPR-16": {
+                    "control": "a-person-can-have-inaccurate-data-rectified",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "GDPR-17": {
+                    "control": "a-clients-data-is-erased-when-asked",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:aClientsDataIsErasedWhenAsked"
+                    ]
+                },
+                "GDPR-18": {
+                    "control": "a-data-subject-request-is-answered-within-one-month",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-19": {
+                    "control": "recipients-are-told-of-a-rectification-erasure-or-restriction",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-20": {
+                    "control": "personal-data-is-exportable-in-a-machine-readable-format",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "GDPR-21": {
+                    "control": "a-data-subject-request-is-answered-within-one-month",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-22": {
+                    "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-24": {
+                    "control": "every-security-policy-names-the-requirements-and-tests-that-enforce-it",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-25": {
+                    "control": "data-protection-by-design-and-default-is-a-gate-of-every-site-and-product",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-26": {
+                    "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-28": {
+                    "control": "every-processor-relationship-has-a-signed-data-processing-agreement",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-30": {
+                    "control": "a-current-record-of-processing-exists-for-every-activity-and-client",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-31": {
+                    "control": "the-supervisory-authority-can-reach-a-named-contact-and-get-the-records",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "GDPR-32": {
+                    "control": "security-of-processing-measures-are-listed-and-each-has-a-test",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "GDPR-33-1": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-33-5": {
+                    "control": "every-incident-record-carries-classification-significance-and-report-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "GDPR-34": {
+                    "control": "clients-and-affected-people-are-told-without-undue-delay-of-an-incident-or-threat",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-35": {
+                    "control": "new-processing-of-personal-data-is-screened-for-high-risk-before-it-starts",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "GDPR-36": {
+                    "control": "high-risk-processing-needs-a-dpia-and-an-authority-consultation-before-it-starts",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-37": {
+                    "control": "the-need-for-a-data-protection-officer-is-assessed-and-recorded-every-year",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "GDPR-44": {
+                    "control": "every-transfer-of-personal-data-outside-the-eea-has-a-recorded-legal-basis",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
+                    "evidence": ["pending:periodic"]
+                }
+            }
         }
     }
 }
