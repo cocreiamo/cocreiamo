@@ -24,10 +24,14 @@ TF_PLUGIN_CACHE_DIR = "{{config_root}}/.cache/plugins"
 # The rulesets of tflint (.tflint.hcl) are installed here, never beside the code.
 TFLINT_PLUGIN_DIR = "{{config_root}}/.cache/tflint-plugins"
 
+[tasks."caches:prepare"]
+description = "Create the cache folders the [env] names, which OpenTofu refuses to start without"
+run = "node tools/src/bin/caches-prepare.ts"
+
 [tasks."code:check"]
 description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
+depends = ["caches:prepare"]
 run = [
-  "mkdir -p .cache/plugins",
   "tofu fmt -check -recursive",
   "terragrunt hcl fmt --check",
   "tflint --init",
@@ -37,6 +41,7 @@ run = [
 
 [tasks."dag:show"]
 description = "Print the graph of the units, in DOT: which unit applies after which (the dependency blocks of the units)"
+depends = ["caches:prepare"]
 run = "terragrunt dag graph --no-tips"
 
 [tasks."model:check"]
@@ -62,7 +67,7 @@ run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools"
 
 [tasks.format]
 description = "Write the generated files, then format the repository's files"
-depends = ["generate"]
+depends = ["caches:prepare", "generate"]
 run = ["tofu fmt -recursive", "terragrunt hcl fmt"]
 
 [tasks.check]
