@@ -20,6 +20,7 @@ Technology skills are shared, named `using-<tool>` and loaded by the paths they 
 - Design by the four orders: state the problem first, separate known from assumed, choose what is cheapest to reverse, bound every resource, fail loudly, one fact one home; then the consequences, the structure, and the rules about rules (`principles/designing.md`).
 - A refusal is a fact about the environment: stop that step, carry on with the independent work, never reach the denied effect by another route, never run for another agent what it was denied (`principles/handling-denials.md`).
 - A report starts with which tasks of the backlog moved and how many remain, and is written for a reader who was not there (`principles/reporting-to-the-leader.md`).
+- Content, ledger and logs are three flows that never overlap: the tenant store holds the content, an immutable ledger only metadata, logs only infrastructure debugging with the W3C trace id and no user text (`principles/content-ledger-and-logs-are-three-flows.md`).
 - One method, two modes: the assistant on the developer's machine and the autonomous agent in GitHub Actions; hand-off goes through a record and the two identities never mix (`principles/working-modes.md`).
 - A new rule lives where its kind says: an enforceable rule is a check, a hook or a generator first; an always-true principle is one line here; only know-how for a task is a skill (`skills/writing-standards/SKILL.md`, rule 22).
 
