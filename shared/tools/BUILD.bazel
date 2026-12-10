@@ -152,6 +152,7 @@ ts_project(
         "tests/helpers/model.ts",
         "tests/helpers/pair.ts",
         "tests/helpers/python.ts",
+        "tests/helpers/reuse.ts",
         "tests/helpers/run-tool.ts",
         "tests/helpers/scratch-repo.ts",
         "tests/helpers/standins.ts",

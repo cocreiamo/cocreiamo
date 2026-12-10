@@ -131,6 +131,7 @@ ts_project(
         ":node_modules/vitest",
         ":tools",
         "//shared/core",
+        "//shared/tools",
     ],
 )
 
