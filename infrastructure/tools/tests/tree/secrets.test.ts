@@ -1,6 +1,6 @@
 // No name of a tenant in clear, no secret in clear. The structure of the encrypted files is read as
 // sops leaves it (the keys in clear, the values encrypted); nothing here decrypts a file.
-import { execFileSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -172,10 +172,16 @@ test("test_no_secret_in_clear_in_repository_detects_violation", () => {
         join(directory, "key.pem"),
         `-----BEGIN ${"PRIVATE"} KEY-----\n${body}\n-----END ${"PRIVATE"} KEY-----\n`,
     );
-    execFileSync("git", [...git, "add", "-A"], { cwd: directory });
-    execFileSync("git", [...git, "commit", "-q", "-m", "x"], {
-        cwd: directory,
-    });
+    for (const step of [
+        ["add", "-A"],
+        ["commit", "-q", "-m", "x"],
+    ]) {
+        const result = commandRunner.run("git", [...git, ...step], {
+            cwd: directory,
+        });
+        if (result.status !== 0)
+            throw new Error(`git ${step.join(" ")} failed: ${result.stderr}`);
+    }
     expect(scan(directory).status).not.toBe(0);
     rmSync(directory, { recursive: true, force: true });
 });

@@ -1,5 +1,5 @@
 // What the tests that read the repository share: where the folder and the monorepo are, and the files of each.
-import { execFileSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
@@ -39,11 +39,14 @@ export function filesUnder(
 export function repositoryTexts(
     root: string = INFRASTRUCTURE,
 ): Record<string, string> {
-    const listed = execFileSync(
+    const listing = commandRunner.run(
         "git",
         ["ls-files", "--cached", "--others", "--exclude-standard", "-z"],
-        { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 },
+        { cwd: root, maxBuffer: 256 * 1024 * 1024 },
     );
+    if (listing.status !== 0)
+        throw new Error(`git ls-files failed: ${listing.stderr}`);
+    const listed = listing.stdout;
     const found: Record<string, string> = {};
     for (const name of listed.split("\0").filter(Boolean)) {
         const path = join(root, name);
@@ -77,28 +80,28 @@ export function run(
     args: readonly string[],
     cwd: string = INFRASTRUCTURE,
 ) {
-    try {
-        const stdout = execFileSync(command, [...args], {
-            cwd,
-            encoding: "utf8",
-            stdio: ["ignore", "pipe", "pipe"],
-        });
-        return { status: 0, output: stdout };
-    } catch (error) {
-        const failure = error as {
-            status?: number;
-            stdout?: string;
-            stderr?: string;
-        };
-        return {
-            status: failure.status ?? 1,
-            output: `${failure.stdout ?? ""}${failure.stderr ?? ""}`,
-        };
-    }
+    const result = commandRunner.run(command, args, {
+        cwd,
+        stdio: ["ignore", "pipe", "pipe"],
+    });
+    return result.status === 0 && result.error === undefined
+        ? { status: 0, output: result.stdout }
+        : {
+              status: result.status ?? 1,
+              output: `${result.stdout}${result.stderr}`,
+          };
 }
 
 export function throwaway(path: string): string[] {
-    execFileSync("git", ["init", "-q", "-b", "main", path]);
+    const created = commandRunner.run("git", [
+        "init",
+        "-q",
+        "-b",
+        "main",
+        path,
+    ]);
+    if (created.status !== 0)
+        throw new Error(`git init ${path} failed: ${created.stderr}`);
     return [
         "-c",
         "user.email=t@example.org",

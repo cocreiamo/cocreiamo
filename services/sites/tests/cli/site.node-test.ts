@@ -2,7 +2,7 @@
 // (s3-stand-in.ts): the real S3 client is never given a socket.
 
 import assert from "node:assert/strict";
-import { spawnSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -47,8 +47,7 @@ function site(
     args: string[],
     { now = "2026-12-01T10:00:00Z", page = "1000", env = {} }: { now?: string; page?: string; env?: Record<string, string> } = {},
 ) {
-    return spawnSync(process.execPath, ["--import", STAND_IN, SITE, ...args], {
-        encoding: "utf8",
+    return commandRunner.run(process.execPath, ["--import", STAND_IN, SITE, ...args], {
         env: {
             ...(process.env["PATH"] === undefined ? {} : { PATH: process.env["PATH"] }),
             SITE_BUCKET: "site-bucket",

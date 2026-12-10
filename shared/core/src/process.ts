@@ -13,7 +13,7 @@
 //
 // It imports nothing of this repository, so a Bazel target that needs only it carries one file.
 import * as child from "node:child_process";
-import { accessSync, constants } from "node:fs";
+import { accessSync, constants, realpathSync } from "node:fs";
 import { delimiter, isAbsolute, join } from "node:path";
 
 /** The most children that run at once, asynchronously started. */
@@ -46,9 +46,18 @@ export function cleanEnvironment(
 
 const found = new Map<string, string>();
 
-/** The absolute path of a program: Node is this process's own, a path stays, a name is looked for on the clean PATH once per PATH. */
+/** The binary of the Node that runs: under Bazel the patches of rules_js make `process.execPath` the launcher script, which needs the variables a child does not get. */
+export function realNode(): string {
+    try {
+        return realpathSync("/proc/self/exe");
+    } catch {
+        return process.execPath;
+    }
+}
+
+/** The absolute path of a program: Node is this process's own binary (named, or given as `process.execPath`), a path stays, a name is looked for on the clean PATH once per PATH. */
 export function resolveProgram(program: string, path: string): string {
-    if (program === "node") return process.execPath;
+    if (program === "node" || program === process.execPath) return realNode();
     if (isAbsolute(program) || program.includes("/")) return program;
     const key = `${path}\0${program}`;
     const known = found.get(key);

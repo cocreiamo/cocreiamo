@@ -2,7 +2,7 @@
 // `js_binary` the bare name is the launcher script of rules_js, which stands first on the PATH of every
 // child and starts the node it was given; a child that starts `node` through it can start itself again,
 // without end. The path of the running Node is the one program that cannot be that script.
-import { execFileSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -35,13 +35,21 @@ export function bareNodeFaults(file: string, text: string): string[] {
         );
 }
 
-const SOURCES = (): string[] =>
-    execFileSync("git", ["-C", MONOREPO, "ls-files", "*.ts", "*.mts"], {
-        encoding: "utf8",
-    })
+const SOURCES = (): string[] => {
+    const listed = commandRunner.run("git", [
+        "-C",
+        MONOREPO,
+        "ls-files",
+        "*.ts",
+        "*.mts",
+    ]);
+    if (listed.status !== 0)
+        throw new Error(`git -C ${MONOREPO} ls-files failed: ${listed.stderr}`);
+    return listed.stdout
         .split("\n")
         .filter((f) => f !== "" && !f.startsWith("third_party/"))
         .filter((f) => f !== "shared/tools/tests/tree/bare-node.test.ts");
+};
 
 test("no TypeScript file starts a program named node", () => {
     const sources = SOURCES();

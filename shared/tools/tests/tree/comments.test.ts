@@ -1,6 +1,6 @@
 // The comments of the repository (skills/writing-comments/SKILL.md). The logic is in
 // src/lib/comments-check.ts, a function of its inputs; the companion feeds it wrong comments.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { resolve } from "node:path";
 
 import { expect } from "vitest";
@@ -76,9 +76,11 @@ verifies(
         write(repo, ".gitignore", "dist/\n");
         for (const directory of ["dist", "shared", "third_party/lib"])
             write(repo, `${directory}/built.py`, "# value = other(2)\n");
-        const result = spawnSync(process.execPath, [ENTRY, "--root", repo], {
-            encoding: "utf8",
-        });
+        const result = commandRunner.run(process.execPath, [
+            ENTRY,
+            "--root",
+            repo,
+        ]);
         expect(result.status).toBe(1);
         expect(result.stdout).toContain("x.py:2: commented-out code");
         expect(result.stdout).toContain("delete it");
