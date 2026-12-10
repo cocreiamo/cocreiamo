@@ -255,13 +255,11 @@ driftWorkflow: #Workflow & {
 					"permission-contents":      "write"
 					"permission-pull-requests": "write"
 				}},
-				// One open pull request at a time: a difference that lasts updates it. The task writes the record and
-				// says the branch; the action commits it signed.
+				// One branch for every drift: the action opens the pull request or updates the open one. The task writes the record.
 				#Run & {
 					id: "record"
 					env: {
-						GH_TOKEN: "${{ github.token }}"
-						RUN:      "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+						RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 					}
 					run: "mise run pipeline:drift-report -- .cache/pipeline/summary.md \"$RUN\""
 				},
@@ -269,7 +267,7 @@ driftWorkflow: #Workflow & {
 					token:          "${{ steps.token.outputs.token }}"
 					"sign-commits": true
 					"add-paths":    "infrastructure/work"
-					branch:         "${{ steps.record.outputs.branch }}"
+					branch:         "drift/open"
 					"commit-message": """
 						chore: record the drift seen on ${{ steps.record.outputs.day }}
 

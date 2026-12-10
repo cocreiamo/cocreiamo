@@ -41,6 +41,6 @@ run "the_shipped_file_has_every_key" {
 
   assert {
     condition     = length(output.unfilled) == 0
-    error_message = "The shipped contract has every value written: run `mise run cells:generate-inputs` and commit it."
+    error_message = "The shipped contract has every value written: write the four values in contract.json and commit it."
   }
 }

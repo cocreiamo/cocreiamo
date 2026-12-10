@@ -94,14 +94,14 @@ const hasInputs = specOf({
             .filter((c) => c.inputs === undefined)
             .map(
                 (c) =>
-                    `${c.name}: run \`mise run cells:generate-inputs\` and commit the inputs of the cells`,
+                    `${c.name}: write its inputs.enc.yaml with sops (docs/runbooks/cells.md)`,
             ),
     conforming: all,
     violating: [
         {
             input: withOne((cell) => ({ ...cell, inputs: undefined })),
             violations: [
-                `${all[0]?.name ?? ""}: run \`mise run cells:generate-inputs\` and commit the inputs of the cells`,
+                `${all[0]?.name ?? ""}: write its inputs.enc.yaml with sops (docs/runbooks/cells.md)`,
             ],
         },
     ],

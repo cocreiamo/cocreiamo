@@ -4,18 +4,10 @@ import { join } from "node:path";
 
 import { expect } from "vitest";
 
-import {
-    driftReport,
-    logOf,
-    openDrift,
-} from "../../src/pipeline/drift-report.ts";
+import { driftReport } from "../../src/pipeline/drift-report.ts";
 import { fake, tree, variant } from "./support.ts";
 
-const OLD_RECORD = Buffer.from("---\n\n# X\n\n## Log\n\n- old\n").toString(
-    "base64",
-);
-
-function run(openPr: string) {
+function run() {
     const root = tree();
     const cwd = join(root, "tree");
     mkdirSync(cwd);
@@ -23,14 +15,9 @@ function run(openPr: string) {
     writeFileSync(join(root, "summary.md"), "### Plan\n\n**dns**: no change\n");
     const f = fake({
         root: cwd,
-        env: { GITHUB_REPOSITORY: "x/y", GITHUB_OUTPUT: output },
-        respond: (call) => {
-            if (call.program === "git") return { status: 128 };
-            if (call.line.startsWith("gh pr list")) return { stdout: openPr };
-            if (call.line.includes("--jq .content"))
-                return { stdout: OLD_RECORD };
-            return undefined;
-        },
+        env: { GITHUB_OUTPUT: output },
+        respond: (call) =>
+            call.program === "git" ? { status: 128 } : undefined,
     });
     return {
         f,
@@ -72,39 +59,21 @@ const outputs = (file: string): Record<string, string> =>
 variant(
     "test_drift_reported_in_one_pull_request",
     async () => {
-        const first = run("");
+        const first = run();
         expect(await first.done()).toBe(0);
+        expect(
+            first.f.calls.map((c) => c.line).filter((c) => c.startsWith("gh")),
+        ).toEqual([]);
         expect(driftCallsFaults(first.f.calls.map((c) => c.line))).toEqual([]);
         const out = outputs(first.output);
-        expect(out["branch"]).toBe("drift/2026-12-09");
-        expect(out["number"]).toBe("");
         const [name] = readdirSync(join(first.cwd, "work"));
         expect(out["record"]).toBe(`work/${name}`);
+        expect(out["day"]).toBe("2026-12-09");
         const text = readFileSync(join(first.cwd, "work", name ?? ""), "utf8");
         expect(text).toContain("type: problem-report");
         expect(text).toContain("**dns**: no change");
         expect(text.trimEnd().split("\n").at(-1)).toMatch(/^- /);
         expect(readdirSync(join(first.cwd, "work"))).not.toContain("INDEX.md");
-
-        // While a pull request of a drift is open, its branch and record are the ones written: the
-        // action updates it, no second one is opened.
-        const second = run(
-            '[{"number": 7, "headRefName": "drift/2026-12-01"}]',
-        );
-        expect(await second.done()).toBe(0);
-        expect(driftCallsFaults(second.f.calls.map((c) => c.line))).toEqual([]);
-        const again = outputs(second.output);
-        expect(again["branch"]).toBe("drift/2026-12-01");
-        expect(again["number"]).toBe("7");
-        const record = readFileSync(
-            join(
-                second.cwd,
-                "work",
-                "2026-12-01-drift-the-resources-differ-from-the-code.md",
-            ),
-            "utf8",
-        );
-        expect(record).toContain("- old\n- 2026-12-09T10:20Z");
     },
     () => {
         expect(
@@ -119,22 +88,5 @@ variant(
         ).toBeGreaterThan(0);
         expect(driftCallsFaults(["gh issue create"]).length).toBeGreaterThan(0);
         expect(driftCallsFaults(["gh pr list --state open"])).toEqual([]);
-    },
-);
-
-variant(
-    "test_the_log_of_the_record_keeps_the_earlier_days",
-    () => {
-        expect(logOf("a\n\n## Log\n\n- one\n- two\n")).toBe("- one\n- two");
-        expect(
-            openDrift(
-                '[{"number":1,"headRefName":"feat/x"},{"number":2,"headRefName":"drift/d"}]',
-            )?.number,
-        ).toBe(2);
-    },
-    () => {
-        expect(logOf("no log here")).toBe("");
-        expect(openDrift('[{"number":1,"headRefName":"feat/x"}]')).toBeNull();
-        expect(openDrift("")).toBeNull();
     },
 );

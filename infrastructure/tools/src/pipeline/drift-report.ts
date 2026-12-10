@@ -1,47 +1,18 @@
-// Writes a drift as a problem report for the pull request the workflow opens, or updates when one is open (ADR-0010).
+// Writes a drift as the problem report of the pull request the workflow opens (ADR-0010).
 //
 // Usage: pipeline-drift-report <summary file> <run url>
 //
-// The summary is the one the plan wrote: addresses and actions, never a value (ADR-0008). It becomes
-// the evidence of a work record of type problem report under work/, on the branch drift/<date>, in a
-// pull request. While such a pull request is open, a drift that lasts updates its record and does
-// not open another. This task only writes the record in the working tree and says the branch and
-// the day in GITHUB_OUTPUT; the step that follows in the workflow commits them, signed, and opens or
-// updates the pull request (with the token of the App that proposes updates).
-//
-// Needs GH_TOKEN (to read the open pull request) and GITHUB_REPOSITORY. The index of the records is
-// generated and never committed. It runs in the folder `infrastructure/` of the monorepo: the files
-// are written there.
+// The summary is the one the plan wrote: addresses and actions, never a value (ADR-0008). It becomes the
+// evidence of a work record of type problem report under work/. The pull request is the one branch
+// `drift/open` of peter-evans/create-pull-request, which opens it or updates the open one and signs the
+// commit; this task only writes the record in the working tree and says its day and file in GITHUB_OUTPUT.
+// It runs in the folder `infrastructure/`: the files are written there.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { type Context, finish, refuse, writeOutput } from "./context.ts";
 
 const WHO = "platform / drift-check (none)";
-
-export interface OpenDrift {
-    readonly number: number;
-    readonly headRefName: string;
-}
-
-/** The first open pull request whose branch is a drift's, if any. */
-export function openDrift(listing: string): OpenDrift | null {
-    const found = (
-        JSON.parse(listing === "" ? "[]" : listing) as OpenDrift[]
-    ).find((pull) => pull.headRefName.startsWith("drift/"));
-    return found ?? null;
-}
-
-/** What the record says of the earlier days, from its `## Log` heading on without the heading and the blank line. */
-export function logOf(before: string): string {
-    const lines = before.split("\n");
-    const at = lines.indexOf("## Log");
-    if (at === -1) return "";
-    return lines
-        .slice(at + 2)
-        .join("\n")
-        .replace(/\n+$/, "");
-}
 
 export function record(
     day: string,
@@ -83,71 +54,17 @@ export function driftReport(
         if (summary === undefined || summary === "")
             refuse(1, "the summary file");
         if (run === undefined || run === "") refuse(1, "the run url");
-        const repository = context.env["GITHUB_REPOSITORY"];
-        if (repository === undefined || repository === "")
-            refuse(1, "GITHUB_REPOSITORY is not set");
         const now = `${context.now().toISOString().slice(0, 16)}Z`;
-        let day = now.slice(0, 10);
-
-        const listed = context.exec("gh", [
-            "pr",
-            "list",
-            "--repo",
-            repository,
-            "--state",
-            "open",
-            "--base",
-            "main",
-            "--json",
-            "number,headRefName",
-        ]);
-        const open =
-            listed.status === 0 ? openDrift(listed.stdout.trim()) : null;
-        let number = "";
-        let branch = `drift/${day}`;
-        if (open !== null) {
-            number = String(open.number);
-            branch = open.headRefName;
-            day = branch.slice("drift/".length);
-        }
-        // The path of this folder from the root of the repository; empty outside one.
-        const shown = context.exec("git", ["rev-parse", "--show-prefix"], {
-            cwd: context.cwd,
-        });
-        const prefix = shown.status === 0 ? shown.stdout.trim() : "";
+        const day = now.slice(0, 10);
         const file = `work/${day}-drift-the-resources-differ-from-the-code.md`;
-
-        let log = `- ${now}, ${WHO}: opened by the daily drift check, ${run}.`;
-        if (number !== "") {
-            const content = context.exec("gh", [
-                "api",
-                `repos/${repository}/contents/${prefix}${file}?ref=${branch}`,
-                "--jq",
-                ".content",
-            ]);
-            if (content.status !== 0)
-                refuse(
-                    1,
-                    "the record of the open pull request could not be read",
-                );
-            const before = Buffer.from(
-                content.stdout.trim(),
-                "base64",
-            ).toString("utf8");
-            log = `${logOf(before)}\n- ${now}, ${WHO}: still different, ${run}.`;
-        }
+        const log = `- ${now}, ${WHO}: found by the daily drift check, ${run}.`;
 
         mkdirSync(join(context.cwd, "work"), { recursive: true });
         writeFileSync(
             join(context.cwd, file),
             record(day, WHO, readFileSync(summary, "utf8"), log),
         );
-        for (const line of [
-            `branch=${branch}`,
-            `day=${day}`,
-            `record=${file}`,
-            `number=${number}`,
-        ])
+        for (const line of [`day=${day}`, `record=${file}`])
             writeOutput(context, line);
         return 0;
     });
