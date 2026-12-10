@@ -175,13 +175,29 @@ fitness("aTraitWithoutObligationsIsReviewedByItsDate", {
 fitness("aDroppedTraitNeedsADecisionOfTheFounder", {
     check: (after: Pick<Model, "things" | "traits" | "presets">) =>
         droppedTraitFaults(
-            { ...tiny, things: { a: thing({ preset: "site", traits: ["plugins"] }), b: thing({ traits: ["web"] }) } },
+            {
+                ...tiny,
+                things: {
+                    a: thing({ preset: "site", traits: ["plugins"] }),
+                    b: thing({ traits: ["web"] }),
+                },
+            },
             after,
         ),
     conforming: {
         ...tiny,
         things: {
-            a: thing({ preset: "site", traits: [], removes: [{ trait: "plugins", decision: "2026-12-09-frameworks-map-to-one-set-of-controls-and-anima-starts-at-zero-debt" }] }),
+            a: thing({
+                preset: "site",
+                traits: [],
+                removes: [
+                    {
+                        trait: "plugins",
+                        decision:
+                            "2026-12-09-frameworks-map-to-one-set-of-controls-and-anima-starts-at-zero-debt",
+                    },
+                ],
+            }),
             b: thing({ traits: ["web"] }),
         },
     },
@@ -197,9 +213,32 @@ fitness("aDroppedTraitNeedsADecisionOfTheFounder", {
 describe("the obligations of a thing", () => {
     test("the strictest parameter wins whichever trait brings it", () => {
         const [o] = union([
-            ["a", profile([sel("x/1", { days: { value: 30, unit: "days", stricter: "lower" } })])],
-            ["b", profile([sel("x/1", { days: { value: 7, unit: "days", stricter: "lower" }, years: { value: 5, unit: "years", stricter: "higher" } })])],
-            ["c", profile([sel("x/1", { days: { value: 14, unit: "days", stricter: "lower" }, years: { value: 10, unit: "years", stricter: "higher" } })])],
+            [
+                "a",
+                profile([
+                    sel("x/1", {
+                        days: { value: 30, unit: "days", stricter: "lower" },
+                    }),
+                ]),
+            ],
+            [
+                "b",
+                profile([
+                    sel("x/1", {
+                        days: { value: 7, unit: "days", stricter: "lower" },
+                        years: { value: 5, unit: "years", stricter: "higher" },
+                    }),
+                ]),
+            ],
+            [
+                "c",
+                profile([
+                    sel("x/1", {
+                        days: { value: 14, unit: "days", stricter: "lower" },
+                        years: { value: 10, unit: "years", stricter: "higher" },
+                    }),
+                ]),
+            ],
         ]);
         expect(o?.params["days"]?.value).toBe(7);
         expect(o?.params["years"]?.value).toBe(10);
@@ -208,24 +247,48 @@ describe("the obligations of a thing", () => {
 
     test("two static sites differ by their traits, and a preset neither forces nor hides", () => {
         const plain = thing({ preset: "static-site" });
-        const shop = thing({ preset: "static-site", traits: ["sells-to-consumers"], facts: { ...plain.facts, payments: true } });
+        const shop = thing({
+            preset: "static-site",
+            traits: ["sells-to-consumers"],
+            facts: { ...plain.facts, payments: true },
+        });
         expect(traitsOf(plain, model.presets)).toEqual(["serves-public-eu"]);
-        expect(traitsOf(shop, model.presets)).toEqual(["eaa-service-provider", "sells-to-consumers", "serves-public-eu", "takes-payments"]);
-        expect(obligationsOf(model, shop).length).toBeGreaterThan(obligationsOf(model, plain).length);
+        expect(traitsOf(shop, model.presets)).toEqual([
+            "eaa-service-provider",
+            "sells-to-consumers",
+            "serves-public-eu",
+            "takes-payments",
+        ]);
+        expect(obligationsOf(model, shop).length).toBeGreaterThan(
+            obligationsOf(model, plain).length,
+        );
     });
 
     test("a trait the facts bring cannot be removed, and a microenterprise brings no accessibility act", () => {
         const micro = thing({
             traits: ["sells-to-consumers"],
             removes: [{ trait: "collects-personal-data", decision: "x" }],
-            facts: { countries: ["IT"], data_categories: ["contact"], payments: false, size_class: "micro", sector: "health" },
+            facts: {
+                countries: ["IT"],
+                data_categories: ["contact"],
+                payments: false,
+                size_class: "micro",
+                sector: "health",
+            },
         });
-        expect(traitsOf(micro, model.presets)).toEqual(["collects-personal-data", "country-it", "sector-health", "sells-to-consumers"]);
+        expect(traitsOf(micro, model.presets)).toEqual([
+            "collects-personal-data",
+            "country-it",
+            "sector-health",
+            "sells-to-consumers",
+        ]);
     });
 
     test("on a thing of ours the client's share is ours", () => {
         const ours = thing({ kind: "own-site", traits: ["serves-public-eu"] });
-        expect(new Set(obligationsOf(model, ours).map((o) => o.owner))).toEqual(new Set(["us"]));
+        expect(new Set(obligationsOf(model, ours).map((o) => o.owner))).toEqual(
+            new Set(["us"]),
+        );
     });
 
     test("the statement and the onboarding are computed from the same traits", () => {
@@ -234,7 +297,9 @@ describe("the obligations of a thing", () => {
         const text = statement(model, "anima", anima, catalogs);
         expect(text).toContain("| cra/CRA-13-8-support |");
         expect(text).toContain("support years 5 years");
-        expect(onboarding(model, "anima", anima)[0]).toContain("anima: 8 traits");
+        expect(onboarding(model, "anima", anima)[0]).toContain(
+            "anima: 8 traits",
+        );
     });
 });
 
@@ -250,7 +315,12 @@ describe("the regulatory watch", () => {
         },
     };
     test("a review or a date within the lead time and a changed source each file one record, once", () => {
-        const items = watched(tracked, "2026-12-10", new Map([["https://example.org/a", "aaa"]]), new Map([["https://example.org/a", "bbb"]]));
+        const items = watched(
+            tracked,
+            "2026-12-10",
+            new Map([["https://example.org/a", "aaa"]]),
+            new Map([["https://example.org/a", "bbb"]]),
+        );
         expect(items.map((i) => i.source)).toEqual([
             "regulatory-watch:law:review:2027-01-05",
             "regulatory-watch:law:date:2026-12-20",
@@ -261,7 +331,12 @@ describe("the regulatory watch", () => {
         expect(watchRecords(first, items, "2026-12-11")).toEqual([]);
     });
     test("a source read for the first time, or not read, files nothing", () => {
-        const items = watched({ law: { ...tracked.law, next_review: "2027-06-01", dates: [] } }, "2026-12-10", new Map(), new Map([["https://example.org/a", "bbb"]]));
+        const items = watched(
+            { law: { ...tracked.law, next_review: "2027-06-01", dates: [] } },
+            "2026-12-10",
+            new Map(),
+            new Map([["https://example.org/a", "bbb"]]),
+        );
         expect(items).toEqual([]);
     });
 });

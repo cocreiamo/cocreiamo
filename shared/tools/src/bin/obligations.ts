@@ -35,9 +35,13 @@ function loadModel(root: string, extraThings: readonly string[]): Model {
     const model = JSON.parse(readFileSync(join(root, MODEL), "utf8")) as Model;
     const things: Record<string, Thing> = { ...model.things };
     for (const file of extraThings) {
-        const more = JSON.parse(readFileSync(file, "utf8")) as Record<string, Thing>;
+        const more = JSON.parse(readFileSync(file, "utf8")) as Record<
+            string,
+            Thing
+        >;
         for (const [id, thing] of Object.entries(more)) {
-            if (id in things) throw new Error(`${file}: ${id} is declared twice`);
+            if (id in things)
+                throw new Error(`${file}: ${id} is declared twice`);
             things[id] = thing;
         }
     }
@@ -51,7 +55,10 @@ function loadCatalogs(root: string, model: Model): Catalogs {
         .toSorted()
         .map((f) => {
             const path = join(dir, f);
-            return parseTomlText(path, readFileSync(path, "utf8")) as unknown as CatalogFile;
+            return parseTomlText(
+                path,
+                readFileSync(path, "utf8"),
+            ) as unknown as CatalogFile;
         });
     return catalogsFrom(files, model.legal);
 }
@@ -59,20 +66,36 @@ function loadCatalogs(root: string, model: Model): Catalogs {
 /** The model at a base revision, or null where it did not exist yet; an unknown revision fails. */
 function baseModel(root: string, base: string): Model | null {
     try {
-        capture("git", ["rev-parse", "--verify", "--quiet", `${base}^{commit}`], { cwd: root });
+        capture(
+            "git",
+            ["rev-parse", "--verify", "--quiet", `${base}^{commit}`],
+            { cwd: root },
+        );
     } catch (error) {
-        throw new Error(`obligations check: the base ${base} is not a revision of this clone; fetch it first`, { cause: error });
+        throw new Error(
+            `obligations check: the base ${base} is not a revision of this clone; fetch it first`,
+            { cause: error },
+        );
     }
-    const listed = capture("git", ["ls-tree", "--name-only", base, "--", MODEL], { cwd: root }).trim();
+    const listed = capture(
+        "git",
+        ["ls-tree", "--name-only", base, "--", MODEL],
+        { cwd: root },
+    ).trim();
     if (listed === "") return null;
-    return JSON.parse(capture("git", ["show", `${base}:${MODEL}`], { cwd: root })) as Model;
+    return JSON.parse(
+        capture("git", ["show", `${base}:${MODEL}`], { cwd: root }),
+    ) as Model;
 }
 
 await main(async () => {
     const { values, positionals } = parseArgs({
         allowPositionals: true,
         options: {
-            root: { type: "string", default: process.env["MISE_PROJECT_ROOT"] || process.cwd() },
+            root: {
+                type: "string",
+                default: process.env["MISE_PROJECT_ROOT"] || process.cwd(),
+            },
             base: { type: "string" },
             today: { type: "string" },
             thing: { type: "string" },
@@ -93,7 +116,8 @@ await main(async () => {
         const decisionExists = (id: string): boolean =>
             decisionDirs.some((d) => existsSync(join(d, `${id}.md`)));
         const catalogs = loadCatalogs(root, model);
-        const before = values.base === undefined ? null : baseModel(root, values.base);
+        const before =
+            values.base === undefined ? null : baseModel(root, values.base);
         const faults = [
             ...thingFaults(model, decisionExists),
             ...mappingFaults({ ...model.layers, ...model.traits }, catalogs),
@@ -118,7 +142,9 @@ await main(async () => {
         const id = values.thing;
         const thing = id === undefined ? undefined : model.things[id];
         if (id === undefined || thing === undefined)
-            throw new Error(`obligations statement: --thing names no thing (${Object.keys(model.things).join(", ")})`);
+            throw new Error(
+                `obligations statement: --thing names no thing (${Object.keys(model.things).join(", ")})`,
+            );
         const text = statement(model, id, thing, loadCatalogs(root, model));
         if (values.out === undefined) console.log(text);
         else writeFileSync(values.out, text);
@@ -129,28 +155,53 @@ await main(async () => {
         const digestsPath = join(root, DIGESTS);
         const recorded = new Map<string, string>(
             existsSync(digestsPath)
-                ? Object.entries(JSON.parse(readFileSync(digestsPath, "utf8")) as Record<string, string>)
+                ? Object.entries(
+                      JSON.parse(readFileSync(digestsPath, "utf8")) as Record<
+                          string,
+                          string
+                      >,
+                  )
                 : [],
         );
         const now = new Map<string, string>();
-        const urls = [...new Set(Object.values(model.tracked).flatMap((r) => r.sources.map((s) => s.url)))];
+        const urls = [
+            ...new Set(
+                Object.values(model.tracked).flatMap((r) =>
+                    r.sources.map((s) => s.url),
+                ),
+            ),
+        ];
         for (const url of urls) {
             try {
-                const response = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+                const response = await fetch(url, {
+                    signal: AbortSignal.timeout(30_000),
+                });
                 const body = await response.text();
-                if (response.ok && body.trim() !== "") now.set(url, pageDigest(body));
-                else console.error(`obligations watch: ${url} answered ${response.status}; not compared`);
+                if (response.ok && body.trim() !== "")
+                    now.set(url, pageDigest(body));
+                else
+                    console.error(
+                        `obligations watch: ${url} answered ${response.status}; not compared`,
+                    );
             } catch (error) {
-                console.error(`obligations watch: ${url} could not be read (${(error as Error).message}); not compared`);
+                console.error(
+                    `obligations watch: ${url} could not be read (${(error as Error).message}); not compared`,
+                );
             }
         }
-        const records = watchRecords(readRecords(root), watched(model.tracked, today, recorded, now), today);
+        const records = watchRecords(
+            readRecords(root),
+            watched(model.tracked, today, recorded, now),
+            today,
+        );
         for (const [stem, content] of records) {
             writeFileSync(join(root, "work", `${stem}.md`), content);
             console.log(`created work/${stem}.md`);
         }
         const merged = Object.fromEntries(
-            [...new Map([...recorded, ...now]).entries()].toSorted(([a], [b]) => a.localeCompare(b)),
+            [...new Map([...recorded, ...now]).entries()].toSorted(([a], [b]) =>
+                a.localeCompare(b),
+            ),
         );
         writeFileSync(digestsPath, `${JSON.stringify(merged, null, 4)}\n`);
         return;

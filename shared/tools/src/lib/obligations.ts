@@ -15,12 +15,7 @@ import {
 export type Owner = "client" | "us" | "provider" | "shared";
 export type Country = "IT" | "EU-other" | "non-EU";
 export type SizeClass =
-    | "micro"
-    | "small"
-    | "medium"
-    | "large"
-    | "public-body"
-    | "ours";
+    "micro" | "small" | "medium" | "large" | "public-body" | "ours";
 
 export interface Param {
     readonly value: number;
@@ -79,7 +74,10 @@ export type Verified =
 
 export interface Tracked {
     readonly title: string;
-    readonly sources: readonly { readonly url: string; readonly what: string }[];
+    readonly sources: readonly {
+        readonly url: string;
+        readonly what: string;
+    }[];
     readonly feeds: readonly string[];
     readonly next_review: string;
     readonly verified: Verified;
@@ -107,11 +105,15 @@ export interface Catalogs {
 // ---- Traits ---------------------------------------------------------------------------------------
 
 /** The traits the facts bring, whatever the thing declares (the rules are named in `derived`). */
-export function derivedTraits(facts: Facts, declared: ReadonlySet<string>): string[] {
+export function derivedTraits(
+    facts: Facts,
+    declared: ReadonlySet<string>,
+): string[] {
     const out: string[] = [];
     if (facts.data_categories.length > 0) out.push("collects-personal-data");
     if (facts.payments) out.push("takes-payments");
-    if (facts.data_categories.includes("health")) out.push("handles-health-data");
+    if (facts.data_categories.includes("health"))
+        out.push("handles-health-data");
     if (facts.sector === "health") out.push("sector-health");
     if (facts.sector === "finance") out.push("sector-finance");
     if (facts.sector === "public-sector" || facts.size_class === "public-body")
@@ -131,7 +133,8 @@ export function traitsOf(
     thing: Thing,
     presets: Readonly<Record<string, readonly string[]>>,
 ): string[] {
-    const start = thing.preset === undefined ? [] : (presets[thing.preset] ?? []);
+    const start =
+        thing.preset === undefined ? [] : (presets[thing.preset] ?? []);
     const removed = new Set(thing.removes.map((r) => r.trait));
     const declared = new Set(
         [...start, ...thing.traits].filter((t) => !removed.has(t)),
@@ -174,7 +177,8 @@ export function union(
             if (seen.owner !== s.owner) seen.owner = "shared";
             for (const [key, p] of Object.entries(s.params)) {
                 const before = seen.params[key];
-                seen.params[key] = before === undefined ? p : stricterOf(before, p);
+                seen.params[key] =
+                    before === undefined ? p : stricterOf(before, p);
             }
         }
     return [...byItem.entries()]
@@ -200,7 +204,10 @@ export function obligationsOf(model: Model, thing: Thing): Obligation[] {
         const p = model.traits[t];
         return p === undefined ? [] : [[t, p] as const];
     });
-    return union(profiles).map((o) => ({ ...o, owner: ownerFor(thing, o.item, o.owner) }));
+    return union(profiles).map((o) => ({
+        ...o,
+        owner: ownerFor(thing, o.item, o.owner),
+    }));
 }
 
 // ---- The faults -----------------------------------------------------------------------------------
@@ -213,10 +220,14 @@ export function thingFaults(
     const faults: string[] = [];
     for (const [id, thing] of Object.entries(model.things)) {
         if (thing.preset !== undefined && !(thing.preset in model.presets))
-            faults.push(`${id} names the preset ${thing.preset}, which does not exist`);
+            faults.push(
+                `${id} names the preset ${thing.preset}, which does not exist`,
+            );
         for (const t of thing.traits)
             if (!(t in model.traits))
-                faults.push(`${id} declares the trait ${t}, which does not exist`);
+                faults.push(
+                    `${id} declares the trait ${t}, which does not exist`,
+                );
         for (const r of thing.removes)
             if (!decisionExists(r.decision))
                 faults.push(
@@ -239,9 +250,13 @@ export function mappingFaults(
             const [catalog = "", item = ""] = s.item.split("/");
             const items = catalogs.items.get(catalog);
             if (items === undefined)
-                faults.push(`${name} selects ${s.item}, whose catalog ${catalog} does not exist`);
+                faults.push(
+                    `${name} selects ${s.item}, whose catalog ${catalog} does not exist`,
+                );
             else if (!items.has(item))
-                faults.push(`${name} selects ${s.item}, which maps to no catalog item`);
+                faults.push(
+                    `${name} selects ${s.item}, which maps to no catalog item`,
+                );
         }
     return faults;
 }
@@ -258,9 +273,13 @@ export function emptyTraitFaults(
     for (const [name, p] of Object.entries(traits)) {
         if (p.selects.length > 0) continue;
         if (p.review_by === undefined)
-            faults.push(`${name} is a trait with no mapped obligations and no review date`);
+            faults.push(
+                `${name} is a trait with no mapped obligations and no review date`,
+            );
         else if (p.review_by < today)
-            faults.push(`${name} is a trait with no mapped obligations past its review ${p.review_by}`);
+            faults.push(
+                `${name} is a trait with no mapped obligations past its review ${p.review_by}`,
+            );
     }
     return faults;
 }
@@ -273,7 +292,9 @@ export function watchFaults(
     const faults: string[] = [];
     for (const [id, r] of Object.entries(model.tracked)) {
         if (r.next_review < today)
-            faults.push(`${id} is a tracked regulation past its review date ${r.next_review}`);
+            faults.push(
+                `${id} is a tracked regulation past its review date ${r.next_review}`,
+            );
         for (const f of r.feeds)
             if (!(f in model.traits) && !(f in model.layers))
                 faults.push(`${id} feeds ${f}, which is no layer or trait`);
@@ -297,14 +318,18 @@ export function droppedTraitFaults(
         );
         if (now === undefined) {
             if (had.length > 0)
-                faults.push(`${id} was removed with the obligations of ${had.join(", ")}; a decision of the founder is needed`);
+                faults.push(
+                    `${id} was removed with the obligations of ${had.join(", ")}; a decision of the founder is needed`,
+                );
             continue;
         }
         const has = new Set(traitsOf(now, after.presets));
         const decided = new Set(now.removes.map((r) => r.trait));
         for (const t of had)
             if (!has.has(t) && !decided.has(t))
-                faults.push(`${id} dropped the trait ${t}, which brought obligations, without a decision of the founder`);
+                faults.push(
+                    `${id} dropped the trait ${t}, which brought obligations, without a decision of the founder`,
+                );
     }
     return faults;
 }
@@ -327,7 +352,9 @@ export function onboarding(model: Model, id: string, thing: Thing): string[] {
     for (const t of traits) {
         const p = model.traits[t];
         if (p === undefined) continue;
-        const owners = new Set(p.selects.map((s) => ownerFor(thing, s.item, s.owner)));
+        const owners = new Set(
+            p.selects.map((s) => ownerFor(thing, s.item, s.owner)),
+        );
         lines.push(
             `  - ${p.title}: ${p.plain} (carried by ${[...owners].map((o) => OWNER_WORDS[o]).join(", ")})`,
         );
@@ -448,7 +475,8 @@ export function watched(
         for (const s of r.sources) {
             const before = recorded.get(s.url);
             const after = now.get(s.url);
-            if (before === undefined || after === undefined || before === after) continue;
+            if (before === undefined || after === undefined || before === after)
+                continue;
             found.push({
                 source: `regulatory-watch:${id}:source:${after.slice(0, 12)}`,
                 day: today,
@@ -518,9 +546,11 @@ export function catalogsFrom(
     const titles = new Map<string, string>();
     for (const file of files) {
         items.set(file.framework.id, new Set(file.item.map((i) => i.id)));
-        for (const i of file.item) titles.set(`${file.framework.id}/${i.id}`, i.title);
+        for (const i of file.item)
+            titles.set(`${file.framework.id}/${i.id}`, i.title);
     }
     items.set("legal", new Set(Object.keys(legal)));
-    for (const [id, o] of Object.entries(legal)) titles.set(`legal/${id}`, o.title);
+    for (const [id, o] of Object.entries(legal))
+        titles.set(`legal/${id}`, o.title);
     return { items, titles };
 }

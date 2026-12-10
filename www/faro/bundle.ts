@@ -1,4 +1,4 @@
-import { execFileSync } from "../../shared/core/src/process.ts";
+import { commandRunner } from "../../shared/core/src/process.ts";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { build } from "esbuild";
@@ -29,14 +29,17 @@ await build({
     logLevel: "warning",
 });
 
+function countCommits(): string {
+    const counted = commandRunner.run("git", ["rev-list", "--count", "HEAD"]);
+    if (counted.status !== 0)
+        throw new Error(`git rev-list --count HEAD failed: ${counted.stderr}`);
+    return counted.stdout.trim();
+}
+
 if (on) {
     // The version the site reports is 0.0.<commits of the repository>.
     // A build without the history (the sandbox of Bazel) gives the count in COMMIT_COUNT.
-    const commits =
-        process.env["COMMIT_COUNT"] ??
-        execFileSync("git", ["rev-list", "--count", "HEAD"], {
-            encoding: "utf8",
-        }).trim();
+    const commits = process.env["COMMIT_COUNT"] ?? countCommits();
 
     await build({
         entryPoints: ["faro/entry.ts"],
