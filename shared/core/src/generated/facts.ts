@@ -110,6 +110,110 @@ export const facts = {
         },
     },
     inHouse: {
+        ".github/tools/src/bin/ci-cache-key.ts": {
+            purpose:
+                "The typed command ci-cache-key of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/ci-run-task.ts": {
+            purpose:
+                "The typed command ci-run-task of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/ci-stop-bazel.ts": {
+            purpose:
+                "The typed command ci-stop-bazel of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/pipeline-comment.ts": {
+            purpose:
+                "The typed command pipeline-comment of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/pipeline-handover.ts": {
+            purpose:
+                "The typed command pipeline-handover of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/pipeline-summary.ts": {
+            purpose:
+                "The typed command pipeline-summary of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/pull-request-adopt.ts": {
+            purpose:
+                "The typed command pull-request-adopt of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/release-copy.ts": {
+            purpose:
+                "The typed command release-copy of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/release-describe.ts": {
+            purpose:
+                "The typed command release-describe of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/release-sign.ts": {
+            purpose:
+                "The typed command release-sign of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/trivy-scan.ts": {
+            purpose:
+                "The typed command trivy-scan of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/worker-deploy.ts": {
+            purpose:
+                "The typed command worker-deploy of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/worker-rollback.ts": {
+            purpose:
+                "The typed command worker-rollback of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         ".github/tools/src/bin/worker-smoke.ts": {
             purpose:
                 "The typed command worker-smoke of .github/tools; purpose to be written by the census",
@@ -118,22 +222,21 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        ".github/tools/src/bin/zap-targets.ts": {
+            purpose:
+                "The typed command zap-targets of .github/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "architecture/tools/src/bin/model-sources.ts": {
             purpose:
-                "Checks that every requirement of the architecture model names a source (a decision, a standard clause or a stakeholder) and prints the compliance matrix",
+                "The typed command model-sources of architecture/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "only the rules particular to this folder: a decision source names a file of decisions/, a clause source has an applicability",
-            replaced_by:
-                "the one reader of the SysML export and the one set of source rules of shared/core (the local copies of sysml.ts and trace.ts are deleted)",
-            remaining: "",
-            alternatives: [
-                {
-                    name: "SysML v2 Pilot Implementation JSON export, read by shared/core",
-                    url: "https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "architecture/tools/src/bin/monthly-review.ts": {
             purpose:
@@ -162,6 +265,30 @@ export const facts = {
         "infrastructure/tools/src/bin/bootstrap.ts": {
             purpose:
                 "The typed command bootstrap of infrastructure/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "infrastructure/tools/src/bin/cells-generate-inputs.ts": {
+            purpose:
+                "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "infrastructure/tools/src/bin/cells-generate-scaffold.ts": {
+            purpose:
+                "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "infrastructure/tools/src/bin/caches-prepare.ts": {
+            purpose:
+                "Creates the cache folders the [env] of infrastructure/mise.toml names, which OpenTofu refuses to start without",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
@@ -329,20 +456,11 @@ export const facts = {
         },
         "shared/core/src/bin/generate.ts": {
             purpose:
-                "Writes the generated files from the CUE registry, the JSON Schemas and the SysML model, and fails when a generated file was edited by hand",
+                "The typed command generate of shared/core; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "the check that no generated file was edited by hand",
-            replaced_by:
-                "cue export for the CUE files and json-schema-to-typescript for the schema types",
-            remaining: "the writers are still here",
-            alternatives: [
-                {
-                    name: "cue export",
-                    url: "https://cuelang.org/docs/reference/command/cue-help-export/",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/core/src/bin/third-party-check.ts": {
             purpose:
@@ -353,36 +471,20 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/core/src/bin/vet.ts": {
-            purpose: "Vets configuration files against schemas with CUE",
+            purpose:
+                "The typed command vet of shared/core; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "nothing once check-jsonschema covers the files",
-            replaced_by: "check-jsonschema",
-            remaining: "still called by the checks",
-            alternatives: [
-                {
-                    name: "check-jsonschema",
-                    url: "https://check-jsonschema.readthedocs.io/",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/branches-check.ts": {
             purpose:
-                "Reports work branches of the remote whose last commit is older than two days",
+                "The typed command branches-check of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "the age limit and the list of work branch names",
-            replaced_by:
-                "GitHub's automatic deletion of merged head branches and the lefthook post-merge job that removes local branches whose remote is gone",
-            remaining: "the report could become a gh api listing; not done",
-            alternatives: [
-                {
-                    name: "Managing the automatic deletion of branches",
-                    url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/capped.ts": {
             purpose:
@@ -393,82 +495,44 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/comments-check.ts": {
-            purpose: "Fails on commented-out code and on a to-do without an id",
+            purpose:
+                "The typed command comments-check of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "the check for TOML, YAML and CUE files",
-            replaced_by: "Oxlint rules for TypeScript files",
-            remaining:
-                "the TypeScript part is still here until an Oxlint rule for commented-out code is enabled",
-            alternatives: [
-                {
-                    name: "Oxlint rules",
-                    url: "https://oxc.rs/docs/guide/usage/linter/rules.html",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/components-promote.ts": {
             purpose:
-                "Moves the green/ reference of a component forward after its tests pass",
+                "The typed command components-promote of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "about twenty lines of git logic",
-            replaced_by: "target-determinator for the affected components",
-            remaining: "the shrink to the git logic is not done",
-            alternatives: [
-                {
-                    name: "target-determinator",
-                    url: "https://github.com/bazel-contrib/target-determinator",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/components-show.ts": {
-            purpose: "Says which components a change touches",
+            purpose:
+                "The typed command components-show of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "the mapping from affected Bazel targets to components",
-            replaced_by:
-                "target-determinator, already used for the affected tests",
-            remaining: "the component walk of lib/components.ts is still here",
-            alternatives: [
-                {
-                    name: "target-determinator",
-                    url: "https://github.com/bazel-contrib/target-determinator",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/components-update-imports.ts": {
-            purpose: "Brings pull requests of a mirror back into the monorepo",
+            purpose:
+                "The typed command components-update-imports of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "a thin adapter for the token and the labels",
-            replaced_by: "Copybara does the copy",
-            remaining: "the copy logic of lib/mirror.ts is still here",
-            alternatives: [
-                {
-                    name: "Copybara",
-                    url: "https://github.com/google/copybara",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/components-update-mirror.ts": {
-            purpose: "Copies a folder to its public repository",
+            purpose:
+                "The typed command components-update-mirror of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "a thin adapter for the token and the labels",
-            replaced_by: "Copybara does the copy",
-            remaining: "the copy logic of lib/mirror.ts is still here",
-            alternatives: [
-                {
-                    name: "Copybara",
-                    url: "https://github.com/google/copybara",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/critical-path.ts": {
             purpose:
@@ -512,37 +576,19 @@ export const facts = {
         },
         "shared/tools/src/bin/github-check-backup.ts": {
             purpose:
-                "Restores the latest backup into a scratch folder and checks it",
+                "The typed command github-check-backup of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "the restore drill",
-            replaced_by: "rclone check, or restic check",
-            remaining: "the custom manifest check is still here",
-            alternatives: [
-                {
-                    name: "restic",
-                    url: "https://restic.readthedocs.io/",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/github-export-backup.ts": {
             purpose:
-                "Backs up the organization to object storage, encrypted with age",
+                "The typed command github-export-backup of shared/tools; purpose to be written by the census",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "github-backup and age, already used",
-            replaced_by:
-                "rclone copy to the bucket, or restic for an encrypted, deduplicated, verifiable store (not yet evaluated)",
-            remaining:
-                "the custom upload and manifest of lib/backup.ts and lib/r2.ts are still here",
-            alternatives: [
-                {
-                    name: "restic",
-                    url: "https://restic.readthedocs.io/",
-                    read: "2026-12-10",
-                },
-            ],
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "shared/tools/src/bin/hook-pre-bash.ts": {
             purpose:

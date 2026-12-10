@@ -3,6 +3,7 @@
 // hands it fakes and nothing real ever starts.
 import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { appendFileSync } from "node:fs";
+import { prepareCaches } from "../caches.ts";
 
 export interface ExecResult {
     readonly status: number;
@@ -82,11 +83,16 @@ export function environmentOf(
 }
 
 /** The context of a real run. */
-export function realContext(root: string, cwd = process.cwd()): Context {
+export function realContext(
+    root: string,
+    cwd = process.cwd(),
+    env: NodeJS.ProcessEnv = process.env,
+): Context {
+    prepareCaches(env);
     const context: Context = {
         root,
         cwd,
-        env: { ...process.env },
+        env: { ...env },
         exec(program, args, options = {}) {
             const result = commandRunner.run(program, [...args], {
                 cwd: options.cwd ?? cwd,
