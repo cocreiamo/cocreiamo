@@ -116,7 +116,9 @@ function secretsFileFaults(line: string): string[] {
     const faults: string[] = [];
     if (
         result.status !== 0 ||
-        !/^wrangler deploy --secrets-file /.test(stand.calls("npx")[0] ?? "")
+        !(stand.calls("npx")[0] ?? "").startsWith(
+            "wrangler deploy --secrets-file ",
+        )
     )
         return ["the deploy tool is not called with a file of secrets"];
     if (readFileSync(join(directory, "mode"), "utf8").trim() !== "600")
