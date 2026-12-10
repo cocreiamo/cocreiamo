@@ -14,234 +14,243 @@ importers:
   .github/tools:
     devDependencies:
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
       yaml:
-        specifier: ^2.8.0
+        specifier: 2.9.1
         version: 2.9.1
 
   architecture/tools:
     dependencies:
       smol-toml:
-        specifier: ^1.4.0
+        specifier: 1.9.1
         version: 1.9.1
       yaml:
-        specifier: ^2.8.0
+        specifier: 2.9.1
         version: 2.9.1
     devDependencies:
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
+      '@vitest/coverage-istanbul':
+        specifier: 5.1.2
+        version: 5.1.2(vitest@5.1.2)
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
 
   infrastructure/tools:
     dependencies:
       smol-toml:
-        specifier: ^1.4.0
+        specifier: 1.9.1
         version: 1.9.1
       yaml:
-        specifier: ^2.8.0
+        specifier: 2.9.1
         version: 2.9.1
     devDependencies:
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
+      '@vitest/coverage-istanbul':
+        specifier: 5.1.2
+        version: 5.1.2(vitest@5.1.2)
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
 
   releases/tools:
     dependencies:
       smol-toml:
-        specifier: ^1.4.0
+        specifier: 1.9.1
         version: 1.9.1
       yaml:
-        specifier: ^2.8.0
+        specifier: 2.9.1
         version: 2.9.1
     devDependencies:
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
 
   services/build-cache:
     dependencies:
       jose:
-        specifier: ^6.0.0
+        specifier: 6.2.19
         version: 6.2.19
     devDependencies:
       '@cloudflare/vitest-plugin':
-        specifier: ^1.10.1
+        specifier: 1.10.3
         version: 1.10.3(@types/node@26.6.11)(vitest@5.1.2)
       '@cloudflare/workers-types':
-        specifier: ^5.20261129.1
+        specifier: 5.20261202.1
         version: 5.20261202.1
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
       '@vitest/coverage-istanbul':
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       fast-check:
-        specifier: ^4.11.0
+        specifier: 4.11.0
         version: 4.11.0
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
       wrangler:
-        specifier: ^4.0.0
+        specifier: 4.171.0
         version: 4.171.0(@cloudflare/workers-types@5.20261202.1)(@types/node@26.6.11)(vitest@5.1.2)
 
   services/sites:
     dependencies:
       '@aws-sdk/client-s3':
-        specifier: ^3.700.0
+        specifier: 3.1184.0
         version: 3.1184.0
       htmlparser2:
-        specifier: ^12.0.0
+        specifier: 12.0.0
         version: 12.0.0
       mime:
-        specifier: ^4.1.2
+        specifier: 4.1.2
         version: 4.1.2
     devDependencies:
       '@cloudflare/vitest-plugin':
-        specifier: ^1.10.1
+        specifier: 1.10.3
         version: 1.10.3(@types/node@26.6.11)(vitest@5.1.2)
       '@cloudflare/workers-types':
-        specifier: ^5.20261129.1
+        specifier: 5.20261202.1
         version: 5.20261202.1
       '@pact-foundation/pact':
         specifier: 17.1.4
         version: 17.1.4(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
       '@vitest/coverage-istanbul':
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       fast-check:
-        specifier: ^4.11.0
+        specifier: 4.11.0
         version: 4.11.0
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
       wrangler:
-        specifier: ^4.0.0
+        specifier: 4.171.0
         version: 4.171.0(@cloudflare/workers-types@5.20261202.1)(@types/node@26.6.11)(vitest@5.1.2)
 
   services/status:
     dependencies:
       jose:
-        specifier: ^6.0.0
+        specifier: 6.2.19
         version: 6.2.19
     devDependencies:
       '@cloudflare/vitest-plugin':
-        specifier: ^1.10.1
+        specifier: 1.10.3
         version: 1.10.3(@types/node@26.6.11)(vitest@5.1.2)
       '@cloudflare/workers-types':
-        specifier: ^5.20261129.1
+        specifier: 5.20261202.1
         version: 5.20261202.1
       '@pact-foundation/pact':
         specifier: 17.1.4
         version: 17.1.4(debug@4.4.3(supports-color@10.2.2))(supports-color@10.2.2)
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
       '@vitest/coverage-istanbul':
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(vitest@5.1.2)
       fast-check:
-        specifier: ^4.11.0
+        specifier: 4.11.0
         version: 4.11.0
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
       wrangler:
-        specifier: ^4.0.0
+        specifier: 4.171.0
         version: 4.171.0(@cloudflare/workers-types@5.20261202.1)(@types/node@26.6.11)(vitest@5.1.2)
 
   shared/core:
     dependencies:
       ajv:
-        specifier: ^8.17.1
+        specifier: 8.20.0
         version: 8.20.0
       jsonc-parser:
-        specifier: ^3.3.1
+        specifier: 3.3.1
         version: 3.3.1
       smol-toml:
-        specifier: ^1.4.0
+        specifier: 1.9.1
         version: 1.9.1
       yaml:
-        specifier: ^2.8.0
+        specifier: 2.9.1
         version: 2.9.1
     devDependencies:
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
       json-schema-to-typescript:
-        specifier: ^15.0.4
+        specifier: 15.0.4
         version: 15.0.4
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
 
   shared/tools:
     dependencies:
       jsonc-parser:
-        specifier: ^3.3.1
+        specifier: 3.3.1
         version: 3.3.1
       smol-toml:
-        specifier: ^1.4.0
+        specifier: 1.9.1
         version: 1.9.1
       yaml:
-        specifier: ^2.8.0
+        specifier: 2.9.1
         version: 2.9.1
     devDependencies:
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 26.6.11
         version: 26.6.11
+      '@vitest/coverage-istanbul':
+        specifier: 5.1.2
+        version: 5.1.2(vitest@5.1.2)
       typescript:
-        specifier: ^7.0.2
+        specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
 
   www:
     devDependencies:
       '@11ty/eleventy':
-        specifier: ^3.1.2
+        specifier: 3.1.8
         version: 3.1.8(chokidar@3.6.0)(supports-color@10.2.2)
       '@grafana/faro-web-sdk':
         specifier: 2.13.0
@@ -250,10 +259,10 @@ importers:
         specifier: 2.13.0
         version: 2.13.0(supports-color@10.2.2)
       esbuild:
-        specifier: ^0.28.0
+        specifier: 0.28.2
         version: 0.28.2
       tailwindcss:
-        specifier: ^3.4.19
+        specifier: 3.4.19
         version: 3.4.19(yaml@2.9.1)
 
 packages:
@@ -3843,7 +3852,7 @@ snapshots:
       '@vitest/istanbul-lib-coverage': 2.1.1
       obug: 3.0.0
 
-  '@vitest/mocker@5.1.2(vite@8.4.1(@types/node@26.6.11))':
+  '@vitest/mocker@5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
@@ -5242,7 +5251,7 @@ snapshots:
   vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.11)(@vitest/coverage-istanbul@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.1(@types/node@26.6.11))
+      '@vitest/mocker': 5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@1.21.7)(yaml@2.9.1))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
