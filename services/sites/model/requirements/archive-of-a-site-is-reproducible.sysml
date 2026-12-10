@@ -5,9 +5,9 @@ package ArchiveOfASiteIsReproducible {
     requirement archiveOfASiteIsReproducible {
         @FitnessFunction { trigger = Trigger::commit; }
         doc /* The archive of a published site, whose digest an attestation
-             * signs, shall depend only on the paths, the contents and the
-             * modes of its files: not on their times, their owners or the
-             * order in which the disk lists them. */
+             * signs, shall depend only on the paths and the contents of its
+             * files: not on their times, their owners, their modes or the
+             * order in which they are listed. */
         @Source { kind = SourceKind::decision; decision = "2026-12-09-yaml-and-hcl-are-wiring-logic-is-typed"; }
         subject publisher : Publisher;
     }

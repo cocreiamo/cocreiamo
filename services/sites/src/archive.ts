@@ -1,24 +1,33 @@
 // The archive of a published site, whose digest is the subject of one attestation: its bytes depend
-// only on the paths, the contents and the modes of the files, so anyone can rebuild it.
-import { readdirSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+// only on the paths and the contents of the files, so anyone can rebuild it from them.
+import { WriteEntry, create } from "tar/core";
 
-import { create } from "tar";
+import type { SiteFile } from "./types.ts";
 
-/** Every path under the folder, folders before what they hold, in an order that does not depend on the disk. */
-export function entriesOf(folder: string, below = ""): string[] {
-    return readdirSync(join(folder, below))
-        .toSorted()
-        .flatMap((name) => {
-            const path = below ? `${below}/${name}` : name;
-            return statSync(join(folder, path)).isDirectory() ? [path, ...entriesOf(folder, path)] : [path];
-        });
+const EPOCH = new Date(0);
+const OWNER = { uid: 0, gid: 0, uname: "", gname: "", mtime: EPOCH };
+
+/** Every folder that holds a file, parents first. */
+function foldersOf(paths: readonly string[]): string[] {
+    const folders = new Set<string>();
+    for (const path of paths) {
+        const parts = path.split("/").slice(0, -1);
+        for (let at = 1; at <= parts.length; at++) folders.add(parts.slice(0, at).join("/"));
+    }
+    return [...folders];
 }
 
-/** Write the archive of the folder to the file. */
-export async function archive(folder: string, file: string): Promise<void> {
-    await create(
-        { file: resolve(file), cwd: resolve(folder), portable: true, mtime: new Date(0), noDirRecurse: true },
-        entriesOf(folder),
+/** The archive of the files, as a stream of its bytes. */
+export async function archiveOf(files: readonly SiteFile[]): Promise<ReadableStream<Uint8Array>> {
+    const byPath = new Map(files.map((file) => [file.path, file]));
+    const paths = [...byPath.keys(), ...foldersOf([...byPath.keys()])].toSorted();
+    const entries = await Promise.all(
+        paths.map(async (path) => {
+            const file = byPath.get(path);
+            if (!file) return new WriteEntry({ ...OWNER, path: `${path}/`, type: "Directory", mode: 0o755 });
+            const body = await file.read();
+            return new WriteEntry({ ...OWNER, path, mode: 0o644 }, typeof body === "string" ? new TextEncoder().encode(body) : new Uint8Array(body));
+        }),
     );
+    return create({ portable: true }, entries);
 }

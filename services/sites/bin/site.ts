@@ -13,7 +13,7 @@
 // R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY. The credentials are
 // of a token that can read and write that bucket alone.
 
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 import {
@@ -26,7 +26,7 @@ import {
 } from "@aws-sdk/client-s3";
 
 import { spawnSync } from "../../../shared/core/src/process.ts";
-import { archive } from "../src/archive.ts";
+import { archiveOf } from "../src/archive.ts";
 import { check } from "../src/check.ts";
 import { CURRENT } from "../src/layout.ts";
 import { lighthouseArguments, lighthouseWarmArguments } from "../src/lighthouse.ts";
@@ -142,7 +142,7 @@ try {
     } else if (command === "archive") {
         const [folder, file] = rest;
         if (!folder || !file) throw new Error("archive needs the folder of the built site and the file to write");
-        await archive(folder, file);
+        writeFileSync(file, await new Response(await archiveOf(filesOf(folder))).bytes());
         console.log(file);
     } else if (command === "status") {
         const [directory] = rest;
