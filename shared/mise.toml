@@ -59,6 +59,7 @@ run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && uv run --
 
 [tasks.test-coverage]
 description = "Run every test of this folder, the ones Bazel runs too, with the coverage of the statements of mise-tasks/; fails below the floor of pyproject.toml. Slow (8 minutes on 16 vCPU): not part of check; the coverage workflow runs it, with the ratchet"
+depends = ["typed:install"]
 run = [
   'uv run --locked pytest --cov --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider tests',
   'node "$SHARED/tools/src/bin/ratchet.ts" pytest .cache/coverage.json pyproject.toml',
@@ -70,62 +71,77 @@ run = "mise run setup:install"
 
 [tasks."comments:check"]
 description = "Check that no comment is commented-out code or a to-do without an id (skills/writing-comments/SKILL.md)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/comments-check.ts"'
 
 [tasks."due:scan"]
 description = "Turn the dates written in files into work records: deadlines, rotations, dispensations, flaky-test expiries, due and future records"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/due-scan.ts"'
 
 [tasks."branches:check-age"]
 description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none (skills/working-modes/SKILL.md, rule 10)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/branches-check.ts"'
 
 [tasks."flaky:check"]
 description = "Check the register of flaky tests: each entry has its evidence, an owner work item and an expiry that has not passed"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/flaky-check.ts"'
 
 [tasks.generate]
 description = "Generate the files Claude Code reads (.claude/skills, .claude/rules, .claude/agents, CLAUDE.md) from the neutral skills, agents and roles"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/generate-claude.ts" write'
 
 [tasks."generate:check"]
 description = "Generate again in a temporary directory and fail on any difference with the committed generated files"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/generate-claude.ts" check'
 
 [tasks."lots:check"]
 description = "Check the form of the brief and hand-back templates and of the register of lots in flight (skills/running-a-lot/SKILL.md)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/lots-tool.ts" check'
 
 [tasks."lots:close"]
 description = "Post the close comment of a lot from a file of numbers, refusing anything that is not a known key with a whole number (references/templates/lot-close-comment.md)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/lots-tool.ts" close'
 
 [tasks."lots:cost"]
 description = "Sum the close comments of the merged lots: tokens, seconds, rounds and findings; reads only"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/lots-tool.ts" cost'
 
 [tasks."lots:status"]
 description = "List the open pull requests that are lots: state, checks, failing checks with links, verdict, files shared with another, the pull rule; reads only"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/lots-tool.ts" status'
 
 [tasks."metrics:report"]
 description = "Print the measures of the way of working, read from the work records and the git history"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/metrics-report.ts"'
 
 [tasks."metrics:series"]
 description = "Append the last complete week of the measures to the time series of the repository (metrics/series.csv)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/metrics-report.ts" --series metrics/series.csv'
 
 [tasks."metrics:series-check"]
 description = "Fail when the history of the time series ever deleted or changed a line"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/metrics-report.ts" --check-series metrics/series.csv'
 
 [tasks."naming:check"]
 description = "Check that every name of the repository belongs to its class and matches its formula (naming.toml of the organization and of the repository)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/naming-check.ts"'
 
 [tasks."requirements:language"]
 description = "Check the language of requirement text: vague terms, escape clauses, one shall, passive without an actor"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/language-tool.ts"'
 
 [tasks."requirements:check-set"]
@@ -138,52 +154,65 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate'
 
 [tasks."requirements:check-trace"]
 description = "Check the backward trace with the attributes of every requirement required: type and rationale"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --require-attributes'
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: sources, verifications and work items"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/trace-tool.ts"'
 
 [tasks."requirements:view"]
 description = "Render the requirements of a repository into one Markdown view (SyRS, or StRS with --item strs), grouped by type"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/view-tool.ts"'
 
 [tasks."review:post-findings"]
 description = "Post the findings of a judge as one review of type comment on the head commit of a pull request (skills/judging-a-lot/SKILL.md)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/lots-tool.ts" post-findings'
 
 [tasks."review:set-verdict"]
 description = "Set the verdict of the judge, the commit status judge/verdict, on the full head commit of a pull request (skills/judging-a-lot/SKILL.md)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/lots-tool.ts" set-verdict'
 
 [tasks."setup:check"]
 description = "Check that the installed adapters of the neutral hooks still match their source: the git hooks and the entry of Claude Code's Bash hook; fails naming what drifted"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/setup-tool.ts" check'
 
 [tasks."setup:install"]
 description = "Install the adapters of the neutral hooks in this project: the git hooks (lefthook) and the entry of Claude Code's Bash hook in .claude/settings.json; running it again changes nothing"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/setup-tool.ts" install'
 
 [tasks."work:check"]
 description = "Check the work records of work/ (memory/README.md)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/work-tool.ts" check'
 
 [tasks."work:claim"]
 description = "Claim an open work record by creating and pushing its branch work/<record>; never forces; fails when the branch exists"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/work-tool.ts" claim'
 
 [tasks."work:index"]
 description = "Write work/INDEX.md from the work records, grouped by state and type (generated where it is read, never committed)"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/work-tool.ts" index'
 
 [tasks."work:index:check"]
 description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/work-tool.ts" index --check'
 
 [tasks."work:next"]
 description = "Create the next occurrence of each closed work record that has `every`"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/work-tool.ts" next'
 
 [tasks."work:trailers"]
 description = "Check the Authored-By trailer of the commits of a pull request; warns, fails only with --strict"
+depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/work-tool.ts" trailers'

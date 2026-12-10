@@ -1,5 +1,7 @@
 load("@aspect_rules_js//js:defs.bzl", "js_library")
 
+exports_files(["pytest_main.py"])
+
 [
     config_setting(
         name = platform,
