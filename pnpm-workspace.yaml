@@ -9,6 +9,7 @@ packages:
   - services/sites
   - services/status
   - www
+  - .github/tools
 
 # No package runs an install script: the tests used `npm ci --ignore-scripts` before, and the binaries come in packages of their own.
 allowBuilds: {}

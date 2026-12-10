@@ -4,8 +4,8 @@ load("@aspect_rules_js//js:defs.bzl", "js_library")
 js_library(
     name = "bindings",
     srcs = [
-        "bindings-config.mjs",
-        "bindings-test.js",
+        "bindings-config.ts",
+        "bindings-test.ts",
     ],
     visibility = ["//visibility:public"],
 )

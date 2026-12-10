@@ -28,7 +28,13 @@
         "shared/core/*.ts",
         "*/tools/src",
         "*/tools/tests",
+        ".github/tools/src",
+        ".github/tools/tests",
         "services/*/tools/src",
-        "services/*/tools/tests"
+        "services/*/tools/tests",
+        "www/*.ts",
+        "www/faro",
+        "www/src",
+        "www/tests"
     ]
 }

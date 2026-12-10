@@ -27,7 +27,7 @@ description = "Run the automated verifications with the coverage of the statemen
 depends = ["install"]
 run = [
   "npm run coverage",
-  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" vitest .cache/coverage/coverage-summary.json vitest.config.js',
+  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" vitest .cache/coverage/coverage-summary.json vitest.config.ts',
 ]
 
 [tasks."worker:check"]

@@ -1,0 +1,68 @@
+// Publishing and rolling back, over a store that is the bucket of one site:
+//
+//   store.put(key, body, contentType)   store.get(key) -> text or null
+//   store.list(prefix) -> keys          store.remove(keys)
+
+import { cleanHeaders, CURRENT, folderOf, isVersion, MANIFEST, VERSIONS } from "./layout.ts";
+import { contentType } from "./serve.ts";
+import type { SiteFile, Store } from "./types.ts";
+
+export const KEEP = 5;
+
+async function pointer(store: Store): Promise<{ version?: string } | null> {
+    const text = await store.get(CURRENT);
+    return text ? (JSON.parse(text) as { version?: string }) : null;
+}
+
+// The versions in the bucket, oldest first. A version is named by the time
+// of its publication, so the order of the names is the order in time.
+export async function versions(store: Store): Promise<string[]> {
+    const found = new Set<string | undefined>();
+    for (const key of await store.list(VERSIONS)) found.add(key.slice(VERSIONS.length).split("/")[0]);
+    return [...found].filter(isVersion).toSorted();
+}
+
+async function point(store: Store, version: string): Promise<void> {
+    const manifest = await store.get(`${folderOf(version)}/${MANIFEST}`);
+    if (!manifest) throw new Error(`version ${version} is not complete in the bucket`);
+    const body = JSON.stringify({ version, headers: cleanHeaders((JSON.parse(manifest) as { headers?: unknown }).headers) });
+    await store.put(CURRENT, body, "application/json");
+}
+
+// publish: upload every file of the version, then its manifest, and only
+// then move the pointer: a publication that stops midway changes nothing a
+// visitor sees. Old versions are removed last, keeping the newest KEEP.
+export async function publish(
+    store: Store,
+    { version, files, headers }: { version: string; files: SiteFile[]; headers?: unknown },
+): Promise<{ version: string; removed: string[] }> {
+    if (!isVersion(version)) throw new Error(`not a version name: ${version}`);
+    const clean = cleanHeaders(headers);
+    if (!files.some((file) => file.path === "index.html")) throw new Error("the site has no index.html");
+    if ((await versions(store)).includes(version)) throw new Error(`version ${version} is already in the bucket`);
+    const folder = folderOf(version);
+    for (const file of files) await store.put(`${folder}/${file.path}`, await file.read(), contentType(file.path));
+    await store.put(`${folder}/${MANIFEST}`, JSON.stringify({ headers: clean }), "application/json");
+    await point(store, version);
+    return { version, removed: await prune(store) };
+}
+
+export async function prune(store: Store, keep = KEEP): Promise<string[]> {
+    const live = (await pointer(store))?.version;
+    const all = await versions(store);
+    const old = all.slice(0, Math.max(0, all.length - keep)).filter((version) => version !== live);
+    for (const version of old) await store.remove(await store.list(`${folderOf(version)}/`));
+    return old;
+}
+
+// rollback: move the pointer to a version still in the bucket; by default
+// the one published before the live one.
+export async function rollback(store: Store, to?: string): Promise<{ from: string | undefined; to: string }> {
+    const live = (await pointer(store))?.version;
+    const all = await versions(store);
+    const target = to ?? (live ? all[all.indexOf(live) - 1] : undefined);
+    if (!target || !all.includes(target))
+        throw new Error(to ? `version ${to} is not in the bucket` : "there is no earlier version to go back to");
+    await point(store, target);
+    return { from: live, to: target };
+}

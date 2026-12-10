@@ -17,7 +17,7 @@ def component(deps = []):
     # The configuration a check of another folder reads (a coverage floor, the tasks), so that the
     # check can declare it and run when it changes.
     native.exports_files(
-        native.glob(["package.json", "mise.toml", "pyproject.toml", "coverage.toml", "vitest.config.js"], allow_empty = True),
+        native.glob(["package.json", "mise.toml", "pyproject.toml", "coverage.toml", "vitest.config.ts"], allow_empty = True),
         visibility = ["//visibility:public"],
     )
     native.filegroup(

@@ -11,7 +11,7 @@ alternatives:
   - "Turn the collector off in the code with no way back (the first version of the pull request): not chosen, the founder wants it on by default."
   - "Describe a real collector now (a Worker or a managed service): not chosen, the endpoint does not work yet on purpose."
 applied_in:
-  - "www/faro/flag.js"
+  - "www/faro/flag.ts"
   - "www/README.md"
   - "www/hosts.json"
   - "work/2026-12-09-the-site-reports-to-a-collector-that-does-not-exist.md"
