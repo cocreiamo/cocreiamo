@@ -1,7 +1,7 @@
 // The lots of parallel work: a lot is a pull request (skills/running-a-lot/SKILL.md,
 // skills/judging-a-lot/SKILL.md). Pure logic and typed models; the platform's command line
 // is a parameter (`Gh`), so a test feeds a recording stand-in.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "./process.ts";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 

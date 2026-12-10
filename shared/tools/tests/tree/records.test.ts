@@ -4,7 +4,7 @@
 // joined to the directory of the configuration file) and has no way to inherit a configuration; so
 // the template is shared and each repository's own configuration names it. This test runs the real
 // tool (`adrs`) in a temporary directory: it is the contract test of that boundary.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../core/src/process.ts";
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 

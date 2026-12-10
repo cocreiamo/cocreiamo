@@ -1,6 +1,6 @@
 // The requirements model and the traceability to its tests. R1 to R6. Each check is a function of its
 // inputs; its companion test (`<name>_detects_violation`) feeds it a deliberately wrong input.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -22,7 +22,7 @@ import { MONOREPO, ROOT, model, modelBuild } from "../helpers/model.ts";
 
 const NEGATIVE_SUFFIX = "_detects_violation";
 const set = <T>(...items: T[]): Set<T> => new Set(items);
-const sorted = <T>(items: Iterable<T>): T[] => [...items].sort();
+const sorted = <T>(items: Iterable<T>): T[] => [...items].toSorted();
 
 /** The names of every test of the tree of shared/, companions included. */
 function namesOfAllTests(): Set<string> {
@@ -252,7 +252,7 @@ export function checksWithoutCompanion(
     );
     faults.push(
         ...Object.entries(exceptions)
-            .sort(([a], [b]) => (a < b ? -1 : 1))
+            .toSorted(([a], [b]) => (a < b ? -1 : 1))
             .filter(([n, reason]) => !checks.has(n) || covered(n) || !reason)
             .map(
                 ([n]) =>

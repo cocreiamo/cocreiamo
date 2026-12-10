@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 
 import { parse as parseToml } from "smol-toml";
 
@@ -57,7 +57,7 @@ export type Baseline = ReadonlyMap<string, BaselineEntry>;
 
 const words = (text: string): string[] =>
     text.split(/\s+/).filter((word) => word !== "");
-const sorted = <T>(items: Iterable<T>): T[] => [...items].sort();
+const sorted = <T>(items: Iterable<T>): T[] => [...items].toSorted();
 
 // ---- Concerns (rule 16) ----------------------------------------------------------------
 
@@ -335,7 +335,7 @@ export function nextInspections(
 export function readRecords(folder: string): Map<string, string> {
     const records = new Map<string, string>();
     if (!existsSync(folder) || !statSync(folder).isDirectory()) return records;
-    for (const file of readdirSync(folder).sort())
+    for (const file of readdirSync(folder).toSorted())
         if (file.endsWith(".md") && file !== "README.md")
             records.set(
                 basename(file, ".md"),
@@ -423,7 +423,7 @@ function jsonText(value: unknown): string {
     if (Array.isArray(value)) return `[${value.map(jsonText).join(", ")}]`;
     if (value !== null && typeof value === "object") {
         const entries = Object.entries(value as Record<string, unknown>)
-            .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+            .toSorted(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
             .map(([key, item]) => `${jsonText(key)}: ${jsonText(item)}`);
         return `{${entries.join(", ")}}`;
     }

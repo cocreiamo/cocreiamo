@@ -1,6 +1,6 @@
 // The comments of the repository (skills/writing-comments/SKILL.md). The logic is in
 // src/lib/comments-check.ts, a function of its inputs; the companion feeds it wrong comments.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { resolve } from "node:path";
 
 import { expect } from "vitest";

@@ -4,17 +4,21 @@
 // words it, against a Pact mock server, and writes the contract to
 // contracts/ where the provider verifies it (services/status/tests/contract/provider.node-test.ts).
 import assert from "node:assert/strict";
-import { execFile } from "node:child_process";
+import { spawnSync } from "../../../../shared/core/src/process.ts";
 import { appendFileSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 
 import { MatchersV3, PactV4 } from "@pact-foundation/pact";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const run = promisify(execFile);
+const run = (program: string, args: readonly string[], options: Parameters<typeof spawnSync>[2] = {}): Promise<{ stdout: string }> => {
+    const result = spawnSync(program, [...args], { ...options, encoding: "utf8" });
+    return result.status === 0
+        ? Promise.resolve({ stdout: result.stdout })
+        : Promise.reject(new Error(`${program} failed: ${result.stderr}`));
+};
 const workflow = readFileSync(resolve(here, "../../../../.github/workflows/site.yml"), "utf8");
 
 test("the workflow sends the configuration where and how the contract says", () => {

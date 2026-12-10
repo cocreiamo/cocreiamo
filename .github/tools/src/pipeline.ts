@@ -1,6 +1,6 @@
 // The small questions the pipeline's workflows ask of the files a step left: whether a handover changed,
 // whether a summary was written, and what to say of it.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../shared/core/src/process.ts";
 import { readFileSync, statSync } from "node:fs";
 
 import { FileError, capture, stream } from "../../../shared/core/src/index.ts";

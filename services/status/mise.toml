@@ -13,7 +13,7 @@ depends = ["//:typed:install"]
 [tasks.test]
 description = "Run the automated verifications, in the runtime the Worker runs in"
 depends = ["install"]
-run = "npm test"
+run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test"
 
 [tasks.test-coverage]
 description = "Run the automated verifications with the coverage of the statements of src/, and fail below the floor of the vitest configuration"

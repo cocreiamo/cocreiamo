@@ -1,0 +1,87 @@
+import { describe, expect, test } from "vitest";
+
+import {
+    MAX_CHILDREN,
+    cleanEnvironment,
+    cleanPath,
+    resolveProgram,
+    run,
+    spawn,
+    spawnSync,
+} from "../src/process.ts";
+
+const LAUNCHER =
+    "/x/bin/sysml_export.runfiles/aspect_rules_js+/js/private/node_bin";
+
+describe("the one place a program is started", () => {
+    test("the folders of the launcher of rules_js are taken off the PATH", () => {
+        expect(cleanPath(`${LAUNCHER}:/usr/bin::/bin`)).toBe("/usr/bin:/bin");
+        expect(cleanPath("/usr/bin")).toBe("/usr/bin");
+    });
+
+    test("a child gets no variable of the launcher and a clean PATH", () => {
+        const env = cleanEnvironment({
+            JS_BINARY__NODE_BINARY: "node",
+            JS_BINARY__NODE_PATCHES: "p",
+            PATH: `${LAUNCHER}:/usr/bin`,
+            HOME: "/h",
+        });
+        expect(env).toEqual({ PATH: "/usr/bin", HOME: "/h" });
+    });
+
+    test("node is the Node that runs, any other name is found once on the PATH", () => {
+        expect(resolveProgram("node", "/usr/bin")).toBe(process.execPath);
+        expect(resolveProgram("sh", "/usr/bin:/bin")).toMatch(/\/sh$/);
+        expect(resolveProgram("no-such-program", "/usr/bin")).toBe(
+            "no-such-program",
+        );
+        expect(resolveProgram("./x", "/usr/bin")).toBe("./x");
+    });
+
+    test("a program that runs too long is killed", () => {
+        const result = spawnSync(
+            process.execPath,
+            ["-e", "setTimeout(()=>{}, 60000)"],
+            {
+                timeout: 300,
+                encoding: "utf8",
+            },
+        );
+        expect(result.status).toBeNull();
+        expect(result.signal).toBe("SIGKILL");
+    });
+
+    test("run gives the status and what was written", () => {
+        const result = run("node", [
+            "-e",
+            "console.log('a'); console.error('b')",
+        ]);
+        expect(result).toMatchObject({
+            status: 0,
+            stdout: "a\n",
+            stderr: "b\n",
+        });
+    });
+
+    test("one child more than the limit is refused, not queued", async () => {
+        const children = Array.from({ length: MAX_CHILDREN }, () =>
+            spawn(process.execPath, ["-e", "setTimeout(()=>{}, 60000)"], {
+                stdio: "ignore",
+            }),
+        );
+        try {
+            expect(() =>
+                spawn(process.execPath, ["-e", ""], { stdio: "ignore" }),
+            ).toThrow(/children already run at once/);
+        } finally {
+            for (const child of children) child.kill("SIGKILL");
+            await Promise.all(
+                children.map(
+                    (child) => new Promise((done) => child.once("exit", done)),
+                ),
+            );
+        }
+        const again = spawn(process.execPath, ["-e", ""], { stdio: "ignore" });
+        await new Promise((done) => again.once("exit", done));
+    });
+});

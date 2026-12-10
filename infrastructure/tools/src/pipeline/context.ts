@@ -1,7 +1,7 @@
 // What every command of the pipeline shares: the one object that holds what a command touches
 // outside its own memory (programs, the network, the environment, the printed lines), so a test
 // hands it fakes and nothing real ever starts.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../../shared/core/src/process.ts";
 import { appendFileSync } from "node:fs";
 
 export interface ExecResult {

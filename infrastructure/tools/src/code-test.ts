@@ -3,7 +3,7 @@
 // Terragrunt: no backend, no state, no sign-in. What OpenTofu downloads goes to .cache/. The units
 // are tested at the same time, each with its own directory for what OpenTofu downloads, and its
 // output is printed whole when it ends. The plugin cache is written by one init at a time.
-import { spawn } from "node:child_process";
+import { spawn } from "../../../shared/core/src/process.ts";
 import { mkdirSync, readdirSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { join, relative } from "node:path";

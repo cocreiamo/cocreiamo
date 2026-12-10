@@ -1,7 +1,7 @@
 // The workflows as text: the install of the tools in check.yml, the moments that cancel a run, one
 // version of the task runner, the secret scan, the independence of the tests and their workers. The
 // analysis reads the text of the steps; each companion hands it deliberately wrong text.
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "../../../core/src/process.ts";
 import {
     chmodSync,
     mkdirSync,

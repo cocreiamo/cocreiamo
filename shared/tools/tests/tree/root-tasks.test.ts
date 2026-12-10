@@ -2,7 +2,7 @@
 // text, in a temporary repository, with stand-ins for the outside tools.
 //
 // A task is read with the TOML loader, so the test runs what is written there and not a copy of it.
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "../../../core/src/process.ts";
 import {
     accessSync,
     constants,
@@ -126,16 +126,10 @@ function put(root: string, name: string, text = "x"): void {
 /** The paths a clean by `commands` removes that it must keep, or keeps that it must remove. */
 function cleanFaults(commands: readonly string[]): string[] {
     stand.add("bazelisk");
-    const removed = [
-        "a/.cache/x",
-        "a/b/.ruff_cache/x",
-        ".pytest_cache/x",
-        ".cache/x",
-    ];
+    const removed = ["a/.cache/x", "a/b/.cache/y", ".cache/x"];
     const kept = [
         "third_party/p/.cache/x",
         ".worktrees/w/.cache/x",
-        ".worktrees/w/.pytest_cache/x",
         "node_modules/m/.cache/x",
         "a/node_modules/m/.cache/x",
         "plain/file.txt",
@@ -246,7 +240,7 @@ describe("git:tidy", () => {
 // ---- pre-commit -------------------------------------------------------------------------------
 
 function formatters(): StandIns {
-    for (const tool of ["prettier", "taplo", "typos", "ruff"]) stand.add(tool);
+    for (const tool of ["prettier", "taplo", "typos"]) stand.add(tool);
     return stand;
 }
 
@@ -261,13 +255,12 @@ function hookCalls(commands: readonly string[]): Record<string, string[]> {
     const result = runCommands(stand, commands, repo);
     expect(result.status, result.stderr).toBe(0);
     return Object.fromEntries(
-        ["taplo", "ruff", "prettier"].map((tool) => [tool, stand.calls(tool)]),
+        ["taplo", "prettier"].map((tool) => [tool, stand.calls(tool)]),
     );
 }
 
 const HOOK_CALLS = {
     taplo: ["fmt --check a.toml"],
-    ruff: ["check b.py", "format --check b.py"],
     prettier: ["--check --ignore-unknown a.toml b.py c.md"],
 };
 
@@ -276,7 +269,7 @@ describe("pre-commit", () => {
         formatters();
         const result = runTask(stand, "pre-commit", repo);
         expect(result.status).toBe(0);
-        for (const tool of ["prettier", "taplo", "typos", "ruff"])
+        for (const tool of ["prettier", "taplo", "typos"])
             expect(stand.calls(tool)).toEqual([]);
     });
 
@@ -303,14 +296,13 @@ describe("pre-commit", () => {
         rmSync(join(repo, "gone.py"));
         git(repo, "add", "-A");
         runTask(stand, "pre-commit", repo);
-        expect(stand.calls("ruff")).toEqual([]);
         expect(stand.calls("prettier").join(" ")).not.toContain("gone.py");
     });
 
     test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails", () => {
         formatters();
-        stand.add("ruff", "exit 1");
-        stage({ "b.py": "x=1\n" });
+        stand.add("prettier", "exit 1");
+        stage({ "b.md": "# b\n" });
         expect(runTask(stand, "pre-commit", repo).status).not.toBe(0);
     });
 });
@@ -392,7 +384,6 @@ function setupCalls(commands: readonly string[]): Record<string, string[]> {
 
 const UPDATE_CALLS: Record<string, string[]> = {
     bazelisk: ["mod deps --lockfile_mode=update"],
-    uv: ["lock"],
     pnpm: ["import"],
     mise: ["lock", "run generate"],
 };

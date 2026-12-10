@@ -19,7 +19,7 @@
 // without a test of its own. The components are discovered from the monorepo configuration, never
 // listed here. `test` runs the command of every API that has a consumer; it needs the tools of the
 // providers and is meant for a schedule.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 

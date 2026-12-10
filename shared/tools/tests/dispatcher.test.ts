@@ -3,7 +3,7 @@
 //
 // Nothing here starts a process: `tick` takes the launcher and the service manager's scopes as
 // arguments, and the command-line entry runs only the commands that never launch.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,

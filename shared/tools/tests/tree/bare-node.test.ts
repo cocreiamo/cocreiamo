@@ -2,7 +2,7 @@
 // `js_binary` the bare name is the launcher script of rules_js, which stands first on the PATH of every
 // child and starts the node it was given; a child that starts `node` through it can start itself again,
 // without end. The path of the running Node is the one program that cannot be that script.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../core/src/process.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 

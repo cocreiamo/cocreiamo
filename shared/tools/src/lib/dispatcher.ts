@@ -19,7 +19,7 @@
 //
 // The numbers of the limits are in the model (`dispatcherWakesOneRunPerEvent`,
 // `agentIsLaunchedUnderMemoryCap`); a test compares the policy with them.
-import { spawn, spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "../../../core/src/process.ts";
 import {
     closeSync,
     existsSync,

@@ -24,7 +24,7 @@ export interface AdrRecord {
 
 export function adrIndex(records: readonly AdrRecord[]): string {
     const lines = [...records]
-        .sort((a, b) => a.number - b.number)
+        .toSorted((a, b) => a.number - b.number)
         .map(
             (r) =>
                 `- [${String(r.number).padStart(4, "0")}](${basename(r.path)}) ${r.title} (${r.status.toLowerCase()})\n`,
@@ -60,13 +60,13 @@ export function traceFaults(
         .filter((element) => isRequirement(model, element))
         .map((element) => identifier(element) ?? "")
         .filter((name) => !verified.has(name))
-        .sort();
+        .toSorted();
     const faults: string[] = [];
     if (unverified.length > 0)
         faults.push(
             `requirements with no verification: [${unverified.map((n) => `'${n}'`).join(", ")}]`,
         );
-    const orphans = [...tests].filter((name) => !found.has(name)).sort();
+    const orphans = [...tests].filter((name) => !found.has(name)).toSorted();
     if (orphans.length > 0)
         faults.push(
             `tests that verify nothing: [${orphans.map((n) => `'${n}'`).join(", ")}]`,
@@ -80,7 +80,7 @@ export function pendingToml(
 ): string {
     const items = [...found.keys()]
         .filter((name) => !tests.has(name))
-        .sort()
+        .toSorted()
         .map((name) => `  "${name}",\n`)
         .join("");
     return (

@@ -1,7 +1,7 @@
 // The names of the repository and the register of their classes. The logic is in
 // src/lib/naming-check.ts, a function of its inputs; each companion test feeds it a deliberately
 // wrong input.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../core/src/process.ts";
 import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";

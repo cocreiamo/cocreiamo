@@ -1,6 +1,7 @@
 // The model of the requirements/ directory, exported once per process: the export Bazel hands a test
 // as data (under `bazel test`, the runfiles), or one bazelisk call that builds it (under mise).
-import { spawnSync, type SpawnSyncReturns } from "node:child_process";
+import type { SpawnSyncReturns } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 

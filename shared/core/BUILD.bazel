@@ -33,3 +33,12 @@ vitest.vitest_test(
     ],
     size = "medium",
 )
+
+# The sources the typed commands of the other packages import by a relative path, for the targets that carry them as data.
+filegroup(
+    name = "sources",
+    srcs = glob(["src/**", "package.json"]),
+    visibility = ["//visibility:public"],
+)
+
+exports_files(["src/process.ts"], visibility = ["//visibility:public"])

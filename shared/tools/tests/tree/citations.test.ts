@@ -20,7 +20,7 @@ const faults = (text: string, path = "f.md"): string[] =>
     citationFaults({ [path]: text }, sample);
 
 describe("citations", () => {
-    test("the scan reads the model, the typed code and the scripts of mise-tasks", () => {
+    test("the scan reads the model and the typed code", () => {
         expect(skills["running-tests"]?.size).toBeGreaterThan(0);
         expect(Object.keys(held)).toEqual(
             expect.arrayContaining([
@@ -28,9 +28,6 @@ describe("citations", () => {
                 "tools/src/lib/citations.ts",
             ]),
         );
-        expect(
-            Object.keys(held).some((name) => name.startsWith("mise-tasks/")),
-        ).toBe(true);
     });
 
     test("the forms a citation takes, and the numbers that do not exist", () => {

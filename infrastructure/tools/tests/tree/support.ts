@@ -1,5 +1,5 @@
 // What the tests that read the repository share: where the folder and the monorepo are, and the files of each.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../../shared/core/src/process.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 

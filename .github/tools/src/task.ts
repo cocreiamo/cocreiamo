@@ -1,6 +1,6 @@
 // Running a task of mise whose name and arguments come from the inputs of a workflow (the `check.yml`
 // of every folder), and handing the lines it prints, as `name=value`, to the outputs of the step.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../shared/core/src/process.ts";
 
 import { InputError } from "./standalone.ts";
 

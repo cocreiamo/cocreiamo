@@ -1,7 +1,7 @@
 // Work records, the claim and the trailer of authorship (skills/working-modes/SKILL.md, memory/README.md).
 // The decisions are functions of the text they are given; git and the files are touched only by
 // `claim`, `readRecords` and `indexIsTracked`. Nothing here forces a push or deletes a branch.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "./process.ts";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 

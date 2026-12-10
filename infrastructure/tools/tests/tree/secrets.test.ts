@@ -1,6 +1,6 @@
 // No name of a tenant in clear, no secret in clear. The structure of the encrypted files is read as
 // sops leaves it (the keys in clear, the values encrypted); nothing here decrypts a file.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../../shared/core/src/process.ts";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

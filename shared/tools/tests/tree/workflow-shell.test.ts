@@ -3,7 +3,7 @@
 // changed handover, the summary flag, the key of a cache, the login of a release, the smoke test and the
 // rollback. The commands run against stand-ins of the tools they call, so nothing real starts; the shape
 // of a workflow is read from the generated file. Each companion hands the check a wrong input.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../core/src/process.ts";
 import {
     chmodSync,
     existsSync,
@@ -281,7 +281,7 @@ verifies(
         expect(done.calls).toEqual(MIGRATE_ORDER);
     },
     () => {
-        const reversed = [...MIGRATE_ORDER].reverse();
+        const reversed = [...MIGRATE_ORDER].toReversed();
         expect(reversed).not.toEqual(MIGRATE_ORDER);
         expect(
             statusCalls("").calls,

@@ -7,7 +7,7 @@
 // `env`, `timeout`, `xargs`, `watch`...). What it does not see is listed in shared/hooks/README.md.
 // Every failure of the parser or of the walk is a Refusal: a command that could not be read is never let
 // through.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { accessSync, constants } from "node:fs";
 import { delimiter, join } from "node:path";
 

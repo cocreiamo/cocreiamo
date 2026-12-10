@@ -226,7 +226,7 @@ run = [
   "cue fmt --check ./...",
   "cue vet ./...",
   "node shared/core/src/bin/vet.ts .",
-  "npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools",
+  "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools",
 ]
 
 [tasks."affected:test"]
@@ -243,16 +243,16 @@ if [ -n "${usage_targets:-}" ]; then
     echo "No test target is affected."
     exit 0
   fi
-  bazelisk test "${given[@]}"
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${given[@]}"
 elif base=$(git merge-base "${usage_base}" HEAD 2> /dev/null); then
   affected=$(target-determinator -bazel bazelisk -targets 'tests(//...)' -delete-cached-worktree "$base")
   if [ -z "$affected" ]; then
     echo "No test target is affected."
     exit 0
   fi
-  echo "$affected" | xargs bazelisk test
+  echo "$affected" | xargs node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test
 else
-  bazelisk test //...
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test //...
 fi
 '''
 
@@ -302,7 +302,7 @@ run = [
 
 [tasks.test]
 description = "Build and test every Bazel target of the monorepo, in the sandbox"
-run = "bazelisk test //..."
+run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk test //..."
 
 [tasks.setup]
 description = "Make a fresh clone ready in one command: the tools, the git hooks, the agent adapters and the Bazel modules"
@@ -325,7 +325,7 @@ run = [
 
 [tasks.build]
 description = "Build every Bazel target of the monorepo"
-run = "bazelisk build //..."
+run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk build //..."
 
 [tasks.clean]
 description = "Remove the outputs of Bazel and the caches of the tools, never a tracked file"

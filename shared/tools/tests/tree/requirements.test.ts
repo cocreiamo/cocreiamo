@@ -2,7 +2,7 @@
 // (requirements/requirements-model.md, rules 11 and 13 to 15). The logic is in src/lib, a function of
 // its inputs; each companion feeds it a deliberately wrong input. The `holds` side reads the model of
 // the repository, exported by the pilot (tests/helpers/model.ts).
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import {
     copyFileSync,
     mkdirSync,

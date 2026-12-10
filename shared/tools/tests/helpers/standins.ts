@@ -1,7 +1,7 @@
 // Stand-ins for the tools a script calls: they sit first on the path and record every call, so a
 // test of a refusal shows "the command went on" and nothing real ever runs
 // (skills/writing-fitness-functions/SKILL.md, rule 16).
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import {
     chmodSync,
     existsSync,

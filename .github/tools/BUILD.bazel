@@ -29,6 +29,7 @@ vitest.vitest_test(
     data = [
         ":files",
         ":node_modules",
+        "//shared/core:sources",
     ],
     size = "medium",
 )

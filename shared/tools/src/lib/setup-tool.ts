@@ -5,7 +5,7 @@
 // `.claude/settings.json` (committed, shared by every clone and worktree), which names the adapter
 // script of this repository. What the entry is, how it is merged and when it has drifted are
 // functions of their inputs; the tests feed them deliberately wrong settings.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,

@@ -1,5 +1,5 @@
 // Running the SysML v2 Pilot Implementation: the library unpacked, its directories aliased, a process run.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { mkdtempSync, readdirSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";

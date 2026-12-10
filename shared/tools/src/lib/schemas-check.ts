@@ -11,7 +11,7 @@
 //
 // The validator is `check-jsonschema`, which mise pins; a file with comments (`.jsonc`) is given to
 // it as plain JSON, comments and trailing commas removed.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 

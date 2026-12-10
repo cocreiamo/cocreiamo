@@ -34,6 +34,7 @@ A mismatch between two files is a defect that shows only when the second one is 
 6. **A switch is a type, not the string "true".** A repository variable that turns a deploy on is a `#Switch` of the vocabulary of workflows, which writes the comparison once. Not: `vars.X == 'true'` typed in a workflow.
 7. **A check and its companion are declared together.** `fitness(<RequirementName>, { check, conforming, violating })` writes the test and its `_detects_violation` companion with the names the model states, from one requirement name; a check without its companion, or a test named otherwise, cannot be written.
 8. **Retire the rung below when the rung above holds.** When a boundary becomes true by construction, the type check or the contract test that guarded it is deleted with a recorded reason (`skills/writing-fitness-functions/SKILL.md`, rule 9).
+9. **A resource a tool can exhaust gets a cap at the boundary, set by the tooling.** Processes, memory and disk are limited where the work starts, not by the care of whoever runs it: every program is started through the one primitive of `shared/core/src/process.ts` (Oxlint refuses `node:child_process` anywhere else), and the tasks that run tests or builds start under `shared/tools/src/bin/capped.ts`. Not: "be careful with the number of children".
 
 ## Questions to answer before proposing
 

@@ -1,5 +1,5 @@
 // The real units of infrastructure/: no name that shared/facts or names.cue owns is written in them.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../../shared/core/src/process.ts";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 

@@ -1,6 +1,6 @@
 // Runs a tool of the machine for a test that reads the whole tree: the verdict is the exit status and
 // the machine-readable output, never the text a person reads.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 
 export interface ToolResult {
     readonly status: number;

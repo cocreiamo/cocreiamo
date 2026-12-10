@@ -3,7 +3,7 @@
 // front matter; `mise run generate` writes what Claude Code reads and `mise run generate:check`
 // finds any difference. Each check is a function of its inputs; its companion feeds it a
 // deliberately wrong input.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../core/src/process.ts";
 import {
     existsSync,
     readdirSync,

@@ -4,7 +4,7 @@
 // action a `removed` block has in a plan, and whether a failed cell stops the others. What it
 // cannot answer is anything about a real provider; that is tried on the first cell the pipeline
 // applies, which the founder approves.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../../shared/core/src/process.ts";
 import {
     mkdirSync,
     mkdtempSync,

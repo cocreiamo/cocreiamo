@@ -9,7 +9,24 @@
         "typescript/no-explicit-any": "error",
         "typescript/no-non-null-assertion": "error",
         "no-console": "off",
-        "unicorn/no-process-exit": "error"
+        "unicorn/no-process-exit": "error",
+        "no-restricted-imports": [
+            "error",
+            {
+                "paths": [
+                    {
+                        "name": "node:child_process",
+                        "message": "Start a program through shared/core/src/process.ts (run, spawnSync, execFileSync, spawn): it starts Node as process.execPath, resolves other programs once on a clean PATH, kills a child that runs too long and limits how many run at once.",
+                        "allowTypeImports": true
+                    },
+                    {
+                        "name": "child_process",
+                        "message": "Start a program through shared/core/src/process.ts (run, spawnSync, execFileSync, spawn): it starts Node as process.execPath, resolves other programs once on a clean PATH, kills a child that runs too long and limits how many run at once.",
+                        "allowTypeImports": true
+                    }
+                ]
+            }
+        ]
     },
     "ignorePatterns": [
         "third_party/**",
@@ -21,5 +38,19 @@
         "**/*.mjs",
         "**/*.cjs",
         "**/*.d.ts"
+    ],
+    "overrides": [
+        {
+            "files": ["shared/core/src/process.ts"],
+            "rules": {
+                "no-restricted-imports": "off"
+            }
+        },
+        {
+            "files": ["**/tests/**"],
+            "rules": {
+                "unicorn/consistent-function-scoping": "off"
+            }
+        }
     ]
 }

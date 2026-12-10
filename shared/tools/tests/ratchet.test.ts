@@ -2,7 +2,7 @@
 // by more than a point (requirement coverageFloorsFollowTheMeasure).
 import { writeFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../core/src/process.ts";
 import { afterEach, describe, expect, test } from "vitest";
 
 import {

@@ -1,6 +1,6 @@
 // Running a program for its exit status, and what the commands that call the platform share. The
 // output of the program is the output of this process; nothing goes through a shell.
-import { spawn, spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "../../../core/src/process.ts";
 import { accessSync, constants } from "node:fs";
 import { delimiter, join } from "node:path";
 import { Writable } from "node:stream";

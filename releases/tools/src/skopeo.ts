@@ -1,5 +1,5 @@
 // The registry as `skopeo` reaches it; the only place of this package that starts a program.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../shared/core/src/process.ts";
 
 import type { Registry } from "./copy.ts";
 

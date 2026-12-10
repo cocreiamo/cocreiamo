@@ -1,7 +1,7 @@
 // Reading a requirements model through the JSON export of the SysML v2 Pilot Implementation, never
 // by parsing the text ourselves. The one reader of the organization: the tests of this repository and
 // the task `requirements:trace` use it, and a product reaches it through its `shared/` pointer.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "./process.ts";
 import { createHash } from "node:crypto";
 import {
     closeSync,

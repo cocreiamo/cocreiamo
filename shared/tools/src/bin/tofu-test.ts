@@ -1,6 +1,6 @@
 // tofu-test: tests one OpenTofu unit against simulated providers: no backend, no state, no credential
 // (shared/bazel/tofu.bzl). Imports only Node, as it runs in a Bazel sandbox.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { realpathSync } from "node:fs";
 import { join } from "node:path";
 

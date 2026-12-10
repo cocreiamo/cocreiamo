@@ -1,5 +1,5 @@
 // The metrics tool on the real monorepo: its records are measured and its own series only grew.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";

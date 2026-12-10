@@ -1,5 +1,5 @@
 // Running another program from typed code: never through a shell, the arguments one by one, a failure that says what ran.
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawnSync } from "./process.ts";
 
 export interface RunOptions {
     readonly cwd?: string;

@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../shared/core/src/process.ts";
 import { readFileSync, rmSync, writeFileSync } from "node:fs";
 
 import { build } from "esbuild";

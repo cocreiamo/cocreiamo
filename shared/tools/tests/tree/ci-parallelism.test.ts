@@ -1,7 +1,7 @@
 // What lets the checks of the commit moment go together: checks that wait for nothing, generated files
 // that no two changes edit, and Bazel started from one environment; and that every test file is run by a
 // target. Each companion feeds the check a realistic violation.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,
@@ -147,7 +147,7 @@ export function generatedFaults(
     prefixes: readonly string[] = GENERATED_PREFIXES,
 ): string[] {
     const faults = [...heads]
-        .sort(([a], [b]) => (a < b ? -1 : 1))
+        .toSorted(([a], [b]) => (a < b ? -1 : 1))
         .filter(
             ([path, head]) =>
                 MARKER.test(head) &&
@@ -163,7 +163,7 @@ export function generatedFaults(
     faults.push(
         ...[...register]
             .filter((path) => !held.has(path))
-            .sort()
+            .toSorted()
             .map(
                 (path) =>
                     `${path} is no longer committed or generated: remove it from the register`,
@@ -322,7 +322,7 @@ function packageOf(
 function findTestFiles(root: string): string[] {
     return [...files(root, /\.test\.ts$/)]
         .filter((p) => relative(root, p).split(sep).includes("tests"))
-        .sort();
+        .toSorted();
 }
 
 /** A test file that no target runs: one of `tests/tree/` that the typed check does not name, or any other that its package's BUILD.bazel declares no test for. */

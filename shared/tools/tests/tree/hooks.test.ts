@@ -1,5 +1,5 @@
 // The neutral hooks and their adapter, run for real: the cases need the shell parser (shfmt) of the machine.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import {
     chmodSync,
     mkdirSync,

@@ -1,5 +1,5 @@
 // Temporary directories and git repositories for the tests that need a tree of their own.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../core/src/process.ts";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";

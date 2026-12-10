@@ -1,7 +1,7 @@
 // The pipeline run for real on throwaway trees: OpenTofu and Terragrunt, with the key service replaced by a
 // stand-in that "decrypts" to nothing and "encrypts" by wrapping, so that a log never stays in clear. Nothing
 // here signs in anywhere. The tools come from the pins of infrastructure/mise.toml, through `mise exec`.
-import { execFileSync } from "node:child_process";
+import { execFileSync } from "../../../../shared/core/src/process.ts";
 import {
     chmodSync,
     existsSync,

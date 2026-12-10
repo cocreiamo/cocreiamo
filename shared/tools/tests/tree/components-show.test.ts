@@ -66,13 +66,13 @@ test("test_third_party_changes_touch_no_folder_detects_violation", () => {
     expect(thirdPartyFaults(ignored, [join(tmp, "fork")])).not.toEqual([]);
 });
 
-/** Why a test that reads the whole tree could be left out of a change's tests. */
+/** Why a test that reads the whole tree could be left out of a change's tests: the tests of `tests/tree/` are no Bazel target, `typed:check` of the root mise.toml runs them, so the check names the workspace that holds them. */
 function treeWideFaults(query: string, buildText: string): string[] {
     return [
         ...(query.includes("tree-wide")
             ? []
             : ["the query leaves out the tree-wide tests"]),
-        ...(buildText.includes("tree_wide = [")
+        ...(buildText.includes("--workspace shared/tools")
             ? []
             : ["shared/ tags no tree-wide test"]),
     ];
@@ -82,7 +82,7 @@ test("test_the_tests_that_read_the_whole_tree_run_for_every_change", () => {
     expect(
         treeWideFaults(
             testsQuery(["//www:site"]),
-            readFileSync(join(SHARED, "BUILD.bazel"), "utf8"),
+            readFileSync(join(MONOREPO, "mise.toml"), "utf8"),
         ),
     ).toEqual([]);
 });

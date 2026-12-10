@@ -2,7 +2,7 @@
 // duplicates, thresholds and the baseline (requirements/requirements-model.md, rules 16 to 21). The
 // logic is in src/lib/set-tool.ts, a function of its inputs; each companion test feeds it a
 // deliberately wrong input. The `holds` side reads the model of the repository.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,

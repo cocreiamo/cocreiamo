@@ -5,7 +5,7 @@
 // repository is public, so no secret, no value and no plan detail is ever written. Reads the platform
 // only through `gh` and the Scorecard API; every decision is a function of what it is given, and the
 // clock and the readers are parameters.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,

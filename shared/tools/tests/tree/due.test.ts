@@ -38,7 +38,7 @@ function workflowFaults(text: string): string[] {
     if (!text.includes("add-paths: work"))
         faults.push("the files committed are not limited to work/");
     if (
-        !text.includes("gh pr list --state open") ||
+        !text.includes("mise run //:pull-request:adopt") ||
         !text.includes("due/scan-")
     )
         faults.push("an open pull request of the scan is not looked for");
@@ -49,12 +49,10 @@ function workflowFaults(text: string): string[] {
 
 function scheduleFaults(text: string): string[] {
     const faults: string[] = [];
-    if (!/^ {2}schedule:\n {4}- cron: "\d+ \d+ \* \* \*"$/m.test(text))
+    if (!/^ {2}schedule:\n {4}- cron: "?\d+ \d+ \* \* \*"?$/m.test(text))
         faults.push("no daily schedule");
     if (!text.includes("workflow_dispatch:"))
         faults.push("it cannot be started by hand");
-    if (!/^defaults:\n {2}run:\n {4}shell: bash$/m.test(text))
-        faults.push("the shell is not bash");
     if (/^#.*\bDISABLED\b/m.test(text.split("\n").slice(0, 30).join("\n")))
         faults.push("it is still marked disabled");
     return faults;

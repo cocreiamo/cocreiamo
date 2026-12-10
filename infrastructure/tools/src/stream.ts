@@ -1,5 +1,5 @@
 // Running a program with this terminal as its own, for the tasks a person watches: the arguments one by one, never a shell.
-import { spawnSync } from "node:child_process";
+import { spawnSync } from "../../../shared/core/src/process.ts";
 
 import type { Context } from "./pipeline/context.ts";
 import { environmentOf } from "./pipeline/context.ts";
