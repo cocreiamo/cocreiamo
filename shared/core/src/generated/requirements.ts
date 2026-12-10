@@ -328,6 +328,7 @@ export type RequirementName =
     | "everyUnitWithResourcesHasTests"
     | "everyUploadedArtifactIsKeptBriefly"
     | "everyVerificationNamesRequirement"
+    | "everyWorkflowStepRunsBashWithPipefail"
     | "everyWorkItemSatisfiesRequirement"
     | "expiredCredentialFailsClearly"
     | "exposedSecretIsRevokedBeforeItIsExplained"

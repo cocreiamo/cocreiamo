@@ -138,3 +138,6 @@ jobs:
       attest: true
       status: true
     secrets: inherit
+defaults:
+  run:
+    shell: bash

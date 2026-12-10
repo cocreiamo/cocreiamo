@@ -15,6 +15,9 @@ on:
   push:
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -30,6 +33,9 @@ export const GOOD_AGENT = `name: Agent
 on:
   workflow_dispatch:
 permissions: {}
+defaults:
+  run:
+    shell: bash
 jobs:
   write:
     if: vars.AGENTS_ENABLED == 'true'
@@ -119,7 +125,8 @@ verifies(
     "workflowsDeclareMinimalPermissions",
     () => holds("permissions"),
     () => {
-        const top = "permissions:\n  contents: read\njobs";
+        const top =
+            "permissions:\n  contents: read\ndefaults:\n  run:\n    shell: bash\njobs";
         wrong("permissions", "bad.yml", GOOD.replace(top, "jobs"));
         wrong(
             "permissions",
@@ -142,6 +149,42 @@ verifies(
             GOOD.replace(
                 "    permissions:\n      contents: read\n",
                 "    permissions: write-all\n",
+            ),
+        );
+    },
+);
+
+verifies(
+    "everyWorkflowStepRunsBashWithPipefail",
+    () => holds("shell"),
+    () => {
+        const defaults = "defaults:\n  run:\n    shell: bash\n";
+        expect(GOOD).toContain(defaults);
+        wrong("shell", "bad.yml", GOOD.replace(defaults, ""));
+        for (const shell of ["sh", "bash -e {0}", "pwsh"]) {
+            wrong(
+                "shell",
+                "bad.yml",
+                GOOD.replace(
+                    "      - env:",
+                    `      - shell: ${shell}\n        env:`,
+                ),
+            );
+            wrong(
+                "shell",
+                "bad.yml",
+                GOOD.replace(
+                    "    steps:",
+                    `    defaults:\n      run:\n        shell: ${shell}\n    steps:`,
+                ),
+            );
+        }
+        right(
+            "shell",
+            "good.yml",
+            GOOD.replace(
+                "      - env:",
+                "      - shell: bash --noprofile --norc -eo pipefail {0}\n        env:",
             ),
         );
     },

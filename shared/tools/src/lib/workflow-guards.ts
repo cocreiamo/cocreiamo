@@ -144,6 +144,38 @@ const timeout: Guard = (name, document) =>
         )
         .map(([id]) => `${name}: job ${id} has no timeout-minutes`);
 
+/** A shell that runs with pipefail: `bash` alone (the vendor runs it as `bash --noprofile --norc -eo pipefail {0}`) or one that names the option. */
+const lacksPipefail = (shell: unknown): boolean => {
+    const named = text(shell).trim();
+    return named !== "bash" && !named.includes("pipefail");
+};
+
+const defaultShell = (holder: unknown): unknown => {
+    const defaults = isMapping(holder) ? holder["defaults"] : undefined;
+    const run = isMapping(defaults) ? defaults["run"] : undefined;
+    return isMapping(run) ? run["shell"] : undefined;
+};
+
+/** A step with no `shell:` runs as `bash -e {0}`, without pipefail: so a workflow declares `bash` for every step, and no job or step names a shell without pipefail. */
+const shell: Guard = (name, document) => {
+    const faults: string[] = [];
+    if (defaultShell(document) !== "bash")
+        faults.push(`${name}: no \`defaults: run: shell: bash\` at the top`);
+    for (const [id, job] of jobsOf(document)) {
+        const declared = defaultShell(job);
+        if (declared !== undefined && lacksPipefail(declared))
+            faults.push(
+                `${name}: job ${id} sets a default shell without pipefail`,
+            );
+        for (const step of stepsOf(job))
+            if ("shell" in step && lacksPipefail(step["shell"]))
+                faults.push(
+                    `${name}: job ${id} has a step with a shell without pipefail`,
+                );
+    }
+    return faults;
+};
+
 function holdsSecrets(job: Mapping): boolean {
     if ("environment" in job || "secrets" in job) return true;
     return stringsIn(job).some((s) => /secrets\.(?!GITHUB_TOKEN\b)/.test(s));
@@ -296,6 +328,7 @@ export const GUARDS = {
     pullRequestTarget,
     shellExpression,
     permissions,
+    shell,
     timeout,
     agentCheckout,
     killSwitch,

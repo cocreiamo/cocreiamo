@@ -47,3 +47,6 @@ jobs:
         with:
           sarif_file: trivy.sarif
           category: trivy-config
+defaults:
+  run:
+    shell: bash

@@ -74,3 +74,6 @@ jobs:
           body: |
             The weekly readiness report: counts only, compared with the report committed last. The work record `source: readiness-report` holds the blockers and whether the freeze is on; the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}.
             While this pull request is open, the next run updates it and opens no other.
+defaults:
+  run:
+    shell: bash

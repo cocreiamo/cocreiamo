@@ -522,6 +522,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "workflowShellHoldsNoExpression",
         "workflowsDeclareMinimalPermissions",
         "everyJobHasTimeout",
+        "everyWorkflowStepRunsBashWithPipefail",
         "agentJobsNeverCheckOutPullRequestCode",
         "agentJobsReadKillSwitch",
         "everyJobHardensItsRunnerFirst",
