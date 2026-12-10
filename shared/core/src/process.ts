@@ -36,9 +36,10 @@ export function cleanPath(path: string | undefined): string {
 export function cleanEnvironment(
     given: NodeJS.ProcessEnv | undefined,
 ): NodeJS.ProcessEnv {
-    const env: NodeJS.ProcessEnv = {};
-    for (const [name, value] of Object.entries(given ?? process.env))
-        if (!LAUNCHER_VARIABLE.test(name)) env[name] = value;
+    // A copy, not an empty object: the generated types of a Worker declare some variables required on ProcessEnv.
+    const env: NodeJS.ProcessEnv = { ...(given ?? process.env) };
+    for (const name of Object.keys(env))
+        if (LAUNCHER_VARIABLE.test(name)) delete env[name];
     env["PATH"] = cleanPath(env["PATH"]);
     return env;
 }
@@ -157,7 +158,7 @@ export interface RunResult {
     readonly error?: Error;
 }
 
-/** Runs `program` with `args` and returns its status and both streams as text: the front door for a tool that only wants to know what a program said. */
+/** Runs `program` with `args` and returns its status and both streams as text (empty for a stream given to the parent with `stdio`): the front door for a tool that only wants to know what a program said. */
 export function run(
     program: string,
     args: readonly string[] = [],
@@ -169,8 +170,8 @@ export function run(
     });
     return {
         status: result.status,
-        stdout: result.stdout,
-        stderr: result.stderr,
+        stdout: result.stdout ?? "",
+        stderr: result.stderr ?? "",
         ...(result.error === undefined ? {} : { error: result.error }),
     };
 }

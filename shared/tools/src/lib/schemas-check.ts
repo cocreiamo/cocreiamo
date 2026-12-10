@@ -9,11 +9,16 @@
 // tool (a file whose name starts with a dot) nor a descriptor of the interfaces, which
 // `interfaces:check` reads.
 //
-// The validator is `check-jsonschema`, which mise pins; a file with comments (`.jsonc`) is given to
-// it as plain JSON, comments and trailing commas removed.
-import { spawnSync } from "../../../core/src/process.ts";
+// The validator is Ajv, the library shared/core already validates the loaded records with (draft-07, the
+// draft of every schema here); a file is parsed by its suffix, a file with comments (`.jsonc`) by
+// jsonc-parser, which accepts the comments and trailing commas wrangler accepts.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+
+import { parse as parseJsonc, type ParseError } from "jsonc-parser";
+import { parse as parseYaml } from "yaml";
+
+import { faultsAgainst } from "../../../core/src/schemas.ts";
 
 import type { SchemaMap } from "../../../core/src/map.ts";
 import { baseName, fullMatch, suffixOf } from "./tree-files.ts";
@@ -87,42 +92,23 @@ export function missingSchemas(root: string, entries: Entries): string[] {
         .map((entry) => `${MAP}: the schema ${entry.schema} does not exist`);
 }
 
-/** The JSON of a document with line comments, block comments and trailing commas. */
-export function stripJsonc(text: string): string {
-    let out = "";
-    let inString = false;
-    for (let i = 0; i < text.length; i++) {
-        const c = text.charAt(i);
-        if (inString) {
-            out += c;
-            if (c === "\\") {
-                out += text.charAt(i + 1);
-                i++;
-            } else if (c === '"') inString = false;
-        } else if (c === '"') {
-            inString = true;
-            out += c;
-        } else if (text.startsWith("//", i)) {
-            const end = text.indexOf("\n", i);
-            i = end < 0 ? text.length : end - 1;
-        } else if (text.startsWith("/*", i)) {
-            const end = text.indexOf("*/", i);
-            if (end < 0) throw new Error("a comment is never closed");
-            i = end + 1;
-        } else out += c;
+/** The value of a configuration file, parsed by its suffix. */
+export function parseConfiguration(name: string, text: string): unknown {
+    const suffix = suffixOf(name);
+    if (suffix === ".yaml" || suffix === ".yml") return parseYaml(text);
+    if (suffix === ".jsonc") {
+        const errors: ParseError[] = [];
+        const value: unknown = parseJsonc(text, errors, {
+            allowTrailingComma: true,
+        });
+        if (errors.length > 0)
+            throw new Error(`not well formed at offset ${errors[0]?.offset}`);
+        return value;
     }
-    return out.replace(/,(\s*[}\]])/g, "$1");
+    return JSON.parse(text);
 }
 
-/** Whether the validator is installed here. */
-export function validatorAvailable(): boolean {
-    return (
-        spawnSync("check-jsonschema", ["--version"], { stdio: "ignore" })
-            .status === 0
-    );
-}
-
-/** The faults the validator reports for each file against its schema. */
+/** The faults of each file against its schema. */
 export function validate(
     root: string,
     mapping: ReadonlyMap<string, string>,
@@ -131,31 +117,21 @@ export function validate(
     for (const [name, schema] of [...mapping].toSorted(([a], [b]) =>
         a < b ? -1 : a > b ? 1 : 0,
     )) {
-        const path = join(root, name);
-        const command = ["--schemafile", join(root, SCHEMAS, schema)];
-        const result =
-            suffixOf(name) === ".jsonc"
-                ? spawnSync(
-                      "check-jsonschema",
-                      [...command, "--default-filetype", "json", "-"],
-                      {
-                          input: stripJsonc(readFileSync(path, "utf8")),
-                          encoding: "utf8",
-                      },
-                  )
-                : spawnSync("check-jsonschema", [...command, path], {
-                      encoding: "utf8",
-                  });
-        if (result.error !== undefined)
-            throw new Error(
-                `check-jsonschema could not start: ${result.error.message}`,
+        let value: unknown;
+        try {
+            value = parseConfiguration(
+                name,
+                readFileSync(join(root, name), "utf8"),
             );
-        if (result.status !== 0) {
-            const detail = (result.stdout + result.stderr)
-                .trim()
-                .replaceAll("\n", " | ");
-            faults.push(`${name}: does not match ${schema}: ${detail}`);
+        } catch (error) {
+            faults.push(`${name}: ${(error as Error).message}`);
+            continue;
         }
+        const found = faultsAgainst(join(root, SCHEMAS, schema), value);
+        if (found.length > 0)
+            faults.push(
+                `${name}: does not match ${schema}: ${found.join(" | ")}`,
+            );
     }
     return faults;
 }

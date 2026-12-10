@@ -5,7 +5,7 @@
 // repository is public, so no secret, no value and no plan detail is ever written. Reads the platform
 // only through `gh` and the Scorecard API; every decision is a function of what it is given, and the
 // clock and the readers are parameters.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,
@@ -530,7 +530,7 @@ export function runText(
     args: readonly string[],
     cwd: string,
 ): [number | null, string | null] {
-    const done = spawnSync(program, [...args], { cwd, encoding: "utf8" });
+    const done = commandRunner.run(program, [...args], { cwd });
     if (done.error !== undefined) return [null, null];
     return [done.status, `${done.stdout}${done.stderr}`];
 }
