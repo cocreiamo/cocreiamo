@@ -3,6 +3,7 @@
 import { commandRunner } from "../shared/core/src/process.ts";
 import {
     cpSync,
+    mkdirSync,
     mkdtempSync,
     readFileSync,
     readdirSync,
@@ -10,14 +11,20 @@ import {
     symlinkSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 // The Node of the toolchain, not the launcher script of rules_js.
 const node = process.env["JS_BINARY__NODE_BINARY"]
     ? resolve(process.env["JS_BINARY__NODE_BINARY"])
     : process.execPath;
 const source = process.cwd();
-const work = mkdtempSync(join(process.env["TEST_TMPDIR"] ?? tmpdir(), "www-"));
+// The copy keeps the place of the folder in the monorepo: the Faro bundle imports the one process adapter of
+// shared/core by a relative path, which the copy brings beside it.
+const root = mkdtempSync(join(process.env["TEST_TMPDIR"] ?? tmpdir(), "www-"));
+const work = join(root, "www");
+const adapter = join("shared", "core", "src", "process.ts");
+mkdirSync(dirname(join(root, adapter)), { recursive: true });
+cpSync(resolve(source, "..", adapter), join(root, adapter));
 
 cpSync(source, work, {
     recursive: true,
