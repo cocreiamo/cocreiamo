@@ -13,7 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { expect } from "vitest";
+import { beforeAll, expect } from "vitest";
 
 import { verifies } from "../../../core/src/testing.ts";
 import {
@@ -31,6 +31,9 @@ import {
 } from "../../../core/src/sysml.ts";
 import * as st from "../../src/lib/set-tool.ts";
 import { MONOREPO, ROOT, model } from "../helpers/model.ts";
+
+// The first build of the model waits on Bazel, which the files that need it share: its own limit, not a test's.
+beforeAll(() => void model(), 900_000);
 
 const TODAY = new Date("2026-12-06T00:00:00Z");
 const WORDS = "The founder wants this to hold";

@@ -30,7 +30,7 @@ ts_project(
 ts_project(
     name = "tools_tests",
     testonly = True,
-    srcs = ["tests/tree/copy.test.ts"],
+    srcs = ["tests/copy.test.ts"],
     no_emit = True,
     resolve_json_module = True,
     tsconfig = ":tsconfig",
