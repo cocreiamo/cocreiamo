@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { expect } from "vitest";
+import { beforeAll, expect } from "vitest";
 
 import { parseTomlText } from "../../../core/src/index.ts";
 import { testTitles } from "../../../core/src/test-titles.ts";
@@ -19,6 +19,9 @@ import {
 import { checkModel } from "../../src/lib/sysml-check.ts";
 import { pair } from "../helpers/pair.ts";
 import { MONOREPO, ROOT, model, modelBuild } from "../helpers/model.ts";
+
+// The first build of the model waits on Bazel, which the files that need it share: its own limit, not a test's.
+beforeAll(() => void model(), 900_000);
 
 const NEGATIVE_SUFFIX = "_detects_violation";
 const set = <T>(...items: T[]): Set<T> => new Set(items);
