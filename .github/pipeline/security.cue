@@ -126,7 +126,10 @@ fuzzingWorkflow: #Workflow & {
 		steps: [
 			harden,
 			checkout,
-			#Use & {uses: actions.fuzzersBuild.uses, with: {language: "javascript", sanitizer: "address"}},
+			// The action accepts address, memory, undefined or coverage; the OSS-Fuzz compile script refuses every JavaScript
+			// build except coverage or none. Only "coverage" passes both, and it changes nothing in a Jazzer.js bundle; the run
+			// step, which fuzzes, takes "address" (the base runner ignores the sanitizer for JavaScript).
+			#Use & {uses: actions.fuzzersBuild.uses, with: {language: "javascript", sanitizer: "coverage"}},
 			#Use & {uses: actions.fuzzersRun.uses, with: {
 				"github-token": "${{ github.token }}"
 				sanitizer:      "address"
