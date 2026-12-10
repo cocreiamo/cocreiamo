@@ -8,5 +8,8 @@ npm ci --no-audit --no-fund
 # The sources sit outside this folder, so their imports are looked up in its node_modules through NODE_PATH.
 NODE_PATH="$PWD/node_modules" npx esbuild "$SRC/cocreiamo/shared/tools/fuzz/workflow-reader.fuzz.ts" \
   --bundle --platform=node --format=cjs --define:import.meta.dirname=__dirname \
-  --outfile=workflow-reader.fuzz.js
-compile_javascript_fuzzer workflow-reader workflow-reader.fuzz.js --sync
+  --outfile=workflow_reader_fuzzer.js
+compile_javascript_fuzzer workflow-reader workflow_reader_fuzzer.js --sync
+# The wrapper is named after the bundle (no dot allowed, and not the project folder's name); the honggfuzz
+# compilers the base image leaves in $OUT/src look like fuzz targets to the runner and are removed.
+rm -rf "$OUT/src"
