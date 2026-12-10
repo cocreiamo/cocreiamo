@@ -31,7 +31,7 @@ import {
 import { parse, readRecords, type RecordText } from "./work.ts";
 
 export const KINDS = ["clause", "stakeholder", "decision", "adr"] as const;
-const UNKNOWN = "unknown";
+export const UNKNOWN = "unknown";
 const DECISION_ID = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$/;
 // A clause number: `5.2.5`, `5.2.5(b)`, the old `A2`, and an annex clause `A.2` or `A.2.1`.
 const CLAUSE_NUMBER =
