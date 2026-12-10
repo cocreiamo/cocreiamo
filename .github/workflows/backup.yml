@@ -6,14 +6,35 @@
 # Storage: R2 only.
 name: Backup
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 17 2 * * *
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: backup
   cancel-in-progress: false
 jobs:
+  heartbeat:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - backup
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: backup
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - backup
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   backup:
     runs-on: ubuntu-24.04
     timeout-minutes: 120

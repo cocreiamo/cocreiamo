@@ -3,14 +3,35 @@
 # repositories listed below pin. It applies nothing: a pull request is merged by a person, after its checks.
 name: Updates
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 23 4 * * *
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: updates
   cancel-in-progress: false
 jobs:
+  heartbeat:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - propose
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: updates
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - propose
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   propose:
     name: Propose updates
     runs-on: ubuntu-26.04

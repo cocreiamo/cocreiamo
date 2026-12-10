@@ -115,6 +115,11 @@ description = "Tell the heartbeat that the drift check has run to the end (ADR-0
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-heartbeat.ts"
 
+[tasks."pipeline:heartbeat-handover"]
+description = "Hand the addresses of the heartbeats of the scheduled workflows, read from the state of monitoring/, to the Environment updates as the secret HEARTBEAT_URLS; no value is printed (run by hand after the unit is applied)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-heartbeat-handover.ts"
+
 [tasks."pipeline:drift-report"]
 description = "Write a drift as a problem report for the pull request the workflow opens, or updates when one is open (ADR-0010): <summary file> <run url>"
 depends = ["//:typed:install"]

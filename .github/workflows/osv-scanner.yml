@@ -5,11 +5,32 @@
 # schedule says it found something. Third-party code is not scanned: only the lock files named here.
 name: OSV scanner
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 41 5 * * 2
+  workflow_dispatch: {}
 permissions: {}
 jobs:
+  heartbeat:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - scan
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: osv-scanner
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - scan
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   scan:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

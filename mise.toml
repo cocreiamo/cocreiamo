@@ -490,3 +490,13 @@ run = [
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --series architecture/metrics/series.csv',
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --check-series architecture/metrics/series.csv',
 ]
+
+[tasks."scheduled-failure:record"]
+description = "Write the failed scheduled run as a problem report for the pull request the workflow opens, or updates when one is open (GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_WORKFLOW, GITHUB_SERVER_URL)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/scheduled-failure-record.ts"
+
+[tasks."heartbeat:ping"]
+description = "Tell the heartbeat of a scheduled workflow that its run ended well; the workflow name is the argument, HEARTBEAT_URLS the secret that holds the addresses"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/heartbeat-ping.ts"

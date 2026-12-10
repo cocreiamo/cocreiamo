@@ -3,10 +3,10 @@
 name: CodeQL
 on:
   pull_request: {}
+  merge_group: {}
   push:
     branches:
       - main
-  merge_group: {}
   schedule:
     - cron: 17 4 * * 1
 permissions: {}
@@ -14,6 +14,27 @@ concurrency:
   group: codeql-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  heartbeat:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - analyze
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: codeql
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - analyze
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   analyze:
     runs-on: ubuntu-24.04
     timeout-minutes: 60

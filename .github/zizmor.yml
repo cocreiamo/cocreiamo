@@ -6,12 +6,22 @@
 rules:
   self-repository:
     ignore:
+      - scheduled-failure.yml
+      - scorecard.yml
+      - codeql.yml
+      - osv-scanner.yml
+      - fuzzing.yml
+      - trivy.yml
+      - zap.yml
       - interfaces.yml
       - check.yml
       - ci.yml
       - coverage.yml
       - weekly.yml
       - www-site.yml
+      - backup.yml
+      - mirror.yml
+      - updates.yml
       - readiness.yml
       - audit-log.yml
       - plan.yml
@@ -25,8 +35,23 @@ rules:
       - deploy-status.yml
   secrets-inherit:
     ignore:
+      - scorecard.yml
+      - codeql.yml
+      - osv-scanner.yml
+      - fuzzing.yml
+      - trivy.yml
+      - zap.yml
+      - interfaces.yml
       - ci.yml
+      - weekly.yml
       - www-site.yml
+      - backup.yml
+      - mirror.yml
+      - updates.yml
+      - readiness.yml
+      - audit-log.yml
+      - drift.yml
+      - due.yml
   github-app:
     ignore:
       - backup.yml

@@ -52,3 +52,16 @@ run "test_a_stopped_status_schedule_is_noticed_within_the_threshold_detects_viol
 
   expect_failures = [var.status_grace_seconds]
 }
+
+run "every_scheduled_workflow_is_noticed_when_it_stops" {
+  command = plan
+
+  assert {
+    condition     = length(healthchecksio_check.workflow) == 14
+    error_message = "Each scheduled workflow has its check."
+  }
+  assert {
+    condition     = alltrue([for check in healthchecksio_check.workflow : check.grace <= 6 * 3600 && length(check.channels) == 1])
+    error_message = "A schedule that stopped must be noticed within hours, and somebody must be told."
+  }
+}

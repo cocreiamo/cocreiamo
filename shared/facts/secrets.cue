@@ -11,6 +11,8 @@ secretSets: {
 	workerDeploy: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
 	// The credentials a site workflow publishes a site to its bucket with (services/sites).
 	sitePublish: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
+	// The addresses of the heartbeats of the scheduled workflows, as one object of name to address.
+	heartbeat: ["HEARTBEAT_URLS"]
 }
 
 #Environment: {
@@ -25,7 +27,7 @@ secretSets: {
 environments: [string]: #Environment
 environments: {
 	"deploy-sites":  {repository: "cocreiamo", secrets: secretSets.workerDeploy}
-	updates:         {repository: "cocreiamo", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
+	updates:         {repository: "cocreiamo", secrets: secretSets.heartbeat, variables: ["BOT_APP_CLIENT_ID"]}
 	"audit-archive": {repository: "cocreiamo", secrets: [], variables: ["GOOGLE_SERVICE_ACCOUNT"]}
 	"client-sites":  {repository: "cocreiamo-private", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
 	// The Environments only the infrastructure creates: they hold no secret in the repository.

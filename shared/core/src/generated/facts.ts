@@ -53,6 +53,12 @@ export const facts = {
             "R2_ACCESS_KEY_ID",
             "R2_SECRET_ACCESS_KEY",
         ],
+        backupRead: [
+            "R2_ACCOUNT_ID",
+            "R2_ACCESS_KEY_ID",
+            "R2_SECRET_ACCESS_KEY",
+        ],
+        heartbeat: ["HEARTBEAT_URLS"],
     },
     environments: {
         "deploy-sites": {
@@ -64,8 +70,18 @@ export const facts = {
         updates: {
             repository: "cocreiamo",
             branches: ["main"],
-            secrets: [],
+            secrets: ["HEARTBEAT_URLS"],
             variables: ["BOT_APP_CLIENT_ID"],
+        },
+        "restore-drill": {
+            repository: "cocreiamo",
+            branches: ["main"],
+            secrets: [
+                "R2_ACCOUNT_ID",
+                "R2_ACCESS_KEY_ID",
+                "R2_SECRET_ACCESS_KEY",
+            ],
+            variables: ["R2_BUCKET", "GOOGLE_SERVICE_ACCOUNT"],
         },
         "audit-archive": {
             repository: "cocreiamo",
@@ -808,6 +824,25 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+        ".github/tools/src/bin/scheduled-failure-record.ts": {
+            purpose:
+                "Writes the failed scheduled run as one problem report per workflow, for the pull request the workflow opens or updates",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "The platform's own failure mail tells nobody of this repository, and a repository without issues has no action that files a record in work/; the command is a thin adapter over `gh` and the record writer of shared/core",
+            alternatives: [
+                {
+                    name: "GitHub notifications of failed workflow runs",
+                    url: "https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/notifications-for-workflow-runs",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "an action that opens an issue on failure",
+                    url: "https://github.com/JasonEtco/create-an-issue",
+                    read: "2026-12-10",
+                },
+            ],
         },
     },
 } as const;

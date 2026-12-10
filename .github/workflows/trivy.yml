@@ -9,18 +9,39 @@ on:
     paths:
       - infrastructure/**
       - .github/workflows/trivy.yml
+  merge_group: {}
   push:
     branches:
       - main
-  merge_group: {}
-  workflow_dispatch: {}
   schedule:
     - cron: 29 4 * * 3
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: trivy-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  heartbeat:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - config
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: trivy
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - config
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   config:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

@@ -167,6 +167,8 @@ amazon_web_services:
 healthchecks_io:
   - what: the check that expects the daily drift check, after its creation by the code on 2026-11-28
     why: the key that only reads cannot read a check back, so the unit that describes it is left out of the pipeline (GAP-008); a change is made in the console and copied to monitoring/
+  - what: the checks that expect the other scheduled workflows of the monorepo (resource healthchecksio_check.workflow), and the secret HEARTBEAT_URLS of the Environment updates that holds their addresses
+    why: the unit monitoring/ is applied by hand (GAP-008); after the apply, `mise run pipeline:heartbeat-handover` hands the addresses over without printing them
   - what: the checks of the previous repository, which watched things that no longer exist
     why: to be removed by hand when the founder says so
   - what: the project and its email integration

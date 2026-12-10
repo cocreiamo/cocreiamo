@@ -8,8 +8,10 @@ import (
 	"cocreiamo.dev/monorepo/services"
 )
 
-// Every workflow of .github/workflows that is generated, by its file name without the extension.
-_workflows: {
+// Every workflow of .github/workflows that is generated, by its file name without the extension, as written.
+_base: {
+	"scheduled-failure": pipeline.scheduledFailureWorkflow
+	heartbeat:           pipeline.heartbeatWorkflow
 	"pull-request":   pipeline.pullRequestWorkflow
 	labeler:          pipeline.labelerWorkflow
 	scorecard:        pipeline.scorecardWorkflow
@@ -39,6 +41,14 @@ _workflows: {
 	"metrics-series": pipeline.metricsSeriesWorkflow
 	for name, w in pipeline.deployWorkflows {"deploy-\(name)": w}
 }
+
+// A workflow with a schedule also holds the job that tells its heartbeat and the job that reports its failure
+// (requirements everyScheduledWorkflowTellsAHeartbeat, aFailedScheduledRunOpensOrUpdatesOneWorkRecord).
+_workflows: {for name, w in _base {
+	if w.on.schedule != _|_ && pipeline.watching[name] != _|_ {(name): (pipeline.#Watched & {"name": name, workflow: w, pipeline.watching[name]}).result}
+	if w.on.schedule != _|_ && pipeline.watching[name] == _|_ {(name): (pipeline.#Watched & {"name": name, workflow: w}).result}
+	if w.on.schedule == _|_ {(name): w}
+}}
 
 // What GitHub's own schema says of each, evaluated with the registry so a wrong value fails `cue vet`.
 rendered: {for name, w in _workflows {(name): w.rendered}}
@@ -102,7 +112,7 @@ generated: ".github/zizmor.yml": {
 	pins: {}
 	content: rules: {
 		for rule in ["self-repository", "secrets-inherit", "github-app"] {
-			(rule): ignore: [for name, w in _workflows if list.Contains(w.accepts, rule) {"\(name).yml"}]
+			(rule): ignore: [for name, w in _workflows if list.Contains(w.accepts, rule) || (_base[name].on.schedule != _|_ && list.Contains(["self-repository", "secrets-inherit"], rule)) {"\(name).yml"}]
 		}
 	}
 }
