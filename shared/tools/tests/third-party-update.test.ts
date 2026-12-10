@@ -122,7 +122,7 @@ verifies(
         expect(written).toContain('imported = "2026-12-10"');
         expect(written).toContain('license = "MIT"  # SPDX');
         expect(calls.calls[0]).toContain(
-            "migrate " + `${root}/copy.bara.sky third-party-alpha --force`,
+            `migrate ${root}/copy.bara.sky third-party-alpha --force`,
         );
     },
     () => {

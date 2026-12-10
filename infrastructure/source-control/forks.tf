@@ -23,6 +23,9 @@ resource "github_repository" "fork" {
 
   name = each.key
 
+  # Read by the static scan; ignore_changes below keeps the platform's own value, so the plan never writes it.
+  vulnerability_alerts = true
+
   lifecycle {
     # A repository is never deleted by a plan: deleting one is a person's act.
     prevent_destroy = true

@@ -155,8 +155,8 @@ async function planned(
         const unitsFile = join(out, "artifact", "units");
         writeFileSync(unitsFile, "");
         const parts: string[] = ["### Plan\n\n"];
-        const planned = plannedUnits(join(out, "json"));
-        for (const { unit, file } of planned) {
+        const inPlan = plannedUnits(join(out, "json"));
+        for (const { unit, file } of inPlan) {
             const block = planSummary(
                 unit,
                 parseJsonText(file, readFileSync(file, "utf8")) as Plan,
@@ -180,7 +180,7 @@ async function planned(
                 }
             }
         }
-        if (planned.length === 0 && status === 0)
+        if (inPlan.length === 0 && status === 0)
             parts.push("No unit is affected.\n\n");
         parts.push(
             "Addresses and actions only. The detail is in the encrypted artifact of the run: `mise run plan:show -- <run id>`.\n",
