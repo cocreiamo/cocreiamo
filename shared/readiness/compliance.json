@@ -6867,6 +6867,183 @@
                     "evidence": ["pending:test"]
                 }
             }
+        },
+        "sre-readiness": {
+            "version": "SRE book chapters, no version",
+            "items": {
+                "PRR-ARCH-1": {
+                    "control": "the-architecture-sketch-lists-every-service-and-its-request-paths",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "PRR-ARCH-2": {
+                    "control": "every-external-service-is-registered-with-its-limits-failure-plan-and-exit-route",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "PRR-OBS-1": {
+                    "control": "cost-and-status-alerts-become-work-records",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:costAndStatusAlertsBecomeWorkRecords"
+                    ]
+                },
+                "PRR-OBS-2": {
+                    "control": "a-failed-scheduled-run-opens-or-updates-one-work-record",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:aFailedScheduledRunOpensOrUpdatesOneWorkRecord"
+                    ]
+                },
+                "PRR-OBS-3": {
+                    "control": "cost-and-status-alerts-become-work-records",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:costAndStatusAlertsBecomeWorkRecords"
+                    ]
+                },
+                "PRR-INC-1": {
+                    "control": "incident-is-recorded-before-any-fix-and-closed-with-a-protection",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:incidentIsRecordedBeforeAnyFixAndClosedWithAProtection"
+                    ]
+                },
+                "PRR-INC-2": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "PRR-INC-3": {
+                    "control": "every-operated-component-has-a-tested-runbook",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "PRR-CAP-1": {
+                    "control": "every-deployed-component-declares-its-expected-load-and-is-load-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "PRR-CAP-2": {
+                    "control": "every-deployed-component-declares-its-expected-load-and-is-load-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "PRR-FAIL-1": {
+                    "control": "every-operated-component-has-a-tested-runbook",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "PRR-FAIL-2": {
+                    "control": "each-night-the-last-backup-is-restored-into-a-throwaway-database",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
+                    ]
+                },
+                "PRR-FAIL-3": {
+                    "control": "an-unexpected-error-or-failing-dependency-never-leaks-or-grants-access",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "PRR-CLIENT-1": {
+                    "control": "every-outbound-call-has-a-timeout-bounded-retries-and-length-limits",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "PRR-CHG-1": {
+                    "control": "main-branch-protected",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "PRR-CHG-2": {
+                    "control": "rollback-restores-the-previous-digest",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:rollbackRestoresThePreviousDigest"
+                    ]
+                },
+                "PRR-CHG-3": {
+                    "control": "rollback-restores-the-previous-digest",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:rollbackRestoresThePreviousDigest"
+                    ]
+                },
+                "PRR-SEC-1": {
+                    "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "PRR-SEC-2": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "PRR-SEC-3": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "PRR-EXT-1": {
+                    "control": "every-external-service-is-registered-with-its-limits-failure-plan-and-exit-route",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "PRR-ROLL-1": {
+                    "control": "launches-happen-only-in-the-response-window",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "PRR-ROLL-2": {
+                    "control": "every-operated-component-has-a-tested-runbook",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "PRR-PERF-1": {
+                    "control": "every-service-has-a-declared-slo-and-is-measured-against-it",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                }
+            }
         }
     }
 }
