@@ -1,7 +1,7 @@
 // The names of the repository and the register of their classes. The logic is in
 // src/lib/naming-check.ts, a function of its inputs; each companion test feeds it a deliberately
 // wrong input.
-import { commandRunner } from "../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";
@@ -16,10 +16,10 @@ import {
     ratchetFaults,
     readRegister,
     registerFaults,
-} from "../src/lib/naming-check.ts";
-import { scratch, scratchRepo, write } from "./helpers/scratch-repo.ts";
+} from "../../src/lib/naming-check.ts";
+import { scratch, scratchRepo, write } from "../helpers/scratch-repo.ts";
 
-const SHARED = resolve(import.meta.dirname, "../..");
+const SHARED = resolve(import.meta.dirname, "../../..");
 const REGISTER = join(SHARED, "standards", "naming.toml");
 const ENTRY = join(SHARED, "tools/src/bin/naming-check.ts");
 
