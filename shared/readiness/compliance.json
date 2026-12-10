@@ -2857,6 +2857,625 @@
                     ]
                 }
             }
+        },
+        "iso-27001-annex-a": {
+            "version": "edition 2022",
+            "items": {
+                "A.5.1": {
+                    "control": "every-security-policy-names-the-requirements-and-tests-that-enforce-it",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.2": {
+                    "control": "every-path-that-governs-the-platform-has-a-founder-owner",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:everyPathThatGovernsThePlatformHasAFounderOwner"
+                    ]
+                },
+                "A.5.3": {
+                    "control": "only-the-reviewer-writes-the-verdict-and-the-findings-review",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:onlyTheReviewerWritesTheVerdictAndTheFindingsReview"
+                    ]
+                },
+                "A.5.4": {
+                    "control": "the-founder-approves-the-security-policies-and-risks-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.5": {
+                    "control": "the-authorities-to-notify-are-named-with-the-procedure-for-each",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "A.5.6": {
+                    "control": "the-organization-follows-a-named-list-of-security-advisories",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "A.5.7": {
+                    "control": "a-known-exploited-vulnerability-in-our-inventory-opens-a-work-record",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "A.5.8": {
+                    "control": "lot-templates-carry-required-fields",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:lotTemplatesCarryRequiredFields"
+                    ]
+                },
+                "A.5.9": {
+                    "control": "every-asset-and-data-set-is-inventoried-and-classified-with-handling-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.10": {
+                    "control": "every-security-policy-is-short-and-enforced-by-named-requirements",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.11": {
+                    "control": "access-and-assets-are-removed-within-a-day-when-a-person-or-client-leaves",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.12": {
+                    "control": "every-asset-and-data-set-is-inventoried-and-classified-with-handling-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.13": {
+                    "control": "every-asset-and-data-set-is-inventoried-and-classified-with-handling-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.14": {
+                    "control": "information-moves-only-over-named-encrypted-channels",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "A.5.15": {
+                    "control": "access-is-granted-by-declared-role-with-least-privilege-and-reviewed-against-live-state",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.16": {
+                    "control": "every-identity-is-registered-with-an-owner-and-issued-through-one-provider",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.17": {
+                    "control": "every-credential-is-unique-strong-and-rotated-on-a-date",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.18": {
+                    "control": "access-rights-are-declared-in-code-and-reviewed-quarterly",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.19": {
+                    "control": "a-supplier-is-used-only-with-a-register-line-and-security-assessment",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.5.20": {
+                    "control": "every-personal-data-supplier-has-a-recorded-dpa",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.21": {
+                    "control": "build-produces-a-bill-of-materials-of-its-components",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:buildProducesABillOfMaterialsOfItsComponents"
+                    ]
+                },
+                "A.5.22": {
+                    "control": "every-supplier-is-reviewed-yearly",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.23": {
+                    "control": "cloud-resources-follow-the-eu-baseline-checked-in-code",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.24": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.25": {
+                    "control": "every-incident-record-carries-classification-significance-and-report-clocks",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.5.26": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.27": {
+                    "control": "every-closed-incident-has-a-postmortem-a-learning-or-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "test:everyClosedIncidentHasAPostmortemALearningOrAReason"
+                    ]
+                },
+                "A.5.28": {
+                    "control": "incident-evidence-is-preserved-hashed-and-encrypted-before-containment",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.29": {
+                    "control": "security-controls-stay-in-force-during-a-disruption",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "A.5.30": {
+                    "control": "each-night-the-last-backup-is-restored-into-a-throwaway-database",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
+                    ]
+                },
+                "A.5.31": {
+                    "control": "every-legal-and-contractual-duty-maps-to-one-requirement-with-a-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.5.32": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.5.33": {
+                    "control": "every-kept-record-and-data-class-has-a-retention-and-a-protected-copy",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.34": {
+                    "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.35": {
+                    "control": "the-security-system-is-reviewed-by-an-independent-party-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "A.5.36": {
+                    "control": "every-security-policy-is-short-and-enforced-by-named-requirements",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.5.37": {
+                    "control": "every-operated-component-has-a-tested-runbook",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.6.1": {
+                    "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.6.2": {
+                    "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.6.3": {
+                    "control": "everyone-with-access-completes-a-security-awareness-refresh-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "A.6.4": {
+                    "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.6.5": {
+                    "control": "access-and-assets-are-removed-within-a-day-when-a-person-or-client-leaves",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"fact\":\"has-staff\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.6.6": {
+                    "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.6.7": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.6.8": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.7.1": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.2": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.3": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.4": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.5": {
+                    "control": "each-night-the-last-backup-is-restored-into-a-throwaway-database",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
+                    ]
+                },
+                "A.7.6": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.7": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.7.8": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.9": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.7.10": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.7.11": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.12": {
+                    "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:provider"]
+                },
+                "A.7.13": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.7.14": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.1": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.2": {
+                    "control": "access-is-granted-by-declared-role-with-least-privilege-and-reviewed-against-live-state",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.3": {
+                    "control": "access-is-granted-by-declared-role-with-least-privilege-and-reviewed-against-live-state",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.4": {
+                    "control": "access-is-granted-by-declared-role-with-least-privilege-and-reviewed-against-live-state",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.5": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.6": {
+                    "control": "production-capacity-stays-below-its-declared-limits",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.8.7": {
+                    "control": "malicious-code-is-detected-in-dependencies-uploads-and-devices",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.8": {
+                    "control": "the-vulnerability-scan-fails-on-a-finding",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:theVulnerabilityScanFailsOnAFinding"
+                    ]
+                },
+                "A.8.9": {
+                    "control": "generated-files-equal-the-generators-output",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["test:generatedFilesEqualTheGeneratorsOutput"]
+                },
+                "A.8.10": {
+                    "control": "every-data-class-has-a-declared-retention-period-enforced-by-expiry",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.11": {
+                    "control": "personal-data-is-masked-outside-production",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.8.12": {
+                    "control": "the-secret-scan-uses-the-whole-default-rule-set",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:theSecretScanUsesTheWholeDefaultRuleSet"
+                    ]
+                },
+                "A.8.13": {
+                    "control": "each-night-the-last-backup-is-restored-into-a-throwaway-database",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
+                    ]
+                },
+                "A.8.14": {
+                    "control": "each-night-the-last-backup-is-restored-into-a-throwaway-database",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
+                    ]
+                },
+                "A.8.15": {
+                    "control": "cloud-audit-log-is-kept-four-hundred-days-in-europe",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:cloudAuditLogIsKeptFourHundredDaysInEurope"
+                    ]
+                },
+                "A.8.16": {
+                    "control": "cost-and-status-alerts-become-work-records",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:costAndStatusAlertsBecomeWorkRecords"
+                    ]
+                },
+                "A.8.17": {
+                    "control": "no-unmanaged-compute-or-network-resource-exists",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.8.18": {
+                    "control": "apply-only-from-main-after-approval",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.19": {
+                    "control": "every-dependency-pinned",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.8.20": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.21": {
+                    "control": "every-external-service-is-registered-with-its-limits-failure-plan-and-exit-route",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.22": {
+                    "control": "no-unmanaged-compute-or-network-resource-exists",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.8.23": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.24": {
+                    "control": "keys-live-in-a-managed-key-service-with-a-documented-life-cycle",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.25": {
+                    "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.26": {
+                    "control": "secure-design-principles-and-vulnerability-classes-name-their-requirement-and-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.27": {
+                    "control": "secure-design-principles-and-vulnerability-classes-name-their-requirement-and-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.28": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "A.8.29": {
+                    "control": "public-endpoints-are-scanned-dynamically",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:publicEndpointsAreScannedDynamically"
+                    ]
+                },
+                "A.8.30": {
+                    "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "A.8.31": {
+                    "control": "a-test-environment-exists-beside-production",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:aTestEnvironmentExistsBesideProduction"
+                    ]
+                },
+                "A.8.32": {
+                    "control": "required-checks-run-in-the-merge-queue-and-are-never-skipped",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    ]
+                },
+                "A.8.33": {
+                    "control": "tests-use-synthetic-data-and-never-production-or-personal-data",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "A.8.34": {
+                    "control": "public-endpoints-are-scanned-dynamically",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:publicEndpointsAreScannedDynamically"
+                    ]
+                }
+            }
         }
     }
 }
