@@ -9,10 +9,10 @@ import { join } from "node:path";
 
 test("the titles of a test file are the literals and the two names of a requirement", () => {
     const text =
-        'test("test_a", f);\nvariant("one", f);\nfitness("aNameHere", {});\nverifies("other", f, g);\n';
+        'test("a_case", f);\nvariant("one", f);\nfitness("aNameHere", {});\nverifies("other", f, g);\n';
     expect([...titlesOf(text)].toSorted()).toEqual([
+        "a_case",
         "one",
-        "test_a",
         "test_a_name_here",
         "test_a_name_here_detects_violation",
         "test_other",

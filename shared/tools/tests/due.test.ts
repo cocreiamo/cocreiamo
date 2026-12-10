@@ -68,7 +68,7 @@ const sourcesOf = (made: readonly (readonly [string, string])[]): string[] =>
     made.map(([, content]) => String(fieldsOf(content)["source"])).toSorted();
 
 function runScan(root: string, ...args: string[]) {
-    return spawnSync("node", [BIN, "--root", root, ...args], {
+    return spawnSync(process.execPath, [BIN, "--root", root, ...args], {
         encoding: "utf8",
     });
 }
@@ -213,7 +213,7 @@ verifies(
         expect(made[0]?.[1]).toContain("Do it.");
         const workTool = join(import.meta.dirname, "../src/bin/work-tool.ts");
         execFileSync(
-            "node",
+            process.execPath,
             [workTool, "next", "--root", root, "--today", "2026-12-03"],
             { stdio: "pipe" },
         );

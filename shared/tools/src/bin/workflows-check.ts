@@ -10,7 +10,7 @@ await main(() => {
     stream("actionlint", [], { cwd: values.root });
     stream("zizmor", ["--offline", ".github/workflows"], { cwd: values.root });
     stream(
-        "node",
+        process.execPath,
         [
             new URL("./workflow-guards.ts", import.meta.url).pathname,
             "--root",

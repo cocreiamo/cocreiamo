@@ -222,7 +222,7 @@ test("test_R29_every_name_belongs_to_its_class_detects_violation", () => {
     // What git ignores is not the repository's own: its names are not checked.
     write(repo, ".gitignore", "dist/\n");
     write(repo, "dist/skills/Ignored_Name/SKILL.md", "x\n");
-    const result = spawnSync("node", [ENTRY, "--root", repo], {
+    const result = spawnSync(process.execPath, [ENTRY, "--root", repo], {
         encoding: "utf8",
     });
     expect(result.status).not.toBe(0);

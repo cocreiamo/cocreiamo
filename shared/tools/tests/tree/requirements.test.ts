@@ -54,7 +54,7 @@ import { readRecords } from "../../../core/src/work.ts";
 const BIN = (name: string): string =>
     join(import.meta.dirname, "../../src/bin", `${name}.ts`);
 const tool = (name: string, ...args: string[]) =>
-    spawnSync("node", [BIN(name), ...args], {
+    spawnSync(process.execPath, [BIN(name), ...args], {
         cwd: ROOT,
         encoding: "utf8",
         env: { ...process.env, MISE_PROJECT_ROOT: ROOT },
@@ -283,7 +283,7 @@ function fixtureModel(source: string): string {
 }
 
 pair(
-    "test_a_source_is_read_from_a_fixture_model",
+    "a_source_is_read_from_a_fixture_model",
     () => {
         expect(
             runTrace(MONOREPO === ROOT ? ROOT : ROOT, {

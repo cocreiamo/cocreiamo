@@ -187,10 +187,14 @@ export function untiedTests(
     testNames: Iterable<string>,
     verificationNames: ReadonlySet<string>,
 ): string[] {
+    /** A name is tied when it is a verification, or a case that extends the name of one. */
+    const tiedTo = (n: string): boolean =>
+        verificationNames.has(n) ||
+        [...verificationNames].some((v) => n.startsWith(`${v}_`));
     return sorted(
         [...testNames].filter(
             (n) =>
-                !verificationNames.has(
+                !tiedTo(
                     n.endsWith(NEGATIVE_SUFFIX)
                         ? n.slice(0, -NEGATIVE_SUFFIX.length)
                         : n,

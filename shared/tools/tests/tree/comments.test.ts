@@ -76,7 +76,7 @@ verifies(
         write(repo, ".gitignore", "dist/\n");
         for (const directory of ["dist", "shared", "third_party/lib"])
             write(repo, `${directory}/built.py`, "# value = other(2)\n");
-        const result = spawnSync("node", [ENTRY, "--root", repo], {
+        const result = spawnSync(process.execPath, [ENTRY, "--root", repo], {
             encoding: "utf8",
         });
         expect(result.status).toBe(1);

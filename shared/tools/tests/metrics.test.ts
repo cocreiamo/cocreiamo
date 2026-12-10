@@ -122,7 +122,7 @@ function repository(): string {
 }
 
 function run(root: string, ...args: string[]) {
-    return spawnSync("node", [BIN, "--root", root, ...args], {
+    return spawnSync(process.execPath, [BIN, "--root", root, ...args], {
         encoding: "utf8",
     });
 }

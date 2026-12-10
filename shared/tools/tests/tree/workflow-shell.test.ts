@@ -166,7 +166,7 @@ function deployThroughTheCommand(
     stand.add("npx", npx);
     const runner = join(directory, "runner");
     mkdirSync(runner);
-    const result = stand.run(["node", DEPLOY_BIN, worker], {
+    const result = stand.run([process.execPath, DEPLOY_BIN, worker], {
         cwd: MONOREPO,
         env: { RUNNER_TEMP: runner, ...env },
     });

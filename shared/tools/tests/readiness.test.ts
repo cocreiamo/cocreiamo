@@ -270,7 +270,7 @@ pair(
 );
 
 pair(
-    "test_readiness_committed_checklists_are_well_formed_helper",
+    "test_readiness_committed_checklists_are_well_formed",
     () => {
         const ok: Record<string, Framework> = {
             f: {

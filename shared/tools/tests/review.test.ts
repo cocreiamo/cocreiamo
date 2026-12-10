@@ -517,10 +517,12 @@ describe("the binary", () => {
         const stand = new StandIns(dir);
         stand.add("gh", STAND_IN);
         const bin = join(import.meta.dirname, "../src/bin/lots-tool.ts");
-        expect(stand.run(["node", bin, "close", "7a", "f"]).status).toBe(2);
+        expect(
+            stand.run([process.execPath, bin, "close", "7a", "f"]).status,
+        ).toBe(2);
         const file = write(dir, "numbers", numbers());
         const closed = stand.run([
-            "node",
+            process.execPath,
             bin,
             "close",
             "7",

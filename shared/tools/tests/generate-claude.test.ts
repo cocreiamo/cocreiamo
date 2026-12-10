@@ -236,9 +236,13 @@ verifies(
         expect(check(tmp, SHARED)).toEqual([]);
         writeFileSync(join(tmp, "CLAUDE.md"), "nothing\n");
         expect(check(tmp, SHARED)).not.toEqual([]);
-        const result = spawnSync("node", [ENTRY, "check", "--root", tmp], {
-            encoding: "utf8",
-        });
+        const result = spawnSync(
+            process.execPath,
+            [ENTRY, "check", "--root", tmp],
+            {
+                encoding: "utf8",
+            },
+        );
         expect(result.status).not.toBe(0);
         expect(result.stderr).toContain("CLAUDE.md");
     },

@@ -64,6 +64,6 @@ test("test_critical_path_of_the_commit_moment_within_budget", () => {
     ).toEqual([]);
 });
 
-test("test_critical_path_of_the_commit_moment_within_budget_weekly_detects_violation", () => {
+test("a weekly run without the check is reported", () => {
     expect(weeklyRunsTheCheck("", {})).toHaveLength(2);
 });

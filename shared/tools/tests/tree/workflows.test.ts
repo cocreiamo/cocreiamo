@@ -574,7 +574,7 @@ const git = (directory: string, ...args: string[]): string =>
         encoding: "utf8",
     });
 const scan = (directory: string, bin = BIN) =>
-    spawnSync("node", [bin, directory], { encoding: "utf8" });
+    spawnSync(process.execPath, [bin, directory], { encoding: "utf8" });
 const out = (r: { stdout: string; stderr: string }): string =>
     r.stdout + r.stderr;
 
@@ -889,7 +889,7 @@ verifies(
             '{\n  // "AUDIENCE" in a comment is not read\n  "vars": {\n    "AUDIENCE": "https://one.example.test",\n  },\n}\n',
         );
         const bin = join(SHARED, "tools", "src", "bin", "show-zap-targets.ts");
-        const result = spawnSync("node", [bin], {
+        const result = spawnSync(process.execPath, [bin], {
             cwd: dir,
             encoding: "utf8",
             env: {
@@ -919,7 +919,7 @@ verifies(
         ).toEqual([]);
         const empty = mkdtempSync(join(tmpdir(), "zap-"));
         expect(
-            spawnSync("node", [bin], {
+            spawnSync(process.execPath, [bin], {
                 cwd: empty,
                 encoding: "utf8",
                 env: { PATH: process.env["PATH"] ?? "" },
@@ -935,9 +935,10 @@ verifies(
         );
         const bin = join(SHARED, "tools", "src", "bin", "show-zap-targets.ts");
         expect(
-            spawnSync("node", [bin], { cwd: dir, encoding: "utf8" }).status,
+            spawnSync(process.execPath, [bin], { cwd: dir, encoding: "utf8" })
+                .status,
         ).not.toBe(0);
-        const injected = spawnSync("node", [bin], {
+        const injected = spawnSync(process.execPath, [bin], {
             cwd: mkdtempSync(join(tmpdir(), "zap-")),
             encoding: "utf8",
             env: {
