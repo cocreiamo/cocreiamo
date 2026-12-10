@@ -7,15 +7,28 @@ import {
     sourceFaults as formFaults,
     UNKNOWN,
     verificationFaults,
-} from "./trace.ts";
+} from "../../../shared/core/src/trace.ts";
+import type { Marker as Fields } from "../../../shared/core/src/trace.ts";
 import {
+    identifier,
+    isRequirement,
     metadataFields,
-    requirementIdentifiers,
     requirementNames,
     sources as sourcesOf,
     verifications,
-} from "./sysml.ts";
-import type { Fields, Model } from "./sysml.ts";
+} from "../../../shared/core/src/sysml.ts";
+import type { Model } from "../../../shared/core/src/sysml.ts";
+
+/** The identifiers of the requirements of the model. */
+function requirementIdentifiers(model: Model): Set<string> {
+    const names = new Set<string>();
+    for (const element of model.values()) {
+        const name = identifier(element);
+        if (isRequirement(model, element) && name !== undefined)
+            names.add(name);
+    }
+    return names;
+}
 
 /** The four kinds of ApplicabilityKind of shared/requirements/traceability.sysml. */
 export const APPLICABILITIES = [
@@ -44,7 +57,7 @@ export function sourceFaults(
     verified: ReadonlySet<string>,
     decisionIds: ReadonlySet<string>,
 ): string[] {
-    const faults = formFaults(names, sources);
+    const faults = formFaults(names, sources).faults;
     for (const name of [...names].toSorted()) {
         for (const source of sources.get(name) ?? []) {
             const kind = source["kind"];

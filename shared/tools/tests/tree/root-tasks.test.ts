@@ -4,14 +4,11 @@
 // A task is read with the TOML loader, so the test runs what is written there and not a copy of it.
 import { execFileSync, spawnSync } from "../../../core/src/process.ts";
 import {
-    accessSync,
-    constants,
     existsSync,
     mkdirSync,
     readdirSync,
     readFileSync,
     rmSync,
-    statSync,
     writeFileSync,
 } from "node:fs";
 import { basename, dirname, extname, join, relative, resolve } from "node:path";
@@ -21,6 +18,7 @@ import {
     FileError,
     parseJsonText,
     parseTomlText,
+    parseYamlText,
 } from "../../../core/src/index.ts";
 import { fitness } from "../../../core/src/testing.ts";
 import { scratch } from "../helpers/scratch-repo.ts";
@@ -171,204 +169,61 @@ describe("clean", () => {
     });
 });
 
-// ---- git:tidy ---------------------------------------------------------------------------------
+// ---- git hooks --------------------------------------------------------------------------------
 
-function cloneOfRemote(): { remote: string; clone: string } {
-    const remote = join(tmp, "remote.git");
-    git(tmp, "init", "-q", "--bare", "-b", "main", remote);
-    const clone = join(tmp, "clone");
-    git(tmp, "clone", "-q", remote, clone);
-    put(clone, "f");
-    git(clone, "add", "f");
-    git(clone, "commit", "-qm", "first");
-    git(clone, "push", "-q", "-u", "origin", "main");
-    return { remote, clone };
+interface Job {
+    readonly name?: string;
+    readonly run?: string;
 }
-
-const branchesOf = (clone: string): string[] =>
-    git(clone, "branch", "--format=%(refname:short)")
-        .split(/\s+/)
-        .filter(Boolean);
-
-function tidySurvivors(
-    commands: readonly string[],
-): [number | null, string[], boolean] {
-    const { remote, clone } = cloneOfRemote();
-    for (const branch of ["merged", "alive"]) {
-        git(clone, "branch", branch);
-        git(clone, "push", "-q", "-u", "origin", branch);
-    }
-    git(clone, "branch", "local-only");
-    const worktree = join(tmp, "wt-merged");
-    git(clone, "worktree", "add", "-q", worktree, "merged");
-    git(remote, "branch", "-D", "merged");
-    const result = runCommands(stand, commands, clone);
-    return [result.status, branchesOf(clone).toSorted(), existsSync(worktree)];
-}
-
-describe("git:tidy", () => {
-    test("test_tidy_removes_only_branches_whose_remote_is_gone", () => {
-        expect(tidySurvivors(commandsOf("git:tidy"))).toEqual([
-            0,
-            ["alive", "local-only", "main"],
-            false,
-        ]);
-    });
-
-    test("test_tidy_removes_only_branches_whose_remote_is_gone_detects_violation", () => {
-        const everything = commandsOf("git:tidy").map((c) =>
-            c.replace('$2 == "[gone]"', '$2 != "[gone]"'),
-        );
-        expect(everything).not.toEqual(commandsOf("git:tidy"));
-        expect(tidySurvivors(everything)).not.toEqual([
-            0,
-            ["alive", "local-only", "main"],
-            false,
-        ]);
-    });
-
-    test("test_tidy_removes_only_branches_whose_remote_is_gone_checked_out_branch", () => {
-        const { remote, clone } = cloneOfRemote();
-        git(clone, "checkout", "-q", "-b", "current");
-        git(clone, "push", "-q", "-u", "origin", "current");
-        git(remote, "branch", "-D", "current");
-        runTask(stand, "git:tidy", clone);
-        expect(branchesOf(clone)).toContain("current");
-    });
-});
-
-// ---- pre-commit -------------------------------------------------------------------------------
-
-function formatters(): StandIns {
-    for (const tool of ["prettier", "taplo", "typos"]) stand.add(tool);
-    return stand;
-}
-
-function stage(files: Record<string, string>): void {
-    for (const [name, text] of Object.entries(files))
-        writeFileSync(join(repo, name), text);
-    git(repo, "add", "-A");
-}
-
-function hookCalls(commands: readonly string[]): Record<string, string[]> {
-    stage({ "a.toml": "a = 1\n", "b.py": "x = 1\n", "c.md": "# c\n" });
-    const result = runCommands(stand, commands, repo);
-    expect(result.status, result.stderr).toBe(0);
-    return Object.fromEntries(
-        ["taplo", "prettier"].map((tool) => [tool, stand.calls(tool)]),
-    );
-}
-
-const HOOK_CALLS = {
-    taplo: ["fmt --check a.toml"],
-    prettier: ["--check --ignore-unknown a.toml b.py c.md"],
-};
-
-describe("pre-commit", () => {
-    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_empty_index", () => {
-        formatters();
-        const result = runTask(stand, "pre-commit", repo);
-        expect(result.status).toBe(0);
-        for (const tool of ["prettier", "taplo", "typos"])
-            expect(stand.calls(tool)).toEqual([]);
-    });
-
-    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files", () => {
-        formatters();
-        expect(hookCalls(commandsOf("pre-commit"))).toEqual(HOOK_CALLS);
-    });
-
-    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_detects_violation", () => {
-        formatters();
-        const unfiltered = commandsOf("pre-commit").map((c) =>
-            c.replace("grep -E '\\.toml$' | ", ""),
-        );
-        expect(unfiltered).not.toEqual(commandsOf("pre-commit"));
-        const calls = hookCalls(unfiltered);
-        expect(calls["taplo"]).not.toEqual(HOOK_CALLS.taplo);
-        expect(stand.calls("typos")).toEqual(["a.toml b.py c.md"]);
-    });
-
-    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_deleted_file", () => {
-        formatters();
-        stage({ "gone.py": "x = 1\n", "kept.md": "# k\n" });
-        git(repo, "commit", "-qm", "first");
-        rmSync(join(repo, "gone.py"));
-        git(repo, "add", "-A");
-        runTask(stand, "pre-commit", repo);
-        expect(stand.calls("prettier").join(" ")).not.toContain("gone.py");
-    });
-
-    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails", () => {
-        formatters();
-        stand.add("prettier", "exit 1");
-        stage({ "b.md": "# b\n" });
-        expect(runTask(stand, "pre-commit", repo).status).not.toBe(0);
-    });
-});
-
-// ---- hooks ------------------------------------------------------------------------------------
+type Hooks = Record<string, { readonly jobs?: readonly Job[] }>;
 
 const HOOKS = ["pre-commit", "commit-msg", "pre-push", "post-merge"];
 
-/** The hooks that running `commands` in `repo` leaves missing or not executable. */
-function hooksNotInstalled(commands: readonly string[]): string[] {
-    const hooksStand = new StandIns(join(dirname(repo), "stand"));
-    const result = runCommands(hooksStand, commands, repo);
-    expect(result.status, result.stderr).toBe(0);
-    const missing: string[] = [];
+/** The `mise run <task>` calls of the jobs of a lefthook file that name no task of the root, and the hooks it does not define. */
+function hookFaults(text: string, tasks: Tasks): string[] {
+    const hooks = parseYamlText("lefthook.yml", text) as Hooks;
+    const faults: string[] = [];
     for (const hook of HOOKS) {
-        const path = join(repo, ".git", "hooks", hook);
-        let executable = false;
-        try {
-            accessSync(path, constants.X_OK);
-            executable = statSync(path).isFile();
-        } catch {
-            executable = false;
+        const jobs = hooks[hook]?.jobs ?? [];
+        if (jobs.length === 0) faults.push(`${hook}: no job`);
+        for (const job of jobs) {
+            const task = /mise run (\S+)/.exec(job.run ?? "")?.[1];
+            if (task !== undefined && !(task in tasks))
+                faults.push(`${hook}: ${job.name ?? "?"} runs no task ${task}`);
         }
-        if (!executable) missing.push(hook);
-        else expect(readFileSync(path, "utf8")).toContain(hook);
     }
-    return missing;
+    return faults;
 }
 
-/** The commands whose `--task` names no task of the root. */
-const tasksNotFound = (commands: readonly string[]): string[] =>
-    commands.filter(
-        (c) => !((c.split("--task ").at(-1) ?? "").trim() in TASKS),
-    );
-
 describe("hooks", () => {
-    test("test_every_installed_hook_names_a_task_that_exists_four_hooks", () => {
-        expect(hooksNotInstalled(commandsOf("hooks:install"))).toEqual([]);
+    const text = readFileSync(join(MONOREPO, "lefthook.yml"), "utf8");
+
+    test("test_every_hook_is_a_lefthook_job_that_names_a_task_that_exists", () => {
+        expect(hookFaults(text, TASKS)).toEqual([]);
     });
 
-    test("test_every_installed_hook_names_a_task_that_exists_four_hooks_detects_violation", () => {
-        const kept = commandsOf("hooks:install").filter(
-            (c) => !c.includes("post-merge"),
+    test("test_every_hook_is_a_lefthook_job_that_names_a_task_that_exists_detects_violation", () => {
+        expect(
+            hookFaults(
+                text.replace("mise run secrets:check", "mise run nope"),
+                TASKS,
+            ),
+        ).toEqual(["pre-push: no-secret-leaves-the-machine runs no task nope"]);
+        expect(hookFaults("pre-commit:\n  jobs: []\n", TASKS)).toContain(
+            "commit-msg: no job",
         );
-        expect(kept).toHaveLength(HOOKS.length - 1);
-        expect(hooksNotInstalled(kept)).toEqual(["post-merge"]);
     });
 
-    test("test_every_installed_hook_names_a_task_that_exists", () => {
-        expect(tasksNotFound(commandsOf("hooks:install"))).toEqual([]);
-    });
-
-    test("test_every_installed_hook_names_a_task_that_exists_detects_violation", () => {
-        const renamed = commandsOf("hooks:install").map((c) =>
-            c.replace("--task pre-push", "--task no-such-task"),
-        );
-        expect(tasksNotFound(renamed)).toEqual([
-            "mise generate git-pre-commit --write --hook pre-push --task no-such-task",
-        ]);
+    test("test_the_mise_tasks_of_the_hooks_are_gone", () => {
+        for (const name of [...HOOKS, "hooks:install", "git:tidy"])
+            expect(TASKS).not.toHaveProperty(name);
     });
 });
 
 // ---- setup, update ----------------------------------------------------------------------------
 
 const SETUP_CALLS: Record<string, string[]> = {
-    mise: ["install", "run hooks:install", "run //shared:setup"],
+    mise: ["install", "run //shared:setup"],
     bazelisk: ["fetch //..."],
 };
 

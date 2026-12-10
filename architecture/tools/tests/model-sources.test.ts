@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { matrixText, sourceFaults } from "../src/model-sources.ts";
-import type { Fields } from "../src/sysml.ts";
+import type { Marker as Fields } from "../../../shared/core/src/trace.ts";
 
 const GOOD: Fields[] = [{ kind: "decision", decision: "2026-01-01-d1" }];
 

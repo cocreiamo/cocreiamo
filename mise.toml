@@ -261,44 +261,6 @@ else
 fi
 '''
 
-[tasks."git:tidy"]
-description = "Remove the local worktrees and branches whose remote branch is gone (merged)"
-run = '''
-git fetch --prune --quiet
-git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | while read -r branch; do
-  path=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')
-  if [ -n "$path" ] && ! git worktree remove "$path" 2> /dev/null; then
-    echo "kept $branch: its worktree $path is locked or has changes" >&2
-    continue
-  fi
-  git branch -D "$branch"
-done
-git worktree prune
-'''
-
-[tasks."pre-commit"]
-description = "Git pre-commit hook: formatting and spelling of the staged files"
-run = '''
-files=$(git diff --cached --name-only --diff-filter=ACMR)
-[ -n "$files" ] || exit 0
-echo "$files" | xargs prettier --check --ignore-unknown
-echo "$files" | grep -E '\.toml$' | xargs -r taplo fmt --check
-echo "$files" | xargs typos
-if echo "$files" | grep -qE '\.(ts|cue)$|^shared/schemas/'; then mise run typed:check; fi
-'''
-
-[tasks."commit-msg"]
-description = "Git commit-msg hook: the message follows Conventional Commits"
-run = "committed --commit-file"
-
-[tasks."pre-push"]
-description = "Git pre-push hook: no secret leaves the machine"
-depends = ["secrets:check"]
-
-[tasks."post-merge"]
-description = "Git post-merge hook: remove what was merged"
-depends = ["git:tidy"]
-
 [tasks."git:setup"]
 description = "Write the merge driver of the generated and lock files into the git configuration (git reads drivers only from there); the post-merge hook that writes them again is installed with the others by lefthook (`mise run setup`); running it again changes nothing"
 run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" setup'
@@ -307,24 +269,14 @@ run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" setup'
 description = "After a merge: write again, with the tool that owns each, the generated and lock files both sides changed, and put them into the merge commit"
 run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" regenerate'
 
-[tasks."hooks:install"]
-description = "Install the four git hooks of the monorepo"
-run = [
-  "mise generate git-pre-commit --write --hook pre-commit --task pre-commit",
-  "mise generate git-pre-commit --write --hook commit-msg --task commit-msg",
-  "mise generate git-pre-commit --write --hook pre-push --task pre-push",
-  "mise generate git-pre-commit --write --hook post-merge --task post-merge",
-]
-
 [tasks.test]
 description = "Build and test every Bazel target of the monorepo, in the sandbox"
 run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk test //..."
 
 [tasks.setup]
-description = "Make a fresh clone ready in one command: the tools, the git hooks, the agent adapters and the Bazel modules"
+description = "Make a fresh clone ready in one command: the tools, the git hooks (lefthook, by //shared:setup), the agent adapters and the Bazel modules"
 run = [
   "mise install",
-  "mise run hooks:install",
   "mise run //shared:setup",
   "bazelisk fetch //...",
 ]

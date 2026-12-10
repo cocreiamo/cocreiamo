@@ -26,8 +26,8 @@ mise run check
 
 `mise run check` runs everything CI runs, and `mise run format` formats your
 changes. Run `mise run setup` once to install the shared hooks and their
-adapters (`hooks/README.md`). If the repository defines `mise run hooks:install`, run it to check
-your commits and pushes locally.
+adapters (`hooks/README.md`); it installs the git hooks of `lefthook.yml`, which check your commits and
+pushes locally.
 
 Container work uses podman, which needs no daemon and no root. Docker is not
 used.
