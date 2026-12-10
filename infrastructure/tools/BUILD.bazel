@@ -76,6 +76,7 @@ ts_project(
     no_emit = True,
     resolve_json_module = True,
     tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
     deps = [
         ":node_modules/@types/node",
         ":node_modules/vitest",

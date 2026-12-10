@@ -51,6 +51,8 @@ aspect_gazelle(
 # gazelle:map_kind npm_link_all_packages node_package //shared/bazel:node.bzl
 # The types of Node the root tsconfig.json names: each package links its own @types/node.
 # gazelle:js_ignore_imports node
+# The tests of a package type-check against the sources of the others they import (the core, the tools).
+# gazelle:js_visibility //visibility:public
 
 ts_config(
     name = "tsconfig",

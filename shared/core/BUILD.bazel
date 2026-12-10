@@ -1,4 +1,5 @@
 load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 load("@npm//shared/core:vitest/package_json.bzl", vitest = "bin")
 load("//shared/bazel:node.bzl", "node_package")
 
@@ -8,8 +9,9 @@ node_package(
 )
 
 # The sources the typed commands of the other packages import by a relative path, as run-time data of their tests
-# (shared/bazel/node.bzl); the type check reads them through the ts_project `core`.
-filegroup(
+# (shared/bazel/node.bzl), copied to the output tree where rules_js reads the data of a test; the type check
+# reads them through the ts_project `core`.
+copy_to_bin(
     name = "sources",
     srcs = glob([
         "src/**",
@@ -19,7 +21,7 @@ filegroup(
 )
 
 # The one primitive that starts a program (src/process.ts imports nothing of the repository).
-filegroup(
+copy_to_bin(
     name = "process",
     srcs = ["src/process.ts"],
     visibility = ["//visibility:public"],
@@ -59,6 +61,7 @@ ts_project(
     no_emit = True,
     resolve_json_module = True,
     tsconfig = "//:tsconfig",
+    visibility = ["//visibility:public"],
     deps = [
         ":node_modules/@types/node",
         ":node_modules/ajv",

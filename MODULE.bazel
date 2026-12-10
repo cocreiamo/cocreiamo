@@ -10,6 +10,10 @@ bazel_dep(name = "rules_nodejs", version = "6.7.7")
 bazel_dep(name = "aspect_rules_js", version = "3.6.1")
 bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 
+# copy_to_bin: the run-time data a test of another package reads must be in the output tree (rules_js), and a
+# js_library there would be a second owner of the imports Gazelle resolves to the ts_project.
+bazel_dep(name = "bazel_lib", version = "3.7.0")
+
 # Gazelle as a prebuilt binary with Aspect's JS/TS language: it writes the BUILD files of the TypeScript packages
 # (`mise run generate`), with no Go or Rust toolchain to build it.
 bazel_dep(name = "aspect_gazelle_prebuilt", version = "0.0.30")
