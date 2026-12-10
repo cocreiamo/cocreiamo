@@ -50,12 +50,12 @@ describe("the one place a program is started", () => {
                 encoding: "utf8",
             },
         );
-        expect(result.status).toBeNull();
+        expect(result.status, result.stderr + String(result.error)).toBeNull();
         expect(result.signal).toBe("SIGKILL");
     });
 
     test("run gives the status and what was written", () => {
-        const result = run("node", [
+        const result = run(process.execPath, [
             "-e",
             "console.log('a'); console.error('b')",
         ]);
@@ -98,8 +98,9 @@ describe("the port and its fake", () => {
     });
 
     test("the adapter runs a real program", () => {
-        expect(commandRunner.run("node", ["-e", "console.log(1)"]).stdout).toBe(
-            "1\n",
-        );
+        expect(
+            commandRunner.run(process.execPath, ["-e", "console.log(1)"])
+                .stdout,
+        ).toBe("1\n");
     });
 });
