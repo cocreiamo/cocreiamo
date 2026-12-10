@@ -103,4 +103,13 @@ describe("the port and its fake", () => {
                 .stdout,
         ).toBe("1\n");
     });
+
+    test("a stream given to the parent reads as empty text, never as null", () => {
+        const result = commandRunner.run(process.execPath, ["-e", ""], {
+            stdio: "ignore",
+        });
+        expect(result.status).toBe(0);
+        expect(result.stdout).toBe("");
+        expect(result.stderr).toBe("");
+    });
 });

@@ -32,6 +32,7 @@ import {
     type Annotation,
     type RenovateGlobal,
 } from "../../src/repository/platform.ts";
+import { reuseLint } from "../../../../shared/tools/tests/helpers/reuse.ts";
 import { holds, rejects, specOf } from "../support.ts";
 import {
     filesUnder,
@@ -485,8 +486,8 @@ test(
 
 // ---- Every file is licensed ----
 test("test_every_file_licensed", () => {
-    const result = run("reuse", ["lint"], MONOREPO);
-    expect(result.status, result.output).toBe(0);
+    const result = reuseLint(MONOREPO);
+    expect(result.status, result.stdout + result.stderr).toBe(0);
 });
 test("test_every_file_licensed_detects_violation", () => {
     const directory = mkdtempSync(join(tmpdir(), "reuse-"));
@@ -495,9 +496,9 @@ test("test_every_file_licensed_detects_violation", () => {
         join(directory, "unlicensed.txt"),
         "no licence is stated for this file\n",
     );
-    const result = run("reuse", ["--root", directory, "lint"], MONOREPO);
+    const result = reuseLint(directory, [], ["--root", directory]);
     expect(result.status).not.toBe(0);
-    expect(result.output).toContain("unlicensed.txt");
+    expect(result.stdout).toContain("unlicensed.txt");
     rmSync(directory, { recursive: true, force: true });
 });
 

@@ -1,5 +1,5 @@
 // Running a program with this terminal as its own, for the tasks a person watches: the arguments one by one, never a shell.
-import { spawnSync } from "../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../shared/core/src/process.ts";
 
 import type { Context } from "./pipeline/context.ts";
 import { environmentOf } from "./pipeline/context.ts";
@@ -19,7 +19,7 @@ export function inherit(
     args: readonly string[],
     options: { cwd?: string; env?: Readonly<Record<string, string>> } = {},
 ): number {
-    const result = spawnSync(program, [...args], {
+    const result = commandRunner.run(program, [...args], {
         stdio: "inherit",
         cwd: options.cwd ?? context.cwd,
         env: environmentOf(context, options.env),
