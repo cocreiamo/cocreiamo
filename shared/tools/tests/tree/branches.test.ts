@@ -45,8 +45,9 @@ test("test_work_branches_are_short_lived", () => {
     git(origin, "commit", "-q", "--allow-empty", "-m", "x");
     git(origin, "branch", "fix/old");
     git(directory, "clone", "-q", origin, clone);
-    const names = new Set(remoteBranches(clone).map((branch) => branch.name));
-    expect(names.has("main") && names.has("fix/old")).toBe(true);
+    expect(remoteBranches(clone).map((branch) => branch.name)).toEqual([
+        "fix/old",
+    ]);
     expect(runBranchesCheck(clone, todayLocal(), say)).toBe(0);
     expect(runBranchesCheck(clone, "2999-01-01", say)).toBe(1);
 });
@@ -66,11 +67,17 @@ test("test_work_branches_are_short_lived_detects_violation", () => {
         branchFaults([{ name: "feat/y", day: "2026-12-07" }], TODAY),
         "3 days",
     ).not.toEqual([]);
-    const exempt = [
-        "main",
-        "green/www",
-        "backport/1.2",
-        "renovate/node-26.x",
-    ].map((name) => ({ name, day: "2020-01-01" }));
-    expect(branchFaults(exempt, TODAY)).toEqual([]);
+    const directory = scratch();
+    made.push(directory);
+    const origin = join(directory, "origin");
+    const clone = join(directory, "clone");
+    git(directory, "init", "-q", "-b", "main", origin);
+    git(origin, "commit", "-q", "--allow-empty", "-m", "x");
+    for (const exempt of ["green/www", "backport/1.2", "renovate/node-26.x"])
+        git(origin, "branch", exempt);
+    git(directory, "clone", "-q", origin, clone);
+    expect(remoteBranches(clone), "branches with a life of their own").toEqual(
+        [],
+    );
+    expect(runBranchesCheck(clone, "2999-01-01", say)).toBe(0);
 });
