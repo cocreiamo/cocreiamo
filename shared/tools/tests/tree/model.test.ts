@@ -458,6 +458,8 @@ const CHECKS: Record<string, readonly string[]> = {
         "dueDatesBecomeWorkItems",
         "dueScanIsIdempotent",
         "deadlinesAreWatchedEveryDay",
+        "aHandMadeConfigurationIsRecheckedByItsNextCheckDate",
+        "everyDeadlineOfASchemaIsReadByAnAdapterOfTheDueScan",
         "closedRecurringRecordGetsItsNextOccurrence",
         "thirdPartyChangesTouchNoFolder",
         "dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten",

@@ -13,6 +13,16 @@ import type { SchemaName, SchemaTypes } from "./generated/schema-types.ts";
 export const schemasDirectory = resolve(import.meta.dirname, "../../schemas");
 
 const ajv = new Ajv({ allErrors: true, strict: false });
+// The definitions the schemas share, under the file name their `$ref` names.
+ajv.addSchema(
+    JSON.parse(
+        readFileSync(
+            resolve(schemasDirectory, "definitions.schema.json"),
+            "utf8",
+        ),
+    ) as object,
+    "definitions.schema.json",
+);
 
 /** Checks `value`, read from `file`, against the schema `name`; fails with the file and the field of the first fault. */
 export function validate<N extends SchemaName>(

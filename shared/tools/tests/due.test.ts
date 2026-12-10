@@ -6,7 +6,16 @@ import { expect, test } from "vitest";
 
 import { pair } from "./helpers/pair.ts";
 import { verifies } from "../../core/src/testing.ts";
-import { registerFaults, scan, type DueConfig } from "../src/lib/due.ts";
+import {
+    ADAPTERS,
+    BY_HAND,
+    DEADLINE_REF,
+    datedFields,
+    registerFaults,
+    scan,
+    unwatchedDeadlines,
+    type DueConfig,
+} from "../src/lib/due.ts";
 import {
     addEvery,
     dayOf,
@@ -407,3 +416,145 @@ test("a date of YAML that the reader turns into a timestamp is still a date of t
     });
     expect(registerFaults(root, {})).toHaveLength(1);
 });
+
+const BY_HAND_REGISTER = `# The inventory. Sections hold indented lists.
+secrets:
+  - what: a first credential
+    why: it must exist before the code
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: a credential must exist"
+hosting:
+  - what: a shared host
+    status: leaving
+    next_check: "2026-12-03"
+    exit: "when: it expires"
+not_adopted:
+  - what: a nightly copy
+    why: evaluated and left out
+`;
+const BY_HAND_FILE = "infrastructure/configured-by-hand.yaml";
+const BY_HAND_CONFIG: DueConfig = { [BY_HAND]: { file: BY_HAND_FILE } };
+
+verifies(
+    "aHandMadeConfigurationIsRecheckedByItsNextCheckDate",
+    () => {
+        const root = makeRepo(tempDir(), { [BY_HAND_FILE]: BY_HAND_REGISTER });
+        const made = writeScan(root, TODAY, BY_HAND_CONFIG);
+        expect(sourcesOf(made), "today, not 2027").toEqual([
+            "by-hand:a-shared-host:2026-12-03",
+        ]);
+        const first = made[0]?.[1] ?? "";
+        expect(first).toContain(
+            "Check a shared host: still by hand? exit still valid?",
+        );
+        expect(fieldsOf(first)["type"], "due today is not yet overdue").toBe(
+            "work-item",
+        );
+        expect(scan(root, BY_HAND_CONFIG, TODAY), "filed once").toEqual([]);
+        const later = scan(root, BY_HAND_CONFIG, day("2027-03-09"));
+        expect(sourcesOf(later)).toContain(
+            "by-hand:a-first-credential:2027-03-09",
+        );
+        const past = scan(root, BY_HAND_CONFIG, day("2027-03-12"));
+        expect(fieldsOf(past[0]?.[1] ?? "")["type"], "a past date").toBe(
+            "problem-report",
+        );
+    },
+    () => {
+        const root = makeRepo(tempDir(), { [BY_HAND_FILE]: BY_HAND_REGISTER });
+        expect(
+            scan(root, BY_HAND_CONFIG, day("2026-12-02")),
+            "a date to come opens nothing",
+        ).toEqual([]);
+        expect(
+            scan(
+                root,
+                { [BY_HAND]: { file: BY_HAND_FILE, enabled: false } },
+                TODAY,
+            ),
+            "a source switched off is not read",
+        ).toEqual([]);
+        const empty = makeRepo(tempDir(), { [BY_HAND_FILE]: "" });
+        expect(registerFaults(empty, BY_HAND_CONFIG)).not.toEqual([]);
+        const soon = makeRepo(tempDir(), {
+            [BY_HAND_FILE]: "secrets:\n  - what: x\n    next_check: soon\n",
+        });
+        expect(
+            registerFaults(soon, BY_HAND_CONFIG),
+            "no valid date watches nothing",
+        ).not.toEqual([]);
+        expect(
+            registerFaults(tempDir(), BY_HAND_CONFIG),
+            "an absent file is skipped",
+        ).toEqual([]);
+    },
+);
+
+const SCHEMAS = join(import.meta.dirname, "../../schemas");
+const schemasOfTheFolder = (): Record<string, unknown> =>
+    Object.fromEntries(
+        readdirSync(SCHEMAS)
+            .filter((file) => file.endsWith(".schema.json"))
+            .toSorted()
+            .map((file) => [
+                file,
+                JSON.parse(readFileSync(join(SCHEMAS, file), "utf8")),
+            ]),
+    );
+
+verifies(
+    "everyDeadlineOfASchemaIsReadByAnAdapterOfTheDueScan",
+    () => {
+        const schemas = schemasOfTheFolder();
+        expect([
+            ...datedFields(schemas["configured-by-hand.schema.json"]),
+        ]).toEqual(["next_check"]);
+        expect([...datedFields(schemas["deadlines.schema.json"])]).toEqual([
+            "expires",
+        ]);
+        expect(unwatchedDeadlines(schemas)).toEqual([]);
+        for (const name of [
+            "configured-by-hand.schema.json",
+            "deadlines.schema.json",
+        ])
+            expect(
+                JSON.stringify(schemas[name]),
+                `${name} uses the shared deadline definition`,
+            ).toContain(DEADLINE_REF);
+    },
+    () => {
+        const ref = { $ref: DEADLINE_REF };
+        const schemas = {
+            "new.schema.json": {
+                type: "array",
+                items: { properties: { review_by: ref } },
+            },
+            "named.schema.json": {
+                properties: { next_check: { type: "string" } },
+            },
+            "text.schema.json": { properties: { renew: { type: "string" } } },
+        };
+        expect(
+            unwatchedDeadlines(schemas),
+            "a field that uses the definition or is named like a date, with no adapter",
+        ).toEqual([
+            ["named.schema.json", "next_check"],
+            ["new.schema.json", "review_by"],
+        ]);
+        const watching = {
+            x: { read: () => [], reads: [["new.schema.json", "review_by"]] },
+        } as const;
+        expect(
+            unwatchedDeadlines(
+                { "new.schema.json": schemas["new.schema.json"] },
+                watching,
+            ),
+        ).toEqual([]);
+        const { [BY_HAND]: _taken, ...without } = ADAPTERS;
+        expect(
+            unwatchedDeadlines(schemasOfTheFolder(), without),
+            "an adapter taken away leaves its schema field unwatched",
+        ).toEqual([["configured-by-hand.schema.json", "next_check"]]);
+    },
+);

@@ -5,7 +5,13 @@ import { expect } from "vitest";
 
 import { pair } from "../helpers/pair.ts";
 import { verifies } from "../../../core/src/testing.ts";
-import { deadlinesDue, loadConfig, registerFaults } from "../../src/lib/due.ts";
+import {
+    byHandDue,
+    deadlinesDue,
+    loadConfig,
+    registerFaults,
+    yamlList,
+} from "../../src/lib/due.ts";
 import { recordsFaults, readRecords } from "../../../core/src/work.ts";
 
 const root = resolve(import.meta.dirname, "../../../..");
@@ -53,6 +59,8 @@ function scheduleFaults(text: string): string[] {
         faults.push("no daily schedule");
     if (!text.includes("workflow_dispatch:"))
         faults.push("it cannot be started by hand");
+    if (!/^defaults:\n {2}run:\n {4}shell: bash$/m.test(text))
+        faults.push("its steps do not run bash with pipefail");
     if (/^#.*\bDISABLED\b/m.test(text.split("\n").slice(0, 30).join("\n")))
         faults.push("it is still marked disabled");
     return faults;
@@ -113,6 +121,29 @@ pair(
         expect(
             registerFaults(join(root, "work"), {
                 deadlines: { file: "nothing.yaml" },
+            }),
+        ).toEqual([]);
+    },
+);
+
+pair(
+    "test_due_scan_reads_the_inventory_of_the_platform_folder",
+    () => {
+        const config = loadConfig(root, "due.toml");
+        const file = config["configured-by-hand"]?.file ?? "";
+        const register = readFileSync(join(root, file), "utf8");
+        expect(file).not.toBe("");
+        expect(registerFaults(root, config)).toEqual([]);
+        expect(
+            byHandDue(register, "x").length,
+            "every entry that has a next_check is read",
+        ).toBe(yamlList(register).filter((e) => "next_check" in e).length);
+        expect(byHandDue(register, "x").length).toBeGreaterThan(0);
+    },
+    () => {
+        expect(
+            registerFaults(join(root, "work"), {
+                "configured-by-hand": { file: "nothing.yaml" },
             }),
         ).toEqual([]);
     },
