@@ -61,3 +61,10 @@ js_library(
     srcs = glob(["schemas/**"]),
     visibility = ["//visibility:public"],
 )
+
+# The sources of the typed trace tool, for the python tool of architecture/ that lists the model sources (a stand-in until that tool is typed).
+filegroup(
+    name = "trace_tool",
+    srcs = ["//shared/tools:files"],
+    visibility = ["//visibility:public"],
+)
