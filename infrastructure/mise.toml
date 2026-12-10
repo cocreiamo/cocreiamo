@@ -27,7 +27,7 @@ TFLINT_PLUGIN_DIR = "{{config_root}}/.cache/tflint-plugins"
 [tasks."code:check"]
 description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
 run = [
-  "mkdir -p .cache/plugins",
+  "mkdir -p {{config_root}}/.cache/plugins",
   "tofu fmt -check -recursive",
   "terragrunt hcl fmt --check",
   "tflint --init",
