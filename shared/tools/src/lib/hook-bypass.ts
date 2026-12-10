@@ -5,7 +5,7 @@
 // configuration from a command of the session.
 // A check that blocks is lightened or fixed, never worked around; owners lift it with the break-glass of the
 // session (hook-local-heavy.ts). Not seen: a configuration set through the environment of git
-// through a file named by GIT_CONFIG_GLOBAL, a hook file written by a program the list of writers does not name, or a path built from a variable.
+// a hook file written by a program the list of writers does not name, or a path built from a variable.
 import type { Hook } from "./hooks.ts";
 import { BREAK_GLASS } from "./hook-local-heavy.ts";
 import { programOf, type Command } from "./shell-commands.ts";
@@ -108,6 +108,10 @@ function hookFileWrite(command: Command): string | undefined {
 }
 
 function gitEnvironment(word: string): string | undefined {
+    if (/^GIT_CONFIG_(GLOBAL|SYSTEM)=/i.test(word))
+        return "GIT_CONFIG_GLOBAL and GIT_CONFIG_SYSTEM point git at another configuration, which can set core.hooksPath";
+    if (/^GIT_CONFIG_COUNT=/i.test(word))
+        return "GIT_CONFIG_COUNT starts a configuration given through the environment, which can set core.hooksPath";
     if (GIT_CONFIG_KEY.test(word))
         return "core.hooksPath set through GIT_CONFIG_KEY skips the git hooks";
     if (/^GIT_CONFIG_PARAMETERS=.*hookspath/i.test(word))
