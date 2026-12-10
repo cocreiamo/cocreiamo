@@ -338,3 +338,77 @@ run "a_watched_site_outside_the_zones_is_refused" {
 
   expect_failures = [var.watched_sites]
 }
+
+# Every zone answers the web over HTTPS only, with TLS 1.2 at least and 1.3
+# offered, and tells browsers to come back over HTTPS for a year.
+run "test_every_zone_enforces_https_and_modern_tls" {
+  command = plan
+
+  assert {
+    condition = alltrue(flatten([
+      for key, zone in var.zones : [
+        cloudflare_zone_setting.always_use_https[key].value == "on",
+        cloudflare_zone_setting.min_tls_version[key].value == "1.2",
+        cloudflare_zone_setting.tls_1_3[key].value == "on",
+        cloudflare_zone_setting.hsts[key].value.strict_transport_security.enabled,
+        cloudflare_zone_setting.hsts[key].value.strict_transport_security.max_age >= 15552000,
+      ]
+    ]))
+    error_message = "Every zone redirects to HTTPS, refuses TLS below 1.2, offers 1.3 and sends HSTS for six months at least."
+  }
+}
+
+# A zone that covers its subdomains with HSTS while one of its web names is
+# not served by the edge is refused: that name would stop working in a browser.
+run "test_every_zone_enforces_https_and_modern_tls_detects_violation" {
+  command = plan
+
+  variables {
+    sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
+    }
+    records = {
+      "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "mail.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false }
+    }
+  }
+
+  expect_failures = [cloudflare_zone_setting.hsts]
+}
+
+run "a_zone_covers_its_subdomains_when_the_edge_serves_every_web_name" {
+  command = plan
+
+  variables {
+    sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
+    }
+    records = {
+      "plain-example-0/A/0000000000"     = { zone = "plain-example-0", name = "example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = true }
+      "plain-example-0/CNAME/0000000001" = { zone = "plain-example-0", name = "www.example.org", type = "CNAME", content = "example.org", ttl = 1, proxied = true }
+      "plain-example-0/MX/0000000002"    = { zone = "plain-example-0", name = "example.org", type = "MX", content = "mx.example.net", ttl = 1, proxied = false, priority = 10 }
+    }
+  }
+
+  assert {
+    condition     = cloudflare_zone_setting.hsts["plain-example-0"].value.strict_transport_security.include_subdomains
+    error_message = "A zone whose web names are all served by the edge may cover its subdomains."
+  }
+}
+
+run "a_zone_does_not_cover_a_name_two_levels_below" {
+  command = plan
+
+  variables {
+    sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
+    }
+    records = {
+      "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "a.b.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = true }
+    }
+  }
+
+  expect_failures = [cloudflare_zone_setting.hsts]
+}

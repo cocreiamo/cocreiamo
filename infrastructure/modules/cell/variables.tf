@@ -9,13 +9,13 @@ variable "zones" {
     name   = string
     id     = string
     dnssec = string
-    # Only for a zone whose site we serve: whether browsers are told to use
-    # HTTPS for its subdomains too, and whether the zone asks to be in the
-    # browsers' own list, which is not undone in less than months.
+    # Every zone tells browsers to use HTTPS; the input says whether for its
+    # subdomains too, and whether the zone asks to be in the browsers' own
+    # list, which is not undone in less than months.
     hsts = optional(object({
       include_subdomains = bool
       preload            = bool
-    }))
+    }), { include_subdomains = false, preload = false })
   }))
   default = {}
 

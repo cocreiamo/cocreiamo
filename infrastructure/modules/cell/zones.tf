@@ -26,11 +26,10 @@ resource "cloudflare_zone_dnssec" "this" {
   status  = each.value.dnssec
 }
 
-# A zone whose site we serve tells browsers to come back over HTTPS only,
-# for a year. The edge sends this header itself and replaces the one a site
+# Every zone tells browsers to come back over HTTPS only, for a year. The edge sends this header itself and replaces the one a site
 # sends, so it is set here and not by what serves the site.
 resource "cloudflare_zone_setting" "hsts" {
-  for_each = { for key, zone in var.zones : key => zone.hsts if zone.hsts != null }
+  for_each = { for key, zone in var.zones : key => zone.hsts }
 
   zone_id    = cloudflare_zone.this[each.key].id
   setting_id = "security_header"
@@ -49,7 +48,47 @@ resource "cloudflare_zone_setting" "hsts" {
       condition     = !each.value.preload || each.value.include_subdomains
       error_message = "The browsers' list takes only a zone that covers its subdomains."
     }
+    # A browser told to use HTTPS for every subdomain fails on one that does
+    # not serve it: only names the edge answers, under the edge's certificate,
+    # which covers the zone and one level below it.
+    precondition {
+      condition = !each.value.include_subdomains || alltrue([
+        for record in values(var.records) :
+        record.proxied && (
+          record.name == var.zones[each.key].name ||
+          (endswith(record.name, ".${var.zones[each.key].name}") && !strcontains(trimsuffix(record.name, ".${var.zones[each.key].name}"), "."))
+        )
+        if record.zone == each.key && contains(["A", "AAAA", "CNAME"], record.type)
+      ])
+      error_message = "A zone covers its subdomains only when every name it answers on the web is served by the edge, one level below the zone at most."
+    }
   }
+}
+
+# Every zone answers the web over HTTPS only, with TLS 1.2 at least and 1.3
+# offered: on the names the edge serves, a request in clear is redirected.
+resource "cloudflare_zone_setting" "always_use_https" {
+  for_each = var.zones
+
+  zone_id    = cloudflare_zone.this[each.key].id
+  setting_id = "always_use_https"
+  value      = "on"
+}
+
+resource "cloudflare_zone_setting" "min_tls_version" {
+  for_each = var.zones
+
+  zone_id    = cloudflare_zone.this[each.key].id
+  setting_id = "min_tls_version"
+  value      = "1.2"
+}
+
+resource "cloudflare_zone_setting" "tls_1_3" {
+  for_each = var.zones
+
+  zone_id    = cloudflare_zone.this[each.key].id
+  setting_id = "tls_1_3"
+  value      = "on"
 }
 
 resource "cloudflare_dns_record" "this" {
