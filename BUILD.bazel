@@ -55,6 +55,8 @@ aspect_gazelle(
 
 # gazelle:exclude third_party
 # gazelle:exclude **/node_modules
+# gazelle:exclude .mise
+# gazelle:exclude .clusterfuzzlite
 # gazelle:generation_mode update_only
 # The links Gazelle writes are those of node_package, which adds the Vitest run and its run-time files.
 # gazelle:map_kind npm_link_all_packages node_package //shared/bazel:node.bzl
@@ -64,9 +66,12 @@ aspect_gazelle(
 # gazelle:js_ignore_imports node
 # The tests of a package type-check against the sources of the others they import (the core, the tools).
 # gazelle:js_visibility //visibility:public
+# tsc reads the "type" of the package.json above a file (an ES module or CommonJS), so it is in the sandbox.
+# gazelle:js_tsconfig_package_deps enabled
 
 ts_config(
     name = "tsconfig",
     src = "tsconfig.json",
     visibility = [":__subpackages__"],
+    deps = [":package.json"],
 )
