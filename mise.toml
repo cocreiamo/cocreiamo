@@ -115,6 +115,7 @@ depends = ["typed:install"]
 run = [
   "node shared/core/src/bin/generate.ts write --root .",
   'node "$SHARED/tools/src/bin/generate-claude.ts" write --root .',
+  'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes write --root .',
 ]
 
 [tasks."generate:check"]
@@ -123,6 +124,7 @@ depends = ["typed:install"]
 run = [
   "node shared/core/src/bin/generate.ts check --root .",
   'node "$SHARED/tools/src/bin/generate-claude.ts" check --root .',
+  'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes check --root .',
 ]
 
 [tasks.check]
@@ -202,8 +204,13 @@ done
 exit $status
 '''
 
+[hooks]
+# A fresh clone has the merge driver after `mise install`, and after every later install.
+postinstall = "mise run git:setup"
+
 [tasks."typed:install"]
 description = "Install the packages of every workspace of the monorepo (one package-lock.json at the root); the install task of each folder depends on this one, so no two installs run together"
+depends = ["git:setup"]
 run = "npm ci --no-audit --no-fund"
 sources = [
   "package-lock.json",
@@ -286,6 +293,14 @@ depends = ["secrets:check"]
 [tasks."post-merge"]
 description = "Git post-merge hook: remove what was merged"
 depends = ["git:tidy"]
+
+[tasks."git:setup"]
+description = "Write the merge driver of the generated and lock files into the git configuration (git reads drivers only from there); the post-merge hook that writes them again is installed with the others by lefthook (`mise run setup`); running it again changes nothing"
+run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" setup'
+
+[tasks."git:regenerate"]
+description = "After a merge: write again, with the tool that owns each, the generated and lock files both sides changed, and put them into the merge commit"
+run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" regenerate'
 
 [tasks."hooks:install"]
 description = "Install the four git hooks of the monorepo"

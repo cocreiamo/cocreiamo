@@ -5,3 +5,10 @@ pre-commit:
   jobs:
     - name: staged-files-have-no-conflict-markers
       run: git diff --cached --check
+
+# After a merge, the generated and lock files a merge driver kept our side of are written again by their
+# owning tools and put into the merge commit (skills/integrating-continuously/SKILL.md).
+post-merge:
+  jobs:
+    - name: regenerate-what-the-merge-drivers-kept
+      run: mise run git:regenerate
