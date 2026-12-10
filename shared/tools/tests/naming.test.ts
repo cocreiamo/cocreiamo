@@ -17,6 +17,7 @@ import {
     readRegister,
     registerFaults,
 } from "../src/lib/naming-check.ts";
+import { verifies } from "../../core/src/testing.ts";
 import { scratch, scratchRepo, write } from "./helpers/scratch-repo.ts";
 
 const SHARED = resolve(import.meta.dirname, "../..");
@@ -295,3 +296,81 @@ test("a table that passed its faults is a typed class", () => {
         /max_length/,
     );
 });
+
+// ---- The shape of a name tells its kind ------------------------------------------------
+
+const SHAPES = [
+    "domain-command",
+    "domain-event",
+    "domain-query",
+    "provider-function",
+    "reader-function",
+];
+
+/** A repository with one command, query, event, provider and reader, named by these words. */
+function shapes(names: {
+    command: string;
+    query: string;
+    event: string;
+    provider: string;
+    reader: string;
+}): string {
+    const repository = scratchRepo();
+    const context = "src/contexts/listings";
+    write(repository, `${context}/commands/one.ts`, `export interface ${names.command} {\n    readonly id: string;\n}\n`);
+    write(repository, `${context}/queries/one.ts`, `export type ${names.query} = { readonly text: string };\n`);
+    write(repository, `${context}/events/one.ts`, `export class ${names.event} {}\n`);
+    write(
+        repository,
+        "src/locale.ts",
+        `export function ${names.provider}(locale: string): EnvironmentProviders {\n    return makeEnvironmentProviders([{ provide: LOCALE, useValue: locale }]);\n}\n\n` +
+            `export function ${names.reader}(): string {\n    return inject(LOCALE);\n}\n`,
+    );
+    return repository;
+}
+
+function shapeFaults(repository: string): string[] {
+    return checkRepository(repository, REGISTER).faults.filter((fault) =>
+        fault.startsWith("src/"),
+    );
+}
+
+verifies(
+    "theShapeOfANameTellsItsKind",
+    () => {
+        const { classes } = readRegister(REGISTER);
+        for (const name of SHAPES) expect(Object.keys(classes)).toContain(name);
+        const repository = shapes({
+            command: "PublishListing",
+            query: "ListListings",
+            event: "ListingPublished",
+            provider: "provideLocale",
+            reader: "injectLocale",
+        });
+        const report = checkRepository(repository, REGISTER);
+        for (const name of SHAPES)
+            expect(report.counts[name]?.members, name).toBe(1);
+        expect(shapeFaults(repository)).toEqual([]);
+    },
+    () => {
+        const repository = shapes({
+            command: "ListingPublished",
+            query: "ListingsQuery",
+            event: "PublishListing",
+            provider: "speakItalian",
+            reader: "currentLocale",
+        });
+        const faults = shapeFaults(repository).join("\n");
+        for (const name of [
+            "ListingPublished",
+            "ListingsQuery",
+            "PublishListing",
+            "speakItalian",
+            "currentLocale",
+        ])
+            expect(faults, name).toContain(name);
+        const report = checkRepository(repository, REGISTER);
+        for (const name of SHAPES)
+            expect(report.counts[name]?.faults, name).toBe(1);
+    },
+);

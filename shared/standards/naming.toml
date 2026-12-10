@@ -180,6 +180,39 @@ owner = "platform"
 scope = "organization"
 check = "static"
 
+[domain-command]
+discover = 'grep:**/commands/**/*.ts#^export (?:abstract )?(?:class|interface|type) ([A-Za-z_$][\w$]*)'
+grammar = "<ImperativeVerb><Noun>..., Pascal case; never Get, List or Search first, never a past participle last"
+pattern = '^(?!(?:Get|List|Search)[A-Z])(?!.*ed$)[A-Z][a-z]+(?:[A-Z][a-z0-9]*)+$'
+example = "PublishListing"
+counter_example = "ListingPublished"
+max_length = 60
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[domain-event]
+discover = 'grep:**/events/**/*.ts#^export (?:abstract )?(?:class|interface|type) ([A-Za-z_$][\w$]*)'
+grammar = "<Noun>...<PastParticiple>, Pascal case: what happened, last word a past participle"
+pattern = '^[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)*(?:[A-Z][a-z]*(?:ed|en)|Sent|Built|Paid|Made|Held|Sold|Lost|Kept|Left|Found|Told|Bought|Set|Put|Cut|Read|Run|Won|Met|Done|Begun)$'
+example = "ListingPublished"
+counter_example = "PublishListing"
+max_length = 60
+owner = "platform"
+scope = "organization"
+check = "static"
+
+[domain-query]
+discover = 'grep:**/queries/**/*.ts#^export (?:abstract )?(?:class|interface|type) ([A-Za-z_$][\w$]*)'
+grammar = "Get|List|Search<Noun>..., Pascal case"
+pattern = '^(?:Get|List|Search)[A-Z][A-Za-z0-9]*$'
+example = "ListListings"
+counter_example = "ListingsQuery"
+max_length = 60
+owner = "platform"
+scope = "organization"
+check = "static"
+
 [env-var]
 discover = [
   'grep:mise.toml#^([A-Z][A-Z0-9_]+) = ',
@@ -328,6 +361,17 @@ owner = "platform"
 scope = "organization"
 check = "static"
 
+[provider-function]
+discover = 'grep:**/*.ts#^export function ([A-Za-z_$][\w$]*)(?:<[^>()]*>)?\([^)]*\)\s*:\s*(?:EnvironmentProviders|Provider\[\]|Provider|Array<Provider>)\s*\{'
+grammar = "provide|configure<Role>, camel case: a function that returns providers configures, so it says so"
+pattern = '^(?:provide|configure)[A-Z][A-Za-z0-9]*$'
+example = "provideLocale"
+counter_example = "speakItalian"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
+
 [pull-request-title]
 discover = "gh:pr-titles"
 grammar = "<type>[(<scope>)][!]: <subject starting in lower case>, as a commit subject"
@@ -338,6 +382,17 @@ max_length = 100
 owner = "platform"
 scope = "organization"
 check = "live"
+
+[reader-function]
+discover = 'grep:**/*.ts#^export function ([A-Za-z_$][\w$]*)(?:<[^>()]*>)?\([^)]*\)[^{]*\{\s*return inject\('
+grammar = "inject|get<Role>, camel case: a function that returns what the injector holds reads, so it says so"
+pattern = '^(?:inject|get)[A-Z][A-Za-z0-9]*$'
+example = "injectLocale"
+counter_example = "currentLocale"
+max_length = 48
+owner = "platform"
+scope = "organization"
+check = "static"
 
 [release-tag]
 discover = "git:tags"
