@@ -13,7 +13,7 @@ satisfies-reason: "found by the audit of shared, the workflows and architecture;
 outcome: change
 links: []
 touches:
-  - "shared/skills/scheduling-checks/SKILL.md"
+  - "shared/skills/verifying-hosted-first/SKILL.md"
   - "shared/references/templates/judge-review.md"
   - "shared/agents/platform.md"
 ---
@@ -24,7 +24,7 @@ touches:
 
 Found by comparing the text of `shared/` with the tree.
 
-1. `skills/scheduling-checks` rule 1: "none exists here, because this repository has no scheduled workflow"; 13 workflows are scheduled (handled in `2026-12-09-a-failed-scheduled-run-opens-no-work-record`).
+1. `skills/verifying-hosted-first` rule 1: "none exists here, because this repository has no scheduled workflow"; 13 workflows are scheduled (handled in `2026-12-09-a-failed-scheduled-run-opens-no-work-record`).
 2. `skills/using-github-actions` rule 14 says a red scheduled run notifies nobody and nothing opens an item, true today for twelve of the thirteen; it must say which.
 3. `agents/platform.md` points at `skills/infrastructure-adopting-existing-resources/SKILL.md`, which does not exist; `references/templates/judge-review.md` points at `skills/example/SKILL.md` (an example, but it is read as a link).
 4. `skills/verifying-hosted-first` rule 1 and the table say a push to a draft runs the commit moment hosted, and that the full suite runs at promotion: read `ci.yml` and `promote.yml` once against each sentence and note each divergence.

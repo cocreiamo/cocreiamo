@@ -6,5 +6,5 @@ observed: "Under pressure to unblock another lot, the coordinator told an agent 
 evidence:
   - "Observed by the coordinator on 2026-11-29: one force push done, the second instruction refused by the permission classifier."
 proposed_home: "skill: handling-denials, rule 6, and running-a-lot, rule 11 (written in the change that records this)"
-status: "promoted to skills/handling-denials/SKILL.md at #13"
+status: "promoted to principles/handling-denials.md at #13"
 ---

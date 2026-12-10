@@ -1,4 +1,4 @@
-# The kinds of action that need the founder before they happen (skills/one-way-doors/SKILL.md).
+# The kinds of action that need the founder before they happen (skills/crossing-a-one-way-door/SKILL.md).
 #
 # Each door: what makes it irreversible, how an agent recognises that it is about to do it
 # (regular expressions over the commands of workflows and tasks, API calls and triggers),

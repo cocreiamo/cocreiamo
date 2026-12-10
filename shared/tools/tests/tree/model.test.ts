@@ -428,6 +428,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "closeCommentPostsOnlyNumbers",
         "checkWorkflowDownloadsToolsAgain",
         "ruleCitationsResolve",
+        "aSkillIsATaskWithAProcedure",
         "hookRefusesRecursiveRemovalOfTemporaryRoot",
         "hookRefusesSleepLoops",
         "hookRefusesBarePython",

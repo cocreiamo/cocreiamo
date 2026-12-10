@@ -7,7 +7,7 @@ name: Site
 # its default branch enters, so a workflow of a branch cannot publish: the
 # jobs that touch the live site name that Environment, and the job that
 # builds does not. The standard and the exact caller are in
-# `skills/calling-the-site-workflow/SKILL.md`.
+# `skills/keeping-a-site-repository/SKILL.md`.
 
 on:
   workflow_call:

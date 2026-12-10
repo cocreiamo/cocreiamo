@@ -40,7 +40,7 @@ How much work the lot deserves, and the point at which the agent reports instead
 
 ## Before you design a guard
 
-Only when the lot writes a guard, a refusal or a check; otherwise "none". Read `skills/designing-guards/SKILL.md` (rule 1: the good case declared and everything else refused, or the refusal at the single point where the thing happens, never a list of ways to fail; rule 2: what is hidden from use stays seen by the checks of what it declares) and `skills/writing-fitness-functions/SKILL.md`, rules 15 and 16 (state the boundary of the check, in plain words, with the consequence; a test fails, it does not act). Say here where the single point is.
+Only when the lot writes a guard, a refusal or a check; otherwise "none". Read `skills/writing-fitness-functions/SKILL.md` (rule 1: the good case declared and everything else refused, or the refusal at the single point where the thing happens, never a list of ways to fail; rule 2: what is hidden from use stays seen by the checks of what it declares) and `skills/writing-fitness-functions/SKILL.md`, rules 15 and 16 (state the boundary of the check, in plain words, with the consequence; a test fails, it does not act). Say here where the single point is.
 
 ## Verification
 

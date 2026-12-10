@@ -10,7 +10,7 @@ Loaded with it: `agents/founder.md`.
 - Every check is a requirement with its test and a `_detects_violation` companion. (enforced: model)
 - One home per fact; a generated file is never edited by hand. (enforced: check, promotion)
 - A name states the role, never the product; every named thing has a class with one formula (`skills/naming/SKILL.md`). (enforced: check)
-- A check or permission that denies an action is reported, never worked around (`skills/handling-denials/SKILL.md`). (enforced: hand-back)
+- A check or permission that denies an action is reported, never worked around (`principles/handling-denials.md`). (enforced: hand-back)
 - Record each learning and decision as a rule, form or check. (enforced: hand-back, promotion)
 - What belongs to the platform is requested from the platform, never done from a product repository. (enforced: brief)
 - Secret is what fails if known, all else public (`principles/secret-if-it-fails-when-known.md`). (enforced: hand-back)

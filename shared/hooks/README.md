@@ -1,6 +1,6 @@
 # Neutral hooks
 
-The checks that stand between an agent or a person and a mistake, written once, for no tool. A tool never contains them: it calls them through a thin adapter (`skills/keeping-tools-replaceable/SKILL.md`).
+The checks that stand between an agent or a person and a mistake, written once, for no tool. A tool never contains them: it calls them through a thin adapter (`principles/keeping-tools-replaceable.md`).
 
 ## The contract
 

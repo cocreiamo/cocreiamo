@@ -14,7 +14,7 @@ Approved by the founder on 2026-12-03; simplified the same day (two roles, three
 - Three teams, each one agent treated as one person: its background, the skills it may use, what it owns. `product` (one agent per product, `anima-team` for Anima), `platform` (the cloud, the hosting platform and the shared folder; the enabling of the other teams is its activity: standards, skills, learnings) and `founder` (the founder with the copilot: product management, coordination and, with the copilot, `architecture/`). "The platform team" is the platform agent, never one of its instances.
 - An instance is one running session of that person, a brain and a body. Many may run at once; it keeps nothing when it ends (`memory/README.md`).
 - Two roles (`roles/`), the way of working on one piece of work, uniform for every agent: the author and the reviewer, a different agent from the author. Exploring a decision (`outcome: record`) and trying the product as an adopter (a target consumer repository) are fields of the work item, not roles.
-- Two autonomous identities, the author and the reviewer, plus the founder's assistant (OpenClaw). Coordination is not an identity: it is the founder with the copilot, delegating to subagents, or the deterministic workflow in GitHub Actions (`skills/working-modes/SKILL.md`).
+- Two autonomous identities, the author and the reviewer, plus the founder's assistant (OpenClaw). Coordination is not an identity: it is the founder with the copilot, delegating to subagents, or the deterministic workflow in GitHub Actions (`principles/working-modes.md`).
 - The source is neutral; a tool such as Claude Code is one adapter, replaceable without changing the source.
 
 ## Managed as good developers are

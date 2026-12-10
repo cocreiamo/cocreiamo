@@ -10,6 +10,8 @@ paths:
 
 The default licence of the organization's repositories, so that nobody chooses one by habit.
 
+Not yet enforced: rule 1 is read by the agent until the check exists (work record `work/2026-12-10-a-check-fails-a-licence-that-is-not-the-default.md`).
+
 ## Use this when
 
 - Creating a repository, or adding a licence file to one.

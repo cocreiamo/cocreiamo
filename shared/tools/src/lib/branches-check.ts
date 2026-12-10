@@ -1,4 +1,4 @@
-// Work branches are short-lived (skills/working-modes/SKILL.md, rule 10).
+// Work branches are short-lived (principles/working-modes.md, item 10).
 //
 // Reads the branches of the remote that the clone holds (`refs/remotes/origin`, with their last commit
 // day) and reports every work branch whose last commit is older than LIMITS. It reports and never

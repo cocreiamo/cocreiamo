@@ -18,7 +18,7 @@ links:
 
 ## Description
 
-Clause 6.4.8 of the profile of ISO/IEC/IEEE 12207:2026. The record of an anomaly is done (`integration`, the section Interface, `anIntegrationAnomalyNamesItsInterface`). Remains: a file `model/interfaces.toml` in a consumer folder that lists the interfaces it depends on, each with its provider and the commit it pins; a scheduled workflow of the platform that runs the provider's contract tests against the pin and against the default branch and opens a problem report with `integration` when they differ (one job a day, `skills/scheduling-checks/SKILL.md`); and the requirement, verification and companion of it. Done when a deliberately broken interface of a scratch folder opens a record.
+Clause 6.4.8 of the profile of ISO/IEC/IEEE 12207:2026. The record of an anomaly is done (`integration`, the section Interface, `anIntegrationAnomalyNamesItsInterface`). Remains: a file `model/interfaces.toml` in a consumer folder that lists the interfaces it depends on, each with its provider and the commit it pins; a scheduled workflow of the platform that runs the provider's contract tests against the pin and against the default branch and opens a problem report with `integration` when they differ (one job a day, `skills/verifying-hosted-first/SKILL.md`); and the requirement, verification and companion of it. Done when a deliberately broken interface of a scratch folder opens a record.
 
 Condition to start: the first interface that two folders share exists; the founder decided on 2026-12-04 that the workflow waits for it.
 

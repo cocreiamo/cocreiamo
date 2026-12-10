@@ -69,7 +69,7 @@ depends = ["//:typed:install"]
 run = 'node "{{config_root}}/tools/src/bin/due-scan.ts"'
 
 [tasks."branches:check-age"]
-description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none (skills/working-modes/SKILL.md, rule 10)"
+description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none (principles/working-modes.md, item 10)"
 depends = ["//:typed:install"]
 run = 'node "{{config_root}}/tools/src/bin/branches-check.ts"'
 

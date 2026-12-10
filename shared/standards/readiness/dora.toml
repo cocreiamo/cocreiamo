@@ -50,7 +50,7 @@ id = "DORA-C02"
 level = "capability"
 title = "Trunk-based development"
 verify = "manual"
-evidence = "shared/skills/working-modes/SKILL.md"
+evidence = "shared/principles/working-modes.md"
 
 [[item]]
 id = "DORA-C03"
@@ -103,7 +103,7 @@ id = "DORA-C10"
 level = "capability"
 title = "Streamlining change approval"
 verify = "manual"
-evidence = "shared/skills/verifying-in-the-merge-queue/SKILL.md"
+evidence = "shared/skills/verifying-hosted-first/SKILL.md"
 
 [[item]]
 id = "DORA-C11"

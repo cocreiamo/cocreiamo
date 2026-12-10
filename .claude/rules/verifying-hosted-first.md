@@ -11,7 +11,10 @@ Where the checks of a lot run for agents, apart from `skills/running-tests/SKILL
 ## Use this when
 
 - Deciding what runs on a push, on a draft, on a ready pull request.
+- Writing or changing a workflow that runs on a schedule, or a scheduled run fails or stops.
 - Declaring the hosted budget of a repository, or writing what a lot's checks read.
+- Writing the workflows of a repository that has a merge queue, or deciding what runs toward its default branch.
+- Marking a pull request ready, starting a judge, or choosing a merge queue for a repository.
 
 ## Rules
 
@@ -23,9 +26,9 @@ Where the checks of a lot run for agents, apart from `skills/running-tests/SKILL
 6. **Wait for hosted checks with the tool's own blocking watch** (`gh pr checks <number> --watch`), never by polling. A push or a return to draft cancels a heavy run: `skills/protecting-heavy-runs/SKILL.md`.
 7. Unverified: **a rate limit.** GitHub publishes no numeric limit for starting workflow runs on github.com; its fair-use throttling has no published threshold.
 8. **A check of a lot reads exactly what the lot adds**: the secret scan of a pull request takes the range of its commits, never every branch; the whole-history scan is the runtime moment.
-9. **A scheduled run that fails opens a work item and names what failed; a repository says who notices a schedule that stopped.** The whole rule moved to `skills/scheduling-checks/SKILL.md`, rule 1.
+9. **A scheduled run that fails opens a work item in the backlog through a pull request, or updates the open one** (issues are off in every repository; the drift alert does the same), naming what failed and linking the run; a scheduled workflow says what it found, never only that it failed. GitHub's documentation says: "In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days" (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows, read 2026-11-29; re-read before relying on the figure), so a repository says who notices a schedule that stopped. Source: decision `architecture/decisions/2026-11-29-a-failed-scheduled-run-opens-an-issue.md`, 2026-11-29, changed by `2026-12-03-dates-written-in-files-become-backlog-work.md` (the item replaces the issue). Enforcer: each repository writes a test over its scheduled workflows that each has the step; none exists here, because this repository has no scheduled workflow; not checked: that anyone reads the work item, or notices a disabled schedule.
 10. **A gate is not judged by the code of the thing it gates.** A condition in a workflow file does not restrict the ref that can edit that file; a cache, a tag or a marker that a branch can write is not evidence for another branch. Put the check in the consumer's own file, or on the platform. Source: 2026-11-29, three findings of one lot: a "verified" marker that a pull request could write, a publication reachable from any ref, and a cache restored from a base branch. A pattern that holds: the right to write a released package belongs to a repository with one branch that only copies a digest (`skills/using-github-repositories/SKILL.md`, rule 14). Enforcer: the judge's reading; not checked.
-11. **Main and the green refs run at two speeds.** A pull request toward the default branch, and its merge-queue entry, run the fast checks; the full suite runs once, at promotion to the green ref of each component (`green/<folder>`, `skills/releasing-a-component/SKILL.md`); a branch that is not the default branch keeps the full suite at ready. A failure of the full suite is found at promotion, after the merge (`skills/verifying-in-the-merge-queue/SKILL.md`).
+11. **Main and the green refs run at two speeds.** A pull request toward the default branch, and its merge-queue entry, run the fast checks; the full suite runs once, at promotion to the green ref of each component (`green/<folder>`, `skills/releasing-a-component/SKILL.md`); a branch that is not the default branch keeps the full suite at ready. A failure of the full suite is found at promotion, after the merge (`skills/verifying-hosted-first/SKILL.md`).
 12. **No runner of our own and no larger one, for now**: shape the work to the standard hosted runners and the plan's concurrency, until revoked.
 
 **What runs when**, the triggers a repository's workflows implement:
@@ -40,13 +43,28 @@ Where the checks of a lot run for agents, apart from `skills/running-tests/SKILL
 
 This is what the standard declares. Each repository's workflows must implement the triggers, and its dated position says where they do not yet (`skills/writing-standards/SKILL.md`, rule 10).
 
+Rules 13 onwards are the detail of rule 11. The sequence of a lot is `skills/running-a-lot/SKILL.md`. Founder's decision of 2026-12-03, «si ok» ([decision](../../../architecture/decisions/2026-12-03-main-and-main-green-at-two-speeds-autonomy-in-every-capability.md)): main and the green refs run at two speeds (the single `main-green` of that decision became one green ref per component on 2026-12-04, `architecture/decisions/2026-12-04-components-are-released-independently-from-their-own-green.md`). It replaces the time-limited greenfield exception that ran the heavy suite in the queue ([decision](../../../architecture/decisions/2026-11-29-greenfield-exceptional-ways-of-working.md), which is history).
+
+13. **Toward the default branch, only the fast checks run: on the pull request and again, on the exact tree that will land, in the merge queue.** The full suite is not required in the queue and marking a pull request ready starts none. The judge starts on the fast checks green. Example: a pull request into `main` of a repository with a merge queue. Not: the full suite at every ready head, or again in the queue.
+14. **The full suite runs once, at promotion to the green ref of each component, on the commit being promoted** (`GLOSSARY.md`, Main / green ref). A red run stops the promotion: the green ref stays at the last commit that passed, and the failure becomes a work item or a problem report. Example: a change merged on fast checks, found red by the full suite at promotion, and fixed forward by a new change. Not: a merge blocked for a slow test, or `main-green` moved past a red suite.
+15. **A branch that is not the default branch keeps the full suite at ready**, as `skills/verifying-hosted-first/SKILL.md`, rule 3, says; a lot never has one, because lots branch from the default branch.
+16. **What it costs**: a failure of the full suite is found after the merge, at promotion, not before it; `main` may carry a change that the full suite rejects, and a green ref never does. This is the vision text's own speed and gate 1 of the shape of the work, not an exception, so it has no end date.
+17. **Where the default branch has a merge queue, a change reaches it only through the queue**; a green check on the pull request is the fast checks, not the promotion. Example: a change called ready for the queue, and called verified only once promoted to its green ref. Not: telling the leader a change is safe to release on the pull request's green check alone. Enforcer: the queue's required check; not checked: what an agent reports.
+18. **The merge queue is GitHub's native queue by default; Trunk.io is for private repositories, or when its criterion holds**: GitHub's queue cannot carry the volume, or lacks a function that Trunk.io has (read from Trunk.io's documentation). Source: the decision [`github-native-merge-queue-is-the-default`](../../../architecture/decisions/2026-12-03-github-native-merge-queue-is-the-default.md), which read in the announcement of 2023-07-12 that the queue is available for private repositories only on Enterprise Cloud, so not on the Team plan; re-read the plan page of GitHub before a purchase.
+
 ## Questions to answer before proposing
 
+- Does a failure of this schedule open or update a work item, through a pull request, that names what failed? Who notices if the schedule is disabled?
 - Which push or state starts this check, and does a draft start only the light ones?
 - Does the check read more than the lot adds?
+- Does this base have a merge queue, and does it run only the fast checks?
+- Where does the full suite run, and what happens to the green ref when it is red?
+- Is the repository private, and which queue does it therefore use?
 
 ## Where the result goes
 
 The workflows of the repository, and its dated position where it does not yet meet a rule (`skills/writing-standards/SKILL.md`, rule 10).
 
 The records cited by the rules, as links: `references/sources.md`.
+
+The workflows of the repository; the decision records cited above.

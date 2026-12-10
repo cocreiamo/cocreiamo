@@ -1,6 +1,6 @@
 # The tenant as the unit: a design study
 
-Status: a study for a yes or no of the founder, written on 2026-12-04. Nothing in `infrastructure/` changes with this document. Where a link of a cause or a claim is not read in a source, it says ASSUMED and what would decide it (`shared/skills/designing/SKILL.md`, rule 15 of the first order).
+Status: a study for a yes or no of the founder, written on 2026-12-04. Nothing in `infrastructure/` changes with this document. Where a link of a cause or a claim is not read in a source, it says ASSUMED and what would decide it (`shared/principles/designing.md`, item 15 of the first order).
 
 The founder found the units of `infrastructure/` fragile and asked whether the transactional unit is the single tenant ([decision](../decisions/2026-12-04-layered-units-stay-unwired-and-a-tenant-as-the-unit-study-is-prepared.md)). This study answers with one recommendation, the migration it would take and what is still open.
 
