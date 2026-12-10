@@ -1028,6 +1028,9 @@ export function assessmentResults(
                     description:
                         "Every item of every catalog: its computed applicability and status.",
                     start: `${today}T00:00:00Z`,
+                    "reviewed-controls": {
+                        "control-selections": [{ "include-all": {} }],
+                    },
                     findings: assessed.map((a) => ({
                         uuid: uuidOf(`finding ${a.framework} ${a.id}`),
                         title: `${a.framework} ${a.id}`,
