@@ -185,7 +185,7 @@ tracked: {
 		]
 		feeds: ["platform"]
 		next_review: "2027-03-10"
-		verified: {on: "no", reason: "not re-read in this round; the checklists of shared/standards/readiness were read on 2026-12-09"}
+		verified: {on: "no", reason: "not re-read in this round; the checklists of shared/compliance were read on 2026-12-09"}
 		dates: []
 	}
 }

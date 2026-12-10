@@ -1,8 +1,7 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 
-import { parseTomlText } from "../../core/src/index.ts";
 import { fitness } from "../../core/src/testing.ts";
 import {
     catalogsFrom,
@@ -18,7 +17,7 @@ import {
     watched,
     watchFaults,
     watchRecords,
-    type CatalogFile,
+    engineCatalogFiles,
     type Model,
     type Profile,
     type Thing,
@@ -29,19 +28,13 @@ const today = new Date().toISOString().slice(0, 10);
 const model = JSON.parse(
     readFileSync(join(ROOT, "shared/obligations/generated/model.json"), "utf8"),
 ) as Model;
-const readiness = join(ROOT, "shared/standards/readiness");
-const catalogs = catalogsFrom(
-    readdirSync(readiness)
-        .filter((f) => f.endsWith(".toml"))
-        .map(
-            (f) =>
-                parseTomlText(
-                    f,
-                    readFileSync(join(readiness, f), "utf8"),
-                ) as unknown as CatalogFile,
-        ),
-    model.legal,
-);
+const engine = JSON.parse(
+    readFileSync(
+        join(ROOT, "shared/core/src/generated/compliance.json"),
+        "utf8",
+    ),
+) as { catalogs: Parameters<typeof engineCatalogFiles>[0] };
+const catalogs = catalogsFrom(engineCatalogFiles(engine.catalogs), model.legal);
 const decisionExists = (id: string): boolean =>
     existsSync(join(ROOT, "architecture/decisions", `${id}.md`));
 

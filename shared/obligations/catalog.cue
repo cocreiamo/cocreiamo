@@ -1,4 +1,4 @@
-// The catalog of the obligations that no checklist of shared/standards/readiness holds yet: the law
+// The catalog of the obligations that no checklist of shared/compliance holds yet: the law
 // of the web, of selling online and of invoicing, the clauses of the ISO 27001 management system and
 // what customers and sector clients ask of a supplier. Items keep the numbering of their source.
 // When the control engine adopts OSCAL catalogs, this one becomes one of them.

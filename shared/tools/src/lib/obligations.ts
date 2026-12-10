@@ -554,3 +554,25 @@ export function catalogsFrom(
         titles.set(`legal/${id}`, o.title);
     return { items, titles };
 }
+
+/** The catalogs of the compliance engine (`compliance.json`), in the shape `catalogsFrom` reads. */
+export function engineCatalogFiles(
+    catalogs: Readonly<
+        Record<
+            string,
+            {
+                readonly items: Readonly<
+                    Record<string, { readonly title: string }>
+                >;
+            }
+        >
+    >,
+): CatalogFile[] {
+    return Object.entries(catalogs).map(([id, c]) => ({
+        framework: { id },
+        item: Object.entries(c.items).map(([item, i]) => ({
+            id: item,
+            title: i.title,
+        })),
+    }));
+}

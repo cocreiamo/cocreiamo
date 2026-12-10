@@ -20,8 +20,11 @@ coordinatore = "coordinatore"
 rendere = "rendere"
 # The acronym of the Italian national cybersecurity agency, in the compliance catalog and the watch.
 ACN = "ACN"
-# The prefix of the threat-management domain of the Secure Controls Framework, in the readiness checklists.
-THR = "THR"
+# Terms of the compliance model: the recovery time objective, the Secure Controls Framework domain of
+# threat management, and one-time passwords.
+rto = "rto"
+thr = "thr"
+ot = "ot"
 
 [type.decision]
 extend-glob = ["20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md"]

@@ -2,14 +2,15 @@
 //   check      the faults of the model, and the obligations of each thing new since --base, in plain words
 //   statement  the statement of applicability of one thing, in Markdown
 //   watch      the work records of the regulatory watch, and the digests of the sources it read
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { capture, main, parseTomlText } from "../../../core/src/index.ts";
+import { capture, main } from "../../../core/src/index.ts";
 import { isoDay, readRecords } from "../../../core/src/work.ts";
 import {
     catalogsFrom,
+    engineCatalogFiles,
     droppedTraitFaults,
     emptyTraitFaults,
     mappingFaults,
@@ -20,14 +21,13 @@ import {
     watched,
     watchFaults,
     watchRecords,
-    type CatalogFile,
     type Catalogs,
     type Model,
     type Thing,
 } from "../lib/obligations.ts";
 
 export const MODEL = "shared/obligations/generated/model.json";
-const CATALOGS = "shared/standards/readiness";
+const CATALOGS = "shared/core/src/generated/compliance.json";
 const DECISIONS = "architecture/decisions";
 const DIGESTS = "shared/obligations/watch-digests.json";
 
@@ -49,18 +49,10 @@ function loadModel(root: string, extraThings: readonly string[]): Model {
 }
 
 function loadCatalogs(root: string, model: Model): Catalogs {
-    const dir = join(root, CATALOGS);
-    const files = readdirSync(dir)
-        .filter((f) => f.endsWith(".toml"))
-        .toSorted()
-        .map((f) => {
-            const path = join(dir, f);
-            return parseTomlText(
-                path,
-                readFileSync(path, "utf8"),
-            ) as unknown as CatalogFile;
-        });
-    return catalogsFrom(files, model.legal);
+    const engine = JSON.parse(readFileSync(join(root, CATALOGS), "utf8")) as {
+        catalogs: Parameters<typeof engineCatalogFiles>[0];
+    };
+    return catalogsFrom(engineCatalogFiles(engine.catalogs), model.legal);
 }
 
 /** The model at a base revision, or null where it did not exist yet; an unknown revision fails. */

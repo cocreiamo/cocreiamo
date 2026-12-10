@@ -174,6 +174,7 @@ readinessWorkflow: #Workflow & {
 			_fullCheckout,
 			installTools.root,
 			#Run & {name: "Report", env: GH_TOKEN: "${{ github.token }}", run: "mise run readiness:report -- --write"},
+			#Run & {name: "Statement of applicability", env: GH_TOKEN: "${{ github.token }}", run: "mise run compliance:report"},
 			_botToken,
 			#Propose & {name: "Commit, signed, and open or update the pull request", with: {
 				"add-paths":      "work\nshared/readiness\n"

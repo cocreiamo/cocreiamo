@@ -73,6 +73,7 @@ depends = [
   "interfaces:check",
   "comments:check",
   "adr:check",
+  "compliance:check",
   "format:check",
 ]
 
@@ -315,6 +316,21 @@ run = 'node "$SHARED/tools/src/bin/branches-check.ts" --root .'
 description = "Print the weekly readiness report: counts only of every list that may only fall, the scheduled runs, the Scorecard and the framework checklists, compared with the last committed report; with --write it writes the report and the one work record"
 depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/readiness-report.ts" --root .'
+
+[tasks."compliance:check"]
+description = "Compute every readiness item from the facts and fail on a broken contract, a stale snapshot, an item that starts to apply unmet, or a weakening without a decision of the founder"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/compliance.ts" check --root .'
+
+[tasks."compliance:generate"]
+description = "Write the snapshot of the compliance items and the OSCAL component definition from the model and the facts"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/compliance.ts" generate --root .'
+
+[tasks."compliance:report"]
+description = "Write the OSCAL assessment results and the statement of applicability, reading the platform (the weekly run)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/compliance.ts" report --root .'
 
 [tasks."links:check-external"]
 description = "Check that every link of the documents resolves, those to the outside included"

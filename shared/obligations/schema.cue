@@ -4,12 +4,12 @@
 // obligations its traits bring, the strictest parameter winning, plus the two layers every thing
 // inherits (organization, platform). A preset is only a starting set of traits. Each layer and each
 // trait is an OSCAL profile: a selection of catalog items with parameters. The catalogs are the
-// checklists of shared/standards/readiness and the catalog of this folder (catalog.cue).
+// checklists of shared/compliance and the catalog of this folder (catalog.cue).
 package obligations
 
 #Date: =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 
-// "<catalog>/<item>": the id of a checklist of shared/standards/readiness, or "legal" for catalog.cue.
+// "<catalog>/<item>": the id of a checklist of shared/compliance, or "legal" for catalog.cue.
 #ItemRef: =~"^[a-z0-9.-]+/[A-Za-z0-9._-]+$"
 
 // Who carries an obligation for a thing: the client, us, a provider, or the parts are split.
