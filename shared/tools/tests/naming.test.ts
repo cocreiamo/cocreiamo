@@ -317,9 +317,21 @@ function shapes(names: {
 }): string {
     const repository = scratchRepo();
     const context = "src/contexts/listings";
-    write(repository, `${context}/commands/one.ts`, `export interface ${names.command} {\n    readonly id: string;\n}\n`);
-    write(repository, `${context}/queries/one.ts`, `export type ${names.query} = { readonly text: string };\n`);
-    write(repository, `${context}/events/one.ts`, `export class ${names.event} {}\n`);
+    write(
+        repository,
+        `${context}/commands/one.ts`,
+        `export interface ${names.command} {\n    readonly id: string;\n}\n`,
+    );
+    write(
+        repository,
+        `${context}/queries/one.ts`,
+        `export type ${names.query} = { readonly text: string };\n`,
+    );
+    write(
+        repository,
+        `${context}/events/one.ts`,
+        `export class ${names.event} {}\n`,
+    );
     write(
         repository,
         "src/locale.ts",

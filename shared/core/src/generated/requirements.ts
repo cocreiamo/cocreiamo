@@ -664,6 +664,7 @@ export type RequirementName =
     | "theRuntimeOfThePersonalAssistantIsOneThatItsSupplierSupports"
     | "theSecretScanUsesTheWholeDefaultRuleSet"
     | "theSecretsReachTheWorkerThroughAPrivateFile"
+    | "theShapeOfANameTellsItsKind"
     | "theShellOfAnAgentStartsWithoutAnySecret"
     | "theSkippedTestsDoNotGrow"
     | "theStateOfAPullRequestIsReadAfterEachCommandThatChangesIt"
