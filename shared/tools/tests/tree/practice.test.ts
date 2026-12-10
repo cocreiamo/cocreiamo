@@ -14,13 +14,22 @@ import { join, resolve } from "node:path";
 
 import { afterAll, describe, expect, test } from "vitest";
 
-import { capture } from "../../../core/src/index.ts";
+import { capture, parseTomlText } from "../../../core/src/index.ts";
 import {
     FOUNDER,
     GOVERNED,
     cacheFaults,
     deployFaults,
     descriptionFaults,
+    downloadFaults,
+    imageFaults,
+    isExactVersion,
+    miseToolFaults,
+    gapFaults,
+    npmRanges,
+    tofuLockFaults,
+    tofuVersionFaults,
+    unpinnedActionFaults,
     disabledFaults,
     encodingFaults,
     foreignNodeImports,
@@ -685,5 +694,178 @@ describe("everyTextFileHasTheOneEncodingAndLineEnding", () => {
             encodingFaults("a.txt", Uint8Array.from([0xff, 0x0a])),
         ).not.toEqual([]);
         expect(encodingFaults("a.bin", Uint8Array.from([0, 0xff]))).toEqual([]);
+    });
+});
+
+// ---- everyToolIsAdoptedAtAPinnedVersion ---------------------------------------------
+
+function pinnedFaults(): string[] {
+    const text = (file: string) => read(join(MONOREPO, file));
+    const faults: string[] = [];
+    const gapsFile = parseTomlText(
+        "pinning-gaps.toml",
+        read(join(ROOT, "standards/pinning-gaps.toml")),
+    ) as { npm: string[]; mise_lock: string[] };
+    const unlocked: string[] = [];
+    for (const file of folderFiles("mise.toml")) {
+        const lock = file.replace(/mise\.toml$/, "mise.lock");
+        unlocked.push(
+            ...miseToolFaults(
+                file,
+                text(file),
+                FILES.includes(lock) ? text(lock) : undefined,
+            ),
+        );
+    }
+    // A tool whose lock entry is still missing is a gap of the list, which only shrinks.
+    faults.push(
+        ...gapFaults(
+            unlocked
+                .filter((f) => f.endsWith("has no checksum in mise.lock"))
+                .map((f) =>
+                    f
+                        .replace(/ has no checksum in mise\.lock$/, "")
+                        .replace(": ", ":"),
+                ),
+            gapsFile.mise_lock,
+        ),
+        ...unlocked.filter((f) => !f.endsWith("has no checksum in mise.lock")),
+    );
+    const yaml = FILES.filter(
+        (f) =>
+            /^\.github\/(workflows|actions)\/.*\.ya?ml$/.test(f) ||
+            /^\.github\/pipeline\/.*\.cue$/.test(f),
+    );
+    for (const file of yaml.filter((f) => !f.endsWith(".cue")))
+        faults.push(...unpinnedActionFaults(file, text(file)));
+    const images = [
+        ...yaml,
+        ...folderFiles("mise.toml"),
+        ...FILES.filter((f) => /(^|\/)(Docker|Container)file$/.test(f)),
+    ];
+    for (const file of images) faults.push(...imageFaults(file, text(file)));
+    for (const file of FILES.filter((f) => /\.tf$|\.tflint\.hcl$/.test(f)))
+        faults.push(...tofuVersionFaults(file, text(file)));
+    faults.push(...tofuLockFaults(FILES));
+    const runners = [
+        ...yaml,
+        ...folderFiles("mise.toml"),
+        ...FILES.filter((f) => /(^|\/)mise-tasks\//.test(f)),
+    ];
+    for (const file of runners)
+        faults.push(...downloadFaults(file, text(file)));
+    const gaps = gapsFile.npm;
+    const ranges = FILES.filter(
+        (f) => f.endsWith("package.json") && !f.startsWith(".mise/"),
+    ).flatMap((f) => npmRanges(f, text(f)));
+    faults.push(...gapFaults(ranges, gaps));
+    return faults;
+}
+
+describe("everyToolIsAdoptedAtAPinnedVersion", () => {
+    test("test_every_tool_is_adopted_at_a_pinned_version", () => {
+        expect(pinnedFaults()).toEqual([]);
+    });
+
+    test("test_every_tool_is_adopted_at_a_pinned_version_detects_violation", () => {
+        const lock =
+            '[[tools.jq]]\nversion = "1.8.2"\n[tools.jq."platforms.linux-x64"]\nchecksum = "sha256:a"\n';
+        expect(miseToolFaults("m", '[tools]\njq = "1.8.2"\n', lock)).toEqual(
+            [],
+        );
+        for (const bad of [
+            'jq = "latest"',
+            'jq = "^1.8.2"',
+            'jq = "1.8"',
+            'jq = ">=1.8.0"',
+            'jq = "1.8.x"',
+        ])
+            expect(miseToolFaults("m", `[tools]\n${bad}\n`, lock)).not.toEqual(
+                [],
+            );
+        expect(
+            miseToolFaults("m", '[tools]\ngh = "2.1.0"\n', lock),
+        ).not.toEqual([]);
+        expect(
+            miseToolFaults("m", '[tools]\njq = "1.8.2"\n', undefined),
+        ).not.toEqual([]);
+        expect(isExactVersion("temurin-21.0.13+9.0.LTS")).toBe(true);
+        expect(isExactVersion("v2.106.1")).toBe(true);
+
+        const sha = "a".repeat(40);
+        expect(
+            unpinnedActionFaults(
+                "w",
+                `- uses: actions/checkout@${sha} # v7\n- uses: ./local\n`,
+            ),
+        ).toEqual([]);
+        expect(
+            unpinnedActionFaults("w", "- uses: actions/checkout@v7"),
+        ).not.toEqual([]);
+        expect(
+            unpinnedActionFaults("w", "- uses: actions/checkout@main"),
+        ).not.toEqual([]);
+
+        expect(
+            gapFaults(npmRanges("p", '{"dependencies":{"a":"1.2.3"}}'), []),
+        ).toEqual([]);
+        expect(
+            gapFaults(npmRanges("p", '{"dependencies":{"a":"^1.2.3"}}'), []),
+        ).not.toEqual([]);
+        expect(
+            gapFaults(npmRanges("p", '{"dependencies":{"a":"latest"}}'), []),
+        ).not.toEqual([]);
+        expect(
+            gapFaults(npmRanges("p", '{"dependencies":{"a":"^1.2.3"}}'), [
+                "p:a",
+            ]),
+        ).toEqual([]);
+        expect(
+            gapFaults(npmRanges("p", '{"dependencies":{"a":"1.2.3"}}'), [
+                "p:a",
+            ]),
+        ).not.toEqual([]);
+
+        const digest = "@sha256:" + "b".repeat(64);
+        expect(
+            imageFaults(
+                "f",
+                `FROM gcr.io/x/y${digest}\nREUSE = "docker.io/fsfe/reuse:6.3.0${digest}"`,
+            ),
+        ).toEqual([]);
+        expect(imageFaults("f", "FROM gcr.io/x/y:latest")).not.toEqual([]);
+        expect(imageFaults("f", "FROM debian")).not.toEqual([]);
+        expect(
+            imageFaults("f", 'image = "docker.io/library/app:1"'),
+        ).not.toEqual([]);
+
+        expect(tofuVersionFaults("v.tf", 'version = "5.29.0"')).toEqual([]);
+        for (const bad of [
+            'version = "~> 5.0"',
+            'version = ">= 5.0.0"',
+            'version = "5.29"',
+        ])
+            expect(tofuVersionFaults("v.tf", bad)).not.toEqual([]);
+        expect(
+            tofuLockFaults(["a/versions.tf", "a/.terraform.lock.hcl"]),
+        ).toEqual([]);
+        expect(tofuLockFaults(["a/versions.tf"])).not.toEqual([]);
+
+        expect(
+            downloadFaults(
+                "t",
+                "run = 'npx --no-install tsc'\nnpx --yes @lhci/cli@0.16.1 autorun\ncurl -s https://x/api",
+            ),
+        ).toEqual([]);
+        for (const bad of [
+            "npx wrangler deploy",
+            "npx prettier --check .",
+            "uvx ruff",
+            "pnpm dlx x",
+            "curl -sSL https://x | sh",
+            "wget https://x/t.tgz -O t.tgz",
+            "curl -o tool https://x",
+        ])
+            expect(downloadFaults("t", bad), bad).not.toEqual([]);
     });
 });

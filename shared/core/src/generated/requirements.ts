@@ -329,6 +329,7 @@ export type RequirementName =
     | "everyTestVerifiesRequirement"
     | "everyTextFileHasTheOneEncodingAndLineEnding"
     | "everythingThatIsDeployedIsUnderVersionControl"
+    | "everyToolIsAdoptedAtAPinnedVersion"
     | "everyUnitWithResourcesHasTests"
     | "everyUploadedArtifactIsKeptBriefly"
     | "everyVerificationNamesRequirement"

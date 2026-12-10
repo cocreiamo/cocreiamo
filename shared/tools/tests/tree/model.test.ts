@@ -481,6 +481,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "theCacheOfDownloadedToolsIsSavedOnlyFromTheDefaultBranch",
         "everyPathThatGovernsThePlatformHasAFounderOwner",
         "everyInstallReadsItsLockFile",
+        "everyToolIsAdoptedAtAPinnedVersion",
         "theBuildNeverChangesTheModuleLockFile",
         "languageRuntimesHaveOneVersionEverywhere",
         "everyTaskScriptCarriesADescription",

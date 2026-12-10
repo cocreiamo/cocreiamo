@@ -294,7 +294,7 @@ if [ -n "$ts" ]; then
   # The tests related to the staged files, per package (a package with a vitest configuration); the whole suite is CI's.
   for package in $(echo "$ts" | grep -E '^(shared/tools|shared/core|\.github/tools|services/[a-z-]+)/' | cut -d/ -f1-2 | sort -u); do
     related=$(echo "$ts" | grep "^$package/" | sed "s|^$package/||")
-    (cd "$package" && echo "$related" | xargs npx vitest related --run)
+    (cd "$package" && echo "$related" | xargs npx --no-install vitest related --run)
   done
 fi
 '''
