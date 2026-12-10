@@ -64,6 +64,8 @@ aspect_gazelle(
 # gazelle:map_kind ts_project ts_project //shared/bazel:typescript.bzl
 # The types of Node the root tsconfig.json names: each package links its own @types/node.
 # gazelle:js_ignore_imports node
+# Every package type-checks with the types of Node it links (the `types` of tsconfig.json), imported by a source or not.
+# gazelle:js_import @types/node
 # The tests of a package type-check against the sources of the others they import (the core, the tools).
 # gazelle:js_visibility //visibility:public
 # tsc reads the "type" of the package.json above a file (an ES module or CommonJS), so it is in the sandbox.
