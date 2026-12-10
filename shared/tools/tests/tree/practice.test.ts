@@ -14,7 +14,7 @@ import { join, resolve } from "node:path";
 
 import { afterAll, describe, expect, test } from "vitest";
 
-import { capture, parseTomlText } from "../../../core/src/index.ts";
+import { capture } from "../../../core/src/index.ts";
 import {
     FOUNDER,
     GOVERNED,
@@ -25,7 +25,6 @@ import {
     imageFaults,
     isExactVersion,
     miseToolFaults,
-    gapFaults,
     npmRanges,
     tofuLockFaults,
     tofuVersionFaults,
@@ -702,10 +701,6 @@ describe("everyTextFileHasTheOneEncodingAndLineEnding", () => {
 function pinnedFaults(): string[] {
     const text = (file: string) => read(join(MONOREPO, file));
     const faults: string[] = [];
-    const gapsFile = parseTomlText(
-        "pinning-gaps.toml",
-        read(join(ROOT, "standards/pinning-gaps.toml")),
-    ) as { npm: string[]; mise_lock: string[] };
     const unlocked: string[] = [];
     for (const file of folderFiles("mise.toml")) {
         const lock = file.replace(/mise\.toml$/, "mise.lock");
@@ -717,20 +712,7 @@ function pinnedFaults(): string[] {
             ),
         );
     }
-    // A tool whose lock entry is still missing is a gap of the list, which only shrinks.
-    faults.push(
-        ...gapFaults(
-            unlocked
-                .filter((f) => f.endsWith("has no checksum in mise.lock"))
-                .map((f) =>
-                    f
-                        .replace(/ has no checksum in mise\.lock$/, "")
-                        .replace(": ", ":"),
-                ),
-            gapsFile.mise_lock,
-        ),
-        ...unlocked.filter((f) => !f.endsWith("has no checksum in mise.lock")),
-    );
+    faults.push(...unlocked);
     const yaml = FILES.filter(
         (f) =>
             /^\.github\/(workflows|actions)\/.*\.ya?ml$/.test(f) ||
@@ -754,11 +736,10 @@ function pinnedFaults(): string[] {
     ];
     for (const file of runners)
         faults.push(...downloadFaults(file, text(file)));
-    const gaps = gapsFile.npm;
     const ranges = FILES.filter(
         (f) => f.endsWith("package.json") && !f.startsWith(".mise/"),
     ).flatMap((f) => npmRanges(f, text(f)));
-    faults.push(...gapFaults(ranges, gaps));
+    faults.push(...ranges.map((r) => `${r} is not an exact version`));
     return faults;
 }
 
@@ -806,25 +787,13 @@ describe("everyToolIsAdoptedAtAPinnedVersion", () => {
             unpinnedActionFaults("w", "- uses: actions/checkout@main"),
         ).not.toEqual([]);
 
-        expect(
-            gapFaults(npmRanges("p", '{"dependencies":{"a":"1.2.3"}}'), []),
-        ).toEqual([]);
-        expect(
-            gapFaults(npmRanges("p", '{"dependencies":{"a":"^1.2.3"}}'), []),
-        ).not.toEqual([]);
-        expect(
-            gapFaults(npmRanges("p", '{"dependencies":{"a":"latest"}}'), []),
-        ).not.toEqual([]);
-        expect(
-            gapFaults(npmRanges("p", '{"dependencies":{"a":"^1.2.3"}}'), [
-                "p:a",
-            ]),
-        ).toEqual([]);
-        expect(
-            gapFaults(npmRanges("p", '{"dependencies":{"a":"1.2.3"}}'), [
-                "p:a",
-            ]),
-        ).not.toEqual([]);
+        expect(npmRanges("p", '{"dependencies":{"a":"1.2.3"}}')).toEqual([]);
+        expect(npmRanges("p", '{"dependencies":{"a":"^1.2.3"}}')).toEqual([
+            "p:a",
+        ]);
+        expect(npmRanges("p", '{"dependencies":{"a":"latest"}}')).toEqual([
+            "p:a",
+        ]);
 
         const digest = "@sha256:" + "b".repeat(64);
         expect(

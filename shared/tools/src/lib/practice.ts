@@ -616,7 +616,7 @@ export function miseToolFaults(
     return faults;
 }
 
-/** A dependency of a package.json whose version is not exact, as "name@spec"; the lock file beside the workspace root fixes what a range resolves to, and the gaps list says which ranges are still allowed. */
+/** A dependency of a package.json whose version is not exact, as "name@spec"; the lock file beside the workspace root fixes what a range resolves to. */
 export function npmRanges(file: string, text: string): string[] {
     const manifest = JSON.parse(text) as Record<string, unknown>;
     const ranges: string[] = [];
@@ -633,24 +633,6 @@ export function npmRanges(file: string, text: string): string[] {
                 ranges.push(`${file}:${name}`);
     }
     return ranges;
-}
-
-/** The ranges not in the list of gaps, and the gaps that are no range any more (the list only shrinks). */
-export function gapFaults(
-    ranges: readonly string[],
-    gaps: readonly string[],
-): string[] {
-    return [
-        ...ranges
-            .filter((r) => !gaps.includes(r))
-            .map((r) => `${r} is not an exact version`),
-        ...gaps
-            .filter((g) => !ranges.includes(g))
-            .map(
-                (g) =>
-                    `${g} is in the list of gaps and is exact now: remove it`,
-            ),
-    ];
 }
 
 const FROM = /^\s*FROM\s+(?!scratch\b)(\S+)/i;

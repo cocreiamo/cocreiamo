@@ -12,7 +12,8 @@ alternatives:
   - "Ranges with a lock file only: not chosen, the founder asked for versions that are fixed."
 applied_in:
   - "shared/tools/src/lib/practice.ts"
-  - "shared/standards/pinning-gaps.toml"
+  - ".npmrc"
+  - "shared/mise.lock"
   - "AGENTS.md"
 recorded_by: copilot
 ---
@@ -24,4 +25,4 @@ The founder gave the rule in the words above. The actions are also read by zizmo
 ## Decision
 
 1. The check `everyToolIsAdoptedAtAPinnedVersion` (shared/tools, run with the tests of the tree) enforces each kind.
-2. Two gaps exist the day the rule is written and are listed in `shared/standards/pinning-gaps.toml`, which only shrinks: dependencies of package.json files still written as a range (resolved by the lock file), and tools of a task's own `tools` table that mise.lock does not hold yet. Closing them means writing the exact versions and regenerating the locks with their tools.
+2. The gaps that existed the day the rule was written are closed in the same change: the 68 dependencies written as a range are now written at the version their lock resolved (no upgrade, `save-exact` in `.npmrc`, `package-lock.json` refreshed with npm), and the tools of the tasks of `shared/mise.toml` are in `shared/mise.lock`. The check has no exception list.
