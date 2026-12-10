@@ -130,6 +130,23 @@ function cueTarget(root: string, path: string, entry: CueEntry): Target {
     return { path, content: formatted(root, path, text) };
 }
 
+/** The paths of the files the CUE registry `generated` describes, without writing their content. */
+export function cuePaths(root: string): string[] {
+    const exported = capture(
+        "cue",
+        ["export", ".", "-e", "generated", "--out", "json"],
+        { cwd: root },
+    );
+    return Object.keys(
+        JSON.parse(exported) as Record<string, CueEntry>,
+    ).toSorted();
+}
+
+/** Every path `generate` writes in this module: the CUE registry, the types of the schemas and the names of the requirements. */
+export function generatedPaths(root: string): string[] {
+    return [...cuePaths(root), SCHEMA_TYPES_PATH, REQUIREMENTS_PATH].toSorted();
+}
+
 /** The files the CUE registry `generated` describes. */
 export function cueTargets(root: string): Target[] {
     const exported = capture(
@@ -142,6 +159,9 @@ export function cueTargets(root: string): Target[] {
         .toSorted(([a], [b]) => a.localeCompare(b))
         .map(([path, entry]) => cueTarget(root, path, entry));
 }
+
+export const SCHEMA_TYPES_PATH = "shared/core/src/generated/schema-types.ts";
+export const REQUIREMENTS_PATH = "shared/core/src/generated/requirements.ts";
 
 const pascal = (name: string): string =>
     name.replace(/(^|[-_.])([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
@@ -178,7 +198,7 @@ export async function schemaTypeTarget(root: string): Promise<Target> {
         "}",
         "",
     );
-    const path = "shared/core/src/generated/schema-types.ts";
+    const path = SCHEMA_TYPES_PATH;
     return { path, content: formatted(root, path, blocks.join("\n")) };
 }
 
@@ -194,7 +214,7 @@ export function requirementTarget(root: string): Target {
         "  ;",
         "",
     ].join("\n");
-    const path = "shared/core/src/generated/requirements.ts";
+    const path = REQUIREMENTS_PATH;
     return { path, content: formatted(root, path, content) };
 }
 
