@@ -991,7 +991,7 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation excepted:github-sign-in-outside-the-workspace pending:by-hand pending:test pending:test"
                                     }
                                 ]
                             },
@@ -4736,7 +4736,7 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation excepted:github-sign-in-outside-the-workspace pending:by-hand pending:test pending:test"
                                     }
                                 ]
                             },
@@ -8821,7 +8821,7 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation excepted:github-sign-in-outside-the-workspace pending:by-hand pending:test pending:test"
                                     }
                                 ]
                             },
@@ -11546,7 +11546,7 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation excepted:github-sign-in-outside-the-workspace pending:by-hand pending:test pending:test"
                                     }
                                 ]
                             },
@@ -14849,7 +14849,7 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation excepted:github-sign-in-outside-the-workspace pending:by-hand pending:test pending:test"
                                     }
                                 ]
                             },
@@ -17013,7 +17013,7 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation excepted:github-sign-in-outside-the-workspace pending:by-hand pending:test pending:test"
                                     }
                                 ]
                             },

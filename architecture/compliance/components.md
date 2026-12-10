@@ -31,6 +31,7 @@ Every component of `shared/compliance/components.cue`, by level, with how its in
 
 - `attestation`: 18 controls.
 - `by-hand`: 1 control.
+- `excepted`: 1 control.
 - `pending`: 401 controls.
 - `periodic`: 3 controls.
 - `provider`: 1 control.

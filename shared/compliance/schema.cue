@@ -124,6 +124,11 @@ facts: [#Slug]: #Fact
 	kind:     "client-sites"
 	evidence: #Evidence
 } | {
+	// One part excepted by a record of part_exceptions (edge I): the item is excepted, never met, only while
+	// the exception is fresh and every other part is met.
+	kind:           "excepted"
+	part_exception: or([for k, _ in part_exceptions {k}])
+} | {
 	// No evidence exists yet: always unmet, and says what to build.
 	kind:        "pending"
 	planned:     #EvidenceKind
@@ -223,6 +228,19 @@ private_records: [#Slug]: #PrivateRecord
 }
 
 exceptions: [#Slug]: #Exception
+
+// An exception of one part of a control (edge I): the part names it, and the control it belongs to is named here.
+#PartException: {
+	control:              or([for k, _ in controls {k}])
+	decision:             #Decision
+	owner_role:           #Role
+	reason:               string & !=""
+	compensating_control: or([for k, _ in controls {k}])
+	words:                #Words
+	expires:              #Date
+}
+
+part_exceptions: [#Slug]: #PartException
 
 // A change that makes an item not applicable, removes its evidence or narrows its condition (edge
 // M) is refused by `mise run compliance:check` unless a weakening names the item and the decision.

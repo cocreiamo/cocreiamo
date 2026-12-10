@@ -26,6 +26,10 @@ created_by_hand_to_import:
     why: the guardrails came before the code; applied on 2026-11-27
 
 cloudflare:
+  - what: the token of the account that only turns the single sign-on of the dashboard off, kept offline by the founder
+    why: it is the way back into the dashboard when the Workspace cannot sign anyone in (docs/runbooks/dashboard-sign-in.md); a token kept in the repository would need Google to decrypt it, which is what has failed
+  - what: the application of Zero Trust that the platform creates for the single sign-on of the dashboard, and its policy that admits the company domain
+    why: created by the platform with the connector; deleting its policy locks every administrator out, so it is left as the platform makes it; restricting it to the Workspace alone is done in the dashboard after the first sign-in (docs/runbooks/dashboard-sign-in.md)
   - what: the certificate authority of the account for SSH access
     why: the provider has no resource for it; not used while no machine exists
   - what: the Cloudflare One Client enrolled on the founder's workstation
@@ -152,7 +156,9 @@ google_cloud:
   - what: the billing account and its payment profile
     why: no interface; the roles on it are described by the code
   - what: the consent screen and the client of the Google sign-in used by Cloudflare Access
-    why: a client and its consent screen can only be created in the browser; created on 2026-11-28 in the project of the bootstrap, for members of the organization only, with its id and secret in secrets/apply/
+    why: a client and its consent screen can only be created in the browser, and Google has no interface that creates an OAuth client of a web application; created on 2026-11-28 in the project of the bootstrap, for members of the organization only; its id and secret are the value of the secret below, which infrastructure/access reads
+  - what: the value of the secret cloudflare-sign-in-client of Secret Manager, the file of the client of the Google sign-in
+    why: it is a credential, entered by the founder in the console so that it passes through no repository and no session (docs/runbooks/dashboard-sign-in.md); the secret itself and who reads it are code (bootstrap/sign-in-client.tf)
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline
