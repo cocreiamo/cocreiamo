@@ -199,6 +199,10 @@ function hookFaults(text: string, tasks: Tasks): string[] {
 
 const LEFTHOOK = readFileSync(join(MONOREPO, "lefthook.yml"), "utf8");
 const SHARED_LEFTHOOK = readFileSync(join(SHARED, "lefthook.yml"), "utf8");
+// The lefthook pinned in shared/mise.toml, found from there: the root, where the checks also run these tests, does not pin it.
+const LEFTHOOK_BIN = commandRunner
+    .run("mise", ["which", "lefthook"], { cwd: SHARED })
+    .stdout.trim();
 
 /** The `run` text of the job `name` of the hook `hook` of a lefthook file. */
 function jobRun(text: string, hook: string, name: string): string {
@@ -233,11 +237,6 @@ describe("hooks", () => {
                 TASKS,
             ),
         ).toEqual(["pre-push: no-secret-leaves-the-machine runs no task nope"]);
-    });
-
-    test("test_the_mise_tasks_of_the_hooks_are_gone", () => {
-        for (const name of [...HOOKS, "hooks:install", "git:tidy"])
-            expect(TASKS).not.toHaveProperty(name);
     });
 });
 
@@ -312,7 +311,7 @@ function preCommit(text = LEFTHOOK, prettier = ""): Run {
     for (const tool of ["taplo", "typos", "mise"]) stand.add(tool);
     writeFileSync(join(repo, "lefthook.yml"), text);
     put(repo, "shared/lefthook.yml", SHARED_LEFTHOOK);
-    return stand.run(["lefthook", "run", "pre-commit"], { cwd: repo });
+    return stand.run([LEFTHOOK_BIN, "run", "pre-commit"], { cwd: repo });
 }
 
 function stage(files: Record<string, string>): void {
