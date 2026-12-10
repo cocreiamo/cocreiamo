@@ -61,19 +61,15 @@ export function testsQuery(affectedTargets: readonly string[]): string {
     return `(tests(//...) intersect set(${quoted.join(" ")} )) union attr(tags, 'tree-wide', tests(//...))`;
 }
 
-/** A folder that declares the task `static:check` runs its checks and its tests as two parallel jobs (`static:check` and `test`); the others run `check`, which is the whole of it. */
+/** A folder that declares the task `static:check` (shared/) runs only those checks here: its tests are the `whole-tree` job of ci.yml, sharded and run on every change; the others run `check`, which is the whole of it. */
 export function checksOf(
     components: readonly string[],
     hasStaticCheck: (folder: string) => boolean,
 ): Check[] {
-    return components.flatMap((folder): Check[] =>
-        hasStaticCheck(folder)
-            ? [
-                  { folder, task: "static:check" },
-                  { folder, task: "test" },
-              ]
-            : [{ folder, task: "check" }],
-    );
+    return components.map((folder): Check => ({
+        folder,
+        task: hasStaticCheck(folder) ? "static:check" : "check",
+    }));
 }
 
 /** Whether the `mise.toml` of `folder` declares the task `static:check`. */

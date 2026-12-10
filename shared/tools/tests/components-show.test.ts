@@ -100,7 +100,7 @@ describe("components:show", () => {
         );
         expect(first(result)).toBe('components=["services/sites","www"]');
         expect(result.stdout).not.toContain("services/status");
-        // A folder that declares `static:check` is two jobs, its checks and its tests.
+        // A folder that declares `static:check` runs only those checks here: its tests are the sharded `whole-tree` job.
         const other = temporary();
         const stand = new StandIns(join(other, "split"));
         stand.add("bazelisk", "printf 'www\\n'");
@@ -109,7 +109,7 @@ describe("components:show", () => {
         write(root, "www/mise.toml", '[tasks."static:check"]\nrun = "true"\n');
         const split = stand.run([process.execPath, BIN, "base"], { cwd: root });
         expect(checksLine(split)).toBe(
-            'checks=[{"folder":"www","task":"static:check"},{"folder":"www","task":"test"}]',
+            'checks=[{"folder":"www","task":"static:check"}]',
         );
     });
 
@@ -177,10 +177,9 @@ describe("the parts of components:show that are functions", () => {
         ).toEqual(["", "a/b"]);
     });
 
-    test("a folder that declares static:check is two jobs", () => {
+    test("a folder that declares static:check runs only those checks among the folders", () => {
         expect(checksOf(["a", "b"], (folder) => folder === "a")).toEqual([
             { folder: "a", task: "static:check" },
-            { folder: "a", task: "test" },
             { folder: "b", task: "check" },
         ]);
     });
