@@ -6,7 +6,7 @@ component(deps = ["//shared"])
 # The routes of the images, which the test of the copy reads: rules_js takes data of another package only
 # as a library it copies to the output tree.
 js_library(
-    name = "routes",
+    name = "image_routes",
     srcs = ["routes"],
     visibility = ["//releases:__subpackages__"],
 )
