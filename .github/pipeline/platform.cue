@@ -239,7 +239,7 @@ driftWorkflow: #Workflow & {
 			timeoutMinutes: 10
 			// Entered only from main: the key of the App that opens pull requests is a secret of this Environment,
 			// handed over by the pipeline (ADR 0016).
-			environment: "updates"
+			environment: environmentOf.updates
 			permissions: {contents: "read", "pull-requests": "read"}
 			steps: [
 				harden,

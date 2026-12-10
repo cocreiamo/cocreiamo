@@ -15,6 +15,14 @@ export const names = {
                 BOT_APP_CLIENT_ID: "Iv23lilczWQ3Po0SKHjh",
             },
         },
+        mirror: {
+            repository: "cocreiamo",
+            name: "mirror",
+            branch: "main",
+            variables: {
+                BOT_APP_CLIENT_ID: "Iv23lilczWQ3Po0SKHjh",
+            },
+        },
         "client-sites": {
             repository: "cocreiamo-private",
             name: "client-sites",
@@ -35,14 +43,6 @@ export const names = {
             branch: "main",
             variables: {
                 GOOGLE_SERVICE_ACCOUNT: "",
-            },
-        },
-        mirror: {
-            repository: "cocreiamo",
-            name: "mirror",
-            branch: "main",
-            variables: {
-                BOT_APP_CLIENT_ID: "Iv23lilczWQ3Po0SKHjh",
             },
         },
         "deploy-status": {

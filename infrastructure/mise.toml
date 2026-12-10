@@ -16,8 +16,6 @@ tflint = "0.66.0"
 gcloud = "594.0.1"
 gh = "2.106.0"
 
-[env]
-# Everything generated or cached lives in .cache/, the one ignored directory.
 # Terragrunt copies each unit here before running it, so nothing is written next to the code.
 TG_DOWNLOAD_DIR = "{{config_root}}/.cache/terragrunt"
 # OpenTofu keeps each provider it downloads here, so a unit that needs one already fetched does not download it again; the checksums of the lock file still guard it.
@@ -52,7 +50,8 @@ run = [
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}}'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}}'
 
 [tasks.test]
 description = "Run the automated verifications: the tests of the typed commands, and the tests that read the tree or run the tools of the machine"
@@ -190,3 +189,11 @@ run = "node tools/src/bin/secrets-set.ts"
 description = "Run the tests of every unit against simulated providers: no credential, nothing touched"
 depends = ["//:typed:install"]
 run = "node tools/src/bin/code-test.ts"
+
+[tasks.test-coverage]
+description = "Run the tests of the typed commands with the coverage of the statements of tools/src; fails below the floor of tools/vitest.config.ts. Slow: not part of check; the coverage workflow runs it, with the ratchet"
+depends = ["//:typed:install"]
+run = [
+  "npm run coverage --workspace infrastructure/tools",
+  'node "$SHARED/tools/src/bin/ratchet.ts" vitest tools/.cache/coverage/coverage-summary.json tools/vitest.config.ts',
+]

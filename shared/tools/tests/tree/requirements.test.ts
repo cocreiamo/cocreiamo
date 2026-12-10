@@ -3,7 +3,13 @@
 // its inputs; each companion feeds it a deliberately wrong input. The `holds` side reads the model of
 // the repository, exported by the pilot (tests/helpers/model.ts).
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import {
+    copyFileSync,
+    mkdirSync,
+    mkdtempSync,
+    readFileSync,
+    writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -518,7 +524,7 @@ verifies(
         const out = join(temp(), "view.md");
         const result = tool("view-tool", "--output", out);
         expect(result.status, result.stdout + result.stderr).toBe(0);
-        const text = spawnSync("cat", [out], { encoding: "utf8" }).stdout;
+        const text = readFileSync(out, "utf8");
         expect(
             text.startsWith("# System requirements specification (view)"),
         ).toBe(true);

@@ -25,6 +25,8 @@ interface Component {
     readonly folder: string;
     /** The file that holds the floor of the tool: `vitest.config.js` of a Worker, the TOML of coverage.py of a folder's tools. */
     readonly config: string;
+    /** Whether the check task of the folder runs the coverage (the Workers do; the slow coverage of the tools is the scheduled coverage workflow's). */
+    readonly inCheck?: boolean;
 }
 
 const COMPONENTS: readonly Component[] = [
@@ -32,37 +34,40 @@ const COMPONENTS: readonly Component[] = [
         attribute: "sitesWorkerStatementCoveragePercent",
         kind: "vitest",
         folder: "services/sites",
-        config: "vitest.config.js",
+        config: "vitest.config.ts",
     },
     {
         attribute: "statusWorkerStatementCoveragePercent",
         kind: "vitest",
         folder: "services/status",
-        config: "vitest.config.js",
+        config: "vitest.config.ts",
     },
     {
         attribute: "buildCacheWorkerStatementCoveragePercent",
         kind: "vitest",
         folder: "services/build-cache",
-        config: "vitest.config.js",
+        config: "vitest.config.ts",
     },
     {
         attribute: "sharedToolsStatementCoveragePercent",
-        kind: "pytest",
-        folder: "shared",
-        config: "pyproject.toml",
+        kind: "vitest",
+        folder: "shared/tools",
+        config: "vitest.config.ts",
+        inCheck: false,
     },
     {
         attribute: "infrastructureToolsStatementCoveragePercent",
-        kind: "pytest",
-        folder: "infrastructure",
-        config: "pyproject.toml",
+        kind: "vitest",
+        folder: "infrastructure/tools",
+        config: "vitest.config.ts",
+        inCheck: false,
     },
     {
         attribute: "architectureToolsStatementCoveragePercent",
-        kind: "pytest",
-        folder: "architecture",
-        config: "coverage.toml",
+        kind: "vitest",
+        folder: "architecture/tools",
+        config: "vitest.config.ts",
+        inCheck: false,
     },
 ];
 
@@ -113,7 +118,7 @@ const REQUIREMENTS = join(SHARED, "requirements");
 test("test_statement_coverage_has_a_floor", () => {
     const file = join(REQUIREMENTS, "statement-coverage-has-a-floor.sysml");
     const faults: string[] = [];
-    for (const { attribute, kind, folder, config } of COMPONENTS) {
+    for (const { attribute, kind, folder, config, inCheck } of COMPONENTS) {
         const { value, unit } = attributeOf(file, attribute);
         expect(unit, "a percent has no unit here").toBeUndefined();
         const base = join(MONOREPO, folder);
@@ -121,9 +126,12 @@ test("test_statement_coverage_has_a_floor", () => {
             ...componentFaults(
                 kind,
                 readFileSync(join(base, config), "utf8"),
-                readFileSync(join(base, "mise.toml"), "utf8"),
+                readFileSync(
+                    join(MONOREPO, folder.replace(/\/tools$/, ""), "mise.toml"),
+                    "utf8",
+                ),
                 value,
-                kind === "vitest",
+                inCheck ?? true,
             ).map((fault) => `${folder}: ${fault}`),
         );
     }

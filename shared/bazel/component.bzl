@@ -10,14 +10,14 @@ def component(deps = []):
         name = "files",
         srcs = native.glob(
             ["**"],
-            exclude = ["BUILD.bazel", ".cache/**", "**/__pycache__/**", "**/node_modules/**", "bazel-*/**"],
+            exclude = ["BUILD.bazel", ".cache/**", "**/node_modules/**", "bazel-*/**"],
         ),
         visibility = ["//visibility:public"],
     )
     # The configuration a check of another folder reads (a coverage floor, the tasks), so that the
     # check can declare it and run when it changes.
     native.exports_files(
-        native.glob(["package.json", "mise.toml", "pyproject.toml", "coverage.toml", "vitest.config.ts"], allow_empty = True),
+        native.glob(["package.json", "mise.toml", "vitest.config.ts"], allow_empty = True),
         visibility = ["//visibility:public"],
     )
     native.filegroup(

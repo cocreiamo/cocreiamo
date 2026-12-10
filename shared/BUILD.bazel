@@ -1,28 +1,6 @@
 load("@aspect_rules_js//js:defs.bzl", "js_library")
 load("//shared/bazel:component.bzl", "component")
-load("//shared/bazel:pytest.bzl", "pytest_suite")
-load("//shared/bazel:python_tool.bzl", "python_tool")
 load("//shared/bazel:sysml.bzl", "model_check", "model_export")
-
-pytest_suite(
-    hermetic = [
-        "test_workflow_shell.py",
-    ],
-    sandboxed_off = {
-        "test_test_coverage.py": "reads the whole tree to find the test files",
-        "test_ci_parallelism.py": "reads the whole tree",
-        "test_set.py": "reads the whole tree and the history of the repository",
-    },
-    mise_only = {
-        "test_model.py": "starts bazelisk test and bazelisk info, which the running Bazel locks",
-    },
-    tree_wide = [
-        "test_test_coverage.py",
-        "test_ci_parallelism.py",
-        "test_set.py",
-    ],
-    data = ["//:mise.toml", "//:workflows", ":model_export"],
-)
 
 component()
 
@@ -48,13 +26,6 @@ model_export(
     srcs = glob(["requirements/**/*.sysml"]),
 )
 
-# The tools the mise tasks run (`bazelisk run //shared:<tool> -- <arguments>`).
-python_tool(
-    name = "set_tool",
-    main = "mise-tasks/requirements/set_tool.py",
-    data = ["mise-tasks/requirements/sysml_reader.py"],
-)
-
 # The JSON Schemas of the configuration files: the typed code reads them and generates its types from them.
 js_library(
     name = "schemas",
@@ -62,9 +33,3 @@ js_library(
     visibility = ["//visibility:public"],
 )
 
-# The sources of the typed trace tool, for the python tool of architecture/ that lists the model sources (a stand-in until that tool is typed).
-filegroup(
-    name = "trace_tool",
-    srcs = ["//shared/tools:files"],
-    visibility = ["//visibility:public"],
-)

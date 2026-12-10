@@ -201,7 +201,7 @@ export const GOVERNED: readonly string[] = [
     "/architecture/portfolio/",
     "/infrastructure/",
     "/releases/routes",
-    "/releases/copy",
+    "/releases/tools/",
     "/services/build-cache/writers.json",
 ];
 export const FOUNDER = "@cocreiamo/founder";

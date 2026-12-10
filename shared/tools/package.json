@@ -5,6 +5,7 @@
     "description": "The typed commands of shared/: the checks, reports and generators that were Python and shell, on shared/core.",
     "scripts": {
         "test": "vitest run",
+        "coverage": "vitest run --coverage",
         "types": "tsc -p ../../tsconfig.json"
     },
     "dependencies": {
@@ -15,6 +16,7 @@
     "devDependencies": {
         "@types/node": "^26.6.11",
         "typescript": "^7.0.2",
+        "@vitest/coverage-istanbul": "^5.1.2",
         "vitest": "^5.1.2"
     }
 }

@@ -40,7 +40,7 @@ backupWorkflow: #Workflow & {
 	jobs: backup: #Job & {
 		timeoutMinutes: 120
 		// Entered only from main: the key of the App that reads the organization and the keys of the bucket are secrets of this Environment, handed over by the pipeline.
-		environment: "backup"
+		environment: environmentOf.backup
 		permissions: contents: "read"
 		steps: [
 			harden,
@@ -84,7 +84,7 @@ mirrorWorkflow: #Workflow & {
 	jobs: mirror: #Job & {
 		timeoutMinutes: 20
 		// Entered only from main: the key of the App that writes the mirrors is a secret of this Environment, handed over by the pipeline.
-		environment: "mirror"
+		environment: environmentOf.mirror
 		permissions: contents: "read"
 		strategy: {matrix: component: ["anima"]}
 		env:      {}
@@ -123,7 +123,7 @@ updatesWorkflow: #Workflow & {
 		runsOn:         "ubuntu-26.04"
 		timeoutMinutes: 30
 		// Entered only from main: the key of the App that opens the pull requests is a secret of this Environment, handed over by the pipeline.
-		environment: "updates"
+		environment: environmentOf.updates
 		permissions: contents: "read"
 		steps: [
 			harden,
@@ -167,7 +167,7 @@ readinessWorkflow: #Workflow & {
 		name:           "Weekly readiness report"
 		runsOn:         "ubuntu-26.04"
 		timeoutMinutes: 30
-		environment:    "updates"
+		environment:    environmentOf.updates
 		permissions:    {actions: "read", contents: "read", "pull-requests": "read"}
 		steps: [
 			harden,
@@ -209,7 +209,7 @@ auditLogWorkflow: #Workflow & {
 		runsOn:         "ubuntu-26.04"
 		timeoutMinutes: 10
 		// Main alone enters; its identity is the only writer of the archive.
-		environment: "audit-archive"
+		environment: environmentOf."audit-archive"
 		permissions: {contents: "read", "id-token": "write"}
 		steps: [
 			harden,
@@ -266,5 +266,125 @@ promoteWorkflow: #Workflow & {
 				},
 			]
 		}
+	}
+}
+
+dueWorkflow: #Workflow & {
+	name: "Due"
+	about: """
+		The dates written in files become work records: once a day the shared scan writes a record for
+		each thing that falls due and opens ONE pull request with them, through a maintained action
+		that signs the commit with the App that proposes updates; nothing found leaves nothing
+		(skills/scheduling-checks). The Environment `updates` holds the App credentials (as in drift.yml),
+		so it runs every day. A deadline is filed 30 days before and again 7 days before while its record
+		is open; a register that cannot be read fails the run (mise run due:records).
+		"""
+	on:          {schedule: [{cron: "41 5 * * *"}], workflow_dispatch: {}}
+	permissions: {}
+	concurrency: {group: "due", cancelInProgress: false}
+	accepts:     ["self-repository"]
+	jobs: scan: #Job & {
+		name:           "Write the records of what is due"
+		timeoutMinutes: 15
+		environment:    environmentOf.updates
+		permissions:    {contents: "read", "pull-requests": "read"}
+		steps: [
+			harden,
+			_fullCheckout,
+			installTools.root,
+			// The records the open pull request holds count as filed: they are copied in, so the scan does not write them again under another day.
+			#Run & {name: "Take the records of the open pull request", id: "open", env: {PREFIX: "due/scan-", BASE: "${{ github.ref_name }}", FALLBACK: "day", TAKE: "work", GH_TOKEN: "${{ github.token }}"}, run: "mise run //:pull-request:adopt"},
+			#Run & {name: "Scan", run: "mise run //:due:records"},
+			_botToken,
+			// Nothing new is due: no change in work/, so no commit and no pull request.
+			#Propose & {name: "Commit, signed, and open or update the pull request", with: {
+				"add-paths":      "work"
+				branch:           "${{ steps.open.outputs.branch }}"
+				"commit-message": "chore(work): records of what is due"
+				title:            "chore(work): records of what is due"
+				body: """
+					Work records written by the due scan: things that fall due within their lead time, and the next occurrences of closed recurring records.
+
+					Each record names its source in the field source; a record that exists for a source is never written again. Close or drop the records you deal with.
+
+					"""
+			}},
+		]
+	}
+}
+
+reviewWorkflow: #Workflow & {
+	name: "Review"
+	about: """
+		Prepares the monthly review of the processes and of the risks (requirement
+		theMonthlyReviewIsPreparedByAScheduledJob): one work record that holds the measures, the open
+		risks, the gaps and the changes of the month, and opens ONE pull request with it, through a
+		maintained action that signs the commit with the App that proposes updates. The copilot brings
+		the record to the founder in chat; a month that has its record gets no second one
+		(skills/scheduling-checks). DISABLED in the import: no schedule, only `workflow_dispatch`, until the
+		Environment `updates` is entered from this repository; with it, the schedule is
+		`cron: "17 6 1 * *"` (the first of each month).
+		"""
+	on:          {workflow_dispatch: {}}
+	permissions: {}
+	accepts:     ["self-repository"]
+	jobs: review: #Job & {
+		name:           "Write the review of the month"
+		timeoutMinutes: 15
+		environment:    environmentOf.updates
+		permissions:    {contents: "read", "pull-requests": "read"}
+		steps: [
+			harden,
+			_fullCheckout,
+			installTools.root,
+			#Run & {name: "Name the month", id: "month", env: {PREFIX: "review/", BASE: "main", FALLBACK: "month", GH_TOKEN: "${{ github.token }}"}, run: "mise run //:pull-request:adopt"},
+			#Run & {name: "Write the review of the month", run: "mise run //:review:records"},
+			_botToken,
+			// The month has its record already: no change in work/, so no commit and no pull request.
+			#Propose & {name: "Commit, signed, and open the pull request", with: {
+				"add-paths":      "work"
+				branch:           "${{ steps.month.outputs.branch }}"
+				"commit-message": "chore(work): the monthly review of the processes and of the risks"
+				title:            "chore(work): the monthly review of the processes and of the risks"
+				body:             "The review of the month, prepared from the series of measures, the risks, the open work and the decisions. The copilot brings it to the founder in chat."
+			}},
+		]
+	}
+}
+
+metricsSeriesWorkflow: #Workflow & {
+	name: "Metrics series"
+	about: """
+		Appends the last complete week of the measures of the way of working to the time series of the
+		monorepo (`architecture/metrics/series.csv`, append-only) and opens a pull request with it,
+		through a maintained action that signs the commit with the App that proposes updates.
+		DISABLED in the import: no schedule, only `workflow_dispatch`, because the measures read the
+		history of a repository that starts empty here; it runs weekly on Monday once the series of the
+		monorepo is settled.
+		"""
+	on:          {workflow_dispatch: {}}
+	permissions: {}
+	accepts:     ["self-repository"]
+	jobs: series: #Job & {
+		name:           "Append the last complete week"
+		timeoutMinutes: 15
+		environment:    environmentOf.updates
+		permissions:    {contents: "read", "pull-requests": "read"}
+		steps: [
+			harden,
+			_fullCheckout,
+			installTools.root,
+			#Run & {name: "Name the week", id: "week", env: {PREFIX: "metrics/series-", BASE: "main", FALLBACK: "week", GH_TOKEN: "${{ github.token }}"}, run: "mise run //:pull-request:adopt"},
+			#Run & {name: "Append the last complete week", run: "mise run //:metrics:week"},
+			_botToken,
+			// The series holds the last week already: no change, so no commit and no pull request.
+			#Propose & {name: "Commit, signed, and open the pull request", with: {
+				"add-paths":      "architecture/metrics/series.csv"
+				branch:           "${{ steps.week.outputs.branch }}"
+				"commit-message": "chore(metrics): append the last complete week to the series"
+				title:            "chore(metrics): append the last complete week to the series"
+				body:             "The measures of the last complete week, generated by the metrics series task. Append-only: no line of the series is changed."
+			}},
+		]
 	}
 }

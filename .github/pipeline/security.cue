@@ -100,7 +100,7 @@ osvScannerWorkflow: #Workflow & {
 		steps: [
 			harden,
 			checkout,
-			#Use & {uses: actions.osvScanner.uses, with: "scan-args": "--format=sarif\n--output=results.sarif\n--lockfile=package-lock.json\n--lockfile=pnpm-lock.yaml\n--lockfile=uv.lock"},
+			#Use & {uses: actions.osvScanner.uses, with: "scan-args": "--format=sarif\n--output=results.sarif\n--lockfile=package-lock.json\n--lockfile=pnpm-lock.yaml"},
 			#Use & {"if": "${{ !cancelled() }}", uses: actions.uploadSarif.uses, with: {sarif_file: "results.sarif", category: "osv-scanner"}},
 		]
 	}
@@ -109,12 +109,12 @@ osvScannerWorkflow: #Workflow & {
 fuzzingWorkflow: #Workflow & {
 	name: "Fuzzing"
 	about: """
-		ClusterFuzzLite: the reader of workflows (shared/mise-tasks/workflows) takes any text and must either
+		ClusterFuzzLite (Jazzer.js): the reader of workflows (shared/tools/src/lib/workflow-guards.ts) takes any text and must either
 		read it or say it cannot. On a change to it, for five minutes on the changed code; weekly, for half an
 		hour over all of it. The target and how to add one are in .clusterfuzzlite/.
 		"""
 	on: {
-		pull_request: paths: ["shared/mise-tasks/workflows/**", ".clusterfuzzlite/**", ".github/workflows/fuzzing.yml"]
+		pull_request: paths: ["shared/tools/src/lib/workflow-guards.ts", "shared/tools/fuzz/**", "shared/core/src/**", ".clusterfuzzlite/**", ".github/workflows/fuzzing.yml"]
 		schedule:          [{cron: "11 3 * * 4"}]
 		workflow_dispatch: {}
 	}
@@ -126,7 +126,7 @@ fuzzingWorkflow: #Workflow & {
 		steps: [
 			harden,
 			checkout,
-			#Use & {uses: actions.fuzzersBuild.uses, with: {language: "python", sanitizer: "address"}},
+			#Use & {uses: actions.fuzzersBuild.uses, with: {language: "javascript", sanitizer: "address"}},
 			#Use & {uses: actions.fuzzersRun.uses, with: {
 				"github-token": "${{ github.token }}"
 				sanitizer:      "address"

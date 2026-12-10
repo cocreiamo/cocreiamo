@@ -6,13 +6,6 @@
 # mise.lock records the download URL and checksum of every tool below.
 lockfile = true
 
-[env]
-# uv must use the Python pinned above, never one it downloads itself.
-UV_PYTHON_PREFERENCE = "only-system"
-# Everything generated or cached lives in .cache/, beside what npm and Wrangler write.
-PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
-RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
-
 [tasks.install]
 description = "Install the packages of the workspace: the one install of the monorepo, whose package-lock.json is at the root (two installs at once break each other)"
 depends = ["//:typed:install"]
@@ -27,7 +20,7 @@ description = "Run the automated verifications with the coverage of the statemen
 depends = ["install"]
 run = [
   "npm run coverage",
-  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" vitest .cache/coverage/coverage-summary.json vitest.config.ts',
+  'node "$SHARED/tools/src/bin/ratchet.ts" vitest .cache/coverage/coverage-summary.json vitest.config.ts',
 ]
 
 [tasks."worker:check"]
@@ -48,19 +41,20 @@ run = [
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source for each, a requirement for each verification, and the requirements each work item satisfies"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}} --model model'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}} --model model --check-tests'
 dir = "{{config_root}}"
 
 [tasks.generate]
 description = "Write every generated file (ADR index, list of pending tests)"
 depends = ["install"]
-run = 'python3 -I -B "$SHARED/mise-tasks/requirements/service_generate.py"'
+run = 'node "$SHARED/tools/src/bin/service-generate.ts"'
 dir = "{{config_root}}"
 
 [tasks."generate:check"]
 description = "Fail if a generated file is out of date, a test verifies no requirement or a requirement has no verification; writes nothing"
 depends = ["install"]
-run = 'python3 -I -B "$SHARED/mise-tasks/requirements/service_generate.py" --check'
+run = 'node "$SHARED/tools/src/bin/service-generate.ts" --check'
 dir = "{{config_root}}"
 
 [tasks.lint]

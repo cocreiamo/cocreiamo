@@ -42,8 +42,7 @@ backupAppClientId: "Iv23liV5UDOQlRtuI8NF"
 	variables: {[string]: string | *""}
 }
 
-// The Environments of shared/facts keep the repository and the variables they state there; the
-// Environments only the infrastructure creates are added below.
+// The Environments of shared/facts keep the repository and the variables they state there.
 environments: {
 	for key, e in facts.environments {
 		(key): #Environment & {
@@ -52,18 +51,11 @@ environments: {
 			variables:  {for v in e.variables {(v): string | *""}}
 		}
 	}
-	mirror: #Environment & {
-		repository: workerRepository
-		name:       "mirror"
-		variables: BOT_APP_CLIENT_ID: updatesAppClientId
-	}
-	"deploy-status": #Environment & {repository: workerRepository, name: "deploy-status"}
-	backup:          #Environment & {repository: workerRepository, name: "backup"}
-	"sites-backup":  #Environment & {repository: privateRepository, name: "sites-backup"}
 }
 
 // The App client identifier is the same in the three Environments that read the App's key.
 environments: updates: variables: BOT_APP_CLIENT_ID:        updatesAppClientId
+environments: mirror: variables: BOT_APP_CLIENT_ID:         updatesAppClientId
 environments: "client-sites": variables: BOT_APP_CLIENT_ID: updatesAppClientId
 
 // What the nightly backups write: the repository and the Environment of each. The names of the

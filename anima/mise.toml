@@ -4,8 +4,6 @@
 lockfile = true
 
 [env]
-UV_PYTHON_PREFERENCE = "only-system"
-PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 # OMG SysML v2 Pilot Implementation, the validator of requirements/.
 SYSML_PILOT_RELEASE = "2026-09.1"
 SYSML_PILOT_VERSION = "0.63.1"
@@ -17,32 +15,38 @@ run = "bazelisk test //anima:model_check"
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the attributes each carries"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}} --model requirements --require-attributes'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}} --model requirements --require-attributes'
 dir = "{{config_root}}"
 
 [tasks."requirements:language"]
 description = "Check the language of the requirements: no vague term, no escape clause, one shall"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:language_tool -- --root {{config_root}} --model requirements'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/language-tool.ts" --root {{config_root}} --model requirements'
 dir = "{{config_root}}"
 
 [tasks."requirements:check-set"]
 description = "Check the requirements as a set: concerns and their framing, assumptions, records, duplicates, thresholds and the baseline"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- check --root {{config_root}} --model requirements'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/set-tool.ts" check --root {{config_root}} --model requirements'
 dir = "{{config_root}}"
 
 [tasks."requirements:generate-lists"]
 description = "Write the list of unframed requirements (it only shrinks) and the baseline (a new or changed entry needs --decision <id>)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate --root {{config_root}} --model requirements'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/set-tool.ts" generate --root {{config_root}} --model requirements'
 dir = "{{config_root}}"
 
 [tasks."requirements:view"]
 description = "Render the requirements as one Markdown view in .cache/views/ (never committed)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:view_tool -- --root {{config_root}} --model requirements'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/view-tool.ts" --root {{config_root}} --model requirements'
 dir = "{{config_root}}"
 
 [tasks."naming:check"]
 description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:naming_check -- --root {{config_root}}'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/naming-check.ts" --root {{config_root}}'
 
 [tasks.check]
 description = "Run every check"

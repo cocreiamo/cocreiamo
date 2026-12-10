@@ -28,10 +28,13 @@ export const handoverPaths = [
 ] as const;
 
 /** `changed=true` when the commit changes any of the paths; nothing when it does not (the output is absent, not false). */
-export function handoverChangedOutput(directory: string): string {
+export function handoverChangedOutput(
+    directory: string,
+    paths: readonly string[] = handoverPaths,
+): string {
     const result = spawnSync(
         "git",
-        ["diff", "--quiet", "HEAD~1", "--", ...handoverPaths],
+        ["diff", "--quiet", "HEAD~1", "--", ...paths],
         { cwd: directory },
     );
     if (result.status === 0) return "";

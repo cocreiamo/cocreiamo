@@ -49,6 +49,9 @@ import (
 // from the one list the typed command reads through `requireEnv`.
 secretEnv: {for set, names in facts.secretSets {(set): {for n in names {(n): "${{ secrets.\(n) }}"}}}}
 
+// The Environments of shared/facts by name: a workflow that enters one writes `environmentOf.<name>`, so a name that is not a fact does not evaluate.
+environmentOf: {for name, _ in facts.environments {(name): name}}
+
 #Strategy: {
 	failFast: bool | *false
 	matrix:   {...}

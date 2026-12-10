@@ -8,15 +8,17 @@ lockfile = true
 
 [tasks."records:check"]
 description = "Check the decisions, the learnings, the authorisations and the review reports with the shared checks (requirements R17 to R20, R22, R24, R26 of shared/requirements/shared.sysml)"
-# The checks are those of shared/tests/test_standards.py; RECORDS_ROOT tells them
+# The checks are those of shared/tools/tests/tree/standards.test.ts; RECORDS_ROOT tells them
 # where the records are. The shared tasks take shared/ as their root: the
 # validator they download is kept in shared/.cache/, which the monorepo ignores.
-dir = "{{env.SHARED}}"
-run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED uv run --locked pytest tests/test_standards.py -k "R17 or R18 or R19 or R20 or R22 or R24 or R26 or closed_with_a_protection or every_closed_incident"'
+depends = ["//:typed:install"]
+dir = "{{env.SHARED}}/tools"
+run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED npx --no-install vitest run tests/tree/standards.test.ts -t "R17|R18|R19|R20|R22|R24|R26|closed with a protection|every closed incident"'
 
 [tasks."metrics:series-check"]
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report -- --check-series metrics/series.csv'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/metrics-report.ts" --check-series metrics/series.csv'
 
 [tasks."model:check"]
 description = "Validate model/ with the SysML v2 pilot, check that every requirement has a source and is verified, and run the tests of that check"
@@ -39,19 +41,23 @@ run = "node tools/src/bin/model-sources.ts matrix"
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements of model/ and the work records that satisfy them"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --root {{config_root}} --model model'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}} --model model'
 
 [tasks."requirements:language"]
 description = "Check the language of the requirement text of model/: no vague term, no escape clause, one shall"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:language_tool -- --root {{config_root}} --model model'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/language-tool.ts" --root {{config_root}} --model model'
 
 [tasks."requirements:check-set"]
 description = "Check the requirements of model/ as a set: concerns and their framing, assumptions, verification records, duplicates and contradicting thresholds"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- check --root {{config_root}} --model model'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/set-tool.ts" check --root {{config_root}} --model model'
 
 [tasks."requirements:generate-lists"]
 description = "Write the list of unframed requirements of model/ (it only shrinks)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate --root {{config_root}} --model model'
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/set-tool.ts" generate --root {{config_root}} --model model'
 
 [tasks."review:generate"]
 description = "Write the work record of the monthly review of the processes and of the risks (nothing if the month has one)"
@@ -77,4 +83,12 @@ depends = [
 run = [
   "mise run requirements:trace -- --require-attributes",
   "mise run requirements:check-set",
+]
+
+[tasks.test-coverage]
+description = "Run the tests of the typed commands with the coverage of the statements of tools/src; fails below the floor of tools/vitest.config.ts. Slow: not part of check; the coverage workflow runs it, with the ratchet"
+depends = ["//:typed:install"]
+run = [
+  "npm run coverage --workspace architecture/tools",
+  'node "$SHARED/tools/src/bin/ratchet.ts" vitest tools/.cache/coverage/coverage-summary.json tools/vitest.config.ts',
 ]

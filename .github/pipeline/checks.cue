@@ -76,7 +76,7 @@ checkWorkflow: #Workflow & {
 			// The exports of the model fixtures of the tests (`.cache/model-exports`): each is a run of the pilot of tens of seconds on a loaded runner, and each file is named by the digest of every input of its export, so a stale entry is never read, only unused.
 			#Use & {id: "exports-restore", uses: actions.cacheRestore.uses, with: {
 				path:           ".cache/model-exports"
-				key:            "model-exports-\(_cacheKey)-${{ hashFiles('mise.toml', 'shared/bazel/sysml_export.py', 'shared/bazel/sysml_pilot.py', 'shared/mise-tasks/requirements/sysml_reader.py', 'shared/requirements/traceability.sysml', 'shared/tests/test_trace.py') }}"
+				key:            "model-exports-\(_cacheKey)-${{ hashFiles('mise.toml', 'shared/tools/src/lib/sysml-export.ts', 'shared/tools/src/lib/sysml-pilot.ts', 'shared/core/src/sysml.ts', 'shared/requirements/traceability.sysml') }}"
 				"restore-keys": "model-exports-\(_cacheKey)-"
 			}},
 			#Run & {

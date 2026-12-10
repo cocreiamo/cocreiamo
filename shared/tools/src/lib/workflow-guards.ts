@@ -7,7 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
-import { parseYamlText } from "../../../core/src/index.ts";
+import { parseYamlText } from "../../../core/src/load.ts";
 
 export const AGENT_PREFIX = "agent-";
 export const KILL_SWITCH = "vars.AGENTS_ENABLED == 'true'";

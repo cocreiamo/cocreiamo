@@ -17,6 +17,9 @@ rules:
       - plan.yml
       - apply.yml
       - drift.yml
+      - due.yml
+      - review.yml
+      - metrics-series.yml
       - deploy-build-cache.yml
       - deploy-sites.yml
       - deploy-status.yml

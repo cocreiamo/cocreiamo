@@ -13,7 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-import { randomBytes } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { expect } from "vitest";
 
 import { parseTomlText } from "../../../core/src/index.ts";
@@ -559,7 +559,7 @@ const out = (r: { stdout: string; stderr: string }): string =>
 function secretValue(): string {
     const alphabet =
         "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    return `ghp_${[...randomBytes(36)].map((b) => alphabet[b % alphabet.length]).join("")}`;
+    return `ghp_${Array.from({ length: 36 }, () => alphabet[randomInt(alphabet.length)]).join("")}`;
 }
 
 function repository(directory: string, ...files: [string, string][]): string {
@@ -617,9 +617,8 @@ verifies(
     },
 );
 
-verifies(
-    "aSecretFindingNeverPrintsItsValue",
-    () => {
+const neverPrintsItsValue = {
+    holds: () => {
         const dir = mkdtempSync(join(tmpdir(), "secrets-"));
         const value = secretValue();
         const result = scan(
@@ -635,7 +634,7 @@ verifies(
             value.slice(0, 12),
         );
     },
-    () => {
+    detects: () => {
         const dir = mkdtempSync(join(tmpdir(), "secrets-"));
         const text = read(
             join(SHARED, "tools", "src", "bin", "secrets-check.ts"),
@@ -663,6 +662,17 @@ verifies(
             "a verbose scan without --redact prints the secret",
         ).toContain(value);
     },
+};
+
+verifies(
+    "aSecretFindingNeverPrintsItsValue",
+    neverPrintsItsValue.holds,
+    neverPrintsItsValue.detects,
+);
+pair(
+    "test_a_secret_finding_never_prints_its_value_scan",
+    neverPrintsItsValue.holds,
+    neverPrintsItsValue.detects,
 );
 
 // ---- infrastructureCodeIsScannedForMisconfiguration -----------------------------------------
@@ -969,7 +979,7 @@ verifies(
     () => {
         const osv = read(join(WORKFLOWS, "osv-scanner.yml"));
         expect(scheduleFaults(osv)).toEqual(["pull_request"]);
-        for (const lock of ["package-lock.json", "pnpm-lock.yaml", "uv.lock"]) {
+        for (const lock of ["package-lock.json", "pnpm-lock.yaml"]) {
             expect(readFileSync(join(MONOREPO, lock)).length).toBeGreaterThan(
                 0,
             );
@@ -987,8 +997,10 @@ verifies(
     () => {
         const osv = read(join(WORKFLOWS, "osv-scanner.yml"));
         expect(
-            missing(osv.replace("--lockfile=uv.lock", ""), "--lockfile=uv.lock")
-                .length,
+            missing(
+                osv.replace("--lockfile=pnpm-lock.yaml", ""),
+                "--lockfile=pnpm-lock.yaml",
+            ).length,
         ).toBeGreaterThan(0);
         expect(
             scheduleFaults(osv.replace("  schedule:\n", "  push:\n")),

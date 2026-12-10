@@ -42,7 +42,7 @@ test("every page loads the bundled Faro when the collector is on, none when off,
     assert.ok(found.length > 0, "the site has pages");
     for (const page of found) {
         const html = readFileSync(page, "utf8");
-        const loader = /<script[^>]+src="\/assets\/js\/faro\.js[^"]*"/;
+        const loader = /<script[^>]+src="\/assets\/js\/faro\.js[^"]*"/i;
         if (on) assert.match(html, loader, `${page} loads /assets/js/faro.js`);
         else assert.doesNotMatch(html, loader, `${page} loads no collector`);
         assert.doesNotMatch(
@@ -56,7 +56,7 @@ test("every page loads the bundled Faro when the collector is on, none when off,
 test("no page runs an inline script", () => {
     for (const page of pages(site)) {
         const html = readFileSync(page, "utf8");
-        for (const tag of html.matchAll(/<script\b([^>]*)>/g)) {
+        for (const tag of html.matchAll(/<script\b([^>]*)>/gi)) {
             const attrs = tag[1] ?? "";
             assert.ok(
                 /\bsrc=/.test(attrs) ||
