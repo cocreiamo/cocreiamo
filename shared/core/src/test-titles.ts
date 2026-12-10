@@ -22,7 +22,8 @@ const LITERAL =
 /** `pair("<title>", ...)` stands for the title and its companion. */
 const PAIRED = /\bpair\(\s*(["'`])(test_[^"'`\n]+)\1/g;
 /** A table of cases: `test.each(<table>)("<title>", ...)`; the table may span lines. */
-const EACH = /\.each\((?:[^;]*?)\)\(\s*(["'`])(test_[^"'`\n]+)\1/g;
+const EACH_OPEN = /\.each\(/g;
+const EACH_TITLE = /\)\(\s*(["'`])(test_[^"'`\n]+)\1/y;
 const REQUIREMENT = /\b(?:fitness|verifies)\(\s*(["'`])([A-Za-z0-9]+)\1/g;
 
 /** The titles a test file declares, the two titles of a `fitness` or `verifies` included. */
@@ -31,7 +32,21 @@ export function titlesOf(text: string): Set<string> {
     for (const match of text.matchAll(LITERAL)) found.add(match[2] ?? "");
     for (const match of text.matchAll(PAIRED))
         found.add(`${match[2] ?? ""}_detects_violation`);
-    for (const match of text.matchAll(EACH)) found.add(match[2] ?? "");
+    for (const open of text.matchAll(EACH_OPEN)) {
+        // Every ")(" before the next ";" may close the table. The table itself is never scanned by a pattern,
+        // so there is no backtracking to blow up on input of many ".each(".
+        const semicolon = text.indexOf(";", open.index);
+        const limit = semicolon < 0 ? text.length : semicolon;
+        for (
+            let at = text.indexOf(")(", open.index);
+            at >= 0 && at < limit;
+            at = text.indexOf(")(", at + 1)
+        ) {
+            EACH_TITLE.lastIndex = at;
+            const title = EACH_TITLE.exec(text);
+            if (title) found.add(title[2] ?? "");
+        }
+    }
     for (const match of text.matchAll(REQUIREMENT)) {
         found.add(testName(match[2] ?? ""));
         found.add(companionName(match[2] ?? ""));
