@@ -3,7 +3,12 @@
 // pure functions here as JSON; a source that is missing or is not what it should be fails the run: a question
 // that could not be answered is never read as "nothing happened". The record names what happened, where and
 // when, never who or why: the justification of a grant is read in the log of the platform.
-import { type Context, finish, refuse, writeOutput } from "../pipeline/context.ts";
+import {
+    type Context,
+    finish,
+    refuse,
+    writeOutput,
+} from "../pipeline/context.ts";
 import { credentials, githubToken, signIn } from "../pipeline/lib.ts";
 import { recordText } from "../../../../shared/core/src/work.ts";
 

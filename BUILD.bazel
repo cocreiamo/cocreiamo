@@ -31,7 +31,10 @@ filegroup(
 js_library(
     name = "workflows_in_output",
     srcs = glob([".github/workflows/**"]),
-    visibility = ["//.github/tools:__pkg__"],
+    visibility = [
+        "//.github/tools:__pkg__",
+        "//services/sites:__pkg__",
+    ],
 )
 
 exports_files(["mise.toml"])

@@ -46,7 +46,14 @@ describe("a preview of a pull request", () => {
     test("test_a_preview_is_reachable_only_at_a_preview_name", async () => {
         await publish(live(), { version: stamp(), files: pages("live") });
         await publish(pull(12), { version: stamp(), files: pages("twelve") });
-        for (const host of [`pr-12.${LIVE}`, PREVIEW, `main.${PREVIEW}`, `pr-0.${PREVIEW}`, `pr-12x.${PREVIEW}`, `pr-12.other.${PREVIEW}`]) {
+        for (const host of [
+            `pr-12.${LIVE}`,
+            PREVIEW,
+            `main.${PREVIEW}`,
+            `pr-0.${PREVIEW}`,
+            `pr-12x.${PREVIEW}`,
+            `pr-12.other.${PREVIEW}`,
+        ]) {
             expect((await ask("/", host)).status, host).toBe(404);
         }
         expect(await (await ask("/", LIVE)).text()).toBe("live");

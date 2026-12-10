@@ -48,7 +48,8 @@ describe("the workflow that holds the token of a preview", () => {
         assert.deepEqual(previewFaults({ "p.yml": publisher, "c.yml": caller("workflow_run") }), []);
         assert.equal(previewFaults({ "p.yml": publisher, "c.yml": caller("pull_request") }).length, 1);
         assert.equal(
-            previewFaults({ "p.yml": publisher.replace("repository: cocreiamo/cocreiamo", "ref: x"), "c.yml": caller("workflow_run") }).length,
+            previewFaults({ "p.yml": publisher.replace("repository: cocreiamo/cocreiamo", "ref: x"), "c.yml": caller("workflow_run") })
+                .length,
             1,
         );
         assert.equal(previewFaults({ "p.yml": publisher.replace("[1-9][0-9]{0,8}", "x"), "c.yml": caller("workflow_run") }).length, 1);
