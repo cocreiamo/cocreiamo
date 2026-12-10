@@ -114,9 +114,6 @@ jobs:
       matrix:
         include: ${{ fromJSON(needs.changes.outputs.checks) }}
   whole-tree:
-    if: ${{ !contains(fromJSON(needs.changes.outputs.components), 'shared') }}
-    needs:
-      - changes
     permissions:
       contents: read
     uses: ./.github/workflows/check.yml
@@ -125,8 +122,17 @@ jobs:
       mise-version: 2026.11.16
       folder: shared
       task: test
+      arguments: --shard=${{ matrix.shard }}/4
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+          - 1
+          - 2
+          - 3
+          - 4
   www-site:
     if: contains(fromJSON(needs.changes.outputs.components), 'www')
     needs:

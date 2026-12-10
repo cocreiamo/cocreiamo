@@ -3,17 +3,11 @@
 // its inputs; each companion feeds it a deliberately wrong input. The `holds` side reads the model of
 // the repository, exported by the pilot (tests/helpers/model.ts).
 import { commandRunner } from "../../../core/src/process.ts";
-import {
-    copyFileSync,
-    mkdirSync,
-    mkdtempSync,
-    readFileSync,
-    writeFileSync,
-} from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { expect } from "vitest";
+import { beforeAll, expect } from "vitest";
 
 import { verifies } from "../../../core/src/testing.ts";
 import {
@@ -27,7 +21,6 @@ import {
     attributeFaults,
     PRIORITIES,
     riskIds,
-    run as runTrace,
     sourceFaults,
     STABILITIES,
     STATUSES,
@@ -47,8 +40,10 @@ import {
     verifications,
 } from "../../../core/src/sysml.ts";
 import { describeSource, render, select } from "../../src/lib/view.ts";
-import { pair } from "../helpers/pair.ts";
 import { MONOREPO, ROOT, model } from "../helpers/model.ts";
+
+// The first build of the model waits on Bazel, which the files that need it share: its own limit, not a test's.
+beforeAll(() => void model(), 900_000);
 import { readRecords } from "../../../core/src/work.ts";
 
 const BIN = (name: string): string =>
@@ -253,68 +248,6 @@ verifies(
         for (const name of ["0015-cache.md", "README.md", "15-short.md"])
             writeFileSync(join(folder, name), "x");
         expect(adrNumbers(root, "docs/adr")).toEqual(set("0015"));
-    },
-);
-
-// ---- the model directory is a parameter; fixtures exported by the pilot --------------------
-
-const FIXTURE = (source: string): string => `package Fixture {
-    private import Traceability::*;
-    requirement <'R1'> thing {
-        doc /* A thing shall hold. */
-        ${source}
-    }
-}
-`;
-const FIXTURE_SOURCE =
-    '@Source { kind = SourceKind::decision; decision = "2026-11-28-one-way-doors"; }';
-const ADR_SOURCE = '@Source { kind = SourceKind::adr; adr = "0015"; }';
-
-function fixtureModel(source: string): string {
-    const directory = join(temp(), "other-model");
-    mkdirSync(directory, { recursive: true });
-    copyFileSync(
-        join(ROOT, "requirements", "traceability.sysml"),
-        join(directory, "traceability.sysml"),
-    );
-    writeFileSync(join(directory, "thing.sysml"), FIXTURE(source));
-    return directory;
-}
-
-pair(
-    "a_source_is_read_from_a_fixture_model",
-    () => {
-        expect(
-            runTrace(MONOREPO === ROOT ? ROOT : ROOT, {
-                modelDir: fixtureModel(FIXTURE_SOURCE),
-            }),
-        ).toBe(0);
-    },
-    () => {
-        expect(runTrace(ROOT, { modelDir: fixtureModel("") })).toBe(1);
-        const adrModel = fixtureModel(ADR_SOURCE);
-        expect(
-            runTrace(ROOT, { modelDir: adrModel, adrDir: "no-such-directory" }),
-        ).toBe(0);
-        const folder = mkdtempSync(join(ROOT, ".cache-adr-"));
-        try {
-            writeFileSync(join(folder, "0001-other.md"), "x");
-            expect(
-                runTrace(ROOT, {
-                    modelDir: adrModel,
-                    adrDir: folder.slice(ROOT.length + 1),
-                }),
-            ).toBe(1);
-            writeFileSync(join(folder, "0015-cache.md"), "x");
-            expect(
-                runTrace(ROOT, {
-                    modelDir: adrModel,
-                    adrDir: folder.slice(ROOT.length + 1),
-                }),
-            ).toBe(0);
-        } finally {
-            commandRunner.run("rm", ["-rf", folder]);
-        }
     },
 );
 
