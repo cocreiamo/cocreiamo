@@ -29,6 +29,7 @@ pair(
                 (path) => readFileSync(join(MONOREPO, path), "utf8"),
             ),
         ).toEqual([]);
+        expect(done.assessed.length).toBeGreaterThanOrEqual(1168);
     },
     () => {
         const real = readModel(MONOREPO);

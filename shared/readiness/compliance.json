@@ -7451,6 +7451,263 @@
                     "evidence": ["pending:periodic"]
                 }
             }
+        },
+        "wordpress-hardening": {
+            "version": "developer.wordpress.org Hardening WordPress, as read",
+            "items": {
+                "WPH-host": {
+                    "control": "a-client-site-host-is-assessed-for-security-and-recovery",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "WPH-trusted-sources": {
+                    "control": "a-client-site-admits-only-reviewed-plugins-from-trusted-sources",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WPH-admin-workstation": {
+                    "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-core-updates": {
+                    "control": "every-client-wordpress-core-plugin-and-theme-is-current-within-the-patch-time",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-auto-updates": {
+                    "control": "every-client-wordpress-core-plugin-and-theme-is-current-within-the-patch-time",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-server-software": {
+                    "control": "a-client-site-host-is-assessed-for-security-and-recovery",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "WPH-shared-host": {
+                    "control": "a-client-site-host-is-assessed-for-security-and-recovery",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "WPH-passwords": {
+                    "control": "client-wordpress-administrators-have-personal-names-generated-passwords-and-two-step-sign",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "WPH-two-step": {
+                    "control": "client-wordpress-administrators-have-personal-names-generated-passwords-and-two-step-sign",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "WPH-sftp": {
+                    "control": "client-site-files-are-transferred-only-over-encrypted-channels",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:by-hand", "pending:test"]
+                },
+                "WPH-permissions-least": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-permissions-root": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-permissions-admin": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-permissions-includes": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-permissions-content": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-permissions-themes": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-permissions-plugins": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-permissions-modes": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-db-separate": {
+                    "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "WPH-db-features": {
+                    "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "WPH-db-privileges": {
+                    "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "WPH-wp-admin-auth": {
+                    "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-admin-https": {
+                    "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-wp-includes-block": {
+                    "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-wp-config-location": {
+                    "control": "a-client-wordpress-site-keeps-its-configuration-and-secrets-out-of-the-repository-and-the",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "WPH-wp-config-readonly": {
+                    "control": "a-client-wordpress-site-keeps-its-configuration-and-secrets-out-of-the-repository-and-the",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "WPH-wp-config-deny": {
+                    "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-disallow-file-edit": {
+                    "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-plugins-updated": {
+                    "control": "every-client-wordpress-core-plugin-and-theme-is-current-within-the-patch-time",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-firewall-plugin": {
+                    "control": "a-client-wordpress-site-is-behind-a-web-application-firewall",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-waf": {
+                    "control": "a-client-wordpress-site-is-behind-a-web-application-firewall",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "WPH-plugin-write-review": {
+                    "control": "a-client-site-admits-only-reviewed-plugins-from-trusted-sources",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WPH-no-code-exec-plugins": {
+                    "control": "a-client-site-admits-only-reviewed-plugins-from-trusted-sources",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WPH-admin-rename": {
+                    "control": "client-wordpress-administrators-have-personal-names-generated-passwords-and-two-step-sign",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "WPH-table-prefix": {
+                    "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "WPH-backups": {
+                    "control": "every-client-site-has-an-encrypted-hash-checked-backup-within-24-hours-and-a-tested",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WPH-backup-integrity": {
+                    "control": "every-client-site-has-an-encrypted-hash-checked-backup-within-24-hours-and-a-tested",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WPH-backup-snapshots": {
+                    "control": "every-client-site-has-an-encrypted-hash-checked-backup-within-24-hours-and-a-tested",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WPH-logs": {
+                    "control": "client-site-logs-and-administrative-actions-are-recorded-and-reviewed",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "WPH-audit-log": {
+                    "control": "client-site-logs-and-administrative-actions-are-recorded-and-reviewed",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "WPH-file-monitoring": {
+                    "control": "client-wordpress-sites-are-monitored-for-file-changes-defacement-and-malware",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "WPH-external-monitoring": {
+                    "control": "client-wordpress-sites-are-monitored-for-file-changes-defacement-and-malware",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
+                    "evidence": ["pending:test"]
+                }
+            }
         }
     }
 }
