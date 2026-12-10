@@ -7,7 +7,7 @@
 // `env`, `timeout`, `xargs`, `watch`...). What it does not see is listed in shared/hooks/README.md.
 // Every failure of the parser or of the walk is a Refusal: a command that could not be read is never let
 // through.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { accessSync, constants } from "node:fs";
 import { delimiter, join } from "node:path";
 
@@ -490,9 +490,11 @@ function locateTool(name: string, env: NodeJS.ProcessEnv): string {
         const candidate = join(directory, name);
         if (executable(candidate)) return candidate;
     }
-    const mise = spawnSync("mise", ["-C", import.meta.dirname, "which", name], {
-        encoding: "utf8",
-    });
+    const mise = commandRunner.run(
+        "mise",
+        ["-C", import.meta.dirname, "which", name],
+        {},
+    );
     const found = mise.status === 0 ? mise.stdout.trim() : "";
     if (found === "")
         throw new Refusal(
@@ -503,11 +505,14 @@ function locateTool(name: string, env: NodeJS.ProcessEnv): string {
 
 /** The adopted shell parser: bash syntax, the tree as JSON. A text that is not valid shell is refused. */
 export function runShfmt(text: string): string {
-    const result = spawnSync(findTool("shfmt"), ["-ln", "bash", "--to-json"], {
-        input: `${text}\n`,
-        encoding: "utf8",
-        maxBuffer: 256 * 1024 * 1024,
-    });
+    const result = commandRunner.run(
+        findTool("shfmt"),
+        ["-ln", "bash", "--to-json"],
+        {
+            input: `${text}\n`,
+            maxBuffer: 256 * 1024 * 1024,
+        },
+    );
     if (result.error !== undefined)
         throw new Refusal(
             `the shell parser could not start, so no command is checked: ${result.error.message}`,
