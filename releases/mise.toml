@@ -7,8 +7,10 @@ lockfile = true
 
 [tasks.copy]
 description = "Publish by copying: the target tag comes to hold exactly the image the source digest names; a tag that exists is never moved (mise run releases:copy -- <source image by digest> <target image and tag>)"
+depends = ["//:typed:install"]
 run = "node tools/src/bin/copy.ts"
 
 [tasks.check]
 description = "Run every check"
+depends = ["//:typed:install"]
 run = "npm test --workspace releases/tools"

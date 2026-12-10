@@ -34,6 +34,7 @@ run = [
 
 [tasks."model:matrix"]
 description = "Print the compliance matrix, a view generated from the requirements of model/compliance"
+depends = ["//:typed:install"]
 run = "node tools/src/bin/model-sources.ts matrix"
 
 [tasks."requirements:trace"]
@@ -54,10 +55,12 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate --roo
 
 [tasks."review:generate"]
 description = "Write the work record of the monthly review of the processes and of the risks (nothing if the month has one)"
+depends = ["//:typed:install"]
 run = "node tools/src/bin/monthly-review.ts"
 
 [tasks.test]
 description = "Run the tests of the model sources, the compliance matrix, the monthly review and the typed records"
+depends = ["//:typed:install"]
 run = "npm test --workspace architecture/tools"
 
 [tasks.check]
