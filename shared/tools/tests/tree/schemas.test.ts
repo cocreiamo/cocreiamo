@@ -5,14 +5,8 @@ import { expect } from "vitest";
 
 import { loadSchemaMap } from "../../../core/src/map.ts";
 import { verifies } from "../../../core/src/testing.ts";
-import {
-    faultsOf,
-    governedBy,
-    MAP,
-    stripJsonc,
-    validate,
-    validatorAvailable,
-} from "../../src/lib/schemas-check.ts";
+import { vetData } from "../../../core/src/vet.ts";
+import { faultsOf, MAP } from "../../src/lib/schemas-check.ts";
 import { repositoryFiles } from "../../src/lib/tree-files.ts";
 import { scratch, write } from "../helpers/scratch-repo.ts";
 
@@ -25,10 +19,7 @@ verifies(
         const files = repositoryFiles(MONOREPO);
         expect(files).toContain("services/status/wrangler.jsonc");
         expect(faultsOf(files, ENTRIES)).toEqual([]);
-        if (validatorAvailable())
-            expect(
-                validate(MONOREPO, governedBy(files, ENTRIES).mapping),
-            ).toEqual([]);
+        expect(vetData(MONOREPO)).toEqual([]);
     },
     () => {
         const entries = [
@@ -60,23 +51,18 @@ verifies(
             faultsOf([], entries),
             "a pattern that matches nothing is a fault",
         ).not.toEqual([]);
-        expect(
-            JSON.parse(stripJsonc('{"a": "x//y", /* c */ "b": [1,], // d\n}')),
-        ).toEqual({ a: "x//y", b: [1] });
-        if (validatorAvailable()) {
-            const root = scratch();
-            write(
-                root,
-                "shared/schemas/a.json",
-                '{"type": "object", "required": ["name"]}',
-            );
-            write(root, "services/x/wrangler.jsonc", "{ // no name\n}");
-            expect(
-                validate(
-                    root,
-                    new Map([["services/x/wrangler.jsonc", "a.json"]]),
-                ),
-            ).not.toEqual([]);
-        }
+        const root = scratch();
+        write(
+            root,
+            "shared/schemas/map.toml",
+            '[[schema]]\nschema = "a.json"\nfiles = ["services/*/wrangler.jsonc"]\n',
+        );
+        write(
+            root,
+            "shared/schemas/a.json",
+            '{"type": "object", "required": ["name"]}',
+        );
+        write(root, "services/x/wrangler.jsonc", "{ // no name\n}");
+        expect(vetData(root)).not.toEqual([]);
     },
 );

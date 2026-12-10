@@ -534,12 +534,6 @@ checksum_source = "mise-versions"
 url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076994"
 
-[[tools."pipx:check-jsonschema"]]
-version = "0.40.0"
-backend = "pipx:check-jsonschema"
-specifiers = ["0.40.0"]
-uv = { path = ".mise/locks/pipx-check-jsonschema/0.40.0", digest = "sha256:7b7c60107272ce697fff35dfe2db75cf03962ead4a24c97f8b1e0a9c03a21b4f" }
-
 [[tools."pipx:reuse"]]
 version = "6.3.0"
 backend = "pipx:reuse"

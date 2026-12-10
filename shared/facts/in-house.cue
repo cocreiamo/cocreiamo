@@ -120,11 +120,12 @@ inHouse: {
 	"shared/core/src/bin/vet.ts": {
 		verdict:     "shrink"
 		owner_role:  "platform"
-		purpose:     "Vets configuration files against schemas with CUE"
-		keeps:       "nothing once check-jsonschema covers the files"
-		replaced_by: "check-jsonschema"
-		remaining:   "still called by the checks"
+		purpose:     "Vets the configuration files that are not code against the JSON Schemas the map names"
+		keeps:       "the expansion of the globs of the map into one cue vet call per schema, and the JSON copy of a file with comments, which CUE does not read"
+		replaced_by: "cue vet reads each JSON Schema natively with the jsonschema: qualifier (the cue def step and its temporary definition are gone); check-jsonschema, a second validator of the same files, is removed with its pin"
+		remaining:   ""
 		alternatives: [
+			{name: "cue vet with the jsonschema: file qualifier", url: "https://cuelang.org/docs/reference/command/cue-help-filetypes/", read: "2026-12-10"},
 			{name: "check-jsonschema", url: "https://check-jsonschema.readthedocs.io/", read: "2026-12-10"},
 		]
 	}
@@ -268,10 +269,11 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Checks that every configuration file has a JSON Schema and matches it"
-		keeps:       "the discovery that every file has a schema"
-		replaced_by: "check-jsonschema, already pinned, validates the files"
-		remaining:   "the CUE vet duplicate of core/src/vet.ts is still here"
+		keeps:       "the discovery of the files that must have a schema, and of the schemas the map names that do not exist"
+		replaced_by: "cue vet matches the files (core/src/vet.ts); its check-jsonschema validation, which duplicated it, is removed"
+		remaining:   ""
 		alternatives: [
+			{name: "cue vet with the jsonschema: file qualifier", url: "https://cuelang.org/docs/reference/command/cue-help-filetypes/", read: "2026-12-10"},
 			{name: "check-jsonschema", url: "https://check-jsonschema.readthedocs.io/", read: "2026-12-10"},
 		]
 	}

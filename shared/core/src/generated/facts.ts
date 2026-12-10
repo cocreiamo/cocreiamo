@@ -353,13 +353,20 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/core/src/bin/vet.ts": {
-            purpose: "Vets configuration files against schemas with CUE",
+            purpose:
+                "Vets the configuration files that are not code against the JSON Schemas the map names",
             owner_role: "platform",
             verdict: "shrink",
-            keeps: "nothing once check-jsonschema covers the files",
-            replaced_by: "check-jsonschema",
-            remaining: "still called by the checks",
+            keeps: "the expansion of the globs of the map into one cue vet call per schema, and the JSON copy of a file with comments, which CUE does not read",
+            replaced_by:
+                "cue vet reads each JSON Schema natively with the jsonschema: qualifier (the cue def step and its temporary definition are gone); check-jsonschema, a second validator of the same files, is removed with its pin",
+            remaining: "",
             alternatives: [
+                {
+                    name: "cue vet with the jsonschema: file qualifier",
+                    url: "https://cuelang.org/docs/reference/command/cue-help-filetypes/",
+                    read: "2026-12-10",
+                },
                 {
                     name: "check-jsonschema",
                     url: "https://check-jsonschema.readthedocs.io/",
@@ -372,14 +379,19 @@ export const facts = {
                 "Reports work branches of the remote whose last commit is older than two days",
             owner_role: "platform",
             verdict: "shrink",
-            keeps: "the age limit and the list of work branch names",
+            keeps: "the age limit of a work branch, which no tool states, and the prefixes of a work branch",
             replaced_by:
-                "GitHub's automatic deletion of merged head branches and the lefthook post-merge job that removes local branches whose remote is gone",
-            remaining: "the report could become a gh api listing; not done",
+                "git for-each-ref selects the work branches by their prefixes and strips the remote name; GitHub's automatic deletion of merged head branches and the lefthook post-merge job remove the merged ones",
+            remaining: "",
             alternatives: [
                 {
                     name: "Managing the automatic deletion of branches",
                     url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "git for-each-ref (patterns, refname:lstrip)",
+                    url: "https://git-scm.com/docs/git-for-each-ref",
                     read: "2026-12-10",
                 },
             ],
@@ -686,11 +698,16 @@ export const facts = {
                 "Checks that every configuration file has a JSON Schema and matches it",
             owner_role: "platform",
             verdict: "shrink",
-            keeps: "the discovery that every file has a schema",
+            keeps: "the discovery of the files that must have a schema, and of the schemas the map names that do not exist",
             replaced_by:
-                "check-jsonschema, already pinned, validates the files",
-            remaining: "the CUE vet duplicate of core/src/vet.ts is still here",
+                "cue vet matches the files (core/src/vet.ts); its check-jsonschema validation, which duplicated it, is removed",
+            remaining: "",
             alternatives: [
+                {
+                    name: "cue vet with the jsonschema: file qualifier",
+                    url: "https://cuelang.org/docs/reference/command/cue-help-filetypes/",
+                    read: "2026-12-10",
+                },
                 {
                     name: "check-jsonschema",
                     url: "https://check-jsonschema.readthedocs.io/",
@@ -711,11 +728,10 @@ export const facts = {
                 "Writes the ADR index and the list of pending tests of a service",
             owner_role: "platform",
             verdict: "shrink",
-            keeps: "the list of pending tests",
+            keeps: "the list of pending tests and the trace between the model and the tests, which no tool reads; the notice and introduction above the ADR index",
             replaced_by:
-                "adrs generate toc for the ADR index; tofu test is native",
-            remaining:
-                "the ADR index is still written here because its generated files are in services/, owned by another lane",
+                "adrs generate toc writes the ADR index (the README of docs/adr of each service, left out of Prettier as generated)",
+            remaining: "",
             alternatives: [
                 {
                     name: "adrs",
