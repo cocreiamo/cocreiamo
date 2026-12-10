@@ -3950,6 +3950,466 @@
                     ]
                 }
             }
+        },
+        "osps-baseline": {
+            "version": "v2026.08.28",
+            "items": {
+                "OSPS-AC-01.01": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-AC-02.01": {
+                    "control": "access-is-granted-by-declared-role-with-least-privilege-and-reviewed-against-live-state",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-AC-03.01": {
+                    "control": "main-branch-protected",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "OSPS-AC-03.02": {
+                    "control": "main-branch-protected",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "OSPS-AC-04.01": {
+                    "control": "workflows-declare-minimal-permissions",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:workflowsDeclareMinimalPermissions"
+                    ]
+                },
+                "OSPS-AC-04.02": {
+                    "control": "workflows-declare-minimal-permissions",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:workflowsDeclareMinimalPermissions"
+                    ]
+                },
+                "OSPS-BR-01.01": {
+                    "control": "workflow-shell-holds-no-expression",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:workflowShellHoldsNoExpression"
+                    ]
+                },
+                "OSPS-BR-01.03": {
+                    "control": "a-workflow-that-checks-a-pull-request-holds-no-secret",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:aWorkflowThatChecksAPullRequestHoldsNoSecret"
+                    ]
+                },
+                "OSPS-BR-01.04": {
+                    "control": "workflow-shell-holds-no-expression",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:workflowShellHoldsNoExpression"
+                    ]
+                },
+                "OSPS-BR-02.01": {
+                    "control": "components-are-versioned-independently",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:componentsAreVersionedIndependently"
+                    ]
+                },
+                "OSPS-BR-02.02": {
+                    "control": "released-artefacts-are-referenced-by-digest",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:releasedArtefactsAreReferencedByDigest"
+                    ]
+                },
+                "OSPS-BR-03.01": {
+                    "control": "links-in-documents-resolve",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test", "test:linksInDocumentsResolve"]
+                },
+                "OSPS-BR-03.02": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "OSPS-BR-04.01": {
+                    "control": "every-release-carries-a-changelog-of-functional-and-security-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-BR-05.01": {
+                    "control": "every-dependency-pinned",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-BR-06.01": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "OSPS-BR-07.01": {
+                    "control": "check-task-scans-history-for-committed-secrets",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:checkTaskScansHistoryForCommittedSecrets"
+                    ]
+                },
+                "OSPS-BR-07.02": {
+                    "control": "secrets-have-a-written-policy-with-rotation",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "OSPS-DO-01.01": {
+                    "control": "a-release-ships-a-user-guide",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-DO-02.01": {
+                    "control": "a-guide-tells-how-to-report-a-defect",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-DO-03.01": {
+                    "control": "a-release-documents-how-to-verify-it",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-DO-03.02": {
+                    "control": "a-release-documents-how-to-verify-it",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-DO-04.01": {
+                    "control": "each-release-states-scope-and-five-year-support",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-DO-05.01": {
+                    "control": "each-release-states-scope-and-five-year-support",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-DO-06.01": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-DO-07.01": {
+                    "control": "a-new-developer-builds-and-tests-from-a-fresh-clone-with-the-documented-commands",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-GV-01.01": {
+                    "control": "access-is-granted-by-declared-role-with-least-privilege-and-reviewed-against-live-state",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-GV-01.02": {
+                    "control": "project-governance-roles-and-duties-are-documented-publicly",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "OSPS-GV-02.01": {
+                    "control": "a-public-repository-has-a-public-channel-for-issues-and-proposed-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-GV-03.01": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-GV-03.02": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-GV-04.01": {
+                    "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "OSPS-LE-01.01": {
+                    "control": "every-contribution-carries-a-signed-cla-by-a-required-check",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-LE-02.01": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-LE-02.02": {
+                    "control": "every-released-asset-carries-its-open-licence-text",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-LE-03.01": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-LE-03.02": {
+                    "control": "every-released-asset-carries-its-open-licence-text",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-QA-01.01": {
+                    "control": "the-project-repository-is-public-at-one-stable-address-in-a-distributed-vcs",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-QA-01.02": {
+                    "control": "main-branch-protected",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "OSPS-QA-02.01": {
+                    "control": "every-dependency-pinned",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-QA-02.02": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "OSPS-QA-03.01": {
+                    "control": "required-checks-run-in-the-merge-queue-and-are-never-skipped",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    ]
+                },
+                "OSPS-QA-04.01": {
+                    "control": "every-codebase-is-listed-and-enforces-requirements-as-strict-as-the-primary",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-QA-04.02": {
+                    "control": "every-codebase-is-listed-and-enforces-requirements-as-strict-as-the-primary",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-QA-05.01": {
+                    "control": "no-binary-artifact-is-in-version-control",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-QA-05.02": {
+                    "control": "no-binary-artifact-is-in-version-control",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-QA-06.01": {
+                    "control": "required-checks-run-in-the-merge-queue-and-are-never-skipped",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    ]
+                },
+                "OSPS-QA-06.02": {
+                    "control": "a-new-developer-builds-and-tests-from-a-fresh-clone-with-the-documented-commands",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-QA-06.03": {
+                    "control": "a-change-that-alters-behaviour-adds-or-updates-an-automated-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-QA-07.01": {
+                    "control": "every-change-is-reviewed-by-an-independent-reviewer-before-merge",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OSPS-SA-01.01": {
+                    "control": "every-distributed-component-documents-what-it-is-how-to-install-and-use-it-and-its-actors",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-SA-02.01": {
+                    "control": "every-boundary-between-components-is-declared-and-has-a-contract-test",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyBoundaryBetweenComponentsIsDeclaredAndHasAContractTest"
+                    ]
+                },
+                "OSPS-SA-03.01": {
+                    "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-SA-03.02": {
+                    "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-VM-01.01": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "OSPS-VM-02.01": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "OSPS-VM-03.01": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "OSPS-VM-04.01": {
+                    "control": "fixed-vulnerabilities-are-published-as-advisories-with-vex-and-credit",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "OSPS-VM-04.02": {
+                    "control": "fixed-vulnerabilities-are-published-as-advisories-with-vex-and-credit",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "OSPS-VM-05.01": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-VM-05.02": {
+                    "control": "artefacts-and-dependencies-are-scanned-for-known-vulnerabilities",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
+                    ]
+                },
+                "OSPS-VM-05.03": {
+                    "control": "artefacts-and-dependencies-are-scanned-for-known-vulnerabilities",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
+                    ]
+                },
+                "OSPS-VM-06.01": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "OSPS-VM-06.02": {
+                    "control": "code-scanning-runs-on-every-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:codeScanningRunsOnEveryChangeAndWeekly"
+                    ]
+                }
+            }
         }
     }
 }
