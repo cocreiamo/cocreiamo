@@ -306,6 +306,7 @@ export type RequirementName =
     | "everyJobHardensItsRunnerFirst"
     | "everyJobHasTimeout"
     | "everyNameBelongsToItsClass"
+    | "everyPageAnnouncesItsCriticalAssets"
     | "everyPathThatGovernsThePlatformHasAFounderOwner"
     | "everyProviderInUseIsRegistered"
     | "everyPublicRepositoryTakesPrivateVulnerabilityReports"

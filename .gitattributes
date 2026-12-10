@@ -44,6 +44,7 @@
 /.github/workflows/readiness.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/review.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/scorecard.yml merge=regenerate regenerate=generated linguist-generated
+/.github/workflows/site.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/trivy.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/updates.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/weekly.yml merge=regenerate regenerate=generated linguist-generated

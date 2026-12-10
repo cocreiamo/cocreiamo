@@ -1,10 +1,11 @@
 // How a site lies in its bucket, shared by the Worker that serves it and by
 // the command that publishes it:
 //
-//   current.json                 which version is live, and its headers
+//   current.json                 which version is live, its headers and links
 //   versions/<version>/...       the files of one version
-//   versions/<version>/_site.json  the headers of that version
+//   versions/<version>/_site.json  the headers and the page links of that version
 
+import { cleanLinks } from "./hints.ts";
 import type { Headers, Pointer } from "./types.ts";
 
 export const CURRENT = "current.json";
@@ -37,9 +38,9 @@ export function cleanHeaders(headers: unknown): Headers {
 // a damaged pointer shows as a site not published and never as another site.
 export function parsePointer(text: string): Pointer | null {
     try {
-        const pointer = JSON.parse(text) as { version?: unknown; headers?: unknown };
+        const pointer = JSON.parse(text) as { version?: unknown; headers?: unknown; links?: unknown };
         if (!isVersion(pointer.version)) return null;
-        return { version: pointer.version, headers: cleanHeaders(pointer.headers) };
+        return { version: pointer.version, headers: cleanHeaders(pointer.headers), links: cleanLinks(pointer.links) };
     } catch {
         return null;
     }

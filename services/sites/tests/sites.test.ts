@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, test } from "vitest";
 
 import { parsePointer } from "../src/layout.ts";
 import { KEEP, prune, publish, rollback, versions } from "../src/publish.ts";
-import { cacheControl, contentType, resolve } from "../src/serve.ts";
+import { cacheControl, contentType, resolve, serve } from "../src/serve.ts";
+import type { SiteFile } from "../src/types.ts";
 import { filesOf, storeOf } from "./store.ts";
 
 // The binding SITE_IAMBILOTTA_WWW is a real resource that the pipeline renames: work/2026-12-09-rename-the-bucket-of-the-personal-site-to-its-codename.md
@@ -210,5 +211,52 @@ describe("publishing", () => {
         expect(parsePointer('{"version":"v1","headers":{"X":"a\\nb"}}')).toBeNull();
         await store().put("current.json", '{"version":"../other"}', "application/json");
         expect((await ask("/")).status).toBe(503);
+    });
+});
+
+// A page that names its stylesheet and a stylesheet that declares a font, as a build emits them.
+const styled = filesOf({
+    ...pages,
+    "index.html": '<html><head><link rel="stylesheet" href="/assets/site-0123abcd.css"></head><body>home</body></html>',
+    "about/index.html": '<link rel="stylesheet" href="../assets/site-0123abcd.css"><p>about</p>',
+    "assets/site-0123abcd.css": '@font-face{font-family:A;src:url("../fonts/a-89abcdef.woff2") format("woff2")}body{font-family:A}',
+    "fonts/a-89abcdef.woff2": "font",
+});
+
+// What a built page names as critical and its response does not announce, read without the code under test.
+async function unannounced(files: SiteFile[], response: (path: string) => Promise<Response>): Promise<string[]> {
+    const missing: string[] = [];
+    for (const file of files.filter((each) => each.path.endsWith(".html"))) {
+        const html = String(await file.read());
+        const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(([, href]) => href ?? "");
+        if (!sheets.length) continue;
+        const url = `/${file.path.replace(/index\.html$/, "")}`;
+        const link = (await response(url)).headers.get("Link") ?? "";
+        for (const sheet of sheets) {
+            const path = new URL(sheet, `https://site${url}`).pathname;
+            if (!link.includes(`<${path}>; rel=preload; as=style`)) missing.push(`${url}: ${path}`);
+        }
+        if (!link.includes("</fonts/a-89abcdef.woff2>; rel=preload; as=font")) missing.push(`${url}: /fonts/a-89abcdef.woff2`);
+    }
+    return missing;
+}
+
+describe("early hints", () => {
+    test("test_every_page_announces_its_critical_assets", async () => {
+        await publish(store(), { version: "v1", files: styled });
+        expect(await unannounced(styled, (path) => ask(path))).toEqual([]);
+        expect((await ask("/assets/site-0123abcd.css")).headers.get("Link")).toBeNull();
+    });
+
+    test("test_every_page_announces_its_critical_assets_detects_violation", async () => {
+        await publish(store(), { version: "v1", files: styled });
+        const folder = `versions/v1`;
+        const silent = (path: string) => serve(new Request(`https://${HOST}${path}`), { bucket: env.SITE_COCREIAMO_WWW, folder });
+        expect(await unannounced(styled, silent)).toEqual([
+            "/: /assets/site-0123abcd.css",
+            "/: /fonts/a-89abcdef.woff2",
+            "/about/: /assets/site-0123abcd.css",
+            "/about/: /fonts/a-89abcdef.woff2",
+        ]);
     });
 });

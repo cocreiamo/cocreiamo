@@ -39,6 +39,6 @@ export default {
         if (!binding || !bucket) return plain(404, "No site answers at this name");
         const pointer = await live(bucket, binding, Date.now(), env.POINTER_TTL_MS ?? POINTER_TTL_MS);
         if (!pointer) return plain(503, "This site is not published yet");
-        return serve(request, { bucket, folder: folderOf(pointer.version), headers: pointer.headers });
+        return serve(request, { bucket, folder: folderOf(pointer.version), headers: pointer.headers, links: pointer.links });
     },
 };
