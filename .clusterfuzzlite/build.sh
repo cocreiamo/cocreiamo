@@ -5,7 +5,8 @@
 # 2026-12-04-fuzz-the-other-parsers-of-the-monorepo). The target is TypeScript, bundled to the JavaScript
 # Jazzer.js runs.
 npm ci --no-audit --no-fund
-npx esbuild "$SRC/cocreiamo/shared/tools/fuzz/workflow-reader.fuzz.ts" \
+# The sources sit outside this folder, so their imports are looked up in its node_modules through NODE_PATH.
+NODE_PATH="$PWD/node_modules" npx esbuild "$SRC/cocreiamo/shared/tools/fuzz/workflow-reader.fuzz.ts" \
   --bundle --platform=node --format=cjs --define:import.meta.dirname=__dirname \
   --outfile=workflow-reader.fuzz.js
 compile_javascript_fuzzer workflow-reader workflow-reader.fuzz.js --sync
