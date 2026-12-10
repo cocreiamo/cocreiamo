@@ -3,16 +3,16 @@ import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { parse } from "jsonc-parser";
 
-import { capture } from "../../core/src/exec.ts";
-import { facts } from "../../core/src/facts.ts";
-import { fitness } from "../../core/src/testing.ts";
+import { capture } from "../../../core/src/exec.ts";
+import { facts } from "../../../core/src/facts.ts";
+import { fitness } from "../../../core/src/testing.ts";
 import {
     componentPaths,
     inHouseFaults,
     type InHouseInput,
-} from "../src/lib/in-house.ts";
+} from "../../src/lib/in-house.ts";
 
-const ROOT = resolve(import.meta.dirname, "..", "..", "..");
+const ROOT = resolve(import.meta.dirname, "../..", "..", "..");
 const today = new Date().toISOString().slice(0, 10);
 
 const mainOf = (wrangler: string): string => {
