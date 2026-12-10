@@ -72,9 +72,9 @@ const window = (): number => {
     const held = thresholds(exportModel())
         .get("theStatusHistoryIsRestorable")
         ?.get("minRestoreWindowSeconds");
-    if (held === undefined || !["s", "SI::s"].includes(String(held[1])))
-        throw new Error(`unit: ${String(held)}`);
-    return Number(held[0]);
+    if (held === undefined || !["s", "SI::s"].includes(String(held.unit)))
+        throw new Error(`unit: ${JSON.stringify(held)}`);
+    return Number(held.value);
 };
 
 test("test_the_status_history_is_restorable", () => {

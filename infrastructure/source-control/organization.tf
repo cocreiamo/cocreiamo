@@ -56,6 +56,7 @@ resource "github_actions_organization_permissions" "this" {
       "aquasecurity/trivy-action@*",
       "aws-actions/configure-aws-credentials@*",
       "cocreiamo/*",
+      "docker/login-action@*",
       "fsfe/reuse-action@*",
       "google-github-actions/auth@*",
       "google/clusterfuzzlite/actions/build_fuzzers@*",

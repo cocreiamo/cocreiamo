@@ -69,21 +69,7 @@ _seed: #UnderReview & {
 }
 
 inHouse: {
-	".github/tools/src/bin/ci-cache-key.ts":       _seed & {purpose: "The typed command ci-cache-key of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/ci-run-task.ts":        _seed & {purpose: "The typed command ci-run-task of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/ci-stop-bazel.ts":      _seed & {purpose: "The typed command ci-stop-bazel of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-comment.ts":   _seed & {purpose: "The typed command pipeline-comment of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-handover.ts":  _seed & {purpose: "The typed command pipeline-handover of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-summary.ts":   _seed & {purpose: "The typed command pipeline-summary of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pull-request-adopt.ts": _seed & {purpose: "The typed command pull-request-adopt of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-copy.ts":       _seed & {purpose: "The typed command release-copy of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-describe.ts":   _seed & {purpose: "The typed command release-describe of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-sign.ts":       _seed & {purpose: "The typed command release-sign of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/trivy-scan.ts":         _seed & {purpose: "The typed command trivy-scan of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-deploy.ts":      _seed & {purpose: "The typed command worker-deploy of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-rollback.ts":    _seed & {purpose: "The typed command worker-rollback of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-smoke.ts":       _seed & {purpose: "The typed command worker-smoke of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/zap-targets.ts":        _seed & {purpose: "The typed command zap-targets of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/worker-smoke.ts": _seed & {purpose: "The typed command worker-smoke of .github/tools; purpose to be written by the census"}
 	"architecture/tools/src/bin/model-sources.ts": {
 		verdict:     "shrink"
 		owner_role:  "platform"
@@ -99,8 +85,6 @@ inHouse: {
 	"infrastructure/tools/src/bin/adopt-draft.ts":                       _seed & {purpose: "The typed command adopt-draft of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts":              _seed & {purpose: "The typed command audit-fetch-edge-log of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/bootstrap.ts":                         _seed & {purpose: "The typed command bootstrap of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-inputs.ts":             _seed & {purpose: "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-scaffold.ts":           _seed & {purpose: "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/code-test.ts":                         _seed & {purpose: "The typed command code-test of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/generate.ts":                          _seed & {purpose: "The typed command generate of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/inventory-show.ts":                    _seed & {purpose: "The typed command inventory-show of infrastructure/tools; purpose to be written by the census"}
@@ -305,12 +289,10 @@ inHouse: {
 	"shared/tools/src/bin/set-tool.ts":   _seed & {purpose: "The typed command set-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/setup-tool.ts": _seed & {purpose: "The typed command setup-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/show-zap-targets.ts": {
-		verdict:     "shrink"
-		owner_role:  "platform"
-		purpose:     "Prints the public addresses the ZAP baseline scans"
-		keeps:       "one copy of the list, from the CUE worker facts"
-		replaced_by: "one copy only (the other is in .github/tools, owned by the pipeline lane)"
-		remaining:   "one of the two copies is to be deleted by that lane"
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Prints the public addresses the ZAP baseline scans, from the Worker facts; the one copy of the list"
+		reason:     "the ZAP automation framework takes addresses from a plan file but has nothing that derives them from our Worker facts, so one typed command writes the list once (the duplicate in .github/tools was deleted by the census)"
 		alternatives: [
 			{name: "ZAP automation framework", url: "https://www.zaproxy.org/docs/automate/automation-framework/", read: "2026-12-10"},
 		]

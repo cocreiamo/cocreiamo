@@ -110,121 +110,9 @@ export const facts = {
         },
     },
     inHouse: {
-        ".github/tools/src/bin/ci-cache-key.ts": {
-            purpose:
-                "The typed command ci-cache-key of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/ci-run-task.ts": {
-            purpose:
-                "The typed command ci-run-task of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/ci-stop-bazel.ts": {
-            purpose:
-                "The typed command ci-stop-bazel of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/pipeline-comment.ts": {
-            purpose:
-                "The typed command pipeline-comment of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/pipeline-handover.ts": {
-            purpose:
-                "The typed command pipeline-handover of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/pipeline-summary.ts": {
-            purpose:
-                "The typed command pipeline-summary of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/pull-request-adopt.ts": {
-            purpose:
-                "The typed command pull-request-adopt of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/release-copy.ts": {
-            purpose:
-                "The typed command release-copy of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/release-describe.ts": {
-            purpose:
-                "The typed command release-describe of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/release-sign.ts": {
-            purpose:
-                "The typed command release-sign of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/trivy-scan.ts": {
-            purpose:
-                "The typed command trivy-scan of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/worker-deploy.ts": {
-            purpose:
-                "The typed command worker-deploy of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/worker-rollback.ts": {
-            purpose:
-                "The typed command worker-rollback of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
         ".github/tools/src/bin/worker-smoke.ts": {
             purpose:
                 "The typed command worker-smoke of .github/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        ".github/tools/src/bin/zap-targets.ts": {
-            purpose:
-                "The typed command zap-targets of .github/tools; purpose to be written by the census",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
@@ -274,22 +162,6 @@ export const facts = {
         "infrastructure/tools/src/bin/bootstrap.ts": {
             purpose:
                 "The typed command bootstrap of infrastructure/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        "infrastructure/tools/src/bin/cells-generate-inputs.ts": {
-            purpose:
-                "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        "infrastructure/tools/src/bin/cells-generate-scaffold.ts": {
-            purpose:
-                "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
@@ -869,13 +741,11 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/show-zap-targets.ts": {
-            purpose: "Prints the public addresses the ZAP baseline scans",
+            purpose:
+                "Prints the public addresses the ZAP baseline scans, from the Worker facts; the one copy of the list",
             owner_role: "platform",
-            verdict: "shrink",
-            keeps: "one copy of the list, from the CUE worker facts",
-            replaced_by:
-                "one copy only (the other is in .github/tools, owned by the pipeline lane)",
-            remaining: "one of the two copies is to be deleted by that lane",
+            verdict: "build",
+            reason: "the ZAP automation framework takes addresses from a plan file but has nothing that derives them from our Worker facts, so one typed command writes the list once (the duplicate in .github/tools was deleted by the census)",
             alternatives: [
                 {
                     name: "ZAP automation framework",

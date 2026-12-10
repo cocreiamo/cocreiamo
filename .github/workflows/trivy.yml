@@ -38,10 +38,8 @@ jobs:
         with:
           version: 2026.11.16
           cache: false
-          install_args: node java
-      - env:
-          TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
-        run: mise run //:trivy:scan
+          install_args: trivy
+      - run: mise run //:trivy:scan
       - if: ${{ !cancelled() }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
