@@ -92,6 +92,7 @@ export interface ShowOptions {
  * need the test targets read it from this one command, and none of them repeats it.
  */
 export function showComponents(base: string, options: ShowOptions): Shown {
+    const root = capture("git", ["rev-parse", "--show-toplevel"]).trim();
     let components = sorted(
         lines(
             capture("bazelisk", [
@@ -137,7 +138,10 @@ export function showComponents(base: string, options: ShowOptions): Shown {
     }
     return {
         components,
-        checks: checksOf(components, declaresStaticCheck),
+        // mise starts the task in shared/, and a folder is named from the root.
+        checks: checksOf(components, (folder) =>
+            declaresStaticCheck(join(root, folder)),
+        ),
         ...(options.withTests ? { tests } : {}),
     };
 }
