@@ -43,7 +43,15 @@ js_library(
         "src/**",
         "package.json",
     ]),
-    deps = ["//:tsconfig"],
+    # The packages the sources import travel with them: a test of another package that imports the core resolves
+    # them from the core's own node_modules in the output tree, as Node does outside the sandbox.
+    deps = [
+        ":node_modules/ajv",
+        ":node_modules/jsonc-parser",
+        ":node_modules/smol-toml",
+        ":node_modules/yaml",
+        "//:tsconfig",
+    ],
     visibility = ["//visibility:public"],
 )
 
