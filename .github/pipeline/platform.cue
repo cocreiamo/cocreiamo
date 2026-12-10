@@ -218,7 +218,7 @@ driftWorkflow: #Workflow & {
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				// What exists and no state holds: the plan above sees only what the code knows (everyResourceThatExistsIsHeldOrDeclared). It reads the
 				// plans the step above wrote, so it runs after it even when a unit failed.
-				#Run & {id: "reality", "if": "always()", run: "mise run pipeline:reality"},
+				#Run & {id: "reality", "if": "always()", run: "mise run pipeline:check-reality"},
 				_planArtifact,
 				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found .cache/pipeline/summary.md"},
 				#Use & {

@@ -344,37 +344,35 @@ run "the_tagging_servers_run_as_they_were_adopted" {
 
   variables {
     sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled" }
+    }
     project = {
       project_id      = "example-project"
       project_name    = "Example"
       billing_account = "000000-000000-000000"
     }
-    server_side_tagging = {
-      container_config  = "opaque"
-      hostname          = "metrics.example.org"
-      startup_cpu_boost = true
-    }
   }
 
   assert {
     condition     = toset(keys(google_cloud_run_v2_service.tagging)) == toset(["server", "preview"]) && google_cloud_run_v2_service.tagging["server"].location == "europe-west1"
-    error_message = "Each tenant with server-side tagging has a tagging server and a preview server, in the region they were made in."
+    error_message = "A tenant with a project and one zone has a tagging server and a preview server, in the region they were made in."
   }
   assert {
     condition     = google_cloud_run_v2_service.tagging["server"].template[0].scaling[0].max_instance_count == 2 && google_cloud_run_v2_service.tagging["server"].template[0].max_instance_request_concurrency == 1
     error_message = "The servers scale as they were made: two instances at most, one request each."
   }
   assert {
-    condition     = one([for env in google_cloud_run_v2_service.tagging["preview"].template[0].containers[0].env : env.value if env.name == "RUN_AS_PREVIEW_SERVER"]) == "true" && one([for env in google_cloud_run_v2_service.tagging["server"].template[0].containers[0].env : env.value if env.name == "RUN_AS_PREVIEW_SERVER"]) == "false"
-    error_message = "Only the preview server runs as the preview server."
+    condition     = google_cloud_run_domain_mapping.tagging["this"].name == "metrics.example.org" && google_cloud_run_domain_mapping.tagging["this"].spec[0].route_name == "gtm-server"
+    error_message = "The tenant's name for the measurements is metrics. under its zone and reaches the tagging server."
   }
   assert {
-    condition     = google_cloud_run_domain_mapping.tagging["this"].spec[0].route_name == "gtm-server"
-    error_message = "The tenant's name for the measurements reaches the tagging server."
+    condition     = cloudflare_dns_record.tagging["this"].name == "metrics.example.org" && cloudflare_dns_record.tagging["this"].content == "ghs.googlehosted.com" && !cloudflare_dns_record.tagging["this"].proxied
+    error_message = "The record of the tenant's name points to Google, not through the edge."
   }
 }
 
-run "tagging_at_a_name_outside_the_zones_is_refused" {
+run "a_cell_without_a_project_or_with_several_zones_has_no_tagging" {
   command = plan
 
   variables {
@@ -384,12 +382,10 @@ run "tagging_at_a_name_outside_the_zones_is_refused" {
       project_name    = "Example"
       billing_account = "000000-000000-000000"
     }
-    server_side_tagging = {
-      container_config  = "opaque"
-      hostname          = "metrics.elsewhere.test"
-      startup_cpu_boost = false
-    }
   }
 
-  expect_failures = [var.server_side_tagging]
+  assert {
+    condition     = length(google_cloud_run_v2_service.tagging) == 0 && length(cloudflare_dns_record.tagging) == 0
+    error_message = "Tagging is derived from one zone: with several, the cell cannot tell which name to use and makes none."
+  }
 }

@@ -6,7 +6,7 @@ type: work-item
 state: open
 owner: platform
 author: "platform / reverse-drift"
-priority: medium
+priority: normal
 created: "2026-12-10"
 satisfies: everyResourceThatExistsIsHeldOrDeclared
 outcome: change

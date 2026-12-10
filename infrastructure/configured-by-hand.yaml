@@ -85,8 +85,16 @@ github:
   - what: the Secret Manager interface turned on in the project of the infrastructure, and its secret backup-age-identity, which holds the age identity that decrypts the nightly backups (of the organization and of the client sites)
     why: the key that opens the backups must survive the loss of GitHub and of R2, so it lives at a third provider and in an offline copy kept by the founder; its value is never in code nor in a state, and no identity of the pipeline holds a role on it; created on 2026-12-07 by the founder's sign-in, the founder's word «ok secret manager fai tutto tu»
     inventory:
-      - { platform: google, kind: serviceusage.googleapis.com/Service, name: services/secretmanager.googleapis.com }
-      - { platform: google, kind: secretmanager.googleapis.com/Secret, name: secrets/backup-age-identity }
+      - {
+          platform: google,
+          kind: serviceusage.googleapis.com/Service,
+          name: services/secretmanager.googleapis.com,
+        }
+      - {
+          platform: google,
+          kind: secretmanager.googleapis.com/Secret,
+          name: secrets/backup-age-identity,
+        }
   - what: the repositories each of those two Apps is installed on
     why: the platform lets only a person's sign-in change them, not an App, so the pipeline cannot (GAP-010); set on 2026-11-28
   - what: the secrets and variables of the organization that hand those two Apps, and the bot, to the workflows that use them (identifier, client identifier and key of each)

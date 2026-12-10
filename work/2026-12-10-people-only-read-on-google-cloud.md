@@ -10,7 +10,7 @@ priority: high
 created: "2026-12-10"
 satisfies: none
 satisfies-reason: "a proposal for the founder; the requirement is written when it is decided"
-outcome: decision
+outcome: change
 links: []
 touches:
   - "infrastructure/organization"

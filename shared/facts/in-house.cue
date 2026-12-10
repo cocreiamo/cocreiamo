@@ -125,7 +125,7 @@ inHouse: {
 	"shared/tools/src/bin/interfaces-check.ts":                           _seed & {purpose: "The typed command interfaces-check of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/language-tool.ts":                              _seed & {purpose: "The typed command language-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/lots-tool.ts":                                  _seed & {purpose: "The typed command lots-tool of shared/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-reality.ts": {
+	"infrastructure/tools/src/bin/pipeline-check-reality.ts": {
 		verdict:    "build"
 		owner_role: "platform"
 		purpose:    "The reverse drift check: lists what exists on Google Cloud (Cloud Asset Inventory over the organization), Cloudflare and GitHub, and fails on any resource no state holds, the register of things configured by hand does not declare and the platform did not make by itself (everyResourceThatExistsIsHeldOrDeclared)"

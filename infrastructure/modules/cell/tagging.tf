@@ -1,29 +1,32 @@
 # Server-side tagging of a tenant's site, run in the tenant's project on our
 # behalf (docs/server-side-tagging.md): the tagging server that the site sends
-# its measurements to, and the preview server that the tag manager's preview
-# mode talks to. They were made with the tag manager's own setup and are
-# adopted as they run, nothing changed.
+# its measurements to, the preview server that the tag manager's preview mode
+# talks to, the tenant's name for them and its record. They were made with the
+# tag manager's own setup and are adopted as they run, nothing changed. Every
+# value is derived from the cell's project and its one zone, so adopting them
+# needs no new input.
 
 locals {
   # The image as the setup deployed it, by its tag; the move to the digest
   # its revisions run makes a new revision, so it is a change of its own
   # (work/2026-12-10-the-tagging-servers-run-an-image-pinned-by-digest.md).
-  tagging_image = "gcr.io/cloud-tagging-10302018/gtm-cloud-image:stable"
-
+  tagging_image  = "gcr.io/cloud-tagging-10302018/gtm-cloud-image:stable"
   tagging_region = "europe-west1"
 
-  tagging = var.server_side_tagging == null || var.project == null ? {} : {
+  # A tenant with a project and one zone measures its site at metrics. under
+  # that zone; a cell with no project, or with several zones, has no servers.
+  tagging_zone = var.project != null && length(var.zones) == 1 ? one(values(var.zones)) : null
+  tagging_host = local.tagging_zone == null ? null : "metrics.${local.tagging_zone.name}"
+
+  tagging = local.tagging_zone == null ? {} : {
     server  = { name = "gtm-server", preview = false }
     preview = { name = "gtm-preview-server", preview = true }
   }
-
-  # The address of the preview server, as Cloud Run makes it from the name of
-  # the service, the number of the project and the region.
-  preview_url = length(local.tagging) == 0 ? "" : "https://gtm-preview-server-${google_project.this["this"].number}.${local.tagging_region}.run.app"
+  tagging_on = length(local.tagging) == 0 ? {} : { this = true }
 }
 
 resource "google_project_service" "run" {
-  for_each = length(local.tagging) == 0 ? {} : { this = true }
+  for_each = local.tagging_on
 
   project = google_project.this["this"].project_id
   service = "run.googleapis.com"
@@ -45,7 +48,6 @@ resource "google_cloud_run_v2_service" "tagging" {
   invoker_iam_disabled = true
 
   template {
-    service_account                  = "${google_project.this["this"].number}-compute@developer.gserviceaccount.com"
     max_instance_request_concurrency = 1
     timeout                          = "300s"
 
@@ -57,9 +59,8 @@ resource "google_cloud_run_v2_service" "tagging" {
       image = local.tagging_image
 
       resources {
-        limits            = { cpu = "500m", memory = "256Mi" }
-        cpu_idle          = true
-        startup_cpu_boost = var.server_side_tagging.startup_cpu_boost
+        limits   = { cpu = "500m", memory = "256Mi" }
+        cpu_idle = true
       }
 
       ports {
@@ -75,22 +76,6 @@ resource "google_cloud_run_v2_service" "tagging" {
           port = 8080
         }
       }
-
-      env {
-        name  = "CONTAINER_CONFIG"
-        value = var.server_side_tagging.container_config
-      }
-      env {
-        name  = "RUN_AS_PREVIEW_SERVER"
-        value = each.value.preview ? "true" : "false"
-      }
-      dynamic "env" {
-        for_each = each.value.preview ? [] : [local.preview_url]
-        content {
-          name  = "PREVIEW_SERVER_URL"
-          value = env.value
-        }
-      }
     }
   }
 
@@ -101,20 +86,29 @@ resource "google_cloud_run_v2_service" "tagging" {
 
   lifecycle {
     prevent_destroy = true
-    # Written by whoever deployed last (the console, gcloud, this code); they
-    # say nothing of what runs.
-    ignore_changes = [client, client_version]
+    ignore_changes = [
+      # Written by whoever deployed last (the console, gcloud, this code);
+      # they say nothing of what runs.
+      client,
+      client_version,
+      # The tenant's container configuration and the address of the preview
+      # server are set by the tag manager's setup and are the tenant's: the
+      # code does not hold them (docs/server-side-tagging.md).
+      template[0].containers[0].env,
+      # Left on in one tenant's project and off in the other by the setup.
+      template[0].containers[0].resources[0].startup_cpu_boost,
+    ]
   }
 
   depends_on = [google_project_service.run]
 }
 
-# The name of the tenant's own domain the site sends its measurements to, so
-# that they are first-party (docs/server-side-tagging.md).
+# The tenant's name the site sends its measurements to, so that they are
+# first-party, and its record in the tenant's zone.
 resource "google_cloud_run_domain_mapping" "tagging" {
-  for_each = length(local.tagging) == 0 ? {} : { this = var.server_side_tagging.hostname }
+  for_each = local.tagging_on
 
-  name     = each.value
+  name     = local.tagging_host
   location = local.tagging_region
 
   metadata {
@@ -129,4 +123,41 @@ resource "google_cloud_run_domain_mapping" "tagging" {
   lifecycle {
     prevent_destroy = true
   }
+}
+
+data "cloudflare_dns_records" "tagging" {
+  for_each = local.tagging_on
+
+  zone_id = local.tagging_zone.id
+  type    = "CNAME"
+  name    = { exact = local.tagging_host }
+}
+
+resource "cloudflare_dns_record" "tagging" {
+  for_each = local.tagging_on
+
+  zone_id = local.tagging_zone.id
+  name    = local.tagging_host
+  type    = "CNAME"
+  content = "ghs.googlehosted.com"
+  proxied = false
+  ttl     = try(one(data.cloudflare_dns_records.tagging[each.key].result).ttl, 1)
+}
+
+# The channel the budget alert of the tenant's project mails, made with the
+# budget and found by the name it was given.
+data "google_monitoring_notification_channel" "budget" {
+  for_each = local.project
+
+  project      = google_project.this["this"].project_id
+  display_name = "Founder — budget alert"
+}
+
+resource "google_monitoring_notification_channel" "budget" {
+  for_each = local.project
+
+  project      = google_project.this["this"].project_id
+  type         = "email"
+  display_name = data.google_monitoring_notification_channel.budget[each.key].display_name
+  labels       = data.google_monitoring_notification_channel.budget[each.key].labels
 }

@@ -6,7 +6,7 @@ type: work-item
 state: open
 owner: platform
 author: "platform / reverse-drift"
-priority: medium
+priority: normal
 created: "2026-12-10"
 satisfies: none
 satisfies-reason: "pinning by digest is rule 6 of releasing-a-component and the decision on pinned dependencies; no requirement of infrastructure names images of Cloud Run yet"

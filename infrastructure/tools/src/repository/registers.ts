@@ -77,7 +77,9 @@ export function byHandFaults(
             faults.push(`${section}: empty`);
         for (const entry of entries ?? [])
             if (
-                Object.keys(entry).toSorted().join() !== "what,why" ||
+                !Object.keys(entry).every((key) =>
+                    ["what", "why", "inventory"].includes(key),
+                ) ||
                 !entry["what"] ||
                 !entry["why"]
             )

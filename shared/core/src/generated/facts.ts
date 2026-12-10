@@ -646,7 +646,7 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
-        "infrastructure/tools/src/bin/pipeline-reality.ts": {
+        "infrastructure/tools/src/bin/pipeline-check-reality.ts": {
             purpose:
                 "The reverse drift check: lists what exists on Google Cloud (Cloud Asset Inventory over the organization), Cloudflare and GitHub, and fails on any resource no state holds, the register of things configured by hand does not declare and the platform did not make by itself (everyResourceThatExistsIsHeldOrDeclared)",
             owner_role: "platform",

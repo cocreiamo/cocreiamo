@@ -170,37 +170,36 @@ generate "imports" {
     import {
       for_each = local.project
       to       = google_project_iam_audit_config.all[each.key]
-      id       = "${each.value.project_id} allServices"
+      id       = "$${each.value.project_id} allServices"
     }
-
     import {
       for_each = local.tagging
       to       = google_cloud_run_v2_service.tagging[each.key]
-      id       = "projects/${var.project.project_id}/locations/${local.tagging_region}/services/${each.value.name}"
+      id       = "projects/$${var.project.project_id}/locations/$${local.tagging_region}/services/$${each.value.name}"
     }
 
     import {
-      for_each = length(local.tagging) == 0 ? {} : { this = true }
+      for_each = local.tagging_on
       to       = google_project_service.run[each.key]
-      id       = "${var.project.project_id}/run.googleapis.com"
+      id       = "$${var.project.project_id}/run.googleapis.com"
     }
 
     import {
-      for_each = length(local.tagging) == 0 ? {} : { this = var.server_side_tagging.hostname }
+      for_each = local.tagging_on
       to       = google_cloud_run_domain_mapping.tagging[each.key]
-      id       = "locations/${local.tagging_region}/namespaces/${var.project.project_id}/domainmappings/${each.value}"
+      id       = "locations/$${local.tagging_region}/namespaces/$${var.project.project_id}/domainmappings/$${local.tagging_host}"
     }
 
     import {
-      for_each = var.budget_channel == null || var.project == null ? {} : { this = var.budget_channel }
+      for_each = local.tagging_on
+      to       = cloudflare_dns_record.tagging[each.key]
+      id       = "$${local.tagging_zone.id}/$${one(data.cloudflare_dns_records.tagging[each.key].result).id}"
+    }
+
+    import {
+      for_each = local.project
       to       = google_monitoring_notification_channel.budget[each.key]
-      id       = "projects/${var.project.project_id}/notificationChannels/${each.value.id}"
-    }
-
-    import {
-      for_each = var.project == null ? {} : var.interfaces_off
-      to       = google_project_service.off[each.key]
-      id       = "${var.project.project_id}/${each.key}"
+      id       = data.google_monitoring_notification_channel.budget[each.key].name
     }
   IMPORTS
 }

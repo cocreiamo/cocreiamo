@@ -1,6 +1,6 @@
 # Server-side tagging of a tenant's site
 
-What runs in the cloud project of a tenant that measures its site through server-side tagging, how it is configured, what data passes through it and who owns what. The code is `modules/cell/tagging.tf`; the values that tell who the tenant is are in the cell's encrypted inputs (`server_side_tagging`).
+What runs in the cloud project of a tenant that measures its site through server-side tagging, how it is configured, what data passes through it and who owns what. The code is `modules/cell/tagging.tf`; it derives every value from what the cell's encrypted inputs already hold (the project and the one zone of the tenant), so nothing that tells who the tenant is is written here.
 
 ## What it is
 
@@ -19,10 +19,10 @@ Both were made in April 2026 by the vendor's setup and were left out when the te
 
 - **Image**: `gcr.io/cloud-tagging-10302018/gtm-cloud-image`, deployed by the tag `stable`; every revision of both servers runs the digest `sha256:0f47d39232469cd54cb30c30a8e3b5c17d9bae0e19686ad387624ccabb2a10a7` (read on 2026-12-10). Moving the code to the digest makes a new revision with the same image, so it is its own change (`work/2026-12-10-the-tagging-servers-run-an-image-pinned-by-digest.md`).
 - **Region**: `europe-west1`.
-- **Scaling**: at most two instances of each server, one request at a time per instance, 0.5 processor and 256 MiB each, processor only while a request is served; a start-up boost of the processor in one tenant's project and not in the other's, as the setup left them.
+- **Scaling**: at most two instances of each server, one request at a time per instance, 0.5 processor and 256 MiB each, processor only while a request is served; a start-up boost of the processor in one tenant's project and not in the other's, as the setup left them; the code does not hold the boost (`ignore_changes`), so each project keeps its own.
 - **Access**: open to everyone (`invoker_iam_disabled`), because the visitors' browsers call it; all ingress.
 - **Identity**: the default compute service account of the project, as the setup made it. Google's default gives it the role Editor on the project; a service account of its own with no role is the narrower choice (`work/2026-12-10-the-client-projects-are-wholly-under-code.md`).
-- **Configuration**: `CONTAINER_CONFIG` names the tenant's container (encrypted input); `RUN_AS_PREVIEW_SERVER` says which server is which; `PREVIEW_SERVER_URL` is the address of the preview server, made from the project's number.
+- **Configuration**: `CONTAINER_CONFIG` names the tenant's container; `RUN_AS_PREVIEW_SERVER` says which server is which; `PREVIEW_SERVER_URL` is the address of the preview server, made from the project's number. The code does not hold these variables (`ignore_changes`): the container's name is a value only the running service holds and the cell's inputs do not, and writing it would need a person to type it. A change of them is made in the tag manager's setup, not here.
 - **Custom domain**: `metrics.` under the tenant's domain, mapped by Cloud Run to `gtm-server` with a certificate Google manages; its record in the tenant's zone on Cloudflare points to `ghs.googlehosted.com`.
 
 ## What data passes through it
