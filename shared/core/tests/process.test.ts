@@ -1,7 +1,10 @@
 import { describe, expect, test } from "vitest";
 
+import { fakeRunner } from "./fake-runner.ts";
+
 import {
     MAX_CHILDREN,
+    commandRunner,
     cleanEnvironment,
     cleanPath,
     resolveProgram,
@@ -83,5 +86,20 @@ describe("the one place a program is started", () => {
         }
         const again = spawn(process.execPath, ["-e", ""], { stdio: "ignore" });
         await new Promise((done) => again.once("exit", done));
+    });
+});
+
+describe("the port and its fake", () => {
+    test("a fake answers from its table and records the calls", () => {
+        const runner = fakeRunner({ "git status": { stdout: "clean\n" } });
+        expect(runner.run("git", ["status"]).stdout).toBe("clean\n");
+        expect(runner.run("tofu", ["plan"]).status).toBe(127);
+        expect(runner.calls).toEqual(["git status", "tofu plan"]);
+    });
+
+    test("the adapter runs a real program", () => {
+        expect(commandRunner.run("node", ["-e", "console.log(1)"]).stdout).toBe(
+            "1\n",
+        );
     });
 });

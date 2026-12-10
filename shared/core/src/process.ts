@@ -176,3 +176,15 @@ export function run(
 }
 
 /** `execFile` (with a callback) is not offered: start the program with `spawn`, or run it with `spawnSync`. */
+
+/** The port: what orchestration code in TypeScript asks of the machine. Code that has logic around a command (a condition, a loop, a retry) takes a `RunsACommand`; the tests give it a fake. */
+export interface RunsACommand {
+    run(
+        program: string,
+        args?: readonly string[],
+        options?: Omit<child.SpawnSyncOptionsWithStringEncoding, "encoding">,
+    ): RunResult;
+}
+
+/** The one adapter of the port: absolute paths, a clean environment, a timeout and a cap on the children, as above. */
+export const commandRunner: RunsACommand = { run };

@@ -80,11 +80,7 @@ depends = [
 
 [tasks.format]
 description = "Write the corrections of formatting and of fixable lint findings to every file of the monorepo"
-run = [
-  "prettier --write .",
-  "taplo fmt",
-  "cue fmt ./...",
-]
+run = ["prettier --write .", "taplo fmt", "cue fmt ./..."]
 
 [tasks."format:check"]
 description = "Check the formatting and the spelling of every file of the monorepo"
