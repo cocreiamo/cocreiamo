@@ -635,6 +635,14 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/obligations.ts": {
+            purpose:
+                "Computes what applies to a client project, a product or an internal tool from its facts and traits (the union of the OSCAL-shaped profiles of its traits, the strictest parameter winning), checks the model, writes the statement of applicability and runs the regulatory watch",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "shared/tools/src/bin/naming-check.ts": {
             purpose:
                 "The typed command naming-check of shared/tools; purpose to be written by the census",

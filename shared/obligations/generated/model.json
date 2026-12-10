@@ -1,0 +1,1651 @@
+{
+    "layers": {
+        "organization": {
+            "title": "The organization",
+            "plain": "Once for the whole company: an ISO 27001-style management system, GDPR as a processor for clients, NIS2 measures as a voluntary reference and as a supplier to clients in scope, and the CRA duties of a software manufacturer.",
+            "selects": [
+                { "item": "legal/ISO27001-4", "owner": "us", "params": {} },
+                { "item": "legal/ISO27001-5", "owner": "us", "params": {} },
+                { "item": "legal/ISO27001-6", "owner": "us", "params": {} },
+                { "item": "legal/ISO27001-7", "owner": "us", "params": {} },
+                { "item": "legal/ISO27001-8", "owner": "us", "params": {} },
+                { "item": "legal/ISO27001-9", "owner": "us", "params": {} },
+                { "item": "legal/ISO27001-10", "owner": "us", "params": {} },
+                {
+                    "item": "iso-27001-annex-a/A.5.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.9",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.15",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.19",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.20",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.21",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.23",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.24",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.26",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.29",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.30",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.5.34",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.8.8",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.8.13",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.8.15",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.8.24",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.8.25",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "iso-27001-annex-a/A.8.28",
+                    "owner": "us",
+                    "params": {}
+                },
+                { "item": "gdpr/GDPR-28", "owner": "us", "params": {} },
+                { "item": "gdpr/GDPR-30", "owner": "us", "params": {} },
+                { "item": "gdpr/GDPR-32", "owner": "us", "params": {} },
+                { "item": "gdpr/GDPR-33-5", "owner": "us", "params": {} },
+                { "item": "gdpr/GDPR-44", "owner": "us", "params": {} },
+                {
+                    "item": "gdpr/GDPR-33-1",
+                    "owner": "us",
+                    "params": {
+                        "notify_controller_hours": {
+                            "value": 24,
+                            "unit": "hours",
+                            "stricter": "lower"
+                        }
+                    }
+                },
+                { "item": "nis2/NIS2-2", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-20-1", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2a", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2b", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2c", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2d", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2e", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2h", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2i", "owner": "us", "params": {} },
+                { "item": "nis2/NIS2-21-2j", "owner": "us", "params": {} },
+                { "item": "cra/CRA-II-5", "owner": "us", "params": {} },
+                { "item": "cra/CRA-II-6", "owner": "us", "params": {} },
+                { "item": "cra/CRA-13-6", "owner": "us", "params": {} },
+                { "item": "cra/CRA-13-8-policy", "owner": "us", "params": {} },
+                {
+                    "item": "cra/CRA-14-2a",
+                    "owner": "us",
+                    "params": {
+                        "early_warning_hours": {
+                            "value": 24,
+                            "unit": "hours",
+                            "stricter": "lower"
+                        }
+                    }
+                },
+                { "item": "legal/IT-EINV", "owner": "us", "params": {} },
+                {
+                    "item": "legal/IT-RETAIN-10Y",
+                    "owner": "us",
+                    "params": {
+                        "retention_years": {
+                            "value": 10,
+                            "unit": "years",
+                            "stricter": "higher"
+                        }
+                    }
+                },
+                { "item": "legal/AIA-4", "owner": "us", "params": {} },
+                { "item": "legal/AIA-5", "owner": "us", "params": {} }
+            ]
+        },
+        "platform": {
+            "title": "The platform and the shared services",
+            "plain": "The pipeline, CI, hosting and builds every delivery runs on: signed and traceable builds (SLSA), the OpenSSF Scorecard and Best Practices badge, and the open-source baseline (OSPS).",
+            "selects": [
+                { "item": "slsa/SLSA-L1-1", "owner": "us", "params": {} },
+                { "item": "slsa/SLSA-L1-2", "owner": "us", "params": {} },
+                { "item": "slsa/SLSA-L1-3", "owner": "us", "params": {} },
+                { "item": "slsa/SLSA-L2-1", "owner": "us", "params": {} },
+                { "item": "slsa/SLSA-L2-2", "owner": "us", "params": {} },
+                { "item": "slsa/SLSA-L2-3", "owner": "us", "params": {} },
+                {
+                    "item": "scorecard/SC-Branch-Protection",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "scorecard/SC-Code-Review",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "scorecard/SC-Dangerous-Workflow",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "scorecard/SC-Dependency-Update-Tool",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "scorecard/SC-Pinned-Dependencies",
+                    "owner": "us",
+                    "params": {}
+                },
+                { "item": "scorecard/SC-SAST", "owner": "us", "params": {} },
+                {
+                    "item": "scorecard/SC-Security-Policy",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "scorecard/SC-Token-Permissions",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "scorecard/SC-Vulnerabilities",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "best-practices-badge/BP-vulnerability_report_process",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "best-practices-badge/BP-vulnerability_report_private",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "best-practices-badge/BP-test_continuous_integration",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "best-practices-badge/BP-sites_https",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "osps-baseline/OSPS-AC-01.01",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "osps-baseline/OSPS-AC-02.01",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "osps-baseline/OSPS-BR-01.01",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "osps-baseline/OSPS-QA-01.01",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "osps-baseline/OSPS-VM-01.01",
+                    "owner": "us",
+                    "params": {}
+                }
+            ]
+        }
+    },
+    "traits": {
+        "serves-public-eu": {
+            "title": "Serves the public in the EU",
+            "plain": "Anyone in the EU can open it: it must name who runs it, use HTTPS with modern headers, and meet WCAG 2.2 AA.",
+            "selects": [
+                { "item": "legal/ECD-5", "owner": "client", "params": {} },
+                { "item": "legal/IT-ECOM-7", "owner": "client", "params": {} },
+                {
+                    "item": "internet-nl-and-observatory/INL-WEB-TLS-https_forced",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "internet-nl-and-observatory/INL-WEB-TLS-https_hsts",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "internet-nl-and-observatory/INL-WEB-APPSECPRIV-http_x_frame",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "internet-nl-and-observatory/INL-WEB-APPSECPRIV-http_referrer_policy",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "internet-nl-and-observatory/INL-WEB-APPSECPRIV-http_csp",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "internet-nl-and-observatory/INL-WEB-APPSECPRIV-http_x_content_type",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "internet-nl-and-observatory/INL-WEB-APPSECPRIV-http_securitytxt",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.1.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.2.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.2.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.2.3",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.2.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.2.5",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.3.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.3.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.3.3",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.3.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.3.5",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.3",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.5",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.10",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.11",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.12",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-1.4.13",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.1.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.1.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.1.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.2.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.2.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.3.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.3",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.5",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.6",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.7",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.4.11",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.5.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.5.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.5.3",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.5.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.5.7",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-2.5.8",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.1.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.1.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.2.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.2.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.2.3",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.2.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.2.6",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.3.1",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.3.2",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.3.3",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.3.4",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.3.7",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-3.3.8",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/WCAG-4.1.3",
+                    "owner": "us",
+                    "params": {}
+                }
+            ]
+        },
+        "collects-personal-data": {
+            "title": "Collects personal data",
+            "plain": "It collects data about people (a form, an account, a log with addresses): a privacy notice, a legal basis for each use, and the client's record of processing.",
+            "selects": [
+                { "item": "gdpr/GDPR-13", "owner": "client", "params": {} },
+                { "item": "gdpr/GDPR-6", "owner": "client", "params": {} },
+                { "item": "gdpr/GDPR-30", "owner": "shared", "params": {} },
+                { "item": "gdpr/GDPR-25", "owner": "us", "params": {} },
+                { "item": "gdpr/GDPR-32", "owner": "shared", "params": {} },
+                { "item": "gdpr/GDPR-5-1e", "owner": "client", "params": {} },
+                { "item": "gdpr/GDPR-28", "owner": "shared", "params": {} }
+            ]
+        },
+        "user-accounts": {
+            "title": "Has user accounts",
+            "plain": "People sign in: passwords and sessions done to OWASP ASVS, and people can see, correct and delete their data.",
+            "selects": [
+                { "item": "owasp-asvs/V6.1.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V6.2.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V6.3.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V7.1.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V7.2.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V8.1.1", "owner": "us", "params": {} },
+                { "item": "gdpr/GDPR-15", "owner": "shared", "params": {} },
+                { "item": "gdpr/GDPR-16", "owner": "shared", "params": {} },
+                { "item": "gdpr/GDPR-17", "owner": "shared", "params": {} },
+                { "item": "gdpr/GDPR-20", "owner": "shared", "params": {} }
+            ]
+        },
+        "takes-payments": {
+            "title": "Takes payments",
+            "plain": "Money is paid on it: only through a payment provider's own page or form, so card data never reaches us (PCI DSS SAQ A), with the yearly self-assessment.",
+            "selects": [
+                { "item": "legal/PCI-SAQA-ELIG", "owner": "us", "params": {} },
+                {
+                    "item": "legal/PCI-SAQA-ANNUAL",
+                    "owner": "client",
+                    "params": {
+                        "renew_months": {
+                            "value": 12,
+                            "unit": "months",
+                            "stricter": "lower"
+                        }
+                    }
+                },
+                {
+                    "item": "legal/PCI-SAQA-SCRIPTS",
+                    "owner": "us",
+                    "params": {}
+                },
+                { "item": "legal/IT-EINV", "owner": "client", "params": {} },
+                {
+                    "item": "legal/IT-RETAIN-10Y",
+                    "owner": "client",
+                    "params": {
+                        "retention_years": {
+                            "value": 10,
+                            "unit": "years",
+                            "stricter": "higher"
+                        }
+                    }
+                }
+            ]
+        },
+        "sells-to-consumers": {
+            "title": "Sells to consumers",
+            "plain": "Private people buy on it: the consumer-law information before the order, a clear 'order and pay' button, a 14-day withdrawal right with an online withdrawal button, VAT One-Stop Shop for other EU countries.",
+            "selects": [
+                { "item": "legal/CRD-6", "owner": "shared", "params": {} },
+                { "item": "legal/CRD-8-2", "owner": "shared", "params": {} },
+                { "item": "legal/CRD-8-7", "owner": "shared", "params": {} },
+                { "item": "legal/CRD-11A", "owner": "shared", "params": {} },
+                { "item": "legal/IT-CDC-49", "owner": "shared", "params": {} },
+                { "item": "legal/EU-VAT-OSS", "owner": "shared", "params": {} },
+                {
+                    "item": "legal/CRD-9",
+                    "owner": "client",
+                    "params": {
+                        "withdrawal_days": {
+                            "value": 14,
+                            "unit": "days",
+                            "stricter": "higher"
+                        }
+                    }
+                }
+            ]
+        },
+        "eaa-service-provider": {
+            "title": "A consumer service under the European Accessibility Act",
+            "plain": "The client is not a microenterprise and sells to consumers online: the site must meet the accessibility act and publish how it does.",
+            "selects": [
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-4-5",
+                    "owner": "shared",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-A1-III-b",
+                    "owner": "shared",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-A1-III-c",
+                    "owner": "shared",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-A1-III-d",
+                    "owner": "shared",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-A1-IV-g1",
+                    "owner": "shared",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-A1-IV-g2",
+                    "owner": "shared",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-13-2",
+                    "owner": "shared",
+                    "params": {}
+                },
+                {
+                    "item": "wcag-2.2-aa-eaa/EAA-13-3",
+                    "owner": "shared",
+                    "params": {}
+                },
+                { "item": "legal/EAA-IT-82", "owner": "client", "params": {} }
+            ]
+        },
+        "stores-user-uploads": {
+            "title": "Stores files uploaded by users",
+            "plain": "People upload files: they are checked, kept apart from the code, and deleted on request.",
+            "selects": [
+                { "item": "owasp-asvs/V5.1.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V5.2.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V5.2.2", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V5.3.1", "owner": "us", "params": {} },
+                { "item": "owasp-asvs/V5.3.2", "owner": "us", "params": {} },
+                { "item": "gdpr/GDPR-17", "owner": "shared", "params": {} }
+            ]
+        },
+        "uses-cookies-or-analytics": {
+            "title": "Uses cookies or analytics",
+            "plain": "It stores or reads something on the visitor's device beyond what is strictly needed: consent first, with a banner that follows the Italian authority's rules.",
+            "selects": [
+                { "item": "legal/EPRIV-5-3", "owner": "us", "params": {} },
+                { "item": "legal/IT-CP-122", "owner": "client", "params": {} },
+                {
+                    "item": "legal/GPDP-COOKIE-2021",
+                    "owner": "us",
+                    "params": {
+                        "reconsent_months": {
+                            "value": 6,
+                            "unit": "months",
+                            "stricter": "higher"
+                        }
+                    }
+                },
+                { "item": "gdpr/GDPR-7", "owner": "client", "params": {} }
+            ]
+        },
+        "runs-third-party-plugins": {
+            "title": "Runs third-party plugins",
+            "plain": "It runs code written by others (WordPress plugins and themes): only vetted sources, updates within a week, daily backups that are tested, and the WordPress hardening guide.",
+            "selects": [
+                { "item": "legal/OWASP-WP", "owner": "us", "params": {} },
+                {
+                    "item": "wordpress-hardening/WPH-trusted-sources",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wordpress-hardening/WPH-plugin-write-review",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wordpress-hardening/WPH-plugins-updated",
+                    "owner": "us",
+                    "params": {
+                        "patch_window_days": {
+                            "value": 7,
+                            "unit": "days",
+                            "stricter": "lower"
+                        }
+                    }
+                },
+                {
+                    "item": "wordpress-hardening/WPH-core-updates",
+                    "owner": "us",
+                    "params": {
+                        "patch_window_days": {
+                            "value": 7,
+                            "unit": "days",
+                            "stricter": "lower"
+                        }
+                    }
+                },
+                {
+                    "item": "wordpress-hardening/WPH-backups",
+                    "owner": "us",
+                    "params": {
+                        "backup_interval_hours": {
+                            "value": 24,
+                            "unit": "hours",
+                            "stricter": "lower"
+                        }
+                    }
+                },
+                {
+                    "item": "wordpress-hardening/WPH-backup-integrity",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wordpress-hardening/WPH-two-step",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wordpress-hardening/WPH-disallow-file-edit",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "wordpress-hardening/WPH-waf",
+                    "owner": "provider",
+                    "params": {}
+                }
+            ]
+        },
+        "distributed-as-software": {
+            "title": "Distributed as software",
+            "plain": "We place the software on the market (a product people install or subscribe to): the Cyber Resilience Act duties of a manufacturer, a support period, an SBOM and security updates.",
+            "selects": [
+                { "item": "cra/CRA-I-1", "owner": "us", "params": {} },
+                { "item": "cra/CRA-I-2a", "owner": "us", "params": {} },
+                { "item": "cra/CRA-I-2b", "owner": "us", "params": {} },
+                { "item": "cra/CRA-I-2c", "owner": "us", "params": {} },
+                { "item": "cra/CRA-II-1", "owner": "us", "params": {} },
+                { "item": "cra/CRA-II-2", "owner": "us", "params": {} },
+                { "item": "cra/CRA-II-3", "owner": "us", "params": {} },
+                { "item": "cra/CRA-II-7", "owner": "us", "params": {} },
+                { "item": "cra/CRA-II-8", "owner": "us", "params": {} },
+                { "item": "cra/CRA-13-2", "owner": "us", "params": {} },
+                { "item": "cra/CRA-13-3", "owner": "us", "params": {} },
+                { "item": "cra/CRA-13-12", "owner": "us", "params": {} },
+                { "item": "cra/CRA-13-18", "owner": "us", "params": {} },
+                { "item": "cra/CRA-13-20", "owner": "us", "params": {} },
+                {
+                    "item": "cra/CRA-13-8-support",
+                    "owner": "us",
+                    "params": {
+                        "support_years": {
+                            "value": 5,
+                            "unit": "years",
+                            "stricter": "higher"
+                        }
+                    }
+                }
+            ]
+        },
+        "customer-hosted-data": {
+            "title": "Holds the data of business customers",
+            "plain": "Business customers put their own data in it: a data processing agreement each, service levels with an error budget, and answers to their security questionnaires.",
+            "selects": [
+                { "item": "legal/CUST-DPA", "owner": "us", "params": {} },
+                { "item": "legal/CUST-ASSURANCE", "owner": "us", "params": {} },
+                {
+                    "item": "sre-error-budget/EBP-01",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "sre-error-budget/EBP-02",
+                    "owner": "us",
+                    "params": {}
+                },
+                {
+                    "item": "sre-error-budget/EBP-03",
+                    "owner": "us",
+                    "params": {}
+                },
+                { "item": "gdpr/GDPR-28", "owner": "us", "params": {} }
+            ]
+        },
+        "uses-ai": {
+            "title": "Uses AI",
+            "plain": "It has AI features: people are told when they deal with AI, generated content is marked, and whether it is high-risk is decided and written down.",
+            "selects": [
+                { "item": "legal/AIA-50", "owner": "us", "params": {} },
+                { "item": "legal/AIA-6", "owner": "us", "params": {} }
+            ]
+        },
+        "handles-health-data": {
+            "title": "Handles health data",
+            "plain": "It processes health data, a special category: an explicit legal condition, an impact assessment before starting, and stricter security.",
+            "selects": [
+                { "item": "gdpr/GDPR-9", "owner": "client", "params": {} },
+                { "item": "gdpr/GDPR-35", "owner": "client", "params": {} },
+                { "item": "gdpr/GDPR-36", "owner": "client", "params": {} },
+                {
+                    "item": "iso-27001-annex-a/A.8.24",
+                    "owner": "us",
+                    "params": {}
+                }
+            ]
+        },
+        "sector-health": {
+            "title": "A client in the health sector",
+            "plain": "The client is a health organization, usually in scope of NIS2: as its supplier we support its supply-chain security and incident reporting.",
+            "selects": [
+                { "item": "nis2/NIS2-21-2d", "owner": "shared", "params": {} },
+                { "item": "nis2/NIS2-21-3", "owner": "client", "params": {} },
+                {
+                    "item": "nis2/NIS2-23-4a",
+                    "owner": "shared",
+                    "params": {
+                        "early_warning_hours": {
+                            "value": 24,
+                            "unit": "hours",
+                            "stricter": "lower"
+                        }
+                    }
+                }
+            ]
+        },
+        "sector-finance": {
+            "title": "A client in the finance sector",
+            "plain": "The client is a bank, insurer or other financial entity: the contract carries the DORA terms for an ICT provider, and we support its incident reporting.",
+            "selects": [
+                { "item": "legal/DORA-30", "owner": "shared", "params": {} },
+                { "item": "nis2/NIS2-21-2d", "owner": "shared", "params": {} }
+            ]
+        },
+        "sector-public": {
+            "title": "A client in the public sector",
+            "plain": "The client is a public body: an accessibility statement in the AgID form, the AgID guidelines, and a qualified cloud for anything we host for it.",
+            "selects": [
+                {
+                    "item": "legal/IT-L4-ACC-DECL",
+                    "owner": "client",
+                    "params": {}
+                },
+                { "item": "legal/AGID-ACC-GUIDE", "owner": "us", "params": {} },
+                {
+                    "item": "legal/ACN-CLOUD-QUAL",
+                    "owner": "shared",
+                    "params": {}
+                },
+                { "item": "nis2/NIS2-21-2d", "owner": "shared", "params": {} }
+            ]
+        },
+        "country-it": {
+            "title": "Serves people in Italy",
+            "plain": "The Italian law that transposes the EU rules applies: the NIS2 law, the cookie rule, the consumer code.",
+            "selects": [
+                { "item": "legal/IT-NIS2-138", "owner": "client", "params": {} }
+            ]
+        },
+        "large-company-client": {
+            "title": "A client above the Italian accessibility threshold",
+            "plain": "The client is a large company: if its average turnover is above 500 million euros, the Italian accessibility law (L. 4/2004) also binds its site; confirm the turnover with the client.",
+            "selects": [
+                {
+                    "item": "legal/IT-L4-ACC-DECL",
+                    "owner": "client",
+                    "params": {}
+                }
+            ]
+        }
+    },
+    "presets": {
+        "static-site": ["serves-public-eu"],
+        "wordpress-site": [
+            "serves-public-eu",
+            "collects-personal-data",
+            "runs-third-party-plugins",
+            "uses-cookies-or-analytics"
+        ],
+        "e-commerce": [
+            "serves-public-eu",
+            "collects-personal-data",
+            "user-accounts",
+            "takes-payments",
+            "sells-to-consumers",
+            "uses-cookies-or-analytics"
+        ],
+        "saas": [
+            "serves-public-eu",
+            "collects-personal-data",
+            "user-accounts",
+            "distributed-as-software",
+            "customer-hosted-data"
+        ],
+        "internal-tool": []
+    },
+    "derived": {
+        "collects-personal-data": "data_categories is not empty",
+        "takes-payments": "payments is true",
+        "handles-health-data": "data_categories holds health",
+        "sector-health": "sector is health",
+        "sector-finance": "sector is finance",
+        "sector-public": "sector is public-sector, or size_class is public-body",
+        "country-it": "countries holds IT",
+        "large-company-client": "size_class is large",
+        "eaa-service-provider": "sells-to-consumers is a trait and size_class is not micro"
+    },
+    "things": {
+        "cocreiamo-www": {
+            "facts": {
+                "countries": ["IT", "EU-other"],
+                "data_categories": ["usage"],
+                "payments": false,
+                "size_class": "ours",
+                "sector": "none"
+            },
+            "kind": "own-site",
+            "owners": {},
+            "preset": "static-site",
+            "removes": [],
+            "responsibility": {
+                "controller": "us",
+                "processor": "none",
+                "providers": ["Cloudflare", "GitHub"],
+                "client_owns": [],
+                "we_own": [
+                    "the content",
+                    "the privacy and cookie notices",
+                    "the security headers",
+                    "accessibility"
+                ],
+                "providers_own": [
+                    "the edge network and its physical security (Cloudflare)",
+                    "the source hosting and the runners (GitHub)"
+                ]
+            },
+            "traits": ["uses-cookies-or-analytics"]
+        },
+        "anima-roadmap": {
+            "facts": {
+                "countries": ["IT", "EU-other"],
+                "data_categories": [],
+                "payments": false,
+                "size_class": "ours",
+                "sector": "none"
+            },
+            "kind": "own-site",
+            "owners": {},
+            "preset": "static-site",
+            "removes": [],
+            "responsibility": {
+                "controller": "us",
+                "processor": "none",
+                "providers": ["Cloudflare", "GitHub"],
+                "client_owns": [],
+                "we_own": [
+                    "the content",
+                    "the privacy and cookie notices",
+                    "the security headers",
+                    "accessibility"
+                ],
+                "providers_own": [
+                    "the edge network and its physical security (Cloudflare)",
+                    "the source hosting and the runners (GitHub)"
+                ]
+            },
+            "traits": []
+        },
+        "anima": {
+            "kind": "product",
+            "preset": "saas",
+            "facts": {
+                "countries": ["IT", "EU-other"],
+                "data_categories": [
+                    "identity",
+                    "contact",
+                    "account",
+                    "usage",
+                    "user-content"
+                ],
+                "payments": false,
+                "size_class": "ours",
+                "sector": "none"
+            },
+            "traits": ["uses-ai", "stores-user-uploads"],
+            "removes": [],
+            "responsibility": {
+                "controller": "us",
+                "processor": "us",
+                "providers": ["Hetzner", "Cloudflare", "Google", "GitHub"],
+                "client_owns": [
+                    "the lawful basis of the data each customer puts in",
+                    "its users and their access"
+                ],
+                "we_own": [
+                    "the product's security",
+                    "the data processing agreement",
+                    "the support period and updates",
+                    "the service levels"
+                ],
+                "providers_own": [
+                    "the data centres and hardware (Hetzner)",
+                    "the edge network (Cloudflare)",
+                    "the cloud identity and storage (Google)"
+                ]
+            },
+            "owners": {}
+        }
+    },
+    "tracked": {
+        "gdpr": {
+            "title": "GDPR, Regulation (EU) 2016/679",
+            "sources": [
+                {
+                    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+                    "what": "the regulation"
+                }
+            ],
+            "feeds": [
+                "organization",
+                "collects-personal-data",
+                "user-accounts",
+                "handles-health-data",
+                "customer-hosted-data"
+            ],
+            "next_review": "2027-03-10",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "dates read on the Commission's data protection page; EUR-Lex answered a bot challenge and was not read"
+            },
+            "dates": [{ "day": "2018-05-25", "what": "applies" }]
+        },
+        "eprivacy-cookies": {
+            "title": "ePrivacy art. 5(3), Codice privacy art. 122 and the cookie guidelines of the Italian authority",
+            "sources": [
+                {
+                    "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+                    "what": "the directive"
+                },
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196~art122",
+                    "what": "the Italian article"
+                },
+                {
+                    "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876",
+                    "what": "the guidelines of 10 June 2021"
+                }
+            ],
+            "feeds": ["uses-cookies-or-analytics"],
+            "next_review": "2027-01-31",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "art. 122 and the guidelines read; the directive not read (EUR-Lex bot challenge); a Digital Omnibus cookie reform is a proposal, not law"
+            },
+            "dates": [
+                {
+                    "day": "2021-07-09",
+                    "what": "guidelines published in the Official Gazette"
+                }
+            ]
+        },
+        "nis2": {
+            "title": "NIS2, Directive (EU) 2022/2555 and D.Lgs. 138/2024",
+            "sources": [
+                {
+                    "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj",
+                    "what": "the directive"
+                },
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-04;138",
+                    "what": "the Italian law"
+                },
+                {
+                    "url": "https://www.acn.gov.it/portale/nis",
+                    "what": "the national agency's page"
+                }
+            ],
+            "feeds": [
+                "organization",
+                "country-it",
+                "sector-health",
+                "sector-finance",
+                "sector-public"
+            ],
+            "next_review": "2027-01-15",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "Italian law and agency page read; the directive not read (EUR-Lex bot challenge)"
+            },
+            "dates": [
+                { "day": "2024-10-16", "what": "the Italian law in force" },
+                {
+                    "day": "2027-02-28",
+                    "what": "end of the yearly registration window on the agency's portal (1 January to 28 February)"
+                }
+            ]
+        },
+        "cra": {
+            "title": "Cyber Resilience Act, Regulation (EU) 2024/2847",
+            "sources": [
+                {
+                    "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+                    "what": "the regulation"
+                },
+                {
+                    "url": "https://digital-strategy.ec.europa.eu/en/policies/cra-summary",
+                    "what": "the Commission's summary"
+                }
+            ],
+            "feeds": ["organization", "distributed-as-software"],
+            "next_review": "2027-03-10",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "dates read on the Commission's pages; EUR-Lex not read"
+            },
+            "dates": [
+                {
+                    "day": "2026-09-11",
+                    "what": "reporting of actively exploited vulnerabilities applies (art. 14)"
+                },
+                { "day": "2027-12-11", "what": "full application" }
+            ]
+        },
+        "eaa": {
+            "title": "European Accessibility Act, Directive (EU) 2019/882 and D.Lgs. 82/2022",
+            "sources": [
+                {
+                    "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+                    "what": "the directive"
+                },
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-05-27;82",
+                    "what": "the Italian law"
+                }
+            ],
+            "feeds": ["eaa-service-provider", "serves-public-eu"],
+            "next_review": "2027-02-15",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "art. 1 of the Italian law read; the microenterprise exemption (under 10 staff and at most 2 million euros) and the AgID guidelines of 4 March 2026 come from AGCOM and AgID snippets, not read in full"
+            },
+            "dates": [
+                {
+                    "day": "2025-06-28",
+                    "what": "applies to services placed on the market"
+                }
+            ]
+        },
+        "ai-act": {
+            "title": "AI Act, Regulation (EU) 2024/1689, as amended by Regulation (EU) 2026/1744",
+            "sources": [
+                {
+                    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+                    "what": "the regulation"
+                },
+                {
+                    "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+                    "what": "the Commission's page"
+                }
+            ],
+            "feeds": ["organization", "uses-ai"],
+            "next_review": "2027-01-15",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "the omnibus and its dates read on the Commission's page; the new wording of art. 4 from secondary sources"
+            },
+            "dates": [
+                {
+                    "day": "2025-02-02",
+                    "what": "prohibitions and AI literacy (art. 4)"
+                },
+                {
+                    "day": "2026-08-02",
+                    "what": "general application and most of art. 50"
+                },
+                {
+                    "day": "2026-12-02",
+                    "what": "marking of generated content (art. 50(2)) for systems already on the market"
+                },
+                {
+                    "day": "2027-12-02",
+                    "what": "high-risk systems of Annex III"
+                }
+            ]
+        },
+        "consumer-law": {
+            "title": "Consumer Rights Directive 2011/83/EU, Directive (EU) 2023/2673 and the Italian consumer code",
+            "sources": [
+                {
+                    "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+                    "what": "the directive"
+                },
+                {
+                    "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj",
+                    "what": "the withdrawal function"
+                },
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206~art52",
+                    "what": "the Italian article on withdrawal"
+                }
+            ],
+            "feeds": ["sells-to-consumers"],
+            "next_review": "2027-01-31",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "art. 52 of the Italian code read; the date of the withdrawal function from the Commission's page; its Italian transposition not found"
+            },
+            "dates": [
+                {
+                    "day": "2026-06-19",
+                    "what": "the online withdrawal function applies"
+                }
+            ]
+        },
+        "e-commerce": {
+            "title": "E-commerce Directive 2000/31/EC and D.Lgs. 70/2003",
+            "sources": [
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-09;70~art7",
+                    "what": "the Italian article on information"
+                }
+            ],
+            "feeds": ["serves-public-eu"],
+            "next_review": "2027-06-10",
+            "verified": { "on": "2026-12-10", "note": "art. 7 read" },
+            "dates": []
+        },
+        "it-invoicing": {
+            "title": "Italian electronic invoicing and record keeping",
+            "sources": [
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-05;127",
+                    "what": "the e-invoicing law, art. 1 repealed from 2027"
+                },
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2220",
+                    "what": "the civil code on keeping records"
+                }
+            ],
+            "feeds": ["organization", "takes-payments"],
+            "next_review": "2026-12-31",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "the repeals by D.Lgs. 10/2026 and D.Lgs. 141/2026 read; the new article numbers from press only; art. 2220 not read"
+            },
+            "dates": [
+                {
+                    "day": "2027-01-01",
+                    "what": "the VAT and tax consolidated acts apply; the legal basis of e-invoicing and record keeping moves"
+                }
+            ]
+        },
+        "pci-dss": {
+            "title": "PCI DSS v4.0.1 and SAQ A",
+            "sources": [
+                {
+                    "url": "https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a",
+                    "what": "the change of SAQ A"
+                }
+            ],
+            "feeds": ["takes-payments"],
+            "next_review": "2027-03-31",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "read: SAQ A drops 6.4.3, 11.6.1 and 12.3.1 and adds the criterion that the site is not susceptible to script attacks"
+            },
+            "dates": [
+                {
+                    "day": "2025-03-31",
+                    "what": "the January 2025 SAQ A applies"
+                }
+            ]
+        },
+        "wcag-en301549": {
+            "title": "WCAG 2.2 and EN 301 549",
+            "sources": [
+                {
+                    "url": "https://www.w3.org/TR/WCAG22/",
+                    "what": "the recommendation"
+                },
+                {
+                    "url": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/",
+                    "what": "the European standard"
+                }
+            ],
+            "feeds": ["serves-public-eu", "eaa-service-provider"],
+            "next_review": "2027-06-10",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "WCAG 2.2 of 12 December 2024 and EN 301 549 V4.1.1 read; whether V4.1.1 is harmonised not checked"
+            },
+            "dates": []
+        },
+        "dora": {
+            "title": "DORA, Regulation (EU) 2022/2554",
+            "sources": [
+                {
+                    "url": "https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en",
+                    "what": "the supervisor's page"
+                }
+            ],
+            "feeds": ["sector-finance"],
+            "next_review": "2027-06-10",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "date read on the EIOPA page; EUR-Lex not read"
+            },
+            "dates": [{ "day": "2025-01-17", "what": "applies" }]
+        },
+        "owasp-asvs": {
+            "title": "OWASP ASVS 5.0.0",
+            "sources": [
+                { "url": "https://asvs.owasp.org/", "what": "the standard" }
+            ],
+            "feeds": ["user-accounts", "stores-user-uploads"],
+            "next_review": "2027-06-10",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "version 5.0.0 of 30 May 2025 read"
+            },
+            "dates": []
+        },
+        "wordpress": {
+            "title": "Hardening WordPress (WordPress.org); OWASP publishes no WordPress guide",
+            "sources": [
+                {
+                    "url": "https://developer.wordpress.org/advanced-administration/security/hardening/",
+                    "what": "the guide"
+                }
+            ],
+            "feeds": ["runs-third-party-plugins"],
+            "next_review": "2027-03-10",
+            "verified": {
+                "on": "2026-12-10",
+                "note": "read, updated 14 October 2026"
+            },
+            "dates": []
+        },
+        "iso-27001": {
+            "title": "ISO/IEC 27001:2022 and Amendment 1:2024",
+            "sources": [
+                {
+                    "url": "https://www.iso.org/standard/27001",
+                    "what": "the standard"
+                }
+            ],
+            "feeds": ["organization"],
+            "next_review": "2027-06-10",
+            "verified": {
+                "on": "no",
+                "reason": "iso.org refused the request (403); the amendment date of 23 February 2024 comes from IEC and a national standards body"
+            },
+            "dates": []
+        },
+        "it-accessibility-law": {
+            "title": "Italian accessibility law, L. 4/2004, and the AgID guidelines",
+            "sources": [
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2004-01-09;4~art3",
+                    "what": "the law, art. 3"
+                },
+                {
+                    "url": "https://www.agid.gov.it/it/design-servizi/accessibilita",
+                    "what": "AgID's page"
+                }
+            ],
+            "feeds": ["sector-public", "large-company-client"],
+            "next_review": "2027-01-15",
+            "verified": {
+                "on": "no",
+                "reason": "the 500 million threshold was read in the law; whether private companies above it must still publish the statement after D.Lgs. 82/2022 could not be read (agid.gov.it refused, 403)"
+            },
+            "dates": []
+        },
+        "supply-chain-frameworks": {
+            "title": "SLSA, OpenSSF Scorecard, Best Practices badge, OSPS Baseline",
+            "sources": [
+                { "url": "https://slsa.dev/spec/", "what": "SLSA" },
+                {
+                    "url": "https://github.com/ossf/scorecard/blob/main/docs/checks.md",
+                    "what": "Scorecard checks"
+                },
+                {
+                    "url": "https://www.bestpractices.dev/en/criteria",
+                    "what": "the badge criteria"
+                },
+                {
+                    "url": "https://baseline.openssf.org/",
+                    "what": "OSPS Baseline"
+                }
+            ],
+            "feeds": ["platform"],
+            "next_review": "2027-03-10",
+            "verified": {
+                "on": "no",
+                "reason": "not re-read in this round; the checklists of shared/standards/readiness were read on 2026-12-09"
+            },
+            "dates": []
+        },
+        "it-ai-law": {
+            "title": "Italian AI law, L. 132/2025",
+            "sources": [
+                {
+                    "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2025-09-23;132",
+                    "what": "the law"
+                }
+            ],
+            "feeds": ["uses-ai"],
+            "next_review": "2027-01-15",
+            "verified": {
+                "on": "no",
+                "reason": "only its entry into force on 2025-10-10 was read on Normattiva; its obligations for a provider of an AI feature were not read, and the URN date is taken from the law's number, not read"
+            },
+            "dates": [{ "day": "2025-10-10", "what": "in force" }]
+        }
+    },
+    "legal": {
+        "EPRIV-5-3": {
+            "title": "Storing or reading information on a visitor's device needs prior consent, unless strictly necessary for the service asked",
+            "source": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+        },
+        "IT-CP-122": {
+            "title": "The Italian rule on cookies (Codice privacy, art. 122) is followed as the transposition of ePrivacy art. 5(3)",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-06-30;196"
+        },
+        "GPDP-COOKIE-2021": {
+            "title": "The cookie banner follows the Italian authority's guidelines of 10 June 2021: closing it refuses, no scrolling as consent, no new request before six months",
+            "source": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9677876"
+        },
+        "CRD-6": {
+            "title": "Before an order, the consumer gets the pre-contractual information: trader, price with taxes, delivery, withdrawal right",
+            "source": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+        },
+        "CRD-8-2": {
+            "title": "The order button says that ordering means paying",
+            "source": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+        },
+        "CRD-8-7": {
+            "title": "The contract is confirmed on a durable medium",
+            "source": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+        },
+        "CRD-9": {
+            "title": "The consumer can withdraw within 14 days without a reason, with the model form offered",
+            "source": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+        },
+        "CRD-11A": {
+            "title": "The online interface offers a withdrawal function, a button to withdraw from a distance contract (Directive (EU) 2023/2673, from 19 June 2026)",
+            "source": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj"
+        },
+        "IT-CDC-49": {
+            "title": "The Italian consumer code (art. 49 and following) is followed for distance contracts",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-09-06;206"
+        },
+        "ECD-5": {
+            "title": "The site names the provider: name, address, e-mail, VAT number and register",
+            "source": "https://eur-lex.europa.eu/eli/dir/2000/31/oj"
+        },
+        "IT-ECOM-7": {
+            "title": "The Italian e-commerce decree (D.Lgs. 70/2003, art. 7) information is on the site",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2003-04-09;70"
+        },
+        "PCI-SAQA-ELIG": {
+            "title": "Card data never touches our systems: payment by the provider's redirect or embedded form only, which keeps the merchant eligible for SAQ A",
+            "source": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        "PCI-SAQA-ANNUAL": {
+            "title": "The merchant's SAQ A and the provider's attestation of compliance are filed and renewed every year",
+            "source": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        "PCI-SAQA-SCRIPTS": {
+            "title": "The pages that lead to payment are protected against script injection that could change the payment form",
+            "source": "https://www.pcisecuritystandards.org/document_library/"
+        },
+        "IT-EINV": {
+            "title": "Invoices are issued electronically through the exchange system of the revenue agency (SdI); the legal basis moves to the VAT consolidated act from 1 January 2027",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2015-08-05;127"
+        },
+        "IT-RETAIN-10Y": {
+            "title": "Invoices and accounting records are kept ten years",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262~art2220"
+        },
+        "EU-VAT-OSS": {
+            "title": "Sales to consumers in other EU countries above the yearly threshold are declared through the One-Stop Shop",
+            "source": "https://vat-one-stop-shop.ec.europa.eu/index_en"
+        },
+        "AIA-4": {
+            "title": "Measures support enough AI literacy of those who operate AI systems for us (art. 4 as amended by Regulation (EU) 2026/1744)",
+            "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+        },
+        "AIA-5": {
+            "title": "No prohibited AI practice is used",
+            "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+        },
+        "AIA-6": {
+            "title": "Whether an AI system is high-risk is decided and recorded",
+            "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+        },
+        "AIA-50": {
+            "title": "People are told when they interact with an AI system, and generated content is marked",
+            "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+        },
+        "ISO27001-4": {
+            "title": "Context of the organization and scope of the management system",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "ISO27001-5": {
+            "title": "Leadership and the information security policy",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "ISO27001-6": {
+            "title": "Risk assessment, risk treatment and the statement of applicability",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "ISO27001-7": {
+            "title": "Support: resources, competence, awareness, communication, documented information",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "ISO27001-8": {
+            "title": "Operation: the risk treatment is carried out",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "ISO27001-9": {
+            "title": "Monitoring, internal audit and management review",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "ISO27001-10": {
+            "title": "Nonconformity, corrective action and continual improvement",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "CUST-ASSURANCE": {
+            "title": "A customer's security questionnaire (SOC 2 or ISO 27001 style) is answered from the statement of applicability and the evidence",
+            "source": "https://www.iso.org/standard/27001"
+        },
+        "CUST-DPA": {
+            "title": "Each customer has a data processing agreement that meets GDPR art. 28, with the list of sub-processors",
+            "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+        },
+        "DORA-30": {
+            "title": "A contract with a financial client carries the terms DORA art. 30 requires of an ICT provider: service levels, audit, incident help, exit",
+            "source": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj"
+        },
+        "IT-L4-ACC-DECL": {
+            "title": "A public body's site, or the site of a company above the legal turnover threshold, publishes an accessibility statement in the AgID form",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2004-01-09;4"
+        },
+        "AGID-ACC-GUIDE": {
+            "title": "The site follows the AgID guidelines on the accessibility of IT tools",
+            "source": "https://www.agid.gov.it/it/design-servizi/accessibilita"
+        },
+        "ACN-CLOUD-QUAL": {
+            "title": "A cloud service sold to a public body is qualified by the national cybersecurity agency",
+            "source": "https://www.acn.gov.it/portale/cloud"
+        },
+        "IT-NIS2-138": {
+            "title": "The Italian NIS2 law (D.Lgs. 138/2024) obligations of a client in scope are supported by us as its supplier",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-04;138"
+        },
+        "EAA-IT-82": {
+            "title": "The Italian transposition of the European Accessibility Act (D.Lgs. 82/2022) applies to the service",
+            "source": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2022-05-27;82"
+        },
+        "OWASP-WP": {
+            "title": "The WordPress site follows the hardening guidance of WordPress.org",
+            "source": "https://developer.wordpress.org/advanced-administration/security/hardening/"
+        }
+    }
+}

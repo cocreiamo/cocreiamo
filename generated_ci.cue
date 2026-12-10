@@ -37,6 +37,7 @@ _workflows: {
 	due:              pipeline.dueWorkflow
 	review:           pipeline.reviewWorkflow
 	"metrics-series": pipeline.metricsSeriesWorkflow
+	"regulatory-watch": pipeline.regulatoryWatchWorkflow
 	for name, w in pipeline.deployWorkflows {"deploy-\(name)": w}
 }
 
