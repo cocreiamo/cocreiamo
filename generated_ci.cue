@@ -12,6 +12,8 @@ import (
 _base: {
 	"scheduled-failure": pipeline.scheduledFailureWorkflow
 	heartbeat:           pipeline.heartbeatWorkflow
+	"restore-drill":     pipeline.restoreDrillWorkflow
+	dora:                pipeline.doraWorkflow
 	"pull-request":   pipeline.pullRequestWorkflow
 	labeler:          pipeline.labelerWorkflow
 	scorecard:        pipeline.scorecardWorkflow

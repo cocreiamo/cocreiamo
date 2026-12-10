@@ -41,3 +41,4 @@ Verified by: `mise run metrics:check-series` on the committed series; the values
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
+- 2026-12-10T00:00Z platform / port-ops (opus): the four measures are read from the run data of GitHub in the typed shape (`shared/tools/src/bin/dora-report.ts`, `mise run //shared:metrics:report-dora`, test `shared/tools/tests/dora.test.ts`), which settles point 4 of the acceptance: the deploys of this monorepo are the runs of `apply.yml` and the three `deploy-*.yml` on `main`. The workflow `dora.yml` (generated from CUE) runs it every Monday with the default read token only, keeps the report as an artifact, and reports its own failure like every scheduled workflow. Points 1 to 3 stay open: series.csv is unchanged, `metrics-series.yml` stays DISABLED, no threshold is set. The record stays open.

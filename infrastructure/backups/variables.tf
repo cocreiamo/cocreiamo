@@ -27,6 +27,12 @@ variable "days" {
   }
 }
 
+variable "platform_project" {
+  description = "The project of the cloud platform that holds the identity the restore drill becomes (the one bootstrap names as local.project)."
+  type        = string
+  default     = "cocreiamo-infrastructure"
+}
+
 variable "token_that_changes_tokens" {
   description = "The token that creates the tokens declared here; empty when a plan is made."
   type        = string

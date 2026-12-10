@@ -63,7 +63,13 @@ module "federation" {
       sa_name   = "projects/${local.project}/serviceAccounts/${trimprefix(local.pipeline.audit, "serviceAccount:")}"
       attribute = local.audit_archive_federation_attribute
     }
+    # The weekly restore drill: the identity that reads the age identity of the backups, reached
+    # from the Environment "restore-drill" on the main branch only.
+    restore = {
+      sa_name   = "projects/${local.project}/serviceAccounts/${trimprefix(local.restore_identity, "serviceAccount:")}"
+      attribute = local.restore_drill_federation_attribute
+    }
   }
 
-  depends_on = [google_service_account.pipeline]
+  depends_on = [google_service_account.pipeline, google_service_account.restore]
 }

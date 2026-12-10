@@ -5,13 +5,15 @@
 
 locals {
   item_write = "Workers R2 Storage Bucket Item Write"
+  item_read  = "Workers R2 Storage Bucket Item Read"
 
   # Which repository and Environment writes which bucket.
   # (infrastructure/names/names.cue, generated into names.generated.json)
   names   = jsondecode(file("${path.module}/names.generated.json"))
   targets = local.names.targets
 
-  permission = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_write.result : group.id if group.name == local.item_write])
+  permission      = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_write.result : group.id if group.name == local.item_write])
+  read_permission = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_read.result : group.id if group.name == local.item_read])
 
   # The identifier of the App cocreiamo-backup, which reads every repository
   # and writes none; its key is set in the Environment by the founder
@@ -29,6 +31,13 @@ data "cloudflare_account_api_token_permission_groups_list" "item_write" {
 
   account_id = local.account_id
   name       = urlencode(local.item_write)
+}
+
+data "cloudflare_account_api_token_permission_groups_list" "item_read" {
+  provider = cloudflare.tokens
+
+  account_id = local.account_id
+  name       = urlencode(local.item_read)
 }
 
 resource "cloudflare_r2_bucket" "backup" {
@@ -182,5 +191,107 @@ check "backup_environments_admit_main_only" {
       github_repository_environment.backup[key].deployment_branch_policy[0].custom_branch_policies
     ])
     error_message = "An Environment of a backup admits more than the main branch."
+  }
+}
+
+# The weekly restore drill (.github/workflows/restore-drill.yml): it downloads
+# the latest backup of the organization and opens it with the age identity of
+# Secret Manager, which it reaches by federation (infrastructure/bootstrap).
+# What it holds here is a token that reads the objects of that one bucket and
+# writes none, in an Environment that only the main branch enters: the token
+# of the nightly backup writes and cannot read, so the drill has a credential
+# of its own.
+locals {
+  drill = {
+    repository  = "cocreiamo"
+    environment = "restore-drill"
+    bucket      = "github"
+  }
+  drill_secrets = {
+    R2_ACCOUNT_ID        = local.account_id
+    R2_ACCESS_KEY_ID     = cloudflare_account_token.restore_drill.id
+    R2_SECRET_ACCESS_KEY = sha256(cloudflare_account_token.restore_drill.value)
+  }
+}
+
+resource "cloudflare_account_token" "restore_drill" {
+  provider = cloudflare.tokens
+
+  account_id = local.account_id
+  name       = "reads the latest backup of ${local.drill.bucket} for the restore drill"
+
+  policies = [{
+    effect            = "allow"
+    permission_groups = [{ id = local.read_permission }]
+    resources = jsonencode({
+      "com.cloudflare.edge.r2.bucket.${local.account_id}_default_${cloudflare_r2_bucket.backup[local.drill.bucket].name}" = "*"
+    })
+  }]
+}
+
+resource "github_repository_environment" "restore_drill" {
+  repository  = local.drill.repository
+  environment = local.drill.environment
+
+  deployment_branch_policy {
+    protected_branches     = false
+    custom_branch_policies = true
+  }
+}
+
+resource "github_repository_environment_deployment_policy" "restore_drill_from_main" {
+  repository     = local.drill.repository
+  environment    = github_repository_environment.restore_drill.environment
+  branch_pattern = "main"
+
+  lifecycle {
+    postcondition {
+      condition     = self.branch_pattern == "main"
+      error_message = "The deployment policy of the Environment of the restore drill is the main branch alone."
+    }
+  }
+}
+
+resource "github_actions_environment_secret" "restore_drill" {
+  for_each = local.drill_secrets
+
+  repository  = local.drill.repository
+  environment = github_repository_environment.restore_drill.environment
+  secret_name = each.key
+  value       = each.value
+
+  lifecycle {
+    precondition {
+      condition = (
+        github_repository_environment_deployment_policy.restore_drill_from_main.branch_pattern == "main" &&
+        github_repository_environment.restore_drill.deployment_branch_policy[0].custom_branch_policies &&
+        !github_repository_environment.restore_drill.deployment_branch_policy[0].protected_branches
+      )
+      error_message = "A credential goes into an Environment only when its deployment policy admits the main branch alone."
+    }
+  }
+}
+
+resource "github_actions_environment_variable" "restore_drill" {
+  for_each = {
+    R2_BUCKET = cloudflare_r2_bucket.backup[local.drill.bucket].name
+    # The identity that federation lets this Environment become on the main
+    # branch alone, and that holds one role on one secret.
+    GOOGLE_SERVICE_ACCOUNT = "backup-restore@${var.platform_project}.iam.gserviceaccount.com"
+  }
+
+  repository    = local.drill.repository
+  environment   = github_repository_environment.restore_drill.environment
+  variable_name = each.key
+  value         = each.value
+}
+
+check "restore_drill_environment_admits_main_only" {
+  assert {
+    condition = (
+      github_repository_environment_deployment_policy.restore_drill_from_main.branch_pattern == "main" &&
+      github_repository_environment.restore_drill.deployment_branch_policy[0].custom_branch_policies
+    )
+    error_message = "The Environment of the restore drill admits more than the main branch."
   }
 }

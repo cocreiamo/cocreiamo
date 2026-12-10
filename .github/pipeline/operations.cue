@@ -132,3 +132,79 @@ watching: {
 		failedWhen:   "((needs.drift.result == 'failure' && needs.drift.outputs.summary != 'true') || needs.report.result == 'failure')"
 	}
 }
+
+restoreDrillWorkflow: #Workflow & {
+	name: "Restore drill"
+	about: """
+		Once a week the latest stored backup of the organization is downloaded from R2 with a token that only
+		reads, opened with the age identity that the job reads from Secret Manager by federation (no key file of
+		the service account exists), and checked by the task of the nightly backup. The identity lives in a
+		private directory of the runner's temp and is removed when the step ends. The Environment is entered
+		only from the main branch (requirement theRestoreDrillOpensTheLatestBackupWithAnIdentityItWipes). A failed
+		drill is reported by the job every scheduled workflow holds.
+		"""
+	on:          {schedule: [{cron: "41 5 * * 1"}], workflow_dispatch: {}}
+	permissions: {}
+	concurrency: {group: "restore-drill", cancelInProgress: false}
+	accepts:     ["self-repository"]
+	jobs: drill: #Job & {
+		name:           "Restore the latest backup"
+		runsOn:         "ubuntu-24.04"
+		timeoutMinutes: 60
+		environment:    "restore-drill"
+		permissions: {contents: "read", "id-token": "write"}
+		steps: [
+			harden,
+			checkout,
+			installTools.root,
+			// The token of the federated identity lasts minutes; no credentials file is written.
+			#Use & {id: "auth", uses: actions.googleAuth.uses, with: {
+				workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}"
+				service_account:            "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"
+				token_format:               "access_token"
+				create_credentials_file:    false
+			}},
+			#Run & {
+				env: {
+					GOOGLE_ACCESS_TOKEN:  "${{ steps.auth.outputs.access_token }}"
+					RUNNER_TEMP:          "${{ runner.temp }}"
+					R2_ACCOUNT_ID:        "${{ secrets.R2_ACCOUNT_ID }}"
+					R2_ACCESS_KEY_ID:     "${{ secrets.R2_ACCESS_KEY_ID }}"
+					R2_SECRET_ACCESS_KEY: "${{ secrets.R2_SECRET_ACCESS_KEY }}"
+					R2_BUCKET:            "${{ vars.R2_BUCKET }}"
+				}
+				run: "mise run //shared:github:restore-drill"
+			},
+		]
+	}
+}
+
+doraWorkflow: #Workflow & {
+	name: "DORA"
+	about: """
+		The four DORA measures per week, read from the deploy runs and the merged pull requests of this
+		repository (requirement theFourDoraMeasuresAreReadFromThePipelineRuns), written to a report that the job
+		keeps as an artifact and shows in its summary. The job holds only the default token with read rights: no
+		Environment, no App; committing the report back would need the App of the Environment `updates`, so that
+		step is not here. Weekly on Monday; enabled by the founder's decision of 2026-12-09 because it needs no
+		new key.
+		"""
+	on:          {schedule: [{cron: "11 6 * * 1"}], workflow_dispatch: {}}
+	permissions: {}
+	concurrency: {group: "dora", cancelInProgress: false}
+	accepts:     ["self-repository"]
+	jobs: report: #Job & {
+		name:           "DORA measures"
+		runsOn:         _runnerOfPlatform
+		timeoutMinutes: 15
+		permissions:    _readRun
+		steps: [
+			harden,
+			_fullCheckout,
+			installTools.root,
+			#Run & {name: "Report", env: GH_TOKEN: "${{ github.token }}", run: "mise run //shared:metrics:report-dora -- --write dora.md"},
+			#Run & {name: "Show", run: "mise run //:pipeline:summarize -- append dora.md"},
+			#Use & {uses: actions.uploadArtifact.uses, with: {name: "dora", path: "dora.md", "if-no-files-found": "error", "retention-days": 7}},
+		]
+	}
+}

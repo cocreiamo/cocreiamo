@@ -113,6 +113,11 @@ description = "Print the measures of the way of working, read from the work reco
 depends = ["//:typed:install"]
 run = 'node "{{config_root}}/tools/src/bin/metrics-report.ts"'
 
+[tasks."metrics:report-dora"]
+description = "Print the four DORA measures per week, read from the runs of the deploy workflows and the merged pull requests of GitHub; with --write FILE it writes the report (needs a token that reads actions and pull requests)"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/dora-report.ts"'
+
 [tasks."metrics:series"]
 description = "Append the last complete week of the measures to the time series of the repository (metrics/series.csv)"
 depends = ["//:typed:install"]
@@ -241,6 +246,12 @@ description = "Restore the latest backup of the organization from Cloudflare R2 
 depends = ["//:typed:install"]
 tools = { "github:FiloSottile/age" = "v1.3.1" }
 run = 'node "{{config_root}}/tools/src/bin/github-check-backup.ts"'
+
+[tasks."github:restore-drill"]
+description = "Open the latest stored backup with the age identity read from Secret Manager (GOOGLE_ACCESS_TOKEN of a federated job), check it, and remove the identity whether the check passes or fails"
+depends = ["//:typed:install"]
+tools = { "github:FiloSottile/age" = "v1.3.1" }
+run = 'node "{{config_root}}/tools/src/bin/github-restore-drill.ts"'
 
 [tasks."factory:dispatch"]
 description = "Start the runs of the work records the factory may start, under the daily cap"

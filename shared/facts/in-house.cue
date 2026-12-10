@@ -187,4 +187,24 @@ inHouse: {
 			{name: "the GitHub provider's environment secret resource in the unit", url: "https://registry.opentofu.org/providers/integrations/github/latest/docs/resources/actions_environment_secret", read: "2026-12-10"},
 		]
 	}
+	"shared/tools/src/bin/github-restore-drill.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Reads the age identity of the backups from Secret Manager with a federated token, hands it to the check of the backup as a private file and removes it"
+		reason:     "No action both reads a secret of Secret Manager into a private file and removes it when a later step fails; google-github-actions/get-secretmanager-secrets would put the value in an output of the job"
+		alternatives: [
+			{name: "google-github-actions/get-secretmanager-secrets", url: "https://github.com/google-github-actions/get-secretmanager-secrets", read: "2026-12-10"},
+			{name: "the REST interface of Secret Manager through curl in a step", url: "https://cloud.google.com/secret-manager/docs/reference/rest/v1/projects.secrets.versions/access", read: "2026-12-10"},
+		]
+	}
+	"shared/tools/src/bin/dora-report.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Computes the four DORA measures per week from the deploy runs on main and the merged pull requests of GitHub"
+		reason:     "The maintained tools read the measures from a hosted service or a database with its own agent; the monorepo has two sources, both on GitHub, and a definition of its own (what a deployment is), so the command is a pure computation over what `gh api` returns"
+		alternatives: [
+			{name: "Four Keys of Google", url: "https://github.com/dora-team/fourkeys", read: "2026-12-10"},
+			{name: "the DORA metrics of GitHub's own insights", url: "https://docs.github.com/en/actions/administering-github-actions/viewing-github-actions-metrics", read: "2026-12-10"},
+		]
+	}
 }

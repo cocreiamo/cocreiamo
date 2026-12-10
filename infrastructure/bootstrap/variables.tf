@@ -64,6 +64,13 @@ locals {
 
   # What the federation matches for that identity: the Environment and the branch it runs from.
   audit_archive_federation_attribute = "attribute.environment_at_ref/audit-archive@refs/heads/main"
+
+  # The identity of the weekly restore drill. It is not one of the pipeline's: it is kept out of
+  # local.pipeline so that no grant given to every identity of the pipeline reaches it.
+  restore_identity                   = "serviceAccount:backup-restore@${local.project}.iam.gserviceaccount.com"
+  restore_drill_federation_attribute = "attribute.environment_at_ref/restore-drill@refs/heads/main"
+  age_identity_secret                = "backup-age-identity"
+  age_identity_secret_location       = "europe-west1"
 }
 
 variable "merge_settings" {

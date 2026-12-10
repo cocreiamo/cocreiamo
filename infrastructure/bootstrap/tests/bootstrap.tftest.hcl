@@ -315,3 +315,32 @@ run "federation_trusts_only_the_monorepo" {
     error_message = "Only the monorepo's jobs may be accepted by the federation."
   }
 }
+
+run "test_the_restore_drill_reads_one_secret_through_federation_from_main_alone" {
+  command = plan
+
+  assert {
+    condition = (
+      google_secret_manager_regional_secret_iam_member.age_identity_read.role == "roles/secretmanager.secretAccessor" &&
+      google_secret_manager_regional_secret_iam_member.age_identity_read.secret_id == "backup-age-identity" &&
+      google_secret_manager_regional_secret_iam_member.age_identity_read.location == "europe-west1" &&
+      google_secret_manager_regional_secret_iam_member.age_identity_read.member == local.restore_identity
+    )
+    error_message = "The identity of the restore drill holds the role that reads a secret's versions, on the secret of the age identity alone."
+  }
+  assert {
+    condition     = local.restore_drill_federation_attribute == "attribute.environment_at_ref/restore-drill@refs/heads/main"
+    error_message = "The identity of the restore drill is reached from the Environment restore-drill on the main branch only."
+  }
+  assert {
+    condition     = google_service_account.restore.account_id == "backup-restore" && !contains(values(local.pipeline), local.restore_identity)
+    error_message = "The identity of the drill is its own service account, outside the identities that every grant to the pipeline reaches."
+  }
+  assert {
+    condition = (
+      !contains([for m in google_project_iam_member.counted_here : m.member], local.restore_identity) &&
+      !contains([for m in google_organization_iam_member.pipeline : m.member], local.restore_identity)
+    )
+    error_message = "The identity of the drill holds no role in the project or the organization."
+  }
+}

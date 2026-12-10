@@ -7,6 +7,8 @@ rules:
   self-repository:
     ignore:
       - scheduled-failure.yml
+      - restore-drill.yml
+      - dora.yml
       - scorecard.yml
       - codeql.yml
       - osv-scanner.yml
@@ -35,6 +37,8 @@ rules:
       - deploy-status.yml
   secrets-inherit:
     ignore:
+      - restore-drill.yml
+      - dora.yml
       - scorecard.yml
       - codeql.yml
       - osv-scanner.yml

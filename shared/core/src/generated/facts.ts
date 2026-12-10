@@ -53,11 +53,6 @@ export const facts = {
             "R2_ACCESS_KEY_ID",
             "R2_SECRET_ACCESS_KEY",
         ],
-        backupRead: [
-            "R2_ACCOUNT_ID",
-            "R2_ACCESS_KEY_ID",
-            "R2_SECRET_ACCESS_KEY",
-        ],
         heartbeat: ["HEARTBEAT_URLS"],
     },
     environments: {
@@ -72,16 +67,6 @@ export const facts = {
             branches: ["main"],
             secrets: ["HEARTBEAT_URLS"],
             variables: ["BOT_APP_CLIENT_ID"],
-        },
-        "restore-drill": {
-            repository: "cocreiamo",
-            branches: ["main"],
-            secrets: [
-                "R2_ACCOUNT_ID",
-                "R2_ACCESS_KEY_ID",
-                "R2_SECRET_ACCESS_KEY",
-            ],
-            variables: ["R2_BUCKET", "GOOGLE_SERVICE_ACCOUNT"],
         },
         "audit-archive": {
             repository: "cocreiamo",
@@ -840,6 +825,82 @@ export const facts = {
                 {
                     name: "an action that opens an issue on failure",
                     url: "https://github.com/JasonEtco/create-an-issue",
+                    read: "2026-12-10",
+                },
+            ],
+        },
+        ".github/tools/src/bin/heartbeat-ping.ts": {
+            purpose:
+                "Tells the heartbeat service that a scheduled workflow ended well, with the address of that workflow only",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "A ping is one request to an address kept as a secret; the check of the address and the retries are the whole command, and curl in a workflow step would be logic in YAML or shell",
+            alternatives: [
+                {
+                    name: "a curl step as the Healthchecks documentation shows",
+                    url: "https://healthchecks.io/docs/http_api/",
+                    read: "2026-12-09",
+                },
+                {
+                    name: "the Healthchecks slug addresses with one ping key",
+                    url: "https://healthchecks.io/docs/slug_urls/",
+                    read: "2026-12-09",
+                },
+            ],
+        },
+        "infrastructure/tools/src/bin/pipeline-heartbeat-handover.ts": {
+            purpose:
+                "Hands the addresses of the heartbeats, read from the state of the unit that declares them, to one secret of an Environment without printing them",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "The pipeline's own handover (pipeline-handover) writes credentials of secrets/apply/ and never an output of a state; this one reads one output and sets one secret through the input of gh",
+            alternatives: [
+                {
+                    name: "the handover of the pipeline (secrets/handovers)",
+                    url: "https://cli.github.com/manual/gh_secret_set",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "the GitHub provider's environment secret resource in the unit",
+                    url: "https://registry.opentofu.org/providers/integrations/github/latest/docs/resources/actions_environment_secret",
+                    read: "2026-12-10",
+                },
+            ],
+        },
+        "shared/tools/src/bin/github-restore-drill.ts": {
+            purpose:
+                "Reads the age identity of the backups from Secret Manager with a federated token, hands it to the check of the backup as a private file and removes it",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "No action both reads a secret of Secret Manager into a private file and removes it when a later step fails; google-github-actions/get-secretmanager-secrets would put the value in an output of the job",
+            alternatives: [
+                {
+                    name: "google-github-actions/get-secretmanager-secrets",
+                    url: "https://github.com/google-github-actions/get-secretmanager-secrets",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "the REST interface of Secret Manager through curl in a step",
+                    url: "https://cloud.google.com/secret-manager/docs/reference/rest/v1/projects.secrets.versions/access",
+                    read: "2026-12-10",
+                },
+            ],
+        },
+        "shared/tools/src/bin/dora-report.ts": {
+            purpose:
+                "Computes the four DORA measures per week from the deploy runs on main and the merged pull requests of GitHub",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "The maintained tools read the measures from a hosted service or a database with its own agent; the monorepo has two sources, both on GitHub, and a definition of its own (what a deployment is), so the command is a pure computation over what `gh api` returns",
+            alternatives: [
+                {
+                    name: "Four Keys of Google",
+                    url: "https://github.com/dora-team/fourkeys",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "the DORA metrics of GitHub's own insights",
+                    url: "https://docs.github.com/en/actions/administering-github-actions/viewing-github-actions-metrics",
                     read: "2026-12-10",
                 },
             ],
