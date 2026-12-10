@@ -898,7 +898,7 @@ controls: {
 		"params": {}
 	}
 	"every-security-policy-names-private-reporting": {
-		"title": "A coordinated disclosure policy is published in SECURITY.md and security.txt with timeline, scope, safe harbour, support period and the working address security@cocreiamo.com, including the CRA 24h/72h and GDPR 72h procedures."
+		"title": "A coordinated disclosure policy is published in SECURITY.md and security.txt with timeline, scope, safe harbour, support period and a working security mailbox, including the CRA 24h/72h and GDPR 72h procedures."
 		"scf": [
 			"TDA-06.3",
 			"TDA-07",
