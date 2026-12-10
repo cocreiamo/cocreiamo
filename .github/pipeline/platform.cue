@@ -26,6 +26,13 @@ _cloudSignIn: [
 	},
 ]
 
+// The Atlas CLI, for the comparison of the D1 schemas with their migrations (the plan runs it). The bot token of Atlas Cloud
+// is a secret of the Environment plan.
+_atlasSetup: #Use & {
+	uses: actions.setupAtlas.uses
+	with: {"cloud-token": "${{ secrets.ATLAS_CLOUD_TOKEN }}"}
+}
+
 // The artifact of the plan holds encrypted files only: anyone signed in to GitHub can download it.
 _artifact: {for n in ["plan", "apply"] {
 	(n): #Use & {
@@ -69,7 +76,7 @@ planWorkflow: #Workflow & {
 			harden,
 			#Checkout & {with: {"fetch-depth": 0}},
 			installTools.infrastructure,
-		], _cloudSignIn, [
+		], _cloudSignIn, [_atlasSetup], [
 			#Run & {run: "mise run pipeline:plan -- --affected"},
 			_planArtifact,
 			#Run & {
@@ -131,7 +138,7 @@ applyWorkflow: #Workflow & {
 				#Checkout & {with: {"fetch-depth": 2}},
 				installTools.infrastructure,
 				#Run & {id: "handover", run: "mise run //:pipeline:detect-handover -- infrastructure"},
-			], _cloudSignIn, [
+			], _cloudSignIn, [_atlasSetup], [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				// Who approves (ADR-0021): the maintainer, unless the switch in doors.toml is on, the plan has no
 				// destroy, replace, import or one-way door, nothing the apply runs from changed, and the reviewer
@@ -212,7 +219,7 @@ driftWorkflow: #Workflow & {
 				harden,
 				checkout,
 				installTools.infrastructure,
-			], _cloudSignIn, [
+			], _cloudSignIn, [_atlasSetup], [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				_planArtifact,
 				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found .cache/pipeline/summary.md"},

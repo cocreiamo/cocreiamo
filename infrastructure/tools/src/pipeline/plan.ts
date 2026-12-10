@@ -23,6 +23,7 @@ import { parseJsonText } from "../../../../shared/core/src/index.ts";
 import { type AppsResult, checkApps } from "./apps.ts";
 import { classifyMain } from "./classify.ts";
 import { capturing, type Context, finish, writeOutput } from "./context.ts";
+import { checkD1, type D1Result } from "./d1-drift.ts";
 import { showDiagnostics } from "./diagnostics.ts";
 import {
     credentials,
@@ -37,12 +38,14 @@ import { type Plan, planSummary } from "./summary.ts";
 
 export interface PlanDependencies {
     readonly apps: (context: Context) => Promise<AppsResult>;
+    readonly d1: (context: Context) => Promise<D1Result>;
     readonly classify: (context: Context, argv: readonly string[]) => number;
     readonly diagnostics: (context: Context, argv: readonly string[]) => number;
 }
 
 export const planDependencies: PlanDependencies = {
     apps: checkApps,
+    d1: (context) => checkD1(context),
     classify: (context, argv) => classifyMain(context, argv),
     diagnostics: (context, argv) => showDiagnostics(context, argv),
 };
@@ -150,6 +153,11 @@ export function plan(
         appendFileSync(summary, `### Apps\n\n${apps.lines.join("\n")}\n`);
         if (apps.code !== 0) status = 1;
 
+        // The schemas of the D1 databases (R-D1) read the databases, not the plan.
+        const d1 = await dependencies.d1(context);
+        appendFileSync(summary, `\n### D1 schemas\n\n${d1.lines.join("\n")}\n`);
+        if (d1.code !== 0) status = 1;
+
         // Whether the pipeline may approve the apply by itself (ADR-0021). Only the plan of a merge
         // to main is classified: that is the commit an apply runs from.
         if (context.env["GITHUB_EVENT_NAME"] === "push") {
@@ -173,7 +181,9 @@ export function plan(
         rmSync(join(out, "json"), { recursive: true, force: true });
 
         const changes =
-            readFileSync(unitsFile, "utf8") !== "" || apps.code !== 0;
+            readFileSync(unitsFile, "utf8") !== "" ||
+            apps.code !== 0 ||
+            d1.code !== 0;
         writeOutput(context, `changes=${changes ? "true" : "false"}`);
         return status;
     });
