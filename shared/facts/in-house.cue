@@ -2,7 +2,7 @@
 // Worker. A component is built only when no adopted tool, official schema, maintained open-source
 // tool or named pattern fits; the entry says what was considered and the verdict
 // (shared/skills/adopting-before-building/SKILL.md). The contract test
-// shared/tools/tests/in-house.test.ts fails on a component with no entry, an entry that points at
+// shared/tools/tests/tree/in-house.test.ts fails on a component with no entry, an entry that points at
 // nothing, and an entry under review past its next_check.
 package facts
 
