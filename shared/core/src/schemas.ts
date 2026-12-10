@@ -44,3 +44,18 @@ export function validate<N extends SchemaName>(
         `${first?.message ?? "does not match"} (schema ${name})`,
     );
 }
+
+const checker = new Ajv({ allErrors: true, strict: false });
+
+/** The faults of `value` against the schema in the file `schemaFile` (draft-07, the draft of shared/schemas), one line per fault; empty when it matches. */
+export function faultsAgainst(schemaFile: string, value: unknown): string[] {
+    const check = checker.compile(
+        JSON.parse(readFileSync(schemaFile, "utf8")) as object,
+    );
+    checker.removeSchema();
+    if (check(value)) return [];
+    return (check.errors ?? []).map(
+        (error) =>
+            `${error.instancePath || "/"} ${error.message ?? "does not match"}`,
+    );
+}
