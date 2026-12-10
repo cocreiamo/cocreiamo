@@ -14,7 +14,9 @@ const startedByWorkflowRun = (yaml: string): boolean =>
 export function previewFaults(workflows: Record<string, string>): string[] {
     const faults: string[] = [];
     for (const [name, yaml] of Object.entries(workflows)) {
-        if (!/secrets\.PREVIEW_R2_/.test(yaml)) continue;
+        // A caller that only hands the token to a reusable workflow, by name, holds it in no step of its own;
+        // the rule on callers below covers it.
+        if (!/^\s+steps:[\s\S]*secrets\.PREVIEW_R2_/m.test(yaml)) continue;
         if (!/^on:\s*\n\s+workflow_call:/m.test(yaml)) faults.push(`${name}: reads the preview token and is not reusable`);
         for (const block of yaml.split(/uses: actions\/checkout@/).slice(1))
             if (!/with:[\s\S]*?repository: cocreiamo\/cocreiamo/.test(block.split(/\n\s+- /)[0] ?? ""))
@@ -50,5 +52,10 @@ describe("the workflow that holds the token of a preview", () => {
             1,
         );
         assert.equal(previewFaults({ "p.yml": publisher.replace("[1-9][0-9]{0,8}", "x"), "c.yml": caller("workflow_run") }).length, 1);
+        const passes = (trigger: string): string => `${caller(trigger)}    secrets:\n      K: \${{ secrets.PREVIEW_R2_KEY }}\n`;
+        assert.deepEqual(previewFaults({ "p.yml": publisher, "c.yml": passes("workflow_run") }), []);
+        assert.equal(previewFaults({ "p.yml": publisher, "c.yml": passes("pull_request") }).length, 1);
+        const reads = `${caller("workflow_run")}  b:\n    steps:\n      - run: x\n        env:\n          K: \${{ secrets.PREVIEW_R2_KEY }}\n`;
+        assert.ok(previewFaults({ "p.yml": publisher, "c.yml": reads }).includes("c.yml: reads the preview token and is not reusable"));
     });
 });
