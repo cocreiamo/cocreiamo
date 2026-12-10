@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 
-import { cappedCommand } from "../src/bin/capped.ts";
+import { cappedCommand, withLocalConfig } from "../src/bin/capped.ts";
 
 test("a command runs under a scope with the cap where systemd-run is, and as it is in CI", () => {
     const command = ["npm", "test"];
@@ -14,4 +14,24 @@ test("a command runs under a scope with the cap where systemd-run is, and as it 
     expect(capped.join(" ")).toContain("TasksMax=2500");
     expect(capped.join(" ")).toContain("MemoryMax=8G");
     expect(capped.slice(-3)).toEqual(["--", "npm", "test"]);
+});
+
+test("a local Bazel build or test takes the local configuration, CI and other commands never", () => {
+    const test_ = ["bazelisk", "test", "//..."];
+    expect(withLocalConfig(test_, {})).toEqual([
+        "bazelisk",
+        "test",
+        "--config=local",
+        "//...",
+    ]);
+    expect(
+        withLocalConfig(["bazel", "--output_base=/x", "build", "//a"], {}),
+    ).toEqual(["bazel", "--output_base=/x", "build", "--config=local", "//a"]);
+    expect(withLocalConfig(test_, { CI: "true" })).toEqual(test_);
+    expect(withLocalConfig(["bazelisk", "query", "//..."], {})).toEqual([
+        "bazelisk",
+        "query",
+        "//...",
+    ]);
+    expect(withLocalConfig(["npm", "test"], {})).toEqual(["npm", "test"]);
 });

@@ -119,9 +119,14 @@ inHouse: {
 	"shared/tools/src/bin/github-export-backup.ts":                       _seed & {purpose: "The typed command github-export-backup of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-pre-bash.ts":                              _seed & {purpose: "The typed command hook-pre-bash of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-bare-python.ts":                    _seed & {purpose: "The typed command hook-refuse-bare-python of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/hook-refuse-door-without-decision.ts":          _seed & {purpose: "The typed command hook-refuse-door-without-decision of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/hook-refuse-heavy-local-run.ts":                _seed & {purpose: "The typed command hook-refuse-heavy-local-run of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/hook-refuse-hook-bypass.ts": _seed & {purpose: "The typed command hook-refuse-hook-bypass of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/hook-refuse-push-during-heavy-run.ts":          _seed & {purpose: "The typed command hook-refuse-push-during-heavy-run of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-github-polling.ts":                 _seed & {purpose: "The typed command hook-refuse-github-polling of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-recursive-rm-of-temporary-root.ts": _seed & {purpose: "The typed command hook-refuse-recursive-rm-of-temporary-root of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-sleep-loop.ts":                     _seed & {purpose: "The typed command hook-refuse-sleep-loop of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/licence-default-check.ts":                      _seed & {purpose: "The typed command licence-default-check of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/interfaces-check.ts":                           _seed & {purpose: "The typed command interfaces-check of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/language-tool.ts":                              _seed & {purpose: "The typed command language-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/lots-tool.ts":                                  _seed & {purpose: "The typed command lots-tool of shared/tools; purpose to be written by the census"}

@@ -11,6 +11,30 @@ export const MEMORY_MAX = "8G";
 /** Two hours: a full build of a cold cache is long, and a hang is not allowed to be longer. */
 const LIMIT_MS = 2 * 60 * 60 * 1000;
 
+const BAZEL_BUILDS = ["build", "test", "run", "coverage"];
+
+/** A local Bazel build or test takes the `local` configuration of `.bazelrc`, which caps its memory and processors natively; CI never does, the runner being the cap. */
+export function withLocalConfig(
+    command: readonly string[],
+    env: NodeJS.ProcessEnv,
+): string[] {
+    const program = (command[0] ?? "").split("/").pop();
+    if (
+        env["CI"] === "true" ||
+        env["GITHUB_ACTIONS"] === "true" ||
+        (program !== "bazel" && program !== "bazelisk")
+    )
+        return [...command];
+    const at = command.findIndex((word, i) => i > 0 && !word.startsWith("-"));
+    if (at < 0 || !BAZEL_BUILDS.includes(command[at] ?? ""))
+        return [...command];
+    return [
+        ...command.slice(0, at + 1),
+        "--config=local",
+        ...command.slice(at + 1),
+    ];
+}
+
 /** The command to start: the given one, wrapped in a scope when the cap can be set. */
 export function cappedCommand(
     command: readonly string[],
@@ -47,7 +71,7 @@ if (import.meta.main) {
             stdio: "ignore",
         });
         const [program, ...args] = cappedCommand(
-            command,
+            withLocalConfig(command, process.env),
             process.env,
             probe.status === 0,
         );

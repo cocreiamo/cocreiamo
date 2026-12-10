@@ -31,9 +31,6 @@ pending = [
   # Naming live discovery proves each formula example creatable, in a scratch repository
   # (learning 2026-11-29-a-branch-formula-was-accepted-with-an-example-that-cannot-exist).
   "test_formula_examples_are_creatable",
-  # A session hook refuses a listed door command unless a decision with authorises
-  # <door id>:session exists (learning 2026-11-28-one-way-doors-session-hook).
-  "test_door_command_refused_without_session_decision",
   # Requirements written by the reverse extraction of 2026-12-03 (founder decision 59): each is
   # verified by the review until the check named by its work item exists.
   # Verified by the review of each pull request until a check reads the text; the real names cannot be listed in a public check, so the check is designed first.

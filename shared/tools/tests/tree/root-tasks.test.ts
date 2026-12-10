@@ -307,6 +307,35 @@ describe("pre-commit", () => {
     });
 });
 
+describe("pre-commit is light", () => {
+    const wholeCheck = (commands: readonly string[]) =>
+        commands.some((command) => /mise run [\w:/]*check\b/.test(command));
+
+    test("test_the_pre_commit_hook_runs_only_the_tests_related_to_the_staged_files", () => {
+        formatters();
+        stand.add("oxlint");
+        stand.add("npx");
+        const commands = commandsOf("pre-commit");
+        expect(wholeCheck(commands)).toBe(false);
+        mkdirSync(join(repo, "shared/tools/src"), { recursive: true });
+        stage({ "shared/tools/src/x.ts": "export const x = 1;\n" });
+        const result = runCommands(stand, commands, repo);
+        expect(result.status, result.stderr).toBe(0);
+        expect(stand.calls("oxlint")).toEqual(["shared/tools/src/x.ts"]);
+        expect(stand.calls("npx")).toEqual(["vitest related --run src/x.ts"]);
+    });
+
+    test("test_the_pre_commit_hook_runs_only_the_tests_related_to_the_staged_files_detects_violation", () => {
+        const heavy = [
+            ...commandsOf("pre-commit"),
+            "mise run typed:check",
+            "mise run check",
+        ];
+        expect(wholeCheck(commandsOf("pre-commit"))).toBe(false);
+        expect(wholeCheck(heavy)).toBe(true);
+    });
+});
+
 // ---- hooks ------------------------------------------------------------------------------------
 
 const HOOKS = ["pre-commit", "commit-msg", "pre-push", "post-merge"];

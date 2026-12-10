@@ -1,5 +1,7 @@
 version = 1
 
+# Departs from AGPL-3.0-only: this folder states its own licence, AGPL-3.0-or-later, in this file; the reason is for the founder to confirm.
+
 # The core is open source. ee/ is added here with its own licence when its text is in LICENSES/.
 [[annotations]]
 path = "**"

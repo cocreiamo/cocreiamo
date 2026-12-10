@@ -24,4 +24,5 @@ This repository holds, in folders, what used to be separate repositories. Work i
 - Every change is a pull request with a Conventional Commits title; commits are signed and keep the `Co-Authored-By` trailer; merge, never rebase, never force push. Integrate continuously: merge main at every step, keep branches short, never resolve a generated or lock file by hand (a merge driver writes it again), and fetch and merge before each push to a branch others push to (`shared/skills/integrating-continuously/SKILL.md`).
 - Never write a secret, a person's name or a real tenant name here: the repository is public. Never decrypt `*.enc.yaml`.
 - A workflow marked DISABLED in its first lines stays disabled until the round that rebinds its credentials; do not enable it.
+- Locally run only the tests of the files you touched; the full verification belongs to CI (`shared/skills/verifying-hosted-first/SKILL.md`, rule 19).
 - When a check blocks an action, do not work around it; report it.

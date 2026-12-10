@@ -435,6 +435,11 @@ const CHECKS: Record<string, readonly string[]> = {
         "testsDeclareTheirIndependence",
         "workersFollowTheDeclaredCapacity",
         "hookRefusesPlatformPolling",
+        "doorCommandIsRefusedWithoutSessionDecision",
+        "aPushIsRefusedWhileAHeavyRunOfTheBranchIsInProgress",
+        "anAgentSessionRunsOnlyTheTestsOfTheFilesItTouched",
+        "thePreCommitHookRunsOnlyTheTestsRelatedToTheStagedFiles",
+        "aHookBypassIsRefusedToAnAgentSession",
         "hooksFollowTheNeutralContract",
         "agentAdapterOnlyTranslates",
         "installedAdaptersMatchTheirSource",
@@ -514,6 +519,9 @@ const CHECKS: Record<string, readonly string[]> = {
         "findingsCarryTypeLocationAndScenario",
     ],
     "mise run licenses:check": ["R7"],
+    "mise run licenses:default-check": [
+        "aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture",
+    ],
     "mise run workflows:check": [
         "R8",
         "R9",

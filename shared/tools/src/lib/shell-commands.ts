@@ -144,6 +144,20 @@ export function wordText(word: Word): string {
     return word.map((part) => partText(part, false)).join("");
 }
 
+function assignedName(node: JsonObject): string {
+    const name = node["Name"];
+    return isObject(name) ? stringField(name, "Value") : "";
+}
+
+function isAssignment(node: JsonObject): boolean {
+    return (
+        node["Type"] === undefined &&
+        isObject(node["Name"]) &&
+        isObject(node["Value"]) &&
+        assignedName(node) !== ""
+    );
+}
+
 interface Found {
     readonly inLoop: boolean;
     readonly words: readonly string[];
@@ -197,6 +211,17 @@ function walkCommands(
         walkCommands(command["Args"], inLoop, found);
         walkCommands(command["Assigns"], inLoop, found);
         walkCommands(node["Redirs"], inLoop, found);
+    } else if (isAssignment(node)) {
+        // A variable assigned before a command, or by export or declare: seen as a command of one word,
+        // `NAME=value`, so that a hook can judge what a command is run with (LEFTHOOK=0).
+        const value = node["Value"];
+        const text = isObject(value) ? wordText(readWord(value)) : "";
+        found.push({
+            inLoop,
+            words: [`${assignedName(node)}=${text}`],
+            stdin: "",
+        });
+        walkCommands(value, inLoop, found);
     } else if (node["Type"] === "ForClause") {
         walkCommands(node["Loop"], inLoop, found);
         walkCommands(node["Do"], true, found);
@@ -398,6 +423,11 @@ function parseText(
     for (const found of commandsOfTree(shfmt(text))) {
         const stripped = stripWrappers(found.words);
         const inLoop = outer || found.inLoop || stripped.wrappedLoop;
+        // What `env` sets for the command is read as the assignments of a shell are: one word, NAME=value.
+        if (programOf(found.words[0]) === "env")
+            for (const word of found.words.slice(1))
+                if (/^[A-Za-z_]\w*=/.test(word))
+                    commands.push({ words: [word], inLoop });
         if (stripped.envSplit !== "") {
             parseText(stripped.envSplit, inLoop, depth + 1, shfmt, commands);
             continue;

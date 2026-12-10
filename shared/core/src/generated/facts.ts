@@ -598,6 +598,38 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/hook-refuse-door-without-decision.ts": {
+            purpose:
+                "The typed command hook-refuse-door-without-decision of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/hook-refuse-heavy-local-run.ts": {
+            purpose:
+                "The typed command hook-refuse-heavy-local-run of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/hook-refuse-hook-bypass.ts": {
+            purpose:
+                "The typed command hook-refuse-hook-bypass of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/hook-refuse-push-during-heavy-run.ts": {
+            purpose:
+                "The typed command hook-refuse-push-during-heavy-run of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "shared/tools/src/bin/hook-refuse-github-polling.ts": {
             purpose:
                 "The typed command hook-refuse-github-polling of shared/tools; purpose to be written by the census",
@@ -617,6 +649,14 @@ export const facts = {
         "shared/tools/src/bin/hook-refuse-sleep-loop.ts": {
             purpose:
                 "The typed command hook-refuse-sleep-loop of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/licence-default-check.ts": {
+            purpose:
+                "The typed command licence-default-check of shared/tools; purpose to be written by the census",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",

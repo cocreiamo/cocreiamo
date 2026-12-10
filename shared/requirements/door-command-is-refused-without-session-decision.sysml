@@ -15,7 +15,7 @@ package DoorCommandIsRefusedWithoutSessionDecision {
 
     satisfy doorCommandIsRefusedWithoutSessionDecision by toolchain;
 
-    verification def test_door_command_refused_without_session_decision {
+    verification def test_door_command_is_refused_without_session_decision {
         subject tools : Toolchain;
         objective { verify doorCommandIsRefusedWithoutSessionDecision; }
     }

@@ -22,7 +22,11 @@ import { judgeText } from "../../src/lib/hook-run.ts";
 import {
     HOOKS,
     refuseBarePython,
+    refuseDoorWithoutDecision,
     refuseGithubPolling,
+    refuseHeavyLocalRun,
+    refuseHookBypass,
+    refusePushDuringHeavyRun,
     refuseRecursiveRmOfTemporaryRoot,
     refuseSleepLoop,
 } from "../../src/lib/hooks.ts";
@@ -272,6 +276,11 @@ const real: ContractInput = {
         refuseSleepLoop,
         refuseBarePython,
         refuseGithubPolling,
+        // Their tables are in hooks-session.test.ts.
+        refuseDoorWithoutDecision,
+        refuseHeavyLocalRun,
+        refuseHookBypass,
+        refusePushDuringHeavyRun,
     ].map((hook) => hook.name),
     allowsEmpty: Object.fromEntries(
         HOOKS.map((hook) => [hook.name, judgeText(hook, "") === undefined]),
@@ -341,6 +350,8 @@ describe("the binaries run as the tools call them", () => {
             ["hook-refuse-bare-python.ts", "python3 x.py"],
             ["hook-refuse-github-polling.ts", "gh run watch 1"],
             ["hook-refuse-recursive-rm-of-temporary-root.ts", "rm -rf /tmp"],
+            ["hook-refuse-door-without-decision.ts", "gh release delete v1"],
+            ["hook-refuse-heavy-local-run.ts", "mise run check"],
         ];
         for (const [file, command] of refusing) {
             const result = runBin(file, command);

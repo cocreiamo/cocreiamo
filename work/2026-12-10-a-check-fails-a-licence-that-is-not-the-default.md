@@ -3,13 +3,13 @@ id: "2026-12-10-a-check-fails-a-licence-that-is-not-the-default"
 scope: .
 title: "A check fails a repository whose licence differs from the default and does not declare the departure"
 type: work-item
-state: open
+state: done
+closed: "2026-12-10"
 owner: enabling
 author: "enabling / skill-intent"
 priority: low
 created: "2026-12-10"
-satisfies: none
-satisfies-reason: "the requirement is to be written with the check; the licence default is rule 1 of licensing-repositories"
+satisfies: [aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture]
 outcome: change
 links: []
 touches:
@@ -29,3 +29,4 @@ Acceptance: the check, its requirement and its companion exist; rule 1 of the sk
 ## Log
 
 - 2026-12-10T00:00Z opened by enabling / skill-intent
+- 2026-12-10T12:30Z done by enabling / checks: The check licenses:default-check (shared/tools/src/lib/licence-default.ts) fails a REUSE.toml that states a licence other than AGPL-3.0-only without a Departs from line; requirement aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture, its test and its companion exist; rule 1 of the skill is deleted from prose and rule 2 stays.

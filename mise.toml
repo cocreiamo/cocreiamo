@@ -63,6 +63,7 @@ SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64ba
 description = "The checks that span the folders: licences, secrets, workflows, the generated files, formatting and spelling of every file (they share no file they write, so they run together)"
 depends = [
   "licenses:check",
+  "licenses:default-check",
   "third_party:check",
   "workflows:check",
   "secrets:check",
@@ -95,6 +96,11 @@ description = "Check that every file states its licence and copyright"
 # After the install: `reuse` lists the ignored files once, at its start, so a node_modules that appears while it walks would be read as files of the repository.
 depends = ["typed:install"]
 run = "reuse lint"
+
+[tasks."licenses:default-check"]
+description = "Check that a repository whose licence is not the default declares the departure in its REUSE.toml"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/licence-default-check.ts" --root .'
 
 [tasks."third_party:check"]
 description = "Every folder of third_party/ carries a METADATA.toml (its upstream, the commit it is based on, its licence and our patches)"
@@ -277,14 +283,22 @@ git worktree prune
 '''
 
 [tasks."pre-commit"]
-description = "Git pre-commit hook: formatting and spelling of the staged files"
+description = "Git pre-commit hook: formatting, spelling and lint of the staged files, and the tests related to them; the full check belongs to CI"
 run = '''
 files=$(git diff --cached --name-only --diff-filter=ACMR)
 [ -n "$files" ] || exit 0
 echo "$files" | xargs prettier --check --ignore-unknown
 echo "$files" | grep -E '\.toml$' | xargs -r taplo fmt --check
 echo "$files" | xargs typos
-if echo "$files" | grep -qE '\.(ts|cue)$|^shared/schemas/'; then mise run typed:check; fi
+ts=$(echo "$files" | grep -E '\.(ts|tsx)$' || true)
+if [ -n "$ts" ]; then
+  echo "$ts" | xargs oxlint
+  # The tests related to the staged files, per package (a package with a vitest configuration); the whole suite is CI's.
+  for package in $(echo "$ts" | grep -E '^(shared/tools|shared/core|\.github/tools|services/[a-z-]+)/' | cut -d/ -f1-2 | sort -u); do
+    related=$(echo "$ts" | grep "^$package/" | sed "s|^$package/||")
+    (cd "$package" && echo "$related" | xargs npx vitest related --run)
+  done
+fi
 '''
 
 [tasks."commit-msg"]
