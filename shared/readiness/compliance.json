@@ -7044,6 +7044,413 @@
                     "evidence": ["pending:test"]
                 }
             }
+        },
+        "wcag-2.2-aa-eaa": {
+            "version": "WCAG 2.2 (W3C Recommendation 2024-12-12), Directive (EU) 2019/882",
+            "items": {
+                "WCAG-1.1.1": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.2.1": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.2.2": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.2.3": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.2.4": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.2.5": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.3.1": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.3.2": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.3.3": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.3.4": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.3.5": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.1": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.2": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.3": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.4": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.5": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.10": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.11": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.12": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-1.4.13": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.1.1": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.1.2": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.1.4": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.2.1": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.2.2": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.3.1": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.1": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.2": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.3": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.4": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.5": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.6": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.7": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.4.11": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.5.1": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.5.2": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.5.3": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.5.4": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.5.7": {
+                    "control": "built-site-output-has-no-gesture-motion-timing-or-shortcut-barrier",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-2.5.8": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.1.1": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.1.2": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.2.1": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.2.2": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.2.3": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.2.4": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.2.6": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-browser-behaviour-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.3.1": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.3.2": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.3.3": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.3.4": {
+                    "control": "every-site-passes-the-wcag-2-2-aa-manual-review-before-release",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.3.7": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-3.3.8": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "WCAG-4.1.3": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EAA-4-5": {
+                    "control": "the-scope-decisions-of-the-regulations-are-recorded-and-reviewed-yearly",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "EAA-A1-III-b": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EAA-A1-III-c": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EAA-A1-III-d": {
+                    "control": "every-site-publishes-a-current-accessibility-statement-with-a-reachable-support-channel",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EAA-A1-IV-g1": {
+                    "control": "an-online-sale-is-offered-only-with-accessible-identification-payment-and-product",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}},{\"fact\":\"takes-payments\"}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "EAA-A1-IV-g2": {
+                    "control": "an-online-sale-is-offered-only-with-accessible-identification-payment-and-product",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}},{\"fact\":\"takes-payments\"}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}},{\"fact\":\"takes-payments\"}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "EAA-13-2": {
+                    "control": "every-site-publishes-a-current-accessibility-statement-with-a-reachable-support-channel",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EAA-13-3": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EAA-13-4": {
+                    "control": "an-accessibility-non-conformity-is-corrected-and-notified-to-the-authority",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "EAA-13-5": {
+                    "control": "an-accessibility-non-conformity-is-corrected-and-notified-to-the-authority",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "EAA-14-2": {
+                    "control": "accessibility-exemptions-are-never-claimed-without-a-documented-assessment",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "EAA-14-5": {
+                    "control": "accessibility-exemptions-are-never-claimed-without-a-documented-assessment",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "EAA-14-8": {
+                    "control": "accessibility-exemptions-are-never-claimed-without-a-documented-assessment",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
+                    "evidence": ["pending:periodic"]
+                }
+            }
         }
     }
 }
