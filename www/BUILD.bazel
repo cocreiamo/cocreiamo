@@ -1,4 +1,5 @@
 load("@aspect_rules_js//js:defs.bzl", "js_test")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:node.bzl", "node_package")
 load("//shared/bazel:typescript.bzl", "ts_project")
@@ -34,11 +35,12 @@ ts_project(
     ],
     no_emit = True,
     resolve_json_module = True,
-    tsconfig = "//:tsconfig",
+    tsconfig = ":tsconfig",
     visibility = ["//visibility:public"],
     deps = [
         ":node_modules/@grafana/faro-web-sdk",
         ":node_modules/@grafana/faro-web-tracing",
+        ":node_modules/@types/node",
         ":node_modules/esbuild",
         "//shared/core",
     ],
@@ -55,6 +57,16 @@ ts_project(
     ],
     no_emit = True,
     resolve_json_module = True,
-    tsconfig = "//:tsconfig",
-    deps = [":www"],
+    tsconfig = ":tsconfig",
+    deps = [
+        ":node_modules/@types/node",
+        ":www",
+    ],
+)
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = [":__subpackages__"],
+    deps = ["//:tsconfig"],
 )

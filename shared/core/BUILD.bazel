@@ -1,3 +1,4 @@
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
 load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 load("@npm//shared/core:vitest/package_json.bzl", vitest = "bin")
 load("//shared/bazel:node.bzl", "node_package")
@@ -60,7 +61,7 @@ ts_project(
     ],
     no_emit = True,
     resolve_json_module = True,
-    tsconfig = "//:tsconfig",
+    tsconfig = ":tsconfig",
     visibility = ["//visibility:public"],
     deps = [
         ":node_modules/@types/node",
@@ -89,11 +90,18 @@ ts_project(
     ],
     no_emit = True,
     resolve_json_module = True,
-    tsconfig = "//:tsconfig",
+    tsconfig = ":tsconfig",
     deps = [
         ":core",
         ":node_modules/@types/node",
         ":node_modules/jsonc-parser",
         ":node_modules/vitest",
     ],
+)
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = [":__subpackages__"],
+    deps = ["//:tsconfig"],
 )
