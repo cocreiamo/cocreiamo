@@ -338,3 +338,58 @@ run "a_watched_site_outside_the_zones_is_refused" {
 
   expect_failures = [var.watched_sites]
 }
+
+run "the_tagging_servers_run_as_they_were_adopted" {
+  command = plan
+
+  variables {
+    sites = {}
+    project = {
+      project_id      = "example-project"
+      project_name    = "Example"
+      billing_account = "000000-000000-000000"
+    }
+    server_side_tagging = {
+      container_config  = "opaque"
+      hostname          = "metrics.example.org"
+      startup_cpu_boost = true
+    }
+  }
+
+  assert {
+    condition     = toset(keys(google_cloud_run_v2_service.tagging)) == toset(["server", "preview"]) && google_cloud_run_v2_service.tagging["server"].location == "europe-west1"
+    error_message = "Each tenant with server-side tagging has a tagging server and a preview server, in the region they were made in."
+  }
+  assert {
+    condition     = google_cloud_run_v2_service.tagging["server"].template[0].scaling[0].max_instance_count == 2 && google_cloud_run_v2_service.tagging["server"].template[0].max_instance_request_concurrency == 1
+    error_message = "The servers scale as they were made: two instances at most, one request each."
+  }
+  assert {
+    condition     = one([for env in google_cloud_run_v2_service.tagging["preview"].template[0].containers[0].env : env.value if env.name == "RUN_AS_PREVIEW_SERVER"]) == "true" && one([for env in google_cloud_run_v2_service.tagging["server"].template[0].containers[0].env : env.value if env.name == "RUN_AS_PREVIEW_SERVER"]) == "false"
+    error_message = "Only the preview server runs as the preview server."
+  }
+  assert {
+    condition     = google_cloud_run_domain_mapping.tagging["this"].spec[0].route_name == "gtm-server"
+    error_message = "The tenant's name for the measurements reaches the tagging server."
+  }
+}
+
+run "tagging_at_a_name_outside_the_zones_is_refused" {
+  command = plan
+
+  variables {
+    sites = {}
+    project = {
+      project_id      = "example-project"
+      project_name    = "Example"
+      billing_account = "000000-000000-000000"
+    }
+    server_side_tagging = {
+      container_config  = "opaque"
+      hostname          = "metrics.elsewhere.test"
+      startup_cpu_boost = false
+    }
+  }
+
+  expect_failures = [var.server_side_tagging]
+}

@@ -10,6 +10,7 @@ export const SECTIONS = {
     catch_all: ["enabled", "forward_to"],
     company_sending: ["mail_from_label", "zone"],
     project: ["billing_account", "labels", "project_id", "project_name"],
+    server_side_tagging: ["container_config", "hostname", "startup_cpu_boost"],
     records: [
         "comment",
         "content",
@@ -70,7 +71,10 @@ export function cellFaults(data: unknown): string[] {
             continue;
         }
         // company_sending and project hold their fields directly; the others hold one entry per key.
-        const direct = section === "company_sending" || section === "project";
+        const direct =
+            section === "company_sending" ||
+            section === "project" ||
+            section === "server_side_tagging";
         const entries: [string, unknown][] = direct
             ? [[section, body]]
             : Object.entries(body);

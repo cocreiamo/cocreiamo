@@ -207,3 +207,22 @@ variable "contract_file" {
   type        = string
   default     = null
 }
+
+variable "server_side_tagging" {
+  description = "Server-side tagging of the tenant's site, in its project (docs/server-side-tagging.md): the configuration of the tenant's tag manager container, the name of the tenant's domain the site sends its measurements to, and whether the servers start with more processor."
+  type = object({
+    container_config  = string
+    hostname          = string
+    startup_cpu_boost = bool
+  })
+  default = null
+
+  validation {
+    condition     = var.server_side_tagging == null || var.project != null
+    error_message = "Server-side tagging runs in the tenant's project: a cell without one has none."
+  }
+  validation {
+    condition     = var.server_side_tagging == null || anytrue([for zone in var.zones : try(var.server_side_tagging.hostname == zone.name || endswith(var.server_side_tagging.hostname, ".${zone.name}"), false)])
+    error_message = "The tagging server answers at a name of a zone of this cell."
+  }
+}

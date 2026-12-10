@@ -170,7 +170,25 @@ generate "imports" {
     import {
       for_each = local.project
       to       = google_project_iam_audit_config.all[each.key]
-      id       = "$${each.value.project_id} allServices"
+      id       = "${each.value.project_id} allServices"
+    }
+
+    import {
+      for_each = local.tagging
+      to       = google_cloud_run_v2_service.tagging[each.key]
+      id       = "projects/${var.project.project_id}/locations/${local.tagging_region}/services/${each.value.name}"
+    }
+
+    import {
+      for_each = length(local.tagging) == 0 ? {} : { this = true }
+      to       = google_project_service.run[each.key]
+      id       = "${var.project.project_id}/run.googleapis.com"
+    }
+
+    import {
+      for_each = length(local.tagging) == 0 ? {} : { this = var.server_side_tagging.hostname }
+      to       = google_cloud_run_domain_mapping.tagging[each.key]
+      id       = "locations/${local.tagging_region}/namespaces/${var.project.project_id}/domainmappings/${each.value}"
     }
   IMPORTS
 }
