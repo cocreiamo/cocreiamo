@@ -30,6 +30,11 @@ jobs:
         with:
           folder: .
           mise-version: 2026.11.16
+      - name: Take the series of the open pull request
+        env:
+          BRANCH: metrics/series
+          TAKE: architecture/metrics/series.csv
+        run: mise run //:pull-request:fetch
       - name: Append the last complete week
         run: mise run //:metrics:week
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

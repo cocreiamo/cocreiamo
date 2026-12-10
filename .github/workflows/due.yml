@@ -35,6 +35,11 @@ jobs:
         with:
           folder: .
           mise-version: 2026.11.16
+      - name: Take the records of the open pull request
+        env:
+          BRANCH: due/scan
+          TAKE: work
+        run: mise run //:pull-request:fetch
       - name: Scan
         run: mise run //:due:records
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

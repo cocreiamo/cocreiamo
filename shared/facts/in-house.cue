@@ -126,6 +126,34 @@ inHouse: {
 			{name: "D2", url: "https://d2lang.com/", read: "2026-12-10"},
 		]
 	}
+	"infrastructure/tools/src/models/architecture.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Reads architecture.toml and finds a node of a kind with no group or an edge to nowhere"
+		reason:     "A guard, kept by the decision of 2026-12-10: no vendor tool checks our map file; it is not a reader of the requirements model"
+		alternatives: [
+			{name: "Structurizr or D2 from architecture.toml", url: "https://d2lang.com/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/models/by-hand.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Reads the register of things configured by hand and the deadlines, with typed accessors"
+		reason:     "A guard, kept by the decision of 2026-12-10: the register is our own format and no tool reads it"
+		alternatives: [
+			{name: "OSCAL catalogs", url: "https://github.com/oscal-compass/compliance-trestle", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/models/cell-inputs.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Checks that the inputs of every cell have the typed structure and every value is encrypted"
+		reason:     "A guard, kept by the decision of 2026-12-10: it is the only test that an inputs file holds no value in clear; sops filestatus and gitleaks do not know the structure of a cell"
+		alternatives: [
+			{name: "sops filestatus", url: "https://github.com/getsops/sops", read: "2026-12-10"},
+			{name: "gitleaks", url: "https://github.com/gitleaks/gitleaks", read: "2026-12-10"},
+		]
+	}
 	"infrastructure/tools/src/bin/pipeline-apply.ts": {
 		verdict:    "build"
 		owner_role: "platform"

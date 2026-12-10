@@ -4,10 +4,14 @@ import { join } from "node:path";
 
 import { expect } from "vitest";
 
-import { driftReport } from "../../src/pipeline/drift-report.ts";
+import { driftReport, logOf } from "../../src/pipeline/drift-report.ts";
 import { fake, tree, variant } from "./support.ts";
 
-function run() {
+const OLD_NAME = "work/2026-12-01-drift-the-resources-differ-from-the-code.md";
+const OLD_RECORD = "---\n\n# X\n\n## Log\n\n- old\n";
+
+/** `held`: whether the branch drift/open exists and holds the record of an earlier day. */
+function run(held = false) {
     const root = tree();
     const cwd = join(root, "tree");
     mkdirSync(cwd);
@@ -16,8 +20,14 @@ function run() {
     const f = fake({
         root: cwd,
         env: { GITHUB_OUTPUT: output },
-        respond: (call) =>
-            call.program === "git" ? { status: 128 } : undefined,
+        respond: (call) => {
+            if (call.program !== "git") return undefined;
+            if (!held) return { status: 128 };
+            if (call.line.startsWith("git ls-tree"))
+                return { stdout: `${OLD_NAME}\n` };
+            if (call.line.startsWith("git show")) return { stdout: OLD_RECORD };
+            return { status: 0 };
+        },
     });
     return {
         f,
@@ -74,6 +84,14 @@ variant(
         expect(text).toContain("**dns**: no change");
         expect(text.trimEnd().split("\n").at(-1)).toMatch(/^- /);
         expect(readdirSync(join(first.cwd, "work"))).not.toContain("INDEX.md");
+
+        // A drift that lasts: the record of the branch keeps its day and its earlier lines.
+        const second = run(true);
+        expect(await second.done()).toBe(0);
+        expect(driftCallsFaults(second.f.calls.map((c) => c.line))).toEqual([]);
+        expect(outputs(second.output)["day"]).toBe("2026-12-01");
+        const kept = readFileSync(join(second.cwd, OLD_NAME), "utf8");
+        expect(kept).toContain("- old\n- 2026-12-09T10:20Z");
     },
     () => {
         expect(
@@ -88,5 +106,15 @@ variant(
         ).toBeGreaterThan(0);
         expect(driftCallsFaults(["gh issue create"]).length).toBeGreaterThan(0);
         expect(driftCallsFaults(["gh pr list --state open"])).toEqual([]);
+    },
+);
+
+variant(
+    "test_the_log_of_the_record_keeps_the_earlier_days",
+    () => {
+        expect(logOf("a\n\n## Log\n\n- one\n- two\n")).toBe("- one\n- two");
+    },
+    () => {
+        expect(logOf("no log here")).toBe("");
     },
 );

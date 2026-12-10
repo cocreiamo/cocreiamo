@@ -173,6 +173,8 @@ readinessWorkflow: #Workflow & {
 			harden,
 			_fullCheckout,
 			installTools.root,
+			// The open pull request's records are brought in, so the report compares with them and the run adds to them.
+			#Run & {name: "Take what the open pull request holds", env: {BRANCH: "readiness/weekly", TAKE: "shared/readiness work"}, run: "mise run //:pull-request:fetch"},
 			#Run & {name: "Report", env: GH_TOKEN: "${{ github.token }}", run: "mise run readiness:report -- --write"},
 			_botToken,
 			#Propose & {name: "Commit, signed, and open or update the pull request", with: {
@@ -290,6 +292,8 @@ dueWorkflow: #Workflow & {
 			harden,
 			_fullCheckout,
 			installTools.root,
+			// The records the open pull request holds count as filed: they are copied in, so the scan does not write them again under another day.
+			#Run & {name: "Take the records of the open pull request", env: {BRANCH: "due/scan", TAKE: "work"}, run: "mise run //:pull-request:fetch"},
 			#Run & {name: "Scan", run: "mise run //:due:records"},
 			_botToken,
 			// Nothing new is due: no change in work/, so no commit and no pull request.
@@ -369,6 +373,8 @@ metricsSeriesWorkflow: #Workflow & {
 			harden,
 			_fullCheckout,
 			installTools.root,
+			// The series is append-only: a week still in the open pull request stays in it.
+			#Run & {name: "Take the series of the open pull request", env: {BRANCH: "metrics/series", TAKE: "architecture/metrics/series.csv"}, run: "mise run //:pull-request:fetch"},
 			#Run & {name: "Append the last complete week", run: "mise run //:metrics:week"},
 			_botToken,
 			// The series holds the last week already: no change, so no commit and no pull request.
