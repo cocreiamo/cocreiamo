@@ -14,5 +14,6 @@ generated: "shared/core/src/generated/facts.ts": {
 		environments: facts.environments
 		clients:      facts.clients
 		inHouse:      facts.inHouse
+		ledger:       facts.ledger
 	}
 }

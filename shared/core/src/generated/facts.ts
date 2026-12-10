@@ -53,6 +53,12 @@ export const facts = {
             "R2_ACCESS_KEY_ID",
             "R2_SECRET_ACCESS_KEY",
         ],
+        ledgerRecord: [
+            "R2_ACCOUNT_ID",
+            "R2_ACCESS_KEY_ID",
+            "R2_SECRET_ACCESS_KEY",
+            "CLOUDFLARE_ANALYTICS_TOKEN",
+        ],
     },
     environments: {
         "deploy-sites": {
@@ -102,6 +108,17 @@ export const facts = {
             branches: ["main"],
             secrets: [],
             variables: [],
+        },
+        ledger: {
+            repository: "cocreiamo",
+            branches: ["main"],
+            secrets: [
+                "R2_ACCOUNT_ID",
+                "R2_ACCESS_KEY_ID",
+                "R2_SECRET_ACCESS_KEY",
+                "CLOUDFLARE_ANALYTICS_TOKEN",
+            ],
+            variables: ["R2_BUCKET", "LEDGER_APP_CLIENT_ID"],
         },
     },
     clients: {
@@ -654,6 +671,54 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/ledger-record.ts": {
+            purpose:
+                "Reads each source of usage the organization has (the GitHub usage report and workflow runs, the Cloudflare GraphQL analytics) for one day and appends its records to the metering ledger, one object per producer, written once",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "the store, the write-once and the validation are adopted: an R2 bucket under a lock, the conditional put of the aws command line, a JSON Schema checked by Ajv; what is built is only the mapping of each vendor's answer to the fields of the ledger, which no tool knows. Cloudflare Pipelines needs a producer too and keeps Iceberg tables that compaction rewrites; OpenMeter needs Kafka and ClickHouse and still needs a collector per source",
+            alternatives: [
+                {
+                    name: "Cloudflare Pipelines to R2 Data Catalog",
+                    url: "https://developers.cloudflare.com/r2/data-catalog/table-maintenance/",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "OpenMeter",
+                    url: "https://openmeter.io/docs",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "Workers Analytics Engine",
+                    url: "https://developers.cloudflare.com/analytics/analytics-engine/",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "R2 bucket locks",
+                    url: "https://developers.cloudflare.com/r2/buckets/bucket-locks/",
+                    read: "2026-12-10",
+                },
+            ],
+        },
+        "shared/tools/src/bin/ledger-report.ts": {
+            purpose:
+                "Computes from the metering ledger alone the monthly report of the cost per tenant and per service, and adds it to the ledger once",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "a sum grouped by two keys over a few thousand lines; a query engine (DuckDB, R2 SQL) would add a tool to read what a loop of the same code that validates the records already reads, and the FOCUS tooling of the FinOps Foundation converts a provider's export, which the ledger is not",
+            alternatives: [
+                {
+                    name: "R2 SQL",
+                    url: "https://developers.cloudflare.com/r2-sql/",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "FOCUS converters of the FinOps Foundation",
+                    url: "https://focus.finops.org/",
+                    read: "2026-12-10",
+                },
+            ],
+        },
         "shared/tools/src/bin/merge-drivers.ts": {
             purpose:
                 "Writes the git merge driver into the configuration, writes .gitattributes from the generator's output list, and writes again after a merge the generated and lock files the driver kept our side of",
@@ -837,6 +902,156 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+    },
+    ledger: {
+        version: 1,
+        fields: {
+            schema_version: {
+                kind: "count",
+                nullable: false,
+                focus: "",
+            },
+            timestamp: {
+                kind: "timestamp",
+                nullable: false,
+                focus: "ChargePeriodStart",
+            },
+            trace_id: {
+                kind: "trace",
+                nullable: false,
+                focus: "",
+            },
+            actor_id: {
+                kind: "identifier",
+                nullable: false,
+                focus: "",
+            },
+            tenant_id: {
+                kind: "codename",
+                nullable: false,
+                focus: "SubAccountId",
+            },
+            billing_tenant: {
+                kind: "codename",
+                nullable: false,
+                focus: "BillingAccountId",
+            },
+            node: {
+                kind: "identifier",
+                nullable: false,
+                focus: "ResourceId",
+            },
+            model: {
+                kind: "identifier",
+                nullable: true,
+                focus: "",
+            },
+            tokens_in: {
+                kind: "count",
+                nullable: true,
+                focus: "",
+            },
+            tokens_out: {
+                kind: "count",
+                nullable: true,
+                focus: "",
+            },
+            quantity: {
+                kind: "decimal",
+                nullable: true,
+                focus: "ConsumedQuantity",
+            },
+            unit: {
+                kind: "unit",
+                nullable: true,
+                focus: "ConsumedUnit",
+            },
+            cost: {
+                kind: "decimal",
+                nullable: true,
+                focus: "BilledCost",
+            },
+            currency: {
+                kind: "currency",
+                nullable: true,
+                focus: "BillingCurrency",
+            },
+            outcome: {
+                kind: "outcome",
+                nullable: false,
+                focus: "",
+            },
+        },
+        units: [
+            "minutes",
+            "requests",
+            "cpu-milliseconds",
+            "gigabyte-months",
+            "operations",
+            "tokens",
+        ],
+        currencies: ["EUR", "USD"],
+        outcomes: ["ok", "error", "timeout", "refused"],
+        start: "2026-12-10",
+        organizationTenant: "cocreiamo",
+        producers: {
+            "github-actions": {
+                source: "https://docs.github.com/en/rest/billing/usage",
+                enabled: true,
+            },
+            cloudflare: {
+                source: "https://developers.cloudflare.com/analytics/graphql-api/",
+                enabled: true,
+            },
+            "google-cloud": {
+                source: "https://cloud.google.com/billing/docs/how-to/export-data-bigquery",
+                enabled: false,
+                reason: "The export of the billing data to BigQuery is turned on only in the console, by the founder (configured-by-hand.yaml); the dataset it writes to is declared in infrastructure/ledger.",
+            },
+            claude: {
+                source: "https://docs.claude.com/en/api/usage-cost-api",
+                enabled: false,
+                reason: "The Usage and Cost API answers only an Admin key of an organization of the Claude Console; usage under a Claude subscription has no API. On when the organization holds such a key.",
+            },
+        },
+        prices: {
+            cloudflare: {
+                currency: "USD",
+                perUnit: {
+                    "workers/requests": "0.0000003",
+                    "workers/cpu-milliseconds": "0.00000002",
+                    "r2/gigabyte-months": "0.015",
+                    "r2/class-a-operations": "0.0000045",
+                    "r2/class-b-operations": "0.00000036",
+                },
+                r2ClassA: [
+                    "ListBuckets",
+                    "PutBucket",
+                    "ListObjects",
+                    "PutObject",
+                    "CopyObject",
+                    "CompleteMultipartUpload",
+                    "CreateMultipartUpload",
+                    "ListMultipartUploads",
+                    "UploadPart",
+                    "UploadPartCopy",
+                    "ListParts",
+                    "PutBucketEncryption",
+                    "PutBucketCors",
+                    "PutBucketLifecycleConfiguration",
+                ],
+                r2ClassB: [
+                    "HeadBucket",
+                    "HeadObject",
+                    "GetObject",
+                    "UsageSummary",
+                    "GetBucketEncryption",
+                    "GetBucketLocation",
+                    "GetBucketCors",
+                    "GetBucketLifecycleConfiguration",
+                ],
+            },
         },
     },
 } as const;

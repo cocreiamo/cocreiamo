@@ -92,3 +92,22 @@ generated: "infrastructure/tools/src/generated/names.ts": {
 		backups:           names.backups
 	}
 }
+
+// The bucket of the metering ledger, the Environment that appends to it, and the names of the secrets the
+// workflow reads there, in the order account, access key, secret key, analytics token of
+// facts.secretSets.ledgerRecord.
+generated: "infrastructure/ledger/names.generated.json": {
+	from:   "infrastructure/names/names.cue"
+	format: "json"
+	content: {
+		bucket:      names.ledger.bucket
+		repository:  names.ledger.repository
+		environment: names.ledger.environment
+		secrets: {
+			account:    facts.secretSets.ledgerRecord[0]
+			access_key: facts.secretSets.ledgerRecord[1]
+			secret_key: facts.secretSets.ledgerRecord[2]
+			analytics:  facts.secretSets.ledgerRecord[3]
+		}
+	}
+}

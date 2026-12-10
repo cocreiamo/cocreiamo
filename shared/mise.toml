@@ -254,3 +254,13 @@ run = 'node "{{config_root}}/tools/src/bin/dispatch.ts"'
 description = "Print targets=<JSON list> of the public URLs the ZAP baseline scans: the audience of each Worker's wrangler.jsonc, and the URLs of the sites in ZAP_SITE_URLS"
 depends = ["//:typed:install"]
 run = 'node "{{config_root}}/tools/src/bin/show-zap-targets.ts"'
+
+[tasks."ledger:record"]
+description = "Append to the metering ledger the records of a day (the day before, by default), one object per producer that is on, written once and never replaced"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/ledger-record.ts"'
+
+[tasks."ledger:report"]
+description = "Compute, from the metering ledger alone, the report of the cost per tenant and per service of a month (the month before, by default), and add it to the ledger once"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/ledger-report.ts"'

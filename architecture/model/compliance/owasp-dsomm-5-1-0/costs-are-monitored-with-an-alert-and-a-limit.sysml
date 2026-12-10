@@ -1,6 +1,6 @@
 /* OWASP DSOMM 5.1.0 (data release v5.1.0), Information Gathering / Monitoring / level 2, activity 10e23a8c-22ff-4487-a706-87ccc9d0798e, in the organization's words.
  *
- * Evidence: infrastructure: spending-reported, nothing-by-hand-undeclared; shared: cost-and-status-alerts-become-work-records
+ * Evidence: infrastructure: spending-reported, nothing-by-hand-undeclared; shared: cost-and-status-alerts-become-work-records, the-monthly-cost-report-is-computed-from-the-ledger-alone
  * Gap: None.
  */
 package DsommCostsAreMonitoredWithAnAlertAndALimit {

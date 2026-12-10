@@ -29,6 +29,7 @@ _workflows: {
 	updates:          pipeline.updatesWorkflow
 	readiness:        pipeline.readinessWorkflow
 	"audit-log":      pipeline.auditLogWorkflow
+	ledger:           pipeline.ledgerWorkflow
 	promote:          pipeline.promoteWorkflow
 	plan:             pipeline.planWorkflow
 	apply:            pipeline.applyWorkflow
