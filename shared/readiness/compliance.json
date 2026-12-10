@@ -1314,6 +1314,346 @@
                     "evidence": ["pending:periodic", "pending:test"]
                 }
             }
+        },
+        "cra": {
+            "version": "Regulation (EU) 2024/2847, Official Journal of 2024-11-20",
+            "items": {
+                "CRA-I-1": {
+                    "control": "a-product-is-designed-for-the-security-level-its-risk-assessment-sets",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-I-2a": {
+                    "control": "a-release-ships-with-no-known-exploitable-vulnerability",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CRA-I-2b": {
+                    "control": "a-product-starts-secure-by-default-and-can-be-reset-to-that-state",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-I-2c": {
+                    "control": "a-product-receives-signed-security-updates-automatic-by-default",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-I-2d": {
+                    "control": "a-product-refuses-unauthorised-access-and-reports-it",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CRA-I-2e": {
+                    "control": "a-product-encrypts-its-data-at-rest-and-in-transit",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CRA-I-2f": {
+                    "control": "a-product-verifies-the-integrity-of-its-programs-and-data-and-reports-corruption",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CRA-I-2g": {
+                    "control": "a-product-collects-only-the-data-its-purpose-needs",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}]},{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-I-2h": {
+                    "control": "a-product-keeps-its-essential-functions-available-under-incident-and-denial-of-service",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-I-2i": {
+                    "control": "a-product-bounds-its-own-outbound-traffic-and-retries",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "CRA-I-2j": {
+                    "control": "delivered-components-expose-only-what-they-need",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CRA-I-2k": {
+                    "control": "a-released-binary-carries-exploitation-mitigations",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CRA-I-2l": {
+                    "control": "a-product-records-security-relevant-activity-and-offers-an-opt-out",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "CRA-I-2m": {
+                    "control": "a-user-can-permanently-erase-all-data-and-settings-of-a-product",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CRA-II-1": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "CRA-II-2": {
+                    "control": "a-vulnerability-is-fixed-within-its-severity-time-by-a-security-only-update",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-II-3": {
+                    "control": "every-distributed-product-is-security-tested-on-every-change-and-weekly",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CRA-II-4": {
+                    "control": "a-fixed-vulnerability-is-published-as-an-advisory-when-its-update-is-out",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CRA-II-5": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "CRA-II-6": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "CRA-II-7": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "CRA-II-8": {
+                    "control": "a-vulnerability-is-fixed-or-mitigated-within-the-time-of-its-severity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-2": {
+                    "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-3": {
+                    "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-5": {
+                    "control": "third-party-components-are-vetted-at-adoption-and-kept-current",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-6": {
+                    "control": "a-vulnerability-in-a-component-is-reported-to-its-maintainer-and-remediated",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-7": {
+                    "control": "fixed-vulnerabilities-are-published-as-advisories-with-vex-and-credit",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-13-8-support": {
+                    "control": "every-released-product-declares-a-support-period-of-five-years-and-an-upgrade-path",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-8-policy": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "CRA-13-9": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-12": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-13": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-14": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-15": {
+                    "control": "released-artefacts-are-referenced-by-digest",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:releasedArtefactsAreReferencedByDigest"
+                    ]
+                },
+                "CRA-13-16": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-17": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "CRA-13-18": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-19": {
+                    "control": "every-released-product-declares-a-support-period-of-five-years-and-an-upgrade-path",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-20": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-21": {
+                    "control": "a-known-non-conformity-is-corrected-or-withdrawn-by-a-fixed-date",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-22": {
+                    "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CRA-13-23": {
+                    "control": "users-and-authorities-are-told-before-operations-cease",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CRA-14-1": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-2a": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-2b": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-2c": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-3": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-4a": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-4b": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-4c": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-6": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CRA-14-8": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                }
+            }
         }
     }
 }
