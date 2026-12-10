@@ -7,7 +7,7 @@ evidence:
   - "The founder's lessons to the session of 2026-12-10, passed on by the coordinator."
   - "Oxlint 1.97.0 lists no naming-convention rule, only id-match, one regular expression for every identifier (`oxlint --rules`, 2026-12-10)."
 proposed_home: "skill: naming; check: the naming register"
-status: "promoted to shared/skills/naming/SKILL.md, shared/skills/naming-tasks/SKILL.md and shared/standards/naming.toml in the same change"
+status: "promoted to shared/skills/naming/SKILL.md, shared/skills/naming-tasks/SKILL.md and shared/standards/naming.toml at #157"
 ---
 
 # A name states the role, and only its shape is checked
