@@ -48,7 +48,7 @@ filegroup(
         "src/lib/sysml-check.ts",
         "src/lib/sysml-export.ts",
         "src/lib/sysml-pilot.ts",
-        "//shared/core:src/process.ts",
+        "//shared/core:process",
     ],
 )
 
@@ -69,7 +69,7 @@ js_binary(
 # The test of one OpenTofu unit (shared/bazel/tofu.bzl); it imports nothing but Node.
 js_binary(
     name = "tofu_test",
-    data = ["src/bin/tofu-test.ts", "package.json", "//shared/core:src/process.ts"],
+    data = ["src/bin/tofu-test.ts", "package.json", "//shared/core:process"],
     entry_point = "src/bin/tofu-test.ts",
     visibility = ["//visibility:public"],
 )
