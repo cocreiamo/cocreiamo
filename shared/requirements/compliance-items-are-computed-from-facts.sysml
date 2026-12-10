@@ -4,11 +4,10 @@ package ComplianceItemsAreComputedFromFacts {
 
     requirement complianceItemsAreComputedFromFacts {
         doc /* Every item of every adopted catalog shall map to one control of
-             * the organization's single set, every control shall carry a typed
-             * condition over the facts of the organization and an evidence link
-             * of a declared kind in the shape of that kind, and no item or
-             * control shall carry a status, an applicability or an exception
-             * written by hand: both are computed at each run. */
+             * the organization single set that carries a typed condition over
+             * the facts and an evidence link of a declared kind in the shape of
+             * that kind, with no status, applicability or exception written by
+             * hand on any item or control: the checker computes both at each run. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-09-frameworks-map-to-one-set-of-controls-and-anima-starts-at-zero-debt"; }
         @Characteristics { type = RequirementType::quality; rationale = "A status set by hand once stays true when the facts change; only a computed one notices."; }
