@@ -195,28 +195,169 @@ function hookFaults(text: string, tasks: Tasks): string[] {
     return faults;
 }
 
-describe("hooks", () => {
-    const text = readFileSync(join(MONOREPO, "lefthook.yml"), "utf8");
+const LEFTHOOK = readFileSync(join(MONOREPO, "lefthook.yml"), "utf8");
+const SHARED_LEFTHOOK = readFileSync(join(SHARED, "lefthook.yml"), "utf8");
 
-    test("test_every_hook_is_a_lefthook_job_that_names_a_task_that_exists", () => {
-        expect(hookFaults(text, TASKS)).toEqual([]);
+/** The `run` text of the job `name` of the hook `hook` of a lefthook file. */
+function jobRun(text: string, hook: string, name: string): string {
+    const hooks = parseYamlText("lefthook.yml", text) as Hooks;
+    const run = hooks[hook]?.jobs?.find((job) => job.name === name)?.run;
+    if (run === undefined)
+        throw new FileError("lefthook.yml", `${hook}.${name}`, "has no run");
+    return run;
+}
+
+describe("hooks", () => {
+    test("test_every_installed_hook_names_a_task_that_exists_four_hooks", () => {
+        expect(
+            hookFaults(LEFTHOOK, TASKS).filter((f) => f.endsWith("no job")),
+        ).toEqual([]);
     });
 
-    test("test_every_hook_is_a_lefthook_job_that_names_a_task_that_exists_detects_violation", () => {
-        expect(
-            hookFaults(
-                text.replace("mise run secrets:check", "mise run nope"),
-                TASKS,
-            ),
-        ).toEqual(["pre-push: no-secret-leaves-the-machine runs no task nope"]);
+    test("test_every_installed_hook_names_a_task_that_exists_four_hooks_detects_violation", () => {
         expect(hookFaults("pre-commit:\n  jobs: []\n", TASKS)).toContain(
             "commit-msg: no job",
         );
     });
 
+    test("test_every_installed_hook_names_a_task_that_exists", () => {
+        expect(hookFaults(LEFTHOOK, TASKS)).toEqual([]);
+    });
+
+    test("test_every_installed_hook_names_a_task_that_exists_detects_violation", () => {
+        expect(
+            hookFaults(
+                LEFTHOOK.replace("mise run secrets:check", "mise run nope"),
+                TASKS,
+            ),
+        ).toEqual(["pre-push: no-secret-leaves-the-machine runs no task nope"]);
+    });
+
     test("test_the_mise_tasks_of_the_hooks_are_gone", () => {
         for (const name of [...HOOKS, "hooks:install", "git:tidy"])
             expect(TASKS).not.toHaveProperty(name);
+    });
+});
+
+// ---- post-merge: remove what was merged -------------------------------------------------------
+
+function cloneOfRemote(): { remote: string; clone: string } {
+    const remote = join(tmp, "remote.git");
+    git(tmp, "init", "-q", "--bare", "-b", "main", remote);
+    const clone = join(tmp, "clone");
+    git(tmp, "clone", "-q", remote, clone);
+    put(clone, "f");
+    git(clone, "add", "f");
+    git(clone, "commit", "-qm", "first");
+    git(clone, "push", "-q", "-u", "origin", "main");
+    return { remote, clone };
+}
+
+const branchesOf = (clone: string): string[] =>
+    git(clone, "branch", "--format=%(refname:short)")
+        .split(/\s+/)
+        .filter(Boolean)
+        .toSorted();
+
+const TIDY = jobRun(LEFTHOOK, "post-merge", "remove-what-was-merged");
+
+function tidySurvivors(command: string): [number | null, string[]] {
+    const { remote, clone } = cloneOfRemote();
+    for (const branch of ["merged", "alive"]) {
+        git(clone, "branch", branch);
+        git(clone, "push", "-q", "-u", "origin", branch);
+    }
+    git(clone, "branch", "local-only");
+    git(remote, "branch", "-D", "merged");
+    return [runCommands(stand, [command], clone).status, branchesOf(clone)];
+}
+
+describe("post-merge", () => {
+    test("test_tidy_removes_only_branches_whose_remote_is_gone", () => {
+        expect(tidySurvivors(TIDY)).toEqual([
+            0,
+            ["alive", "local-only", "main"],
+        ]);
+    });
+
+    test("test_tidy_removes_only_branches_whose_remote_is_gone_detects_violation", () => {
+        const everyTracked = TIDY.replace(
+            "%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)",
+            "%(if)%(upstream)%(then)%(refname:short)%(end)",
+        );
+        expect(everyTracked).not.toEqual(TIDY);
+        expect(tidySurvivors(everyTracked)).not.toEqual([
+            0,
+            ["alive", "local-only", "main"],
+        ]);
+    });
+
+    test("test_tidy_removes_only_branches_whose_remote_is_gone_checked_out_branch", () => {
+        const { remote, clone } = cloneOfRemote();
+        git(clone, "checkout", "-q", "-b", "current");
+        git(clone, "push", "-q", "-u", "origin", "current");
+        git(remote, "branch", "-D", "current");
+        runCommands(stand, [TIDY], clone);
+        expect(branchesOf(clone)).toContain("current");
+    });
+});
+
+// ---- pre-commit: each formatter gets only its files -------------------------------------------
+
+/** Runs the pre-commit hook of `text` with lefthook in the scratch repository, the formatters being stand-ins. */
+function preCommit(text = LEFTHOOK, prettier = ""): Run {
+    stand.add("prettier", prettier);
+    for (const tool of ["taplo", "typos", "mise"]) stand.add(tool);
+    writeFileSync(join(repo, "lefthook.yml"), text);
+    put(repo, "shared/lefthook.yml", SHARED_LEFTHOOK);
+    return stand.run(["lefthook", "run", "pre-commit"], { cwd: repo });
+}
+
+function stage(files: Record<string, string>): void {
+    for (const [name, text] of Object.entries(files)) put(repo, name, text);
+    git(repo, "add", "-A");
+}
+
+const STAGED = { "a.toml": "a = 1\n", "b.py": "x = 1\n", "c.md": "# c\n" };
+
+describe("pre-commit", () => {
+    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_empty_index", () => {
+        const result = preCommit();
+        expect(result.status, result.stderr).toBe(0);
+        for (const tool of ["prettier", "taplo", "typos"])
+            expect(stand.calls(tool)).toEqual([]);
+    });
+
+    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files", () => {
+        stage(STAGED);
+        const result = preCommit();
+        expect(result.status, result.stdout).toBe(0);
+        expect(stand.calls("taplo")).toEqual(["fmt --check a.toml"]);
+        expect(stand.calls("prettier")).toEqual([
+            "--check --ignore-unknown a.toml b.py c.md",
+        ]);
+    });
+
+    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_detects_violation", () => {
+        stage(STAGED);
+        const unfiltered = LEFTHOOK.replace(/\n\s+glob: "\*\.toml"/, "");
+        expect(unfiltered).not.toEqual(LEFTHOOK);
+        preCommit(unfiltered);
+        expect(stand.calls("taplo")).not.toEqual(["fmt --check a.toml"]);
+    });
+
+    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_deleted_file", () => {
+        stage({ "gone.py": "x = 1\n", "kept.md": "# k\n" });
+        git(repo, "commit", "-qm", "first");
+        rmSync(join(repo, "gone.py"));
+        stage({ "kept.md": "# kept\n" });
+        preCommit();
+        expect(stand.calls("prettier").join(" ")).not.toContain("gone.py");
+    });
+
+    test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails", () => {
+        stage({ "b.md": "# b\n" });
+        expect(preCommit(LEFTHOOK, "exit 1").status).not.toBe(0);
     });
 });
 
