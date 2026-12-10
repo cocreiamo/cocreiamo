@@ -59,3 +59,15 @@ export function faultsAgainst(schemaFile: string, value: unknown): string[] {
             `${error.instancePath || "/"} ${error.message ?? "does not match"}`,
     );
 }
+
+/** A check of values against a schema held in code (draft-07), compiled once: the faults of a value, one per line, as `faultsAgainst` gives them. */
+export function schemaChecker(schema: object): (value: unknown) => string[] {
+    const check = new Ajv({ allErrors: true, strict: true }).compile(schema);
+    return (value) =>
+        check(value)
+            ? []
+            : (check.errors ?? []).map(
+                  (error) =>
+                      `${error.instancePath || "/"} ${error.message ?? "does not match"}`,
+              );
+}

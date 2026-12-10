@@ -15,7 +15,7 @@ export {
     splitFrontMatter,
 } from "./load.ts";
 export type { Field, MarkdownRecord } from "./load.ts";
-export { validate } from "./schemas.ts";
+export { schemaChecker, validate } from "./schemas.ts";
 export { facts, secretsOf } from "./facts.ts";
 export type {
     ClientCodename,

@@ -3,9 +3,7 @@
 // read back; the monthly report, computed from the records alone.
 import { createHash } from "node:crypto";
 
-import { Ajv } from "ajv";
-
-import { facts, FileError } from "../../../core/src/index.ts";
+import { facts, FileError, schemaChecker } from "../../../core/src/index.ts";
 
 type Ledger = typeof facts.ledger;
 type Fields = Ledger["fields"];
@@ -119,9 +117,7 @@ export function recordSchema(): object {
     };
 }
 
-const validator = new Ajv({ allErrors: true, strict: true }).compile(
-    recordSchema(),
-);
+const faultsOf = schemaChecker(recordSchema());
 
 /** Parses one line of the ledger; fails with the place and the field of the first fault. */
 export function parseRecord(line: string, where: string): LedgerRecord {
@@ -131,12 +127,12 @@ export function parseRecord(line: string, where: string): LedgerRecord {
     } catch {
         throw new FileError(where, "", "is not JSON");
     }
-    if (validator(value)) return value as LedgerRecord;
-    const [first] = validator.errors ?? [];
+    const [first] = faultsOf(value);
+    if (first === undefined) return value as LedgerRecord;
     throw new FileError(
         where,
-        first?.instancePath ?? "",
-        `${first?.message ?? "does not match"} (ledger schema version ${String(facts.ledger.version)})`,
+        "",
+        `${first} (ledger schema version ${String(facts.ledger.version)})`,
     );
 }
 
