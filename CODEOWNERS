@@ -13,6 +13,9 @@
 
 # shared: the standards, the roles, the hooks and the generator every folder obeys.
 /shared/ @cocreiamo/founder
+# The compliance model and its snapshot: a change that narrows a condition or removes evidence needs the founder.
+/shared/compliance/ @cocreiamo/founder
+/shared/readiness/compliance.json @cocreiamo/founder
 
 /anima/ @cocreiamo/founder
 # anima: the requirements of the product, written before any code.

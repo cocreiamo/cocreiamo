@@ -60,6 +60,7 @@
 /services/build-cache/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated
 /services/sites/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated
 /services/status/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated
+/shared/core/src/generated/compliance.json merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/facts.ts merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/requirements.ts merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/schema-types.ts merge=regenerate regenerate=generated linguist-generated
