@@ -1,0 +1,5 @@
+[[allow]]
+requirement = "everyInHouseComponentIsJustified"
+rule = "many-shall"
+term = "shall"
+reason = "Three checks of one list, each a case of the same statement"

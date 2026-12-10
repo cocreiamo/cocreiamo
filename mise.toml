@@ -92,6 +92,8 @@ run = [
 
 [tasks."licenses:check"]
 description = "Check that every file states its licence and copyright"
+# After the install: `reuse` lists the ignored files once, at its start, so a node_modules that appears while it walks would be read as files of the repository.
+depends = ["typed:install"]
 run = "reuse lint"
 
 [tasks."third_party:check"]
@@ -211,7 +213,7 @@ postinstall = "mise run git:setup"
 [tasks."typed:install"]
 description = "Install the packages of every workspace of the monorepo (one package-lock.json at the root); the install task of each folder depends on this one, so no two installs run together"
 depends = ["git:setup"]
-run = "npm ci --no-audit --no-fund"
+run = "npm ci --no-audit --no-fund >&2"
 sources = [
   "package-lock.json",
   "package.json",
