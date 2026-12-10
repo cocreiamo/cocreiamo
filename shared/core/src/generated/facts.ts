@@ -270,6 +270,14 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "infrastructure/tools/src/bin/caches-prepare.ts": {
+            purpose:
+                "Creates the cache folders the [env] of infrastructure/mise.toml names, which OpenTofu refuses to start without",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "infrastructure/tools/src/bin/cells-generate-inputs.ts": {
             purpose:
                 "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census",
@@ -310,14 +318,6 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
-        "infrastructure/tools/src/bin/pipeline-apply.ts": {
-            purpose:
-                "The typed command pipeline-apply of infrastructure/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
         "infrastructure/tools/src/bin/pipeline-alarms.ts": {
             purpose:
                 "Reads the alarms that otherwise only send an e-mail, the heartbeats that are down and the budget thresholds crossed, into the evidence of the problem report the daily drift check already opens",
@@ -341,6 +341,14 @@ export const facts = {
                     read: "2026-12-10",
                 },
             ],
+        },
+        "infrastructure/tools/src/bin/pipeline-apply.ts": {
+            purpose:
+                "The typed command pipeline-apply of infrastructure/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
         },
         "infrastructure/tools/src/bin/pipeline-apps.ts": {
             purpose:

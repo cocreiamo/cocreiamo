@@ -2,7 +2,8 @@
 // outside its own memory (programs, the network, the environment, the printed lines), so a test
 // hands it fakes and nothing real ever starts.
 import { commandRunner } from "../../../../shared/core/src/process.ts";
-import { appendFileSync, mkdirSync } from "node:fs";
+import { appendFileSync } from "node:fs";
+import { prepareCaches } from "../caches.ts";
 
 export interface ExecResult {
     readonly status: number;
@@ -81,32 +82,21 @@ export function environmentOf(
     );
 }
 
-/** The folders the environment names that a tool refuses to start without, rather than create: OpenTofu stops on a missing plugin cache. */
-export const FOLDERS_A_TOOL_NEEDS = ["TF_PLUGIN_CACHE_DIR"] as const;
-
-/** Creates every folder of FOLDERS_A_TOOL_NEEDS the environment names, so a fresh checkout runs as a warm one. */
-export function prepareFolders(
-    env: Readonly<Record<string, string | undefined>>,
-): void {
-    for (const name of FOLDERS_A_TOOL_NEEDS) {
-        const folder = env[name];
-        if (folder !== undefined && folder !== "")
-            mkdirSync(folder, { recursive: true });
-    }
-}
-
-/** The context of a real run; every program it starts finds the folders of FOLDERS_A_TOOL_NEEDS. */
-export function realContext(root: string, cwd = process.cwd()): Context {
+/** The context of a real run. */
+export function realContext(
+    root: string,
+    cwd = process.cwd(),
+    env: NodeJS.ProcessEnv = process.env,
+): Context {
+    prepareCaches(env);
     const context: Context = {
         root,
         cwd,
-        env: { ...process.env },
+        env: { ...env },
         exec(program, args, options = {}) {
-            const env = environmentOf(context, options.env);
-            prepareFolders(env);
             const result = commandRunner.run(program, [...args], {
                 cwd: options.cwd ?? cwd,
-                env,
+                env: environmentOf(context, options.env),
                 maxBuffer: 256 * 1024 * 1024,
                 ...(options.input === undefined
                     ? {}

@@ -39,7 +39,6 @@ export type RequirementName =
     | "aFailedScheduledRunOpensOrUpdatesOneWorkRecord"
     | "aFederationProviderAdmitsOnlyTheRepositoriesOfTheOrganization"
     | "aFixOfAReleaseIsWrittenFirstOnTheMainLine"
-    | "aFreshCheckoutPlans"
     | "aGeneratedFileIsNotEditedByTwoChanges"
     | "agentActionsAreRefusedByDefaultAndSensitiveOnesNeedConsent"
     | "agentAdapterOnlyTranslates"

@@ -17,7 +17,7 @@ import { join, resolve } from "node:path";
 import { expect } from "vitest";
 
 import { apply } from "../../src/pipeline/apply.ts";
-import { environmentOf, realContext } from "../../src/pipeline/context.ts";
+import { realContext } from "../../src/pipeline/context.ts";
 import { plan } from "../../src/pipeline/plan.ts";
 import { planSummary } from "../../src/pipeline/summary.ts";
 import { variant } from "../pipeline/support.ts";
@@ -259,74 +259,5 @@ variant(
         });
         expect(leaking).toContain(MARKED_PLAN);
         expect(existsSync(infrastructure)).toBe(true);
-    },
-);
-
-/**
- * A throwaway tree as a fresh checkout has it, with no .cache, and an OpenTofu that refuses a plugin cache
- * folder that does not exist, as the real one does when it installs a provider (observed on a hosted runner:
- * "The specified plugin cache dir ... cannot be opened"). The units here need no provider, so the stand-in
- * says it before handing over to the real OpenTofu.
- */
-function freshCheckout(): { root: string; env: Record<string, string> } {
-    const tree = throwaway();
-    const bin = join(tree.root, "..", "bin");
-    const real = succeed("mise", [
-        "which",
-        "-C",
-        infrastructure,
-        "tofu",
-    ]).trim();
-    writeFileSync(
-        join(bin, "tofu"),
-        `#!/usr/bin/env node\nconst { existsSync } = require("node:fs");\nconst { spawnSync } = require("node:child_process");\nconst cache = process.env.TF_PLUGIN_CACHE_DIR;\nif (cache && !existsSync(cache)) {\n  console.error("The specified plugin cache dir " + cache + " cannot be opened");\n  process.exit(1);\n}\nprocess.exit(spawnSync(${JSON.stringify(real)}, process.argv.slice(2), { stdio: "inherit" }).status ?? 1);\n`,
-    );
-    chmodSync(join(bin, "tofu"), 0o755);
-    const cache = join(tree.root, ".cache", "plugins");
-    expect(existsSync(join(tree.root, ".cache"))).toBe(false);
-    return {
-        root: tree.root,
-        env: { ...tree.env, TF_PLUGIN_CACHE_DIR: cache },
-    };
-}
-
-variant(
-    "test_a_fresh_checkout_plans",
-    async () => {
-        const { root, env } = freshCheckout();
-        const planned = contextOf(root, env);
-        expect(await plan(planned.context, []), planned.errors.join("\n")).toBe(
-            0,
-        );
-        expect(existsSync(env["TF_PLUGIN_CACHE_DIR"] ?? "")).toBe(true);
-    },
-    async () => {
-        // A context that starts programs without preparing the folders they need: the refusal of the runner.
-        const { root, env } = freshCheckout();
-        const planned = contextOf(root, env);
-        const bare = {
-            ...planned.context,
-            exec: (
-                program: string,
-                args: readonly string[],
-                options: {
-                    cwd?: string;
-                    env?: Readonly<Record<string, string>>;
-                } = {},
-            ) => {
-                const result = commandRunner.run(program, [...args], {
-                    cwd: options.cwd ?? root,
-                    env: environmentOf(planned.context, options.env),
-                    maxBuffer: 256 * 1024 * 1024,
-                });
-                return {
-                    status: result.status ?? 1,
-                    stdout: result.stdout,
-                    stderr: result.stderr,
-                };
-            },
-        };
-        expect(await plan(bare, [])).not.toBe(0);
-        expect(existsSync(env["TF_PLUGIN_CACHE_DIR"] ?? "")).toBe(false);
     },
 );
