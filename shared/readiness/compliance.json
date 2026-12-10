@@ -83,6 +83,867 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 }
             }
+        },
+        "best-practices-badge": {
+            "version": "criteria pages 0, 1 and 2 of 2026-12-09",
+            "items": {
+                "BP-description_good": {
+                    "control": "every-distributed-component-documents-what-it-is-how-to-install-and-use-it-and-its-actors",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-interact": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-contribution": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-contribution_requirements": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-floss_license": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-floss_license_osi": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-license_location": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-documentation_basics": {
+                    "control": "every-distributed-component-documents-what-it-is-how-to-install-and-use-it-and-its-actors",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-documentation_interface": {
+                    "control": "every-boundary-between-components-is-declared-and-has-a-contract-test",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyBoundaryBetweenComponentsIsDeclaredAndHasAContractTest"
+                    ]
+                },
+                "BP-sites_https": {
+                    "control": "links-in-documents-resolve",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test", "test:linksInDocumentsResolve"]
+                },
+                "BP-discussion": {
+                    "control": "a-public-repository-has-a-public-channel-for-issues-and-proposed-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-english": {
+                    "control": "repository-text-is-english",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["test:repositoryTextIsEnglish"]
+                },
+                "BP-maintained": {
+                    "control": "every-released-product-declares-a-support-period-of-five-years-and-an-upgrade-path",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-repo_public": {
+                    "control": "the-project-repository-is-public-at-one-stable-address-in-a-distributed-vcs",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-repo_track": {
+                    "control": "main-branch-protected",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "BP-repo_interim": {
+                    "control": "public-mirrors-start-from-green-or-release-tags",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": [
+                        "test:publicMirrorsStartFromGreenOrReleaseTags"
+                    ]
+                },
+                "BP-repo_distributed": {
+                    "control": "the-project-repository-is-public-at-one-stable-address-in-a-distributed-vcs",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-version_unique": {
+                    "control": "components-are-versioned-independently",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:componentsAreVersionedIndependently"
+                    ]
+                },
+                "BP-version_semver": {
+                    "control": "components-are-versioned-independently",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:componentsAreVersionedIndependently"
+                    ]
+                },
+                "BP-version_tags": {
+                    "control": "components-are-versioned-independently",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:componentsAreVersionedIndependently"
+                    ]
+                },
+                "BP-release_notes": {
+                    "control": "every-release-carries-a-changelog-of-functional-and-security-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-release_notes_vulns": {
+                    "control": "fixed-vulnerabilities-are-published-as-advisories-with-vex-and-credit",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "BP-report_process": {
+                    "control": "a-public-repository-has-a-public-channel-for-issues-and-proposed-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-report_tracker": {
+                    "control": "a-public-repository-has-a-public-channel-for-issues-and-proposed-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-report_responses": {
+                    "control": "public-reports-get-a-response-within-fourteen-days",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-enhancement_responses": {
+                    "control": "public-reports-get-a-response-within-fourteen-days",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-report_archive": {
+                    "control": "a-public-repository-has-a-public-channel-for-issues-and-proposed-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-vulnerability_report_process": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "BP-vulnerability_report_private": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "BP-vulnerability_report_response": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "BP-build": {
+                    "control": "the-monorepo-builds-from-source-with-one-command",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-build_common_tools": {
+                    "control": "the-monorepo-builds-from-source-with-one-command",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-build_floss_tools": {
+                    "control": "the-monorepo-builds-from-source-with-one-command",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-test": {
+                    "control": "required-checks-run-in-the-merge-queue-and-are-never-skipped",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    ]
+                },
+                "BP-test_invocation": {
+                    "control": "a-new-developer-builds-and-tests-from-a-fresh-clone-with-the-documented-commands",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-test_most": {
+                    "control": "statement-coverage-has-a-floor",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:statementCoverageHasAFloor"
+                    ]
+                },
+                "BP-test_continuous_integration": {
+                    "control": "required-checks-run-in-the-merge-queue-and-are-never-skipped",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    ]
+                },
+                "BP-test_policy": {
+                    "control": "a-change-that-alters-behaviour-adds-or-updates-an-automated-test",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-tests_are_added": {
+                    "control": "a-change-that-alters-behaviour-adds-or-updates-an-automated-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-tests_documented_added": {
+                    "control": "a-change-that-alters-behaviour-adds-or-updates-an-automated-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-warnings": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-warnings_fixed": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-warnings_strict": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-know_secure_design": {
+                    "control": "secure-design-principles-and-vulnerability-classes-name-their-requirement-and-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-know_common_errors": {
+                    "control": "secure-design-principles-and-vulnerability-classes-name-their-requirement-and-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_published": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_call": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_floss": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_keylength": {
+                    "control": "cryptographic-defaults-meet-nist-minimums-through-2030",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-crypto_working": {
+                    "control": "no-broken-or-weak-cryptographic-algorithm-is-a-default",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-crypto_weaknesses": {
+                    "control": "no-broken-or-weak-cryptographic-algorithm-is-a-default",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-crypto_pfs": {
+                    "control": "every-tls-endpoint-offers-forward-secrecy",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-crypto_password_storage": {
+                    "control": "stored-passwords-are-salted-and-stretched",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "BP-crypto_random": {
+                    "control": "keys-and-nonces-come-from-a-secure-random-source",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-delivery_mitm": {
+                    "control": "every-delivery-channel-resists-a-man-in-the-middle",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-delivery_unsigned": {
+                    "control": "every-delivery-channel-resists-a-man-in-the-middle",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-vulnerabilities_fixed_60_days": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-vulnerabilities_critical_fixed": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-no_leaked_credentials": {
+                    "control": "check-task-scans-history-for-committed-secrets",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:checkTaskScansHistoryForCommittedSecrets"
+                    ]
+                },
+                "BP-static_analysis": {
+                    "control": "code-scanning-runs-on-every-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:codeScanningRunsOnEveryChangeAndWeekly"
+                    ]
+                },
+                "BP-static_analysis_common_vulnerabilities": {
+                    "control": "code-scanning-runs-on-every-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:codeScanningRunsOnEveryChangeAndWeekly"
+                    ]
+                },
+                "BP-static_analysis_fixed": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-static_analysis_often": {
+                    "control": "code-scanning-runs-on-every-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:codeScanningRunsOnEveryChangeAndWeekly"
+                    ]
+                },
+                "BP-dynamic_analysis": {
+                    "control": "parsers-are-fuzzed-on-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:parsersAreFuzzedOnChangeAndWeekly"
+                    ]
+                },
+                "BP-dynamic_analysis_unsafe": {
+                    "control": "parsers-are-fuzzed-on-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:parsersAreFuzzedOnChangeAndWeekly"
+                    ]
+                },
+                "BP-dynamic_analysis_enable_assertions": {
+                    "control": "parsers-are-fuzzed-on-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:parsersAreFuzzedOnChangeAndWeekly"
+                    ]
+                },
+                "BP-dynamic_analysis_fixed": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-dco": {
+                    "control": "every-contribution-carries-a-signed-cla-by-a-required-check",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-governance": {
+                    "control": "project-governance-roles-and-duties-are-documented-publicly",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "BP-code_of_conduct": {
+                    "control": "a-code-of-conduct-with-a-reachable-contact-is-published",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "BP-roles_responsibilities": {
+                    "control": "project-governance-roles-and-duties-are-documented-publicly",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "BP-access_continuity": {
+                    "control": "the-project-continues-within-a-week-if-the-founder-is-lost",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "BP-bus_factor": {
+                    "control": "the-project-continues-within-a-week-if-the-founder-is-lost",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "BP-documentation_roadmap": {
+                    "control": "a-roadmap-of-the-next-year-is-published-and-current",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-documentation_architecture": {
+                    "control": "links-in-documents-resolve",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test", "test:linksInDocumentsResolve"]
+                },
+                "BP-documentation_security": {
+                    "control": "every-released-product-declares-a-support-period-of-five-years-and-an-upgrade-path",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-documentation_quick_start": {
+                    "control": "a-new-developer-builds-and-tests-from-a-fresh-clone-with-the-documented-commands",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-documentation_current": {
+                    "control": "links-in-documents-resolve",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test", "test:linksInDocumentsResolve"]
+                },
+                "BP-documentation_achievements": {
+                    "control": "earned-achievements-are-linked-from-the-readme",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-accessibility_best_practices": {
+                    "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-internationalization": {
+                    "control": "user-facing-text-is-localizable-or-declared-not-applicable",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "BP-sites_password_security": {
+                    "control": "passwords-are-never-stored-outside-the-identity-provider-and-then-only-with-a-slow",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-maintenance_or_update": {
+                    "control": "every-released-product-declares-a-support-period-of-five-years-and-an-upgrade-path",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-vulnerability_report_credit": {
+                    "control": "fixed-vulnerabilities-are-published-as-advisories-with-vex-and-credit",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "BP-vulnerability_response_process": {
+                    "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "BP-coding_standards": {
+                    "control": "every-language-in-the-repositories-has-a-named-style-guide",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "BP-coding_standards_enforced": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-build_standard_variables": {
+                    "control": "a-compiled-product-follows-the-standard-build-and-install-conventions",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-build_preserve_debug": {
+                    "control": "a-compiled-product-follows-the-standard-build-and-install-conventions",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-build_non_recursive": {
+                    "control": "the-monorepo-builds-from-source-with-one-command",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-build_repeatable": {
+                    "control": "a-released-artifact-rebuilds-bit-for-bit",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-installation_common": {
+                    "control": "a-compiled-product-follows-the-standard-build-and-install-conventions",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-installation_standard_variables": {
+                    "control": "a-compiled-product-follows-the-standard-build-and-install-conventions",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-installation_development_quick": {
+                    "control": "a-new-developer-builds-and-tests-from-a-fresh-clone-with-the-documented-commands",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-external_dependencies": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "BP-dependency_monitoring": {
+                    "control": "artefacts-and-dependencies-are-scanned-for-known-vulnerabilities",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
+                    ]
+                },
+                "BP-updateable_reused_components": {
+                    "control": "dependency-updates-are-proposed-automatically",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:dependencyUpdatesAreProposedAutomatically"
+                    ]
+                },
+                "BP-interfaces_current": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-automated_integration_testing": {
+                    "control": "required-checks-run-in-the-merge-queue-and-are-never-skipped",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    ]
+                },
+                "BP-regression_tests_added50": {
+                    "control": "a-change-that-alters-behaviour-adds-or-updates-an-automated-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-test_statement_coverage80": {
+                    "control": "statement-coverage-has-a-floor",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:statementCoverageHasAFloor"
+                    ]
+                },
+                "BP-test_policy_mandated": {
+                    "control": "a-change-that-alters-behaviour-adds-or-updates-an-automated-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-implement_secure_design": {
+                    "control": "secure-design-principles-and-vulnerability-classes-name-their-requirement-and-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_algorithm_agility": {
+                    "control": "a-cryptographic-inventory-is-generated-checked-and-algorithms-are-replaceable",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_credential_agility": {
+                    "control": "credentials-rotate",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "BP-crypto_used_network": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_tls12": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-crypto_certificate_verification": {
+                    "control": "no-code-disables-tls-certificate-verification",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-crypto_verification_private": {
+                    "control": "no-code-disables-tls-certificate-verification",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-signed_releases": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "BP-version_tags_signed": {
+                    "control": "every-version-tag-is-signed-and-verifiable",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-input_validation": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-hardening": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "BP-assurance_case": {
+                    "control": "secure-design-principles-and-vulnerability-classes-name-their-requirement-and-test",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-contributors_unassociated": {
+                    "control": "unattainable-badge-criteria-are-declared-exceptions",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "BP-copyright_per_file": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-license_per_file": {
+                    "control": "every-file-licensed",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-small_tasks": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-require_2FA": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-secure_2FA": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-code_review_standards": {
+                    "control": "the-contribution-process-is-documented-and-enforced-by-named-checks",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "BP-two_person_review": {
+                    "control": "every-change-is-reviewed-by-an-independent-reviewer-before-merge",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-build_reproducible": {
+                    "control": "a-released-artifact-rebuilds-bit-for-bit",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "BP-test_statement_coverage90": {
+                    "control": "statement-coverage-has-a-floor",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:statementCoverageHasAFloor"
+                    ]
+                },
+                "BP-test_branch_coverage80": {
+                    "control": "statement-coverage-has-a-floor",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:statementCoverageHasAFloor"
+                    ]
+                },
+                "BP-hardened_site": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "BP-security_review": {
+                    "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                }
+            }
         }
     }
 }
