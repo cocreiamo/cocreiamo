@@ -3,7 +3,7 @@
 // changed handover, the summary flag, the key of a cache, the login of a release, the smoke test and the
 // rollback. The commands run against stand-ins of the tools they call, so nothing real starts; the shape
 // of a workflow is read from the generated file. Each companion hands the check a wrong input.
-import { execFileSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     chmodSync,
     existsSync,
@@ -299,21 +299,20 @@ test("test_the_migrations_are_applied_before_the_code_that_needs_them_failed_mig
 // ---- a changed handover is reported by the last commit -------------------------------------
 
 function git(directory: string, ...args: string[]): void {
-    execFileSync(
-        "git",
-        [
-            "-C",
-            directory,
-            "-c",
-            "user.name=t",
-            "-c",
-            "user.email=t@e.test",
-            "-c",
-            "commit.gpgsign=false",
-            ...args,
-        ],
-        { stdio: "ignore" },
-    );
+    const all = [
+        "-C",
+        directory,
+        "-c",
+        "user.name=t",
+        "-c",
+        "user.email=t@e.test",
+        "-c",
+        "commit.gpgsign=false",
+        ...args,
+    ];
+    const result = commandRunner.run("git", all, { stdio: "ignore" });
+    if (result.status !== 0)
+        throw new Error(`git ${all.join(" ")} failed: ${result.stderr}`);
 }
 
 /** What the report of a changed handover says after a second commit that touches `path`. */
@@ -499,14 +498,19 @@ verifies(
     },
     () => {
         const byArgument = (token: string, actor: string): void => {
-            execFileSync("skopeo", [
+            const login = [
                 "login",
                 "ghcr.io",
                 "--username",
                 actor,
                 "--password",
                 token,
-            ]);
+            ];
+            const result = commandRunner.run("skopeo", login);
+            if (result.status !== 0)
+                throw new Error(
+                    `skopeo ${login.join(" ")} failed: ${result.stderr}`,
+                );
         };
         expect(loginFaults(byArgument)).toContain("the token is an argument");
     },

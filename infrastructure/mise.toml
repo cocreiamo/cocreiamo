@@ -27,6 +27,7 @@ TFLINT_PLUGIN_DIR = "{{config_root}}/.cache/tflint-plugins"
 [tasks."code:check"]
 description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
 run = [
+  "mkdir -p .cache/plugins",
   "tofu fmt -check -recursive",
   "terragrunt hcl fmt --check",
   "tflint --init",
@@ -57,7 +58,7 @@ run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}}'
 [tasks.test]
 description = "Run the automated verifications: the tests of the typed commands, and the tests that read the tree or run the tools of the machine"
 depends = ["generate:check", "//:typed:install"]
-run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace infrastructure/tools"
+run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools"
 
 [tasks.format]
 description = "Write the generated files, then format the repository's files"
@@ -205,6 +206,6 @@ run = "node tools/src/bin/code-test.ts"
 description = "Run the tests of the typed commands with the coverage of the statements of tools/src; fails below the floor of tools/vitest.config.ts. Slow: not part of check; the coverage workflow runs it, with the ratchet"
 depends = ["//:typed:install"]
 run = [
-  "npm run coverage --workspace infrastructure/tools",
+  "npm run coverage --workspace tools",
   'node "$SHARED/tools/src/bin/ratchet.ts" vitest tools/.cache/coverage/coverage-summary.json tools/vitest.config.ts',
 ]

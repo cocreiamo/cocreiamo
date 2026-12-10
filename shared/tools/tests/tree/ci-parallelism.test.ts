@@ -1,7 +1,7 @@
 // What lets the checks of the commit moment go together: checks that wait for nothing, generated files
 // that no two changes edit, and Bazel started from one environment; and that every test file is run by a
 // target. Each companion feeds the check a realistic violation.
-import { execFileSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,
@@ -173,10 +173,18 @@ export function generatedFaults(
 }
 
 function trackedFiles(): string[] {
-    return execFileSync("git", ["-C", MONOREPO, "ls-files", "-z"], {
-        encoding: "utf8",
-        maxBuffer: 256 * 1024 * 1024,
-    })
+    const listed = commandRunner.run(
+        "git",
+        ["-C", MONOREPO, "ls-files", "-z"],
+        {
+            maxBuffer: 256 * 1024 * 1024,
+        },
+    );
+    if (listed.status !== 0)
+        throw new Error(
+            `git -C ${MONOREPO} ls-files -z failed: ${listed.stderr}`,
+        );
+    return listed.stdout
         .split("\0")
         .filter(
             (p) =>

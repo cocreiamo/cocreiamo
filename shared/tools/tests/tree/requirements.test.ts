@@ -2,7 +2,7 @@
 // (requirements/requirements-model.md, rules 11 and 13 to 15). The logic is in src/lib, a function of
 // its inputs; each companion feeds it a deliberately wrong input. The `holds` side reads the model of
 // the repository, exported by the pilot (tests/helpers/model.ts).
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     copyFileSync,
     mkdirSync,
@@ -54,9 +54,8 @@ import { readRecords } from "../../../core/src/work.ts";
 const BIN = (name: string): string =>
     join(import.meta.dirname, "../../src/bin", `${name}.ts`);
 const tool = (name: string, ...args: string[]) =>
-    spawnSync(process.execPath, [BIN(name), ...args], {
+    commandRunner.run(process.execPath, [BIN(name), ...args], {
         cwd: ROOT,
-        encoding: "utf8",
         env: { ...process.env, MISE_PROJECT_ROOT: ROOT },
     });
 const temp = (): string => mkdtempSync(join(tmpdir(), "req-"));
@@ -314,7 +313,7 @@ pair(
                 }),
             ).toBe(0);
         } finally {
-            spawnSync("rm", ["-rf", folder]);
+            commandRunner.run("rm", ["-rf", folder]);
         }
     },
 );
