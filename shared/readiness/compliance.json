@@ -4410,6 +4410,2174 @@
                     ]
                 }
             }
+        },
+        "owasp-asvs": {
+            "version": "5.0.0 (2025-05)",
+            "items": {
+                "V1.1.1": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.1.2": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.1": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.2": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.3": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.4": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.5": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.6": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.7": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.8": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.9": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.2.10": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.1": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.2": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.3": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.4": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.5": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.6": {
+                    "control": "outbound-calls-and-redirects-reach-only-allowlisted-destinations",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.7": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.8": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"detected\":\"java-code\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.9": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"detected\":\"memcache\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.10": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.11": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"detected\":\"mail-sender\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.3.12": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V1.4.1": {
+                    "control": "product-code-is-memory-safe-or-has-a-recorded-exception",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V1.4.2": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.4.3": {
+                    "control": "parsers-are-fuzzed-on-change-and-weekly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:parsersAreFuzzedOnChangeAndWeekly"
+                    ]
+                },
+                "V1.5.1": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.5.2": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V1.5.3": {
+                    "control": "untrusted-input-reaches-an-interpreter-only-as-bound-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.1.1": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.1.2": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.1.3": {
+                    "control": "every-service-documents-and-enforces-its-business-limits",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V2.2.1": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.2.2": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.2.3": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.3.1": {
+                    "control": "a-multi-step-flow-is-enforced-in-order-and-at-human-speed-on-the-server",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V2.3.2": {
+                    "control": "every-service-documents-and-enforces-its-business-limits",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V2.3.3": {
+                    "control": "stored-data-changes-are-atomic-and-resources-cannot-be-double-booked",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.3.4": {
+                    "control": "stored-data-changes-are-atomic-and-resources-cannot-be-double-booked",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.3.5": {
+                    "control": "a-high-value-flow-of-a-product-needs-approval-of-a-second-person",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V2.4.1": {
+                    "control": "every-public-dynamic-endpoint-has-a-request-rate-limit",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V2.4.2": {
+                    "control": "a-multi-step-flow-is-enforced-in-order-and-at-human-speed-on-the-server",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V3.1.1": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.2.1": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.2.2": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.2.3": {
+                    "control": "output-is-encoded-for-its-context-and-input-is-decoded-once",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.3.1": {
+                    "control": "a-cookie-a-site-sets-carries-the-agreed-attributes-or-none-is-set",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V3.3.2": {
+                    "control": "a-cookie-a-site-sets-carries-the-agreed-attributes-or-none-is-set",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V3.3.3": {
+                    "control": "a-cookie-a-site-sets-carries-the-agreed-attributes-or-none-is-set",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V3.3.4": {
+                    "control": "a-cookie-a-site-sets-carries-the-agreed-attributes-or-none-is-set",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V3.3.5": {
+                    "control": "a-cookie-a-site-sets-carries-the-agreed-attributes-or-none-is-set",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V3.4.1": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.4.2": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.4.3": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.4.4": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.4.5": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.4.6": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.4.7": {
+                    "control": "csp-violations-are-reported-to-an-eu-endpoint",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V3.4.8": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.5.1": {
+                    "control": "every-request-is-authorised-on-the-server-and-refused-by-default",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
+                    ]
+                },
+                "V3.5.2": {
+                    "control": "every-request-is-authorised-on-the-server-and-refused-by-default",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
+                    ]
+                },
+                "V3.5.3": {
+                    "control": "every-request-is-authorised-on-the-server-and-refused-by-default",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
+                    ]
+                },
+                "V3.5.4": {
+                    "control": "every-application-has-its-own-hostname",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.5.5": {
+                    "control": "browser-message-handlers-validate-origin-and-shape",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V3.5.6": {
+                    "control": "client-side-assets-are-self-hosted-or-integrity-checked-and-sensitive-data-reaches-only",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.5.7": {
+                    "control": "scripts-never-carry-authorised-data",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V3.5.8": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V3.6.1": {
+                    "control": "client-side-assets-are-self-hosted-or-integrity-checked-and-sensitive-data-reaches-only",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.7.1": {
+                    "control": "sites-use-only-supported-client-technology-and-document-unsupported-browser-behaviour",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.7.2": {
+                    "control": "outbound-calls-and-redirects-reach-only-allowlisted-destinations",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.7.3": {
+                    "control": "outbound-calls-and-redirects-reach-only-allowlisted-destinations",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.7.4": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V3.7.5": {
+                    "control": "sites-use-only-supported-client-technology-and-document-unsupported-browser-behaviour",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V4.1.1": {
+                    "control": "every-file-has-type-and-cache-rule",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"component\":\"client-site\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyFileHasTypeAndCacheRule"
+                    ]
+                },
+                "V4.1.2": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V4.1.3": {
+                    "control": "no-service-trusts-a-client-settable-header",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V4.1.4": {
+                    "control": "only-reading-methods-answered",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["test:onlyReadingMethodsAnswered"]
+                },
+                "V4.1.5": {
+                    "control": "sensitive-requests-carry-per-message-signatures",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V4.2.1": {
+                    "control": "http-message-framing-is-never-built-by-hand",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:by-hand"]
+                },
+                "V4.2.2": {
+                    "control": "http-message-framing-is-never-built-by-hand",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:by-hand"]
+                },
+                "V4.2.3": {
+                    "control": "http-message-framing-is-never-built-by-hand",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:by-hand"]
+                },
+                "V4.2.4": {
+                    "control": "http-message-framing-is-never-built-by-hand",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:by-hand"]
+                },
+                "V4.2.5": {
+                    "control": "every-outbound-call-has-a-timeout-bounded-retries-and-length-limits",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V4.3.1": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V4.3.2": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V4.4.1": {
+                    "control": "every-connection-is-encrypted-with-no-plaintext-fallback",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"websocket\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"websocket\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V4.4.2": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V4.4.3": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V4.4.4": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.1.1": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.2.1": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.2.2": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.2.3": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.2.4": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.2.5": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.2.6": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.3.1": {
+                    "control": "every-file-has-type-and-cache-rule",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"component\":\"client-site\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyFileHasTypeAndCacheRule"
+                    ]
+                },
+                "V5.3.2": {
+                    "control": "request-path-resolved-or-refused",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:requestPathResolvedOrRefused"
+                    ]
+                },
+                "V5.3.3": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V5.4.1": {
+                    "control": "a-download-sets-its-own-filename-in-content-disposition",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V5.4.2": {
+                    "control": "a-download-sets-its-own-filename-in-content-disposition",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V5.4.3": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.1.1": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.1.2": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.1.3": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.2.1": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.2.2": {
+                    "control": "anima-password-screens-pass-the-acceptance-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.2.3": {
+                    "control": "anima-password-screens-pass-the-acceptance-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.2.4": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.2.5": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.2.6": {
+                    "control": "anima-password-screens-pass-the-acceptance-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.2.7": {
+                    "control": "anima-password-screens-pass-the-acceptance-tests",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.2.8": {
+                    "control": "passwords-are-never-stored-outside-the-identity-provider-and-then-only-with-a-slow",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.2.9": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.2.10": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.2.11": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.2.12": {
+                    "control": "anima-password-policy-is-declared-in-the-realm-and-tested",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.3.1": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.3.2": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.3.3": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.3.4": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.3.5": {
+                    "control": "users-are-told-of-suspicious-sign-ins-and-credential-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.3.6": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.3.7": {
+                    "control": "users-are-told-of-suspicious-sign-ins-and-credential-changes",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.3.8": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.4.1": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.4.2": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.4.3": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.4.4": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.4.5": {
+                    "control": "credentials-rotate",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V6.4.6": {
+                    "control": "every-authentication-path-of-anima-is-declared-strong-and-resists-abuse",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.5.1": {
+                    "control": "anima-one-time-codes-are-single-use-random-and-short-lived",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.5.2": {
+                    "control": "passwords-are-never-stored-outside-the-identity-provider-and-then-only-with-a-slow",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.5.3": {
+                    "control": "unguessable-values-come-from-a-secure-random-generator-with-128-bits",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.5.4": {
+                    "control": "anima-one-time-codes-are-single-use-random-and-short-lived",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.5.5": {
+                    "control": "one-time-codes-and-out-of-band-requests-expire-within-ten-minutes-and-totp-within-thirty",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.5.6": {
+                    "control": "a-lost-or-stolen-authentication-factor-is-revoked-the-same-day",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "V6.5.7": {
+                    "control": "biometrics-are-never-the-sole-authentication-factor",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V6.5.8": {
+                    "control": "one-time-passwords-are-validated-against-a-trusted-server-time",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V6.6.1": {
+                    "control": "no-authentication-code-is-delivered-by-phone-or-sms",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V6.6.2": {
+                    "control": "an-out-of-band-code-works-only-for-the-request-that-created-it",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.6.3": {
+                    "control": "code-based-authentication-attempts-are-rate-limited",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V6.6.4": {
+                    "control": "push-based-authentication-is-not-used-unless-rate-limited",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "V6.7.1": {
+                    "control": "anima-authentication-uses-a-vetted-library-and-protects-its-verification-material",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V6.7.2": {
+                    "control": "anima-authentication-uses-a-vetted-library-and-protects-its-verification-material",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V6.8.1": {
+                    "control": "a-principal-is-identified-by-issuer-and-subject-and-a-change-of-authorisation-takes-effect",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.8.2": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.8.3": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V6.8.4": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V7.1.1": {
+                    "control": "session-lifetimes-are-documented-decided-and-match-configuration",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.1.2": {
+                    "control": "session-lifetimes-are-documented-decided-and-match-configuration",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.1.3": {
+                    "control": "session-lifetimes-are-documented-decided-and-match-configuration",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.2.1": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V7.2.2": {
+                    "control": "sessions-use-dynamically-issued-tokens-only",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V7.2.3": {
+                    "control": "unguessable-values-come-from-a-secure-random-generator-with-128-bits",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V7.2.4": {
+                    "control": "sessions-use-dynamically-issued-tokens-only",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V7.3.1": {
+                    "control": "session-lifetimes-are-documented-decided-and-match-configuration",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.3.2": {
+                    "control": "session-lifetimes-are-documented-decided-and-match-configuration",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.4.1": {
+                    "control": "a-session-can-be-ended-by-its-user-an-administrator-or-an-account-disable",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.4.2": {
+                    "control": "a-session-can-be-ended-by-its-user-an-administrator-or-an-account-disable",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.4.3": {
+                    "control": "a-session-can-be-ended-by-its-user-an-administrator-or-an-account-disable",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.4.4": {
+                    "control": "logout-is-visible-and-clears-authenticated-data-from-the-browser",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V7.4.5": {
+                    "control": "a-session-can-be-ended-by-its-user-an-administrator-or-an-account-disable",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.5.1": {
+                    "control": "a-sensitive-action-needs-strong-and-recent-authentication",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V7.5.2": {
+                    "control": "a-session-can-be-ended-by-its-user-an-administrator-or-an-account-disable",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.5.3": {
+                    "control": "a-sensitive-action-needs-strong-and-recent-authentication",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V7.6.1": {
+                    "control": "session-lifetimes-are-documented-decided-and-match-configuration",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V7.6.2": {
+                    "control": "consent-and-new-sessions-need-an-explicit-user-action",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.1.1": {
+                    "control": "every-service-documents-its-authorization-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.1.2": {
+                    "control": "every-service-documents-its-authorization-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.1.3": {
+                    "control": "every-service-documents-its-authorization-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.1.4": {
+                    "control": "every-service-documents-its-authorization-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.2.1": {
+                    "control": "every-request-is-authorised-on-the-server-and-refused-by-default",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
+                    ]
+                },
+                "V8.2.2": {
+                    "control": "a-consumer-reaches-only-the-data-and-fields-it-holds-permission-for",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.2.3": {
+                    "control": "a-consumer-reaches-only-the-data-and-fields-it-holds-permission-for",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.2.4": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.3.1": {
+                    "control": "every-request-is-authorised-on-the-server-and-refused-by-default",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"worker\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
+                    ]
+                },
+                "V8.3.2": {
+                    "control": "a-principal-is-identified-by-issuer-and-subject-and-a-change-of-authorisation-takes-effect",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.3.3": {
+                    "control": "an-onward-call-carries-the-permissions-of-the-originating-subject",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V8.4.1": {
+                    "control": "a-consumer-reaches-only-the-data-and-fields-it-holds-permission-for",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V8.4.2": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V9.1.1": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V9.1.2": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V9.1.3": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V9.2.1": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V9.2.2": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V9.2.3": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V9.2.4": {
+                    "control": "tokens-we-issue-name-their-audience-and-reach-only-components-that-need-them",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V10.1.1": {
+                    "control": "tokens-we-issue-name-their-audience-and-reach-only-components-that-need-them",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V10.1.2": {
+                    "control": "an-oidc-client-validates-state-nonce-issuer-and-audience-of-every-response",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.2.1": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.2.2": {
+                    "control": "an-oidc-client-validates-state-nonce-issuer-and-audience-of-every-response",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.2.3": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.3.1": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.3.2": {
+                    "control": "a-token-is-trusted-only-after-signature-validity-type-and-audience-are-verified",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"worker\"},{\"detected\":\"self-contained-tokens\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.3.3": {
+                    "control": "a-principal-is-identified-by-issuer-and-subject-and-a-change-of-authorisation-takes-effect",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.3.4": {
+                    "control": "a-sensitive-action-needs-strong-and-recent-authentication",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.3.5": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.1": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.2": {
+                    "control": "anima-authorization-server-expires-and-revokes-codes-and-tokens",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.3": {
+                    "control": "anima-authorization-server-expires-and-revokes-codes-and-tokens",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.4": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.5": {
+                    "control": "anima-authorization-server-expires-and-revokes-codes-and-tokens",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.6": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.7": {
+                    "control": "anima-authorization-server-expires-and-revokes-codes-and-tokens",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.8": {
+                    "control": "anima-authorization-server-expires-and-revokes-codes-and-tokens",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.9": {
+                    "control": "anima-authorization-server-expires-and-revokes-codes-and-tokens",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.10": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.11": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.12": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.13": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.14": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.15": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.4.16": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.5.1": {
+                    "control": "an-oidc-client-validates-state-nonce-issuer-and-audience-of-every-response",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.5.2": {
+                    "control": "a-principal-is-identified-by-issuer-and-subject-and-a-change-of-authorisation-takes-effect",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.5.3": {
+                    "control": "an-oidc-client-validates-state-nonce-issuer-and-audience-of-every-response",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.5.4": {
+                    "control": "an-oidc-client-validates-state-nonce-issuer-and-audience-of-every-response",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.5.5": {
+                    "control": "an-oidc-client-validates-state-nonce-issuer-and-audience-of-every-response",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.6.1": {
+                    "control": "anima-oauth-clients-are-declared-with-exact-uris-safe-grants-pkce-and-sender-constrained",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.6.2": {
+                    "control": "an-oidc-client-validates-state-nonce-issuer-and-audience-of-every-response",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.7.1": {
+                    "control": "consent-and-new-sessions-need-an-explicit-user-action",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.7.2": {
+                    "control": "consent-and-new-sessions-need-an-explicit-user-action",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V10.7.3": {
+                    "control": "consent-and-new-sessions-need-an-explicit-user-action",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"product\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.1.1": {
+                    "control": "keys-live-in-a-managed-key-service-with-a-documented-life-cycle",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.1.2": {
+                    "control": "a-cryptographic-inventory-is-generated-checked-and-algorithms-are-replaceable",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.1.3": {
+                    "control": "a-cryptographic-inventory-is-generated-checked-and-algorithms-are-replaceable",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.1.4": {
+                    "control": "a-cryptographic-inventory-is-generated-checked-and-algorithms-are-replaceable",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.2.1": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.2.2": {
+                    "control": "a-cryptographic-inventory-is-generated-checked-and-algorithms-are-replaceable",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.2.3": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.2.4": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.2.5": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.3.1": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.3.2": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.3.3": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.3.4": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.3.5": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.4.1": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.4.2": {
+                    "control": "passwords-are-never-stored-outside-the-identity-provider-and-then-only-with-a-slow",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.4.3": {
+                    "control": "only-published-vetted-cryptographic-algorithms-and-libraries-are-used",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.4.4": {
+                    "control": "passwords-are-never-stored-outside-the-identity-provider-and-then-only-with-a-slow",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.5.1": {
+                    "control": "unguessable-values-come-from-a-secure-random-generator-with-128-bits",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.5.2": {
+                    "control": "unguessable-values-come-from-a-secure-random-generator-with-128-bits",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.6.1": {
+                    "control": "keys-live-in-a-managed-key-service-with-a-documented-life-cycle",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.6.2": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V11.7.1": {
+                    "control": "no-unmanaged-compute-or-network-resource-exists",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V11.7.2": {
+                    "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.1.1": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.1.2": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.1.3": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"detected\":\"mtls-client-auth\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.1.4": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.1.5": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.2.1": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.2.2": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.3.1": {
+                    "control": "every-connection-is-encrypted-with-no-plaintext-fallback",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"websocket\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.3.2": {
+                    "control": "no-code-disables-tls-certificate-verification",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V12.3.3": {
+                    "control": "every-connection-is-encrypted-with-no-plaintext-fallback",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"websocket\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.3.4": {
+                    "control": "every-connection-is-encrypted-with-no-plaintext-fallback",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"websocket\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V12.3.5": {
+                    "control": "internal-services-authenticate-each-other-with-mutual-tls",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"product\"}",
+                    "evidence": ["pending:attestation"]
+                },
+                "V13.1.1": {
+                    "control": "every-external-service-is-registered-with-its-limits-failure-plan-and-exit-route",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V13.1.2": {
+                    "control": "every-external-service-is-registered-with-its-limits-failure-plan-and-exit-route",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V13.1.3": {
+                    "control": "every-external-service-is-registered-with-its-limits-failure-plan-and-exit-route",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V13.1.4": {
+                    "control": "credentials-rotate",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V13.2.1": {
+                    "control": "backend-calls-use-individual-short-lived-identities-and-never-a-default-credential",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V13.2.2": {
+                    "control": "each-token-of-the-edge-provider-holds-only-what-its-job-needs",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:eachTokenOfTheEdgeProviderHoldsOnlyWhatItsJobNeeds"
+                    ]
+                },
+                "V13.2.3": {
+                    "control": "backend-calls-use-individual-short-lived-identities-and-never-a-default-credential",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V13.2.4": {
+                    "control": "outbound-calls-and-redirects-reach-only-allowlisted-destinations",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V13.2.5": {
+                    "control": "outbound-calls-and-redirects-reach-only-allowlisted-destinations",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V13.2.6": {
+                    "control": "every-outbound-call-has-a-timeout-bounded-retries-and-length-limits",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V13.3.1": {
+                    "control": "no-secret-in-clear-in-repository",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V13.3.2": {
+                    "control": "read-and-write-credentials-separated",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"worker\"}",
+                    "evidence": ["pending:test"]
+                },
+                "V13.3.3": {
+                    "control": "keys-live-in-a-managed-key-service-with-a-documented-life-cycle",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V13.3.4": {
+                    "control": "credentials-rotate",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V13.4.1": {
+                    "control": "build-files-not-public",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["test:buildFilesNotPublic"]
+                },
+                "V13.4.2": {
+                    "control": "no-component-runs-in-debug-mode-in-production",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V13.4.3": {
+                    "control": "folder-served-by-its-index-page",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["test:folderServedByItsIndexPage"]
+                },
+                "V13.4.4": {
+                    "control": "only-reading-methods-answered",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["test:onlyReadingMethodsAnswered"]
+                },
+                "V13.4.5": {
+                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V13.4.6": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "V13.4.7": {
+                    "control": "a-site-serves-and-deploys-only-allowed-files",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V14.1.1": {
+                    "control": "every-asset-and-data-set-is-inventoried-and-classified-with-handling-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V14.1.2": {
+                    "control": "every-asset-and-data-set-is-inventoried-and-classified-with-handling-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V14.2.1": {
+                    "control": "sensitive-data-never-travels-in-a-url",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V14.2.2": {
+                    "control": "a-response-with-non-public-data-is-never-cached",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V14.2.3": {
+                    "control": "client-side-assets-are-self-hosted-or-integrity-checked-and-sensitive-data-reaches-only",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V14.2.4": {
+                    "control": "every-asset-and-data-set-is-inventoried-and-classified-with-handling-rules",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "V14.2.5": {
+                    "control": "a-response-with-non-public-data-is-never-cached",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V14.2.6": {
+                    "control": "every-response-returns-only-its-declared-fields",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V14.2.7": {
+                    "control": "every-kept-record-and-data-class-has-a-retention-and-a-protected-copy",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V14.2.8": {
+                    "control": "an-upload-feature-declares-and-enforces-type-size-archive-limits-and-scanning",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"detected\":\"file-upload\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]},{\"detected\":\"file-upload\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V14.3.1": {
+                    "control": "logout-is-visible-and-clears-authenticated-data-from-the-browser",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V14.3.2": {
+                    "control": "a-response-with-non-public-data-is-never-cached",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V14.3.3": {
+                    "control": "browser-storage-of-our-sites-holds-no-sensitive-data",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V15.1.1": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.1.2": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "V15.1.3": {
+                    "control": "dangerous-functionality-and-components-are-documented-and-isolated",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.1.4": {
+                    "control": "third-party-components-are-vetted-at-adoption-and-kept-current",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.1.5": {
+                    "control": "dangerous-functionality-and-components-are-documented-and-isolated",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.2.1": {
+                    "control": "known-vulnerabilities-are-patched-within-the-fixed-times",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.2.2": {
+                    "control": "every-public-dynamic-endpoint-has-a-request-rate-limit",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.2.3": {
+                    "control": "a-site-serves-and-deploys-only-allowed-files",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.2.4": {
+                    "control": "every-dependency-pinned",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V15.2.5": {
+                    "control": "dangerous-functionality-and-components-are-documented-and-isolated",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.3.1": {
+                    "control": "every-response-returns-only-its-declared-fields",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V15.3.2": {
+                    "control": "outbound-calls-and-redirects-reach-only-allowlisted-destinations",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.3.3": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.3.4": {
+                    "control": "no-service-trusts-a-client-settable-header",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V15.3.5": {
+                    "control": "code-linted",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V15.3.6": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.3.7": {
+                    "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.4.1": {
+                    "control": "shared-mutable-state-between-threads-is-forbidden-or-reviewed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V15.4.2": {
+                    "control": "stored-data-changes-are-atomic-and-resources-cannot-be-double-booked",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V15.4.3": {
+                    "control": "shared-mutable-state-between-threads-is-forbidden-or-reviewed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V15.4.4": {
+                    "control": "shared-mutable-state-between-threads-is-forbidden-or-reviewed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V16.1.1": {
+                    "control": "logging-is-documented-in-one-inventory",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V16.2.1": {
+                    "control": "logs-are-structured-correlatable-and-free-of-credentials-and-personal-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.2.2": {
+                    "control": "logs-are-structured-correlatable-and-free-of-credentials-and-personal-data",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.2.3": {
+                    "control": "logging-is-documented-in-one-inventory",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "V16.2.4": {
+                    "control": "logs-are-structured-correlatable-and-free-of-credentials-and-personal-data",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.2.5": {
+                    "control": "logs-are-structured-correlatable-and-free-of-credentials-and-personal-data",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.3.1": {
+                    "control": "authentication-authorisation-denials-security-events-and-errors-are-logged",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.3.2": {
+                    "control": "authentication-authorisation-denials-security-events-and-errors-are-logged",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.3.3": {
+                    "control": "authentication-authorisation-denials-security-events-and-errors-are-logged",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.3.4": {
+                    "control": "authentication-authorisation-denials-security-events-and-errors-are-logged",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.4.1": {
+                    "control": "logs-are-structured-correlatable-and-free-of-credentials-and-personal-data",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.4.2": {
+                    "control": "cloud-audit-log-is-kept-four-hundred-days-in-europe",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:cloudAuditLogIsKeptFourHundredDaysInEurope"
+                    ]
+                },
+                "V16.4.3": {
+                    "control": "cost-and-status-alerts-become-work-records",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:costAndStatusAlertsBecomeWorkRecords"
+                    ]
+                },
+                "V16.5.1": {
+                    "control": "an-unexpected-error-or-failing-dependency-never-leaks-or-grants-access",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.5.2": {
+                    "control": "an-unexpected-error-or-failing-dependency-never-leaks-or-grants-access",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.5.3": {
+                    "control": "an-unexpected-error-or-failing-dependency-never-leaks-or-grants-access",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V16.5.4": {
+                    "control": "an-unexpected-error-or-failing-dependency-never-leaks-or-grants-access",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.1.1": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"detected\":\"webrtc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.1.2": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"detected\":\"webrtc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.1": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"detected\":\"webrtc\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.2": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.3": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.4": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.5": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.6": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.7": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.2.8": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.3.1": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "V17.3.2": {
+                    "control": "technology-we-do-not-use-is-not-introduced-without-its-requirements",
+                    "applicability": "not-applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"product\"},{\"detected\":\"graphql\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"oauth-or-oidc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"websocket\"}]},{\"component\":\"product\"},{\"component\":\"worker\"},{\"detected\":\"java-code\"},{\"detected\":\"mail-sender\"},{\"detected\":\"memcache\"},{\"detected\":\"mtls-client-auth\"},{\"detected\":\"webrtc\"}]},{\"all\":[{\"component\":\"product\"},{\"detected\":\"webrtc\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                }
+            }
         }
     }
 }
