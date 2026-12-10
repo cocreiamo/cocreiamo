@@ -31,7 +31,7 @@ ts_project(
     name = "tools_tests",
     testonly = True,
     srcs = [
-        "tests/site-contract.test.ts",
+        "tests/tree/site-contract.test.ts",
         "tests/worker.test.ts",
     ],
     no_emit = True,
