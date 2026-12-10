@@ -424,10 +424,10 @@ export const facts = {
         },
         "services/sites/bin/site.ts": {
             purpose:
-                "The one typed command of the road of a static site: check what every site must hold, run its Lighthouse budgets once, publish a built folder to its bucket, roll back, list versions",
+                "The one typed command of the road of a static site: check what every site must hold, run its Lighthouse budgets once, publish a built folder to its bucket, roll back, list versions, archive the published folder reproducibly for its attestation, send the configuration of its status page",
             owner_role: "platform",
             verdict: "build",
-            reason: "Lighthouse CI itself is adopted (lighthouse and npx only word the call, pinned in src/lighthouse.ts, cached by that file's hash); the check, the publication to a bucket with a pointer and the rollback have no maintained tool that fits: Workers Static Assets would remove the bucket but was rejected in ADR-0001 because a token cannot be scoped to one Worker (to be reconsidered, not migrated here)",
+            reason: "Lighthouse CI itself is adopted (lighthouse and npx only word the call, pinned in src/lighthouse.ts, cached by that file's hash); the check, the publication to a bucket with a pointer and the rollback have no maintained tool that fits: Workers Static Assets would remove the bucket but was rejected in ADR-0001 because a token cannot be scoped to one Worker (to be reconsidered, not migrated here). The archive and the status page are thin adapters: the archive is written by node-tar (pinned), with its options for portable entries and a fixed time; status.toml is read by smol-toml; the token of the run and the request are the runtime's fetch. GNU tar and python in the composite actions were the shell this replaces",
             alternatives: [
                 {
                     name: "treosh/lighthouse-ci-action (bundles its own Lighthouse, documents no tool cache, defaults to one run)",
@@ -437,6 +437,16 @@ export const facts = {
                 {
                     name: "Workers Static Assets for each site",
                     url: "https://developers.cloudflare.com/workers/static-assets/",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "node-tar (adopted for the archive: portable, mtime, noDirRecurse)",
+                    url: "https://github.com/isaacs/node-tar",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "smol-toml (adopted for status.toml; already pinned by shared/core)",
+                    url: "https://github.com/squirrelchat/smol-toml",
                     read: "2026-12-10",
                 },
             ],

@@ -4,12 +4,16 @@
 // site lighthouse <folder> [--runs <n>] | --warm        the budgets of a site, by Lighthouse CI, one run unless more are asked
 // site rollback [<version>]                        go back to the version before, or to the one named
 // site versions                                    list the versions in the bucket
+// site archive <folder> <file>                     the archive of a built site, the same bytes from the same files
+// site status <site-directory>                     send the site's status.toml (or the defaults) to the monitor
+//
+// An empty value of an option, or an empty version, is the same as none: an action passes its inputs as they are.
 //
 // The bucket and its credentials come from the environment: SITE_BUCKET,
 // R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY. The credentials are
 // of a token that can read and write that bucket alone.
 
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 import {
@@ -22,10 +26,12 @@ import {
 } from "@aws-sdk/client-s3";
 
 import { spawnSync } from "../../../shared/core/src/process.ts";
+import { archive } from "../src/archive.ts";
 import { check } from "../src/check.ts";
 import { CURRENT } from "../src/layout.ts";
 import { lighthouseArguments, lighthouseWarmArguments } from "../src/lighthouse.ts";
 import { publish, rollback, versions } from "../src/publish.ts";
+import { runToken, sendStatus, statusConfiguration } from "../src/status.ts";
 import type { SiteFile, Store } from "../src/types.ts";
 
 function need(name: string): string {
@@ -100,9 +106,11 @@ const [command, ...rest] = process.argv.slice(2);
 try {
     if (command === "check" || command === "publish") {
         const at = rest.indexOf("--headers");
-        const headers = at === -1 ? {} : JSON.parse(readFileSync(valueOf(rest, at), "utf8"));
+        const headersFile = at === -1 ? "" : valueOf(rest, at);
+        const headers = headersFile ? JSON.parse(readFileSync(headersFile, "utf8")) : {};
         const hostsAt = rest.indexOf("--hosts");
-        const hosts = hostsAt === -1 ? undefined : JSON.parse(readFileSync(valueOf(rest, hostsAt), "utf8"));
+        const hostsFile = hostsAt === -1 ? "" : valueOf(rest, hostsAt);
+        const hosts = hostsFile ? JSON.parse(readFileSync(hostsFile, "utf8")) : undefined;
         const folder = rest.find(
             (arg, index) => !arg.startsWith("--") && (at === -1 || index !== at + 1) && (hostsAt === -1 || index !== hostsAt + 1),
         );
@@ -125,15 +133,28 @@ try {
         const done = spawnSync("npx", lhciArgs ?? lighthouseArguments(folder as string, runs), { stdio: "inherit" });
         if (done.status !== 0) throw new Error("lighthouse: a budget of the site is not met");
     } else if (command === "rollback") {
-        const done = await rollback(r2(), rest[0]);
+        const done = await rollback(r2(), rest[0] || undefined);
         console.log(`live: ${done.to} (was ${done.from})`);
     } else if (command === "versions") {
         const store = r2();
         const live = (JSON.parse((await store.get(CURRENT)) ?? "{}") as { version?: string }).version;
         for (const version of await versions(store)) console.log(version === live ? `${version}  live` : version);
+    } else if (command === "archive") {
+        const [folder, file] = rest;
+        if (!folder || !file) throw new Error("archive needs the folder of the built site and the file to write");
+        await archive(folder, file);
+        console.log(file);
+    } else if (command === "status") {
+        const [directory] = rest;
+        if (!directory) throw new Error("status needs the folder that holds the site");
+        const file = join(directory, "status.toml");
+        const configuration = statusConfiguration(existsSync(file) ? readFileSync(file, "utf8") : null, file);
+        const token = await runToken({ url: need("ACTIONS_ID_TOKEN_REQUEST_URL"), token: need("ACTIONS_ID_TOKEN_REQUEST_TOKEN") }, fetch);
+        await sendStatus(configuration, token, fetch);
+        console.log(`status: sent ${existsSync(file) ? file : "the defaults"}`);
     } else {
         throw new Error(
-            "usage: site check <folder> [--headers <file.json>] [--hosts <file.json>] | site lighthouse <folder> [--runs <n>] | site publish <folder> [--headers <file.json>] | site rollback [<version>] | site versions",
+            "usage: site check <folder> [--headers <file.json>] [--hosts <file.json>] | site lighthouse <folder> [--runs <n>] | site publish <folder> [--headers <file.json>] | site rollback [<version>] | site versions | site archive <folder> <file> | site status <site-directory>",
         );
     }
 } catch (error) {
