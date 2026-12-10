@@ -111,6 +111,13 @@ describe("components:show", () => {
         expect(checksLine(split)).toBe(
             'checks=[{"folder":"www","task":"static:check"}]',
         );
+        // The task runs in its own folder, as mise starts it: the folders are read from the root all the same.
+        const inside = stand.run([process.execPath, BIN, "base"], {
+            cwd: join(root, "www"),
+        });
+        expect(checksLine(inside)).toBe(
+            'checks=[{"folder":"www","task":"static:check"}]',
+        );
     });
 
     test("test_a_change_that_cannot_be_compared_touches_every_component", () => {
