@@ -25,7 +25,7 @@ export interface Target {
 
 interface CueEntry {
     readonly from: string;
-    readonly format: "yaml" | "json" | "ts-const";
+    readonly format: "yaml" | "json" | "ts-const" | "text";
     readonly about?: string;
     readonly pins?: Readonly<Record<string, string>>;
     readonly exports?: string;
@@ -118,6 +118,15 @@ function cueTarget(root: string, path: string, entry: CueEntry): Target {
         const body = stringify(orderKeys(entry.content), { lineWidth: 0 });
         const text = `# ${notice(entry.from)}\n${about}${withPins(body, entry.pins ?? {})}`;
         return { path, content: formatted(root, path, text) };
+    }
+    if (entry.format === "text") {
+        if (typeof entry.content !== "string")
+            throw new Error(`${path}: a text file is written from a string`);
+        // No formatter reads the file (a Starlark file has none): the CUE value is the text.
+        return {
+            path,
+            content: `# ${notice(entry.from)}\n${entry.content}`,
+        };
     }
     const name = entry.exports ?? "facts";
     const text = [

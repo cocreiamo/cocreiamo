@@ -136,22 +136,23 @@ inHouse: {
 			{name: "a custom driver per file kind, written in code", url: "https://git-scm.com/docs/gitattributes#_defining_a_custom_merge_driver", read: "2026-12-10"},
 		]
 	}
-	"shared/tools/src/bin/metrics-report.ts":   _seed & {purpose: "The typed command metrics-report of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/naming-check.ts":     _seed & {purpose: "The typed command naming-check of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/ratchet.ts":          _seed & {purpose: "The typed command ratchet of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/readiness-report.ts": _seed & {purpose: "The typed command readiness-report of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/schemas-check.ts":    _seed & {purpose: "The typed command schemas-check of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/secrets-check.ts":    _seed & {purpose: "The typed command secrets-check of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/service-generate.ts": _seed & {purpose: "The typed command service-generate of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/set-tool.ts":         _seed & {purpose: "The typed command set-tool of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/setup-tool.ts":       _seed & {purpose: "The typed command setup-tool of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/show-zap-targets.ts": _seed & {purpose: "The typed command show-zap-targets of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/sysml-check.ts":      _seed & {purpose: "The typed command sysml-check of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/sysml-export.ts":     _seed & {purpose: "The typed command sysml-export of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/tofu-test.ts":        _seed & {purpose: "The typed command tofu-test of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/trace-tool.ts":       _seed & {purpose: "The typed command trace-tool of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/view-tool.ts":        _seed & {purpose: "The typed command view-tool of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/work-tool.ts":        _seed & {purpose: "The typed command work-tool of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/workflow-guards.ts":  _seed & {purpose: "The typed command workflow-guards of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/workflows-check.ts":  _seed & {purpose: "The typed command workflows-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/metrics-report.ts":     _seed & {purpose: "The typed command metrics-report of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/naming-check.ts":       _seed & {purpose: "The typed command naming-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/ratchet.ts":            _seed & {purpose: "The typed command ratchet of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/readiness-report.ts":   _seed & {purpose: "The typed command readiness-report of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/schemas-check.ts":      _seed & {purpose: "The typed command schemas-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/secrets-check.ts":      _seed & {purpose: "The typed command secrets-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/service-generate.ts":   _seed & {purpose: "The typed command service-generate of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/set-tool.ts":           _seed & {purpose: "The typed command set-tool of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/setup-tool.ts":         _seed & {purpose: "The typed command setup-tool of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/show-zap-targets.ts":   _seed & {purpose: "The typed command show-zap-targets of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/sysml-check.ts":        _seed & {purpose: "The typed command sysml-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/sysml-export.ts":       _seed & {purpose: "The typed command sysml-export of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/tofu-test.ts":          _seed & {purpose: "The typed command tofu-test of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/third-party-update.ts": _seed & {purpose: "The typed command third-party-update of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/trace-tool.ts":         _seed & {purpose: "The typed command trace-tool of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/view-tool.ts":          _seed & {purpose: "The typed command view-tool of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/work-tool.ts":          _seed & {purpose: "The typed command work-tool of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/workflow-guards.ts":    _seed & {purpose: "The typed command workflow-guards of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/workflows-check.ts":    _seed & {purpose: "The typed command workflows-check of shared/tools; purpose to be written by the census"}
 }

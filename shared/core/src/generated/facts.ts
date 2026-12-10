@@ -777,6 +777,14 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/third-party-update.ts": {
+            purpose:
+                "The typed command third-party-update of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "shared/tools/src/bin/trace-tool.ts": {
             purpose:
                 "The typed command trace-tool of shared/tools; purpose to be written by the census",
@@ -818,6 +826,126 @@ export const facts = {
             next_check: "2027-01-10",
         },
     },
+    thirdParty: {
+        "Backlog.md": {
+            ref: "main",
+            refresh: true,
+        },
+        "cnpg-plugin-pgbackrest": {
+            ref: "main",
+            refresh: true,
+        },
+        distribution: {
+            ref: "main",
+            refresh: true,
+        },
+        IvorySQL: {
+            ref: "master",
+            refresh: true,
+        },
+        ivorysql_docs: {
+            ref: "v5.6",
+            refresh: true,
+        },
+        keycloak: {
+            ref: "main",
+            refresh: true,
+        },
+        "keycloak-phone-provider": {
+            ref: "main",
+            refresh: true,
+        },
+        loki: {
+            ref: "main",
+            refresh: true,
+        },
+        mailpit: {
+            ref: "develop",
+            refresh: true,
+        },
+        mimir: {
+            ref: "main",
+            refresh: true,
+        },
+        openbao: {
+            ref: "main",
+            refresh: true,
+        },
+        opentofu: {
+            ref: "main",
+            refresh: true,
+        },
+        "packages.groonga.org": {
+            ref: "main",
+            refresh: true,
+        },
+        "pg-schema-diff": {
+            ref: "main",
+            refresh: true,
+        },
+        pg_oidc_validator: {
+            ref: "main",
+            refresh: true,
+        },
+        pgbackrest: {
+            ref: "main",
+            refresh: true,
+        },
+        pgnodemx: {
+            ref: "master",
+            refresh: true,
+        },
+        pgroonga: {
+            ref: "main",
+            refresh: true,
+        },
+        pgvector: {
+            ref: "master",
+            refresh: true,
+        },
+        postgres: {
+            ref: "master",
+            refresh: true,
+        },
+        postgrest: {
+            ref: "main",
+            refresh: true,
+        },
+        "postgrest-openapi": {
+            ref: "main",
+            refresh: true,
+        },
+        pyroscope: {
+            ref: "main",
+            refresh: true,
+        },
+        refine: {
+            ref: "main",
+            refresh: true,
+        },
+        "terraform-provider-keycloak": {
+            ref: "main",
+            refresh: true,
+        },
+        "terraform-provider-postgresql": {
+            ref: "main",
+            refresh: true,
+        },
+        "terraform-provider-vault": {
+            ref: "main",
+            refresh: true,
+        },
+        yarp: {
+            ref: "main",
+            refresh: true,
+        },
+        "opentelemetry-js": {
+            ref: "main",
+            refresh: false,
+            why: "its fork was deleted on 2026-12-05, so there is nothing to refresh it from",
+        },
+    },
+    thirdPartyOrganization: "cocreiamo",
 } as const;
 
 export type Facts = typeof facts;

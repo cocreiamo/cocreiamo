@@ -42,7 +42,7 @@ _artifact: {for n in ["plan", "apply"] {
 	(n): #Use & {
 		_when: string | *"always()"
 		"if":  _when
-		uses: actions.uploadArtifact.uses
+		uses:  actions.uploadArtifact.uses
 		with: {
 			name:                   n
 			path:                   "infrastructure/.cache/pipeline/artifact"
