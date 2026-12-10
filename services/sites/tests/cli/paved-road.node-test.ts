@@ -55,7 +55,10 @@ test("a publication uploads several files at once, never more than the limit", a
 test("the manifest and the pointer come after every file, and a failed file leaves them unwritten", async () => {
     const { store, puts } = slowStore();
     await publish(store, { version: "2026-12-10T10-00-00Z", files: manyFiles(20) });
-    assert.deepEqual(puts.slice(-2).map((key) => key.split("/").pop()), ["_site.json", "current.json"]);
+    assert.deepEqual(
+        puts.slice(-2).map((key) => key.split("/").pop()),
+        ["_site.json", "current.json"],
+    );
 
     const failing = slowStore();
     const put = failing.store.put;

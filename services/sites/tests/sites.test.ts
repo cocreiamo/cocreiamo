@@ -1,6 +1,7 @@
 import { env, SELF } from "cloudflare:test";
 import { beforeEach, describe, expect, test } from "vitest";
 
+import { cleanLinks, fonts, links, MAX_LINK, target } from "../src/hints.ts";
 import { parsePointer } from "../src/layout.ts";
 import { KEEP, prune, publish, rollback, versions } from "../src/publish.ts";
 import { cacheControl, contentType, resolve, serve } from "../src/serve.ts";
@@ -246,6 +247,28 @@ describe("early hints", () => {
         await publish(store(), { version: "v1", files: styled });
         expect(await unannounced(styled, (path) => ask(path))).toEqual([]);
         expect((await ask("/assets/site-0123abcd.css")).headers.get("Link")).toBeNull();
+        // What is not announced: another host, data, a path out of the site, a font that is not woff2 or not in the site.
+        expect(target("a/b.html", "https://cdn.example/x.css")).toBeNull();
+        expect(target("a/b.html", "//cdn.example/x.css")).toBeNull();
+        expect(target("a/b.html", "data:text/css,x")).toBeNull();
+        expect(target("a/b.html", "../../x.css")).toBeNull();
+        expect(target("a/b.html", "?v=1")).toBeNull();
+        expect(target("a/b.html", "./c/../d.css?v=1#x")).toBe("a/d.css");
+        expect(fonts("s.css", "@font-face{src:url(a.woff) format('woff'), url('b.woff2')} p{background:url(c.woff2)}")).toEqual([
+            "b.woff2",
+        ]);
+        const many = Object.fromEntries(Array.from({ length: 80 }, (_, at) => [`assets/s${at}-0123abcd.css`, "p{}"]));
+        const page = Object.keys(many)
+            .map((path) => `<link rel="stylesheet" href="/${path}">`)
+            .join("");
+        const bytes = new TextEncoder().encode(page + '<link rel="stylesheet" href="/missing.css">');
+        const long = await links([...filesOf(many), { path: "index.html", read: async () => bytes }]);
+        expect(long["index.html"]?.length).toBeLessThanOrEqual(MAX_LINK);
+        expect(long["index.html"]).not.toContain("missing.css");
+        expect(cleanLinks(null)).toEqual({});
+        expect(() => cleanLinks([])).toThrow();
+        expect(() => cleanLinks({ "index.html": "a\nb" })).toThrow();
+        expect(parsePointer('{"version":"v1","links":{"index.html":"a\\nb"}}')).toBeNull();
     });
 
     test("test_every_page_announces_its_critical_assets_detects_violation", async () => {
