@@ -6,6 +6,7 @@
         "services/build-cache",
         "services/sites",
         "services/status",
-        "www"
+        "www",
+        ".github/tools"
     ]
 }

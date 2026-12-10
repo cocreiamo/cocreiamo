@@ -377,3 +377,80 @@ run = "gh workflow run \"deploy-$(basename \"${usage_component}\").yml\""
 description = "Serve a site locally while editing it"
 usage = 'arg "<folder>" help="The folder of the site, for example www"'
 run = "npm run dev --workspace \"${usage_folder}\""
+
+# The typed commands of the workflows (.github/tools): each step of a workflow that was shell. A workflow
+# step is one `mise run` of one of these or a pinned action; the commands that run before the packages are
+# installed (the three first) import nothing from node_modules.
+[tasks."ci:run"]
+description = "Run the task a reusable workflow was asked for (TASK, ARGUMENTS, WRITE_OUTPUT), in the folder it was started from"
+dir = "{{cwd}}"
+run = "node $MISE_CONFIG_ROOT/.github/tools/src/bin/ci-run-task.ts"
+
+[tasks."ci:cache-key"]
+description = "Write the value a cache key comes from, the NAME = \"value\" line of a file, as the output of the step (KEY_FILE, KEY_VARIABLE)"
+run = "node .github/tools/src/bin/ci-cache-key.ts"
+
+[tasks."ci:stop-bazel"]
+description = "Stop the Bazel server a task left running"
+dir = "{{cwd}}"
+run = "node $MISE_CONFIG_ROOT/.github/tools/src/bin/ci-stop-bazel.ts"
+
+[tasks."pull-request:adopt"]
+description = "Bring the records of the open pull request of a scheduled workflow into the working tree and name its branch (PREFIX, BASE, FALLBACK, TAKE)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pull-request-adopt.ts"
+
+[tasks."pipeline:summarize"]
+description = "Say whether the plan wrote a summary (found), or add its text to the summary of the step (append): the file is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pipeline-summary.ts"
+
+[tasks."pipeline:detect-handover"]
+description = "Write changed=true when the last commit changes a handover or the permissions of a token; the folder of the pipeline is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pipeline-handover.ts"
+
+[tasks."pipeline:comment-plan"]
+description = "Put the plan's summary as the comment of its pull request (PULL_REQUEST, GITHUB_REPOSITORY, GH_TOKEN)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pipeline-comment.ts"
+
+[tasks."release:copy"]
+description = "Sign in to the registry and copy the tested image to the release image (SOURCE_IMAGE, TARGET_IMAGE, TOKEN, GITHUB_ACTOR)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/release-copy.ts"
+
+[tasks."release:describe"]
+description = "Write the digest and the name of the release image as outputs, and sign in to the registry (SOURCE_IMAGE, TARGET_IMAGE, TOKEN, GITHUB_ACTOR)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/release-describe.ts"
+
+[tasks."release:sign"]
+description = "Sign the release image by its digest, keylessly (REFERENCE)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/release-sign.ts"
+
+[tasks."trivy:scan"]
+description = "Scan the infrastructure's code for misconfigurations with the pinned image, and write the SARIF report (TRIVY_IMAGE)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/trivy-scan.ts"
+
+[tasks."zap:list-targets"]
+description = "Write targets=<JSON list> of the public URLs the ZAP baseline scans: the audience of each Worker and ZAP_SITE_URLS"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/zap-targets.ts"
+
+[tasks."worker:smoke"]
+description = "Ask the deployed Worker, with no credential, what it should answer, trying again for about a minute; the Worker is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/worker-smoke.ts"
+
+[tasks."worker:rollback"]
+description = "Put the Worker back to the version before its deploy; the Worker is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/worker-rollback.ts"
+
+[tasks."worker:deploy"]
+description = "Deploy the Worker from its folder, with its migrations first when it has a database and its secrets in a file when it needs them; the Worker is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/worker-deploy.ts"

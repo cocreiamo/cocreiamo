@@ -1,0 +1,15 @@
+{
+    "name": "github-tools",
+    "private": true,
+    "type": "module",
+    "description": "The typed commands of the workflows: each step that was shell is one of these, the same locally and in CI.",
+    "scripts": {
+        "test": "vitest run",
+        "types": "tsc -p ../../tsconfig.json"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
+    }
+}

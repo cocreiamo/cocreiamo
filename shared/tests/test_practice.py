@@ -221,14 +221,15 @@ def deploy_faults(name, text):
     for job_id, job in wg.jobs_of(document(text)).items():
         runs = [str(s.get("run", "")) for s in wg.steps_of(job)]
         for at, run in enumerate(runs):
-            if "wrangler deploy" in run and not any("npm test" in r for r in runs[:at]):
+            deploys = "wrangler deploy" in run or "worker:deploy" in run
+            if deploys and not any("npm test" in r or ":test" in r for r in runs[:at]):
                 faults.append(f"{name}: job {job_id} deploys before it tests")
     return faults
 
 
 def test_a_worker_is_deployed_only_after_its_tests():
     texts = workflow_texts()
-    assert any("wrangler deploy" in t for t in texts.values())
+    assert any("worker:deploy" in t for t in texts.values())
     faults = [f for n, t in texts.items() for f in deploy_faults(n, t)]
     assert not faults, faults
 
@@ -520,7 +521,9 @@ def test_every_shell_script_is_linted_detects_violation():
 
 INTERPRETER = re.compile(r"(?<![\w./-])(python3?)((?:\s+-[A-Za-z]+)*)(?=\s|$)")
 # A value of a mapping that names a language (`language: python`), which starts no interpreter.
-LANGUAGE_VALUE = re.compile(r"\s*(?:-\s+)?(?!run\b)[\w-]+:\s+python3?\s*")
+LANGUAGE_VALUE = re.compile(
+    r"\s*(?:-\s+)?(?!run\b)[\w-]+:\s+python3?\s*|\s*-\s+python3?\s*"
+)
 
 
 def isolation_faults(name, text):

@@ -301,7 +301,9 @@ def test_required_checks_run_in_the_merge_queue_and_are_never_skipped_detects_vi
     ):
         assert faults_of("mergeQueue", "checks.yml", bad)
     real = (WORKFLOWS / "ci.yml").read_text()
-    assert faults_of("mergeQueue", "ci.yml", real.replace("  merge_group:\n", "", 1))
+    assert faults_of(
+            "mergeQueue", "ci.yml", real.replace("  merge_group: {}\n", "", 1)
+        )
 
 
 # ---- the security workflows --------------------------------------------------------
@@ -409,7 +411,7 @@ def test_parsers_are_fuzzed_on_change_and_weekly():
 
 def test_parsers_are_fuzzed_on_change_and_weekly_detects_violation():
     text = (WORKFLOWS / "fuzzing.yml").read_text()
-    no_schedule = text.replace('  schedule:\n    - cron: "11 3 * * 4"\n', "")
+    no_schedule = re.sub(r"  schedule:\n    - cron: .*\n", "", text)
     assert schedule_faults(no_schedule) == ["schedule"]
     assert missing(
         text.replace("run_fuzzers", "run_other"), "clusterfuzzlite/actions/run_fuzzers@"
@@ -464,7 +466,7 @@ def test_public_endpoints_are_scanned_dynamically(tmp_path):
         "https://site.example.test",
     ]
     zap = (WORKFLOWS / "zap.yml").read_text()
-    assert missing(zap, "fail_action: false", "schedule:", "show-zap-targets") == []
+    assert missing(zap, "fail_action: false", "schedule:", "zap:list-targets") == []
     assert zap_rule_faults(ZAP_RULES.read_text()) == []
     empty = zap_targets(tmp_path / "none", '{ "name": "x" }\n')
     assert empty.stdout.strip() == "targets=[]"
@@ -503,7 +505,7 @@ def test_released_artefacts_carry_provenance_and_bill_of_materials():
     )
     for name in ("build-cache", "sites", "status"):
         deploy = (WORKFLOWS / f"deploy-{name}.yml").read_text()
-        assert missing(deploy, "./.github/actions/attest-worker", "needs: attest") == []
+        assert missing(deploy, "./.github/actions/attest-worker", "- attest") == []
 
 
 def test_released_artefacts_carry_provenance_and_bill_of_materials_detects_violation():

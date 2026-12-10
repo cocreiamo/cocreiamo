@@ -50,6 +50,7 @@ npm.npm_translate_lock(
         "//services/sites:package.json",
         "//services/status:package.json",
         "//www:package.json",
+        "//.github/tools:package.json",
     ],
     pnpm_lock = "//:pnpm-lock.yaml",
 )

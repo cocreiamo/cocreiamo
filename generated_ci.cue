@@ -1,3 +1,88 @@
 // The workflows of this repository that are written from CUE. The lane of CI, services/ and www/
 // adds its entries here and no other file of this directory (see generated.cue).
 package monorepo
+
+import (
+	"list"
+	"cocreiamo.dev/monorepo/.github/pipeline"
+	"cocreiamo.dev/monorepo/services"
+)
+
+// Every workflow of .github/workflows that is generated, by its file name without the extension.
+_workflows: {
+	"pull-request": pipeline.pullRequestWorkflow
+	labeler:        pipeline.labelerWorkflow
+	scorecard:      pipeline.scorecardWorkflow
+	codeql:         pipeline.codeqlWorkflow
+	"osv-scanner":  pipeline.osvScannerWorkflow
+	fuzzing:        pipeline.fuzzingWorkflow
+	trivy:          pipeline.trivyWorkflow
+	zap:            pipeline.zapWorkflow
+	interfaces:     pipeline.interfacesWorkflow
+	check:          pipeline.checkWorkflow
+	ci:             pipeline.ciWorkflow
+	coverage:       pipeline.coverageWorkflow
+	weekly:         pipeline.weeklyWorkflow
+	"www-site":     pipeline.wwwSiteWorkflow
+	backup:         pipeline.backupWorkflow
+	mirror:         pipeline.mirrorWorkflow
+	updates:        pipeline.updatesWorkflow
+	readiness:      pipeline.readinessWorkflow
+	"audit-log":    pipeline.auditLogWorkflow
+	promote:        pipeline.promoteWorkflow
+	for name, w in pipeline.deployWorkflows {"deploy-\(name)": w}
+}
+
+// What GitHub's own schema says of each, evaluated with the registry so a wrong value fails `cue vet`.
+rendered: {for name, w in _workflows {(name): w.rendered}}
+
+for name, w in _workflows {
+	generated: ".github/workflows/\(name).yml": {
+		from:    ".github/pipeline"
+		format:  "yaml"
+		about:   w.about
+		pins:    pipeline.pins
+		content: w.out
+	}
+}
+
+// The configuration of each Worker, written from services/workers.cue: its bindings, buckets, routes and
+// hostnames are facts, not text kept in step by hand.
+for name, w in services.workers {
+	generated: "services/\(name)/wrangler.jsonc": {
+		from:    "services/workers.cue"
+		format:  "json"
+		content: w.wrangler
+	}
+}
+
+// What the typed commands of the workflows know of the Workers: where each lives, what a smoke test asks,
+// and the public audiences a scan targets.
+generated: ".github/tools/src/generated/workers.ts": {
+	from:    "services/workers.cue"
+	format:  "ts-const"
+	exports: "platform"
+	content: {
+		workers:   {for name, w in services.workers {(name): {"name": w.name, folder: w.folder, environment: w.environment, smokeUrl: w.smokeUrl}}}
+		audiences: services.audiences
+	}
+}
+
+// What zizmor is told to accept in a file, and why: it is the design and not a mistake (the reason of each is
+// in the `about` of the file that asks), so it is read beside the rule and nowhere else.
+generated: ".github/zizmor.yml": {
+	from:   ".github/pipeline"
+	format: "yaml"
+	about: """
+		The findings of zizmor that the generated workflows accept, each asked for by the workflow's `accepts`.
+		self-repository: the reusable workflow or the composite action is the one of this same commit, which is the code under review.
+		secrets-inherit: the secrets of an Environment reach a reusable workflow only through inherit; the called job reads only those of its Environment.
+		github-app: a backup must reach every repository of the installation, with read-only permissions.
+		"""
+	pins: {}
+	content: rules: {
+		for rule in ["self-repository", "secrets-inherit", "github-app"] {
+			(rule): ignore: [for name, w in _workflows if list.Contains(w.accepts, rule) {"\(name).yml"}]
+		}
+	}
+}
