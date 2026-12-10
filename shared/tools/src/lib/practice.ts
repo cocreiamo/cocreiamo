@@ -145,8 +145,8 @@ export function deployFaults(name: string, text: string): string[] {
         const runs = job.steps.map((s) => s.run);
         runs.forEach((run, at) => {
             if (
-                run.includes("wrangler deploy") &&
-                !runs.slice(0, at).some((r) => r.includes("npm test"))
+                /wrangler deploy|worker:deploy/.test(run) &&
+                !runs.slice(0, at).some((r) => /npm test|:test\b/.test(r))
             )
                 faults.push(`${name}: job ${job.id} deploys before it tests`);
         });

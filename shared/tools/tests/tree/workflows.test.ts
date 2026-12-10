@@ -43,6 +43,13 @@ const PIPELINE_WORKFLOWS = [
     "promote.yml",
     "mirror.yml",
     "backup.yml",
+    // These install only the one or two tools they run (`install_args`), a download too small to need the three attempts.
+    "deploy-build-cache.yml",
+    "deploy-sites.yml",
+    "deploy-status.yml",
+    "publish.yml",
+    "trivy.yml",
+    "zap.yml",
 ];
 const ARCHIVES = "path: ~/.cache/mise/downloads-cas";
 const KEY_PARTS = [
@@ -51,6 +58,18 @@ const KEY_PARTS = [
     "inputs.mise-version",
     "hashFiles(format('{0}/mise.lock', inputs.folder))",
 ];
+
+/** The install of the tools, which the composite action of the folder holds, written as the steps of a job so the checks read it as they read a workflow. */
+function installSteps(): string {
+    const action = read(
+        join(MONOREPO, ".github", "actions", "install-tools", "action.yml"),
+    );
+    const body = (action.split("\n  steps:\n")[1] ?? "")
+        .split("\n")
+        .map((line) => (line === "" ? line : `  ${line}`))
+        .join("\n");
+    return `    steps:\n      - name: the steps before the install\n${body}`;
+}
 
 /** The steps of the single job of a workflow, each as its text. */
 function stepsOf(text: string): string[] {
@@ -190,7 +209,10 @@ const unpinnedFaults = (text: string): string[] =>
     text
         .split("\n")
         .filter(
-            (line) => line.includes("uses:") && !/@[0-9a-f]{40}\b/.test(line),
+            (line) =>
+                line.includes("uses:") &&
+                !line.includes("uses: ./.github/actions/") &&
+                !/@[0-9a-f]{40}\b/.test(line),
         )
         .map((l) => l.trim());
 
@@ -198,7 +220,8 @@ verifies(
     "checkWorkflowDownloadsToolsAgain",
     () => {
         const text = read(join(WORKFLOWS, "check.yml"));
-        expect(toolInstallFaults(text)).toEqual([]);
+        expect(text).toContain("uses: ./.github/actions/install-tools");
+        expect(toolInstallFaults(installSteps())).toEqual([]);
         expect(
             installElsewhereFaults(
                 Object.fromEntries(
@@ -209,7 +232,7 @@ verifies(
         expect(unpinnedFaults(text)).toEqual([]);
     },
     () => {
-        const good = read(join(WORKFLOWS, "check.yml"));
+        const good = installSteps();
         expect(toolInstallFaults(good)).toEqual([]);
         const bad = (text: string, why: string): void => {
             expect(toolInstallFaults(text).length, why).toBeGreaterThan(0);
@@ -431,7 +454,7 @@ verifies(
 const WRITERS =
     /\b(mkdirSync|writeFileSync|appendFileSync|rmSync|unlinkSync|symlinkSync|copyFileSync|renameSync)\(/;
 const UNIQUE =
-    /\b(randomUUID|mkdtempSync|mkdtemp|tmpdir|randomBytes|tempDir|temp|scratch\w*|makeRepo|StandIns|dir|tmp)\b/;
+    /\b(randomUUID|mkdtempSync|mkdtemp|tmpdir|randomBytes|randomInt|tempDir|temp|scratch\w*|makeRepo|StandIns|dir|tmp)\b/;
 
 /** The tests that write below the repository (a path built from the folder of the test) with no unique name: neither a uuid nor a temporary directory. */
 function sharedNameFaults(source: string): string[] {
@@ -827,7 +850,7 @@ verifies(
         const text = read(join(WORKFLOWS, "fuzzing.yml"));
         expect(
             scheduleFaults(
-                text.replace('  schedule:\n    - cron: "11 3 * * 4"\n', ""),
+                text.replace("  schedule:\n    - cron: 11 3 * * 4\n", ""),
             ),
         ).toEqual(["schedule"]);
         expect(
@@ -888,7 +911,7 @@ verifies(
                 read(join(WORKFLOWS, "zap.yml")),
                 "fail_action: false",
                 "schedule:",
-                "show-zap-targets",
+                "mise run //:zap:list-targets",
             ),
         ).toEqual([]);
         expect(
@@ -935,7 +958,7 @@ verifies(
 );
 
 const RELEASE_STEPS = [
-    "cosign sign",
+    "mise run //:release:sign",
     "anchore/sbom-action@",
     "actions/attest-build-provenance@",
 ];
@@ -961,7 +984,7 @@ verifies(
                 missing(
                     read(join(WORKFLOWS, `deploy-${name}.yml`)),
                     "./.github/actions/attest-worker",
-                    "needs: attest",
+                    "- attest",
                 ),
             ).toEqual([]);
     },

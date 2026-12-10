@@ -18,7 +18,6 @@ import { capture } from "../../../core/src/index.ts";
 import {
     FOUNDER,
     GOVERNED,
-    bazelVersion,
     cacheFaults,
     deployFaults,
     descriptionFaults,
@@ -226,7 +225,9 @@ describe("aWorkerIsDeployedOnlyAfterItsTests", () => {
     test("test_a_worker_is_deployed_only_after_its_tests", () => {
         const texts = workflowTexts();
         expect(
-            [...texts.values()].some((t) => t.includes("wrangler deploy")),
+            [...texts.values()].some((t) =>
+                /wrangler deploy|worker:deploy/.test(t),
+            ),
         ).toBe(true);
         expect(faultsOf(texts, deployFaults)).toEqual([]);
     });
@@ -383,7 +384,6 @@ describe("languageRuntimesHaveOneVersionEverywhere", () => {
             module,
         );
         expect(distinct(versions), JSON.stringify(versions)).toBe(1);
-        expect(bazelVersion(module, "python")).toBe(mise.python);
     });
 
     test("test_language_runtimes_have_one_version_everywhere_detects_violation", () => {

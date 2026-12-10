@@ -44,7 +44,7 @@ depends = [
 [tasks.test]
 description = "Run the tests of the typed commands of shared/ (vitest, which also runs the tests that read the tree or run the tools of the machine; the hermetic ones are Bazel targets too)"
 depends = ["typed:install"]
-run = "npm test --workspace shared/tools"
+run = "npm test --workspace shared/tools -- --maxWorkers 4"
 
 [tasks.test-coverage]
 description = "Run every test of this folder with the coverage of the statements of tools/src; fails below the floor of vitest.config.ts. Slow: not part of check; the coverage workflow runs it, with the ratchet"
