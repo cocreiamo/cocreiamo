@@ -10,13 +10,16 @@ describe("the names written once", () => {
     });
 
     test("test_names_come_from_the_facts", () => {
-        const unit = { "x/main.tf": 'environment = local.env["updates"].name\n' };
+        const unit = {
+            "x/main.tf": 'environment = local.env["updates"].name\n',
+        };
         expect(handWrittenNames(unit)).toEqual([]);
     });
 
     test("test_names_come_from_the_facts_detects_violation", () => {
         const unit = {
-            "x/main.tf": '# a comment says "deploy-sites"\nenvironment = "deploy-sites"\n',
+            "x/main.tf":
+                '# a comment says "deploy-sites"\nenvironment = "deploy-sites"\n',
         };
         expect(handWrittenNames(unit)).toEqual([
             { file: "x/main.tf", line: 2, name: "deploy-sites" },

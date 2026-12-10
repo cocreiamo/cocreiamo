@@ -6,7 +6,7 @@ A cell is one tenant's state ([ADR-0022](../adr/0022-the-tenant-is-the-unit-of-i
 
 Before: signed in with `gcloud auth login`, able to decrypt the old encrypted files (the key of the maintainer), on the branch of the pull request, with the old files still on `origin/main`.
 
-1. `mise run cells:generate-inputs` (add `--ref <commit>` if the files are not on `origin/main`). It prints counts and paths, never a value.
+1. `mise run cells:generate-inputs` (add `-- --ref <commit>` if the files are not on `origin/main`). It prints counts and paths, never a value.
 2. Check `git status`: one `cells/**/inputs.enc.yaml` for each tenant, the rewritten inputs of `email` and `build-cache`, and `modules/platform-contract/contract.json` with its four values.
 3. Commit and push. The check "every cell has its inputs" turns green; the plans of the pull request show, for each cell, imports and the creation of the new publish tokens.
 

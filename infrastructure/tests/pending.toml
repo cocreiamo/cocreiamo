@@ -4,7 +4,7 @@
 # yet, computed from the model's JSON export and the names of the tests.
 #
 # This list shrinks as tests are written; it grows only when a requirement
-# is added to the model. tests/repository/test_traceability.py fails when a
+# is added to the model. tests/tree/traceability.test.ts fails when a
 # verification is neither tested nor listed here, and when a test listed
 # here has been written.
 pending = [

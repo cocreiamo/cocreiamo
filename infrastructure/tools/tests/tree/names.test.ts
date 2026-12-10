@@ -27,6 +27,6 @@ function unitFiles(): Record<string, string> {
     );
 }
 
-test("test_infrastructure_names_come_from_the_facts", () => {
+test("the real units hold no name written by hand", () => {
     expect(handWrittenNames(unitFiles())).toEqual([]);
 });
