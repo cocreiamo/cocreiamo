@@ -1,7 +1,7 @@
 // The workflows as text: the install of the tools in check.yml, the moments that cancel a run, one
 // version of the task runner, the secret scan, the independence of the tests and their workers. The
 // analysis reads the text of the steps; each companion hands it deliberately wrong text.
-import { execFileSync, spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     chmodSync,
     mkdirSync,
@@ -569,12 +569,15 @@ const GIT = [
     "-c",
     "user.email=t@t.test",
 ];
-const git = (directory: string, ...args: string[]): string =>
-    execFileSync("git", [...GIT, "-C", directory, ...args], {
-        encoding: "utf8",
-    });
+const git = (directory: string, ...args: string[]): string => {
+    const all = [...GIT, "-C", directory, ...args];
+    const result = commandRunner.run("git", all);
+    if (result.status !== 0)
+        throw new Error(`git ${all.join(" ")} failed: ${result.stderr}`);
+    return result.stdout;
+};
 const scan = (directory: string, bin = BIN) =>
-    spawnSync(process.execPath, [bin, directory], { encoding: "utf8" });
+    commandRunner.run(process.execPath, [bin, directory]);
 const out = (r: { stdout: string; stderr: string }): string =>
     r.stdout + r.stderr;
 
@@ -620,14 +623,17 @@ verifies(
         ).not.toBe(0);
         expect(out(result), "the value is redacted").not.toContain(value);
         const shallow = join(dir, "shallow");
-        execFileSync("git", [
+        const clone = [
             "clone",
             "--quiet",
             "--depth",
             "1",
             `file://${leaked}`,
             shallow,
-        ]);
+        ];
+        const cloned = commandRunner.run("git", clone);
+        if (cloned.status !== 0)
+            throw new Error(`git ${clone.join(" ")} failed: ${cloned.stderr}`);
         const refused = scan(shallow);
         expect(refused.status).not.toBe(0);
         expect(refused.stderr).toContain("shallow");
@@ -711,10 +717,10 @@ const OPEN_FIREWALL = `resource "aws_security_group" "open" {
 }
 `;
 const trivy = (directory: string) =>
-    spawnSync(
+    commandRunner.run(
         "trivy",
         ["config", "--quiet", "--exit-code", "1", "--skip-dirs", ".cache", "."],
-        { cwd: directory, encoding: "utf8" },
+        { cwd: directory },
     );
 
 verifies(
@@ -889,9 +895,8 @@ verifies(
             '{\n  // "AUDIENCE" in a comment is not read\n  "vars": {\n    "AUDIENCE": "https://one.example.test",\n  },\n}\n',
         );
         const bin = join(SHARED, "tools", "src", "bin", "show-zap-targets.ts");
-        const result = spawnSync(process.execPath, [bin], {
+        const result = commandRunner.run(process.execPath, [bin], {
             cwd: dir,
-            encoding: "utf8",
             env: {
                 PATH: process.env["PATH"] ?? "",
                 ZAP_SITE_URLS:
@@ -919,11 +924,12 @@ verifies(
         ).toEqual([]);
         const empty = mkdtempSync(join(tmpdir(), "zap-"));
         expect(
-            spawnSync(process.execPath, [bin], {
-                cwd: empty,
-                encoding: "utf8",
-                env: { PATH: process.env["PATH"] ?? "" },
-            }).stdout.trim(),
+            commandRunner
+                .run(process.execPath, [bin], {
+                    cwd: empty,
+                    env: { PATH: process.env["PATH"] ?? "" },
+                })
+                .stdout.trim(),
         ).toBe("targets=[]");
     },
     () => {
@@ -935,12 +941,10 @@ verifies(
         );
         const bin = join(SHARED, "tools", "src", "bin", "show-zap-targets.ts");
         expect(
-            spawnSync(process.execPath, [bin], { cwd: dir, encoding: "utf8" })
-                .status,
+            commandRunner.run(process.execPath, [bin], { cwd: dir }).status,
         ).not.toBe(0);
-        const injected = spawnSync(process.execPath, [bin], {
+        const injected = commandRunner.run(process.execPath, [bin], {
             cwd: mkdtempSync(join(tmpdir(), "zap-")),
-            encoding: "utf8",
             env: {
                 PATH: process.env["PATH"] ?? "",
                 ZAP_SITE_URLS: 'https://a.example.test"],"x":["',
