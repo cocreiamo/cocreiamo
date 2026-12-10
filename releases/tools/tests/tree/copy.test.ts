@@ -4,11 +4,11 @@ import { resolve } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { parseRoutes, release } from "../src/copy.ts";
-import type { Registry } from "../src/copy.ts";
+import { parseRoutes, release } from "../../src/copy.ts";
+import type { Registry } from "../../src/copy.ts";
 
 const ROUTES = parseRoutes(
-    readFileSync(resolve(import.meta.dirname, "../../routes"), "utf8"),
+    readFileSync(resolve(import.meta.dirname, "../../../routes"), "utf8"),
 );
 const MANIFEST = Buffer.from('{"schemaVersion":2,"layers":[]}');
 const OTHER = Buffer.from('{"schemaVersion":2,"layers":["x"]}');

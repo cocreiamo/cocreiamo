@@ -8,8 +8,8 @@
 // Every failure of the parser or of the walk is a Refusal: a command that could not be read is never let
 // through.
 import { commandRunner } from "../../../core/src/process.ts";
-import { accessSync, constants } from "node:fs";
-import { delimiter, join } from "node:path";
+import { accessSync, constants, realpathSync } from "node:fs";
+import { basename, delimiter, join } from "node:path";
 
 /** A command that no hook can judge, or that a hook refuses: the message is the one line shown to the agent. */
 export class Refusal extends Error {
@@ -517,6 +517,15 @@ function executable(path: string): boolean {
     }
 }
 
+/** A shim of mise is mise itself, which picks the version from the working directory: outside a repository that pins the tool it has none. */
+export function isMiseShim(path: string): boolean {
+    try {
+        return basename(realpathSync(path)) === "mise";
+    } catch {
+        return false;
+    }
+}
+
 /** A pinned tool: on the path, or else the one mise installed for this repository. */
 const KNOWN_TOOLS = new Map<string, string>();
 
@@ -536,7 +545,7 @@ function locateTool(name: string, env: NodeJS.ProcessEnv): string {
     for (const directory of (env["PATH"] ?? "").split(delimiter)) {
         if (directory === "") continue;
         const candidate = join(directory, name);
-        if (executable(candidate)) return candidate;
+        if (executable(candidate) && !isMiseShim(candidate)) return candidate;
     }
     const mise = commandRunner.run(
         "mise",

@@ -3,7 +3,7 @@
 //
 // Nothing here starts a process: `tick` takes the launcher and the service manager's scopes as
 // arguments, and the command-line entry runs only the commands that never launch.
-import { commandRunner } from "../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,
@@ -17,16 +17,16 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
-import * as d from "../src/lib/dispatcher.ts";
+import * as d from "../../src/lib/dispatcher.ts";
 import type {
     Environment,
     LocalPolicy,
     ObserverState,
     Policy,
     PullRequestState,
-} from "../src/lib/dispatcher.ts";
+} from "../../src/lib/dispatcher.ts";
 
-const SHARED = resolve(import.meta.dirname, "..", "..");
+const SHARED = resolve(import.meta.dirname, "../..", "..");
 const POLICY = d.loadPolicy(join(SHARED, "policy", "factory.toml"));
 const DISPATCH = join(SHARED, "tools", "src", "bin", "dispatch.ts");
 const LIB = join(SHARED, "tools", "src", "lib", "dispatcher.ts");
