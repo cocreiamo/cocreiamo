@@ -6739,6 +6739,75 @@
                     "evidence": ["pending:test"]
                 }
             }
+        },
+        "slsa": {
+            "version": "v1.0",
+            "items": {
+                "SLSA-L1-1": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "SLSA-L1-2": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "SLSA-L1-3": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "SLSA-L2-1": {
+                    "control": "workflows-run-on-standard-hosted-runners",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["test:workflowsRunOnStandardHostedRunners"]
+                },
+                "SLSA-L2-2": {
+                    "control": "released-artefacts-carry-provenance-and-bill-of-materials",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:releasedArtefactsCarryProvenanceAndBillOfMaterials"
+                    ]
+                },
+                "SLSA-L2-3": {
+                    "control": "deploys-verify-the-provenance-of-what-they-deploy",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "SLSA-L3-1": {
+                    "control": "release-builds-are-isolated-and-signing-is-out-of-reach-of-build-steps",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "SLSA-L3-2": {
+                    "control": "release-builds-are-isolated-and-signing-is-out-of-reach-of-build-steps",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                }
+            }
         }
     }
 }
