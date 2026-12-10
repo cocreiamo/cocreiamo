@@ -11,6 +11,7 @@ locals {
     "roles/essentialcontacts.viewer",        # who is told what
     "roles/serviceusage.serviceUsageViewer", # which interfaces are on
     "roles/billing.viewer",                  # which project is paid by which account
+    "roles/cloudasset.viewer",               # every resource that exists, for the reverse check (everyResourceThatExistsIsHeldOrDeclared)
   ]
 
   # Changing: what the units of the organization describe, and no more.

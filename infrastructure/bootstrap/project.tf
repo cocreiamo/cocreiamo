@@ -28,6 +28,7 @@ resource "google_resource_manager_lien" "project" {
 locals {
   services = toset([
     "billingbudgets.googleapis.com",
+    "cloudasset.googleapis.com",
     "cloudbilling.googleapis.com",
     "cloudkms.googleapis.com",
     "cloudresourcemanager.googleapis.com",

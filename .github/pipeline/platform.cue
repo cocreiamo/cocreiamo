@@ -184,7 +184,8 @@ applyWorkflow: #Workflow & {
 driftWorkflow: #Workflow & {
 	name: "Drift"
 	about: """
-		Once a day every unit is compared with the real resources (ADR 0010). A difference becomes a
+		Once a day every unit is compared with the real resources (ADR 0010), and everything that exists
+		with what the states hold (everyResourceThatExistsIsHeldOrDeclared). A difference, or a resource nothing declares, becomes a
 		pull request that adds a problem report to work/ with the same summary a pull request of a
 		change gets: addresses and actions, never a value (ADR 0008). The job that compares signs in as
 		the identity that only reads and writes nothing to the repository; the second job holds the App
@@ -206,6 +207,7 @@ driftWorkflow: #Workflow & {
 			outputs: {
 				changes: "${{ steps.plan.outputs.changes }}"
 				plan:    "${{ steps.plan.outcome }}"
+				reality: "${{ steps.reality.outcome }}"
 				summary: "${{ steps.summary.outputs.found }}"
 			}
 			steps: list.Concat([[
@@ -214,6 +216,9 @@ driftWorkflow: #Workflow & {
 				installTools.infrastructure,
 			], _cloudSignIn, [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
+				// What exists and no state holds: the plan above sees only what the code knows (everyResourceThatExistsIsHeldOrDeclared). It reads the
+				// plans the step above wrote, so it runs after it even when a unit failed.
+				#Run & {id: "reality", "if": "always()", run: "mise run pipeline:reality"},
 				_planArtifact,
 				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found .cache/pipeline/summary.md"},
 				#Use & {
@@ -234,7 +239,7 @@ driftWorkflow: #Workflow & {
 			needs: ["drift"]
 			// A difference, or a comparison that failed after it wrote a summary: not a later step of the job
 			// (the search of the logs), which says nothing of the resources.
-			when:           "always() && needs.drift.outputs.summary == 'true' && (needs.drift.outputs.plan == 'failure' || needs.drift.outputs.changes == 'true')"
+			when:           "always() && needs.drift.outputs.summary == 'true' && (needs.drift.outputs.plan == 'failure' || needs.drift.outputs.reality == 'failure' || needs.drift.outputs.changes == 'true')"
 			runsOn:         _runnerOfPlatform
 			timeoutMinutes: 10
 			// Entered only from main: the key of the App that opens pull requests is a secret of this Environment,

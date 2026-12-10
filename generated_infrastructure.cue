@@ -92,3 +92,12 @@ generated: "infrastructure/tools/src/generated/names.ts": {
 		backups:           names.backups
 	}
 }
+
+// What the daily reverse check compares, for the command that compares (requirement
+// everyResourceThatExistsIsHeldOrDeclared).
+generated: "infrastructure/tools/src/generated/reality.ts": {
+	from:    "infrastructure/names/reality.cue"
+	format:  "ts-const"
+	exports: "reality"
+	content: names.reality
+}

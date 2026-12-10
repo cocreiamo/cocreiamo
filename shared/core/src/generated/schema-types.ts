@@ -4,6 +4,23 @@ export interface ConfiguredByHand {
     [k: string]: {
         what: string;
         why: string;
+        /**
+         * How the inventory of a platform names what this entry declares, for the reverse check (requirement everyResourceThatExistsIsHeldOrDeclared): the kind, and the end of the name after its project; no identifier of an account and no name of a tenant.
+         *
+         * @minItems 1
+         */
+        inventory?: [
+            {
+                platform: "google" | "cloudflare" | "github";
+                kind: string;
+                name?: string;
+            },
+            ...{
+                platform: "google" | "cloudflare" | "github";
+                kind: string;
+                name?: string;
+            }[],
+        ];
     }[];
 }
 

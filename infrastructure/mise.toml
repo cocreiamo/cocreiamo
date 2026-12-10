@@ -121,6 +121,11 @@ description = "Write a drift as a problem report for the pull request the workfl
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-drift-report.ts"
 
+[tasks."pipeline:reality"]
+description = "Compare what exists on every platform with what the states hold and the register of things configured by hand declares; after pipeline:plan (everyResourceThatExistsIsHeldOrDeclared)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-reality.ts"
+
 [tasks."pipeline:show-diagnostics"]
 description = "Print what failed in a run of the units: for each failed unit, the errors OpenTofu reported, without their detail (ADR-0008): <log> [<report>]"
 depends = ["//:typed:install"]
