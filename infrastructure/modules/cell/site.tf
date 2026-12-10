@@ -11,6 +11,12 @@ locals {
   # The name of the permission as the platform lists it.
   bucket_items_permission = "Workers R2 Storage Bucket Item Write"
   bucket_items            = one([for group in data.cloudflare_account_api_token_permission_groups_list.bucket_items.result : group.id if group.name == local.bucket_items_permission])
+
+  # The zone each site is served from: the zone it is named for, or the one
+  # it lies under.
+  site_zones = {
+    for key, site in var.sites : key => one([for zone_key, zone in var.zones : zone_key if site.hostname == zone.name || endswith(site.hostname, ".${zone.name}")])
+  }
 }
 
 data "cloudflare_account_api_token_permission_groups_list" "bucket_items" {
@@ -174,7 +180,7 @@ resource "cloudflare_workers_custom_domain" "site" {
   for_each = var.sites
 
   account_id = module.contract.account_id
-  zone_id    = one([for zone in cloudflare_zone.this : zone.id if each.value.hostname == zone.name || endswith(each.value.hostname, ".${zone.name}")])
+  zone_id    = cloudflare_zone.this[local.site_zones[each.key]].id
   hostname   = each.value.hostname
   service    = module.contract.sites_worker
 }

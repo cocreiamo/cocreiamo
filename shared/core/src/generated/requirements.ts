@@ -321,6 +321,7 @@ export type RequirementName =
     | "everySecurityPolicyNamesPrivateReporting"
     | "everyShellScriptIsLinted"
     | "everySiteScheduled"
+    | "everySiteZoneSendsEarlyHints"
     | "everyStateOfARecordHasAWayOut"
     | "everyTaskAWorkflowRunsExists"
     | "everyTaskScriptCarriesADescription"
