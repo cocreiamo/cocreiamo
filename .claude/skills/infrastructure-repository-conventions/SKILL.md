@@ -46,15 +46,20 @@ built goes in "Confirmation". References between ADRs are Markdown links
 1. **`mise run <task>` is the only entry point**, locally and in CI. Tools
    come from `mise.toml` (exact versions, `mise.lock` with checksums) and
    nowhere on the host. Not: a workflow step that calls a tool directly.
-2. **A script task is a mise file task** in `mise-tasks/`. Not: a `tools/`
-   or `scripts/` directory.
+2. **A script task is one call of a typed command**: the task in `mise.toml`
+   runs `node tools/src/bin/<command>.ts`, and the logic is TypeScript in
+   strict mode in `tools/` (pure functions, a thin `bin`, a test with its
+   `_detects_violation` companion). Not: Python or shell, or logic written in
+   `mise.toml`, HCL or a workflow.
 3. **Hooks are generated** by `mise run hooks:install`: `pre-commit` (fast
    checks), `commit-msg` (`committed`), `pre-push` (every check).
 4. **Generated files are generated, never edited by hand.** `mise run
 generate` writes them and `mise run generate:check` fails when one is
    stale (R6). Today: `docs/adr/README.md`, `skills/README.md`,
    `.claude/skills/<name>/SKILL.md`, `tests/pending.toml`. To add one, add
-   its generator to `mise-tasks/generate/generators.py`.
+   its generator to `tools/src/generate/outputs.ts`; a file written from the
+   facts is an entry of `generated_infrastructure.cue` at the root of the
+   monorepo instead.
 5. **One ignored directory, `.cache/`.**
 6. **Layout by capability, not by provider** (ADR 0003): `bootstrap/`,
    `organization/`, `source-control/`, `dns/`, `email/`, `edge/`,
@@ -115,5 +120,5 @@ format` formats; `mise run check` checks everything.
 ## Where the result goes
 
 Layout and toolchain decisions amend ADR 0003. Rules for contributors go to
-`CONTRIBUTING.md`. Tasks go to `mise.toml` or `mise-tasks/`; settings to
+`CONTRIBUTING.md`. Tasks go to `mise.toml`, their logic to `tools/`; settings to
 `.github/`.

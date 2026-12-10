@@ -19,7 +19,7 @@ How a resource made by hand comes under code without being recreated
 
 1. **Generate a draft, never the final code.**
    - Cloudflare: `cf-terraforming`, Cloudflare's own tool, generates the
-     code from the account as it is: `mise run adopt:draft <kind>`, which
+     code from the account as it is: `mise run adopt:draft -- <kind>`, which
      writes into `.cache/draft/` with the credential that only reads.
    - GitHub and Google Cloud: OpenTofu generates the code from `import`
      blocks with the option `-generate-config-out`.
