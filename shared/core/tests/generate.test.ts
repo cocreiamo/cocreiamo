@@ -1,6 +1,10 @@
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
 import { describe, expect, test } from "vitest";
 
-import { orderKeys, withPins } from "../src/generate.ts";
+import { orderKeys, stale, withPins } from "../src/generate.ts";
 
 const pin = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1";
 
@@ -34,5 +38,22 @@ describe("the order of the keys of a generated workflow", () => {
             "run",
             "zeta",
         ]);
+    });
+});
+
+describe("a generated file", () => {
+    test("edited by hand, or missing, is stale; one as written is not", () => {
+        const root = mkdtempSync(join(tmpdir(), "generate-"));
+        try {
+            const target = { path: "g/a.txt", content: "generated\n" };
+            expect(stale(root, [target])).toEqual([{ target, missing: true }]);
+            mkdirSync(join(root, "g"));
+            writeFileSync(join(root, target.path), "generated\n");
+            expect(stale(root, [target])).toEqual([]);
+            writeFileSync(join(root, target.path), "edited by hand\n");
+            expect(stale(root, [target])).toEqual([{ target, missing: false }]);
+        } finally {
+            rmSync(root, { recursive: true, force: true });
+        }
     });
 });
