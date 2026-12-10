@@ -3,7 +3,7 @@ package ALedgerRecordIsWrittenOnceAndNeverReplaced {
     private import Traceability::*;
 
     requirement aLedgerRecordIsWrittenOnceAndNeverReplaced {
-        doc /* The run that writes the metering ledger shall add the records of a producer for a day as one new object, with a write that the storage refuses when the object exists, and shall never replace or delete one. */
+        doc /* The run that writes the metering ledger shall add the records of a producer for a day as one new object, with a write that the storage refuses when the object exists, so that no record is replaced or deleted. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-10-the-metering-ledger-starts-now"; }
         @Characteristics { type = RequirementType::'constraint'; rationale = "A cost that can be rewritten after the fact cannot be evidence."; }

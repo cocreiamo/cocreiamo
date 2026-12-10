@@ -14,6 +14,7 @@ rules:
       - www-site.yml
       - readiness.yml
       - audit-log.yml
+      - ledger.yml
       - plan.yml
       - apply.yml
       - drift.yml

@@ -233,7 +233,7 @@ ledgerWorkflow: #Workflow & {
 	on:          {schedule: [{cron: "29 3 * * *"}], workflow_dispatch: {}}
 	permissions: {}
 	concurrency: {group: "ledger", cancelInProgress: false}
-	accepts:     ["github-app"]
+	accepts:     ["github-app", "self-repository"]
 	jobs: record: #Job & {
 		name:           "Record the day and report the month"
 		runsOn:         "ubuntu-26.04"
