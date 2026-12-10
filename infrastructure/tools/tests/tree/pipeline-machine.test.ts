@@ -1,7 +1,7 @@
 // The pipeline run for real on throwaway trees: OpenTofu and Terragrunt, with the key service replaced by a
 // stand-in that "decrypts" to nothing and "encrypts" by wrapping, so that a log never stays in clear. Nothing
 // here signs in anywhere. The tools come from the pins of infrastructure/mise.toml, through `mise exec`.
-import { execFileSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import {
     chmodSync,
     existsSync,
@@ -26,30 +26,41 @@ const infrastructure = resolve(import.meta.dirname, "../../..");
 const MARKER = "marker-4c1e77-never-public";
 const MARKED_PLAN = "marker-7f3a9c-never-public";
 
+/** Runs a program and returns its output; throws when it fails. */
+function succeed(
+    program: string,
+    args: readonly string[],
+    options: Parameters<typeof commandRunner.run>[2] = {},
+): string {
+    const result = commandRunner.run(program, args, options);
+    if (result.status !== 0)
+        throw new Error(
+            `${program} ${args.join(" ")} failed: ${result.stderr}`,
+        );
+    return result.stdout;
+}
+
 /** The PATH the pinned tools of the folder give. */
 const toolPath = (): string =>
-    execFileSync(
-        "mise",
-        ["exec", "-C", infrastructure, "--", "printenv", "PATH"],
-        { encoding: "utf8" },
-    ).trim();
+    succeed("mise", [
+        "exec",
+        "-C",
+        infrastructure,
+        "--",
+        "printenv",
+        "PATH",
+    ]).trim();
 
 const tofu = (directory: string, ...args: string[]): string =>
-    execFileSync(
-        "mise",
-        [
-            "exec",
-            "-C",
-            infrastructure,
-            "--",
-            "tofu",
-            `-chdir=${directory}`,
-            ...args,
-        ],
-        {
-            encoding: "utf8",
-        },
-    );
+    succeed("mise", [
+        "exec",
+        "-C",
+        infrastructure,
+        "--",
+        "tofu",
+        `-chdir=${directory}`,
+        ...args,
+    ]);
 
 function throwaway(): { root: string; env: Record<string, string> } {
     const base = mkdtempSync(join(tmpdir(), "pipeline-machine-"));
@@ -83,9 +94,9 @@ function throwaway(): { root: string; env: Record<string, string> } {
         "-c",
         "commit.gpgsign=false",
     ];
-    execFileSync("git", ["init", "-q", "-b", "main", root]);
-    execFileSync("git", [...git, "add", "-A"], { cwd: root });
-    execFileSync("git", [...git, "commit", "-q", "-m", "init"], { cwd: root });
+    succeed("git", ["init", "-q", "-b", "main", root]);
+    succeed("git", [...git, "add", "-A"], { cwd: root });
+    succeed("git", [...git, "commit", "-q", "-m", "init"], { cwd: root });
 
     const bin = join(base, "bin");
     mkdirSync(bin);

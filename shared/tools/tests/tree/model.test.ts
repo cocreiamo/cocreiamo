@@ -1,11 +1,11 @@
 // The requirements model and the traceability to its tests. R1 to R6. Each check is a function of its
 // inputs; its companion test (`<name>_detects_violation`) feeds it a deliberately wrong input.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { expect } from "vitest";
+import { beforeAll, expect } from "vitest";
 
 import { parseTomlText } from "../../../core/src/index.ts";
 import { testTitles } from "../../../core/src/test-titles.ts";
@@ -19,6 +19,9 @@ import {
 import { checkModel } from "../../src/lib/sysml-check.ts";
 import { pair } from "../helpers/pair.ts";
 import { MONOREPO, ROOT, model, modelBuild } from "../helpers/model.ts";
+
+// The first build of the model waits on Bazel, which the files that need it share: its own limit, not a test's.
+beforeAll(() => void model(), 900_000);
 
 const NEGATIVE_SUFFIX = "_detects_violation";
 const set = <T>(...items: T[]): Set<T> => new Set(items);
@@ -40,7 +43,7 @@ pair(
     },
     () => {
         // A part typed by a definition that does not exist, checked with the tool of the Bazel test.
-        spawnSync(
+        commandRunner.run(
             "bazelisk",
             [
                 "build",
@@ -50,10 +53,11 @@ pair(
             ],
             { cwd: MONOREPO, stdio: "ignore" },
         );
-        const base = spawnSync("bazelisk", ["info", "output_base"], {
-            cwd: MONOREPO,
-            encoding: "utf8",
-        }).stdout.trim();
+        const base = commandRunner
+            .run("bazelisk", ["info", "output_base"], {
+                cwd: MONOREPO,
+            })
+            .stdout.trim();
         const pilot = "external/+http_archive+sysml_pilot";
         const broken = join(
             mkdtempSync(join(tmpdir(), "model-")),

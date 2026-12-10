@@ -1,4 +1,4 @@
-import { execFileSync } from "../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../shared/core/src/process.ts";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -33,7 +33,7 @@ describe("the summary the plan wrote", () => {
 });
 
 const git = (directory: string, ...args: string[]): void => {
-    execFileSync("git", ["-C", directory, ...args], {
+    const result = commandRunner.run("git", ["-C", directory, ...args], {
         env: {
             ...process.env,
             GIT_AUTHOR_NAME: "t",
@@ -42,12 +42,22 @@ const git = (directory: string, ...args: string[]): void => {
             GIT_COMMITTER_EMAIL: "t@example.invalid",
         },
     });
+    if (result.status !== 0)
+        throw new Error(`git ${args.join(" ")} failed: ${result.stderr}`);
 };
 
 describe("a handover", () => {
     test("is changed when the last commit touches its folder, and not when it touches another", () => {
         const directory = mkdtempSync(join(tmpdir(), "handover-"));
-        execFileSync("git", ["init", "-q", "-b", "main", directory]);
+        const created = commandRunner.run("git", [
+            "init",
+            "-q",
+            "-b",
+            "main",
+            directory,
+        ]);
+        if (created.status !== 0)
+            throw new Error(`git init failed: ${created.stderr}`);
         mkdirSync(join(directory, "secrets/handovers"), { recursive: true });
         writeFileSync(join(directory, "secrets/handovers/a"), "1");
         writeFileSync(join(directory, "other"), "1");

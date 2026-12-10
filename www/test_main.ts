@@ -1,8 +1,9 @@
 // The test of the site under Bazel: the build of `npm run build` (Tailwind, Eleventy, the Faro bundle) in a copy of the folder, then its tests, with the collector on and with its flag off.
 // The packages are those of the pnpm lock, linked by Bazel as node_modules of this folder; nothing is installed.
-import { spawnSync } from "../shared/core/src/process.ts";
+import { commandRunner } from "../shared/core/src/process.ts";
 import {
     cpSync,
+    mkdirSync,
     mkdtempSync,
     readFileSync,
     readdirSync,
@@ -10,14 +11,20 @@ import {
     symlinkSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 // The Node of the toolchain, not the launcher script of rules_js.
 const node = process.env["JS_BINARY__NODE_BINARY"]
     ? resolve(process.env["JS_BINARY__NODE_BINARY"])
     : process.execPath;
 const source = process.cwd();
-const work = mkdtempSync(join(process.env["TEST_TMPDIR"] ?? tmpdir(), "www-"));
+// The copy keeps the place of the folder in the monorepo: the Faro bundle imports the one process adapter of
+// shared/core by a relative path, which the copy brings beside it.
+const root = mkdtempSync(join(process.env["TEST_TMPDIR"] ?? tmpdir(), "www-"));
+const work = join(root, "www");
+const adapter = join("shared", "core", "src", "process.ts");
+mkdirSync(dirname(join(root, adapter)), { recursive: true });
+cpSync(resolve(source, "..", adapter), join(root, adapter));
 
 cpSync(source, work, {
     recursive: true,
@@ -43,7 +50,7 @@ function bin(pkg: string, name: string): string {
 }
 
 function run(args: string[], env: Record<string, string> = {}): void {
-    const { status } = spawnSync(node, args, {
+    const { status } = commandRunner.run(node, args, {
         cwd: work,
         stdio: "inherit",
         env: { ...process.env, ...env },

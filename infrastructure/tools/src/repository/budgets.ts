@@ -4,6 +4,7 @@
 /** The job that runs each moment, and the threshold that bounds it. The commit moment is the job of the folders in the one CI of the monorepo; it calls the reusable check, whose limit it gives. */
 export const JOBS: readonly (readonly [string, string, string])[] = [
     ["ci.yml", "folders", "maxCommitMomentSeconds"],
+    ["ci.yml", "whole-tree", "maxCommitMomentSeconds"],
     ["plan.yml", "plan", "maxReviewMomentSeconds"],
     ["apply.yml", "plan", "maxPromotionPlanSeconds"],
     ["apply.yml", "apply", "maxPromotionApplySeconds"],

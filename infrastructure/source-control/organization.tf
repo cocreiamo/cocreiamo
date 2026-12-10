@@ -56,6 +56,7 @@ resource "github_actions_organization_permissions" "this" {
       "aquasecurity/trivy-action@*",
       "ariga/setup-atlas@*",
       "aws-actions/configure-aws-credentials@*",
+      "burnett01/rsync-deployments@*",
       "cocreiamo/*",
       "fsfe/reuse-action@*",
       "google-github-actions/auth@*",

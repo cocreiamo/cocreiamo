@@ -1,5 +1,5 @@
 // The neutral hooks and their adapter, run for real: the cases need the shell parser (shfmt) of the machine.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     chmodSync,
     mkdirSync,
@@ -56,9 +56,8 @@ function runBin(
     input: string,
     options: { cwd?: string; path?: string } = {},
 ) {
-    return spawnSync(process.execPath, [join(BIN, file)], {
+    return commandRunner.run(process.execPath, [join(BIN, file)], {
         input,
-        encoding: "utf8",
         ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
         env: {
             ...process.env,
@@ -207,7 +206,9 @@ describe("hook-refuses-platform-polling", () => {
             join(waiting, "mise-tasks", "agents", "wait"),
             "#!/usr/bin/env bash\n",
         );
-        expect(spawnSync("git", ["init", "-q", waiting]).status).toBe(0);
+        expect(commandRunner.run("git", ["init", "-q", waiting]).status).toBe(
+            0,
+        );
         for (const cwd of [directory, waiting, join(waiting, "sub")]) {
             const result = runBin(
                 "hook-refuse-github-polling.ts",

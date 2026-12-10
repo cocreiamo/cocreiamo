@@ -19,7 +19,7 @@
 //
 // The numbers of the limits are in the model (`dispatcherWakesOneRunPerEvent`,
 // `agentIsLaunchedUnderMemoryCap`); a test compares the policy with them.
-import { spawn, spawnSync } from "../../../core/src/process.ts";
+import { commandRunner, spawn } from "../../../core/src/process.ts";
 import {
     closeSync,
     existsSync,
@@ -569,7 +569,7 @@ export const start: Launch = (command, env, prompt, cwd, log) => {
 
 /** The names of the active scopes of the agents, from the user's service manager. A failure to ask throws: not knowing is not zero. */
 export function activeScopes(): Set<string> {
-    const done = spawnSync(
+    const done = commandRunner.run(
         "systemctl",
         [
             "--user",
@@ -580,7 +580,7 @@ export function activeScopes(): Set<string> {
             "--no-legend",
             `${SCOPE_PREFIX}*`,
         ],
-        { encoding: "utf8" },
+        {},
     );
     if (done.error !== undefined) throw done.error;
     if (done.status !== 0)

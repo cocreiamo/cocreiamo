@@ -2,7 +2,7 @@
 // duplicates, thresholds and the baseline (requirements/requirements-model.md, rules 16 to 21). The
 // logic is in src/lib/set-tool.ts, a function of its inputs; each companion test feeds it a
 // deliberately wrong input. The `holds` side reads the model of the repository.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     existsSync,
     mkdirSync,
@@ -13,7 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { expect } from "vitest";
+import { beforeAll, expect } from "vitest";
 
 import { verifies } from "../../../core/src/testing.ts";
 import {
@@ -31,6 +31,9 @@ import {
 } from "../../../core/src/sysml.ts";
 import * as st from "../../src/lib/set-tool.ts";
 import { MONOREPO, ROOT, model } from "../helpers/model.ts";
+
+// The first build of the model waits on Bazel, which the files that need it share: its own limit, not a test's.
+beforeAll(() => void model(), 900_000);
 
 const TODAY = new Date("2026-12-06T00:00:00Z");
 const WORDS = "The founder wants this to hold";
@@ -565,7 +568,7 @@ verifies(
         const repository = mkdtempSync(join(tmpdir(), "set-git-"));
         mkdirSync(join(repository, "requirements"));
         const git = (...args: string[]) =>
-            spawnSync(
+            commandRunner.run(
                 "git",
                 [
                     "-c",
@@ -576,7 +579,7 @@ verifies(
                     "user.email=t@t",
                     ...args,
                 ],
-                { cwd: repository, encoding: "utf8" },
+                { cwd: repository },
             );
         const file = join(repository, "requirements", "baseline.toml");
         git("init", "-q", "-b", "main");
