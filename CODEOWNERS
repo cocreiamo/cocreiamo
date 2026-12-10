@@ -31,7 +31,7 @@
 /releases/ @cocreiamo/founder
 # releases: what decides which image is released.
 /releases/routes @cocreiamo/founder
-/releases/copy @cocreiamo/founder
+/releases/tools/src/bin/copy.ts @cocreiamo/founder
 
 /services/ @cocreiamo/founder
 # services: the decisions of each service.

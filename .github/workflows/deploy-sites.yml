@@ -58,7 +58,7 @@ jobs:
         with:
           version: 2026.11.16
           cache: false
-          install_args: node
+          install_args: node java
       - run: mise run //services/sites:test
       - name: Deploy
         env:

@@ -48,7 +48,7 @@ deployWorkflows: {for wn, w in services.workers {
 				steps: [
 					harden,
 					checkout,
-					#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node"}},
+					#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
 					#Run & {run: "mise run //\(w.folder):test"},
 					#Run & {name: "Deploy", env: _deploySecrets[wn], run: "mise run //:worker:deploy -- \(wn)"},
 					// The deployed Worker is asked what it should answer, with no credential and nothing written.

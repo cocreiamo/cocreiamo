@@ -161,7 +161,7 @@ trivyWorkflow: #Workflow & {
 		steps: [
 			harden,
 			checkout,
-			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node"}},
+			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
 			// The image of the version pinned in mise.toml, by digest.
 			#Run & {env: TRIVY_IMAGE: images.trivy.ref, run: "mise run //:trivy:scan"},
 			#Use & {"if": "${{ !cancelled() }}", uses: actions.uploadSarif.uses, with: {sarif_file: "trivy.sarif", category: "trivy-config"}},
@@ -188,7 +188,7 @@ zapWorkflow: #Workflow & {
 			steps: [
 				harden,
 				checkout,
-				#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node"}},
+				#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
 				#Run & {id: "list", env: ZAP_SITE_URLS: "${{ vars.ZAP_SITE_URLS }}", run: "mise run //:zap:list-targets"},
 			]
 		}

@@ -133,7 +133,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: mise-tasks/pipeline/drift-report .cache/pipeline/summary.md "$RUN"
+        run: mise run pipeline:drift-report -- .cache/pipeline/summary.md "$RUN"
       - id: pull-request
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:

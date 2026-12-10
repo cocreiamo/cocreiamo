@@ -27,7 +27,7 @@ jobs:
         with:
           version: 2026.11.16
           cache: false
-          install_args: node
+          install_args: node java
       - env:
           ZAP_SITE_URLS: ${{ vars.ZAP_SITE_URLS }}
         run: mise run //:zap:list-targets
