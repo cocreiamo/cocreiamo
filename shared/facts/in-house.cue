@@ -70,10 +70,12 @@ _seed: #UnderReview & {
 
 inHouse: {
 	".github/tools/src/bin/worker-smoke.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "After a deploy, asks the Worker what it should answer (the table of expected answers of each Worker) and fails when it does not, trying again for about a minute because a new version takes a moment to reach every place"
-		reason:     "curl --retry --fail treats the answers this check expects (404 and 401 of the build-cache Worker) as errors and cannot read a body, so the table of answers stays typed; the deploy, the migrations and the rollback around it are wrangler commands in mise.toml (verdict of the census of 2026-12-10, shrunk)"
+		keeps:       "curl --retry --fail treats the answers this check expects (404 and 401 of the build-cache Worker) as errors and cannot read a body, so the table of answers stays typed; the deploy, the migrations and the rollback around it are wrangler commands in mise.toml (verdict of the census of 2026-12-10, shrunk)"
+		replaced_by: "curl --retry --retry-all-errors --fail per URL"
+		remaining:   ""
 		alternatives: [
 			{name: "curl --retry --retry-all-errors --fail per URL", url: "https://curl.se/docs/manpage.html", read: "2026-12-10"},
 			{name: "wrangler rollback and wrangler deploy from mise tasks", url: "https://developers.cloudflare.com/workers/wrangler/commands/workers/", read: "2026-12-10"},
@@ -92,57 +94,69 @@ inHouse: {
 	}
 	"architecture/tools/src/bin/monthly-review.ts":                      _seed & {purpose: "The typed command monthly-review of architecture/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/adopt-draft.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Writes a draft of the code of what exists on a platform with read-only credentials, into .cache/, for a person to clean"
-		reason:     "Shrink pending: the Cloudflare part is already cf-terraforming; what remains is the choice of the tool and the read-only sign-in per platform, which no tool does"
+		keeps:       "Shrink pending: the Cloudflare part is already cf-terraforming; what remains is the choice of the tool and the read-only sign-in per platform, which no tool does"
+		replaced_by: "cf-terraforming (Cloudflare's own tool)"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "cf-terraforming (Cloudflare's own tool)", url: "https://github.com/cloudflare/cf-terraforming", read: "2026-12-10"},
 			{name: "tofu plan -generate-config-out", url: "https://opentofu.org/docs/language/import/", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Reads the audit log of the edge platform account once a day with the reading token and keeps it only encrypted"
-		reason:     "Shrink pending: Cloudflare Logpush of audit logs to R2 would replace the fetch, but it was not verified in the census (plan, destination and encryption of the entries that name people); the encrypted archive stays until it is"
+		keeps:       "Shrink pending: Cloudflare Logpush of audit logs to R2 would replace the fetch, but it was not verified in the census (plan, destination and encryption of the entries that name people); the encrypted archive stays until it is"
+		replaced_by: "Cloudflare Logpush"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "Cloudflare Logpush", url: "https://developers.cloudflare.com/logs/", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/bootstrap.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Plans or applies the bootstrap by hand with the maintainer's own sign-in"
-		reason:     "Shrink pending: the wrapper stays as the census says (the sign-in and the arguments are ours); terragrunt run --all covers the rest"
+		keeps:       "Shrink pending: the wrapper stays as the census says (the sign-in and the arguments are ours); terragrunt run --all covers the rest"
+		replaced_by: "terragrunt run --all"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "terragrunt run --all", url: "https://terragrunt.gruntwork.io/docs/features/units/", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/code-test.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Runs the OpenTofu tests of every unit that has them, in parallel, each with its own plugin directory"
-		reason:     "Shrink pending: tofu test is native and the Bazel macro tofu_suite already runs it per unit; this runner stays for the shared plugin cache and the parallel run on a maintainer's machine until the macro replaces it"
+		keeps:       "Shrink pending: tofu test is native and the Bazel macro tofu_suite already runs it per unit; this runner stays for the shared plugin cache and the parallel run on a maintainer's machine until the macro replaces it"
+		replaced_by: "tofu test"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "tofu test", url: "https://opentofu.org/docs/cli/commands/test/", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/generate.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Writes the map of the platform, the list of tests not yet written and the index of the ADRs"
-		reason:     "Shrink pending: the index of the ADRs is the adrs tool (already pinned); the map is drawn by hand-written code from architecture.toml, and D2 or Structurizr would replace it with a dependency for one diagram"
+		keeps:       "Shrink pending: the index of the ADRs is the adrs tool (already pinned); the map is drawn by hand-written code from architecture.toml, and D2 or Structurizr would replace it with a dependency for one diagram"
+		replaced_by: "adrs"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "adrs", url: "https://github.com/joshrotenberg/adrs", read: "2026-12-10"},
 			{name: "D2", url: "https://d2lang.com/", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/inventory-show.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Prints the inventory of production (components, artefacts, kinds of account) from architecture.toml"
-		reason:     "Shrink pending: a rendering of one TOML file; the generator of the map above will carry it"
+		keeps:       "Shrink pending: a rendering of one TOML file; the generator of the map above will carry it"
+		replaced_by: "D2"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "D2", url: "https://d2lang.com/", read: "2026-12-10"},
 		]
@@ -166,29 +180,35 @@ inHouse: {
 		]
 	}
 	"infrastructure/tools/src/bin/pipeline-classify.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Decides whether the pipeline may approve a plan by itself: no destroy, replace, import or one-way door, nothing the apply runs from changed"
-		reason:     "Shrink pending: the destroy and replace rules over tofu show -json are Rego for conftest; the gate (the reviewer verdict and the switch) stays typed. Not applied in this change: it needs conftest pinned and its lock written, and the 562 lines carry per-type narrowing rules that must be ported with tests"
+		keeps:       "Shrink pending: the destroy and replace rules over tofu show -json are Rego for conftest; the gate (the reviewer verdict and the switch) stays typed. Not applied in this change: it needs conftest pinned and its lock written, and the 562 lines carry per-type narrowing rules that must be ported with tests"
+		replaced_by: "conftest (OPA policies on JSON)"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "conftest (OPA policies on JSON)", url: "https://www.conftest.dev/", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/pipeline-drift-report.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Writes the plan summary of a drift as a problem report of work/ for the pull request the workflow opens"
-		reason:     "Shrunk: the pull request is peter-evans/create-pull-request on the fixed branch drift/open; only the text of the record is ours"
+		keeps:       "Shrunk: the pull request is peter-evans/create-pull-request on the fixed branch drift/open; only the text of the record is ours"
+		replaced_by: "peter-evans/create-pull-request"
+		remaining:   ""
 		alternatives: [
 			{name: "peter-evans/create-pull-request", url: "https://github.com/peter-evans/create-pull-request", read: "2026-12-10"},
 			{name: "gh issue create and edit", url: "https://cli.github.com/manual/gh_issue", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/pipeline-handover.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Hands credentials listed in secrets/handovers to the Environments that need them, without printing a value"
-		reason:     "Shrink pending: github_actions_environment_secret would replace it where the value may enter the state; these values must not (ADR-0008), so the command stays until each is classified"
+		keeps:       "Shrink pending: github_actions_environment_secret would replace it where the value may enter the state; these values must not (ADR-0008), so the command stays until each is classified"
+		replaced_by: "github_actions_environment_secret"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "github_actions_environment_secret", url: "https://registry.terraform.io/providers/integrations/github/latest/docs", read: "2026-12-10"},
 		]
@@ -204,10 +224,12 @@ inHouse: {
 		]
 	}
 	"infrastructure/tools/src/bin/pipeline-leak-check.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Searches the public logs of the pipeline runs for any value of the encrypted files, and fails on a finding"
-		reason:     "Shrink pending: GitHub masking covers registered secrets and gitleaks covers patterns, but only this search knows the exact values of our encrypted files; the pattern part can move to gitleaks --no-git later"
+		keeps:       "Shrink pending: GitHub masking covers registered secrets and gitleaks covers patterns, but only this search knows the exact values of our encrypted files; the pattern part can move to gitleaks --no-git later"
+		replaced_by: "gitleaks"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "gitleaks", url: "https://github.com/gitleaks/gitleaks", read: "2026-12-10"},
 		]
@@ -232,28 +254,34 @@ inHouse: {
 		]
 	}
 	"infrastructure/tools/src/bin/pipeline-update-token-permissions.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Sets the permissions of the platform's tokens from the lines of secrets/token-permissions"
-		reason:     "Shrink pending: Cloudflare token resources would replace it where the token value may enter the state; the token that changes tokens cannot (ADR-0008, requirement R42)"
+		keeps:       "Shrink pending: Cloudflare token resources would replace it where the token value may enter the state; the token that changes tokens cannot (ADR-0008, requirement R42)"
+		replaced_by: "Cloudflare provider account tokens"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "Cloudflare provider account tokens", url: "https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/plan-show.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Shows the full detail of the plans and logs of a pipeline run to a maintainer, with their own sign-in"
-		reason:     "Shrink pending: gh run view and gh run download give the logs; the decryption of the saved plans with the maintainer's key is the part that stays"
+		keeps:       "Shrink pending: gh run view and gh run download give the logs; the decryption of the saved plans with the maintainer's key is the part that stays"
+		replaced_by: "gh run download"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "gh run download", url: "https://cli.github.com/manual/gh_run_download", read: "2026-12-10"},
 		]
 	}
 	"infrastructure/tools/src/bin/secrets-set.ts": {
-		verdict:    "build"
+		verdict:    "shrink"
 		owner_role: "platform"
 		purpose:    "Adds or replaces a secret in an encrypted file without echoing it"
-		reason:     "Shrink pending: sops set takes the value as an argument, which a process list shows, so the no-echo prompt stays until sops reads it from the standard input"
+		keeps:       "Shrink pending: sops set takes the value as an argument, which a process list shows, so the no-echo prompt stays until sops reads it from the standard input"
+		replaced_by: "sops set"
+		remaining:   "the shrink the census names, as the keeps field says"
 		alternatives: [
 			{name: "sops set", url: "https://github.com/getsops/sops", read: "2026-12-10"},
 		]
@@ -518,12 +546,10 @@ inHouse: {
 	"shared/tools/src/bin/set-tool.ts":   _seed & {purpose: "The typed command set-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/setup-tool.ts": _seed & {purpose: "The typed command setup-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/show-zap-targets.ts": {
-		verdict:     "shrink"
-		owner_role:  "platform"
-		purpose:     "Prints the public addresses the ZAP baseline scans"
-		keeps:       "one copy of the list, from the CUE worker facts"
-		replaced_by: "one copy only (the other is in .github/tools, owned by the pipeline lane)"
-		remaining:   "one of the two copies is to be deleted by that lane"
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Prints the public addresses the ZAP baseline scans, from the Worker facts; the one copy of the list"
+		reason:     "the ZAP automation framework takes addresses from a plan file but has nothing that derives them from our Worker facts, so one typed command writes the list once (the duplicate in .github/tools was deleted by the census)"
 		alternatives: [
 			{name: "ZAP automation framework", url: "https://www.zaproxy.org/docs/automate/automation-framework/", read: "2026-12-10"},
 		]
