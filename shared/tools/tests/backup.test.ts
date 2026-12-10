@@ -31,8 +31,7 @@ describe("the backup of the organization", () => {
     });
 
     test("the latest backup is the last day folder of the listing", () => {
-        const listing =
-            "                           PRE 2026-12-08/\n                           PRE 2026-12-09/\n2026-12-01 00:00:00  12 note.txt\n";
+        const listing = "2026-12-09/\n2026-12-08/\n";
         expect(latestPrefix(listing)).toBe("2026-12-09/");
         expect(latestPrefix("")).toBeUndefined();
     });

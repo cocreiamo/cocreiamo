@@ -16,7 +16,7 @@ import {
     latestPrefix,
     readManifest,
 } from "../lib/backup.ts";
-import { aws, r2Of } from "../lib/r2.ts";
+import { r2Of, rclone, remote } from "../lib/r2.ts";
 
 await main(() => {
     const { values } = parseArgs({ options: { dir: { type: "string" } } });
@@ -33,20 +33,14 @@ await main(() => {
                 ]),
             );
             const latest = latestPrefix(
-                aws(r2, ["ls", `s3://${r2.bucket}/github/`]),
+                rclone(r2, ["lsf", "--dirs-only", remote(r2, "github/")]),
             );
             if (latest === undefined)
                 throw new Error("no backup found in the bucket");
             console.log(`checking github/${latest}`);
             directory = join(work, "download");
             mkdirSync(directory, { recursive: true });
-            aws(r2, [
-                "cp",
-                `s3://${r2.bucket}/github/${latest}`,
-                directory,
-                "--recursive",
-                "--only-show-errors",
-            ]);
+            rclone(r2, ["copy", remote(r2, `github/${latest}`), directory]);
         }
         // What is stored is encrypted; the identity that opens it is the founder's (Secret Manager and an
         // offline copy), given as a file for this command only.
