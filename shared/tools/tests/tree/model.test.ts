@@ -527,6 +527,13 @@ const CHECKS: Record<string, readonly string[]> = {
         "findingsCarryTypeLocationAndScenario",
     ],
     "mise run licenses:check": ["R7"],
+    "mise run obligations:check": [
+        "everyThingDeclaresItsTraits",
+        "everyProfileItemMapsToACatalogItem",
+        "everyTrackedRegulationIsReviewedByItsDate",
+        "aTraitWithoutObligationsIsReviewedByItsDate",
+        "aDroppedTraitNeedsADecisionOfTheFounder",
+    ],
     "mise run workflows:check": [
         "R8",
         "R9",

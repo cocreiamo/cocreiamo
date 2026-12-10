@@ -66,6 +66,7 @@ depends = [
   "generate:check",
   "typed:check",
   "work:check",
+  "obligations:check",
   "work:index:check",
   "naming:check",
   "schemas:check",
@@ -460,3 +461,18 @@ run = [
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --series architecture/metrics/series.csv',
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --check-series architecture/metrics/series.csv',
 ]
+
+[tasks."obligations:check"]
+description = "Check the organization of compliance by traits (every thing has traits, every item maps to a catalog, every watched regulation is within its review, no trait dropped without a decision) and print, in plain words, the obligations of each thing new since the base"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" check --root . --base origin/main'
+
+[tasks."obligations:generate-statement"]
+description = "Write the statement of applicability of one thing (--thing <id> --out <file>): its facts, traits, who owns what, and every obligation its traits bring"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" statement --root .'
+
+[tasks."obligations:scan"]
+description = "Write the work records of the regulatory watch (a review or a key date within 30 days, a tracked source whose text changed) and the digests of the sources read"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" watch --root .'

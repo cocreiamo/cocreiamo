@@ -10,33 +10,34 @@ import (
 
 // Every workflow of .github/workflows that is generated, by its file name without the extension.
 _workflows: {
-	"pull-request":   pipeline.pullRequestWorkflow
-	labeler:          pipeline.labelerWorkflow
-	scorecard:        pipeline.scorecardWorkflow
-	codeql:           pipeline.codeqlWorkflow
-	"osv-scanner":    pipeline.osvScannerWorkflow
-	fuzzing:          pipeline.fuzzingWorkflow
-	trivy:            pipeline.trivyWorkflow
-	zap:              pipeline.zapWorkflow
-	interfaces:       pipeline.interfacesWorkflow
-	check:            pipeline.checkWorkflow
-	ci:               pipeline.ciWorkflow
-	coverage:         pipeline.coverageWorkflow
-	weekly:           pipeline.weeklyWorkflow
-	"www-site":       pipeline.wwwSiteWorkflow
-	backup:           pipeline.backupWorkflow
-	mirror:           pipeline.mirrorWorkflow
-	updates:          pipeline.updatesWorkflow
-	readiness:        pipeline.readinessWorkflow
-	"audit-log":      pipeline.auditLogWorkflow
-	promote:          pipeline.promoteWorkflow
-	plan:             pipeline.planWorkflow
-	apply:            pipeline.applyWorkflow
-	drift:            pipeline.driftWorkflow
-	publish:          pipeline.publishWorkflow
-	due:              pipeline.dueWorkflow
-	review:           pipeline.reviewWorkflow
-	"metrics-series": pipeline.metricsSeriesWorkflow
+	"pull-request":     pipeline.pullRequestWorkflow
+	labeler:            pipeline.labelerWorkflow
+	scorecard:          pipeline.scorecardWorkflow
+	codeql:             pipeline.codeqlWorkflow
+	"osv-scanner":      pipeline.osvScannerWorkflow
+	fuzzing:            pipeline.fuzzingWorkflow
+	trivy:              pipeline.trivyWorkflow
+	zap:                pipeline.zapWorkflow
+	interfaces:         pipeline.interfacesWorkflow
+	check:              pipeline.checkWorkflow
+	ci:                 pipeline.ciWorkflow
+	coverage:           pipeline.coverageWorkflow
+	weekly:             pipeline.weeklyWorkflow
+	"www-site":         pipeline.wwwSiteWorkflow
+	backup:             pipeline.backupWorkflow
+	mirror:             pipeline.mirrorWorkflow
+	updates:            pipeline.updatesWorkflow
+	readiness:          pipeline.readinessWorkflow
+	"audit-log":        pipeline.auditLogWorkflow
+	promote:            pipeline.promoteWorkflow
+	plan:               pipeline.planWorkflow
+	apply:              pipeline.applyWorkflow
+	drift:              pipeline.driftWorkflow
+	publish:            pipeline.publishWorkflow
+	due:                pipeline.dueWorkflow
+	review:             pipeline.reviewWorkflow
+	"metrics-series":   pipeline.metricsSeriesWorkflow
+	"regulatory-watch": pipeline.regulatoryWatchWorkflow
 	for name, w in pipeline.deployWorkflows {"deploy-\(name)": w}
 }
 

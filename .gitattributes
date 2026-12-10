@@ -42,6 +42,7 @@
 /.github/workflows/publish.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/pull-request.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/readiness.yml merge=regenerate regenerate=generated linguist-generated
+/.github/workflows/regulatory-watch.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/review.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/scorecard.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/trivy.yml merge=regenerate regenerate=generated linguist-generated
@@ -64,4 +65,5 @@
 /shared/core/src/generated/facts.ts merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/requirements.ts merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/schema-types.ts merge=regenerate regenerate=generated linguist-generated
+/shared/obligations/generated/model.json merge=regenerate regenerate=generated linguist-generated
 # END generated
