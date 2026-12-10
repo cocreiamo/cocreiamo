@@ -6,7 +6,15 @@
 // The decisions, the learnings and the review reports are in cocreiamo/architecture, which runs these
 // checks from its `shared/` pointer with RECORDS_ROOT set to its own root (its `mise run
 // records:check`). Here, without it, the checks of the records skip.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import {
+    existsSync,
+    mkdirSync,
+    mkdtempSync,
+    readdirSync,
+    readFileSync,
+    writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 
 import { describe, expect, test, vi } from "vitest";
@@ -619,27 +627,54 @@ function filesOf(directory: string, keep: (name: string) => boolean): string[] {
         .toSorted();
 }
 
-/** The scripts and workflows a door can be passed in: a file of this folder by its path in the folder, a root workflow by its path at the root. */
-function scannedFiles(): Map<string, string> {
-    const workflows = filesOf(join(MONOREPO, ".github", "workflows"), (n) =>
+/** The scripts and workflows a door can be passed in: a file of the folder `base` by its path in the folder, a workflow of the root by its path at the root. `base` is the folder of the records (RECORDS_ROOT) when a project runs this check on its own, else this folder. */
+function scannedFilesOf(base: string, root: string): Map<string, string> {
+    const workflows = filesOf(join(root, ".github", "workflows"), (n) =>
         n.endsWith(".yml"),
     );
     const paths = [
         ...workflows,
-        join(ROOT, "mise.toml"),
-        ...filesOf(join(ROOT, "mise-tasks"), () => true),
-    ];
+        join(base, "mise.toml"),
+        ...filesOf(join(base, "mise-tasks"), () => true),
+    ].filter((path) => existsSync(path));
     return new Map(
         paths.map((path) => [
-            relative(path.startsWith(`${ROOT}/`) ? ROOT : MONOREPO, path),
+            relative(path.startsWith(`${base}/`) ? base : root, path),
             read(path),
         ]),
     );
 }
 
+function scannedFiles(): Map<string, string> {
+    return WORK_ROOT === undefined
+        ? scannedFilesOf(ROOT, MONOREPO)
+        : scannedFilesOf(WORK_ROOT, WORK_ROOT);
+}
+
 const HISTORY: Door[] = [
     { id: "history", recognise: ["\\bgit push\\b.*--force\\b"] },
 ];
+
+describe("R24 and R20 run on the records of another project", () => {
+    test("the doors are scanned in the folder of the records and not in this folder", () => {
+        const folder = mkdtempSync(join(tmpdir(), "records-"));
+        mkdirSync(join(folder, "mise-tasks"));
+        writeFileSync(join(folder, "mise-tasks", "own"), "git push --force\n");
+        const scanned = [...scannedFilesOf(folder, folder).keys()];
+        expect(scanned).toEqual(["mise-tasks/own"]);
+        expect(scanned.some((path) => path.includes("components"))).toBe(false);
+    });
+
+    test("a threshold is read from the text of the models, with no Bazel on the path", () => {
+        const before = process.env["PATH"];
+        process.env["PATH"] = "";
+        try {
+            expect(limit("R20", "maxPromotionsCaptured")).toBeGreaterThan(0);
+        } finally {
+            process.env["PATH"] = before ?? "";
+        }
+    });
+});
 
 describe("R24", () => {
     recordsTest("test_R24_one_way_doors_need_decisions", () => {
