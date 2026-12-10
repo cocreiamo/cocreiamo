@@ -424,11 +424,22 @@ export const facts = {
         },
         "services/sites/bin/site.ts": {
             purpose:
-                "The Worker of services/sites; purpose to be written by the census",
+                "The one typed command of the road of a static site: check what every site must hold, run its Lighthouse budgets once, publish a built folder to its bucket, roll back, list versions",
             owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
+            verdict: "build",
+            reason: "Lighthouse CI itself is adopted (lighthouse and npx only word the call, pinned in src/lighthouse.ts, cached by that file's hash); the check, the publication to a bucket with a pointer and the rollback have no maintained tool that fits: Workers Static Assets would remove the bucket but was rejected in ADR-0001 because a token cannot be scoped to one Worker (to be reconsidered, not migrated here)",
+            alternatives: [
+                {
+                    name: "treosh/lighthouse-ci-action (bundles its own Lighthouse, documents no tool cache, defaults to one run)",
+                    url: "https://github.com/treosh/lighthouse-ci-action",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "Workers Static Assets for each site",
+                    url: "https://developers.cloudflare.com/workers/static-assets/",
+                    read: "2026-12-10",
+                },
+            ],
         },
         "services/sites/src/index.ts": {
             purpose:
