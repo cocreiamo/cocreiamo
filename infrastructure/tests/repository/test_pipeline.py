@@ -661,7 +661,10 @@ def apps_violations(apps, plan_task):
         expected = expected | ({"installed"} & set(manifest))
         if set(manifest) != expected:
             found.append(f"{file.name}: keys {sorted(set(manifest) ^ expected)}")
-        if file.stem != manifest.get("name", "").lower():
+        # GitHub derives the slug from the name: lower case, other characters as dashes.
+        if file.stem != re.sub(
+            r"[^a-z0-9]+", "-", manifest.get("name", "").lower()
+        ).strip("-"):
             found.append(f"{file.name}: not named after its App")
     if '"$(dirname "$0")/apps"' not in plan_task.read_text():
         found.append("the plan does not compare the Apps")
