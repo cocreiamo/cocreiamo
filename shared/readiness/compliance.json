@@ -26,6 +26,7 @@
                     "evidence": [
                         "pending:attestation",
                         "pending:test",
+                        "test:everyComponentHasTheDeployWorkflowTheDeployTaskStarts",
                         "test:everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
                     ]
                 },
@@ -318,6 +319,7 @@
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
                         "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     ]
                 },
@@ -342,6 +344,7 @@
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
                         "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     ]
                 },
@@ -367,19 +370,31 @@
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "BP-warnings_fixed": {
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "BP-warnings_strict": {
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "BP-know_secure_design": {
                     "control": "secure-design-principles-and-vulnerability-classes-name-their-requirement-and-test",
@@ -665,7 +680,11 @@
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "BP-build_standard_variables": {
                     "control": "a-compiled-product-follows-the-standard-build-and-install-conventions",
@@ -726,6 +745,8 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:osv-scanner.yml",
+                        "periodic:trivy.yml",
                         "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
                     ]
                 },
@@ -743,7 +764,11 @@
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "BP-automated_integration_testing": {
                     "control": "required-checks-run-in-the-merge-queue-and-are-never-skipped",
@@ -751,6 +776,7 @@
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
                     "evidence": [
                         "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
                         "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     ]
                 },
@@ -1155,13 +1181,21 @@
                     "control": "every-platform-audit-log-is-collected-and-kept-in-europe",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:periodic", "pending:test"]
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "periodic:audit-log.yml"
+                    ]
                 },
                 "CIS-8.2": {
                     "control": "every-platform-audit-log-is-collected-and-kept-in-europe",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:periodic", "pending:test"]
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "periodic:audit-log.yml"
+                    ]
                 },
                 "CIS-8.3": {
                     "control": "audit-log-storage-has-room-for-the-full-retention",
@@ -1710,7 +1744,11 @@
                     "control": "every-change-is-integrated-and-verified-automatically-before-it-reaches-main",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"public-monorepo\"}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
+                        "test:theRequiredCheckFailsOnAFailedOrCancelledJob",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "DORA-C05": {
                     "control": "any-component-is-released-on-demand-from-its-green-ref",
@@ -1746,13 +1784,22 @@
                     "control": "low-risk-changes-are-approved-by-automated-checks-and-the-merge-queue",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:attestation", "pending:test"]
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:autoMergeIsAllowedOnEveryRepository",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    ]
                 },
                 "DORA-C11": {
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "DORA-C12": {
                     "control": "links-in-documents-resolve",
@@ -1856,7 +1903,10 @@
                     "control": "learnings-not-stale",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"public-monorepo\"}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "test:incidentIsRecordedBeforeAnyFixAndClosedWithAProtection",
+                        "test:learningsNotStale"
+                    ]
                 },
                 "DORA-C27": {
                     "control": "blameless-practice-is-written-before-a-second-person-joins",
@@ -3152,25 +3202,49 @@
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.2": {
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.3": {
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.4": {
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.5": {
                     "control": "each-night-the-last-backup-is-restored-into-a-throwaway-database",
@@ -3185,7 +3259,13 @@
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.7": {
                     "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
@@ -3197,7 +3277,13 @@
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.9": {
                     "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
@@ -3215,13 +3301,25 @@
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.12": {
                     "control": "physical-security-is-inherited-from-certified-providers-or-excluded-with-a-reason",
                     "applicability": "applicable",
                     "condition": "{\"component\":\"organization\"}",
-                    "evidence": ["pending:provider"]
+                    "evidence": [
+                        "pending:attestation",
+                        "provider:cloudflare",
+                        "provider:github",
+                        "provider:google-cloud",
+                        "provider:hostinger"
+                    ]
                 },
                 "A.7.13": {
                     "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
@@ -3368,7 +3466,11 @@
                     "control": "every-dependency-pinned",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:everyDependencyPinned",
+                        "test:everyInstallReadsItsLockFile"
+                    ]
                 },
                 "A.8.20": {
                     "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
@@ -3422,7 +3524,11 @@
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "A.8.29": {
                     "control": "public-endpoints-are-scanned-dynamically",
@@ -3431,6 +3537,7 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:zap.yml",
                         "test:publicEndpointsAreScannedDynamically"
                     ]
                 },
@@ -3456,6 +3563,7 @@
                     "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
                     "evidence": [
                         "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
                         "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     ]
                 },
@@ -3472,6 +3580,7 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:zap.yml",
                         "test:publicEndpointsAreScannedDynamically"
                     ]
                 }
@@ -3682,13 +3791,24 @@
                     "control": "every-build-input-is-pinned",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:periodic", "pending:test"]
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:everyDependencyPinned",
+                        "test:everyInstallReadsItsLockFile",
+                        "test:everyRunnerImageIsNamedByVersion",
+                        "test:languageRuntimesHaveOneVersionEverywhere"
+                    ]
                 },
                 "PO.3.2": {
                     "control": "workflows-secure",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:attestation", "pending:test"]
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:workflowsSecure"
+                    ]
                 },
                 "PO.3.3": {
                     "control": "every-security-tool-leaves-a-retained-record",
@@ -3802,7 +3922,10 @@
                     "control": "a-component-is-built-in-house-only-with-a-recorded-reason",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:attestation", "pending:test"]
+                    "evidence": [
+                        "pending:attestation",
+                        "test:everyInHouseComponentIsJustified"
+                    ]
                 },
                 "PW.4.4": {
                     "control": "artefacts-and-dependencies-are-scanned-for-known-vulnerabilities",
@@ -3811,6 +3934,8 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:osv-scanner.yml",
+                        "periodic:trivy.yml",
                         "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
                     ]
                 },
@@ -3889,6 +4014,8 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:osv-scanner.yml",
+                        "periodic:trivy.yml",
                         "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
                     ]
                 },
@@ -4071,7 +4198,11 @@
                     "control": "every-dependency-pinned",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:everyDependencyPinned",
+                        "test:everyInstallReadsItsLockFile"
+                    ]
                 },
                 "OSPS-BR-06.01": {
                     "control": "released-artefacts-carry-provenance-and-bill-of-materials",
@@ -4229,7 +4360,11 @@
                     "control": "every-dependency-pinned",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:everyDependencyPinned",
+                        "test:everyInstallReadsItsLockFile"
+                    ]
                 },
                 "OSPS-QA-02.02": {
                     "control": "released-artefacts-carry-provenance-and-bill-of-materials",
@@ -4247,6 +4382,7 @@
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
                         "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     ]
                 },
@@ -4280,6 +4416,7 @@
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
                         "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     ]
                 },
@@ -4381,6 +4518,8 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:osv-scanner.yml",
+                        "periodic:trivy.yml",
                         "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
                     ]
                 },
@@ -4391,6 +4530,8 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:osv-scanner.yml",
+                        "periodic:trivy.yml",
                         "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
                     ]
                 },
@@ -4556,7 +4697,11 @@
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"worker\"}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "V1.4.1": {
                     "control": "product-code-is-memory-safe-or-has-a-recorded-exception",
@@ -6121,7 +6266,11 @@
                     "control": "no-secret-in-clear-in-repository",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}",
-                    "evidence": ["pending:periodic", "pending:test"]
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:noSecretInClearInRepository"
+                    ]
                 },
                 "V13.3.2": {
                     "control": "read-and-write-credentials-separated",
@@ -6321,7 +6470,11 @@
                     "control": "every-dependency-pinned",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:everyDependencyPinned",
+                        "test:everyInstallReadsItsLockFile"
+                    ]
                 },
                 "V15.2.5": {
                     "control": "dangerous-functionality-and-components-are-documented-and-isolated",
@@ -6357,7 +6510,11 @@
                     "control": "code-linted",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"product\"},{\"component\":\"worker\"}]}]}",
-                    "evidence": ["pending:test"]
+                    "evidence": [
+                        "pending:test",
+                        "test:codeLinted",
+                        "test:typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    ]
                 },
                 "V15.3.6": {
                     "control": "every-input-of-a-service-is-validated-against-its-declared-allowlist-schema",
@@ -6600,6 +6757,7 @@
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "pending:test",
+                        "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
                         "test:requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     ]
                 },
@@ -6672,7 +6830,11 @@
                     "control": "workflows-secure",
                     "applicability": "applicable",
                     "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
-                    "evidence": ["pending:attestation", "pending:test"]
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:workflowsSecure"
+                    ]
                 },
                 "SC-SAST": {
                     "control": "code-scanning-runs-on-every-change-and-weekly",
@@ -6729,6 +6891,8 @@
                     "evidence": [
                         "pending:periodic",
                         "pending:test",
+                        "periodic:osv-scanner.yml",
+                        "periodic:trivy.yml",
                         "test:artefactsAndDependenciesAreScannedForKnownVulnerabilities"
                     ]
                 },

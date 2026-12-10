@@ -2399,10 +2399,23 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "codeLinted"
-			"todo":        "CodeQL; ESLint; Biome; ruff | … Test: auto:lint plus the existing requirement …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "test"
+					"requirement": "codeLinted"
+				},
+				{
+					"kind":        "test"
+					"requirement": "typedCodeAndCueAreCheckedAtTheCommitMoment"
+				},
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "codeLinted"
+					"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+				},
+			]
 		}
 		"params": {}
 	}
@@ -2968,10 +2981,21 @@ controls: {
 			"component": "public-monorepo"
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyChangeIsIntegratedAndVerifiedAutomaticallyBeforeItReachesMain"
-			"todo":        "Keep the ci.yml `required` job (aggregated with re-actors/alls-green, also run on merge_group) as the single required check. Add the same fast-check gate to the private monorepo client-site workflows if not already required there, and add a requirement test that fails when the `needs` list of the required job shrinks. Verify: auto:check (mise task `check` runs every folder's check; ci.yml `required` job aggregates needs)"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "test"
+					"requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+				},
+				{
+					"kind":        "test"
+					"requirement": "theRequiredCheckFailsOnAFailedOrCancelledJob"
+				},
+				{
+					"kind":        "test"
+					"requirement": "typedCodeAndCueAreCheckedAtTheCommitMoment"
+				},
+			]
 		}
 		"params": {}
 	}
@@ -3094,10 +3118,19 @@ controls: {
 					"requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
-					"todo":        "mise task | … Test: auto:check (mise task root:check, run in .github/workflows/ci.yml)"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":        "test"
+							"requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
+						},
+						{
+							"kind":        "pending"
+							"planned":     "test"
+							"requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
+							"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+						},
+					]
 				},
 				{
 					"kind":        "pending"
@@ -3207,10 +3240,23 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyDependencyPinned"
-			"todo":        "mise task; Renovate | … Test: auto: test of requirement every-install-reads-its-lock-file (commit trigger)"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "test"
+					"requirement": "everyDependencyPinned"
+				},
+				{
+					"kind":        "test"
+					"requirement": "everyInstallReadsItsLockFile"
+				},
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyDependencyPinned"
+					"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5250,10 +5296,17 @@ controls: {
 			"component": "public-monorepo"
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "learningsNotStale"
-			"todo":        "Learnings are recorded per file and a commit-trigger requirement fails when one stays unreviewed (learnings-not-stale, learnings-well-formed, learning-ids-unique all exist). Set the checklist verify to those checks so the item is mechanical, and extend the same register to the private monorepo for client work and postmortems. Verify: existing requirements learnings-not-stale, learnings-well-formed, learning-ids-unique (trigger commit); …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "test"
+					"requirement": "learningsNotStale"
+				},
+				{
+					"kind":        "test"
+					"requirement": "incidentIsRecordedBeforeAnyFixAndClosedWithAProtection"
+				},
+			]
 		}
 		"params": {}
 	}
@@ -5410,10 +5463,23 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "lowRiskChangesAreApprovedByAutomatedChecksAndTheMergeQueue"
-					"todo":        "Fast checks plus the GitHub native merge queue (ci.yml runs on merge_group) are the lightweight approval, right for one person. Keep; record in a requirement that no human approval gate is added for low-risk changes, while infrastructure applies keep explicit plan approval (apply.yml). Note the Scorecard Code-Review exception for queue-judged changes. Private monorepo status is not verified here. Verify: manual: evidence files exist; proposed check that the queue's required check is set in the branch ruleset, verified …"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":        "test"
+							"requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+						},
+						{
+							"kind":        "test"
+							"requirement": "autoMergeIsAllowedOnEveryRepository"
+						},
+						{
+							"kind":        "pending"
+							"planned":     "test"
+							"requirement": "lowRiskChangesAreApprovedByAutomatedChecksAndTheMergeQueue"
+							"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+						},
+					]
 				},
 				{
 					"kind":        "pending"
@@ -5630,10 +5696,19 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "noSecretInClearInRepository"
-					"todo":        "gitleaks; … Test: gitleaks in CI plus a check that SOPS config uses a KMS key; manual: yearly review that unused secrets were …"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":        "test"
+							"requirement": "noSecretInClearInRepository"
+						},
+						{
+							"kind":        "pending"
+							"planned":     "test"
+							"requirement": "noSecretInClearInRepository"
+							"todo":        "A check that every encryption rule of the secrets names a key of the managed key service, and the same shown for the private monorepo, the products and the Workers."
+						},
+					]
 				},
 				{
 					"kind":        "pending"
@@ -5941,10 +6016,31 @@ controls: {
 			"component": "organization"
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "provider"
-			"requirement": "physicalSecurityIsInheritedFromCertifiedProvidersOrExcludedWithAReason"
-			"todo":        "manual review with a dated work … Test: manual: founder confirms yearly in chat; recorded as a work …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":     "provider"
+					"provider": "github"
+				},
+				{
+					"kind":     "provider"
+					"provider": "cloudflare"
+				},
+				{
+					"kind":     "provider"
+					"provider": "google-cloud"
+				},
+				{
+					"kind":     "provider"
+					"provider": "hostinger"
+				},
+				{
+					"kind":        "pending"
+					"planned":     "attestation"
+					"requirement": "physicalSecurityIsInheritedFromCertifiedProvidersOrExcludedWithAReason"
+					"todo":        "The founder's words that no premises of the organization hold its systems or its data beyond the work devices, which their own control covers: then the physical items are the providers' alone."
+				},
+			]
 		}
 		"params": {}
 	}
@@ -6051,10 +6147,20 @@ controls: {
 					"todo":        "CodeQL; OSV-Scanner; Trivy; … Test: automated: zap.yml, fuzzing.yml, codeql.yml, trivy.yml, osv-scanner.yml results in the weekly readiness report; manual: yearly …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "periodic"
-					"requirement": "publicEndpointsAreScannedDynamically"
-					"todo":        "CodeQL; OSV-Scanner; Trivy; … Test: automated: zap.yml, fuzzing.yml, codeql.yml, trivy.yml, osv-scanner.yml results in the weekly readiness report; manual: yearly …"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":         "periodic"
+							"workflow":     "zap.yml"
+							"cadence_days": 8
+						},
+						{
+							"kind":        "pending"
+							"planned":     "periodic"
+							"requirement": "publicEndpointsAreScannedDynamically"
+							"todo":        "CodeQL; OSV-Scanner; Trivy; … Test: automated: zap.yml, fuzzing.yml, codeql.yml, trivy.yml, osv-scanner.yml results in the weekly readiness report; manual: yearly …"
+						},
+					]
 				},
 			]
 		}
@@ -6366,10 +6472,19 @@ controls: {
 					"requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
-					"todo":        "mise task; drift.yml; GitHub API | … Test: auto:test (mise task test, bazelisk test //...) run by ci.yml affected …"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":        "test"
+							"requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+						},
+						{
+							"kind":        "pending"
+							"planned":     "test"
+							"requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+							"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+						},
+					]
 				},
 			]
 		}
@@ -7644,10 +7759,19 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "workflowsSecure"
-					"todo":        "Renovate; zizmor; … Test: zizmor in CI plus scorecard:Pinned-Dependencies; Renovate pinDigests keeps hashes …"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":        "test"
+							"requirement": "workflowsSecure"
+						},
+						{
+							"kind":        "pending"
+							"planned":     "test"
+							"requirement": "workflowsSecure"
+							"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+						},
+					]
 				},
 				{
 					"kind":        "pending"

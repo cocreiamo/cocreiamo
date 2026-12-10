@@ -42,10 +42,8 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "aComponentIsBuiltInHouseOnlyWithARecordedReason"
-					"todo":        "mise run components:check on the manifest field … Test: Check fails on a manifest entry without the field."
+					"kind":        "test"
+					"requirement": "everyInHouseComponentIsJustified"
 				},
 				{
 					"kind":        "pending"
@@ -680,10 +678,25 @@ controls: {
 					"todo":        "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
 				},
 				{
-					"kind":        "pending"
-					"planned":     "periodic"
-					"requirement": "artefactsAndDependenciesAreScannedForKnownVulnerabilities"
-					"todo":        "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":         "periodic"
+							"workflow":     "osv-scanner.yml"
+							"cadence_days": 8
+						},
+						{
+							"kind":         "periodic"
+							"workflow":     "trivy.yml"
+							"cadence_days": 8
+						},
+						{
+							"kind":        "pending"
+							"planned":     "periodic"
+							"requirement": "artefactsAndDependenciesAreScannedForKnownVulnerabilities"
+							"todo":        "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
+						},
+					]
 				},
 			]
 		}
@@ -834,10 +847,31 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "everyBuildInputIsPinned"
-					"todo":        "Tool versions are pinned in mise.toml (with mise.lock) and the pipeline is code in .github/workflows, but nothing states which tool types each toolchain must include or how they connect, and the private monorepo has its own workflows. Add a short generated table (scanner types: Renovate, CodeQL, Scorecard, OSV, Trivy, ZAP, gitleaks; build: Bazel; secrets: SOPS) from the architecture model, and cover the private monorepo with the same tool set. Verify: automatic: existing mise lock/pinning checks (mise.lock, every-build-input-is-pinned); manual: quarterly look that the list matches the …"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":        "test"
+							"requirement": "everyDependencyPinned"
+						},
+						{
+							"kind":        "test"
+							"requirement": "everyInstallReadsItsLockFile"
+						},
+						{
+							"kind":        "test"
+							"requirement": "everyRunnerImageIsNamedByVersion"
+						},
+						{
+							"kind":        "test"
+							"requirement": "languageRuntimesHaveOneVersionEverywhere"
+						},
+						{
+							"kind":        "pending"
+							"planned":     "test"
+							"requirement": "everyBuildInputIsPinned"
+							"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+						},
+					]
 				},
 				{
 					"kind":        "pending"

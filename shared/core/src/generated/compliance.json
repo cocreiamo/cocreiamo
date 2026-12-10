@@ -542,10 +542,8 @@
                 "kind": "parts",
                 "parts": [
                     {
-                        "kind": "pending",
-                        "planned": "test",
-                        "requirement": "aComponentIsBuiltInHouseOnlyWithARecordedReason",
-                        "todo": "mise run components:check on the manifest field … Test: Check fails on a manifest entry without the field."
+                        "kind": "test",
+                        "requirement": "everyInHouseComponentIsJustified"
                     },
                     {
                         "kind": "pending",
@@ -2933,10 +2931,25 @@
                         "todo": "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
                     },
                     {
-                        "kind": "pending",
-                        "planned": "periodic",
-                        "requirement": "artefactsAndDependenciesAreScannedForKnownVulnerabilities",
-                        "todo": "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "periodic",
+                                "workflow": "osv-scanner.yml",
+                                "cadence_days": 8
+                            },
+                            {
+                                "kind": "periodic",
+                                "workflow": "trivy.yml",
+                                "cadence_days": 8
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "periodic",
+                                "requirement": "artefactsAndDependenciesAreScannedForKnownVulnerabilities",
+                                "todo": "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
+                            }
+                        ]
                     }
                 ]
             },
@@ -3504,10 +3517,20 @@
                 ]
             },
             "evidence": {
-                "kind": "pending",
-                "planned": "test",
-                "requirement": "codeLinted",
-                "todo": "CodeQL; ESLint; Biome; ruff | … Test: auto:lint plus the existing requirement …"
+                "kind": "parts",
+                "parts": [
+                    { "kind": "test", "requirement": "codeLinted" },
+                    {
+                        "kind": "test",
+                        "requirement": "typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    },
+                    {
+                        "kind": "pending",
+                        "planned": "test",
+                        "requirement": "codeLinted",
+                        "todo": "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+                    }
+                ]
             },
             "params": {}
         },
@@ -4494,10 +4517,31 @@
                 "kind": "parts",
                 "parts": [
                     {
-                        "kind": "pending",
-                        "planned": "test",
-                        "requirement": "everyBuildInputIsPinned",
-                        "todo": "Tool versions are pinned in mise.toml (with mise.lock) and the pipeline is code in .github/workflows, but nothing states which tool types each toolchain must include or how they connect, and the private monorepo has its own workflows. Add a short generated table (scanner types: Renovate, CodeQL, Scorecard, OSV, Trivy, ZAP, gitleaks; build: Bazel; secrets: SOPS) from the architecture model, and cover the private monorepo with the same tool set. Verify: automatic: existing mise lock/pinning checks (mise.lock, every-build-input-is-pinned); manual: quarterly look that the list matches the …"
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "test",
+                                "requirement": "everyDependencyPinned"
+                            },
+                            {
+                                "kind": "test",
+                                "requirement": "everyInstallReadsItsLockFile"
+                            },
+                            {
+                                "kind": "test",
+                                "requirement": "everyRunnerImageIsNamedByVersion"
+                            },
+                            {
+                                "kind": "test",
+                                "requirement": "languageRuntimesHaveOneVersionEverywhere"
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "test",
+                                "requirement": "everyBuildInputIsPinned",
+                                "todo": "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+                            }
+                        ]
                     },
                     {
                         "kind": "pending",
@@ -4514,10 +4558,21 @@
             "scf": [],
             "applies": { "component": "public-monorepo" },
             "evidence": {
-                "kind": "pending",
-                "planned": "test",
-                "requirement": "everyChangeIsIntegratedAndVerifiedAutomaticallyBeforeItReachesMain",
-                "todo": "Keep the ci.yml `required` job (aggregated with re-actors/alls-green, also run on merge_group) as the single required check. Add the same fast-check gate to the private monorepo client-site workflows if not already required there, and add a requirement test that fails when the `needs` list of the required job shrinks. Verify: auto:check (mise task `check` runs every folder's check; ci.yml `required` job aggregates needs)"
+                "kind": "parts",
+                "parts": [
+                    {
+                        "kind": "test",
+                        "requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                    },
+                    {
+                        "kind": "test",
+                        "requirement": "theRequiredCheckFailsOnAFailedOrCancelledJob"
+                    },
+                    {
+                        "kind": "test",
+                        "requirement": "typedCodeAndCueAreCheckedAtTheCommitMoment"
+                    }
+                ]
             },
             "params": {}
         },
@@ -4726,10 +4781,19 @@
                         "requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
                     },
                     {
-                        "kind": "pending",
-                        "planned": "test",
-                        "requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts",
-                        "todo": "mise task | … Test: auto:check (mise task root:check, run in .github/workflows/ci.yml)"
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "test",
+                                "requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "test",
+                                "requirement": "everyComponentHasTheDeployWorkflowTheDeployTaskStarts",
+                                "todo": "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+                            }
+                        ]
                     },
                     {
                         "kind": "pending",
@@ -4967,10 +5031,20 @@
                 ]
             },
             "evidence": {
-                "kind": "pending",
-                "planned": "test",
-                "requirement": "everyDependencyPinned",
-                "todo": "mise task; Renovate | … Test: auto: test of requirement every-install-reads-its-lock-file (commit trigger)"
+                "kind": "parts",
+                "parts": [
+                    { "kind": "test", "requirement": "everyDependencyPinned" },
+                    {
+                        "kind": "test",
+                        "requirement": "everyInstallReadsItsLockFile"
+                    },
+                    {
+                        "kind": "pending",
+                        "planned": "test",
+                        "requirement": "everyDependencyPinned",
+                        "todo": "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+                    }
+                ]
             },
             "params": {}
         },
@@ -5729,10 +5803,20 @@
                         "todo": "Existing scheduled audit-log workflow (audit-log.yml) with one fetch task per listed source, archived to the EU bucket; a mise check on source list vs fetch tasks and archive freshness. Builds on edge-audit-log-is-read-daily-through-the-api, edge-audit-archive-is-kept-four-hundred-days-in-europe and cloud-audit-log-is-kept-four-hundred-days-in-europe, which stay as parts. Test: Scheduled mise check: every listed source has a fetch task, and the newest archived object per source is under 36 hours old; fails otherwise and opens a work record. Plus its violation test. Manual: yearly review of the source list."
                     },
                     {
-                        "kind": "pending",
-                        "planned": "periodic",
-                        "requirement": "everyPlatformAuditLogIsCollectedAndKeptInEurope",
-                        "todo": "Existing scheduled audit-log workflow (audit-log.yml) with one fetch task per listed source, archived to the EU bucket; a mise check on source list vs fetch tasks and archive freshness. Builds on edge-audit-log-is-read-daily-through-the-api, edge-audit-archive-is-kept-four-hundred-days-in-europe and cloud-audit-log-is-kept-four-hundred-days-in-europe, which stay as parts. Test: Scheduled mise check: every listed source has a fetch task, and the newest archived object per source is under 36 hours old; fails otherwise and opens a work record. Plus its violation test. Manual: yearly review of the source list."
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "periodic",
+                                "workflow": "audit-log.yml",
+                                "cadence_days": 2
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "periodic",
+                                "requirement": "everyPlatformAuditLogIsCollectedAndKeptInEurope",
+                                "todo": "Existing scheduled audit-log workflow (audit-log.yml) with one fetch task per listed source, archived to the EU bucket; a mise check on source list vs fetch tasks and archive freshness. Builds on edge-audit-log-is-read-daily-through-the-api, edge-audit-archive-is-kept-four-hundred-days-in-europe and cloud-audit-log-is-kept-four-hundred-days-in-europe, which stay as parts. Test: Scheduled mise check: every listed source has a fetch task, and the newest archived object per source is under 36 hours old; fails otherwise and opens a work record. Plus its violation test. Manual: yearly review of the source list."
+                            }
+                        ]
                     }
                 ]
             },
@@ -7600,10 +7684,14 @@
             "scf": [],
             "applies": { "component": "public-monorepo" },
             "evidence": {
-                "kind": "pending",
-                "planned": "test",
-                "requirement": "learningsNotStale",
-                "todo": "Learnings are recorded per file and a commit-trigger requirement fails when one stays unreviewed (learnings-not-stale, learnings-well-formed, learning-ids-unique all exist). Set the checklist verify to those checks so the item is mechanical, and extend the same register to the private monorepo for client work and postmortems. Verify: existing requirements learnings-not-stale, learnings-well-formed, learning-ids-unique (trigger commit); …"
+                "kind": "parts",
+                "parts": [
+                    { "kind": "test", "requirement": "learningsNotStale" },
+                    {
+                        "kind": "test",
+                        "requirement": "incidentIsRecordedBeforeAnyFixAndClosedWithAProtection"
+                    }
+                ]
             },
             "params": {}
         },
@@ -7756,10 +7844,23 @@
                 "kind": "parts",
                 "parts": [
                     {
-                        "kind": "pending",
-                        "planned": "test",
-                        "requirement": "lowRiskChangesAreApprovedByAutomatedChecksAndTheMergeQueue",
-                        "todo": "Fast checks plus the GitHub native merge queue (ci.yml runs on merge_group) are the lightweight approval, right for one person. Keep; record in a requirement that no human approval gate is added for low-risk changes, while infrastructure applies keep explicit plan approval (apply.yml). Note the Scorecard Code-Review exception for queue-judged changes. Private monorepo status is not verified here. Verify: manual: evidence files exist; proposed check that the queue's required check is set in the branch ruleset, verified …"
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "test",
+                                "requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                            },
+                            {
+                                "kind": "test",
+                                "requirement": "autoMergeIsAllowedOnEveryRepository"
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "test",
+                                "requirement": "lowRiskChangesAreApprovedByAutomatedChecksAndTheMergeQueue",
+                                "todo": "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+                            }
+                        ]
                     },
                     {
                         "kind": "pending",
@@ -8076,10 +8177,19 @@
                 "kind": "parts",
                 "parts": [
                     {
-                        "kind": "pending",
-                        "planned": "test",
-                        "requirement": "noSecretInClearInRepository",
-                        "todo": "gitleaks; … Test: gitleaks in CI plus a check that SOPS config uses a KMS key; manual: yearly review that unused secrets were …"
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "test",
+                                "requirement": "noSecretInClearInRepository"
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "test",
+                                "requirement": "noSecretInClearInRepository",
+                                "todo": "A check that every encryption rule of the secrets names a key of the managed key service, and the same shown for the private monorepo, the products and the Workers."
+                            }
+                        ]
                     },
                     {
                         "kind": "pending",
@@ -8508,10 +8618,19 @@
             "scf": [],
             "applies": { "component": "organization" },
             "evidence": {
-                "kind": "pending",
-                "planned": "provider",
-                "requirement": "physicalSecurityIsInheritedFromCertifiedProvidersOrExcludedWithAReason",
-                "todo": "manual review with a dated work … Test: manual: founder confirms yearly in chat; recorded as a work …"
+                "kind": "parts",
+                "parts": [
+                    { "kind": "provider", "provider": "github" },
+                    { "kind": "provider", "provider": "cloudflare" },
+                    { "kind": "provider", "provider": "google-cloud" },
+                    { "kind": "provider", "provider": "hostinger" },
+                    {
+                        "kind": "pending",
+                        "planned": "attestation",
+                        "requirement": "physicalSecurityIsInheritedFromCertifiedProvidersOrExcludedWithAReason",
+                        "todo": "The founder's words that no premises of the organization hold its systems or its data beyond the work devices, which their own control covers: then the physical items are the providers' alone."
+                    }
+                ]
             },
             "params": {}
         },
@@ -8639,10 +8758,20 @@
                         "todo": "CodeQL; OSV-Scanner; Trivy; … Test: automated: zap.yml, fuzzing.yml, codeql.yml, trivy.yml, osv-scanner.yml results in the weekly readiness report; manual: yearly …"
                     },
                     {
-                        "kind": "pending",
-                        "planned": "periodic",
-                        "requirement": "publicEndpointsAreScannedDynamically",
-                        "todo": "CodeQL; OSV-Scanner; Trivy; … Test: automated: zap.yml, fuzzing.yml, codeql.yml, trivy.yml, osv-scanner.yml results in the weekly readiness report; manual: yearly …"
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "periodic",
+                                "workflow": "zap.yml",
+                                "cadence_days": 8
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "periodic",
+                                "requirement": "publicEndpointsAreScannedDynamically",
+                                "todo": "CodeQL; OSV-Scanner; Trivy; … Test: automated: zap.yml, fuzzing.yml, codeql.yml, trivy.yml, osv-scanner.yml results in the weekly readiness report; manual: yearly …"
+                            }
+                        ]
                     }
                 ]
             },
@@ -9054,10 +9183,19 @@
                         "requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
                     },
                     {
-                        "kind": "pending",
-                        "planned": "test",
-                        "requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
-                        "todo": "mise task; drift.yml; GitHub API | … Test: auto:test (mise task test, bazelisk test //...) run by ci.yml affected …"
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "test",
+                                "requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped"
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "test",
+                                "requirement": "requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
+                                "todo": "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+                            }
+                        ]
                     }
                 ]
             },
@@ -10833,10 +10971,19 @@
                 "kind": "parts",
                 "parts": [
                     {
-                        "kind": "pending",
-                        "planned": "test",
-                        "requirement": "workflowsSecure",
-                        "todo": "Renovate; zizmor; … Test: zizmor in CI plus scorecard:Pinned-Dependencies; Renovate pinDigests keeps hashes …"
+                        "kind": "parts",
+                        "parts": [
+                            {
+                                "kind": "test",
+                                "requirement": "workflowsSecure"
+                            },
+                            {
+                                "kind": "pending",
+                                "planned": "test",
+                                "requirement": "workflowsSecure",
+                                "todo": "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+                            }
+                        ]
                     },
                     {
                         "kind": "pending",
@@ -20735,7 +20882,40 @@
         }
     },
     "attestations": {},
-    "providers": {},
+    "providers": {
+        "github": {
+            "name": "GitHub",
+            "standard": "ISO/IEC 27001",
+            "certificate_url": "https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/accessing-compliance-reports-for-your-organization",
+            "theirs": "The information security management system of GitHub.com, GitHub Actions and Packages, certified ISO/IEC 27001:2022 (the page lists the certificate, read 2026-12-10; the certificate itself is read in the organization settings): the buildings, hardware, power and network that run the repositories and the hosted runners.",
+            "ours": "The settings of the organization and its repositories, the rulesets, the workflows and their permissions, the identities and tokens we create.",
+            "review_by": "2027-12-10"
+        },
+        "cloudflare": {
+            "name": "Cloudflare",
+            "standard": "ISO/IEC 27001",
+            "certificate_url": "https://www.cloudflare.com/trust-hub/compliance-resources/iso-certifications/",
+            "theirs": "The global cloud platform and its offices, in the scope of its ISO/IEC 27001:2022 certificate (read 2026-12-10; its SOC 2 Type II report covers every plan): the facilities, hardware and network that run the Workers, D1, R2, DNS and Access.",
+            "ours": "The configuration of our zones, Workers, databases, buckets and Access policies, and the tokens of the account.",
+            "review_by": "2027-12-10"
+        },
+        "google-cloud": {
+            "name": "Google Cloud",
+            "standard": "ISO/IEC 27001",
+            "certificate_url": "https://cloud.google.com/security/compliance/iso-27001",
+            "theirs": "The information security management system of the Google Cloud services and Google Workspace, certified ISO/IEC 27001:2022 (read 2026-12-10): the data centres, hardware and network that run the storage, the key service, the logs and the mail.",
+            "ours": "The projects, buckets, keys, service accounts and their roles, the Workspace settings and the devices that sign in.",
+            "review_by": "2027-12-10"
+        },
+        "hostinger": {
+            "name": "Hostinger",
+            "standard": "ISO/IEC 27001",
+            "certificate_url": "https://trust.hostinger.com/",
+            "theirs": "The hosting operated by the certified legal entity, ISO/IEC 27001:2022 (read 2026-12-10); the page names no scope, so which data centres and services the certificate covers is not stated and is to be read on the certificate.",
+            "ours": "The sites of the clients we host there: their software, their accounts, their files and their backups.",
+            "review_by": "2027-12-10"
+        }
+    },
     "private_records": {},
     "exceptions": {
         "scorecard-code-review": {
