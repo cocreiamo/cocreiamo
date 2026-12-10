@@ -1877,6 +1877,165 @@
                     "evidence": ["pending:periodic", "pending:test"]
                 }
             }
+        },
+        "finops-framework": {
+            "version": "FinOps Framework 2026 edition; FOCUS 1.5",
+            "items": {
+                "FINOPS-DATA-INGESTION": {
+                    "control": "a-monthly-cost-report-with-allocation-forecast-and-unit-costs-reaches-the-founder",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-ALLOCATION": {
+                    "control": "a-monthly-cost-report-with-allocation-forecast-and-unit-costs-reaches-the-founder",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-REPORTING": {
+                    "control": "a-monthly-cost-report-with-allocation-forecast-and-unit-costs-reaches-the-founder",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-ANOMALY": {
+                    "control": "spending-reported",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-PLANNING": {
+                    "control": "a-decision-that-adds-a-paid-service-states-its-monthly-cost",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "FINOPS-FORECASTING": {
+                    "control": "a-monthly-cost-report-with-allocation-forecast-and-unit-costs-reaches-the-founder",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-BUDGETING": {
+                    "control": "spending-reported",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-KPIS-BENCHMARKING": {
+                    "control": "a-monthly-cost-report-with-allocation-forecast-and-unit-costs-reaches-the-founder",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-UNIT-ECONOMICS": {
+                    "control": "a-monthly-cost-report-with-allocation-forecast-and-unit-costs-reaches-the-founder",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-ARCHITECTING": {
+                    "control": "a-decision-that-adds-a-paid-service-states-its-monthly-cost",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "FINOPS-USAGE-OPTIMIZATION": {
+                    "control": "an-unused-resource-is-found-monthly-and-removed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "FINOPS-RATE-OPTIMIZATION": {
+                    "control": "every-paid-subscription-is-inventoried-and-its-plan-reviewed-yearly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "FINOPS-LICENSING-SAAS": {
+                    "control": "every-paid-subscription-is-inventoried-and-its-plan-reviewed-yearly",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "FINOPS-SUSTAINABILITY": {
+                    "control": "the-environmental-footprint-of-a-product-is-considered-in-its-design",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "FINOPS-EXECUTIVE-ALIGNMENT": {
+                    "control": "spending-reported",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-PRACTICE-OPERATIONS": {
+                    "control": "a-monthly-cost-report-with-allocation-forecast-and-unit-costs-reaches-the-founder",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-GOVERNANCE": {
+                    "control": "every-paid-service-has-a-declared-monthly-cap",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "FINOPS-EDUCATION": {
+                    "control": "the-cost-policy-states-the-rules-risks-and-joined-disciplines",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "FINOPS-INVOICING-CHARGEBACK": {
+                    "control": "every-monthly-invoice-is-reconciled-against-declared-services",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "FINOPS-ASSESSMENT": {
+                    "control": "the-cost-practice-is-reviewed-every-quarter",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "FINOPS-AUTOMATION-TOOLS": {
+                    "control": "cost-and-status-alerts-become-work-records",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:costAndStatusAlertsBecomeWorkRecords"
+                    ]
+                },
+                "FINOPS-INTERSECTING-DISCIPLINES": {
+                    "control": "the-cost-policy-states-the-rules-risks-and-joined-disciplines",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "FOCUS-1": {
+                    "control": "anima-cost-data-uses-the-focus-format",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "FOCUS-2": {
+                    "control": "anima-cost-data-uses-the-focus-format",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"component\":\"product\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "FOCUS-3": {
+                    "control": "cost-data-adapters-declare-the-focus-version-they-produce",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:periodic"]
+                }
+            }
         }
     }
 }
