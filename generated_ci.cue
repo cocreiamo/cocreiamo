@@ -24,6 +24,7 @@ _workflows: {
 	coverage:         pipeline.coverageWorkflow
 	weekly:           pipeline.weeklyWorkflow
 	"www-site":       pipeline.wwwSiteWorkflow
+	site:             pipeline.siteWorkflow
 	backup:           pipeline.backupWorkflow
 	mirror:           pipeline.mirrorWorkflow
 	updates:          pipeline.updatesWorkflow

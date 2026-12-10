@@ -108,7 +108,16 @@ inHouse: {
 	"infrastructure/tools/src/bin/secrets-set.ts":                        _seed & {purpose: "The typed command secrets-set of infrastructure/tools; purpose to be written by the census"}
 	"releases/tools/src/bin/copy.ts":                                     _seed & {purpose: "The typed command copy of releases/tools; purpose to be written by the census"}
 	"services/build-cache/src/index.ts":                                  _seed & {purpose: "The Worker of services/build-cache; purpose to be written by the census"}
-	"services/sites/bin/site.ts":                                         _seed & {purpose: "The Worker of services/sites; purpose to be written by the census"}
+	"services/sites/bin/site.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "The one typed command of the road of a static site: check what every site must hold, run its Lighthouse budgets once, publish a built folder to its bucket, roll back, list versions"
+		reason:     "Lighthouse CI itself is adopted (lighthouse and npx only word the call, pinned in src/lighthouse.ts, cached by that file's hash); the check, the publication to a bucket with a pointer and the rollback have no maintained tool that fits: Workers Static Assets would remove the bucket but was rejected in ADR-0001 because a token cannot be scoped to one Worker (to be reconsidered, not migrated here)"
+		alternatives: [
+			{name: "treosh/lighthouse-ci-action (bundles its own Lighthouse, documents no tool cache, defaults to one run)", url: "https://github.com/treosh/lighthouse-ci-action", read: "2026-12-10"},
+			{name: "Workers Static Assets for each site", url: "https://developers.cloudflare.com/workers/static-assets/", read: "2026-12-10"},
+		]
+	}
 	"services/sites/src/index.ts":                                        _seed & {purpose: "The Worker of services/sites; purpose to be written by the census"}
 	"services/status/src/index.ts":                                       _seed & {purpose: "The Worker of services/status; purpose to be written by the census"}
 	"shared/core/src/bin/generate.ts":                                    _seed & {purpose: "The typed command generate of shared/core; purpose to be written by the census"}

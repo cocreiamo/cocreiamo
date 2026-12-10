@@ -12,6 +12,7 @@ rules:
       - coverage.yml
       - weekly.yml
       - www-site.yml
+      - site.yml
       - readiness.yml
       - audit-log.yml
       - plan.yml

@@ -6,7 +6,7 @@
     "site": "bin/site.ts"
   },
   "scripts": {
-    "test": "vitest run && node --test tests/cli/site.node-test.ts tests/contract/status-configuration.node-test.ts",
+    "test": "vitest run && node --test tests/cli/site.node-test.ts tests/cli/paved-road.node-test.ts tests/contract/status-configuration.node-test.ts",
     "coverage": "vitest run --coverage",
     "types": "mkdir -p .cache && wrangler types .cache/worker-configuration.d.ts && tsc",
     "deploy": "wrangler deploy"
