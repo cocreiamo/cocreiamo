@@ -1,7 +1,7 @@
 load("@aspect_rules_js//js:defs.bzl", "js_test")
-load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:node.bzl", "node_package")
+load("//shared/bazel:typescript.bzl", "ts_project")
 
 node_package(name = "node_modules")
 
@@ -12,6 +12,7 @@ js_test(
     data = [
         ":files",
         ":node_modules",
+        "//shared/core:process",
     ],
     entry_point = "test_main.ts",
 )

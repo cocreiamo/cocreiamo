@@ -1,7 +1,8 @@
 load("@aspect_rules_js//js:defs.bzl", "js_binary")
-load("@aspect_rules_ts//ts:defs.bzl", "ts_config", "ts_project")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
 load("@npm//shared/tools:vitest/package_json.bzl", vitest = "bin")
 load("//shared/bazel:node.bzl", "node_package")
+load("//shared/bazel:typescript.bzl", "ts_project")
 
 node_package(
     name = "node_modules",

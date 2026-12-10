@@ -1,7 +1,7 @@
-load("@aspect_rules_ts//ts:defs.bzl", "ts_project")
 load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 load("@npm//shared/core:vitest/package_json.bzl", vitest = "bin")
 load("//shared/bazel:node.bzl", "node_package")
+load("//shared/bazel:typescript.bzl", "ts_project")
 
 node_package(
     name = "node_modules",

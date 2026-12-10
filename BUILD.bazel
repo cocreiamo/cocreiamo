@@ -58,6 +58,8 @@ aspect_gazelle(
 # gazelle:generation_mode update_only
 # The links Gazelle writes are those of node_package, which adds the Vitest run and its run-time files.
 # gazelle:map_kind npm_link_all_packages node_package //shared/bazel:node.bzl
+# The ts_project of a package writes its declarations, the types of the packages that import it.
+# gazelle:map_kind ts_project ts_project //shared/bazel:typescript.bzl
 # The types of Node the root tsconfig.json names: each package links its own @types/node.
 # gazelle:js_ignore_imports node
 # The tests of a package type-check against the sources of the others they import (the core, the tools).

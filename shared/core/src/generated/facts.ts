@@ -332,7 +332,7 @@ export const facts = {
                 "The npm packages of the monorepo in Bazel: the links to the npm store, the type check and the Vitest run of each TypeScript package, with nothing installed on the machine",
             owner_role: "platform",
             verdict: "shrink",
-            keeps: "only what Gazelle cannot see: the Vitest run of a package and the files it reads at run time (the sources of shared/core and the JSON Schemas, in one list), reached through `# gazelle:map_kind npm_link_all_packages node_package`; Node strips the types at run time, so nothing is transpiled",
+            keeps: "only what Gazelle cannot see: the Vitest run of a package and the files it reads at run time (the sources of shared/core and the JSON Schemas, in one list), reached through `# gazelle:map_kind npm_link_all_packages node_package`; and shared/bazel/typescript.bzl (`# gazelle:map_kind ts_project`): a ts_project that emits nothing gives no types to its importers, so in Bazel each package emits only its declarations; Node strips the types at run time, so nothing is transpiled",
             replaced_by:
                 "Gazelle (aspect_gazelle_prebuilt, Aspect's JS/TS language) writes the BUILD files of the TypeScript packages and keeps them (`mise run generate`, checked by `generate:check`); rules_ts `ts_project` type-checks every package with the TypeScript of the lock (the native compiler, noEmit), as a Bazel test: TypeScript is no longer checked beside Bazel by a tsc of the machine. The founder decided that Bazel stays and TypeScript is not an outlier beside it.",
             remaining:
