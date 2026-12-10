@@ -2257,6 +2257,606 @@
                     "evidence": ["pending:periodic"]
                 }
             }
+        },
+        "internet-nl-and-observatory": {
+            "version": "internet.nl v1.12.1 tests, MDN HTTP Observatory algorithm version 4",
+            "items": {
+                "INL-WEB-IPV6-ns_aaaa": {
+                    "control": "served-domains-pass-the-internet-nl-website-test",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-WEB-IPV6-ns_reach": {
+                    "control": "served-domains-pass-the-internet-nl-website-test",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-WEB-IPV6-web_aaaa": {
+                    "control": "served-domains-pass-the-internet-nl-website-test",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-WEB-IPV6-web_reach": {
+                    "control": "served-domains-pass-the-internet-nl-website-test",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-WEB-IPV6-web_ipv46": {
+                    "control": "served-domains-pass-the-internet-nl-website-test",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-WEB-DNSSEC-dnssec_exists": {
+                    "control": "every-served-zone-is-dnssec-signed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:by-hand", "pending:test"]
+                },
+                "INL-WEB-DNSSEC-dnssec_valid": {
+                    "control": "every-served-zone-is-dnssec-signed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:by-hand", "pending:test"]
+                },
+                "INL-WEB-TLS-https_exists": {
+                    "control": "served-domains-pass-the-internet-nl-website-test",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-WEB-TLS-https_forced": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-https_hsts": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-http_compression": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-fs_params": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-tls_ciphers": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-tls_cipher_order": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-tls_version": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-tls_compression": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-renegotiation_secure": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-renegotiation_client": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-cert_trust": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-cert_pubkey": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-cert_signature": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-cert_hostmatch": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-web_caa": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-dane_exists": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-dane_valid": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-zero_rtt": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-ocsp_stapling": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-kex_hash_func": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-extended_master_secret": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-TLS-pq_kex_support": {
+                    "control": "every-public-hostname-passes-the-weekly-tls-scan",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-APPSECPRIV-http_x_frame": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "INL-WEB-APPSECPRIV-http_referrer_policy": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "INL-WEB-APPSECPRIV-http_csp": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "INL-WEB-APPSECPRIV-http_x_content_type": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "INL-WEB-APPSECPRIV-http_securitytxt": {
+                    "control": "every-security-policy-names-private-reporting",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:everySecurityPolicyNamesPrivateReporting"
+                    ]
+                },
+                "INL-WEB-RPKI-web_rpki_exists": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-RPKI-web_rpki_valid": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-RPKI-ns_rpki_exists": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-WEB-RPKI-ns_rpki_valid": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-IPV6-ns_aaaa": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-IPV6-ns_reach": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-IPV6-mx_aaaa": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-IPV6-mx_reach": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-DNSSEC-dnssec_exists": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-DNSSEC-dnssec_valid": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-DNSSEC-dnssec_mx_exists": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-DNSSEC-dnssec_mx_valid": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-AUTH-dmarc": {
+                    "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-AUTH-dmarc_policy": {
+                    "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-AUTH-dkim": {
+                    "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-AUTH-spf": {
+                    "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-AUTH-spf_policy": {
+                    "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-TLS-starttls_exists": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-fs_params": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-tls_ciphers": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-tls_cipher_order": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-tls_version": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-tls_compression": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-renegotiation_secure": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-renegotiation_client": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-cert_trust": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-cert_pubkey": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-cert_signature": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-cert_hostmatch": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-mail_caa": {
+                    "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-TLS-dane_exists": {
+                    "control": "inbound-mail-transport-security-is-enforced-by-mta-sts",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "INL-MAIL-TLS-dane_valid": {
+                    "control": "inbound-mail-transport-security-is-enforced-by-mta-sts",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "INL-MAIL-TLS-dane_rollover": {
+                    "control": "inbound-mail-transport-security-is-enforced-by-mta-sts",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "INL-MAIL-TLS-zero_rtt": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-kex_hash_func": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-extended_master_secret": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-TLS-pq_kex_support": {
+                    "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "INL-MAIL-RPKI-mail_rpki_exists": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-RPKI-mail_rpki_valid": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-RPKI-ns_rpki_exists": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-RPKI-ns_rpki_valid": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-RPKI-mail_mx_ns_rpki_exists": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "INL-MAIL-RPKI-mail_mx_ns_rpki_valid": {
+                    "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "MOZ-csp": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-cookies": {
+                    "control": "a-cookie-a-site-sets-carries-the-agreed-attributes-or-none-is-set",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "MOZ-cors": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-redirection": {
+                    "control": "every-served-zone-enforces-https-hsts-and-modern-tls-from-code",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "MOZ-referrer-policy": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-hsts": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-sri": {
+                    "control": "client-side-assets-are-self-hosted-or-integrity-checked-and-sensitive-data-reaches-only",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "MOZ-x-content-type-options": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-x-frame-options": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-coep": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-coop": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                },
+                "MOZ-corp": {
+                    "control": "every-response-carries-security-headers",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyResponseCarriesSecurityHeaders"
+                    ]
+                }
+            }
         }
     }
 }
