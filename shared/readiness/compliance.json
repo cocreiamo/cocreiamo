@@ -1,3 +1,88 @@
 {
-    "catalogs": {}
+    "catalogs": {
+        "aws-serverless-lens": {
+            "version": "publication of 2022-07-14",
+            "items": {
+                "SERVERLESS-0": {
+                    "control": "no-unmanaged-compute-or-network-resource-exists",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "OPS-1": {
+                    "control": "cost-and-status-alerts-become-work-records",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:costAndStatusAlertsBecomeWorkRecords"
+                    ]
+                },
+                "OPS-2": {
+                    "control": "every-component-has-the-deploy-workflow-the-deploy-task-starts",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyComponentHasTheDeployWorkflowTheDeployTaskStarts"
+                    ]
+                },
+                "SEC-1": {
+                    "control": "every-request-is-authorised-on-the-server-and-refused-by-default",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
+                    ]
+                },
+                "SEC-2": {
+                    "control": "each-token-of-the-edge-provider-holds-only-what-its-job-needs",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:eachTokenOfTheEdgeProviderHoldsOnlyWhatItsJobNeeds"
+                    ]
+                },
+                "SEC-3": {
+                    "control": "check-task-scans-history-for-committed-secrets",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:checkTaskScansHistoryForCommittedSecrets"
+                    ]
+                },
+                "REL-1": {
+                    "control": "every-public-dynamic-endpoint-has-a-request-rate-limit",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "REL-2": {
+                    "control": "every-queue-consumer-has-bounded-retries-and-a-dead-letter-queue",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                },
+                "PERF-1": {
+                    "control": "every-service-has-a-declared-slo-and-is-measured-against-it",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "COST-1": {
+                    "control": "spending-reported",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                }
+            }
+        }
+    }
 }
