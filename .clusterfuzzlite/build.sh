@@ -1,4 +1,6 @@
 #!/bin/bash -eu
+# ClusterFuzzLite runs this file by name inside the build image (there is no other entry point), so it is the one
+# shell file left; it only chains the three commands, the logic being the TypeScript target and esbuild.
 # One target per parser: add its sources to the Dockerfile and a bundle and a compile line here (work item
 # 2026-12-04-fuzz-the-other-parsers-of-the-monorepo). The target is TypeScript, bundled to the JavaScript
 # Jazzer.js runs.

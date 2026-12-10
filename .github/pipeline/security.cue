@@ -126,10 +126,10 @@ fuzzingWorkflow: #Workflow & {
 		steps: [
 			harden,
 			checkout,
-			#Use & {uses: actions.fuzzersBuild.uses, with: {language: "javascript", sanitizer: "none"}},
+			#Use & {uses: actions.fuzzersBuild.uses, with: {language: "javascript", sanitizer: "address"}},
 			#Use & {uses: actions.fuzzersRun.uses, with: {
 				"github-token": "${{ github.token }}"
-				sanitizer:      "none"
+				sanitizer:      "address"
 				mode:           "${{ github.event_name == 'pull_request' && 'code-change' || 'batch' }}"
 				"fuzz-seconds": "${{ github.event_name == 'pull_request' && 300 || 1800 }}"
 				"output-sarif": true
