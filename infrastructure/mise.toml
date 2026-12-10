@@ -16,6 +16,7 @@ tflint = "0.66.0"
 gcloud = "594.0.1"
 gh = "2.106.0"
 
+[env]
 # Terragrunt copies each unit here before running it, so nothing is written next to the code.
 TG_DOWNLOAD_DIR = "{{config_root}}/.cache/terragrunt"
 # OpenTofu keeps each provider it downloads here, so a unit that needs one already fetched does not download it again; the checksums of the lock file still guard it.
