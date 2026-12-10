@@ -26,7 +26,7 @@ package Sites {
                  * site a request names (ADR 0001). */
         }
         part publisher : Publisher {
-            doc /* The command bin/site.mjs and the GitHub action that runs
+            doc /* The command bin/site.ts and the GitHub action that runs
                  * it from the repository of a site. */
         }
     }

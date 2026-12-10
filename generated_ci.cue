@@ -30,6 +30,10 @@ _workflows: {
 	readiness:      pipeline.readinessWorkflow
 	"audit-log":    pipeline.auditLogWorkflow
 	promote:        pipeline.promoteWorkflow
+	plan:           pipeline.planWorkflow
+	apply:          pipeline.applyWorkflow
+	drift:          pipeline.driftWorkflow
+	publish:        pipeline.publishWorkflow
 	for name, w in pipeline.deployWorkflows {"deploy-\(name)": w}
 }
 
@@ -65,6 +69,19 @@ generated: ".github/tools/src/generated/workers.ts": {
 	content: {
 		workers:   {for name, w in services.workers {(name): {"name": w.name, folder: w.folder, environment: w.environment, smokeUrl: w.smokeUrl}}}
 		audiences: services.audiences
+	}
+}
+
+// The inputs of the reusable workflow of the sites, for the contract test that compares them with the file
+// (.github/workflows/site.yml is not generated: it runs in repositories that have no task runner).
+generated: ".github/tools/src/generated/site.ts": {
+	from:    ".github/pipeline"
+	format:  "ts-const"
+	exports: "siteWorkflow"
+	content: {
+		file:    pipeline.siteReusable.file
+		inputs:  {for k, v in pipeline.siteReusable.inputs {(k): {type: v.type, required: v.required, if v.default != _|_ {default: v.default}}}}
+		secrets: pipeline.siteReusable.secrets.names
 	}
 }
 

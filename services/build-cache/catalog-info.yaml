@@ -6,7 +6,7 @@ metadata:
   name: build-cache
   description: The Worker that gives a job of the organization credentials, for minutes, to the build cache.
   annotations:
-    cocreiamo.com/consumer-test: services/build-cache/tests/bindings.test.js
+    cocreiamo.com/consumer-test: services/build-cache/tests/bindings.test.ts
 spec:
   type: service
   lifecycle: production
@@ -24,8 +24,8 @@ metadata:
   name: build-cache-credentials
   description: A job posts its identity token at /credentials and receives short credentials to the cache bucket.
   annotations:
-    cocreiamo.com/contract-test: services/build-cache/tests/build-cache.test.js
-    cocreiamo.com/contract-command: npx vitest run tests/build-cache.test.js
+    cocreiamo.com/contract-test: services/build-cache/tests/build-cache.test.ts
+    cocreiamo.com/contract-command: npx vitest run tests/build-cache.test.ts
 spec:
   type: http
   lifecycle: production

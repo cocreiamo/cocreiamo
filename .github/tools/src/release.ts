@@ -53,7 +53,7 @@ export function loginTo(
 }
 
 export function copyImage(source: string, target: string): void {
-    stream("./releases/copy", [source, target]);
+    stream("mise", ["run", "releases:copy", "--", source, target]);
 }
 
 export function signImage(reference: string): void {

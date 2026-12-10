@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "bin": {
-    "site": "bin/site.mjs"
+    "site": "bin/site.ts"
   },
   "scripts": {
-    "test": "vitest run && node --test tests/cli/site.node-test.mjs tests/contract/status-configuration.node-test.mjs",
+    "test": "vitest run && node --test tests/cli/site.node-test.ts tests/contract/status-configuration.node-test.ts",
     "coverage": "vitest run --coverage",
     "types": "mkdir -p .cache && wrangler types .cache/worker-configuration.d.ts && tsc",
     "deploy": "wrangler deploy"

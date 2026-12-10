@@ -36,6 +36,6 @@ runs:
         R2_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
         VERSION: ${{ inputs.version }}
       run: |
-        site="$GITHUB_ACTION_PATH/../bin/site.mjs"
+        site="$GITHUB_ACTION_PATH/../bin/site.ts"
         if [ -n "$VERSION" ]; then node "$site" rollback "$VERSION"; else node "$site" rollback; fi
         node "$site" versions

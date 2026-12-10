@@ -488,7 +488,7 @@ def test_public_endpoints_are_scanned_dynamically_detects_violation(tmp_path):
 
 
 RELEASE_STEPS = (
-    "cosign sign",
+    "release:sign",
     "anchore/sbom-action@",
     "actions/attest-build-provenance@",
 )

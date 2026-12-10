@@ -15,7 +15,7 @@ legacy_max = 0
 legacy_max = 0
 
 [worker-test]
-discover = 'grep:tests/*.test.js#^\s*test\(\s*["\x27`]([^"\x27`]*)'
+discover = 'grep:tests/*.test.ts#^\s*test\(\s*["\x27`]([^"\x27`]*)'
 grammar = "test_<requirement name in snake case>[_<what it checks>]: the organization's formula of a test, for the tests the test runner of the Worker reads"
 pattern = '^test_[a-z][a-z0-9]*(_[a-z0-9]+)*$'
 example = "test_pointer_moved_last"

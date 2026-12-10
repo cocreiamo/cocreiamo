@@ -37,7 +37,7 @@ workers: {
 		wrangler: {
 			"$schema":            "node_modules/wrangler/config-schema.json"
 			"name":               name
-			"main":               "src/index.js"
+			"main":               "src/index.ts"
 			"compatibility_date": "2026-11-01"
 			"workers_dev":        false
 			"observability": enabled: true
@@ -57,7 +57,7 @@ workers: {
 		wrangler: {
 			"$schema":            "node_modules/wrangler/config-schema.json"
 			"name":               name
-			"main":               "src/index.js"
+			"main":               "src/index.ts"
 			"compatibility_date": "2026-11-01"
 			"workers_dev":        false
 			"observability": enabled: true
@@ -73,7 +73,7 @@ workers: {
 		wrangler: {
 			"$schema":            "node_modules/wrangler/config-schema.json"
 			"name":               name
-			"main":               "src/index.js"
+			"main":               "src/index.ts"
 			"compatibility_date": "2026-11-01"
 			"workers_dev":        false
 			"observability": enabled: true
