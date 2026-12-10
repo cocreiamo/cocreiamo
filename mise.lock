@@ -130,6 +130,52 @@ checksum_source = "mise-versions"
 url = "https://github.com/crate-ci/committed/releases/download/v1.1.12/committed-v1.1.12-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/crate-ci/committed/releases/assets/711177042"
 
+[[tools.cue]]
+version = "0.18.0"
+backend = "aqua:cue-lang/cue"
+specifiers = ["0.18.0"]
+
+[tools.cue."platforms.linux-arm64"]
+checksum = "sha256:20b99a70821f358413318d80c956d36214aa98f61307af19130d31c3490b8451"
+checksum_source = "mise-versions"
+url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930834"
+
+[tools.cue."platforms.linux-arm64-musl"]
+checksum = "sha256:20b99a70821f358413318d80c956d36214aa98f61307af19130d31c3490b8451"
+checksum_source = "mise-versions"
+url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930834"
+
+[tools.cue."platforms.linux-x64"]
+checksum = "sha256:6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81"
+url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930835"
+
+[tools.cue."platforms.linux-x64-musl"]
+checksum = "sha256:6f763cc20c42174344fbead70737714d63a50c3fa7ec71179e67974c4f9c5f81"
+checksum_source = "mise-versions"
+url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930835"
+
+[tools.cue."platforms.macos-arm64"]
+checksum = "sha256:9f8959a8a8bee82db08facd890b138f285c0b850b8b18125086761c0fded58a5"
+checksum_source = "mise-versions"
+url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930830"
+
+[tools.cue."platforms.macos-x64"]
+checksum = "sha256:d122cb6717bc6b80240882a3a85ae5d364e5483e57829c185d58214bd93206e9"
+checksum_source = "mise-versions"
+url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930833"
+
+[tools.cue."platforms.windows-x64"]
+checksum = "sha256:c2b17fc673b1395704cf4db657327c5f9da831edab5164531ec315ba05bb95b4"
+checksum_source = "mise-versions"
+url = "https://github.com/cue-lang/cue/releases/download/v0.18.0/cue_v0.18.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/cue-lang/cue/releases/assets/786930836"
+
 [[tools."github:bazel-contrib/target-determinator"]]
 version = "0.34.1"
 backend = "github:bazel-contrib/target-determinator"
@@ -441,6 +487,52 @@ version = "17.11.2"
 aube = { path = ".mise/locks/npm-release-please/17.11.2", digest = "sha256:e19c9c76473c8798575c04aa3929991ce39ffc21040a83d14b1035c0a56988d4" }
 backend = "npm:release-please"
 specifiers = ["17.11.2"]
+
+[[tools.oxlint]]
+version = "1.97.0"
+backend = "aqua:oxc-project/oxc/oxlint"
+specifiers = ["1.97.0"]
+
+[tools.oxlint."platforms.linux-arm64"]
+checksum = "sha256:53c4403774bf89b65b9cfd28de9a8566ebd62a3ed0fba13bcc62696adc50a6fc"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076837"
+
+[tools.oxlint."platforms.linux-arm64-musl"]
+checksum = "sha256:c505aa4985cd45075ffce30e4f1c5bb92d494d765ae8f4bda9fac018404cac10"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076836"
+
+[tools.oxlint."platforms.linux-x64"]
+checksum = "sha256:4bec99880b5826776df4e1bf46f51c80258bd4807281e4bd6a0dba4212dbcef2"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077002"
+
+[tools.oxlint."platforms.linux-x64-musl"]
+checksum = "sha256:79c689d7a3c702cbf24c83c8e8d4a9e6e1f5354250e2dcbb50aa8a778a6ad704"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845077006"
+
+[tools.oxlint."platforms.macos-arm64"]
+checksum = "sha256:4db3dcb0bf7e0b615a693187382798768b30978192ab94660efba1eec1e19035"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076839"
+
+[tools.oxlint."platforms.macos-x64"]
+checksum = "sha256:ab521295666909850486bb288c61016cf783151c101de8f38ec3c9ed9f2b45db"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076968"
+
+[tools.oxlint."platforms.windows-x64"]
+checksum = "sha256:0097705e1e54856565b37f09a36af6b67166f07db9dbcc607a3a440768961268"
+checksum_source = "mise-versions"
+url = "https://github.com/oxc-project/oxc/releases/download/oxlint_v1.97.0/oxlint-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/oxc-project/oxc/releases/assets/845076994"
 
 [[tools."pipx:check-jsonschema"]]
 version = "0.40.0"

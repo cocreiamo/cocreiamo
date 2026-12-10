@@ -1,3 +1,4 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
 load("@pypi//:requirements.bzl", "requirement")
 load("//shared/bazel:component.bzl", "component")
 load("//shared/bazel:pytest.bzl", "pytest_suite")
@@ -211,4 +212,11 @@ python_tool(
 python_tool(
     name = "work_tool",
     main = "mise-tasks/work/work_tool.py",
+)
+
+# The JSON Schemas of the configuration files: the typed code reads them and generates its types from them.
+js_library(
+    name = "schemas",
+    srcs = glob(["schemas/**"]),
+    visibility = ["//visibility:public"],
 )

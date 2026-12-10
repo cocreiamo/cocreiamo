@@ -19,7 +19,7 @@ A name is the interface between people, agents and tools. Every named thing belo
 1. **A name says the role, never the product or the tool behind it** (`access`, not the identity provider's name). A product's name appears only where it is the thing: an adapter, a fork, a technology skill.
 2. **A name is the identifier.** No number beside it, unless a tool imposes one (a record's number, a task's); a requirement is its name, and its file, its test and its package are the same words in the case of their class.
 3. **Terms come from the glossary** (`Terms` of the repository's `AGENTS.md`). A term not there is not coined: it enters the glossary first. A misleading name is a defect, fixed at its root.
-4. **The form tells the class**: kebab case for files and commands, snake case for Python, camel case for a requirement or an attribute, Pascal case for a port, upper case for a variable, a date and a slug for a record. Lower case and ASCII; the separator is fixed per class.
+4. **The form tells the class**: kebab case for files and commands, camel case for TypeScript values and for a requirement or an attribute, Pascal case for TypeScript types, snake case only for what an existing tool imposes (the name of a verification `test_<requirement>`), Pascal case for a port, upper case for a variable, a date and a slug for a record. Lower case and ASCII; the separator is fixed per class.
 5. **One concept, one name everywhere**: directory, command area, test area, requirement, package.
 6. **Names sort meaningfully** (a date or an area first), and a list of names is kept sorted.
 7. **A rename is one change.** An alias stays only where an outside reference exists, with an end (`skills/recording-decisions/SKILL.md`, rule 6).

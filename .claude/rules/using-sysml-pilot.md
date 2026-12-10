@@ -10,7 +10,7 @@ paths:
 
 # Using SysML v2 and the OMG Pilot Implementation
 
-How the notation, the validator and the exporter of the Pilot Implementation behave when run. How a repository states requirements is `requirements/requirements-model.md`. Observed on 2026-11-27 and 2026-11-28 with release 0.63.1 of the pilot in a product repository; other releases are unverified.
+How the notation, the validator and the exporter of the Pilot Implementation behave when run. The link between a requirement and its test is typed in TypeScript (`RequirementName` and `fitness()` of `shared/core`, `skills/closing-boundaries-by-design/SKILL.md`, rule 7); the pilot itself is a Java tool and stays one. How a repository states requirements is `requirements/requirements-model.md`. Observed on 2026-11-27 and 2026-11-28 with release 0.63.1 of the pilot in a product repository; other releases are unverified.
 
 ## Use this when
 

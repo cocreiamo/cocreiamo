@@ -41,6 +41,8 @@ gitleaks = "8.30.1"
 zizmor = "1.33.1"
 actionlint = "1.7.12"
 taplo = "0.10.0"
+cue = "0.18.0"
+oxlint = "1.97.0"
 typos = "1.52.2"
 ruff = "0.17.6"
 shellcheck = "0.11.0"
@@ -68,6 +70,7 @@ depends = [
   "workflows:check",
   "secrets:check",
   "generate:check",
+  "typed:check",
   "work:check",
   "work:index:check",
   "naming:check",
@@ -81,7 +84,13 @@ depends = [
 
 [tasks.format]
 description = "Write the corrections of formatting and of fixable lint findings to every file of the monorepo"
-run = ["prettier --write .", "taplo fmt", "ruff format .", "ruff check --fix ."]
+run = [
+  "prettier --write .",
+  "taplo fmt",
+  "cue fmt ./...",
+  "ruff format .",
+  "ruff check --fix .",
+]
 
 [tasks."format:check"]
 description = "Check the formatting and the spelling of every file of the monorepo"
@@ -97,13 +106,8 @@ run = "reuse lint"
 
 [tasks."third_party:check"]
 description = "Every folder of third_party/ carries a METADATA.toml (its upstream, the commit it is based on, its licence and our patches)"
-run = """
-status=0
-for dir in third_party/*/; do
-  [ -f "${dir}METADATA.toml" ] || { echo "third_party:check: ${dir} has no METADATA.toml" >&2; status=1; }
-done
-exit $status
-"""
+depends = ["typed:install"]
+run = "node shared/core/src/bin/third-party-check.ts ."
 
 [tasks."secrets:check"]
 description = "Scan the whole history of the monorepo for committed secrets"
@@ -114,15 +118,19 @@ description = "Analyse the GitHub Actions workflows of the monorepo (syntax, per
 run = "$SHARED/mise-tasks/workflows/check --root ."
 
 [tasks.generate]
-description = "Write the generated files: the agent files (.claude/) from the skills, and the Python lock Bazel reads from uv.lock"
+description = "Write the generated files: those CUE describes (workflows, configuration, the typed facts), the types of the JSON Schemas, the names of the requirements, the agent files (.claude/) from the skills, and the Python lock Bazel reads from uv.lock"
+depends = ["typed:install"]
 run = [
+  "node shared/core/src/bin/generate.ts write --root .",
   'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- write --root .',
   "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header -o requirements.lock",
 ]
 
 [tasks."generate:check"]
 description = "Fail on any difference between a generated file and what its generator writes"
+depends = ["typed:install"]
 run = [
+  "node shared/core/src/bin/generate.ts check --root .",
   'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- check --root .',
   "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header | diff -u requirements.lock -",
 ]
@@ -196,6 +204,29 @@ done
 exit $status
 '''
 
+[tasks."typed:install"]
+description = "Install the packages of every workspace of the monorepo (one package-lock.json at the root); the install task of each folder depends on this one, so no two installs run together"
+run = "npm ci --no-audit --no-fund"
+sources = [
+  "package-lock.json",
+  "package.json",
+  "*/package.json",
+  "*/*/package.json",
+]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks."typed:check"]
+description = "The checks of the typed code and of CUE, at the commit moment: the types (strict), the lint, the format and the evaluation of every CUE package, the configuration files against their schemas, and the tests of the typed code"
+depends = ["typed:install"]
+run = [
+  "npx --no-install tsc -p tsconfig.json",
+  "oxlint --deny-warnings .",
+  "cue fmt --check ./...",
+  "cue vet ./...",
+  "node shared/core/src/bin/vet.ts .",
+  "npm test --workspace shared/core",
+]
+
 [tasks.lint]
 description = "Lint the Python of the monorepo"
 run = ["ruff check .", "ruff format --check ."]
@@ -249,6 +280,7 @@ echo "$files" | grep -E '\.toml$' | xargs -r taplo fmt --check
 echo "$files" | xargs typos
 echo "$files" | grep -E '\.py$' | xargs -r ruff check
 echo "$files" | grep -E '\.py$' | xargs -r ruff format --check
+if echo "$files" | grep -qE '\.(ts|cue)$|^shared/schemas/'; then mise run typed:check; fi
 '''
 
 [tasks."commit-msg"]

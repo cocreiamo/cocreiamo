@@ -39,7 +39,7 @@ One line per finding, as the first line of its inline comment:
 
 finding: blocking skills/example/SKILL.md:12 the rule is skipped when the lot hands back before its check runs
 finding: question mise-tasks/example/check:3 if the input is empty the check passes; is that meant
-finding: note tests/example.py:40 when the name changes the test still passes
+finding: note tests/example.test.ts:40 when the name changes the test still passes
 
 A finding is later marked confirmed or rejected.
 

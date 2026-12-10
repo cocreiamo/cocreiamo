@@ -748,3 +748,52 @@ def test_every_task_a_workflow_runs_exists_detects_violation(tmp_path):
     )
     assert workflow_task_faults(caller, tmp_path)
     assert workflow_task_faults(caller.replace("show", "promote"), tmp_path) == []
+
+
+# ---- typedCodeAndCueAreCheckedAtTheCommitMoment -----------------------------------------------
+# A bridge: the link between a verification and its test is still read from the Python tests; the
+# lane of shared/ moves it to `fitness()` of shared/core and deletes this one.
+
+TYPED_PARTS = (
+    "tsc -p tsconfig.json",
+    "oxlint --deny-warnings",
+    "cue fmt --check",
+    "cue vet",
+    "bin/vet.ts",
+    "npm test",
+)
+
+
+def typed_check_faults(tasks):
+    """What the commit moment of the monorepo does not run of the typed code and of CUE."""
+    faults = []
+    if "typed:check" not in tasks["root:check"]["depends"]:
+        faults.append("root:check does not depend on typed:check")
+    commands = " ".join(commands_of_in(tasks, "typed:check"))
+    faults += [
+        f"typed:check does not run {part}"
+        for part in TYPED_PARTS
+        if part not in commands
+    ]
+    return faults
+
+
+def commands_of_in(tasks, name):
+    run = tasks[name]["run"]
+    return [run] if isinstance(run, str) else list(run)
+
+
+def test_typed_code_and_cue_are_checked_at_the_commit_moment():
+    assert typed_check_faults(TASKS) == []
+
+
+def test_typed_code_and_cue_are_checked_at_the_commit_moment_detects_violation():
+    without_cue = {
+        **TASKS,
+        "typed:check": {
+            "run": [c for c in commands_of("typed:check") if "cue vet" not in c]
+        },
+    }
+    assert typed_check_faults(without_cue) == ["typed:check does not run cue vet"]
+    unwired = {**TASKS, "root:check": {"depends": []}}
+    assert typed_check_faults(unwired) == ["root:check does not depend on typed:check"]

@@ -2,6 +2,7 @@
     "name": "cocreiamo",
     "private": true,
     "workspaces": [
+        "shared/core",
         "services/build-cache",
         "services/sites",
         "services/status",

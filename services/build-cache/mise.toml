@@ -14,10 +14,8 @@ PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 RUFF_CACHE_DIR = "{{config_root}}/.cache/ruff"
 
 [tasks.install]
-description = "Install the packages of the workspace (one package-lock.json at the root)"
-run = "npm ci --no-audit --no-fund"
-sources = ["../../package-lock.json", "package.json"]
-outputs = ["../../node_modules/.package-lock.json"]
+description = "Install the packages of the workspace: the one install of the monorepo, whose package-lock.json is at the root (two installs at once break each other)"
+depends = ["//:typed:install"]
 
 [tasks.test]
 description = "Run the automated verifications, in the runtime the Worker runs in"

@@ -402,6 +402,7 @@ CHECKS = {
         "everyBoundaryBetweenComponentsIsDeclaredAndHasAContractTest"
     ],
     "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
+    "mise run typed:check": ["typedCodeAndCueAreCheckedAtTheCommitMoment"],
     "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
     "mise run adr:check": ["R22"],
     "mise run lint": ["R13"],
