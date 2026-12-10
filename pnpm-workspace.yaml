@@ -1,9 +1,15 @@
 # The workspaces of the monorepo, as the "workspaces" of package.json lists them; pnpm-lock.yaml is imported from package-lock.json.
 packages:
+  - shared/core
+  - shared/tools
+  - infrastructure/tools
+  - architecture/tools
+  - releases/tools
   - services/build-cache
   - services/sites
   - services/status
   - www
+  - .github/tools
 
 # No package runs an install script: the tests used `npm ci --ignore-scripts` before, and the binaries come in packages of their own.
 allowBuilds: {}

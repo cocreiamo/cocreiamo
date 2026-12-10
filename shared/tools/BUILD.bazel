@@ -1,0 +1,75 @@
+load("@aspect_rules_js//js:defs.bzl", "js_binary")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//shared/tools:vitest/package_json.bzl", vitest = "bin")
+
+npm_link_all_packages(name = "node_modules")
+
+filegroup(
+    name = "files",
+    visibility = ["//visibility:public"],
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "node_modules/**",
+            ".cache/**",
+            "tests/tree/**",
+        ],
+    ),
+)
+
+# The tests that need only their own files and the schemas: hermetic, in the sandbox, run by `mise run test`
+# and by the affected job of ci.yml. The tests of tests/tree/ read the whole tree and run cue and prettier of the
+# machine; `mise run typed:check` runs them (the same moment, outside the sandbox).
+vitest.vitest_test(
+    name = "npm_test",
+    args = [
+        "run",
+        "--exclude",
+        "tests/tree/**",
+    ],
+    chdir = package_name(),
+    data = [
+        ":files",
+        ":node_modules",
+        "//shared/core:sources",
+        "//shared:schemas",
+    ],
+    size = "medium",
+)
+
+# The tools Bazel itself runs on the model (shared/bazel/sysml.bzl): they import nothing but Node.
+filegroup(
+    name = "sysml_sources",
+    visibility = ["//visibility:public"],
+    srcs = [
+        "package.json",
+        "src/bin/sysml-check.ts",
+        "src/bin/sysml-export.ts",
+        "src/lib/sysml-check.ts",
+        "src/lib/sysml-export.ts",
+        "src/lib/sysml-pilot.ts",
+        "//shared/core:process",
+    ],
+)
+
+js_binary(
+    name = "sysml_export",
+    data = [":sysml_sources"],
+    entry_point = "src/bin/sysml-export.ts",
+    visibility = ["//visibility:public"],
+)
+
+js_binary(
+    name = "sysml_check_tool",
+    data = [":sysml_sources"],
+    entry_point = "src/bin/sysml-check.ts",
+    visibility = ["//visibility:public"],
+)
+
+# The test of one OpenTofu unit (shared/bazel/tofu.bzl); it imports nothing but Node.
+js_binary(
+    name = "tofu_test",
+    data = ["src/bin/tofu-test.ts", "package.json", "//shared/core:process"],
+    entry_point = "src/bin/tofu-test.ts",
+    visibility = ["//visibility:public"],
+)

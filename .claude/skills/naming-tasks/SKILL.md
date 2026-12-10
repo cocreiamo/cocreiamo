@@ -26,6 +26,7 @@ A task is the interface a person and the CI share. The same need has the same na
 3. **A task that more than one folder needs lives once at the root** and takes the folders as its input; a folder keeps only what is its own (its tests, its model, its build).
 4. **A git hook task carries the name of the hook** (`pre-commit`, `commit-msg`, `pre-push`, `post-merge`), because git fixes it.
 5. **A task that a tool can skip declares its `sources` and `outputs`**, so that an unchanged input does not run it again.
+6. **A task is one call to a typed command**, `node <folder>/tools/src/bin/<command>.ts` or a Bazel target, never a shell loop or a pipeline that parses another tool's output (`skills/closing-boundaries-by-design/SKILL.md`, rule 4).
 
 Sources: the GNU Coding Standards, "Standard Targets for Users" (`all`, `check`, `install`, `clean`, `dist`); GitHub's "Scripts to Rule Them All" (`bootstrap`, `setup`, `update`, `test`, `cibuild`, `server`, `console`); the script names npm users expect (`test`, `build`, `lint`, `format`, `start`); the verbs of Bazel and Buck2 (`build`, `test`, `run`, the cache a property rather than a task). Source of the rules: the founder's decision of 2026-12-04 ([decision](../../../architecture/decisions/2026-12-04-tasks-are-named-with-standard-verbs.md)). Enforcer: rule 2, `taskNamesUseAStandardVerb`; rule 3, the judge's reading; the form of a name, the class `command` of `standards/naming.toml`.
 
@@ -37,4 +38,4 @@ Sources: the GNU Coding Standards, "Standard Targets for Users" (`all`, `check`,
 
 ## Where the result goes
 
-The task to the root `mise.toml` or to the folder's; the verb list to the check (`tests/test_task_names.py`).
+The task to the root `mise.toml` or to the folder's; the verb list to the check (its test).

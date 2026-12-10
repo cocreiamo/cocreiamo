@@ -7,17 +7,16 @@ locals {
   item_write = "Workers R2 Storage Bucket Item Write"
 
   # Which repository and Environment writes which bucket.
-  targets = {
-    github = { repository = "cocreiamo", environment = "backup" }
-    sites  = { repository = "cocreiamo-private", environment = "sites-backup" }
-  }
+  # (infrastructure/names/names.cue, generated into names.generated.json)
+  names   = jsondecode(file("${path.module}/names.generated.json"))
+  targets = local.names.targets
 
   permission = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_write.result : group.id if group.name == local.item_write])
 
   # The identifier of the App cocreiamo-backup, which reads every repository
   # and writes none; its key is set in the Environment by the founder
   # (configured-by-hand.yaml), since no person can encrypt for the pipeline.
-  app_client_id = "Iv23liV5UDOQlRtuI8NF"
+  app_client_id = local.names.app_client_id
 
   # The public part of the age identity that encrypts every backup before it
   # leaves the runner; the private part is the founder's alone, in Secret

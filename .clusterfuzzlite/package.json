@@ -1,0 +1,14 @@
+{
+    "name": "workflow-reader",
+    "private": true,
+    "description": "The packages the build of the fuzz target of the reader of workflows needs: the bundler, the Jazzer.js runner that compile_javascript_fuzzer calls from node_modules, and what the reader imports. Versions are exact.",
+    "dependencies": {
+        "ajv": "8.20.0",
+        "smol-toml": "1.9.1",
+        "yaml": "2.9.1"
+    },
+    "devDependencies": {
+        "@jazzer.js/core": "4.0.0",
+        "esbuild": "0.28.2"
+    }
+}

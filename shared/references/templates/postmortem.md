@@ -19,7 +19,7 @@ The timeline, from the Log of the incident record. Roles, never persons.
 
 ## The cause
 
-Each link of the mechanism marked READ (and where) or ASSUMED (`skills/designing/SKILL.md`, rule 15).
+Each link of the mechanism marked READ (and where) or ASSUMED (`principles/designing.md`, item 15).
 
 ## Contained and restored
 

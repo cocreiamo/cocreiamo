@@ -6,7 +6,7 @@ paths:
 
 # Approving a destroy
 
-Moved whole from rule 10 of `skills/recording-decisions/SKILL.md`, which keeps a pointer under the same number, so that the two skills stay within their budgets. The doors in general are `skills/one-way-doors/SKILL.md`.
+Moved whole from rule 10 of `skills/recording-decisions/SKILL.md`, which keeps a pointer under the same number, so that the two skills stay within their budgets. The doors in general are `skills/crossing-a-one-way-door/SKILL.md`.
 
 ## Use this when
 

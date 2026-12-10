@@ -11,7 +11,7 @@ vitest_suite(vitest.vitest_test, data = ["//services:bindings"])
 
 node_tests(
     name = "cli_test",
-    tests = ["tests/cli/site.node-test.mjs"],
+    tests = ["tests/cli/site.node-test.ts"],
 )
 
 # The contracts the consumers of other components write here (Pact), which their providers verify.

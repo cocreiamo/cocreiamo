@@ -24,8 +24,6 @@ lockfile = true
 
 [tools]
 # The one set of versions of the tools every folder uses; a folder's own mise.toml pins only the tools only it uses.
-python = "3.15.2"
-uv = "0.13.10"
 node = "26.13.1"
 pnpm = "12.26.0"
 "aqua:bazelbuild/bazelisk" = "1.31.0"
@@ -33,17 +31,15 @@ lychee = "0.24.2"
 trivy = "0.77.0"
 "npm:release-please" = "17.11.2"
 java = "temurin-21.0.13+9.0.LTS"
-"pipx:reuse" = "6.3.0"
-"pipx:check-jsonschema" = "0.40.0"
 "npm:prettier" = "3.10.1"
 "github:joshrotenberg/adrs" = "0.13.0"
 gitleaks = "8.30.1"
 zizmor = "1.33.1"
 actionlint = "1.7.12"
 taplo = "0.10.0"
+cue = "0.18.0"
+oxlint = "1.97.0"
 typos = "1.52.2"
-ruff = "0.17.6"
-shellcheck = "0.11.0"
 committed = "1.1.12"
 jq = "1.8.2"
 "github:bazel-contrib/target-determinator" = { version = "0.34.1", rename_exe = "target-determinator" }
@@ -51,10 +47,10 @@ jq = "1.8.2"
 [env]
 # The shared standards and tasks, at any depth: every folder reads them from here.
 SHARED = "{{config_root}}/shared"
-UV_PYTHON_PREFERENCE = "only-system"
+# The REUSE linter, as its project ships it with no install of Python here: the official image, by digest.
+REUSE_IMAGE = "docker.io/fsfe/reuse:6.3.0@sha256:2748d04c2adeb747c9a44831bc99a9cbfd7bf7ff6fc371a4b63204944e3e47b6"
 # Bazel starts from the Java the tools pin, whatever the shell of the person or the agent exports.
 JAVA_HOME = { value = "{{ tools.java.path }}", tools = true }
-PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
 FOLDERS = "architecture infrastructure releases services/build-cache services/sites services/status shared www"
 SYSML_PILOT_RELEASE = "2026-09.1"
 SYSML_PILOT_VERSION = "0.63.1"
@@ -68,6 +64,7 @@ depends = [
   "workflows:check",
   "secrets:check",
   "generate:check",
+  "typed:check",
   "work:check",
   "work:index:check",
   "naming:check",
@@ -75,13 +72,12 @@ depends = [
   "interfaces:check",
   "comments:check",
   "adr:check",
-  "lint",
   "format:check",
 ]
 
 [tasks.format]
 description = "Write the corrections of formatting and of fixable lint findings to every file of the monorepo"
-run = ["prettier --write .", "taplo fmt", "ruff format .", "ruff check --fix ."]
+run = ["prettier --write .", "taplo fmt", "cue fmt ./..."]
 
 [tasks."format:check"]
 description = "Check the formatting and the spelling of every file of the monorepo"
@@ -93,38 +89,42 @@ run = [
 
 [tasks."licenses:check"]
 description = "Check that every file states its licence and copyright"
-run = "reuse lint"
+# After the install: `reuse` lists the ignored files once, at its start, so a node_modules that appears while it walks would be read as files of the repository.
+# As the user of the checkout, so git in the image owns the repository it reads.
+depends = ["typed:install"]
+run = 'docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/data" --workdir /data "$REUSE_IMAGE" lint'
 
 [tasks."third_party:check"]
 description = "Every folder of third_party/ carries a METADATA.toml (its upstream, the commit it is based on, its licence and our patches)"
-run = """
-status=0
-for dir in third_party/*/; do
-  [ -f "${dir}METADATA.toml" ] || { echo "third_party:check: ${dir} has no METADATA.toml" >&2; status=1; }
-done
-exit $status
-"""
+depends = ["typed:install"]
+run = "node shared/core/src/bin/third-party-check.ts ."
 
 [tasks."secrets:check"]
 description = "Scan the whole history of the monorepo for committed secrets"
-run = "$SHARED/mise-tasks/secrets/check ."
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/secrets-check.ts" .'
 
 [tasks."workflows:check"]
 description = "Analyse the GitHub Actions workflows of the monorepo (syntax, permissions, injection, unpinned actions) and apply the shared guard checks"
-run = "$SHARED/mise-tasks/workflows/check --root ."
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/workflows-check.ts" --root .'
 
 [tasks.generate]
-description = "Write the generated files: the agent files (.claude/) from the skills, and the Python lock Bazel reads from uv.lock"
+description = "Write the generated files: those CUE describes (workflows, configuration, the typed facts), the types of the JSON Schemas, the names of the requirements, the agent files (.claude/) from the skills"
+depends = ["typed:install"]
 run = [
-  'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- write --root .',
-  "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header -o requirements.lock",
+  "node shared/core/src/bin/generate.ts write --root .",
+  'node "$SHARED/tools/src/bin/generate-claude.ts" write --root .',
+  'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes write --root .',
 ]
 
 [tasks."generate:check"]
 description = "Fail on any difference between a generated file and what its generator writes"
+depends = ["typed:install"]
 run = [
-  'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- check --root .',
-  "uv export --frozen --all-packages --all-groups --no-emit-workspace --no-header | diff -u requirements.lock -",
+  "node shared/core/src/bin/generate.ts check --root .",
+  'node "$SHARED/tools/src/bin/generate-claude.ts" check --root .',
+  'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes check --root .',
 ]
 
 [tasks.check]
@@ -144,44 +144,52 @@ depends = [
 
 [tasks."work:check"]
 description = "Check the work records of the one backlog, work/"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- check --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/work-tool.ts" check --root .'
 
 [tasks."work:index"]
 description = "Write work/INDEX.md from the records (generated where it is read, never committed)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/work-tool.ts" index --root .'
 
 [tasks."work:index:check"]
 description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/work-tool.ts" index --check --root .'
 
 [tasks."schemas:check"]
 description = "Check that every configuration file that is not code has a schema (shared/schemas/map.toml) and matches it"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:schemas_check -- --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/schemas-check.ts" --root .'
 
 [tasks."interfaces:check"]
 description = "Check the map of the interfaces: every component declares its descriptor, every consumer names a declared provider, every interface has a contract test"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:interfaces_check -- check --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/interfaces-check.ts" check --root .'
 
 [tasks."interfaces:test"]
 description = "Run the contract test of every provider against its consumers, across the folders (the scheduled check)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:interfaces_check -- test --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/interfaces-check.ts" test --root .'
 
 [tasks."naming:check"]
 description = "Check the names of every folder against the organization's register and the folder's own"
+depends = ["typed:install"]
 run = '''
 status=0
 for d in $FOLDERS; do
   [ -f "$d/naming.toml" ] || continue
-  bazelisk run --run_under="cd $PWD &&" //shared:naming_check -- --root "$d" || status=1
+  node "$SHARED/tools/src/bin/naming-check.ts" --root "$d" || status=1
 done
 exit $status
 '''
 
 [tasks."comments:check"]
 description = "Check the comments of every folder: no commented-out code, no to-do without an id"
+depends = ["typed:install"]
 run = '''
 status=0
-for d in $FOLDERS; do bazelisk run --run_under="cd $PWD &&" //shared:comments_check -- --root "$d" || status=1; done
+for d in $FOLDERS; do node "$SHARED/tools/src/bin/comments-check.ts" --root "$d" || status=1; done
 exit $status
 '''
 
@@ -196,9 +204,33 @@ done
 exit $status
 '''
 
-[tasks.lint]
-description = "Lint the Python of the monorepo"
-run = ["ruff check .", "ruff format --check ."]
+[hooks]
+# A fresh clone has the merge driver after `mise install`, and after every later install.
+postinstall = "mise run git:setup"
+
+[tasks."typed:install"]
+description = "Install the packages of every workspace of the monorepo (one package-lock.json at the root); the install task of each folder depends on this one, so no two installs run together"
+depends = ["git:setup"]
+run = "npm ci --no-audit --no-fund >&2"
+sources = [
+  "package-lock.json",
+  "package.json",
+  "*/package.json",
+  "*/*/package.json",
+]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks."typed:check"]
+description = "The checks of the typed code and of CUE, at the commit moment: the types (strict), the lint, the format and the evaluation of every CUE package, the configuration files against their schemas, and the tests of the typed code"
+depends = ["typed:install"]
+run = [
+  "npx --no-install tsc -p tsconfig.json",
+  "oxlint --deny-warnings .",
+  "cue fmt --check ./...",
+  "cue vet ./...",
+  "node shared/core/src/bin/vet.ts .",
+  "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools --workspace .github/tools",
+]
 
 [tasks."affected:test"]
 description = "Test, in the sandbox, the Bazel test targets a change affects: the ones given (from `components:show --tests`, computed once by CI), or those found between its merge base with a revision and HEAD"
@@ -214,16 +246,16 @@ if [ -n "${usage_targets:-}" ]; then
     echo "No test target is affected."
     exit 0
   fi
-  bazelisk test "${given[@]}"
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${given[@]}"
 elif base=$(git merge-base "${usage_base}" HEAD 2> /dev/null); then
   affected=$(target-determinator -bazel bazelisk -targets 'tests(//...)' -delete-cached-worktree "$base")
   if [ -z "$affected" ]; then
     echo "No test target is affected."
     exit 0
   fi
-  echo "$affected" | xargs bazelisk test
+  echo "$affected" | xargs node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test
 else
-  bazelisk test //...
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test //...
 fi
 '''
 
@@ -233,7 +265,10 @@ run = '''
 git fetch --prune --quiet
 git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | while read -r branch; do
   path=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')
-  [ -n "$path" ] && git worktree remove "$path"
+  if [ -n "$path" ] && ! git worktree remove "$path" 2> /dev/null; then
+    echo "kept $branch: its worktree $path is locked or has changes" >&2
+    continue
+  fi
   git branch -D "$branch"
 done
 git worktree prune
@@ -247,8 +282,7 @@ files=$(git diff --cached --name-only --diff-filter=ACMR)
 echo "$files" | xargs prettier --check --ignore-unknown
 echo "$files" | grep -E '\.toml$' | xargs -r taplo fmt --check
 echo "$files" | xargs typos
-echo "$files" | grep -E '\.py$' | xargs -r ruff check
-echo "$files" | grep -E '\.py$' | xargs -r ruff format --check
+if echo "$files" | grep -qE '\.(ts|cue)$|^shared/schemas/'; then mise run typed:check; fi
 '''
 
 [tasks."commit-msg"]
@@ -263,6 +297,14 @@ depends = ["secrets:check"]
 description = "Git post-merge hook: remove what was merged"
 depends = ["git:tidy"]
 
+[tasks."git:setup"]
+description = "Write the merge driver of the generated and lock files into the git configuration (git reads drivers only from there); the post-merge hook that writes them again is installed with the others by lefthook (`mise run setup`); running it again changes nothing"
+run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" setup'
+
+[tasks."git:regenerate"]
+description = "After a merge: write again, with the tool that owns each, the generated and lock files both sides changed, and put them into the merge commit"
+run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" regenerate'
+
 [tasks."hooks:install"]
 description = "Install the four git hooks of the monorepo"
 run = [
@@ -274,7 +316,7 @@ run = [
 
 [tasks.test]
 description = "Build and test every Bazel target of the monorepo, in the sandbox"
-run = "bazelisk test //..."
+run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk test //..."
 
 [tasks.setup]
 description = "Make a fresh clone ready in one command: the tools, the git hooks, the agent adapters and the Bazel modules"
@@ -289,7 +331,6 @@ run = [
 description = "Refresh every lock file from its manifest, then the files generated from them"
 run = [
   "mise lock",
-  "uv lock",
   "npm install --package-lock-only",
   "pnpm import",
   "bazelisk mod deps --lockfile_mode=update",
@@ -298,18 +339,19 @@ run = [
 
 [tasks.build]
 description = "Build every Bazel target of the monorepo"
-run = "bazelisk build //..."
+run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk build //..."
 
 [tasks.clean]
 description = "Remove the outputs of Bazel and the caches of the tools, never a tracked file"
 run = [
   "bazelisk clean",
-  "git clean -f -d -x -- ':(glob)**/.cache/**' ':(glob)**/.ruff_cache/**' ':(glob)**/.pytest_cache/**' ':(exclude,glob)third_party/**' ':(exclude,glob).worktrees/**' ':(exclude,glob)**/node_modules/**'",
+  "git clean -f -d -x -- ':(glob)**/.cache/**' ':(exclude,glob)third_party/**' ':(exclude,glob).worktrees/**' ':(exclude,glob)**/node_modules/**'",
 ]
 
 [tasks."ci:check-critical-path"]
 description = "Fail when the median time from the start of a run of ci.yml on the default branch to the end of its last job is above the budget of the commit moment"
-run = 'python3 -I -B "$SHARED/mise-tasks/ci/critical_path.py"'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/critical-path.ts"'
 
 [tasks."links:check"]
 description = "Check that every link of the documents to a file of the repository resolves, without the network"
@@ -317,11 +359,13 @@ run = "lychee --no-progress --offline --exclude-path third_party --exclude-path 
 
 [tasks."branches:check-age"]
 description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:branches_check -- --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/branches-check.ts" --root .'
 
 [tasks."readiness:report"]
 description = "Print the weekly readiness report: counts only of every list that may only fall, the scheduled runs, the Scorecard and the framework checklists, compared with the last committed report; with --write it writes the report and the one work record"
-run = 'python3 -I -B "$SHARED/mise-tasks/readiness/readiness_report.py" --root .'
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/readiness-report.ts" --root .'
 
 [tasks."links:check-external"]
 description = "Check that every link of the documents resolves, those to the outside included"
@@ -345,3 +389,104 @@ run = "gh workflow run \"deploy-$(basename \"${usage_component}\").yml\""
 description = "Serve a site locally while editing it"
 usage = 'arg "<folder>" help="The folder of the site, for example www"'
 run = "npm run dev --workspace \"${usage_folder}\""
+
+# The typed commands of the workflows (.github/tools): each step of a workflow that was shell. A workflow
+# step is one `mise run` of one of these or a pinned action; the commands that run before the packages are
+# installed (the three first) import nothing from node_modules.
+[tasks."ci:run"]
+description = "Run the task a reusable workflow was asked for (TASK, ARGUMENTS, WRITE_OUTPUT), in the folder it was started from"
+dir = "{{cwd}}"
+run = "node $MISE_CONFIG_ROOT/.github/tools/src/bin/ci-run-task.ts"
+
+[tasks."ci:cache-key"]
+description = "Write the value a cache key comes from, the NAME = \"value\" line of a file, as the output of the step (KEY_FILE, KEY_VARIABLE)"
+run = "node .github/tools/src/bin/ci-cache-key.ts"
+
+[tasks."ci:stop-bazel"]
+description = "Stop the Bazel server a task left running"
+dir = "{{cwd}}"
+run = "node $MISE_CONFIG_ROOT/.github/tools/src/bin/ci-stop-bazel.ts"
+
+[tasks."pull-request:adopt"]
+description = "Bring the records of the open pull request of a scheduled workflow into the working tree and name its branch (PREFIX, BASE, FALLBACK, TAKE)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pull-request-adopt.ts"
+
+[tasks."pipeline:summarize"]
+description = "Say whether the plan wrote a summary (found), or add its text to the summary of the step (append): the file is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pipeline-summary.ts"
+
+[tasks."pipeline:detect-handover"]
+description = "Write changed=true when the last commit changes a handover or the permissions of a token; the folder of the pipeline is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pipeline-handover.ts"
+
+[tasks."pipeline:comment-plan"]
+description = "Put the plan's summary as the comment of its pull request (PULL_REQUEST, GITHUB_REPOSITORY, GH_TOKEN)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/pipeline-comment.ts"
+
+[tasks."release:copy"]
+description = "Sign in to the registry and copy the tested image to the release image (SOURCE_IMAGE, TARGET_IMAGE, TOKEN, GITHUB_ACTOR)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/release-copy.ts"
+
+[tasks."release:describe"]
+description = "Write the digest and the name of the release image as outputs, and sign in to the registry (SOURCE_IMAGE, TARGET_IMAGE, TOKEN, GITHUB_ACTOR)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/release-describe.ts"
+
+[tasks."release:sign"]
+description = "Sign the release image by its digest, keylessly (REFERENCE)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/release-sign.ts"
+
+[tasks."trivy:scan"]
+description = "Scan the infrastructure's code for misconfigurations with the pinned image, and write the SARIF report (TRIVY_IMAGE)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/trivy-scan.ts"
+
+[tasks."zap:list-targets"]
+description = "Write targets=<JSON list> of the public URLs the ZAP baseline scans: the audience of each Worker and ZAP_SITE_URLS"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/zap-targets.ts"
+
+[tasks."worker:smoke"]
+description = "Ask the deployed Worker, with no credential, what it should answer, trying again for about a minute; the Worker is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/worker-smoke.ts"
+
+[tasks."worker:rollback"]
+description = "Put the Worker back to the version before its deploy; the Worker is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/worker-rollback.ts"
+
+[tasks."worker:deploy"]
+description = "Deploy the Worker from its folder, with its migrations first when it has a database and its secrets in a file when it needs them; the Worker is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/worker-deploy.ts"
+
+[tasks."due:records"]
+description = "Write the work records of what falls due, then the next occurrences of closed recurring records (what the due workflow commits)"
+depends = ["typed:install"]
+run = [
+  'node "$SHARED/tools/src/bin/due-scan.ts" --root .',
+  'node "$SHARED/tools/src/bin/work-tool.ts" next --root .',
+]
+
+[tasks."review:records"]
+description = "Write the work record of the monthly review of the processes and of the risks (nothing if the month has one), then the next occurrences of closed recurring records"
+depends = ["typed:install"]
+run = [
+  "node architecture/tools/src/bin/monthly-review.ts --root .",
+  'node "$SHARED/tools/src/bin/work-tool.ts" next --root .',
+]
+
+[tasks."metrics:week"]
+description = "Append the last complete week of the measures to architecture/metrics/series.csv, then check that the series only grew (what the metrics-series workflow commits)"
+depends = ["typed:install"]
+run = [
+  'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --series architecture/metrics/series.csv',
+  'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --check-series architecture/metrics/series.csv',
+]

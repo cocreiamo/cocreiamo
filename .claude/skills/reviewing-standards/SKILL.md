@@ -1,6 +1,6 @@
 ---
 name: reviewing-standards
-description: "Use at each promotion to review every skill, charter, core line and template against the standard, and to process the learnings inbox; the prompt the reviewing model receives."
+description: "Use when preparing a promotion or writing its review report: the prompt a fresh model receives to review every skill, charter, core line and template and to process the learnings inbox."
 paths:
   - "compliance/reviews/**"
   - "references/templates/review-report.md"

@@ -6,7 +6,7 @@ metadata:
   name: sites
   description: The Worker that serves the sites, and the workflow and action that publish them.
   annotations:
-    cocreiamo.com/consumer-test: services/sites/tests/bindings.test.js,services/sites/tests/contract/status-configuration.node-test.mjs
+    cocreiamo.com/consumer-test: services/sites/tests/bindings.test.ts,services/sites/tests/contract/status-configuration.node-test.ts
 spec:
   type: service
   lifecycle: production
@@ -25,8 +25,8 @@ metadata:
   name: site-serving
   description: The Worker answers a request at the name of a site from the bucket of that site.
   annotations:
-    cocreiamo.com/contract-test: services/sites/tests/sites.test.js
-    cocreiamo.com/contract-command: npx vitest run tests/sites.test.js
+    cocreiamo.com/contract-test: services/sites/tests/sites.test.ts
+    cocreiamo.com/contract-command: npx vitest run tests/sites.test.ts
 spec:
   type: http
   lifecycle: production

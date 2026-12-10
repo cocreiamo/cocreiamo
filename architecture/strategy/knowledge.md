@@ -40,14 +40,14 @@ Unverified: the retention of run logs is GitHub's own and is not read from its c
 
 What the work needs is met by a skill of the agents or by the founder with the copilot. The list of agent skills is the directory `skills/` of `shared/`, never copied here; a need is added to the table when a vertical makes it real.
 
-| Need                                                | Met by                                                                                   |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Decide, and take the decisions that are doors       | The founder, with `recording-decisions`, `preparing-a-decision-request`, `one-way-doors` |
-| Platform engineering: cloud, repositories, delivery | The platform team, with the `using-*` skills of each tool                                |
-| Database product                                    | The product team, with the skills of the product repository                              |
-| Judging a change                                    | The reviewer role, with `judging-a-lot` and `running-tests`                              |
-| Reading law and standards (AI Act, GDPR, ISO)       | The founder with the copilot; sources read when needed, never from memory                |
-| Support and operation of the verticals              | Not yet needed: no vertical is live                                                      |
+| Need                                                | Met by                                                                                             |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Decide, and take the decisions that are doors       | The founder, with `recording-decisions`, `preparing-a-decision-request`, `crossing-a-one-way-door` |
+| Platform engineering: cloud, repositories, delivery | The platform team, with the `using-*` skills of each tool                                          |
+| Database product                                    | The product team, with the skills of the product repository                                        |
+| Judging a change                                    | The reviewer role, with `judging-a-lot` and `running-tests`                                        |
+| Reading law and standards (AI Act, GDPR, ISO)       | The founder with the copilot; sources read when needed, never from memory                          |
+| Support and operation of the verticals              | Not yet needed: no vertical is live                                                                |
 
 The development of a skill is its change history: a skill is a file and changes by pull request, with a learning behind it (`learning-cycle`). The founder's own development is not written here.
 

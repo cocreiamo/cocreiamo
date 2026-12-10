@@ -1,9 +1,9 @@
 {
     // The configuration of the local server of the provider verification: the
     // bindings the configuration of a status page uses, as wrangler.jsonc
-    // declares them, with an entry of the tests (entry.js).
+    // declares them, with an entry of the tests (entry.ts).
     "name": "status-contract",
-    "main": "entry.js",
+    "main": "entry.ts",
     "compatibility_date": "2026-11-01",
     "vars": { "AUDIENCE": "https://status.cocreiamo.com" },
     "kv_namespaces": [{ "binding": "SITES", "id": "aa7cb00efe4041a485c626cc009d31ff" }],

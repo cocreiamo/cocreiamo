@@ -17,7 +17,7 @@ A profile is a directory of requirements, `model/compliance/<standard>/`, one fi
 
 Every requirement traces backward to its source: a clause of a standard, a stakeholder requirement or a decision of the founder. The stakeholder requirements, one file each, are in [`model/stakeholder/`](../model/stakeholder/), each with the decision it comes from. The system requirements of the repositories derive from a stakeholder requirement or a clause; verifications, work items and commits trace to a requirement.
 
-`mise run model:check` validates the model with the SysML v2 pilot and fails when a requirement has no source, when a source points at nothing (a decision with no file, a stakeholder requirement that does not exist), when a clause has no applicability and rationale, or when nothing verifies a requirement. The check has its companions in [`tests/test_model_sources.py`](../tests/test_model_sources.py).
+`mise run model:check` validates the model with the SysML v2 pilot and fails when a requirement has no source, when a source points at nothing (a decision with no file, a stakeholder requirement that does not exist), when a clause has no applicability and rationale, or when nothing verifies a requirement. The check has its companions in [`tools/tests/model-sources.test.ts`](../tools/tests/model-sources.test.ts).
 
 ## The matrix is a view
 

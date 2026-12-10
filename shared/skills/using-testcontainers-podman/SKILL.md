@@ -8,7 +8,7 @@ metadata:
 
 # Using Testcontainers on rootless podman
 
-How Testcontainers for Python behaves on rootless podman, which has no daemon. Observed on 2026-11-27 with Testcontainers 4.15.0 and rootless podman 4.9.3 in a product repository; another runner than that machine is unverified. Where a repository runs which tests, and when, is `running-tests`.
+How Testcontainers for Python behaves on rootless podman, which has no daemon. The language of new tests is TypeScript (`skills/closing-boundaries-by-design/SKILL.md`): the Testcontainers library for Node reads the same variables of the environment, which these rules name, but what was observed here is the Python library, and the Node one is unverified until a test of ours runs on it. Observed on 2026-11-27 with Testcontainers 4.15.0 and rootless podman 4.9.3 in a product repository; another runner than that machine is unverified. Where a repository runs which tests, and when, is `running-tests`.
 
 ## Use this when
 

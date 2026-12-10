@@ -1,6 +1,12 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
 load("//shared/bazel:component.bzl", "component")
-load("//shared/bazel:pytest.bzl", "pytest_suite")
-
-pytest_suite(hermetic = ["test_copy.py"])
 
 component(deps = ["//shared"])
+
+# The routes of the images, which the test of the copy reads: rules_js takes data of another package only
+# as a library it copies to the output tree.
+js_library(
+    name = "image_routes",
+    srcs = ["routes"],
+    visibility = ["//releases:__subpackages__"],
+)

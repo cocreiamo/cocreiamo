@@ -47,7 +47,7 @@ own page on its own name, without a server.
   uptime is computed (the time down within the day over the time watched
   within it, for ninety days) and the thresholds of the colours of a day
   (99.9, 99 and 95 percent). No file and no code of it is copied, so no
-  notice of it is carried; `src/history.js` and `src/page.js` name it.
+  notice of it is carried; `src/history.ts` and `src/page.ts` name it.
 - **OpenStatus, Gatus, Uptime Kuma, Kener** need a server.
 
 ### How it works

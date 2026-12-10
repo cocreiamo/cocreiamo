@@ -19,14 +19,16 @@ variable "constants_file" {
 locals {
   values = jsondecode(file(coalesce(var.constants_file, "${path.module}/contract.json")))
 
-  # The names the platform's Workers, Environments and registry have in code.
-  sites_worker       = "sites"
-  status_worker      = "status"
-  worker_repository  = "cocreiamo"
-  sites_environment  = "deploy-sites"
-  status_environment = "deploy-status"
-  mail_configuration = "default"
-  registry_title     = "sites"
+  # The names the platform's Workers, Environments and registry have: written once in
+  # infrastructure/names/names.cue, generated into names.generated.json.
+  names              = jsondecode(file("${path.module}/names.generated.json"))
+  sites_worker       = local.names.sites_worker
+  status_worker      = local.names.status_worker
+  worker_repository  = local.names.worker_repository
+  sites_environment  = local.names.sites_environment
+  status_environment = local.names.status_environment
+  mail_configuration = local.names.mail_configuration_set
+  registry_title     = local.names.registry_title
   missing_message    = "The platform contract has no value yet: run `mise run cells:generate-inputs` and commit modules/platform-contract/contract.json."
   unfilled           = [for key in ["account_id", "registry_namespace_id", "sending_account", "folder"] : key if try(local.values[key], "") == ""]
 }

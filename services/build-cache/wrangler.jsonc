@@ -1,19 +1,10 @@
 {
     "$schema": "node_modules/wrangler/config-schema.json",
     "name": "build-cache",
-    "main": "src/index.js",
+    "main": "src/index.ts",
     "compatibility_date": "2026-11-01",
     "workers_dev": false,
     "observability": { "enabled": true },
-    // No route here: the name the Worker answers at is attached, and the
-    // bucket and the secrets below are created, by infrastructure/.
-    "vars": {
-        // What a job must ask its token for; a token asked for anything else is refused.
-        "AUDIENCE": "https://cache.cocreiamo.com",
-        "BUCKET": "build-cache",
-    },
-    // Written at each deploy from the secrets of this repository (deploy.yml).
-    "secrets": {
-        "required": ["R2_ACCOUNT_ID", "R2_PARENT_ACCESS_KEY_ID", "R2_PARENT_SECRET_ACCESS_KEY"],
-    },
+    "vars": { "AUDIENCE": "https://cache.cocreiamo.com", "BUCKET": "build-cache" },
+    "secrets": { "required": ["R2_ACCOUNT_ID", "R2_PARENT_ACCESS_KEY_ID", "R2_PARENT_SECRET_ACCESS_KEY"] },
 }

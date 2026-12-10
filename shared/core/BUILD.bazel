@@ -1,0 +1,63 @@
+load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@npm//shared/core:vitest/package_json.bzl", vitest = "bin")
+
+npm_link_all_packages(name = "node_modules")
+
+filegroup(
+    name = "files",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "node_modules/**",
+            ".cache/**",
+            "tests/tree/**",
+        ],
+    ),
+)
+
+# The tests that need only their own files and the schemas: hermetic, in the sandbox, run by `mise run test`
+# and by the affected job of ci.yml. The tests of tests/tree/ read the whole tree and run cue and prettier of the
+# machine; `mise run typed:check` runs them (the same moment, outside the sandbox).
+vitest.vitest_test(
+    name = "npm_test",
+    args = [
+        "run",
+        "--exclude",
+        "tests/tree/**",
+    ],
+    chdir = package_name(),
+    data = [
+        ":files",
+        ":node_modules",
+        "//shared:schemas",
+    ],
+    size = "medium",
+)
+
+# The sources the typed commands of the other packages import by a relative path: js_library copies them to the
+# output tree, so a target of another package can carry them as data.
+js_library(
+    name = "sources",
+    srcs = glob([
+        "src/**",
+        "package.json",
+    ]),
+    # The packages the sources import travel with them: a test of another package that imports the core resolves
+    # them from the core's own node_modules in the output tree, as Node does outside the sandbox.
+    deps = [
+        ":node_modules/ajv",
+        ":node_modules/jsonc-parser",
+        ":node_modules/smol-toml",
+        ":node_modules/yaml",
+        "//:tsconfig",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+# The one primitive that starts a program (src/process.ts imports nothing of the repository).
+js_library(
+    name = "process",
+    srcs = ["src/process.ts"],
+    visibility = ["//visibility:public"],
+)

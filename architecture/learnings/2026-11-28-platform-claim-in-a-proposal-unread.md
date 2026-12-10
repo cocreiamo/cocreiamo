@@ -6,5 +6,5 @@ observed: "A claim about a platform default or limit was stated without reading 
 evidence:
   - "Three occurrences of 2026-11-28 in the product session: package visibility was said to be private; the merge queue was said to build one pull request per run while it already built five; the limit of concurrent jobs was said to be 20 while the plan gives 60."
 proposed_home: "skill: designing"
-status: "promoted to skills/designing/SKILL.md at 7b16b8a"
+status: "promoted to principles/designing.md at 7b16b8a"
 ---

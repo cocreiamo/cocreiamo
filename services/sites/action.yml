@@ -41,7 +41,7 @@ runs:
         HEADERS: ${{ inputs.headers }}
       run: |
         if [ -n "$HEADERS" ]; then
-          node "$GITHUB_ACTION_PATH/bin/site.mjs" publish "$FOLDER" --headers "$HEADERS"
+          node "$GITHUB_ACTION_PATH/bin/site.ts" publish "$FOLDER" --headers "$HEADERS"
         else
-          node "$GITHUB_ACTION_PATH/bin/site.mjs" publish "$FOLDER"
+          node "$GITHUB_ACTION_PATH/bin/site.ts" publish "$FOLDER"
         fi

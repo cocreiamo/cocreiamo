@@ -1,0 +1,22 @@
+{
+    "name": "core",
+    "private": true,
+    "type": "module",
+    "description": "The typed core: loaders of records, YAML and TOML, the types of the JSON Schemas, the generator of the files CUE describes, and the helpers of a check and its companion.",
+    "scripts": {
+        "test": "vitest run",
+        "types": "tsc -p ../../tsconfig.json"
+    },
+    "dependencies": {
+        "ajv": "^8.17.1",
+        "jsonc-parser": "^3.3.1",
+        "smol-toml": "^1.4.0",
+        "yaml": "^2.8.0"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "json-schema-to-typescript": "^15.0.4",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
+    }
+}

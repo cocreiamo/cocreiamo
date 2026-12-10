@@ -16,7 +16,6 @@ mise.lock
 node_modules/
 package-lock.json
 pnpm-lock.yaml
-uv.lock
 .wrangler/
 *.enc.yaml
 _site/

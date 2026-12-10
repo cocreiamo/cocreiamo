@@ -3,13 +3,13 @@
         "target": "es2022",
         "module": "es2022",
         "moduleResolution": "bundler",
-        "lib": ["es2022"],
+        "lib": ["es2023"],
         "types": ["@cloudflare/vitest-plugin/types", "node"],
-        "allowJs": true,
-        "checkJs": true,
+        "allowImportingTsExtensions": true,
+        "noUncheckedIndexedAccess": true,
         "noEmit": true,
         "strict": true,
         "skipLibCheck": true
     },
-    "include": [".cache/worker-configuration.d.ts", "src", "test", "bin", "vitest.config.js"]
+    "include": [".cache/worker-configuration.d.ts", "src", "tests", "bin", "vitest.config.ts"]
 }

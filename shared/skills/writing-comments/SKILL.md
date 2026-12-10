@@ -3,7 +3,7 @@ name: writing-comments
 description: "Use when writing, changing or reviewing a comment in any file, a commit message or a pull request body: what a comment is for, what is never one, and where documentation goes."
 metadata:
   family: organization
-  paths: "**/*.py, **/*.sh, **/*.yml, **/*.toml, **/*.sysml, **/*.tf, mise-tasks/**"
+  paths: "**/*.ts, **/*.cue, **/*.py, **/*.sh, **/*.yml, **/*.toml, **/*.sysml, **/*.tf, mise-tasks/**"
 ---
 
 # Writing comments

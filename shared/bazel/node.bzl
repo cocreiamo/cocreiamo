@@ -13,7 +13,7 @@ def vitest_suite(vitest_test, data = []):
         name = "npm_test",
         args = ["run"],
         chdir = native.package_name(),
-        data = data + [":files", ":node_modules"],
+        data = data + [":files", ":node_modules", "//shared/core:sources"],
         size = "large",
     )
 
@@ -30,6 +30,6 @@ def node_tests(name, tests, data = []):
         entry_point = "//shared/bazel:node_tests_main",
         args = tests,
         chdir = native.package_name(),
-        data = tests + data + [":files", ":node_modules"],
+        data = tests + data + [":files", ":node_modules", "//shared/core:sources"],
         size = "large",
     )

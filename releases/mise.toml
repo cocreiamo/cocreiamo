@@ -5,10 +5,12 @@
 [settings]
 lockfile = true
 
-[env]
-UV_PYTHON_PREFERENCE = "only-system"
-PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+[tasks.copy]
+description = "Publish by copying: the target tag comes to hold exactly the image the source digest names; a tag that exists is never moved (mise run releases:copy -- <source image by digest> <target image and tag>)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/copy.ts"
 
 [tasks.check]
 description = "Run every check"
-run = "uv run --locked --project $SHARED pytest -q --rootdir . tests"
+depends = ["//:typed:install"]
+run = "npm test --workspace tools"

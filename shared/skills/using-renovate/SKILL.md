@@ -1,6 +1,6 @@
 ---
 name: using-renovate
-description: "Use when adding or changing a renovate.json, the shared Renovate preset, the workflow that runs Renovate, or a rule about how a dependency is proposed: presets and where they resolve, digest pinning, custom regex managers, the mise manager and its lock file, packages Renovate reads as another product, and how our run is set up."
+description: "Use when adding or changing a renovate.json, the shared Renovate preset, the workflow that runs Renovate, or a rule about how a dependency is proposed: presets and where they resolve, digest pinning, custom regex managers, the mise manager and its lock file, packages Renovate reads as another product, and how the run is set up."
 metadata:
   family: technology
   paths: "**/renovate.json, **/renovate*.json, default.json, .github/workflows/updates.yml, mise.toml"

@@ -1,5 +1,9 @@
-FROM gcr.io/oss-fuzz-base/base-builder-python@sha256:496810e9b6b45ac80906a2af3dba161307fb28ad068d4026fd00a827882a4a32
+FROM gcr.io/oss-fuzz-base/base-builder-javascript@sha256:2a0aa708c5e9fdaef144a2d3d9ba09aafd484f0e51a8725452ad1b995bb42003
 
-COPY shared/mise-tasks/workflows/workflow_guards.py shared/mise-tasks/workflows/fuzz_workflow_reader.py $SRC/
+COPY .clusterfuzzlite/package.json .clusterfuzzlite/package-lock.json $SRC/workflow-reader/
+COPY shared/core/src $SRC/cocreiamo/shared/core/src
+COPY shared/schemas $SRC/cocreiamo/shared/schemas
+COPY shared/tools/src/lib/workflow-guards.ts $SRC/cocreiamo/shared/tools/src/lib/workflow-guards.ts
+COPY shared/tools/fuzz $SRC/cocreiamo/shared/tools/fuzz
 COPY .clusterfuzzlite/build.sh $SRC/
-WORKDIR $SRC
+WORKDIR $SRC/workflow-reader

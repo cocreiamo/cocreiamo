@@ -21,7 +21,7 @@ One file in markdown with front matter. The record in git is the source of truth
 - **Outcome and target**: `outcome` is `change` (the default: the result is a change to the repository) or `record` (the result is a record in git, as a spike answers one open decision; reading logs and measurements that already exist is not a spike). `target` names the consumer repository whose product the work tries or serves, as the adopter did; the author then works only from what a consumer of that repository has. Spike and adopter are not roles: they are these two fields of a work item (`roles/author.md`).
 - **State `future`**: backlog not yet planned; it has no assignee and nothing takes it until its state becomes `open`.
 - **Sections**: Description, Evidence (a problem report: traces, logs, commands and their output), and Log, last: signed, dated entries appended by the commits.
-- **Taking a record**: by pushing its branch `work/<file stem>` (`skills/working-modes/SKILL.md`).
+- **Taking a record**: by pushing its branch `work/<file stem>` (`principles/working-modes.md`).
 - **Author**: every record and commit carries its author's signature: agent (team), instance, model, repository of origin, as `author: platform / <instance> (sonnet) from infrastructure`; a commit carries `Authored-By: <agent> / <run> (<model>)` when an agent acts alone, or `Assisted-By: <agent> (<model>)` when a developer's copilot helped.
 - **On the record**: agents speak only in records in git, reviewed by pull request; nothing is decided in a private channel.
 - **Never in another's name**: no agent writes in the name of another or queries another outside the record; a relay names the real author.

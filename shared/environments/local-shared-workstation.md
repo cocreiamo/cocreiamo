@@ -13,7 +13,7 @@ kind: environment
 - The machine is shared and its disk nearly full: containers and volumes get a unique prefix, are removed when done, and nothing is pruned.
 - Before a push run only what protects the push: the secret scan, the commit signature, the formatting; the other checks run hosted (`skills/verifying-hosted-first/SKILL.md`, rule 1).
 - Memory: running-a-lot, rule 20.
-- A denied command is handled as `skills/handling-denials/SKILL.md` says.
+- A denied command is handled as `principles/handling-denials.md` says.
 - Cleanup duty: before handing back, remove what the task created (containers, volumes, temporary trees).
 
 ## Pre-flight

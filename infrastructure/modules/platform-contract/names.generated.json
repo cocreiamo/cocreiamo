@@ -1,0 +1,9 @@
+{
+    "sites_worker": "sites",
+    "status_worker": "status",
+    "worker_repository": "cocreiamo",
+    "sites_environment": "deploy-sites",
+    "status_environment": "deploy-status",
+    "mail_configuration_set": "default",
+    "registry_title": "sites"
+}

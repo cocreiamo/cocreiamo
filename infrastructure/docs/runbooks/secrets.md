@@ -23,8 +23,8 @@ pipeline can hand it over without knowing what it is.
 2. Write it:
 
    ```sh
-   mise run secrets:set <NAME>            # a credential that only reads
-   mise run secrets:set <NAME> --apply    # a credential that can change something
+   mise run secrets:set -- <NAME>          # a credential that only reads
+   mise run secrets:set -- <NAME> --apply  # a credential that can change something
    ```
 
    The command asks for the value without showing it. The value is never an

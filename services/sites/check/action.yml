@@ -32,4 +32,4 @@ runs:
         args=("$FOLDER")
         if [ -n "$HEADERS" ]; then args+=(--headers "$HEADERS"); fi
         if [ -n "$HOSTS" ]; then args+=(--hosts "$HOSTS"); fi
-        node "$GITHUB_ACTION_PATH/../bin/site.mjs" check "${args[@]}"
+        node "$GITHUB_ACTION_PATH/../bin/site.ts" check "${args[@]}"

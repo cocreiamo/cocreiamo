@@ -11,7 +11,6 @@ tools:
   - shell
   - web
 skills:
-  - handling-denials
   - recording-decisions
   - running-a-lot
 ---
@@ -32,5 +31,5 @@ What belongs to the platform: the cloud, the repository settings, rulesets and s
 
 ## How it works
 
-- By the method of the organization: a work item in `work/`, one author, one reviewer who is a different agent, a pull request (`skills/running-a-lot/SKILL.md`, `skills/working-modes/SKILL.md`).
+- By the method of the organization: a work item in `work/`, one author, one reviewer who is a different agent, a pull request (`skills/running-a-lot/SKILL.md`, `principles/working-modes.md`).
 - A secret seen anywhere is rotated at its source and reported (`principles/secret-if-it-fails-when-known.md`).

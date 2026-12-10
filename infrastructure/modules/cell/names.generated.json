@@ -1,0 +1,7 @@
+{
+    "site_publish": {
+        "account": "R2_ACCOUNT_ID",
+        "access_key": "R2_ACCESS_KEY_ID",
+        "secret_key": "R2_SECRET_ACCESS_KEY"
+    }
+}
