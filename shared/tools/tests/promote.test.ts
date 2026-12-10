@@ -119,6 +119,12 @@ describe("component green advances only on its own pass", () => {
         expect(tools.calls("mise")).toHaveLength(2);
     });
 
+    test("test_component_green_advances_only_on_its_own_pass_new_ref", () => {
+        expect(green()).toBe("");
+        expect(promote().status).toBe(0);
+        expect(green(), "a missing ref is created at HEAD").toBe(head());
+    });
+
     test("test_component_green_advances_only_on_its_own_pass_existing_ref_without_force", () => {
         expect(promote().status).toBe(0);
         const before = green();

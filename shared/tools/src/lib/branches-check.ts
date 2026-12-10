@@ -39,7 +39,7 @@ function daysBetween(day: string, today: string): number {
     );
 }
 
-/** A sentence per branch whose last commit is older than the limit, in days. */
+/** A sentence per work branch whose last commit is older than the limit, in days. */
 export function branchFaults(
     branches: readonly RemoteBranch[],
     today: string,
@@ -49,6 +49,12 @@ export function branchFaults(
     for (const { name, day } of branches.toSorted((a, b) =>
         a.name < b.name ? -1 : a.name > b.name ? 1 : a.day < b.day ? -1 : 1,
     )) {
+        if (
+            !WORK_BRANCH_PREFIXES.some((prefix) =>
+                name.startsWith(`${prefix}/`),
+            )
+        )
+            continue;
         const age = daysBetween(day, today);
         if (age > limit)
             faults.push(
