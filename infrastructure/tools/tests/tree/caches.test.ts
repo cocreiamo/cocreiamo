@@ -7,10 +7,10 @@ import { join } from "node:path";
 import { parse } from "smol-toml";
 import { expect, test } from "vitest";
 
-import { CACHE_VARIABLES } from "../src/caches.ts";
-import { realContext } from "../src/pipeline/context.ts";
+import { CACHE_VARIABLES } from "../../src/caches.ts";
+import { realContext } from "../../src/pipeline/context.ts";
 
-const MISE = join(import.meta.dirname, "..", "..", "mise.toml");
+const MISE = join(import.meta.dirname, "..", "..", "..", "mise.toml");
 
 test("a fresh checkout without .cache gets every cache folder before OpenTofu starts", () => {
     const root = mkdtempSync(join(tmpdir(), "caches-"));
