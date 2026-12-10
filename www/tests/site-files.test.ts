@@ -9,24 +9,25 @@ import { basename, join, relative } from "node:path";
 import test from "node:test";
 
 const site = "_site";
-const text = (path) => readFileSync(path, "utf8");
+const text = (path: string): string => readFileSync(path, "utf8");
 const DAY = 86_400_000;
 
-function files(dir) {
+function files(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {
         const path = join(dir, name);
         return statSync(path).isDirectory() ? files(path) : [path];
     });
 }
 
-const htmlPages = () => files(site).filter((path) => path.endsWith(".html"));
+const htmlPages = () =>
+    files(site).filter((path: string) => path.endsWith(".html"));
 
 // ---- security.txt -----------------------------------------------------------------------------
 
 /** The days between `now` and the Expires line of a security.txt, or NaN when it has none. */
-export function daysToExpiry(securityTxt, now) {
+export function daysToExpiry(securityTxt: string, now: number): number {
     const line = /^Expires: (.+)$/m.exec(securityTxt);
-    return line ? (Date.parse(line[1]) - now) / DAY : Number.NaN;
+    return line?.[1] ? (Date.parse(line[1]) - now) / DAY : Number.NaN;
 }
 
 test("security.txt does not expire within sixty days (RFC 9116 asks for a renewal before it lapses)", () => {
@@ -67,8 +68,8 @@ test("robots.txt names the sitemap of the site", () => {
 });
 
 /** Faults of a sitemap: a page listed twice, a page missing, an address that is no page. */
-export function sitemapFaults(listed, pages) {
-    const faults = [];
+export function sitemapFaults(listed: string[], pages: string[]): string[] {
+    const faults: string[] = [];
     if (new Set(listed).size !== listed.length)
         faults.push("a page is listed twice");
     for (const page of pages)
@@ -81,7 +82,7 @@ export function sitemapFaults(listed, pages) {
 test("the sitemap lists every page once and nothing that is not a page", () => {
     const listed = [
         ...text(join(site, "sitemap.xml")).matchAll(/<loc>(.+?)<\/loc>/g),
-    ].map((match) => match[1]);
+    ].map((match) => match[1] ?? "");
     const urls = htmlPages()
         .filter((path) => basename(path) !== "404.html")
         .map(
@@ -109,16 +110,26 @@ test("the page the Worker serves for a missing path exists and says so", () => {
 // ---- the two languages ----------------------------------------------------------------------------
 
 /** The pages of the source with the address each is built to and the `alt` it declares. */
-function sources() {
-    const pages = [];
+interface Page {
+    path: string;
+    url: string;
+    alt: string | undefined;
+    italian: boolean;
+}
+
+function sources(): Page[] {
+    const pages: Page[] = [];
     for (const path of files("src").filter(
         (file) => /\.(md|njk)$/.test(file) && !file.startsWith("src/_"),
     )) {
-        const head = /^---\n([\s\S]*?)\n---/.exec(text(path));
-        if (!head || /^eleventyExcludeFromCollections: true$/m.test(head[1]))
+        const front = /^---\n([\s\S]*?)\n---/.exec(text(path))?.[1];
+        if (
+            front === undefined ||
+            /^eleventyExcludeFromCollections: true$/m.test(front)
+        )
             continue;
-        const permalink = /^permalink: (\S+)$/m.exec(head[1])?.[1];
-        const alt = /^alt: (\S+)$/m.exec(head[1])?.[1];
+        const permalink = /^permalink: (\S+)$/m.exec(front)?.[1];
+        const alt = /^alt: (\S+)$/m.exec(front)?.[1];
         const rel = relative("src", path).replace(/\.(md|njk)$/, "");
         const url =
             permalink ??
@@ -134,16 +145,16 @@ function sources() {
 }
 
 /** Faults of a set of pages: every page names a twin, and the twin names it back. */
-export function twinFaults(pages) {
-    const byUrl = new Map(pages.map((page) => [page.url, page]));
-    const faults = [];
+export function twinFaults(pages: Page[]): string[] {
+    const byUrl = new Map(pages.map((page) => [page.url, page] as const));
+    const faults: string[] = [];
     for (const page of pages) {
         if (!page.alt) faults.push(`${page.path} names no twin`);
         else if (!byUrl.has(page.alt))
             faults.push(`${page.path}: its twin ${page.alt} does not exist`);
-        else if (byUrl.get(page.alt).alt !== page.url)
+        else if (byUrl.get(page.alt)?.alt !== page.url)
             faults.push(`${page.path}: its twin does not name it back`);
-        else if (byUrl.get(page.alt).italian === page.italian)
+        else if (byUrl.get(page.alt)?.italian === page.italian)
             faults.push(`${page.path}: its twin is in the same language`);
     }
     return faults;

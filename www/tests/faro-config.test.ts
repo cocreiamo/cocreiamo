@@ -7,7 +7,7 @@ import {
     RECEIVER,
     receiverOrigin,
     sanitizeUrl,
-} from "../faro/config.js";
+} from "../faro/config.ts";
 
 const build = (extra = {}) =>
     buildConfig({
@@ -65,7 +65,7 @@ test("every event is kept: no sampling", () => {
 
 test("no user is set and no storage outlives the tab", () => {
     const faro = build();
-    assert.equal(faro.user, undefined);
+    assert.equal("user" in faro, false);
     assert.equal(faro.sessionTracking.persistent, false);
 });
 
@@ -89,7 +89,7 @@ test("beforeSend strips the query of the page URL and of the event attributes", 
             },
         },
     });
-    assert.equal(item.meta.page.url, "https://example.com/p");
+    assert.equal(item.meta?.page?.url, "https://example.com/p");
     assert.equal(item.payload.attributes.url, "https://example.com/q");
     assert.equal(item.payload.attributes.other, "kept?yes");
 });
@@ -102,9 +102,13 @@ test("beforeSend lets an item without a page through", () => {
     });
 });
 
+const span = (key: string, stringValue: string) => ({
+    key,
+    value: { stringValue },
+});
+
 test("beforeSend strips URLs inside trace spans (OTLP attributes)", () => {
     const { beforeSend } = build();
-    const span = (key, stringValue) => ({ key, value: { stringValue } });
     const item = beforeSend({
         meta: {},
         payload: {

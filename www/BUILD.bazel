@@ -11,7 +11,7 @@ js_test(
         ":files",
         ":node_modules",
     ],
-    entry_point = "test_main.mjs",
+    entry_point = "test_main.ts",
     size = "large",
 )
 

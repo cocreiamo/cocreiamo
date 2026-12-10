@@ -13,11 +13,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
 // The Node of the toolchain, not the launcher script of rules_js.
-const node = process.env.JS_BINARY__NODE_BINARY
-    ? resolve(process.env.JS_BINARY__NODE_BINARY)
+const node = process.env["JS_BINARY__NODE_BINARY"]
+    ? resolve(process.env["JS_BINARY__NODE_BINARY"])
     : process.execPath;
 const source = process.cwd();
-const work = mkdtempSync(join(process.env.TEST_TMPDIR ?? tmpdir(), "www-"));
+const work = mkdtempSync(join(process.env["TEST_TMPDIR"] ?? tmpdir(), "www-"));
 
 cpSync(source, work, {
     recursive: true,
@@ -30,25 +30,26 @@ symlinkSync(
 );
 
 /** The file a package of node_modules offers as the command `name`. */
-function bin(pkg, name) {
-    const { bin } = JSON.parse(
+function bin(pkg: string, name: string): string {
+    const { bin: command } = JSON.parse(
         readFileSync(join(work, "node_modules", pkg, "package.json"), "utf8"),
-    );
+    ) as { bin: string | Record<string, string> };
     return join(
         work,
         "node_modules",
         pkg,
-        typeof bin === "string" ? bin : bin[name],
+        typeof command === "string" ? command : (command[name] ?? ""),
     );
 }
 
-function run(args, env = {}) {
+function run(args: string[], env: Record<string, string> = {}): void {
     const { status } = spawnSync(node, args, {
         cwd: work,
         stdio: "inherit",
         env: { ...process.env, ...env },
     });
-    if (status !== 0) process.exit(status ?? 1);
+    if (status !== 0)
+        throw new Error(`${args.join(" ")} exited with ${status}`);
 }
 
 run([
@@ -62,13 +63,15 @@ run([
 const tests = [
     "--test",
     ...readdirSync(join(work, "tests"))
-        .filter((f) => f.endsWith(".mjs"))
+        .filter((f) => f.endsWith(".ts"))
         .map((f) => join("tests", f)),
 ];
 
 // The site is built and tested with the collector on (the default) and with the flag off.
 for (const TELEMETRY of ["on", "off"]) {
-    run([bin("@11ty/eleventy", "eleventy")], { TELEMETRY });
-    run(["faro/bundle.mjs"], { COMMIT_COUNT: "0", TELEMETRY });
+    run([bin("@11ty/eleventy", "eleventy"), "--config=eleventy.config.ts"], {
+        TELEMETRY,
+    });
+    run(["faro/bundle.ts"], { COMMIT_COUNT: "0", TELEMETRY });
     run(tests, { TELEMETRY });
 }

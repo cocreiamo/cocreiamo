@@ -3,15 +3,18 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
-import { receiverOrigin } from "../faro/config.js";
-import { headersFor, telemetryOn } from "../faro/flag.js";
+import { receiverOrigin } from "../faro/config.ts";
+import { headersFor, telemetryOn } from "../faro/flag.ts";
 
 const site = "_site";
 const on = telemetryOn(process.env);
 // The headers the build wrote for the state of the flag.
-const headers = JSON.parse(readFileSync("_headers.json", "utf8"));
+const headers = JSON.parse(readFileSync("_headers.json", "utf8")) as Record<
+    string,
+    string
+>;
 
-function pages(dir) {
+function pages(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {
         const path = join(dir, name);
         if (statSync(path).isDirectory()) return pages(path);
@@ -20,18 +23,18 @@ function pages(dir) {
 }
 
 const csp = () => {
-    const header = [null, headers["Content-Security-Policy"]];
+    const header = headers["Content-Security-Policy"];
     assert.ok(
-        header[1],
+        header,
         "_headers.json declares the Content-Security-Policy of the site",
     );
     return Object.fromEntries(
-        header[1]
+        header
             .split(";")
             .map((d) => d.trim().split(/\s+/))
             .filter((d) => d[0])
-            .map(([name, ...sources]) => [name, sources]),
-    );
+            .map(([name, ...sources]) => [name, sources] as const),
+    ) as Record<string, string[]>;
 };
 
 test("every page loads the bundled Faro when the collector is on, none when off, and nothing from a CDN", () => {
@@ -54,7 +57,7 @@ test("no page runs an inline script", () => {
     for (const page of pages(site)) {
         const html = readFileSync(page, "utf8");
         for (const tag of html.matchAll(/<script\b([^>]*)>/g)) {
-            const attrs = tag[1];
+            const attrs = tag[1] ?? "";
             assert.ok(
                 /\bsrc=/.test(attrs) ||
                     /type="application\/ld\+json"/.test(attrs),
@@ -66,14 +69,18 @@ test("no page runs an inline script", () => {
 
 test("connect-src allows exactly the Faro receiver origin when the collector is on, nothing when off", () => {
     assert.deepEqual(
-        [...csp()["connect-src"]],
+        [...(csp()["connect-src"] ?? [])],
         on ? [receiverOrigin] : ["'none'"],
     );
 });
 
+const policy = (h: Record<string, string>): string =>
+    h["Content-Security-Policy"] ?? "";
+
 test("the committed headers allow the receiver, and the flag off turns the policy to none", () => {
-    const committed = JSON.parse(readFileSync("headers.json", "utf8"));
-    const policy = (h) => h["Content-Security-Policy"];
+    const committed = JSON.parse(
+        readFileSync("headers.json", "utf8"),
+    ) as Record<string, string>;
     assert.match(
         policy(committed),
         new RegExp(`connect-src ${receiverOrigin};`),
@@ -92,12 +99,12 @@ test("the flag is on unless TELEMETRY is off", () => {
 });
 
 test("the CSP allows no inline code, no eval, no wildcard and no foreign script", () => {
-    const policy = csp();
-    assert.deepEqual(policy["script-src"], ["'self'"]);
-    assert.deepEqual(policy["default-src"], ["'self'"]);
-    assert.deepEqual(policy["object-src"], ["'none'"]);
-    assert.deepEqual(policy["frame-ancestors"], ["'none'"]);
-    for (const [name, sources] of Object.entries(policy)) {
+    const directives = csp();
+    assert.deepEqual(directives["script-src"], ["'self'"]);
+    assert.deepEqual(directives["default-src"], ["'self'"]);
+    assert.deepEqual(directives["object-src"], ["'none'"]);
+    assert.deepEqual(directives["frame-ancestors"], ["'none'"]);
+    for (const [name, sources] of Object.entries(directives)) {
         for (const source of sources) {
             assert.doesNotMatch(
                 source,

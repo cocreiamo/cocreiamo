@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { RECEIVER } from "../faro/config.js";
+import { RECEIVER } from "../faro/config.ts";
 
 const notices = [
     "src/privacy-notice.md",
@@ -11,7 +11,7 @@ const notices = [
     "src/it/privacy-policy.md",
 ];
 const cookiePages = ["src/cookie-policy.md", "src/it/cookie-policy.md"];
-const text = (path) => readFileSync(path, "utf8");
+const text = (path: string): string => readFileSync(path, "utf8");
 
 test("every privacy page names the Faro frontend observability", () => {
     const receiver = new URL(RECEIVER).host;

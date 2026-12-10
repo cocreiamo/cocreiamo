@@ -13,7 +13,20 @@ const socials = [
     { name: "GitHub", url: "https://github.com/cocreiamo" },
 ];
 
-export default {
+interface Link {
+    name: string;
+    url: string;
+}
+
+interface Language {
+    home: string;
+    legalHead: string;
+    legals: Link[];
+    corporate: string;
+    tagline: string;
+}
+
+const i18n: { socials: Link[]; en: Language; it: Language } = {
     socials,
     en: {
         home: "/",
@@ -44,3 +57,5 @@ export default {
         tagline: "Alla ricerca di un'imprenditoria cristiana",
     },
 };
+
+export default i18n;
