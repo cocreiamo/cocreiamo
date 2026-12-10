@@ -21,6 +21,7 @@ export type RequirementName =
     | "aClientsHandoverRecordsAChecksumOfWhatWasHandedOver"
     | "aCloudCommandRunsOnlyUnderTheOrganizationsConfiguration"
     | "aCodeScanningAlertIsDismissedOnlyAfterTheLineIsRead"
+    | "aCostOrStatusAlarmBecomesAWorkRecord"
     | "acquisitionOfProductsAndServices"
     | "actingCredentialsLiveWhereOnlyTheDefaultBranchEnters"
     | "addressesFetchedSixAtOnce"

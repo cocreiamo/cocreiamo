@@ -58,32 +58,43 @@ _seed: #UnderReview & {
 }
 
 inHouse: {
-	".github/tools/src/bin/ci-cache-key.ts":                              _seed & {purpose: "The typed command ci-cache-key of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/ci-run-task.ts":                               _seed & {purpose: "The typed command ci-run-task of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/ci-stop-bazel.ts":                             _seed & {purpose: "The typed command ci-stop-bazel of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-comment.ts":                          _seed & {purpose: "The typed command pipeline-comment of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-handover.ts":                         _seed & {purpose: "The typed command pipeline-handover of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-summary.ts":                          _seed & {purpose: "The typed command pipeline-summary of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pull-request-adopt.ts":                        _seed & {purpose: "The typed command pull-request-adopt of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-copy.ts":                              _seed & {purpose: "The typed command release-copy of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-describe.ts":                          _seed & {purpose: "The typed command release-describe of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-sign.ts":                              _seed & {purpose: "The typed command release-sign of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/trivy-scan.ts":                                _seed & {purpose: "The typed command trivy-scan of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-deploy.ts":                             _seed & {purpose: "The typed command worker-deploy of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-rollback.ts":                           _seed & {purpose: "The typed command worker-rollback of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-smoke.ts":                              _seed & {purpose: "The typed command worker-smoke of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/zap-targets.ts":                               _seed & {purpose: "The typed command zap-targets of .github/tools; purpose to be written by the census"}
-	"architecture/tools/src/bin/model-sources.ts":                        _seed & {purpose: "The typed command model-sources of architecture/tools; purpose to be written by the census"}
-	"architecture/tools/src/bin/monthly-review.ts":                       _seed & {purpose: "The typed command monthly-review of architecture/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/adopt-draft.ts":                        _seed & {purpose: "The typed command adopt-draft of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts":               _seed & {purpose: "The typed command audit-fetch-edge-log of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/bootstrap.ts":                          _seed & {purpose: "The typed command bootstrap of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-inputs.ts":              _seed & {purpose: "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-scaffold.ts":            _seed & {purpose: "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/code-test.ts":                          _seed & {purpose: "The typed command code-test of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/generate.ts":                           _seed & {purpose: "The typed command generate of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/inventory-show.ts":                     _seed & {purpose: "The typed command inventory-show of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-apply.ts":                     _seed & {purpose: "The typed command pipeline-apply of infrastructure/tools; purpose to be written by the census"}
+	".github/tools/src/bin/ci-cache-key.ts":                   _seed & {purpose: "The typed command ci-cache-key of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/ci-run-task.ts":                    _seed & {purpose: "The typed command ci-run-task of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/ci-stop-bazel.ts":                  _seed & {purpose: "The typed command ci-stop-bazel of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pipeline-comment.ts":               _seed & {purpose: "The typed command pipeline-comment of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pipeline-handover.ts":              _seed & {purpose: "The typed command pipeline-handover of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pipeline-summary.ts":               _seed & {purpose: "The typed command pipeline-summary of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pull-request-adopt.ts":             _seed & {purpose: "The typed command pull-request-adopt of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/release-copy.ts":                   _seed & {purpose: "The typed command release-copy of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/release-describe.ts":               _seed & {purpose: "The typed command release-describe of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/release-sign.ts":                   _seed & {purpose: "The typed command release-sign of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/trivy-scan.ts":                     _seed & {purpose: "The typed command trivy-scan of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/worker-deploy.ts":                  _seed & {purpose: "The typed command worker-deploy of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/worker-rollback.ts":                _seed & {purpose: "The typed command worker-rollback of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/worker-smoke.ts":                   _seed & {purpose: "The typed command worker-smoke of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/zap-targets.ts":                    _seed & {purpose: "The typed command zap-targets of .github/tools; purpose to be written by the census"}
+	"architecture/tools/src/bin/model-sources.ts":             _seed & {purpose: "The typed command model-sources of architecture/tools; purpose to be written by the census"}
+	"architecture/tools/src/bin/monthly-review.ts":            _seed & {purpose: "The typed command monthly-review of architecture/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/adopt-draft.ts":             _seed & {purpose: "The typed command adopt-draft of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts":    _seed & {purpose: "The typed command audit-fetch-edge-log of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/bootstrap.ts":               _seed & {purpose: "The typed command bootstrap of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/cells-generate-inputs.ts":   _seed & {purpose: "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/cells-generate-scaffold.ts": _seed & {purpose: "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/code-test.ts":               _seed & {purpose: "The typed command code-test of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/generate.ts":                _seed & {purpose: "The typed command generate of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/inventory-show.ts":          _seed & {purpose: "The typed command inventory-show of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-apply.ts":          _seed & {purpose: "The typed command pipeline-apply of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-alarms.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Reads the alarms that otherwise only send an e-mail, the heartbeats that are down and the budget thresholds crossed, into the evidence of the problem report the daily drift check already opens"
+		reason:     "both services push only to their own channels (e-mail, a webhook, a Pub/Sub topic) and a work record is a file in a pull request: a webhook would need a public endpoint and a function, and an action that opens an issue does not fit, issues are off. What is built is two reads of the vendors' own interfaces and one list of lines; the record and the pull request are the drift check's, and the pull request is opened by peter-evans/create-pull-request"
+		alternatives: [
+			{name: "Healthchecks.io notification integrations (webhook, e-mail)", url: "https://healthchecks.io/docs/configuring_notifications/", read: "2026-12-10"},
+			{name: "Cloud Billing programmatic budget notifications to a Cloud Run function", url: "https://cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications", read: "2026-12-10"},
+			{name: "create-issue-from-file action", url: "https://github.com/marketplace/actions/create-issue-from-file", read: "2026-12-10"},
+		]
+	}
 	"infrastructure/tools/src/bin/pipeline-apps.ts":                      _seed & {purpose: "The typed command pipeline-apps of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/pipeline-classify.ts":                  _seed & {purpose: "The typed command pipeline-classify of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/pipeline-drift-report.ts":              _seed & {purpose: "The typed command pipeline-drift-report of infrastructure/tools; purpose to be written by the census"}

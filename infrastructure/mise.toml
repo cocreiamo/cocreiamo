@@ -116,8 +116,13 @@ description = "Tell the heartbeat that the drift check has run to the end (ADR-0
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-heartbeat.ts"
 
+[tasks."pipeline:alarms"]
+description = "Read the alarms that otherwise only send an e-mail (heartbeats down, budget thresholds crossed) into the evidence of a work record: <evidence file>"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-alarms.ts"
+
 [tasks."pipeline:drift-report"]
-description = "Write a drift as a problem report for the pull request the workflow opens, or updates when one is open (ADR-0010): <summary file> <run url>"
+description = "Write a drift, or with --alarms the alarms raised, as a problem report for the pull request the workflow opens, or updates when one is open (ADR-0010): [--alarms] <evidence file> <run url>"
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-drift-report.ts"
 

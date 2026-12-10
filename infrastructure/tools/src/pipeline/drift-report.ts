@@ -19,16 +19,51 @@ import { type Context, finish, refuse, writeOutput } from "./context.ts";
 
 const WHO = "platform / drift-check (none)";
 
+/** What a record of the daily check is about: the drift of the resources, or an alarm that only notified. */
+export interface Kind {
+    /** The prefix of the branch of its pull request. */
+    readonly prefix: string;
+    /** The name of the record after its day. */
+    readonly slug: string;
+    readonly title: string;
+    readonly description: string;
+    readonly opened: string;
+    readonly still: string;
+}
+
+export const DRIFT: Kind = {
+    prefix: "drift/",
+    slug: "drift-the-resources-differ-from-the-code",
+    title: "Drift: the resources differ from the code",
+    description:
+        "The daily comparison of every unit with the real resources found a difference (ADR-0010). Either the code changes to say what the resources are, or the resources are changed back. This record is closed when a plan of every unit reports no difference.",
+    opened: "opened by the daily drift check",
+    still: "still different",
+};
+
+export const ALARMS: Kind = {
+    prefix: "alarm/",
+    slug: "alarm-a-cost-or-status-alarm-is-raised",
+    title: "Alarm: a cost or status alarm is raised",
+    description:
+        "The daily check read the alarms that otherwise only send an e-mail: a budget threshold crossed, or a heartbeat that stopped (requirement aCostOrStatusAlarmBecomesAWorkRecord). Find why, and act: lower the spending or raise the budget with the founder, or start again what stopped. This record is closed when the cause is dealt with.",
+    opened: "opened by the daily check of the alarms",
+    still: "still raised",
+};
+
 export interface OpenDrift {
     readonly number: number;
     readonly headRefName: string;
 }
 
-/** The first open pull request whose branch is a drift's, if any. */
-export function openDrift(listing: string): OpenDrift | null {
+/** The first open pull request whose branch is a drift's (or of the kind given), if any. */
+export function openDrift(
+    listing: string,
+    kind: Kind = DRIFT,
+): OpenDrift | null {
     const found = (
         JSON.parse(listing === "" ? "[]" : listing) as OpenDrift[]
-    ).find((pull) => pull.headRefName.startsWith("drift/"));
+    ).find((pull) => pull.headRefName.startsWith(kind.prefix));
     return found ?? null;
 }
 
@@ -48,6 +83,7 @@ export function record(
     who: string,
     evidence: string,
     log: string,
+    kind: Kind = DRIFT,
 ): string {
     return `---
 type: problem-report
@@ -59,11 +95,11 @@ priority: high
 outcome: change
 ---
 
-# Drift: the resources differ from the code
+# ${kind.title}
 
 ## Description
 
-The daily comparison of every unit with the real resources found a difference (ADR-0010). Either the code changes to say what the resources are, or the resources are changed back. This record is closed when a plan of every unit reports no difference.
+${kind.description}
 
 ## Evidence
 
@@ -77,6 +113,7 @@ ${log}
 export function driftReport(
     context: Context,
     argv: readonly string[],
+    kind: Kind = DRIFT,
 ): Promise<number> {
     return finish(context, () => {
         const [summary, run] = argv;
@@ -102,22 +139,22 @@ export function driftReport(
             "number,headRefName",
         ]);
         const open =
-            listed.status === 0 ? openDrift(listed.stdout.trim()) : null;
+            listed.status === 0 ? openDrift(listed.stdout.trim(), kind) : null;
         let number = "";
-        let branch = `drift/${day}`;
+        let branch = `${kind.prefix}${day}`;
         if (open !== null) {
             number = String(open.number);
             branch = open.headRefName;
-            day = branch.slice("drift/".length);
+            day = branch.slice(kind.prefix.length);
         }
         // The path of this folder from the root of the repository; empty outside one.
         const shown = context.exec("git", ["rev-parse", "--show-prefix"], {
             cwd: context.cwd,
         });
         const prefix = shown.status === 0 ? shown.stdout.trim() : "";
-        const file = `work/${day}-drift-the-resources-differ-from-the-code.md`;
+        const file = `work/${day}-${kind.slug}.md`;
 
-        let log = `- ${now}, ${WHO}: opened by the daily drift check, ${run}.`;
+        let log = `- ${now}, ${WHO}: ${kind.opened}, ${run}.`;
         if (number !== "") {
             const content = context.exec("gh", [
                 "api",
@@ -134,13 +171,13 @@ export function driftReport(
                 content.stdout.trim(),
                 "base64",
             ).toString("utf8");
-            log = `${logOf(before)}\n- ${now}, ${WHO}: still different, ${run}.`;
+            log = `${logOf(before)}\n- ${now}, ${WHO}: ${kind.still}, ${run}.`;
         }
 
         mkdirSync(join(context.cwd, "work"), { recursive: true });
         writeFileSync(
             join(context.cwd, file),
-            record(day, WHO, readFileSync(summary, "utf8"), log),
+            record(day, WHO, readFileSync(summary, "utf8"), log, kind),
         );
         for (const line of [
             `branch=${branch}`,
