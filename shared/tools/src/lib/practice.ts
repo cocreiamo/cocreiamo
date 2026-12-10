@@ -710,12 +710,12 @@ export function downloadFaults(name: string, text: string): string[] {
         let bad = false;
         if (runner !== null) {
             const rest = runner[2] ?? "";
-            const package_ = rest
+            const named = rest
                 .split(/\s+/)
                 .find((w) => w !== "" && !w.startsWith("-"));
             bad =
                 !/(^|\s)(--no-install|--no)(\s|$)/.test(rest) &&
-                !(package_ !== undefined && /@\d+\.\d+\.\d+/.test(package_)) &&
+                !(named !== undefined && /@\d+\.\d+\.\d+/.test(named)) &&
                 !(runner[1] === "npm exec" && /(^|\s)--no(\s|$)/.test(rest));
         }
         if (/\b(curl|wget)\b.*\|\s*(sudo\s+)?(sh|bash|tar|unzip)\b/.test(line))
