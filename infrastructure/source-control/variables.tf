@@ -49,3 +49,14 @@ variable "platform_project" {
   type        = string
   default     = "cocreiamo-infrastructure"
 }
+
+variable "private_vulnerability_reporting" {
+  description = "Whether a public repository takes reports of vulnerabilities privately, as SECURITY.md promises."
+  type        = bool
+  default     = true
+
+  validation {
+    condition     = var.private_vulnerability_reporting
+    error_message = "A public repository takes reports of vulnerabilities privately: SECURITY.md sends reporters there."
+  }
+}

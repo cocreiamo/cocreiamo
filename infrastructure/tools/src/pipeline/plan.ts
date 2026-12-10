@@ -28,6 +28,7 @@ import {
     credentials,
     outOf,
     reportOf,
+    restBearer,
     results,
     seal,
     signIn,
@@ -71,6 +72,7 @@ export function plan(
             mkdirSync(join(out, part), { recursive: true });
         signIn(context);
         credentials(context, "plan");
+        await restBearer(context);
 
         // Terragrunt keeps a copy of each unit in .cache/, and would take the copies for units.
         const filter = ["--filter", "!./.cache/**"];
