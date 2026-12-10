@@ -523,7 +523,7 @@ export function watchRecords(
                 due: item.day,
                 source: item.source,
                 reason: "finding the compliance that applies is the organization's job; the watch is its schedule",
-                note: `opened by obligations:watch from ${item.source}`,
+                note: `opened by obligations:scan from ${item.source}`,
             }),
         ]);
     }

@@ -7,7 +7,7 @@ regulatoryWatchWorkflow: #Workflow & {
 		regulations each layer and trait of the compliance model feeds (shared/obligations/watch.cue) and writes a work
 		record for a review that falls due, a key date that comes near, or a source whose text changed,
 		and opens ONE pull request with them, through a maintained action that signs the commit with the
-		App that proposes updates; nothing found leaves nothing (mise run obligations:watch).
+		App that proposes updates; nothing found leaves nothing (mise run obligations:scan).
 		"""
 	on:          {schedule: [{cron: "23 6 * * 1"}], workflow_dispatch: {}}
 	permissions: {}
@@ -22,7 +22,7 @@ regulatoryWatchWorkflow: #Workflow & {
 			harden,
 			_fullCheckout,
 			installTools.root,
-			#Run & {name: "Watch", run: "mise run //:obligations:watch"},
+			#Run & {name: "Watch", run: "mise run //:obligations:scan"},
 			_botToken,
 			#Propose & {name: "Commit, signed, and open or update the pull request", with: {
 				"add-paths":      "work\nshared/obligations/watch-digests.json\n"

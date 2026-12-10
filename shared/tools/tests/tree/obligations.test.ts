@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 
-import { fitness } from "../../core/src/testing.ts";
+import { fitness } from "../../../core/src/testing.ts";
 import {
     catalogsFrom,
     droppedTraitFaults,
@@ -21,9 +21,9 @@ import {
     type Model,
     type Profile,
     type Thing,
-} from "../src/lib/obligations.ts";
+} from "../../src/lib/obligations.ts";
 
-const ROOT = resolve(import.meta.dirname, "..", "..", "..");
+const ROOT = resolve(import.meta.dirname, "..", "..", "..", "..");
 const today = new Date().toISOString().slice(0, 10);
 const model = JSON.parse(
     readFileSync(join(ROOT, "shared/obligations/generated/model.json"), "utf8"),

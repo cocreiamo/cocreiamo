@@ -3,7 +3,7 @@
 # regulations each layer and trait of the compliance model feeds (shared/obligations/watch.cue) and writes a work
 # record for a review that falls due, a key date that comes near, or a source whose text changed,
 # and opens ONE pull request with them, through a maintained action that signs the commit with the
-# App that proposes updates; nothing found leaves nothing (mise run obligations:watch).
+# App that proposes updates; nothing found leaves nothing (mise run obligations:scan).
 name: Regulatory watch
 on:
   workflow_dispatch: {}
@@ -35,7 +35,7 @@ jobs:
           folder: .
           mise-version: 2026.11.16
       - name: Watch
-        run: mise run //:obligations:watch
+        run: mise run //:obligations:scan
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
