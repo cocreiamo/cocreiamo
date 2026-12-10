@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 import { parse } from "yaml";
 import { describe, expect, test } from "vitest";
 
-import { siteWorkflow } from "../src/generated/site.ts";
+import { siteWorkflow } from "../../src/generated/site.ts";
 
 interface Workflow {
     on: {
@@ -17,7 +17,7 @@ interface Workflow {
     jobs: Record<string, { steps: { with?: Record<string, string> }[] }>;
 }
 
-const root = resolve(import.meta.dirname, "../../..");
+const root = resolve(import.meta.dirname, "../../../..");
 const workflow = parse(
     readFileSync(resolve(root, siteWorkflow.file), "utf8"),
 ) as Workflow;

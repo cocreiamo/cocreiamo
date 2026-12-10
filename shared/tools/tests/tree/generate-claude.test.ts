@@ -3,7 +3,7 @@
 // front matter; `mise run generate` writes what Claude Code reads and `mise run generate:check`
 // finds any difference. Each check is a function of its inputs; its companion feeds it a
 // deliberately wrong input.
-import { spawnSync } from "../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     existsSync,
     readdirSync,
@@ -15,7 +15,7 @@ import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { verifies } from "../../core/src/testing.ts";
+import { verifies } from "../../../core/src/testing.ts";
 import {
     agentFaults,
     check,
@@ -29,10 +29,10 @@ import {
     SourceFaults,
     type Sources,
     write,
-} from "../src/lib/generate-claude.ts";
-import { scratch, write as put } from "./helpers/scratch-repo.ts";
+} from "../../src/lib/generate-claude.ts";
+import { scratch, write as put } from "../helpers/scratch-repo.ts";
 
-const SHARED = resolve(import.meta.dirname, "../..");
+const SHARED = resolve(import.meta.dirname, "../../..");
 const ENTRY = join(SHARED, "tools/src/bin/generate-claude.ts");
 
 const SKILL =
@@ -236,13 +236,12 @@ verifies(
         expect(check(tmp, SHARED)).toEqual([]);
         writeFileSync(join(tmp, "CLAUDE.md"), "nothing\n");
         expect(check(tmp, SHARED)).not.toEqual([]);
-        const result = spawnSync(
-            process.execPath,
-            [ENTRY, "check", "--root", tmp],
-            {
-                encoding: "utf8",
-            },
-        );
+        const result = commandRunner.run(process.execPath, [
+            ENTRY,
+            "check",
+            "--root",
+            tmp,
+        ]);
         expect(result.status).not.toBe(0);
         expect(result.stderr).toContain("CLAUDE.md");
     },

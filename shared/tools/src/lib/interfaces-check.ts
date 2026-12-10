@@ -19,7 +19,7 @@
 // without a test of its own. The components are discovered from the monorepo configuration, never
 // listed here. `test` runs the command of every API that has a consumer; it needs the tools of the
 // providers and is meant for a schedule.
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -275,7 +275,10 @@ export function commandsOf(
 
 /** Runs a declared command in a folder, the way a person types it, and returns its exit status. */
 export function runInShell(command: string, cwd: string): number {
-    const result = spawnSync("sh", ["-c", command], { cwd, stdio: "inherit" });
+    const result = commandRunner.run("sh", ["-c", command], {
+        cwd,
+        stdio: "inherit",
+    });
     return result.status ?? 1;
 }
 

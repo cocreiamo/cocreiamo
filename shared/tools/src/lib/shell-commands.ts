@@ -7,9 +7,9 @@
 // `env`, `timeout`, `xargs`, `watch`...). What it does not see is listed in shared/hooks/README.md.
 // Every failure of the parser or of the walk is a Refusal: a command that could not be read is never let
 // through.
-import { spawnSync } from "../../../core/src/process.ts";
-import { accessSync, constants } from "node:fs";
-import { delimiter, join } from "node:path";
+import { commandRunner } from "../../../core/src/process.ts";
+import { accessSync, constants, realpathSync } from "node:fs";
+import { basename, delimiter, join } from "node:path";
 
 /** A command that no hook can judge, or that a hook refuses: the message is the one line shown to the agent. */
 export class Refusal extends Error {
@@ -469,6 +469,15 @@ function executable(path: string): boolean {
     }
 }
 
+/** A shim of mise is mise itself, which picks the version from the working directory: outside a repository that pins the tool it has none. */
+export function isMiseShim(path: string): boolean {
+    try {
+        return basename(realpathSync(path)) === "mise";
+    } catch {
+        return false;
+    }
+}
+
 /** A pinned tool: on the path, or else the one mise installed for this repository. */
 const KNOWN_TOOLS = new Map<string, string>();
 
@@ -488,11 +497,13 @@ function locateTool(name: string, env: NodeJS.ProcessEnv): string {
     for (const directory of (env["PATH"] ?? "").split(delimiter)) {
         if (directory === "") continue;
         const candidate = join(directory, name);
-        if (executable(candidate)) return candidate;
+        if (executable(candidate) && !isMiseShim(candidate)) return candidate;
     }
-    const mise = spawnSync("mise", ["-C", import.meta.dirname, "which", name], {
-        encoding: "utf8",
-    });
+    const mise = commandRunner.run(
+        "mise",
+        ["-C", import.meta.dirname, "which", name],
+        {},
+    );
     const found = mise.status === 0 ? mise.stdout.trim() : "";
     if (found === "")
         throw new Refusal(
@@ -503,11 +514,14 @@ function locateTool(name: string, env: NodeJS.ProcessEnv): string {
 
 /** The adopted shell parser: bash syntax, the tree as JSON. A text that is not valid shell is refused. */
 export function runShfmt(text: string): string {
-    const result = spawnSync(findTool("shfmt"), ["-ln", "bash", "--to-json"], {
-        input: `${text}\n`,
-        encoding: "utf8",
-        maxBuffer: 256 * 1024 * 1024,
-    });
+    const result = commandRunner.run(
+        findTool("shfmt"),
+        ["-ln", "bash", "--to-json"],
+        {
+            input: `${text}\n`,
+            maxBuffer: 256 * 1024 * 1024,
+        },
+    );
     if (result.error !== undefined)
         throw new Refusal(
             `the shell parser could not start, so no command is checked: ${result.error.message}`,

@@ -4,7 +4,7 @@
 // action a `removed` block has in a plan, and whether a failed cell stops the others. What it
 // cannot answer is anything about a real provider; that is tried on the first cell the pipeline
 // applies, which the founder approves.
-import { execFileSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import {
     mkdirSync,
     mkdtempSync,
@@ -14,7 +14,7 @@ import {
     writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 
 import { afterAll, expect, test } from "vitest";
 
@@ -38,24 +38,45 @@ afterAll(() => {
     for (const tree of trees) rmSync(tree, { recursive: true, force: true });
 });
 
+// OpenTofu and Terragrunt are pinned by infrastructure/mise.toml, not by the root: the root typed check runs
+// this file too, so the two are installed from the lock and the child gets the folder's environment.
+const INFRASTRUCTURE = resolve(import.meta.dirname, "../../..");
+let folderEnvironment: NodeJS.ProcessEnv | undefined;
+function infrastructureEnvironment(): NodeJS.ProcessEnv {
+    if (folderEnvironment !== undefined) return folderEnvironment;
+    const mise = (args: string[]) => {
+        const result = commandRunner.run("mise", [
+            "-C",
+            INFRASTRUCTURE,
+            ...args,
+        ]);
+        if (result.status !== 0)
+            throw new Error(`mise ${args.join(" ")} failed: ${result.stderr}`);
+        return result.stdout;
+    };
+    mise(["install", "opentofu", "terragrunt"]);
+    folderEnvironment = {
+        ...process.env,
+        ...(JSON.parse(mise(["env", "--json"])) as Record<string, string>),
+    };
+    return folderEnvironment;
+}
+
 function run(
     command: string,
     args: string[],
     cwd: string,
 ): { status: number; stdout: string } {
-    try {
-        return {
-            status: 0,
-            stdout: execFileSync(command, args, {
-                cwd,
-                encoding: "utf8",
-                stdio: ["ignore", "pipe", "pipe"],
-            }),
-        };
-    } catch (error) {
-        const failure = error as { status?: number; stdout?: string };
-        return { status: failure.status ?? 1, stdout: failure.stdout ?? "" };
-    }
+    const result = commandRunner.run(command, args, {
+        cwd,
+        stdio: ["ignore", "pipe", "pipe"],
+        ...(command === "terragrunt"
+            ? { env: infrastructureEnvironment() }
+            : {}),
+    });
+    return result.status === 0 && result.error === undefined
+        ? { status: 0, stdout: result.stdout }
+        : { status: result.status ?? 1, stdout: result.stdout };
 }
 
 function write(path: string, text: string): void {
