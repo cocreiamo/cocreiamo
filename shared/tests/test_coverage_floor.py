@@ -18,17 +18,17 @@ COMPONENTS = {
     "sitesWorkerStatementCoveragePercent": (
         "vitest",
         "services/sites",
-        "vitest.config.js",
+        "vitest.config.ts",
     ),
     "statusWorkerStatementCoveragePercent": (
         "vitest",
         "services/status",
-        "vitest.config.js",
+        "vitest.config.ts",
     ),
     "buildCacheWorkerStatementCoveragePercent": (
         "vitest",
         "services/build-cache",
-        "vitest.config.js",
+        "vitest.config.ts",
     ),
     "sharedToolsStatementCoveragePercent": ("python", "shared", "pyproject.toml"),
     "infrastructureToolsStatementCoveragePercent": (

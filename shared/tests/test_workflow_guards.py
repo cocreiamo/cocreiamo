@@ -301,9 +301,7 @@ def test_required_checks_run_in_the_merge_queue_and_are_never_skipped_detects_vi
     ):
         assert faults_of("mergeQueue", "checks.yml", bad)
     real = (WORKFLOWS / "ci.yml").read_text()
-    assert faults_of(
-            "mergeQueue", "ci.yml", real.replace("  merge_group: {}\n", "", 1)
-        )
+    assert faults_of("mergeQueue", "ci.yml", real.replace("  merge_group: {}\n", "", 1))
 
 
 # ---- the security workflows --------------------------------------------------------

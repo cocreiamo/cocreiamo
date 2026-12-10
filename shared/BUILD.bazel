@@ -80,9 +80,9 @@ pytest_suite(
             for folder, names in {
                 "infrastructure": ["pyproject.toml", "mise.toml"],
                 "architecture": ["coverage.toml", "mise.toml"],
-                "services/sites": ["vitest.config.js", "mise.toml"],
-                "services/status": ["vitest.config.js", "mise.toml"],
-                "services/build-cache": ["vitest.config.js", "mise.toml"],
+                "services/sites": ["vitest.config.ts", "mise.toml"],
+                "services/status": ["vitest.config.ts", "mise.toml"],
+                "services/build-cache": ["vitest.config.ts", "mise.toml"],
             }.items()
             for name in names
         ],
