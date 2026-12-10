@@ -6808,6 +6808,65 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 }
             }
+        },
+        "sre-error-budget": {
+            "version": "workbook example policy, no version",
+            "items": {
+                "EBP-01": {
+                    "control": "every-service-has-a-declared-slo-and-is-measured-against-it",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "EBP-02": {
+                    "control": "every-service-has-a-declared-slo-and-is-measured-against-it",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "EBP-03": {
+                    "control": "no-feature-merges-while-a-blocker-is-open",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "EBP-04": {
+                    "control": "no-feature-merges-while-a-blocker-is-open",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "EBP-05": {
+                    "control": "no-feature-merges-while-a-blocker-is-open",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "EBP-06": {
+                    "control": "no-feature-merges-while-a-blocker-is-open",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "EBP-07": {
+                    "control": "a-budget-heavy-incident-or-outage-class-becomes-a-p0-work-item",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EBP-08": {
+                    "control": "a-budget-heavy-incident-or-outage-class-becomes-a-p0-work-item",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "EBP-09": {
+                    "control": "a-dispute-on-a-readiness-count-is-decided-by-one-named-decider",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"public-monorepo\"}",
+                    "evidence": ["pending:test"]
+                }
+            }
         }
     }
 }
