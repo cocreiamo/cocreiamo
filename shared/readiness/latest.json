@@ -34,7 +34,7 @@
         "red-over-limit": 4
     },
     "old-branches": 1,
-    "dead-links": 278,
+    "dead-links": 1220,
     "scorecard": {
         "gaps": 6,
         "score": 5.7
@@ -50,9 +50,34 @@
             "unmet": 69,
             "excepted": 0
         },
+        "cis-controls-v8-ig1": {
+            "total": 56,
+            "unmet": 49,
+            "excepted": 0
+        },
+        "cra": {
+            "total": 52,
+            "unmet": 48,
+            "excepted": 0
+        },
         "dora": {
             "total": 34,
             "unmet": 8,
+            "excepted": 0
+        },
+        "finops-framework": {
+            "total": 25,
+            "unmet": 25,
+            "excepted": 0
+        },
+        "gdpr": {
+            "total": 35,
+            "unmet": 34,
+            "excepted": 0
+        },
+        "internet-nl-and-observatory": {
+            "total": 90,
+            "unmet": 90,
             "excepted": 0
         },
         "iso-27001-annex-a": {
@@ -60,9 +85,24 @@
             "unmet": 55,
             "excepted": 0
         },
+        "nis2": {
+            "total": 25,
+            "unmet": 20,
+            "excepted": 0
+        },
+        "nist-ssdf": {
+            "total": 42,
+            "unmet": 29,
+            "excepted": 0
+        },
         "osps-baseline": {
             "total": 64,
             "unmet": 24,
+            "excepted": 0
+        },
+        "owasp-asvs": {
+            "total": 345,
+            "unmet": 345,
             "excepted": 0
         },
         "scorecard": {
@@ -84,12 +124,22 @@
             "total": 24,
             "unmet": 11,
             "excepted": 0
+        },
+        "wcag-2.2-aa-eaa": {
+            "total": 67,
+            "unmet": 67,
+            "excepted": 0
+        },
+        "wordpress-hardening": {
+            "total": 42,
+            "unmet": 42,
+            "excepted": 0
         }
     },
     "signals": {
         "scheduled-red": ["Audit log", "Backup", "Updates", "Weekly"],
         "immediate": ["Backup"],
-        "commit-moment-over-budget": true,
+        "commit-moment-over-budget": false,
         "secret-finding": false
     }
 }
