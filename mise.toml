@@ -258,7 +258,10 @@ run = '''
 git fetch --prune --quiet
 git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == "[gone]" {print $1}' | while read -r branch; do
   path=$(git worktree list --porcelain | awk -v b="refs/heads/$branch" '$1 == "worktree" {w = $2} $1 == "branch" && $2 == b {print w}')
-  [ -n "$path" ] && git worktree remove "$path"
+  if [ -n "$path" ] && ! git worktree remove "$path" 2> /dev/null; then
+    echo "kept $branch: its worktree $path is locked or has changes" >&2
+    continue
+  fi
   git branch -D "$branch"
 done
 git worktree prune
