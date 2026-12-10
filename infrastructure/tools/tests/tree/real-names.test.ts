@@ -6,8 +6,25 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 import { parseYamlText } from "../../../../shared/core/src/index.ts";
-import { leaves, namesInClear } from "../../src/repository/secrets.ts";
-import { INFRASTRUCTURE, repositoryTexts, run } from "./support.ts";
+import {
+    clientCountsInText,
+    leaves,
+    namesInClear,
+} from "../../src/repository/secrets.ts";
+import { INFRASTRUCTURE, MONOREPO, repositoryTexts, run } from "./support.ts";
+
+test("no public text of the monorepo says how many clients there are", () => {
+    const texts = Object.fromEntries(
+        Object.entries(repositoryTexts(MONOREPO)).filter(
+            ([name]) =>
+                !name.startsWith("third_party/") && !name.startsWith(".claude/"),
+        ),
+    );
+    expect(
+        clientCountsInText(texts),
+        'client counts (file: how many); write "the client sites" or "a client site", without a number',
+    ).toEqual({});
+});
 
 test("no real name of a tenant is in a file, where the map can be decrypted", () => {
     const decrypted = run("sops", [

@@ -9,7 +9,12 @@ package NoClientNameInClear {
              * generated codename. Its real name, its domain and the
              * identifiers of its resources shall appear only encrypted,
              * and no data about a person shall be kept in the repository
-             * at all. */
+             * at all. No public text shall say how many clients there
+             * are: the check finds a count, in words or digits, next to
+             * the word client, customer or tenant, in English or Italian,
+             * in every tracked file of the monorepo outside third_party/
+             * and .claude/; a count written otherwise is the reviewer's. */
+        @Source { kind = SourceKind::decision; decision = "2026-12-10-the-public-monorepo-never-counts-the-clients"; }
         subject repo : Repository;
     }
 
