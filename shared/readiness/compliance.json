@@ -1354,91 +1354,91 @@
             "items": {
                 "CRA-I-1": {
                     "control": "a-product-is-designed-for-the-security-level-its-risk-assessment-sets",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-I-2a": {
                     "control": "a-release-ships-with-no-known-exploitable-vulnerability",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "CRA-I-2b": {
                     "control": "a-product-starts-secure-by-default-and-can-be-reset-to-that-state",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-I-2c": {
                     "control": "a-product-receives-signed-security-updates-automatic-by-default",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-I-2d": {
                     "control": "a-product-refuses-unauthorised-access-and-reports-it",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "CRA-I-2e": {
                     "control": "a-product-encrypts-its-data-at-rest-and-in-transit",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "CRA-I-2f": {
                     "control": "a-product-verifies-the-integrity-of-its-programs-and-data-and-reports-corruption",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "CRA-I-2g": {
                     "control": "a-product-collects-only-the-data-its-purpose-needs",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}]},{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-I-2h": {
                     "control": "a-product-keeps-its-essential-functions-available-under-incident-and-denial-of-service",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-I-2i": {
                     "control": "a-product-bounds-its-own-outbound-traffic-and-retries",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "CRA-I-2j": {
                     "control": "delivered-components-expose-only-what-they-need",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "CRA-I-2k": {
                     "control": "a-released-binary-carries-exploitation-mitigations",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "CRA-I-2l": {
                     "control": "a-product-records-security-relevant-activity-and-offers-an-opt-out",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "CRA-I-2m": {
                     "control": "a-user-can-permanently-erase-all-data-and-settings-of-a-product",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "CRA-II-1": {
                     "control": "released-artefacts-carry-provenance-and-bill-of-materials",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": [
                         "pending:periodic",
@@ -1448,25 +1448,25 @@
                 },
                 "CRA-II-2": {
                     "control": "a-vulnerability-is-fixed-within-its-severity-time-by-a-security-only-update",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-II-3": {
                     "control": "every-distributed-product-is-security-tested-on-every-change-and-weekly",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "CRA-II-4": {
                     "control": "a-fixed-vulnerability-is-published-as-an-advisory-when-its-update-is-out",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "CRA-II-5": {
                     "control": "every-security-policy-names-private-reporting",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": [
                         "pending:test",
@@ -1475,7 +1475,7 @@
                 },
                 "CRA-II-6": {
                     "control": "every-security-policy-names-private-reporting",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": [
                         "pending:test",
@@ -1484,7 +1484,7 @@
                 },
                 "CRA-II-7": {
                     "control": "released-artefacts-carry-provenance-and-bill-of-materials",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": [
                         "pending:periodic",
@@ -1494,49 +1494,49 @@
                 },
                 "CRA-II-8": {
                     "control": "a-vulnerability-is-fixed-or-mitigated-within-the-time-of-its-severity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-2": {
                     "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-3": {
                     "control": "every-released-component-has-a-dated-security-assessment-and-threat-model",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-5": {
                     "control": "third-party-components-are-vetted-at-adoption-and-kept-current",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-6": {
                     "control": "a-vulnerability-in-a-component-is-reported-to-its-maintainer-and-remediated",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-7": {
                     "control": "fixed-vulnerabilities-are-published-as-advisories-with-vex-and-credit",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-13-8-support": {
                     "control": "every-released-product-declares-a-support-period-of-five-years-and-an-upgrade-path",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-8-policy": {
                     "control": "every-security-policy-names-private-reporting",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": [
                         "pending:test",
@@ -1545,31 +1545,31 @@
                 },
                 "CRA-13-9": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-12": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-13": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-14": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-15": {
                     "control": "released-artefacts-are-referenced-by-digest",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": [
                         "pending:test",
@@ -1578,13 +1578,13 @@
                 },
                 "CRA-13-16": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-17": {
                     "control": "every-security-policy-names-private-reporting",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": [
                         "pending:test",
@@ -1593,97 +1593,97 @@
                 },
                 "CRA-13-18": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-19": {
                     "control": "every-released-product-declares-a-support-period-of-five-years-and-an-upgrade-path",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-20": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-21": {
                     "control": "a-known-non-conformity-is-corrected-or-withdrawn-by-a-fixed-date",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-22": {
                     "control": "every-release-has-a-complete-retained-technical-file-and-declaration-of-conformity",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "CRA-13-23": {
                     "control": "users-and-authorities-are-told-before-operations-cease",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "CRA-14-1": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-2a": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-2b": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-2c": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-3": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-4a": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-4b": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-4c": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-6": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "CRA-14-8": {
                     "control": "a-reportable-vulnerability-or-incident-is-notified-within-its-legal-clock",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"all\":[{\"any\":[{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"places-products-on-the-eu-market\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 }
@@ -2092,31 +2092,31 @@
             "items": {
                 "GDPR-5-1a": {
                     "control": "every-processing-is-described-in-a-complete-privacy-notice",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-5-1b": {
                     "control": "every-processing-has-a-recorded-purpose",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-5-1c": {
                     "control": "a-product-collects-only-the-data-its-purpose-needs",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"product\"},{\"fact\":\"places-products-on-the-eu-market\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-5-1d": {
                     "control": "a-data-subject-request-is-answered-within-one-month",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-5-1e": {
                     "control": "a-clients-data-is-kept-for-a-declared-period",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": [
                         "pending:periodic",
@@ -2125,67 +2125,67 @@
                 },
                 "GDPR-5-1f": {
                     "control": "personal-data-stores-are-protected-and-restorable",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-5-2": {
                     "control": "every-legal-and-contractual-duty-maps-to-one-requirement-with-a-test",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-6": {
                     "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-7": {
                     "control": "consent-is-provable-and-as-easy-to-withdraw-as-to-give",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "GDPR-9": {
                     "control": "every-processing-record-declares-its-special-category-status",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "GDPR-12": {
                     "control": "a-data-subject-request-is-answered-within-one-month",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-13": {
                     "control": "every-collection-of-personal-data-links-a-complete-privacy-notice",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-14": {
                     "control": "data-obtained-from-other-sources-is-declared-and-notified",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-15": {
                     "control": "a-person-can-obtain-access-and-a-copy-of-their-data",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "GDPR-16": {
                     "control": "a-person-can-have-inaccurate-data-rectified",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "GDPR-17": {
                     "control": "a-clients-data-is-erased-when-asked",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": [
                         "pending:periodic",
@@ -2194,115 +2194,115 @@
                 },
                 "GDPR-18": {
                     "control": "a-data-subject-request-is-answered-within-one-month",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-19": {
                     "control": "recipients-are-told-of-a-rectification-erasure-or-restriction",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-20": {
                     "control": "personal-data-is-exportable-in-a-machine-readable-format",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "GDPR-21": {
                     "control": "a-data-subject-request-is-answered-within-one-month",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]},{\"all\":[{\"component\":\"public-monorepo\"},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-22": {
                     "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-24": {
                     "control": "every-security-policy-names-the-requirements-and-tests-that-enforce-it",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-25": {
                     "control": "data-protection-by-design-and-default-is-a-gate-of-every-site-and-product",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-26": {
                     "control": "every-processing-of-personal-data-has-a-record-a-basis-and-a-dpa",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-28": {
                     "control": "every-processor-relationship-has-a-signed-data-processing-agreement",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-30": {
                     "control": "a-current-record-of-processing-exists-for-every-activity-and-client",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-31": {
                     "control": "the-supervisory-authority-can-reach-a-named-contact-and-get-the-records",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "GDPR-32": {
                     "control": "security-of-processing-measures-are-listed-and-each-has-a-test",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "GDPR-33-1": {
                     "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-33-5": {
                     "control": "every-incident-record-carries-classification-significance-and-report-clocks",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "GDPR-34": {
                     "control": "clients-and-affected-people-are-told-without-undue-delay-of-an-incident-or-threat",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-35": {
                     "control": "new-processing-of-personal-data-is-screened-for-high-risk-before-it-starts",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "GDPR-36": {
                     "control": "high-risk-processing-needs-a-dpia-and-an-authority-consultation-before-it-starts",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-37": {
                     "control": "the-need-for-a-data-protection-officer-is-assessed-and-recorded-every-year",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "GDPR-44": {
                     "control": "every-transfer-of-personal-data-outside-the-eea-has-a-recorded-legal-basis",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]}",
                     "evidence": ["pending:periodic"]
                 }
@@ -2566,235 +2566,235 @@
                 },
                 "INL-MAIL-IPV6-ns_aaaa": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-IPV6-ns_reach": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-IPV6-mx_aaaa": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-IPV6-mx_reach": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-DNSSEC-dnssec_exists": {
                     "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-DNSSEC-dnssec_valid": {
                     "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-DNSSEC-dnssec_mx_exists": {
                     "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-DNSSEC-dnssec_mx_valid": {
                     "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-AUTH-dmarc": {
                     "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-AUTH-dmarc_policy": {
                     "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-AUTH-dkim": {
                     "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-AUTH-spf": {
                     "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-AUTH-spf_policy": {
                     "control": "every-mail-domain-publishes-spf-dkim-and-an-enforcing-dmarc-policy",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-TLS-starttls_exists": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-fs_params": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-tls_ciphers": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-tls_cipher_order": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-tls_version": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-tls_compression": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-renegotiation_secure": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-renegotiation_client": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-cert_trust": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-cert_pubkey": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-cert_signature": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-cert_hostmatch": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-mail_caa": {
                     "control": "every-zone-is-dnssec-signed-and-restricts-certificate-issuance",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-TLS-dane_exists": {
                     "control": "inbound-mail-transport-security-is-enforced-by-mta-sts",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "INL-MAIL-TLS-dane_valid": {
                     "control": "inbound-mail-transport-security-is-enforced-by-mta-sts",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "INL-MAIL-TLS-dane_rollover": {
                     "control": "inbound-mail-transport-security-is-enforced-by-mta-sts",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "INL-MAIL-TLS-zero_rtt": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-kex_hash_func": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-extended_master_secret": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-TLS-pq_kex_support": {
                     "control": "every-mail-server-of-ours-passes-the-mail-tls-scan",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "INL-MAIL-RPKI-mail_rpki_exists": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-RPKI-mail_rpki_valid": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-RPKI-ns_rpki_exists": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-RPKI-ns_rpki_valid": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-RPKI-mail_mx_ns_rpki_exists": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "INL-MAIL-RPKI-mail_mx_ns_rpki_valid": {
                     "control": "public-names-are-reachable-over-ipv6-and-rpki-covered-routes",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]},{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"receives-mail-on-own-domain\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
@@ -3152,13 +3152,13 @@
                 },
                 "A.6.1": {
                     "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "A.6.2": {
                     "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
@@ -3170,13 +3170,13 @@
                 },
                 "A.6.4": {
                     "control": "nobody-gets-access-without-a-recorded-screening-signed-terms-and-confidentiality",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"has-staff\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "A.6.5": {
                     "control": "access-and-assets-are-removed-within-a-day-when-a-person-or-client-leaves",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"fact\":\"has-staff\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"}]},{\"fact\":\"has-staff\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
@@ -3591,19 +3591,19 @@
             "items": {
                 "NIS2-2": {
                     "control": "the-scope-decisions-of-the-regulations-are-recorded-and-reviewed-yearly",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "NIS2-20-1": {
                     "control": "the-founder-approves-the-security-policies-and-risks-each-year",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "NIS2-20-2": {
                     "control": "the-founder-gets-security-training-every-three-months",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": [
                         "pending:periodic",
@@ -3612,133 +3612,133 @@
                 },
                 "NIS2-21-1": {
                     "control": "every-security-requirement-names-the-risk-it-treats",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "NIS2-21-2a": {
                     "control": "every-security-policy-names-the-requirements-and-tests-that-enforce-it",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "NIS2-21-2b": {
                     "control": "a-security-incident-is-notified-within-24-and-72-hours",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-21-2c": {
                     "control": "every-datastore-has-an-encrypted-backup-and-a-tested-restore-within-24-hours",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-21-2d": {
                     "control": "every-provider-in-use-is-registered-and-reviewed-each-year",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "NIS2-21-2e": {
                     "control": "vulnerabilities-are-handled-and-disclosed-by-a-written-procedure",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "NIS2-21-2f": {
                     "control": "the-effectiveness-of-the-measures-is-measured-weekly",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "NIS2-21-2g": {
                     "control": "cybersecurity-training-is-completed-and-recorded-every-year",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "NIS2-21-2h": {
                     "control": "cryptography-is-used-by-a-written-rule-with-a-test",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-21-2i": {
                     "control": "every-asset-is-inventoried-and-every-access-is-reviewed",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-21-2j": {
                     "control": "every-sign-in-to-an-organization-system-needs-multi-factor-authentication",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-21-3": {
                     "control": "a-supplier-is-used-only-with-a-register-line-and-security-assessment",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "NIS2-21-4": {
                     "control": "due-dates-become-work-items",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
                     "evidence": ["pending:test", "test:dueDatesBecomeWorkItems"]
                 },
                 "NIS2-23-1": {
                     "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-23-1r": {
                     "control": "clients-and-affected-people-are-told-without-undue-delay-of-an-incident-or-threat",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-23-2": {
                     "control": "clients-and-affected-people-are-told-without-undue-delay-of-an-incident-or-threat",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-23-3": {
                     "control": "every-incident-record-carries-classification-significance-and-report-clocks",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "NIS2-23-4a": {
                     "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-23-4b": {
                     "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-23-4c": {
                     "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "NIS2-23-4d": {
                     "control": "every-incident-record-carries-classification-significance-and-report-clocks",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:test"]
                 },
                 "NIS2-23-4e": {
                     "control": "every-incident-record-carries-classification-significance-and-report-clocks",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
                     "evidence": ["pending:test"]
                 }
@@ -7538,79 +7538,79 @@
                 },
                 "EAA-4-5": {
                     "control": "the-scope-decisions-of-the-regulations-are-recorded-and-reviewed-yearly",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "EAA-A1-III-b": {
                     "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "EAA-A1-III-c": {
                     "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "EAA-A1-III-d": {
                     "control": "every-site-publishes-a-current-accessibility-statement-with-a-reachable-support-channel",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "EAA-A1-IV-g1": {
                     "control": "an-online-sale-is-offered-only-with-accessible-identification-payment-and-product",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}},{\"fact\":\"takes-payments\"}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "EAA-A1-IV-g2": {
                     "control": "an-online-sale-is-offered-only-with-accessible-identification-payment-and-product",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}},{\"fact\":\"takes-payments\"}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"client-site\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}},{\"fact\":\"takes-payments\"}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "EAA-13-2": {
                     "control": "every-site-publishes-a-current-accessibility-statement-with-a-reachable-support-channel",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "EAA-13-3": {
                     "control": "every-site-passes-the-automated-wcag-2-2-aa-scan-on-every-change",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "EAA-13-4": {
                     "control": "an-accessibility-non-conformity-is-corrected-and-notified-to-the-authority",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "EAA-13-5": {
                     "control": "an-accessibility-non-conformity-is-corrected-and-notified-to-the-authority",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "EAA-14-2": {
                     "control": "accessibility-exemptions-are-never-claimed-without-a-documented-assessment",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "EAA-14-5": {
                     "control": "accessibility-exemptions-are-never-claimed-without-a-documented-assessment",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "EAA-14-8": {
                     "control": "accessibility-exemptions-are-never-claimed-without-a-documented-assessment",
-                    "applicability": "assumed",
+                    "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]}",
                     "evidence": ["pending:periodic"]
                 }
@@ -7621,253 +7621,253 @@
             "items": {
                 "WPH-host": {
                     "control": "a-client-site-host-is-assessed-for-security-and-recovery",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "WPH-trusted-sources": {
                     "control": "a-client-site-admits-only-reviewed-plugins-from-trusted-sources",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "WPH-admin-workstation": {
                     "control": "every-device-used-for-work-is-encrypted-locked-updated-and-wiped-on-disposal",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-core-updates": {
                     "control": "every-client-wordpress-core-plugin-and-theme-is-current-within-the-patch-time",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-auto-updates": {
                     "control": "every-client-wordpress-core-plugin-and-theme-is-current-within-the-patch-time",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-server-software": {
                     "control": "a-client-site-host-is-assessed-for-security-and-recovery",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "WPH-shared-host": {
                     "control": "a-client-site-host-is-assessed-for-security-and-recovery",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "WPH-passwords": {
                     "control": "client-wordpress-administrators-have-personal-names-generated-passwords-and-two-step-sign",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "WPH-two-step": {
                     "control": "client-wordpress-administrators-have-personal-names-generated-passwords-and-two-step-sign",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "WPH-sftp": {
                     "control": "client-site-files-are-transferred-only-over-encrypted-channels",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:by-hand", "pending:test"]
                 },
                 "WPH-permissions-least": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-permissions-root": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-permissions-admin": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-permissions-includes": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-permissions-content": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-permissions-themes": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-permissions-plugins": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-permissions-modes": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-db-separate": {
                     "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "WPH-db-features": {
                     "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "WPH-db-privileges": {
                     "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "WPH-wp-admin-auth": {
                     "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-admin-https": {
                     "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-wp-includes-block": {
                     "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-wp-config-location": {
                     "control": "a-client-wordpress-site-keeps-its-configuration-and-secrets-out-of-the-repository-and-the",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "WPH-wp-config-readonly": {
                     "control": "a-client-wordpress-site-keeps-its-configuration-and-secrets-out-of-the-repository-and-the",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "WPH-wp-config-deny": {
                     "control": "a-client-wordpress-site-exposes-only-the-intended-urls-over-https",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-disallow-file-edit": {
                     "control": "client-wordpress-file-permissions-follow-the-least-write-scheme",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-plugins-updated": {
                     "control": "every-client-wordpress-core-plugin-and-theme-is-current-within-the-patch-time",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-firewall-plugin": {
                     "control": "a-client-wordpress-site-is-behind-a-web-application-firewall",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-waf": {
                     "control": "a-client-wordpress-site-is-behind-a-web-application-firewall",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic", "pending:test"]
                 },
                 "WPH-plugin-write-review": {
                     "control": "a-client-site-admits-only-reviewed-plugins-from-trusted-sources",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "WPH-no-code-exec-plugins": {
                     "control": "a-client-site-admits-only-reviewed-plugins-from-trusted-sources",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "WPH-admin-rename": {
                     "control": "client-wordpress-administrators-have-personal-names-generated-passwords-and-two-step-sign",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "WPH-table-prefix": {
                     "control": "wordpress-client-databases-are-isolated-least-privileged-and-use-a-non-default-prefix",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:periodic"]
                 },
                 "WPH-backups": {
                     "control": "every-client-site-has-an-encrypted-hash-checked-backup-within-24-hours-and-a-tested",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "WPH-backup-integrity": {
                     "control": "every-client-site-has-an-encrypted-hash-checked-backup-within-24-hours-and-a-tested",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "WPH-backup-snapshots": {
                     "control": "every-client-site-has-an-encrypted-hash-checked-backup-within-24-hours-and-a-tested",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "WPH-logs": {
                     "control": "client-site-logs-and-administrative-actions-are-recorded-and-reviewed",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "WPH-audit-log": {
                     "control": "client-site-logs-and-administrative-actions-are-recorded-and-reviewed",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:attestation"]
                 },
                 "WPH-file-monitoring": {
                     "control": "client-wordpress-sites-are-monitored-for-file-changes-defacement-and-malware",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 },
                 "WPH-external-monitoring": {
                     "control": "client-wordpress-sites-are-monitored-for-file-changes-defacement-and-malware",
-                    "applicability": "assumed",
+                    "applicability": "applicable",
                     "condition": "{\"all\":[{\"component\":\"client-site\"},{\"fact\":\"runs-wordpress\"}]}",
                     "evidence": ["pending:test"]
                 }

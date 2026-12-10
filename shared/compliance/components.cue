@@ -141,56 +141,93 @@ detectors: {
 		files:   ["services/*/src/**/*.ts", "www/**/*.ts", "www/**/*.html"]
 		pattern: "(Set-Cookie|document\\.cookie)"
 	}
+	"wordpress-theme": {
+		title: "A WordPress theme in the public tree"
+		files: ["**/wp-content/themes/*/style.css", "**/wp-content/themes/*/theme.json"]
+	}
 }
 
 facts: {
 	"processes-minors-data": {
-		state:           "asked"
+		state:           "answered"
+		value:           false
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does any product or client site of the organization knowingly process personal data of minors?"
 		contradicted_by: []
 	}
 	"takes-payments": {
-		state:           "asked"
+		state:           "answered"
+		value:           false
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does the organization, a product or a client site take payments online?"
 		contradicted_by: ["payment-sdk"]
 	}
 	"processes-personal-data": {
-		state:           "asked"
+		state:           "answered"
+		value:           true
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does a product or a client site of ours process personal data beyond the operator's own logs?"
 		contradicted_by: ["personal-data-field"]
 	}
 	"is-dns-or-registrar-reseller": {
-		state:           "asked"
+		// Reopened before review_by when the organization starts reselling DNS or domains (decision below).
+		state:           "answered"
+		value:           false
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does the organization provide DNS service or resell domain registrations to others?"
 		contradicted_by: []
 	}
 	"is-essential-or-important-entity": {
-		state:           "asked"
+		state:           "answered"
+		value:           false
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Is the organization an essential or important entity under NIS2 (by size or by sector)?"
 		contradicted_by: []
 	}
 	"places-products-on-the-eu-market": {
-		state:           "asked"
+		// Becomes true at the first release of anima or rogita (decision below).
+		state:           "answered"
+		value:           false
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does the organization place a product with digital elements on the EU market (Cyber Resilience Act)?"
 		contradicted_by: []
 	}
 	"receives-mail-on-own-domain": {
-		state:           "asked"
+		state:           "answered"
+		value:           true
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does the organization receive mail on its own domains?"
 		contradicted_by: []
 	}
 	"is-a-microenterprise-under-the-eaa": {
-		state:           "asked"
+		state:           "answered"
+		value:           true
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Is the organization a microenterprise that the European Accessibility Act exempts for services?"
 		contradicted_by: []
 	}
 	"runs-wordpress": {
-		state:           "asked"
+		// The client sites in the private monorepo are WordPress; the public check cannot read them (decision below).
+		state:           "answered"
+		value:           true
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does any client site run WordPress?"
-		contradicted_by: []
+		contradicted_by: ["wordpress-theme"]
 	}
 	"has-staff": {
-		state:           "asked"
+		state:           "answered"
+		value:           false
+		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
+		review_by:       "2027-06-10"
 		question:        "Does the organization have staff or contractors other than the founder?"
 		contradicted_by: []
 	}
