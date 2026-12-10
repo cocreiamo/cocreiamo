@@ -1,4 +1,4 @@
-// `mise run //:scheduled-failure:record`: writes the record of a failed scheduled run and names its branch
+// `mise run //:scheduled-failure:report`: writes the record of a failed scheduled run and names its branch
 // (GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_WORKFLOW, GITHUB_SERVER_URL, DEFAULT_BRANCH).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";

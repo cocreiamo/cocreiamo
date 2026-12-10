@@ -11,6 +11,9 @@ on:
       - .github/workflows/site-preview-build.yml
 permissions:
   contents: read
+concurrency:
+  group: www-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   build-www:
     permissions:

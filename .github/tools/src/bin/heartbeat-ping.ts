@@ -1,4 +1,4 @@
-// `mise run //:heartbeat:ping -- <workflow name>`: tells the heartbeat of a scheduled workflow that its run ended well (HEARTBEAT_URLS).
+// `mise run //:heartbeat:post -- <workflow name>`: tells the heartbeat of a scheduled workflow that its run ended well (HEARTBEAT_URLS).
 import { main, requireEnv } from "../../../../shared/core/src/index.ts";
 
 import { ping } from "../heartbeat.ts";

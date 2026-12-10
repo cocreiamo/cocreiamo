@@ -12,8 +12,8 @@ import (
 _readRun: {actions: "read", contents: "read", "pull-requests": "read"}
 
 scheduledFailureReusable: ci.#Reusable & {
-	file:   ".github/workflows/scheduled-failure.yml"
-	inputs: {}
+	file:    ".github/workflows/scheduled-failure.yml"
+	inputs:  {}
 	secrets: {from: "environment", names: ["BOT_APP_PRIVATE_KEY"]}
 }
 
@@ -29,31 +29,34 @@ scheduledFailureWorkflow: #Workflow & {
 		"""
 	on:          {}
 	permissions: {}
-	accepts: ["self-repository"]
+	accepts:     ["self-repository"]
 	jobs: record: #Job & {
 		name:           "Record the failed run"
+		when:           "github.ref_name == github.event.repository.default_branch"
 		runsOn:         "ubuntu-26.04"
 		timeoutMinutes: 10
 		environment:    environmentOf.updates
-		concurrency: {group: "scheduled-failure-${{ github.workflow }}", cancelInProgress: false}
-		permissions: _readRun
+		concurrency:    {group: "scheduled-failure-${{ github.workflow }}", cancelInProgress: false}
+		permissions:    _readRun
 		steps: [
 			harden,
 			checkout,
 			installTools.root,
 			_botToken,
-			#Run & {id: "record", env: {GH_TOKEN: "${{ github.token }}", DEFAULT_BRANCH: "${{ github.event.repository.default_branch }}"}, run: "mise run //:scheduled-failure:record"},
-			#Propose & {with: {
-				"add-paths":      "work"
-				branch:           "${{ steps.record.outputs.branch }}"
-				"commit-message": "${{ steps.record.outputs.title }}\n\nAuthored-By: platform / scheduled-run-report (none)\n"
-				title:            "${{ steps.record.outputs.title }}"
-				body: """
-					A scheduled run of the workflow `${{ github.workflow }}` failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The record `${{ steps.record.outputs.record }}` says which jobs and steps failed.
-					While this pull request is open, a later failure of the workflow updates it and opens no other.
+			#Run & {id: "record", env: {GH_TOKEN: "${{ github.token }}", DEFAULT_BRANCH: "${{ github.event.repository.default_branch }}"}, run: "mise run //:scheduled-failure:report"},
+			#Propose & {
+				with: {
+					"add-paths":      "work"
+					branch:           "${{ steps.record.outputs.branch }}"
+					"commit-message": "${{ steps.record.outputs.title }}\n\nAuthored-By: platform / scheduled-run-report (none)\n"
+					title:            "${{ steps.record.outputs.title }}"
+					body: """
+						A scheduled run of the workflow `${{ github.workflow }}` failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. The record `${{ steps.record.outputs.record }}` says which jobs and steps failed.
+						While this pull request is open, a later failure of the workflow updates it and opens no other.
 
-					"""
-			}},
+						"""
+				}
+			},
 		]
 	}
 }
@@ -76,9 +79,10 @@ heartbeatWorkflow: #Workflow & {
 		"""
 	on:          {}
 	permissions: {}
-	accepts: ["self-repository"]
+	accepts:     ["self-repository"]
 	jobs: ping: #Job & {
 		name:           "Ping the heartbeat"
+		when:           "github.ref_name == github.event.repository.default_branch"
 		runsOn:         "ubuntu-26.04"
 		timeoutMinutes: 5
 		environment:    environmentOf.updates
@@ -87,7 +91,7 @@ heartbeatWorkflow: #Workflow & {
 			harden,
 			checkout,
 			installTools.root,
-			#Run & {env: {HEARTBEAT_URLS: "${{ secrets.HEARTBEAT_URLS }}", CHECK: "${{ inputs.check }}"}, run: "mise run //:heartbeat:ping -- \"$CHECK\""},
+			#Run & {env: {HEARTBEAT_URLS: "${{ secrets.HEARTBEAT_URLS }}", CHECK: "${{ inputs.check }}"}, run: "mise run //:heartbeat:post -- \"$CHECK\""},
 		]
 	}
 }
@@ -107,11 +111,11 @@ heartbeatWorkflow: #Workflow & {
 		jobs: {
 			if !ownHeartbeat {
 				heartbeat: #Call & {
-					reusable:    heartbeatReusable
-					needs:       _others
-					when:        "${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}"
+					reusable: heartbeatReusable
+					needs:    _others
+					when:     "${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}"
 					permissions: contents: "read"
-					with: check: name
+					with: check:           name
 				}
 			}
 			"failed-run": #Call & {
@@ -153,7 +157,7 @@ restoreDrillWorkflow: #Workflow & {
 		runsOn:         "ubuntu-24.04"
 		timeoutMinutes: 60
 		environment:    "restore-drill"
-		permissions: {contents: "read", "id-token": "write"}
+		permissions:    {contents: "read", "id-token": "write"}
 		steps: [
 			harden,
 			checkout,
@@ -174,7 +178,7 @@ restoreDrillWorkflow: #Workflow & {
 					R2_SECRET_ACCESS_KEY: "${{ secrets.R2_SECRET_ACCESS_KEY }}"
 					R2_BUCKET:            "${{ vars.R2_BUCKET }}"
 				}
-				run: "mise run //shared:github:restore-drill"
+				run: "mise run //shared:github:check-restore"
 			},
 		]
 	}
@@ -258,16 +262,18 @@ breakGlassAuditWorkflow: #Workflow & {
 				checkout,
 				#Use & {uses: actions.downloadArtifact.uses, with: {name: "break-glass-record", path: "work"}},
 				_botToken,
-				#Propose & {with: {
-					"add-paths":      "work"
-					branch:           "break-glass/${{ github.run_id }}"
-					"commit-message": "chore: record the use of the break-glass of the owners\n\nAuthored-By: platform / break-glass-audit (none)\n"
-					title:            "chore: record the use of the break-glass of the owners"
-					body: """
-						The daily check found a use of the break-glass of the owners. The record names what happened and when, never who or why; the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. It is closed when an owner has written in its Log whether it was a drill, a real emergency or a misuse.
+				#Propose & {
+					with: {
+						"add-paths":      "work"
+						branch:           "break-glass/${{ github.run_id }}"
+						"commit-message": "chore: record the use of the break-glass of the owners\n\nAuthored-By: platform / break-glass-audit (none)\n"
+						title:            "chore: record the use of the break-glass of the owners"
+						body: """
+							The daily check found a use of the break-glass of the owners. The record names what happened and when, never who or why; the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. It is closed when an owner has written in its Log whether it was a drill, a real emergency or a misuse.
 
-						"""
-				}},
+							"""
+					}
+				},
 			]
 		}
 	}
@@ -306,11 +312,12 @@ wwwPreviewWorkflow: #Workflow & {
 		services/sites). The name of this workflow is the one that file waits for.
 		"""
 	on: pull_request: paths: ["www/**", ".github/workflows/www-preview.yml", ".github/workflows/site-preview-build.yml"]
+	concurrency: {group: "www-preview-${{ github.event.pull_request.number }}", cancelInProgress: true}
 	permissions: contents: "read"
 	accepts: ["self-repository"]
 	jobs: "build-www": #Call & {
-		reusable:    previewBuildReusable
-		permissions: contents: "read"
+		reusable: previewBuildReusable
+		permissions: contents:     "read"
 		with: "working-directory": "www"
 	}
 }
@@ -323,7 +330,7 @@ wwwPreviewPublishWorkflow: #Workflow & {
 		pull request cannot change what holds the token of the preview bucket, which cannot write the live site.
 		It treats the build as data (ADR 0002 of services/sites).
 		"""
-	on: workflow_run: {workflows: [wwwPreviewWorkflow.name], types: ["completed"]}
+	on: workflow_run:      {workflows: [wwwPreviewWorkflow.name], types: ["completed"]}
 	permissions: contents: "read"
 	accepts: ["self-repository", "dangerous-triggers"]
 	jobs: "publish-www": #Call & {

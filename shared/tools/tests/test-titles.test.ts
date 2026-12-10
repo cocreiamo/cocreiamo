@@ -46,15 +46,15 @@ test("a requirement written with an identifier before its name is read", () => {
 
 test("the titles of the tree include the tests of the node:test runner", () => {
     const dir = mkdtempSync(join(tmpdir(), "titles-"));
-    writeFileSync(join(dir, "a.test.ts"), 'test("test_one", f);\n');
-    writeFileSync(join(dir, "b.node-test.ts"), 'test("test_two", f);\n');
-    writeFileSync(join(dir, "c.ts"), 'test("test_three", f);\n');
-    expect([...testTitles(dir)].toSorted()).toEqual(["test_one", "test_two"]);
+    writeFileSync(join(dir, "a.test.ts"), 'test("case_one", f);\n');
+    writeFileSync(join(dir, "b.node-test.ts"), 'test("case_two", f);\n');
+    writeFileSync(join(dir, "c.ts"), 'test("case_three", f);\n');
+    expect([...testTitles(dir)].toSorted()).toEqual(["case_one", "case_two"]);
 });
 
 test("the titles of the node:test runner alone are those of its files", () => {
     const dir = mkdtempSync(join(tmpdir(), "titles-"));
-    writeFileSync(join(dir, "a.test.ts"), 'test("test_one", f);\n');
-    writeFileSync(join(dir, "b.node-test.ts"), 'test("test_two", f);\n');
-    expect([...nodeTestTitles(dir)]).toEqual(["test_two"]);
+    writeFileSync(join(dir, "a.test.ts"), 'test("case_one", f);\n');
+    writeFileSync(join(dir, "b.node-test.ts"), 'test("case_two", f);\n');
+    expect([...nodeTestTitles(dir)]).toEqual(["case_two"]);
 });

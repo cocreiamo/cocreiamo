@@ -12,6 +12,7 @@ permissions: {}
 jobs:
   record:
     name: Record the failed run
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -45,7 +46,7 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: mise run //:scheduled-failure:record
+        run: mise run //:scheduled-failure:report
         id: record
       - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:

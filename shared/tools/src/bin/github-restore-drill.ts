@@ -1,4 +1,4 @@
-// `mise run github:restore-drill`
+// `mise run github:check-restore`
 // Opens the latest stored backup with the age identity of Secret Manager and checks it, then removes the
 // identity. Needs GOOGLE_ACCESS_TOKEN, RUNNER_TEMP and the variables of check-backup (R2_*).
 import { dirname, resolve } from "node:path";
@@ -23,7 +23,7 @@ await main(async () => {
         parent: process.env["RUNNER_TEMP"] ?? "/tmp",
         call: fetch,
         check: (identityFile, directory) => {
-            stream("node", [check], {
+            stream(process.execPath, [check], {
                 env: { AGE_IDENTITY_FILE: identityFile, TMPDIR: directory },
             });
         },

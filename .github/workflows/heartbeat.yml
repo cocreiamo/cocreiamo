@@ -16,6 +16,7 @@ permissions: {}
 jobs:
   ping:
     name: Ping the heartbeat
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
@@ -35,4 +36,4 @@ jobs:
       - env:
           HEARTBEAT_URLS: ${{ secrets.HEARTBEAT_URLS }}
           CHECK: ${{ inputs.check }}
-        run: mise run //:heartbeat:ping -- "$CHECK"
+        run: mise run //:heartbeat:post -- "$CHECK"

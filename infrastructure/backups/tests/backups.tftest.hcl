@@ -155,7 +155,7 @@ run "test_the_restore_drill_holds_credentials_that_only_read_and_only_main_reach
   assert {
     condition = (
       github_actions_environment_variable.restore_drill["R2_BUCKET"].value == "backup-github" &&
-      github_actions_environment_variable.restore_drill["GOOGLE_SERVICE_ACCOUNT"].value == "backup-restore@cocreiamo-infrastructure.iam.gserviceaccount.com"
+      github_actions_environment_variable.restore_drill["GOOGLE_SERVICE_ACCOUNT"].value == "backup-restore@${var.platform_project}.iam.gserviceaccount.com"
     )
     error_message = "The drill reads the bucket of the organization's backup and becomes the identity that reads the age identity, and no other."
   }
