@@ -8,8 +8,6 @@ lockfile = true
 [tools]
 # The git hook manager (hooks/README.md).
 lefthook = "2.2.4"
-# The shell parser of the hooks that read a command (hooks/lib/commands.sh): its syntax tree as JSON.
-shfmt = "3.14.1"
 
 [env]
 # uv must use the Python pinned above, never one it downloads itself.
@@ -51,9 +49,6 @@ depends = [
   "requirements:check-trace",
   "requirements:check-set",
 ]
-run = [
-  "shellcheck mise-tasks/secrets/check mise-tasks/workflows/check hooks/refuse-recursive-rm-of-temporary-root hooks/refuse-sleep-loop hooks/refuse-bare-python hooks/refuse-github-polling hooks/lib/commands.sh hooks/adapters/claude/pre-bash mise-tasks/components/show mise-tasks/components/promote mise-tasks/components/update-mirror mise-tasks/components/update-imports mise-tasks/security/show-zap-targets mise-tasks/github/export-backup mise-tasks/github/check-backup",
-]
 
 [tasks.test]
 description = "Run the tests that cannot run under Bazel; the others are Bazel targets (bazelisk test //shared:all, and the affected job of ci.yml)"
@@ -62,9 +57,10 @@ run = 'files="$(python3 -I -B mise-tasks/tests/mise_only_files.py)" && uv run --
 
 [tasks.test-coverage]
 description = "Run every test of this folder, the ones Bazel runs too, with the coverage of the statements of mise-tasks/; fails below the floor of pyproject.toml. Slow (8 minutes on 16 vCPU): not part of check; the coverage workflow runs it, with the ratchet"
+depends = ["typed:install"]
 run = [
   'uv run --locked pytest --cov --cov-report=term --cov-report=json:.cache/coverage.json -p no:cacheprovider tests',
-  'python3 -I -B "$SHARED/mise-tasks/coverage/ratchet.py" pytest .cache/coverage.json pyproject.toml',
+  'node "{{config_root}}/tools/src/bin/ratchet.ts" pytest .cache/coverage.json pyproject.toml',
 ]
 
 [tasks.setup]
@@ -73,63 +69,78 @@ run = "mise run setup:install"
 
 [tasks."comments:check"]
 description = "Check that no comment is commented-out code or a to-do without an id (skills/writing-comments/SKILL.md)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:comments_check --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/comments-check.ts"'
 
 [tasks."due:scan"]
 description = "Turn the dates written in files into work records: deadlines, rotations, dispensations, flaky-test expiries, due and future records"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:due_scan --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/due-scan.ts"'
 
 [tasks."branches:check-age"]
 description = "Report the work branches of the remote whose last commit is older than the limit; it deletes none (skills/working-modes/SKILL.md, rule 10)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:branches_check --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/branches-check.ts"'
 
 [tasks."flaky:check"]
 description = "Check the register of flaky tests: each entry has its evidence, an owner work item and an expiry that has not passed"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:flaky_check --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/flaky-check.ts"'
 
 [tasks.generate]
 description = "Generate the files Claude Code reads (.claude/skills, .claude/rules, .claude/agents, CLAUDE.md) from the neutral skills, agents and roles"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- write'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/generate-claude.ts" write'
 
 [tasks."generate:check"]
 description = "Generate again in a temporary directory and fail on any difference with the committed generated files"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:generate_tool -- check'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/generate-claude.ts" check'
 
 [tasks."lots:check"]
 description = "Check the form of the brief and hand-back templates and of the register of lots in flight (skills/running-a-lot/SKILL.md)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- check'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" check'
 
 [tasks."lots:close"]
 description = "Post the close comment of a lot from a file of numbers, refusing anything that is not a known key with a whole number (references/templates/lot-close-comment.md)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- close'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" close'
 
 [tasks."lots:cost"]
 description = "Sum the close comments of the merged lots: tokens, seconds, rounds and findings; reads only"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- cost'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" cost'
 
 [tasks."lots:status"]
 description = "List the open pull requests that are lots: state, checks, failing checks with links, verdict, files shared with another, the pull rule; reads only"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- status'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" status'
 
 [tasks."metrics:report"]
 description = "Print the measures of the way of working, read from the work records and the git history"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/metrics-report.ts"'
 
 [tasks."metrics:series"]
 description = "Append the last complete week of the measures to the time series of the repository (metrics/series.csv)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report -- --series metrics/series.csv'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/metrics-report.ts" --series metrics/series.csv'
 
 [tasks."metrics:series-check"]
 description = "Fail when the history of the time series ever deleted or changed a line"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:metrics_report -- --check-series metrics/series.csv'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/metrics-report.ts" --check-series metrics/series.csv'
 
 [tasks."naming:check"]
 description = "Check that every name of the repository belongs to its class and matches its formula (naming.toml of the organization and of the repository)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:naming_check --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/naming-check.ts"'
 
 [tasks."requirements:language"]
 description = "Check the language of requirement text: vague terms, escape clauses, one shall, passive without an actor"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:language_tool --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/language-tool.ts"'
 
 [tasks."requirements:check-set"]
 description = "Check the requirements as a set: concerns and their framing, assumptions, the records of verifications that are no test, duplicates, contradicting thresholds and the baseline"
@@ -141,52 +152,109 @@ run = 'bazelisk run --run_under="cd $PWD &&" //shared:set_tool -- generate'
 
 [tasks."requirements:check-trace"]
 description = "Check the backward trace with the attributes of every requirement required: type and rationale"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool -- --require-attributes'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/trace-tool.ts" --require-attributes'
 
 [tasks."requirements:trace"]
 description = "Check the backward trace of the requirements: sources, verifications and work items"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:trace_tool --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/trace-tool.ts"'
 
 [tasks."requirements:view"]
 description = "Render the requirements of a repository into one Markdown view (SyRS, or StRS with --item strs), grouped by type"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:view_tool --'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/view-tool.ts"'
 
 [tasks."review:post-findings"]
 description = "Post the findings of a judge as one review of type comment on the head commit of a pull request (skills/judging-a-lot/SKILL.md)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- post-findings'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" post-findings'
 
 [tasks."review:set-verdict"]
 description = "Set the verdict of the judge, the commit status judge/verdict, on the full head commit of a pull request (skills/judging-a-lot/SKILL.md)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:lots_tool -- set-verdict'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" set-verdict'
 
 [tasks."setup:check"]
 description = "Check that the installed adapters of the neutral hooks still match their source: the git hooks and the entry of Claude Code's Bash hook; fails naming what drifted"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:setup_tool -- check'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/setup-tool.ts" check'
 
 [tasks."setup:install"]
 description = "Install the adapters of the neutral hooks in this project: the git hooks (lefthook) and the entry of Claude Code's Bash hook in .claude/settings.json; running it again changes nothing"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:setup_tool -- install'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/setup-tool.ts" install'
 
 [tasks."work:check"]
 description = "Check the work records of work/ (memory/README.md)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- check'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" check'
 
 [tasks."work:claim"]
 description = "Claim an open work record by creating and pushing its branch work/<record>; never forces; fails when the branch exists"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- claim'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" claim'
 
 [tasks."work:index"]
 description = "Write work/INDEX.md from the work records, grouped by state and type (generated where it is read, never committed)"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" index'
 
 [tasks."work:index:check"]
 description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- index --check'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" index --check'
 
 [tasks."work:next"]
 description = "Create the next occurrence of each closed work record that has `every`"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- next'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" next'
 
 [tasks."work:trailers"]
 description = "Check the Authored-By trailer of the commits of a pull request; warns, fails only with --strict"
-run = 'bazelisk run --run_under="cd $PWD &&" //shared:work_tool -- trailers'
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" trailers'
+
+[tasks."components:show"]
+description = "Print components=<JSON list> of the components with a Bazel target a change affects, between its merge base with a revision and HEAD; checks=<JSON list of {folder, task}>; with --tests, also tests=<the affected test targets>"
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/components-show.ts"'
+
+[tasks."components:promote"]
+description = "Advance green/<folder> to HEAD when the tests of the component and of the components it depends on pass"
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/components-promote.ts"'
+
+[tasks."components:update-imports"]
+description = "Import the pull requests a maintainer labelled on a component's public mirror into pull requests on the monorepo, and close those already merged (copy.bara.sky at the root)"
+depends = ["typed:install"]
+tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" }, "github:cli/cli" = "v2.106.1" }
+run = 'node "{{config_root}}/tools/src/bin/components-update-imports.ts"'
+
+[tasks."components:update-mirror"]
+description = "Mirror a component folder from its green ref to its public repository with Copybara (copy.bara.sky at the root)"
+depends = ["typed:install"]
+tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }
+run = 'node "{{config_root}}/tools/src/bin/components-update-mirror.ts"'
+
+[tasks."github:export-backup"]
+description = "Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest; checked, then encrypted with age before upload"
+depends = ["typed:install"]
+tools = { "github:cli/cli" = "v2.106.1", "pipx:github-backup" = "0.69.1", "github:FiloSottile/age" = "v1.3.1" }
+run = 'node "{{config_root}}/tools/src/bin/github-export-backup.ts"'
+
+[tasks."github:check-backup"]
+description = "Restore the latest backup of the organization from Cloudflare R2 and check it: decrypt with the founder's age identity, then sha256, git fsck, ref counts, JSON"
+depends = ["typed:install"]
+tools = { "github:FiloSottile/age" = "v1.3.1" }
+run = 'node "{{config_root}}/tools/src/bin/github-check-backup.ts"'
+
+[tasks."factory:dispatch"]
+description = "Start the runs of the work records the factory may start, under the daily cap"
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/dispatch.ts"'
+
+[tasks."security:show-zap-targets"]
+description = "Print targets=<JSON list> of the public URLs the ZAP baseline scans: the audience of each Worker's wrangler.jsonc, and the URLs of the sites in ZAP_SITE_URLS"
+depends = ["typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/show-zap-targets.ts"'

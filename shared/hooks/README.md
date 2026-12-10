@@ -4,23 +4,18 @@ The checks that stand between an agent or a person and a mistake, written once, 
 
 ## The contract
 
-A hook is a plain executable file at the top of this directory, one check each.
+A hook is one TypeScript binary, `tools/src/bin/hook-<name>.ts`, run as `node shared/tools/src/bin/hook-<name>.ts` from the repository root; its judgement is a `Hook` of `tools/src/lib/hooks.ts` (a name and a function of the parsed commands), and `HOOKS` there is the list the adapter asks, in order.
 
-| Line | Content                                                                                          |
-| ---- | ------------------------------------------------------------------------------------------------ |
-| 1    | a shebang                                                                                        |
-| 2    | `# input: command` (the command text on standard input) or `# input: files` (paths as arguments) |
+- The command text is on standard input. Exit 0 allows. Exit 2 refuses, with one line on standard error that says what was refused and what to do. Any other status means the hook itself failed, and the adapter treats it as a refusal.
+- An empty command is allowed, with no output and without running the parser.
+- A hook knows nothing of any vendor: it reads no tool's JSON and names no tool in its reason. Only the adapter (`tools/src/lib/hook-adapter.ts`) reads a tool's JSON, takes only the command, never a description.
+- `tools/src/lib/shell-commands.ts` is what hooks share; it is not a hook. No hook of the kind files exists yet.
 
-- Exit 0 allows. Exit 2 refuses, with one line on standard error that says what was refused and what to do. Any other status means the hook itself failed, and an adapter treats it as a refusal.
-- An empty command is allowed, with no output.
-- A hook knows nothing of any vendor: it reads no tool's JSON and names no tool in its reason. An adapter passes only the command, never a description.
-- `lib/` holds what hooks share by sourcing; it is not a hook. No hook of the kind `files` exists yet.
-
-`mise run test` finds every hook here and requires the line 2, the empty input, and a test with its `_detects_violation` companion.
+`tools/tests/tree/hooks.test.ts` requires, for every hook of `HOOKS`, its binary, the empty input and a table of refused and allowed commands with its `_detects_violation` companion.
 
 ## How a command is read
 
-`lib/commands.sh` gives the command text to the adopted shell parser (shfmt, its syntax tree as JSON, pinned in `mise.toml`) and `lib/commands.jq` walks the tree. A hook judges the commands of that tree, never the raw text: a phrase inside a commit message, a search pattern, a here-document or a comment is data. The walk finds commands in every branch, block, subshell, function body and command substitution, and knows exactly which are inside a for, while or until loop (the condition and the body, never what follows). Line continuations are the parser's. The script of `bash -c` and `sh -c` and the words of `eval` are read the same way, and so is the command after the wrappers `sudo`, `env`, `nohup`, `command`, `exec`, `nice`, `ionice`, `stdbuf`, `setsid`, `timeout`, `xargs` and `watch` (which counts as a loop), with their options, long and short; `env -S` string and `watch "command line"` are read as command lines. An unquoted backslash is removed as a shell removes it (`\rm` is `rm`). A text that is not valid shell is refused, because nothing can be judged.
+`tools/src/lib/shell-commands.ts` gives the command text to the adopted shell parser (shfmt, its syntax tree as JSON, pinned in `mise.toml`), reads the tree into typed values and walks it. A hook judges the commands of that tree, never the raw text: a phrase inside a commit message, a search pattern, a here-document or a comment is data. The walk finds commands in every branch, block, subshell, function body and command substitution, and knows exactly which are inside a for, while or until loop (the condition and the body, never what follows). Line continuations are the parser's. The script of `bash -c` and `sh -c` and the words of `eval` are read the same way, and so is the command after the wrappers `sudo`, `env`, `nohup`, `command`, `exec`, `nice`, `ionice`, `stdbuf`, `setsid`, `timeout`, `xargs` and `watch` (which counts as a loop), with their options, long and short; `env -S` string and `watch "command line"` are read as command lines. An unquoted backslash is removed as a shell removes it (`\rm` is `rm`). A text that is not valid shell, a parser that fails or says nothing, or a tree of a shape not expected, is refused, because nothing can be judged. The adapter reads the command once and gives the same commands to every hook.
 
 What is not seen, and is for the reviewer:
 
@@ -43,14 +38,14 @@ A rule about words alone (a forbidden command or flag) belongs in the rule file 
 
 ## The adapters
 
-| Tool        | Adapter                                           | Installed by                                                              |
-| ----------- | ------------------------------------------------- | ------------------------------------------------------------------------- |
-| Claude Code | `hooks/adapters/claude/pre-bash`, called in place | `mise run setup`: one entry in the committed `.claude/settings.json`      |
-| git         | `lefthook.yml`, run by lefthook                   | `mise run setup`: `lefthook install`; it runs `git diff --cached --check` |
+| Tool        | Adapter                                         | Installed by                                                              |
+| ----------- | ----------------------------------------------- | ------------------------------------------------------------------------- |
+| Claude Code | `tools/src/bin/hook-pre-bash.ts`, run by `node` | `mise run setup`: one entry in the committed `.claude/settings.json`      |
+| git         | `lefthook.yml`, run by lefthook                 | `mise run setup`: `lefthook install`; it runs `git diff --cached --check` |
 
 `mise run setup` is idempotent; `mise run setup:check` fails, naming what drifted, when an installed adapter no longer matches its source. Where a repository generates its `.claude/settings.json`, the generator writes the same entry and `setup:check` finds it missing when it does not. A product calls `shared/mise-tasks/setup/install` and writes its own `lefthook.yml` with the same calls by the path `shared/hooks/...`. The file `.claude/settings.local.json` stays for what a person overrides for themselves.
 
-To call the hooks from the user settings of Claude Code, point the Bash PreToolUse hook at `hooks/adapters/claude/pre-bash` of a checkout of this repository. The adapter finds `hooks/` two directories above itself; `COCREIAMO_HOOKS_DIR` names another directory. An input that is not the JSON object the tool sends is refused, not let through. The adapter runs every hook without `BASH_ENV` and `ENV`: a guard does not run the startup code of the person's shell. Measured on 2026-11-30 with an nvm script in `BASH_ENV`, one adapter call of a short command took about 1.04 s with the hooks inheriting it, 0.45 s now, and 0.27 s when the caller has none; the cost grows with every hook and command.
+To call the hooks from the user settings of Claude Code, point the Bash PreToolUse hook at `node <checkout>/shared/tools/src/bin/hook-pre-bash.ts` of a checkout of this repository; `node` must be on the path of Claude Code. An input that is not the JSON object the tool sends is refused, not let through. There is no shell in the call: the startup scripts of a person's shell (`BASH_ENV`, `ENV`) are never run, and the parser starts once for all the hooks.
 
 ## Why lefthook, why shfmt
 

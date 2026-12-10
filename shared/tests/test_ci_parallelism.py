@@ -1,62 +1,14 @@
-"""What lets the checks and the runs of the commit moment go together: the critical path of
-the runs, checks that wait for nothing, generated files that no two changes edit, and Bazel
+"""What lets the checks of the commit moment go together: checks that wait for nothing, generated files that no two changes edit, and Bazel
 started from one environment. Each companion feeds the check a realistic violation."""
 
 import re
 import subprocess
 import tomllib
 
-import critical_path as cp
-from sysml_model import ROOT, thresholds
+from sysml_model import ROOT
 
 MONOREPO = ROOT.parent
 SKIPPED = {"third_party", "node_modules", ".cache", ".worktrees", ".git", ".claude"}
-
-
-# ---- criticalPathOfTheCommitMomentWithinBudget -------------------------------------
-
-
-def run_of(seconds):
-    return {
-        "startedAt": "2026-12-04T13:03:13Z",
-        "jobs": [
-            {"completedAt": "2026-12-04T13:03:40Z"},
-            {"completedAt": f"2026-12-04T13:{3 + (13 + seconds) // 60:02d}:{(13 + seconds) % 60:02d}Z"},
-        ],
-    }  # fmt: skip
-
-
-def weekly_runs_the_check(weekly, tasks):
-    """The scheduled workflow calls the task that measures, and the task exists."""
-    faults = []
-    if "ci:check-critical-path" not in tasks:
-        faults.append("no task measures the critical path")
-    if "task: ci:check-critical-path" not in weekly:
-        faults.append("no scheduled job measures the critical path")
-    return faults
-
-
-def test_critical_path_of_the_commit_moment_within_budget(model):
-    value, unit = thresholds(model)["criticalPathOfTheCommitMomentWithinBudget"][
-        "maxCriticalPathSeconds"
-    ]
-    assert unit == "s", "the budget is a duration in seconds"
-    assert cp.BUDGET_SECONDS == int(value), "the default of the check is the threshold"
-    # The budget of the commit moment is the same number as the one of its jobs.
-    assert int(value) == int(thresholds(model)["R23"]["maxCommitMomentSeconds"][0])
-    tasks = tomllib.loads((MONOREPO / "mise.toml").read_text())["tasks"]
-    weekly = (MONOREPO / ".github" / "workflows" / "weekly.yml").read_text()
-    assert weekly_runs_the_check(weekly, tasks) == []
-
-
-def test_critical_path_of_the_commit_moment_within_budget_detects_violation():
-    assert cp.critical_path_seconds(run_of(284)) == 284
-    assert cp.path_faults([run_of(284), run_of(295), run_of(290)], 300) == []
-    assert cp.path_faults([run_of(301), run_of(302), run_of(310)], 300)
-    assert cp.path_faults([], 300)
-    # One slow run does not fail the median; a slow median does.
-    assert cp.path_faults([run_of(284), run_of(400), run_of(290)], 300) == []
-    assert weekly_runs_the_check("", {})
 
 
 # ---- checkTasksNeedNoOrder ----------------------------------------------------------

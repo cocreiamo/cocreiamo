@@ -1,6 +1,7 @@
 # The workspaces of the monorepo, as the "workspaces" of package.json lists them; pnpm-lock.yaml is imported from package-lock.json.
 packages:
   - shared/core
+  - shared/tools
   - services/build-cache
   - services/sites
   - services/status

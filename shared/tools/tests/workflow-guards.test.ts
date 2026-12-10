@@ -1,0 +1,394 @@
+// The guard checks of the workflows: what no workflow may do, and what an agent workflow must do.
+// Each check runs on the workflows of this repository (tests/tree/workflow-guards.test.ts) and finds
+// nothing; its companion hands it a deliberately wrong workflow and expects the fault to be named.
+import { expect } from "vitest";
+
+import { verifies } from "../../core/src/testing.ts";
+import {
+    allowedPatterns,
+    faultsOf,
+    type GuardName,
+} from "../src/lib/workflow-guards.ts";
+
+export const GOOD = `name: Good
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - env:
+          TITLE: \${{ github.event.head_commit.message }}
+        run: echo "$TITLE"
+`;
+export const GOOD_AGENT = `name: Agent
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  write:
+    if: vars.AGENTS_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: writer
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: \${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - env:
+          TASK: \${{ inputs.task }}
+        run: echo "$TASK"
+`;
+
+export function holds(guard: GuardName): void {
+    expect(faultsOf(guard, "good.yml", GOOD)).toEqual([]);
+    expect(faultsOf(guard, "agent-good.yml", GOOD_AGENT)).toEqual([]);
+}
+const wrong = (
+    guard: GuardName | "allowedActions",
+    name: string,
+    text: string,
+    patterns?: readonly string[],
+): void => {
+    expect(faultsOf(guard, name, text, patterns).length, text).toBeGreaterThan(
+        0,
+    );
+};
+const right = (guard: GuardName, name: string, text: string): void => {
+    expect(faultsOf(guard, name, text)).toEqual([]);
+};
+
+verifies(
+    "workflowsNeverRunOnPullRequestTarget",
+    () => holds("pullRequestTarget"),
+    () => {
+        wrong(
+            "pullRequestTarget",
+            "bad.yml",
+            GOOD.replace("  push:\n", "  pull_request_target:\n"),
+        );
+        wrong(
+            "pullRequestTarget",
+            "bad.yml",
+            GOOD.replace("on:\n  push:\n", "on: [push, pull_request_target]\n"),
+        );
+        wrong("pullRequestTarget", "bad.yml", "name: x\nnot a key\n");
+    },
+);
+
+verifies(
+    "workflowShellHoldsNoExpression",
+    () => holds("shellExpression"),
+    () => {
+        wrong(
+            "shellExpression",
+            "bad.yml",
+            GOOD.replace(
+                'run: echo "$TITLE"',
+                "run: echo ${{ github.event.pull_request.title }}",
+            ),
+        );
+        wrong(
+            "shellExpression",
+            "bad.yml",
+            GOOD.replace(
+                'run: echo "$TITLE"',
+                "run: |\n          echo start\n          echo ${{ inputs.x }}",
+            ),
+        );
+        wrong(
+            "shellExpression",
+            "bad.yml",
+            GOOD.replace(
+                'run: echo "$TITLE"',
+                `uses: actions/github-script@${"a".repeat(40)}\n        with:\n          script: |\n            core.info('\${{ github.event.issue.title }}')`,
+            ),
+        );
+    },
+);
+
+verifies(
+    "workflowsDeclareMinimalPermissions",
+    () => holds("permissions"),
+    () => {
+        const top = "permissions:\n  contents: read\njobs";
+        wrong("permissions", "bad.yml", GOOD.replace(top, "jobs"));
+        wrong(
+            "permissions",
+            "bad.yml",
+            GOOD.replace(top, "permissions: write-all\njobs"),
+        );
+        wrong(
+            "permissions",
+            "bad.yml",
+            GOOD.replace(top, "permissions: read-all\njobs"),
+        );
+        wrong(
+            "permissions",
+            "bad.yml",
+            GOOD.replace("    permissions:\n      contents: read\n", ""),
+        );
+        wrong(
+            "permissions",
+            "bad.yml",
+            GOOD.replace(
+                "    permissions:\n      contents: read\n",
+                "    permissions: write-all\n",
+            ),
+        );
+    },
+);
+
+verifies(
+    "everyJobHasTimeout",
+    () => holds("timeout"),
+    () => {
+        wrong(
+            "timeout",
+            "bad.yml",
+            GOOD.replace("    timeout-minutes: 5\n", ""),
+        );
+        right(
+            "timeout",
+            "good.yml",
+            GOOD.replace(
+                "    runs-on: ubuntu-24.04\n    timeout-minutes: 5\n",
+                "    uses: ./.github/workflows/x.yml\n",
+            ),
+        );
+    },
+);
+
+verifies(
+    "agentJobsNeverCheckOutPullRequestCode",
+    () => holds("agentCheckout"),
+    () => {
+        const branch = "${{ github.event.repository.default_branch }}";
+        const head = GOOD_AGENT.replace(
+            branch,
+            "${{ github.event.pull_request.head.sha }}",
+        );
+        wrong("agentCheckout", "agent-bad.yml", head);
+        wrong(
+            "agentCheckout",
+            "agent-bad.yml",
+            GOOD_AGENT.replace(`ref: ${branch}`, "repository: someone/fork"),
+        );
+        wrong(
+            "agentCheckout",
+            "agent-bad.yml",
+            GOOD_AGENT.replace("  workflow_dispatch:\n", "  pull_request:\n"),
+        );
+        const secret = GOOD_AGENT.replace(
+            "    environment: writer\n",
+            "",
+        ).replace(
+            "      - env:\n          TASK",
+            "      - env:\n          KEY: ${{ secrets.AGENT_KEY }}\n          TASK",
+        );
+        wrong(
+            "agentCheckout",
+            "agent-bad.yml",
+            secret.replace("default_branch", "head_ref"),
+        );
+        right("agentCheckout", "bad.yml", head);
+    },
+);
+
+verifies(
+    "agentJobsReadKillSwitch",
+    () => holds("killSwitch"),
+    () => {
+        wrong(
+            "killSwitch",
+            "agent-bad.yml",
+            GOOD_AGENT.replace("    if: vars.AGENTS_ENABLED == 'true'\n", ""),
+        );
+        wrong(
+            "killSwitch",
+            "agent-bad.yml",
+            GOOD_AGENT.replace("'true'", "'false'"),
+        );
+        right(
+            "killSwitch",
+            "bad.yml",
+            GOOD_AGENT.replace("    if: vars.AGENTS_ENABLED == 'true'\n", ""),
+        );
+    },
+);
+
+verifies(
+    "workflowsRunOnStandardHostedRunners",
+    () => holds("hostedRunner"),
+    () => {
+        for (const runner of [
+            "ubuntu-latest-16-cores",
+            "self-hosted",
+            "${{ matrix.os }}",
+        ])
+            wrong(
+                "hostedRunner",
+                "bad.yml",
+                GOOD.replace("runs-on: ubuntu-24.04", `runs-on: ${runner}`),
+            );
+        wrong(
+            "hostedRunner",
+            "bad.yml",
+            GOOD.replace("    runs-on: ubuntu-24.04\n", ""),
+        );
+    },
+);
+
+export const REQUIRED = `name: Checks
+on:
+  pull_request:
+  merge_group:
+permissions: {}
+jobs:
+  required:
+    if: always()
+    needs: [build]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - run: "true"
+`;
+
+verifies(
+    "requiredChecksRunInTheMergeQueueAndAreNeverSkipped",
+    () => {
+        holds("mergeQueue");
+        right("mergeQueue", "checks.yml", REQUIRED);
+    },
+    () => {
+        for (const bad of [
+            REQUIRED.replace("  merge_group:\n", ""),
+            REQUIRED.replace("  pull_request:\n", ""),
+            REQUIRED.replace("    if: always()\n", ""),
+            REQUIRED.replace("if: always()", "if: success()"),
+        ])
+            wrong("mergeQueue", "checks.yml", bad);
+    },
+);
+
+const HARDEN =
+    "      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0\n        with:\n          egress-policy: audit\n";
+const HARDENED = GOOD.replace("    steps:\n", `    steps:\n${HARDEN}`);
+
+verifies(
+    "everyJobHardensItsRunnerFirst",
+    () => {
+        right("hardenedRunner", "good.yml", HARDENED);
+        right(
+            "hardenedRunner",
+            "good.yml",
+            "name: Caller\non:\n  push:\njobs:\n  build:\n    uses: ./.github/workflows/x.yml\n",
+        );
+    },
+    () => {
+        wrong("hardenedRunner", "bad.yml", GOOD);
+        wrong(
+            "hardenedRunner",
+            "bad.yml",
+            GOOD.replace(
+                "    steps:\n",
+                `    steps:\n      - run: echo hello\n${HARDEN}`,
+            ),
+        );
+        wrong(
+            "hardenedRunner",
+            "bad.yml",
+            HARDENED.replace(
+                "          egress-policy: audit\n",
+                "          disable-sudo: true\n",
+            ),
+        );
+    },
+);
+
+const LISTED = [
+    "jdx/mise-action@*",
+    "google/osv-scanner-action/osv-scanner-action@*",
+    "step-security/harden-runner@*",
+];
+const TF =
+    'patterns_allowed = [\n  "a/b@*",\n  "c/d/e@*",\n]\nother = ["x/y@*"]\n';
+
+verifies(
+    "everyActionIsOnTheOrganizationsAllowedList",
+    () => {
+        const ours =
+            HARDENED +
+            "      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0\n" +
+            "      - uses: google/osv-scanner-action/osv-scanner-action@32d3cd48 # v2.7.1\n" +
+            "      - uses: actions/checkout@3d3c42e5 # v7.0.1\n" +
+            "      - uses: ./local\n";
+        expect(faultsOf("allowedActions", "good.yml", ours, LISTED)).toEqual(
+            [],
+        );
+        expect(allowedPatterns(TF)).toEqual(["a/b@*", "c/d/e@*"]);
+    },
+    () => {
+        const faults = faultsOf(
+            "allowedActions",
+            "bad.yml",
+            `${HARDENED}      - uses: someone/else@0123456789abcdef # v1\n`,
+            LISTED,
+        );
+        expect(faults).toHaveLength(1);
+        expect(faults[0]).toContain("someone/else");
+        expect(faults[0]).toContain("patterns_allowed");
+        wrong(
+            "allowedActions",
+            "bad.yml",
+            `${HARDENED}      - uses: google/osv-scanner-action@0123456789abcdef # v1\n`,
+            LISTED,
+        );
+    },
+);
+
+verifies(
+    "parsersAreFuzzedOnChangeAndWeekly",
+    () => {
+        holds("pullRequestTarget");
+    },
+    () => {
+        // Any text is either read or reported as unreadable, and nothing else may escape (the fuzz target of the old Python reader).
+        for (const blob of [
+            "",
+            "- - -",
+            "a:\n  - b:\n -c",
+            "{[",
+            "|\n",
+            "? x",
+            "a: |\n",
+            "\u0000[{:- #'\"\t",
+        ])
+            expect(() => faultsOf(null, "fuzz.yml", blob, [])).not.toThrow();
+        expect(faultsOf(null, "bad.yml", "- a\n- b\n")[0]).toContain(
+            "cannot be read",
+        );
+        for (let at = 0; at < GOOD.length; at += 17) {
+            expect(() =>
+                faultsOf(null, "fuzz.yml", GOOD.slice(0, at), []),
+            ).not.toThrow();
+            expect(() =>
+                faultsOf(
+                    null,
+                    "fuzz.yml",
+                    `${GOOD.slice(0, at)}\u0000[{:- #'"\t${GOOD.slice(at + 1)}`,
+                    [],
+                ),
+            ).not.toThrow();
+        }
+    },
+);

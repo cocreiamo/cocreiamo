@@ -639,7 +639,7 @@ id = "BP-interfaces_current"
 level = "silver"
 title = "Interface documentation is current"
 verify = "manual"
-evidence = "shared/mise-tasks/interfaces"
+evidence = "shared/tools/src/bin/interfaces-check.ts"
 
 [[item]]
 id = "BP-automated_integration_testing"

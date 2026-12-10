@@ -32,7 +32,7 @@ export function requirementsOf(root: string): { name: string; file: string }[] {
     const found: { name: string; file: string }[] = [];
     for (const path of walk(root)) {
         for (const match of readFileSync(path, "utf8").matchAll(
-            /^\s*requirement\s+(?!def\b)([A-Za-z][A-Za-z0-9]*)\s*[{:]/gm,
+            /^\s*requirement\s+(?:<[^>]*>\s*)?(?!def\b)([A-Za-z][A-Za-z0-9]*)\s*[{:]/gm,
         )) {
             found.push({ name: match[1] ?? "", file: relative(root, path) });
         }
