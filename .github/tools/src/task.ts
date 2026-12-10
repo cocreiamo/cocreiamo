@@ -1,6 +1,6 @@
 // Running a task of mise whose name and arguments come from the inputs of a workflow (the `check.yml`
 // of every folder), and handing the lines it prints, as `name=value`, to the outputs of the step.
-import { spawnSync } from "../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../shared/core/src/process.ts";
 
 import { InputError } from "./standalone.ts";
 
@@ -50,9 +50,8 @@ export function runTask(
     command: { program: string; args: string[] },
     capture: boolean,
 ): TaskResult {
-    const result = spawnSync(command.program, command.args, {
+    const result = commandRunner.run(command.program, command.args, {
         stdio: ["inherit", capture ? "pipe" : "inherit", "inherit"],
-        encoding: "utf8",
         maxBuffer: 256 * 1024 * 1024,
     });
     if (result.error !== undefined) {

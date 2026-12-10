@@ -2,7 +2,7 @@
 // Worker. A component is built only when no adopted tool, official schema, maintained open-source
 // tool or named pattern fits; the entry says what was considered and the verdict
 // (shared/skills/adopting-before-building/SKILL.md). The contract test
-// shared/tools/tests/in-house.test.ts fails on a component with no entry, an entry that points at
+// shared/tools/tests/tree/in-house.test.ts fails on a component with no entry, an entry that points at
 // nothing, and an entry under review past its next_check.
 package facts
 
@@ -78,6 +78,7 @@ inHouse: {
 	"infrastructure/tools/src/bin/adopt-draft.ts":                        _seed & {purpose: "The typed command adopt-draft of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts":               _seed & {purpose: "The typed command audit-fetch-edge-log of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/bootstrap.ts":                          _seed & {purpose: "The typed command bootstrap of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/caches-prepare.ts":                     _seed & {purpose: "Creates the cache folders the [env] of infrastructure/mise.toml names, which OpenTofu refuses to start without"}
 	"infrastructure/tools/src/bin/cells-generate-inputs.ts":              _seed & {purpose: "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/cells-generate-scaffold.ts":            _seed & {purpose: "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census"}
 	"infrastructure/tools/src/bin/code-test.ts":                          _seed & {purpose: "The typed command code-test of infrastructure/tools; purpose to be written by the census"}
@@ -136,11 +137,22 @@ inHouse: {
 			{name: "a custom driver per file kind, written in code", url: "https://git-scm.com/docs/gitattributes#_defining_a_custom_merge_driver", read: "2026-12-10"},
 		]
 	}
-	"shared/tools/src/bin/metrics-report.ts":     _seed & {purpose: "The typed command metrics-report of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/naming-check.ts":       _seed & {purpose: "The typed command naming-check of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/ratchet.ts":            _seed & {purpose: "The typed command ratchet of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/readiness-report.ts":   _seed & {purpose: "The typed command readiness-report of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/schemas-check.ts":      _seed & {purpose: "The typed command schemas-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/metrics-report.ts":   _seed & {purpose: "The typed command metrics-report of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/naming-check.ts":     _seed & {purpose: "The typed command naming-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/ratchet.ts":          _seed & {purpose: "The typed command ratchet of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/readiness-report.ts": _seed & {purpose: "The typed command readiness-report of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/schemas-check.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Discovers the configuration files that must have a schema, checks that shared/schemas/map.toml governs each and that each of its patterns matches, and validates every governed file against its schema"
+		reason:     "the validation is adopted: Ajv, the library shared/core already validates records with, and jsonc-parser for the files with comments; what is built is only the discovery of the files that must be governed and the reading of the map, which no validator knows. check-jsonschema did the same validation but needs Python, which the monorepo no longer installs, and ajv-cli takes one schema per call with no map"
+		alternatives: [
+			{name: "check-jsonschema", url: "https://check-jsonschema.readthedocs.io/en/stable/usage.html", read: "2026-12-10"},
+			{name: "Ajv (library)", url: "https://ajv.js.org/api.html", read: "2026-12-10"},
+			{name: "ajv-cli", url: "https://github.com/ajv-validator/ajv-cli#readme", read: "2026-12-10"},
+			{name: "the REUSE tool, run from its official image, for licenses:check (no in-house component)", url: "https://reuse.software/dev/", read: "2026-12-10"},
+		]
+	}
 	"shared/tools/src/bin/secrets-check.ts":      _seed & {purpose: "The typed command secrets-check of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/service-generate.ts":   _seed & {purpose: "The typed command service-generate of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/set-tool.ts":           _seed & {purpose: "The typed command set-tool of shared/tools; purpose to be written by the census"}
@@ -148,8 +160,8 @@ inHouse: {
 	"shared/tools/src/bin/show-zap-targets.ts":   _seed & {purpose: "The typed command show-zap-targets of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/sysml-check.ts":        _seed & {purpose: "The typed command sysml-check of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/sysml-export.ts":       _seed & {purpose: "The typed command sysml-export of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/tofu-test.ts":          _seed & {purpose: "The typed command tofu-test of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/third-party-update.ts": _seed & {purpose: "The typed command third-party-update of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/tofu-test.ts":          _seed & {purpose: "The typed command tofu-test of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/trace-tool.ts":         _seed & {purpose: "The typed command trace-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/view-tool.ts":          _seed & {purpose: "The typed command view-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/work-tool.ts":          _seed & {purpose: "The typed command work-tool of shared/tools; purpose to be written by the census"}

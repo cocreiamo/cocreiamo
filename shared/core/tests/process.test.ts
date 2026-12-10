@@ -7,6 +7,7 @@ import {
     commandRunner,
     cleanEnvironment,
     cleanPath,
+    realNode,
     resolveProgram,
     run,
     spawn,
@@ -33,7 +34,9 @@ describe("the one place a program is started", () => {
     });
 
     test("node is the Node that runs, any other name is found once on the PATH", () => {
-        expect(resolveProgram("node", "/usr/bin")).toBe(process.execPath);
+        expect(resolveProgram("node", "/usr/bin")).toBe(realNode());
+        expect(resolveProgram(process.execPath, "/usr/bin")).toBe(realNode());
+        expect(realNode()).not.toMatch(/node_bin\/node$/);
         expect(resolveProgram("sh", "/usr/bin:/bin")).toMatch(/\/sh$/);
         expect(resolveProgram("no-such-program", "/usr/bin")).toBe(
             "no-such-program",
@@ -102,5 +105,14 @@ describe("the port and its fake", () => {
             commandRunner.run(process.execPath, ["-e", "console.log(1)"])
                 .stdout,
         ).toBe("1\n");
+    });
+
+    test("a stream given to the parent reads as empty text, never as null", () => {
+        const result = commandRunner.run(process.execPath, ["-e", ""], {
+            stdio: "ignore",
+        });
+        expect(result.status).toBe(0);
+        expect(result.stdout).toBe("");
+        expect(result.stderr).toBe("");
     });
 });

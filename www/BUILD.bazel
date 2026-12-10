@@ -10,6 +10,7 @@ js_test(
     data = [
         ":files",
         ":node_modules",
+        "//shared/core:process",
     ],
     entry_point = "test_main.ts",
     size = "large",

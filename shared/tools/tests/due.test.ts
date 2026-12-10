@@ -1,4 +1,4 @@
-import { execFileSync, spawnSync } from "../../core/src/process.ts";
+import { commandRunner } from "../../core/src/process.ts";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -77,9 +77,7 @@ const sourcesOf = (made: readonly (readonly [string, string])[]): string[] =>
     made.map(([, content]) => String(fieldsOf(content)["source"])).toSorted();
 
 function runScan(root: string, ...args: string[]) {
-    return spawnSync(process.execPath, [BIN, "--root", root, ...args], {
-        encoding: "utf8",
-    });
+    return commandRunner.run(process.execPath, [BIN, "--root", root, ...args]);
 }
 
 verifies(
@@ -221,11 +219,21 @@ verifies(
         );
         expect(made[0]?.[1]).toContain("Do it.");
         const workTool = join(import.meta.dirname, "../src/bin/work-tool.ts");
-        execFileSync(
-            process.execPath,
-            [workTool, "next", "--root", root, "--today", "2026-12-03"],
-            { stdio: "pipe" },
-        );
+        const next = [
+            workTool,
+            "next",
+            "--root",
+            root,
+            "--today",
+            "2026-12-03",
+        ];
+        const ran = commandRunner.run(process.execPath, next, {
+            stdio: "pipe",
+        });
+        if (ran.status !== 0)
+            throw new Error(
+                `${process.execPath} ${next.join(" ")} failed: ${ran.stderr}`,
+            );
         expect(nextRecords(readRecords(root), TODAY), "written once").toEqual(
             [],
         );

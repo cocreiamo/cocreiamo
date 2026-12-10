@@ -2,7 +2,11 @@
 // the monorepo that calls it, the slow measurements and the weekly checks.
 package pipeline
 
-import "cocreiamo.dev/monorepo/shared/ci"
+import (
+	"list"
+
+	"cocreiamo.dev/monorepo/shared/ci"
+)
 
 // check.yml: sets up the tool runner, installs the tools of one folder from its lock file and runs one task.
 checkReusable: ci.#Reusable & {
@@ -107,6 +111,11 @@ checkWorkflow: #Workflow & {
 	with: "mise-version":  miseVersion
 }
 
+// The speed rule of a job of the folders (the threshold maxCommitMomentSeconds of the model); a job never gets a larger budget: a suite longer than it is split into parallel jobs.
+_folderMinutes: 5
+// The parallel jobs the tests of shared/ are split into, so that each fits _folderMinutes.
+_sharedTestShards: 4
+
 _ciConcurrency: ci.#Concurrency & {group: "ci-${{ github.event.pull_request.number || github.sha }}", cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
 
 ciWorkflow: #Workflow & {
@@ -139,7 +148,7 @@ ciWorkflow: #Workflow & {
 			steps: [
 				harden,
 				// A skipped job is a component the change did not reach.
-				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "folders, whole-tree, www-site"}},
+				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "folders, www-site"}},
 			]
 		}
 		// The plan of the units a change touches (plan.yml): it succeeds saying so when there is nothing to plan, so a red plan is the only reason it blocks. It runs in the merge queue too.
@@ -171,7 +180,7 @@ ciWorkflow: #Workflow & {
 		root:            #Check & {with: {folder: ".", task: "root:check", "timeout-minutes": 10}}
 		links:           #Check & {with: {folder: ".", task: "links:check", "timeout-minutes": 10}}
 		vulnerabilities: #Check & {with: {folder: ".", task: "vulnerabilities:scan", "timeout-minutes": 15}}
-		// The checks of each affected component that are not yet Bazel targets: the model, the lint, the trace. A folder with the task `static:check` (shared/) is two jobs, its checks and its tests, which run together; each has the whole budget.
+		// The checks of each affected component that are not yet Bazel targets: the model, the lint, the trace. A folder with the task `static:check` (shared/) runs only those here; its tests are `whole-tree`.
 		folders: #Check & {
 			needs:    ["changes"]
 			"when":   "needs.changes.outputs.components != '[]'"
@@ -181,19 +190,19 @@ ciWorkflow: #Workflow & {
 				task:                 "${{ matrix.task }}"
 				"cache-path":         "shared/.cache/sysml-pilot"
 				"cache-key-variable": "SYSML_PILOT_VERSION"
-				"timeout-minutes":    5
+				"timeout-minutes":    _folderMinutes
 			}
 		}
-		// The tests of shared/ that start Bazel (its `test` task) read the model and files of the whole tree, which no change of another folder names; when `folders` does not check shared/, this job runs them, so every change runs them.
+		// The tests of shared/ (its `test` task) read the model and files of the whole tree, which no change of another folder names, so every change runs them, without waiting for `changes`. One run is longer than the budget of a folder job, so vitest splits the test files across parallel jobs (`--shard`).
 		"whole-tree": #Check & {
-			needs:  ["changes"]
-			"when": "${{ !contains(fromJSON(needs.changes.outputs.components), 'shared') }}"
+			strategy: {matrix: shard: list.Range(1, _sharedTestShards+1, 1)}
 			with: {
 				folder:               "shared"
 				task:                 "test"
+				arguments:            "--shard=${{ matrix.shard }}/\(_sharedTestShards)"
 				"cache-path":         "shared/.cache/sysml-pilot"
 				"cache-key-variable": "SYSML_PILOT_VERSION"
-				"timeout-minutes":    5
+				"timeout-minutes":    _folderMinutes
 			}
 		}
 		// The site of www: built, tested and checked by the workflow of a site, which publishes it on a push to main from the Environment only main enters (its token is handed over by the sites unit).

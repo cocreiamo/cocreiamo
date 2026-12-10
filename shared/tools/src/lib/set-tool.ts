@@ -4,7 +4,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join, relative, resolve } from "node:path";
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 
 import { parse as parseToml } from "smol-toml";
 
@@ -657,7 +657,7 @@ export function renderUnframed(names: readonly string[]): string {
 // ---- Reading the repository -------------------------------------------------------------
 
 function git(root: string, ...args: string[]): string | null {
-    const done = spawnSync("git", args, { cwd: root, encoding: "utf8" });
+    const done = commandRunner.run("git", args, { cwd: root });
     return done.status === 0 ? done.stdout : null;
 }
 

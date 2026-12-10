@@ -124,6 +124,17 @@ test("test_moments_within_budget_detects_violation", () => {
     ).toEqual([]);
 });
 
+test("a job of the folders given more than five minutes fails", () => {
+    for (const job of ["folders", "whole-tree"]) {
+        const id = jobKey("ci.yml", job);
+        expect(budgets.get(id), job).toBe(300);
+        const over = new Map(found).set(id, { with: { "timeout-minutes": 6 } });
+        expect(timeFaults(over, budgets)).toEqual([
+            `(ci.yml, ${job}): its limit exceeds the budget of 300 s`,
+        ]);
+    }
+});
+
 const limits = seconds("R40");
 const perPush = limits.get("maxJobsPerPush") ?? 0;
 const atOnce = limits.get("maxConcurrentHostedJobs") ?? 0;

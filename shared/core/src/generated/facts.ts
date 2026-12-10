@@ -270,6 +270,14 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "infrastructure/tools/src/bin/caches-prepare.ts": {
+            purpose:
+                "Creates the cache folders the [env] of infrastructure/mise.toml names, which OpenTofu refuses to start without",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "infrastructure/tools/src/bin/cells-generate-inputs.ts": {
             purpose:
                 "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census",
@@ -707,11 +715,32 @@ export const facts = {
         },
         "shared/tools/src/bin/schemas-check.ts": {
             purpose:
-                "The typed command schemas-check of shared/tools; purpose to be written by the census",
+                "Discovers the configuration files that must have a schema, checks that shared/schemas/map.toml governs each and that each of its patterns matches, and validates every governed file against its schema",
             owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
+            verdict: "build",
+            reason: "the validation is adopted: Ajv, the library shared/core already validates records with, and jsonc-parser for the files with comments; what is built is only the discovery of the files that must be governed and the reading of the map, which no validator knows. check-jsonschema did the same validation but needs Python, which the monorepo no longer installs, and ajv-cli takes one schema per call with no map",
+            alternatives: [
+                {
+                    name: "check-jsonschema",
+                    url: "https://check-jsonschema.readthedocs.io/en/stable/usage.html",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "Ajv (library)",
+                    url: "https://ajv.js.org/api.html",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "ajv-cli",
+                    url: "https://github.com/ajv-validator/ajv-cli#readme",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "the REUSE tool, run from its official image, for licenses:check (no in-house component)",
+                    url: "https://reuse.software/dev/",
+                    read: "2026-12-10",
+                },
+            ],
         },
         "shared/tools/src/bin/secrets-check.ts": {
             purpose:
@@ -769,17 +798,17 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
-        "shared/tools/src/bin/tofu-test.ts": {
+        "shared/tools/src/bin/third-party-update.ts": {
             purpose:
-                "The typed command tofu-test of shared/tools; purpose to be written by the census",
+                "The typed command third-party-update of shared/tools; purpose to be written by the census",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
         },
-        "shared/tools/src/bin/third-party-update.ts": {
+        "shared/tools/src/bin/tofu-test.ts": {
             purpose:
-                "The typed command third-party-update of shared/tools; purpose to be written by the census",
+                "The typed command tofu-test of shared/tools; purpose to be written by the census",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",

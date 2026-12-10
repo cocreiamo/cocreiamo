@@ -69,6 +69,13 @@ const actions = (job: Job): string[] =>
         s.uses === undefined ? [] : [s.uses.split("@")[0] ?? ""],
     );
 const clone = <T>(value: T): T => structuredClone(value);
+/** The jobs a job waits for: the generator writes a list, a hand-written workflow may write one name. */
+const needsOf = (job: Job): string[] =>
+    Array.isArray(job.needs)
+        ? (job.needs as string[])
+        : job.needs === undefined
+          ? []
+          : [String(job.needs)];
 const without = (job: Job, fragment: string): void => {
     job.steps = job.steps.filter((s) => !(s.run ?? "").includes(fragment));
 };
@@ -87,6 +94,11 @@ export function publicationFaults(name: string, text: string): string[] {
     }
     for (const match of text.matchAll(/(?:--body-file|cat) (\S+)/g)) {
         if (match[1] !== ".cache/pipeline/summary.md")
+            faults.push(`${name}: publishes ${match[1] ?? ""}`);
+    }
+    // The comment task publishes the summary unless it is given another file.
+    for (const match of text.matchAll(/pipeline:comment-plan -- (\S+)/g)) {
+        if (match[1] !== "infrastructure/.cache/pipeline/summary.md")
             faults.push(`${name}: publishes ${match[1] ?? ""}`);
     }
     if (text.includes("tg_comment"))
@@ -112,8 +124,8 @@ variant(
             publicationFaults(
                 "plan.yml",
                 text.replaceAll(
-                    ".cache/pipeline/summary.md",
-                    ".cache/pipeline/log/plan.log",
+                    "mise run //:pipeline:comment-plan",
+                    "mise run //:pipeline:comment-plan -- infrastructure/.cache/pipeline/log/plan.log",
                 ),
             ).length,
         ).toBeGreaterThan(0);
@@ -185,7 +197,7 @@ variant(
         const applying = clone(plan);
         (applying.jobs["plan"] as Job).environment = "apply";
         expect(plannedFaults(applying, texts).length).toBeGreaterThan(0);
-        for (const fragment of ["pipeline:plan", "comment-plan"]) {
+        for (const fragment of ["pipeline:plan", "pipeline:comment-plan"]) {
             const changed = clone(plan);
             without(changed.jobs["plan"] as Job, fragment);
             expect(
@@ -215,7 +227,7 @@ export function approvedFaults(
     const faults: string[] = [];
     const applyJob = jobs["apply"] as Job;
     const planJob = jobs["plan"] as Job;
-    if (applyJob.needs !== "plan")
+    if (needsOf(applyJob).join() !== "plan")
         faults.push("the apply does not wait for the plan of its run");
     // The Environment that waits for the maintainer, or, only when the gate of the plan job says
     // so (ADR-0021), the one that has no reviewer.
@@ -418,7 +430,7 @@ export function driftFaults(drift: Workflow): string[] {
     // The summary leaves the job that reads, as an artifact and nothing else, and a second job, with
     // the App that proposes updates, records it in a pull request.
     const report: Job = drift.jobs["report"] ?? { steps: [] };
-    if (report.needs !== "drift")
+    if (needsOf(report).join() !== "drift")
         faults.push("the pull request is not written after the comparison");
     if (report.environment !== "updates")
         faults.push(
@@ -673,9 +685,12 @@ export function appsViolations(
             .toSorted();
         if (different.length > 0)
             found.push(`${file}: keys ${JSON.stringify(different)}`);
+        // The plan finds an App by its slug, which GitHub makes from the name: lower case, any run of other characters a hyphen.
         if (
             file.replace(/\.json$/, "") !==
-            String(manifest["name"] ?? "").toLowerCase()
+            String(manifest["name"] ?? "")
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
         )
             found.push(`${file}: not named after its App`);
     }

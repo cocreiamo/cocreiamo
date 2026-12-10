@@ -31,6 +31,8 @@ vitest.vitest_test(
         ":node_modules",
         "//shared/core:sources",
         "//shared:schemas",
+        # The routes of the images, which the test of the copy reads from the folder above.
+        "//releases:image_routes",
     ],
     size = "medium",
 )
