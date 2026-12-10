@@ -1,35 +1,51 @@
-load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config", "ts_project")
 load("@npm//.github/tools:vitest/package_json.bzl", vitest = "bin")
+load("//shared/bazel:node.bzl", "node_package")
 
-npm_link_all_packages(name = "node_modules")
-
-filegroup(
-    name = "files",
-    srcs = glob(
-        ["**"],
-        exclude = [
-            "node_modules/**",
-            ".cache/**",
-            "tests/tree/**",
-        ],
-    ),
+node_package(
+    name = "node_modules",
+    vitest_test = vitest.vitest_test,
 )
 
-# The tests that need only their own files: hermetic, in the sandbox, run by `mise run test`
-# and by the affected job of ci.yml. The tests of tests/tree/ read the whole tree and run cue and prettier of the
-# machine; `mise run typed:check` runs them (the same moment, outside the sandbox).
-vitest.vitest_test(
-    name = "npm_test",
-    args = [
-        "run",
-        "--exclude",
-        "tests/tree/**",
+ts_project(
+    name = "tools",
+    srcs = [
+        "src/bin/worker-smoke.ts",
+        "src/generated/site.ts",
+        "src/generated/workers.ts",
+        "src/worker.ts",
+        "vitest.config.ts",
     ],
-    chdir = package_name(),
-    data = [
-        ":files",
-        ":node_modules",
-        "//shared/core:sources",
+    no_emit = True,
+    resolve_json_module = True,
+    tsconfig = ":tsconfig",
+    deps = [
+        ":node_modules/vitest",
+        "//shared/core",
     ],
-    size = "medium",
+)
+
+ts_project(
+    name = "tools_tests",
+    testonly = True,
+    srcs = [
+        "tests/site-contract.test.ts",
+        "tests/worker.test.ts",
+    ],
+    no_emit = True,
+    resolve_json_module = True,
+    tsconfig = ":tsconfig",
+    deps = [
+        ":node_modules/@types/node",
+        ":node_modules/vitest",
+        ":node_modules/yaml",
+        ":tools",
+    ],
+)
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = [":__subpackages__"],
+    deps = ["//:tsconfig"],
 )

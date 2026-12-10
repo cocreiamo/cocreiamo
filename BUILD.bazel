@@ -1,7 +1,9 @@
-load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@aspect_gazelle_prebuilt//:def.bzl", "aspect_gazelle")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
+load("//shared/bazel:node.bzl", "node_package")
 
 # The virtual store of the packages of the pnpm lock, which the workspaces link their node_modules from.
-npm_link_all_packages(name = "node_modules")
+node_package(name = "node_modules")
 
 filegroup(
     name = "files",
@@ -27,4 +29,31 @@ filegroup(
 )
 
 exports_files(["mise.toml"])
-exports_files(["package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml"])
+
+exports_files([
+    "package.json",
+    "pnpm-workspace.yaml",
+    "pnpm-lock.yaml",
+])
+
+# Gazelle writes the BUILD files of the TypeScript packages: `mise run generate` runs :gazelle, and
+# `mise run generate:check` runs :gazelle.check, which fails on a BUILD file it would change.
+aspect_gazelle(
+    name = "gazelle",
+    languages = ["js"],
+    with_check = True,
+)
+
+# gazelle:exclude third_party
+# gazelle:exclude **/node_modules
+# gazelle:generation_mode update_only
+# The links Gazelle writes are those of node_package, which adds the Vitest run and its run-time files.
+# gazelle:map_kind npm_link_all_packages node_package //shared/bazel:node.bzl
+# The types of Node the root tsconfig.json names: each package links its own @types/node.
+# gazelle:js_ignore_imports node
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = [":__subpackages__"],
+)

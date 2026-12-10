@@ -64,7 +64,12 @@ test("every package.json of the workspace is read by the translation of the lock
 test("the consistency rules detect a violation", () => {
     expect(testFaults("a", undefined)).toHaveLength(1);
     expect(testFaults("a", 'load("x", "y")\n')).toHaveLength(1);
-    expect(testFaults("a", "node_package(vitest_test = v)\n")).toEqual([]);
+    expect(
+        testFaults(
+            "a",
+            'node_package(name = "node_modules", vitest_test = v)\n',
+        ),
+    ).toEqual([]);
     expect(
         labelFaults(
             ROOT,
@@ -83,6 +88,16 @@ test("the consistency rules detect a violation", () => {
         labelFaults(ROOT, "shared/core", 'x = ["//nowhere:t"]'),
     ).toHaveLength(1);
     expect(labelFaults(ROOT, "shared/core", '# "//nowhere:t"\n')).toEqual([]);
+    // A link of the npm store, which Gazelle names in the deps of a ts_project, resolves where the package links them.
+    expect(
+        labelFaults(ROOT, "shared/core", 'x = [":node_modules/vitest"]'),
+    ).toEqual([]);
+    expect(
+        labelFaults(ROOT, "shared/bazel", 'x = [":node_modules/vitest"]'),
+    ).toHaveLength(1);
+    expect(
+        testFaults("a", 'node_package(name = "node_modules")\n'),
+    ).toHaveLength(1);
     expect(
         translationFaults(
             ["a", "b"],
