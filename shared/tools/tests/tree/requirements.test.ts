@@ -48,7 +48,11 @@ import { readRecords } from "../../../core/src/work.ts";
 const BIN = (name: string): string =>
     join(import.meta.dirname, "../../src/bin", `${name}.ts`);
 const tool = (name: string, ...args: string[]) =>
-    spawnSync("node", [BIN(name), ...args], { cwd: ROOT, encoding: "utf8" });
+    spawnSync("node", [BIN(name), ...args], {
+        cwd: ROOT,
+        encoding: "utf8",
+        env: { ...process.env, MISE_PROJECT_ROOT: ROOT },
+    });
 const temp = (): string => mkdtempSync(join(tmpdir(), "req-"));
 const set = (...v: string[]): Set<string> => new Set(v);
 const map = <T>(entries: Record<string, T>): Map<string, T> =>
