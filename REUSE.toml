@@ -3,7 +3,7 @@ version = 1
 # Everything Cocreiamo writes in this repository, under the default licence of the
 # organization's repositories (see README.md). The folders that differ carry a REUSE.toml of
 # their own and are not named here, so that two licences are never aggregated: releases/
-# (Apache-2.0) and www/ (AGPL-3.0-only code, the words and images of the site).
+# (Apache-2.0) and www/ (AGPL-3.0-or-later code, the words and images of the site).
 [[annotations]]
 path = [
   "*",
@@ -24,7 +24,7 @@ path = [
 ]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
-SPDX-License-Identifier = "AGPL-3.0-only"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
 
 # Issue forms adapted from the Keycloak project.
 [[annotations]]

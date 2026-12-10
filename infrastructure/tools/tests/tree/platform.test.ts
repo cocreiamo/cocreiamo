@@ -397,7 +397,7 @@ test("reading an issue is not using one", () => {
     ).toEqual([]);
 });
 
-// ---- The repository is licensed under AGPL-3.0-only ----
+// ---- The repository is licensed under AGPL-3.0-or-later ----
 const annotations = (toml(join(MONOREPO, "REUSE.toml"))["annotations"] ??
     []) as Annotation[];
 const licences = new Set(readdirSync(join(MONOREPO, "LICENSES")));
@@ -415,16 +415,16 @@ const licenced = specOf({
                 ),
                 licences,
             },
-            violations: ["the default licence is not AGPL-3.0-only"],
+            violations: ["the default licence is not AGPL-3.0-or-later"],
         },
         {
             input: {
                 annotations,
                 licences: new Set(
-                    [...licences].filter((f) => f !== "AGPL-3.0-only.txt"),
+                    [...licences].filter((f) => f !== "AGPL-3.0-or-later.txt"),
                 ),
             },
-            violations: ["LICENSES/AGPL-3.0-only.txt is missing"],
+            violations: ["LICENSES/AGPL-3.0-or-later.txt is missing"],
         },
         {
             input: {

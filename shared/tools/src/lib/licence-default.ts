@@ -1,15 +1,15 @@
 // The default licence of the organization's repositories (skills/licensing-repositories): a licence file
 // of a repository (REUSE.toml, at the root or in a folder that is its own repository) that names a licence
 // other than the default must declare the departure, in a comment line of the file itself:
-//   # Departs from AGPL-3.0-only: <the reason, at least three words>
+//   # Departs from AGPL-3.0-or-later: <the reason, at least three words>
 // The check reads the identifiers of the aggregate annotations of each file; the licence of each file of the tree is
 // `reuse lint`'s (licenses:check). Whether a repository should have the licence it states is the founder's,
 // confirmed in the chat (skills/recording-decisions, rule 8), and is not checked.
 import { parseTomlText } from "../../../core/src/index.ts";
 
-export const DEFAULT_LICENCE = "AGPL-3.0-only";
+export const DEFAULT_LICENCE = "AGPL-3.0-or-later";
 const DECLARATION =
-    /^#[ \t]*Departs from AGPL-3\.0-only:[ \t]*(\S+[ \t]+){2,}\S+/m;
+    /^#[ \t]*Departs from AGPL-3\.0-or-later:[ \t]*(\S+[ \t]+){2,}\S+/m;
 
 function identifiers(path: string, text: string): string[] {
     const parsed: unknown = parseTomlText(path, text);

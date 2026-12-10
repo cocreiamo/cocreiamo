@@ -2,7 +2,7 @@
 
 This is the folder `shared/` of the cocreiamo monorepo, the part of the architecture that every other folder needs: what an agent working in any folder must read (the glossary, principles, requirements, standards, skills, agents, roles and memory model). The part read to decide and to remember (strategy, capabilities, products, decisions, compliance reviews and learnings) is in [`architecture/`](../architecture), split by use: a file stays here only if an agent working in another folder needs it. This folder also holds the shared mechanism that carries them out: hooks, tool adapters, mise tasks and their tests; the workflows themselves are in `.github/workflows/` at the root. The terms are in `GLOSSARY.md`.
 
-The community health files (code of conduct, contributing guide, security policy, pull request template) are at the root of the monorepo. The default licence of the organization's repositories is AGPL-3.0-only, and a repository or a folder may override it with its own, stated there; `shared/` uses the default.
+The community health files (code of conduct, contributing guide, security policy, pull request template) are at the root of the monorepo. The default licence of the organization's repositories is AGPL-3.0-or-later, and a repository or a folder may override it with its own, stated there; `shared/` uses the default.
 
 ## Layout
 

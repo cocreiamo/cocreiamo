@@ -208,6 +208,24 @@ function walkCommands(
                 stdin: stdinText(node),
             });
         }
+        // A redirection that writes is seen as a command of two words, the operator and the target, so that
+        // a hook can judge where a command writes.
+        const redirects = node["Redirs"];
+        if (isArray(redirects))
+            for (const redirect of redirects) {
+                if (!isObject(redirect)) continue;
+                const op = redirect["Op"];
+                if (
+                    typeof op === "string" &&
+                    [">", ">>", ">|", "&>", "&>>"].includes(op) &&
+                    isObject(redirect["Word"])
+                )
+                    found.push({
+                        inLoop,
+                        words: [op, wordText(readWord(redirect["Word"]))],
+                        stdin: "",
+                    });
+            }
         walkCommands(command["Args"], inLoop, found);
         walkCommands(command["Assigns"], inLoop, found);
         walkCommands(node["Redirs"], inLoop, found);

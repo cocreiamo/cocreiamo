@@ -10,7 +10,7 @@ metadata:
 
 The default licence of the organization's repositories, so that nobody chooses one by habit.
 
-Enforced: `mise run licenses:default-check` (requirement `aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture`) fails a `REUSE.toml` whose aggregate annotation names a licence other than AGPL-3.0-only and carries no comment line `# Departs from AGPL-3.0-only: <reason>`; `reuse lint` checks that every file is licensed. The default of a new repository is AGPL-3.0-only (the copilot, 2026-11-29, to be reviewed by the founder). Not checked: which licence a repository should have, and that the reason is true.
+Enforced: `mise run licenses:default-check` (requirement `aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture`) fails a `REUSE.toml` whose aggregate annotation names a licence other than AGPL-3.0-or-later and carries no comment line `# Departs from AGPL-3.0-or-later: <reason>`; `reuse lint` checks that every file is licensed. The default of a new repository is AGPL-3.0-or-later (the copilot, 2026-11-29, to be reviewed by the founder). Not checked: which licence a repository should have, and that the reason is true.
 
 ## Use this when
 

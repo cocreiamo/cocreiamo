@@ -1,9 +1,11 @@
 // The hook that refuses the ways round the git hooks of the repository (skills/integrating-continuously;
 // requirement aHookBypassIsRefusedToAnAgentSession): `--no-verify` (and `-n` of a commit), `-c core.hooksPath=`,
-// `core.hooksPath` set to anything but the hooks of the repository, `LEFTHOOK=0` and `lefthook uninstall`.
+// `core.hooksPath` set to anything but the hooks of the repository (also through GIT_CONFIG_KEY_n and
+// GIT_CONFIG_PARAMETERS), `LEFTHOOK=0`, `lefthook uninstall` and a write to `.git/hooks` or to the lefthook
+// configuration from a command of the session.
 // A check that blocks is lightened or fixed, never worked around; owners lift it with the break-glass of the
 // session (hook-local-heavy.ts). Not seen: a configuration set through the environment of git
-// (GIT_CONFIG_COUNT), or a hook file edited by hand.
+// through a file named by GIT_CONFIG_GLOBAL, a hook file written by a program the list of writers does not name, or a path built from a variable.
 import type { Hook } from "./hooks.ts";
 import { BREAK_GLASS } from "./hook-local-heavy.ts";
 import { programOf, type Command } from "./shell-commands.ts";
@@ -62,9 +64,64 @@ function gitBypass(words: readonly string[]): string | undefined {
     return undefined;
 }
 
+const WRITERS = [
+    "rm",
+    "mv",
+    "cp",
+    "ln",
+    "chmod",
+    "tee",
+    "install",
+    "truncate",
+    "dd",
+    "sed",
+    "perl",
+    "touch",
+    "unlink",
+    "rmdir",
+    "rsync",
+    "patch",
+    "ed",
+];
+const REDIRECTS = [">", ">>", ">|", "&>", "&>>"];
+const HOOK_FILES = /(^|\/)\.git\/hooks(\/|$)/;
+const LEFTHOOK_CONFIG = /(^|\/)\.?lefthook(-local)?\.(ya?ml|json|toml)$/;
+const GIT_CONFIG_KEY = /^GIT_CONFIG_KEY_\d+=core\.hookspath$/i;
+
+function protectedFile(word: string): boolean {
+    const path = word.replace(/^of=/, "");
+    return HOOK_FILES.test(path) || LEFTHOOK_CONFIG.test(path);
+}
+
+/** A write to the git hooks or to the configuration of the hook manager: it changes by a reviewed change, never from a command of the session. */
+function hookFileWrite(command: Command): string | undefined {
+    const [first = "", ...rest] = command.words;
+    const writes = REDIRECTS.includes(first)
+        ? rest
+        : WRITERS.includes(programOf(first))
+          ? rest
+          : [];
+    const target = writes.find(protectedFile);
+    return target === undefined
+        ? undefined
+        : `a write to ${target} changes the git hooks outside a reviewed change`;
+}
+
+function gitEnvironment(word: string): string | undefined {
+    if (GIT_CONFIG_KEY.test(word))
+        return "core.hooksPath set through GIT_CONFIG_KEY skips the git hooks";
+    if (/^GIT_CONFIG_PARAMETERS=.*hookspath/i.test(word))
+        return "core.hooksPath set through GIT_CONFIG_PARAMETERS skips the git hooks";
+    return undefined;
+}
+
 function bypass(command: Command): string | undefined {
     const [first = "", second] = command.words;
     const program = programOf(first);
+    const environment = gitEnvironment(first);
+    if (environment !== undefined) return environment;
+    const written = hookFileWrite(command);
+    if (written !== undefined) return written;
     if (program === "git") return gitBypass(command.words);
     if (program === "lefthook" && second === "uninstall")
         return "lefthook uninstall removes the git hooks";

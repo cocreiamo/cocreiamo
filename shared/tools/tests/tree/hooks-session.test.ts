@@ -287,6 +287,19 @@ const BYPASS_REFUSED = [
     "env LEFTHOOK=0 git commit -m x",
     "export LEFTHOOK=0",
     "lefthook uninstall",
+    "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git commit -m x",
+    "export GIT_CONFIG_KEY_0=core.hookspath",
+    "env GIT_CONFIG_KEY_1=core.hooksPath git commit -m x",
+    "GIT_CONFIG_PARAMETERS=\"'core.hooksPath=/dev/null'\" git commit -m x",
+    "echo exit 0 > .git/hooks/pre-commit",
+    "echo x >> shared/lefthook.yml",
+    "rm .git/hooks/pre-commit",
+    "chmod -x .git/hooks/pre-commit",
+    "sed -i s/a/b/ lefthook.yml",
+    "mv lefthook.yml /tmp/x",
+    "cp /dev/null .git/hooks/commit-msg",
+    "tee .git/hooks/pre-push",
+    "cd x && rm /repo/.git/hooks/post-merge",
     "cd x && git commit --no-verify -m y",
     "bash -c 'git commit --no-verify -m y'",
 ];
@@ -303,6 +316,13 @@ const BYPASS_ALLOWED = [
     "LEFTHOOK=1 git commit -m x",
     "lefthook install",
     "echo LEFTHOOK=0",
+    "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=user.name GIT_CONFIG_VALUE_0=x git commit -m x",
+    "cat .git/hooks/pre-commit",
+    "ls .git/hooks",
+    "cat shared/lefthook.yml",
+    "echo x > notes.txt",
+    "cp a.txt b.txt",
+    "git diff -- shared/lefthook.yml",
 ];
 const bypass: Table = {
     judge: refusedBy(refuseHookBypass),
@@ -351,12 +371,14 @@ const real = new Map(
 const annotation = (licence: string, precedence = "aggregate") =>
     `[[annotations]]\npath = "**"\nprecedence = "${precedence}"\nSPDX-FileCopyrightText = "x"\nSPDX-License-Identifier = ${licence}\n`;
 const DECLARED =
-    "# Departs from AGPL-3.0-only: this folder is released as a library.\n";
+    "# Departs from AGPL-3.0-or-later: this folder is released as a library.\n";
 
 describe("the default licence", () => {
     test("test_a_repository_licence_that_is_not_the_default_declares_its_departure_in_the_file_that_states_it", () => {
         const files = (text: string) => new Map([["x/REUSE.toml", text]]);
-        expect(licenceFaults(files(annotation('"AGPL-3.0-only"')))).toEqual([]);
+        expect(licenceFaults(files(annotation('"AGPL-3.0-or-later"')))).toEqual(
+            [],
+        );
         expect(licenceFaults(files(DECLARED + annotation('"MIT"')))).toEqual(
             [],
         );
@@ -365,12 +387,13 @@ describe("the default licence", () => {
         );
         expect(licenceFaults(files(annotation('"MIT"')))).toHaveLength(1);
         expect(
-            licenceFaults(files(annotation('["AGPL-3.0-only", "MIT"]'))),
+            licenceFaults(files(annotation('["AGPL-3.0-or-later", "MIT"]'))),
         ).toHaveLength(1);
         expect(
             licenceFaults(
                 files(
-                    "# Departs from AGPL-3.0-only: no.\n" + annotation('"MIT"'),
+                    "# Departs from AGPL-3.0-or-later: no.\n" +
+                        annotation('"MIT"'),
                 ),
             ),
         ).toHaveLength(1);
@@ -383,7 +406,7 @@ fitness("aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture", {
     violating: {
         input: new Map([["lib/REUSE.toml", annotation('"Apache-2.0"')]]),
         violations: [
-            'lib/REUSE.toml states Apache-2.0 and does not declare the departure from AGPL-3.0-only (a comment line "# Departs from AGPL-3.0-only: <reason>")',
+            'lib/REUSE.toml states Apache-2.0 and does not declare the departure from AGPL-3.0-or-later (a comment line "# Departs from AGPL-3.0-or-later: <reason>")',
         ],
     },
 });
