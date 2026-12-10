@@ -28,4 +28,3 @@ exceptions: {
 		reason: "The Scorecard looks for signature files next to release assets; our releases carry an attestation of provenance by digest, which it does not read as a signature."
 	}
 }
-

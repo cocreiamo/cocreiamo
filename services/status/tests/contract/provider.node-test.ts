@@ -4,7 +4,7 @@
 // sent to it over HTTP. The hosting platform's keys are replaced by a key pair
 // made here, whose public part the local entry (entry.ts) is given; the Worker
 // verifies the token exactly as it does in production.
-import { spawnSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
@@ -17,8 +17,12 @@ import { unstable_dev } from "wrangler";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const config = resolve(here, "worker.contract.jsonc");
-const run = (program: string, args: readonly string[], options: Parameters<typeof spawnSync>[2] = {}): Promise<{ stdout: string }> => {
-    const result = spawnSync(program, [...args], { ...options, encoding: "utf8" });
+const run = (
+    program: string,
+    args: readonly string[],
+    options: Parameters<typeof commandRunner.run>[2] = {},
+): Promise<{ stdout: string }> => {
+    const result = commandRunner.run(program, args, options);
     return result.status === 0
         ? Promise.resolve({ stdout: result.stdout })
         : Promise.reject(new Error(`${program} failed: ${result.stderr}`));

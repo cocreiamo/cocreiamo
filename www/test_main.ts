@@ -1,6 +1,6 @@
 // The test of the site under Bazel: the build of `npm run build` (Tailwind, Eleventy, the Faro bundle) in a copy of the folder, then its tests, with the collector on and with its flag off.
 // The packages are those of the pnpm lock, linked by Bazel as node_modules of this folder; nothing is installed.
-import { spawnSync } from "../shared/core/src/process.ts";
+import { commandRunner } from "../shared/core/src/process.ts";
 import {
     cpSync,
     mkdtempSync,
@@ -43,7 +43,7 @@ function bin(pkg: string, name: string): string {
 }
 
 function run(args: string[], env: Record<string, string> = {}): void {
-    const { status } = spawnSync(node, args, {
+    const { status } = commandRunner.run(node, args, {
         cwd: work,
         stdio: "inherit",
         env: { ...process.env, ...env },

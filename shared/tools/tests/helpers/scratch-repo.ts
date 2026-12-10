@@ -1,5 +1,5 @@
 // Temporary directories and git repositories for the tests that need a tree of their own.
-import { execFileSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -11,23 +11,22 @@ export function scratch(): string {
 
 /** Runs git in `directory` with an identity and without signing, so a test commits anywhere. */
 export function git(directory: string, ...args: string[]): void {
-    execFileSync(
-        "git",
-        [
-            "-C",
-            directory,
-            "-c",
-            "user.name=t",
-            "-c",
-            "user.email=t@e.test",
-            "-c",
-            "commit.gpgsign=false",
-            "-c",
-            "protocol.file.allow=always",
-            ...args,
-        ],
-        { stdio: "pipe" },
-    );
+    const all = [
+        "-C",
+        directory,
+        "-c",
+        "user.name=t",
+        "-c",
+        "user.email=t@e.test",
+        "-c",
+        "commit.gpgsign=false",
+        "-c",
+        "protocol.file.allow=always",
+        ...args,
+    ];
+    const result = commandRunner.run("git", all, { stdio: "pipe" });
+    if (result.status !== 0)
+        throw new Error(`git ${all.join(" ")} failed: ${result.stderr}`);
 }
 
 /** A new empty git repository. */

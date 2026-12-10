@@ -4,7 +4,7 @@
 // joined to the directory of the configuration file) and has no way to inherit a configuration; so
 // the template is shared and each repository's own configuration names it. This test runs the real
 // tool (`adrs`) in a temporary directory: it is the contract test of that boundary.
-import { execFileSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import { mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
@@ -64,17 +64,20 @@ function numberedRecords(template: string, directory: string) {
     );
     // The configuration is named explicitly: a user-level one never counts.
     const env = { ...process.env, ADRS_CONFIG: config };
-    execFileSync("adrs", ["new", "A title"], {
+    const created = commandRunner.run("adrs", ["new", "A title"], {
         cwd: directory,
         env,
         stdio: "pipe",
     });
-    const exported = execFileSync("adrs", ["export", "json"], {
+    if (created.status !== 0)
+        throw new Error(`adrs new A title failed: ${created.stderr}`);
+    const exported = commandRunner.run("adrs", ["export", "json"], {
         cwd: directory,
         env,
-        encoding: "utf8",
     });
-    return listedRecords(exported);
+    if (exported.status !== 0)
+        throw new Error(`adrs export json failed: ${exported.stderr}`);
+    return listedRecords(exported.stdout);
 }
 
 test("test_R14_record_template_gives_listed_records", () => {
