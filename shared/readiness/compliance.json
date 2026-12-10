@@ -3476,6 +3476,164 @@
                     ]
                 }
             }
+        },
+        "nis2": {
+            "version": "Directive (EU) 2022/2555",
+            "items": {
+                "NIS2-2": {
+                    "control": "the-scope-decisions-of-the-regulations-are-recorded-and-reviewed-yearly",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"not\":{\"fact\":\"is-a-microenterprise-under-the-eaa\"}}]}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "NIS2-20-1": {
+                    "control": "the-founder-approves-the-security-policies-and-risks-each-year",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "NIS2-20-2": {
+                    "control": "the-founder-gets-security-training-every-three-months",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:theFounderGetsSecurityTrainingEveryThreeMonths"
+                    ]
+                },
+                "NIS2-21-1": {
+                    "control": "every-security-requirement-names-the-risk-it-treats",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "NIS2-21-2a": {
+                    "control": "every-security-policy-names-the-requirements-and-tests-that-enforce-it",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"component\":\"organization\"},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "NIS2-21-2b": {
+                    "control": "a-security-incident-is-notified-within-24-and-72-hours",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-21-2c": {
+                    "control": "every-datastore-has-an-encrypted-backup-and-a-tested-restore-within-24-hours",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-21-2d": {
+                    "control": "every-provider-in-use-is-registered-and-reviewed-each-year",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "NIS2-21-2e": {
+                    "control": "vulnerabilities-are-handled-and-disclosed-by-a-written-procedure",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "NIS2-21-2f": {
+                    "control": "the-effectiveness-of-the-measures-is-measured-weekly",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "NIS2-21-2g": {
+                    "control": "cybersecurity-training-is-completed-and-recorded-every-year",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "NIS2-21-2h": {
+                    "control": "cryptography-is-used-by-a-written-rule-with-a-test",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-21-2i": {
+                    "control": "every-asset-is-inventoried-and-every-access-is-reviewed",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-21-2j": {
+                    "control": "every-sign-in-to-an-organization-system-needs-multi-factor-authentication",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-21-3": {
+                    "control": "a-supplier-is-used-only-with-a-register-line-and-security-assessment",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "NIS2-21-4": {
+                    "control": "due-dates-become-work-items",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}",
+                    "evidence": ["pending:test", "test:dueDatesBecomeWorkItems"]
+                },
+                "NIS2-23-1": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-23-1r": {
+                    "control": "clients-and-affected-people-are-told-without-undue-delay-of-an-incident-or-threat",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-23-2": {
+                    "control": "clients-and-affected-people-are-told-without-undue-delay-of-an-incident-or-threat",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]},{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-23-3": {
+                    "control": "every-incident-record-carries-classification-significance-and-report-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "NIS2-23-4a": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-23-4b": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-23-4c": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "NIS2-23-4d": {
+                    "control": "every-incident-record-carries-classification-significance-and-report-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "NIS2-23-4e": {
+                    "control": "every-incident-record-carries-classification-significance-and-report-clocks",
+                    "applicability": "assumed",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]}]}",
+                    "evidence": ["pending:test"]
+                }
+            }
         }
     }
 }
