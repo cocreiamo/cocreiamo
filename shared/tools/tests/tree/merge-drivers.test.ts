@@ -1,8 +1,7 @@
 // The merge drivers of the generated files and the lock files: the contract with the generator's output
 // list, the wiring of the setup, and a merge in a temporary repository that ends without a conflict and
 // with the files written again by their owning tools.
-import { execFileSync, run } from "../../../core/src/process.ts";
-import { commandRunner } from "../../../core/src/process.ts";
+import { commandRunner, run } from "../../../core/src/process.ts";
 import { generatedPaths } from "../../../core/src/generate.ts";
 import { parseTomlText } from "../../../core/src/index.ts";
 import { readFileSync, rmSync } from "node:fs";
@@ -34,10 +33,23 @@ afterEach(() => {
         rmSync(path, { recursive: true, force: true });
 });
 
+/** Runs a program and returns its output; throws when it fails. */
+function succeed(
+    program: string,
+    args: readonly string[],
+    options: Parameters<typeof commandRunner.run>[2] = {},
+): string {
+    const result = commandRunner.run(program, args, options);
+    if (result.status !== 0)
+        throw new Error(
+            `${program} ${args.join(" ")} failed: ${result.stderr}`,
+        );
+    return result.stdout;
+}
+
 function tracked(): string[] {
-    return execFileSync("git", ["ls-files", "-z"], {
+    return succeed("git", ["ls-files", "-z"], {
         cwd: root,
-        encoding: "utf8",
         maxBuffer: 1 << 28,
     })
         .split("\0")
@@ -49,10 +61,9 @@ function attributeOf(
     name: string,
     cwd = root,
 ): Map<string, string> {
-    const text = execFileSync("git", ["check-attr", "-z", name, "--stdin"], {
+    const text = succeed("git", ["check-attr", "-z", name, "--stdin"], {
         cwd,
         input: `${files.join("\0")}\0`,
-        encoding: "utf8",
         maxBuffer: 1 << 28,
     });
     const fields = text.split("\0");
@@ -125,13 +136,13 @@ describe("the setup", () => {
     test("writes the driver into the configuration of a fresh clone, with no package installed", () => {
         const clone = scratch();
         made.push(clone);
-        execFileSync("git", ["init", "-q", clone], { stdio: "pipe" });
+        succeed("git", ["init", "-q", clone], { stdio: "pipe" });
         expect(
             run("git", ["config", "--get", `merge.${DRIVER}.driver`], {
                 cwd: clone,
             }).status,
         ).toBe(1);
-        execFileSync(process.execPath, [bin, "setup", "--root", clone], {
+        succeed(process.execPath, [bin, "setup", "--root", clone], {
             stdio: "pipe",
         });
         expect(

@@ -1,7 +1,7 @@
 // Stand-ins for the tools a script calls: they sit first on the path and record every call, so a
 // test of a refusal shows "the command went on" and nothing real ever runs
 // (skills/writing-fitness-functions/SKILL.md, rule 16).
-import { spawnSync } from "../../../core/src/process.ts";
+import { commandRunner } from "../../../core/src/process.ts";
 import {
     chmodSync,
     existsSync,
@@ -71,8 +71,7 @@ export class StandIns {
     run(command: readonly string[], options: RunOptions = {}): Run {
         const [program, ...args] = command;
         if (program === undefined) throw new Error("run: empty command");
-        const result = spawnSync(program, args, {
-            encoding: "utf8",
+        const result = commandRunner.run(program, args, {
             ...(options.input === undefined ? {} : { input: options.input }),
             ...(options.cwd === undefined ? {} : { cwd: options.cwd }),
             env: { ...this.env, ...options.env },

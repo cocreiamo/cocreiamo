@@ -1,4 +1,4 @@
-import { execFileSync } from "../../core/src/process.ts";
+import { commandRunner } from "../../core/src/process.ts";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -143,9 +143,22 @@ verifies(
     },
 );
 
+/** Runs a program and returns its output; throws when it fails. */
+function succeed(
+    program: string,
+    args: readonly string[],
+    options: Parameters<typeof commandRunner.run>[2] = {},
+): string {
+    const result = commandRunner.run(program, args, options);
+    if (result.status !== 0)
+        throw new Error(
+            `${program} ${args.join(" ")} failed: ${result.stderr}`,
+        );
+    return result.stdout;
+}
+
 function git(path: string, ...args: string[]): string {
-    return execFileSync("git", ["-C", path, ...args], {
-        encoding: "utf8",
+    return succeed("git", ["-C", path, ...args], {
         stdio: ["ignore", "pipe", "pipe"],
     });
 }
@@ -161,16 +174,16 @@ function remote(): { first: string; second: string; bare: string } {
     process.env["GIT_CONFIG_GLOBAL"] = config;
     process.env["GIT_CONFIG_SYSTEM"] = config;
     const bare = join(dir, "remote.git");
-    execFileSync("git", ["init", "--bare", bare], { stdio: "ignore" });
+    succeed("git", ["init", "--bare", bare], { stdio: "ignore" });
     const first = join(dir, "first");
-    execFileSync("git", ["clone", bare, first], { stdio: "ignore" });
+    succeed("git", ["clone", bare, first], { stdio: "ignore" });
     mkdirSync(join(first, "work"));
     writeFileSync(join(first, "work", `${STEM}.md`), GOOD);
     git(first, "add", ".");
     git(first, "commit", "-m", "chore: add a record");
     git(first, "push", "origin", "main");
     const second = join(dir, "second");
-    execFileSync("git", ["clone", bare, second], { stdio: "ignore" });
+    succeed("git", ["clone", bare, second], { stdio: "ignore" });
     return { first, second, bare };
 }
 

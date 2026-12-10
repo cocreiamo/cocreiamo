@@ -1,4 +1,4 @@
-import { execFileSync } from "../../../../shared/core/src/process.ts";
+import { commandRunner } from "../../../../shared/core/src/process.ts";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -8,7 +8,7 @@ import { fitness } from "../../../../shared/core/src/testing.ts";
 import { adoptedFaults } from "../../src/repository/adopted.ts";
 import { MONOREPO, read } from "./support.ts";
 
-const names = execFileSync(
+const listing = commandRunner.run(
     "git",
     [
         "ls-files",
@@ -17,10 +17,11 @@ const names = execFileSync(
         "**/REUSE.toml",
         ":(exclude)third_party/**",
     ],
-    { cwd: MONOREPO, encoding: "utf8" },
-)
-    .split("\n")
-    .filter(Boolean);
+    { cwd: MONOREPO },
+);
+if (listing.status !== 0)
+    throw new Error(`git ls-files failed: ${listing.stderr}`);
+const names = listing.stdout.split("\n").filter(Boolean);
 
 function licences(folder: string): Set<string> {
     const found = new Set<string>();

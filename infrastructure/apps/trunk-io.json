@@ -1,7 +1,6 @@
 {
     "name": "Trunk.io",
     "owner": "trunk-io",
-    "why": "The merge queue of the private monorepo. Installed on selected repositories only.",
     "default_permissions": {
         "actions": "write",
         "administration": "read",
