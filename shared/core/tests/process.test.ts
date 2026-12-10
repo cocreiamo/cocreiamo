@@ -98,8 +98,9 @@ describe("the port and its fake", () => {
     });
 
     test("the adapter runs a real program", () => {
-        expect(commandRunner.run(process.execPath, ["-e", "console.log(1)"]).stdout).toBe(
-            "1\n",
-        );
+        expect(
+            commandRunner.run(process.execPath, ["-e", "console.log(1)"])
+                .stdout,
+        ).toBe("1\n");
     });
 });
