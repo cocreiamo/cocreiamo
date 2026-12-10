@@ -130,7 +130,7 @@ applyWorkflow: #Workflow & {
 				// The commit before, to see whether this one changes a handover or the permissions of a token.
 				#Checkout & {with: {"fetch-depth": 2}},
 				installTools.infrastructure,
-				#Run & {id: "handover", run: "mise run //:pipeline:detect-handover -- infrastructure"},
+				#Run & {id: "handover", run: "mise run //:pipeline:detect-handover"},
 			], _cloudSignIn, [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				// Who approves (ADR-0021): the maintainer, unless the switch in doors.toml is on, the plan has no
@@ -150,7 +150,7 @@ applyWorkflow: #Workflow & {
 				// What the maintainer reads before approving: addresses and actions.
 				#Run & {
 					"if": "always() && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
-					run:  "mise run //:pipeline:summarize -- append .cache/pipeline/summary.md"
+					run:  "mise run //:pipeline:summarize -- append"
 				},
 				_planArtifact,
 			]])
@@ -215,7 +215,7 @@ driftWorkflow: #Workflow & {
 			], _cloudSignIn, [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				_planArtifact,
-				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found .cache/pipeline/summary.md"},
+				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found"},
 				#Use & {
 					"if": "always() && steps.summary.outputs.found == 'true'"
 					uses: actions.uploadArtifact.uses
@@ -314,9 +314,9 @@ publishWorkflow: #Workflow & {
 				harden,
 				checkout,
 				#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
+				#Use & {uses: actions.dockerLogin.uses, with: {registry: "ghcr.io", username: "${{ github.actor }}", password: "${{ github.token }}"}},
 				#Run & {
 					env: {
-						TOKEN:        "${{ github.token }}"
 						SOURCE_IMAGE: "${{ inputs.source }}"
 						TARGET_IMAGE: "${{ inputs.target }}"
 					}
@@ -342,12 +342,12 @@ publishWorkflow: #Workflow & {
 				#Run & {
 					id: "image"
 					env: {
-						TOKEN:        "${{ github.token }}"
 						SOURCE_IMAGE: "${{ inputs.source }}"
 						TARGET_IMAGE: "${{ inputs.target }}"
 					}
 					run: "mise run //:release:describe"
 				},
+				#Use & {uses: actions.dockerLogin.uses, with: {registry: "ghcr.io", username: "${{ github.actor }}", password: "${{ github.token }}"}},
 				#Use & {uses: actions.cosignInstaller.uses},
 				#Run & {
 					name: "Sign the image by its digest, keyless"

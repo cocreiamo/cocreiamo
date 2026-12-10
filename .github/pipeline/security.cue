@@ -164,9 +164,9 @@ trivyWorkflow: #Workflow & {
 		steps: [
 			harden,
 			checkout,
-			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
-			// The image of the version pinned in mise.toml, by digest.
-			#Run & {env: TRIVY_IMAGE: images.trivy.ref, run: "mise run //:trivy:scan"},
+			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "trivy"}},
+			// The Trivy pinned in mise.toml: the action that wraps it installs it through a second action the organization does not allow.
+			#Run & {run: "mise run //:trivy:scan"},
 			#Use & {"if": "${{ !cancelled() }}", uses: actions.uploadSarif.uses, with: {sarif_file: "trivy.sarif", category: "trivy-config"}},
 		]
 	}

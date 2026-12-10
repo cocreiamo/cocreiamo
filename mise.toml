@@ -390,82 +390,82 @@ description = "Serve a site locally while editing it"
 usage = 'arg "<folder>" help="The folder of the site, for example www"'
 run = "npm run dev --workspace \"${usage_folder}\""
 
-# The typed commands of the workflows (.github/tools): each step of a workflow that was shell. A workflow
-# step is one `mise run` of one of these or a pinned action; the commands that run before the packages are
-# installed (the three first) import nothing from node_modules.
+# The commands of the workflows: each step of a workflow is one `mise run` of one of these or a pinned action. Each is
+# one line of a vendor tool (gh, wrangler, cosign, trivy, git); only what no tool does is typed code (.github/tools).
 [tasks."ci:run"]
-description = "Run the task a reusable workflow was asked for (TASK, ARGUMENTS, WRITE_OUTPUT), in the folder it was started from"
+description = "Run the task a reusable workflow was asked for (TASK, ARGUMENTS) from the folder it was started from; with WRITE_OUTPUT=true the lines it prints are also the outputs of the step"
 dir = "{{cwd}}"
-run = "node $MISE_CONFIG_ROOT/.github/tools/src/bin/ci-run-task.ts"
-
-[tasks."ci:cache-key"]
-description = "Write the value a cache key comes from, the NAME = \"value\" line of a file, as the output of the step (KEY_FILE, KEY_VARIABLE)"
-run = "node .github/tools/src/bin/ci-cache-key.ts"
+run = [
+  'set -f; mise run "$TASK" $ARGUMENTS > "$RUNNER_TEMP/task-output.txt"',
+  'cat "$RUNNER_TEMP/task-output.txt"',
+  '[ "$WRITE_OUTPUT" != true ] || cat "$RUNNER_TEMP/task-output.txt" >> "$GITHUB_OUTPUT"',
+]
 
 [tasks."ci:stop-bazel"]
-description = "Stop the Bazel server a task left running"
+description = "Stop the Bazel server a task left running; a folder without Bazel has none, which is not a failure"
 dir = "{{cwd}}"
-run = "node $MISE_CONFIG_ROOT/.github/tools/src/bin/ci-stop-bazel.ts"
-
-[tasks."pull-request:adopt"]
-description = "Bring the records of the open pull request of a scheduled workflow into the working tree and name its branch (PREFIX, BASE, FALLBACK, TAKE)"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/pull-request-adopt.ts"
+run = "bazelisk shutdown 2>/dev/null || true"
 
 [tasks."pipeline:summarize"]
-description = "Say whether the plan wrote a summary (found), or add its text to the summary of the step (append): the file is the argument"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/pipeline-summary.ts"
+description = "Say whether the plan wrote a summary (found=true or found=false as the output of the step) or add its text to the summary of the step (append): the mode is the argument"
+usage = 'arg "<mode>" help="found or append"'
+dir = "{{cwd}}"
+run = 'if [ "$usage_mode" = append ]; then cat .cache/pipeline/summary.md >> "$GITHUB_STEP_SUMMARY"; elif [ -s .cache/pipeline/summary.md ]; then echo found=true >> "$GITHUB_OUTPUT"; else echo found=false >> "$GITHUB_OUTPUT"; fi'
 
 [tasks."pipeline:detect-handover"]
-description = "Write changed=true when the last commit changes a handover or the permissions of a token; the folder of the pipeline is the argument"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/pipeline-handover.ts"
+description = "Write changed=true as the output of the step when the last commit changes a handover or the permissions of a token; the folder of the pipeline is where it runs"
+dir = "{{cwd}}"
+run = 'if git diff --quiet HEAD~1 -- secrets/handovers secrets/token-permissions secrets/apply; then :; else test $? -eq 1 && echo changed=true >> "$GITHUB_OUTPUT"; fi'
 
 [tasks."pipeline:comment-plan"]
-description = "Put the plan's summary as the comment of its pull request (PULL_REQUEST, GITHUB_REPOSITORY, GH_TOKEN)"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/pipeline-comment.ts"
+description = "Put the plan's summary as the comment of its pull request, editing the last one of this author (PULL_REQUEST, GITHUB_REPOSITORY, GH_TOKEN)"
+run = 'gh pr comment "$PULL_REQUEST" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body-file infrastructure/.cache/pipeline/summary.md'
 
 [tasks."release:copy"]
-description = "Sign in to the registry and copy the tested image to the release image (SOURCE_IMAGE, TARGET_IMAGE, TOKEN, GITHUB_ACTOR)"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/release-copy.ts"
+description = "Copy the tested image to the release image through the release gate; the registry sign-in is the step before (SOURCE_IMAGE, TARGET_IMAGE)"
+run = 'mise run releases:copy -- "$SOURCE_IMAGE" "$TARGET_IMAGE"'
 
 [tasks."release:describe"]
-description = "Write the digest and the name of the release image as outputs, and sign in to the registry (SOURCE_IMAGE, TARGET_IMAGE, TOKEN, GITHUB_ACTOR)"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/release-describe.ts"
+description = "Write the digest and the name of the release image as the outputs of the step (SOURCE_IMAGE, TARGET_IMAGE); the gate of the copy has checked their form"
+run = 'echo "digest=${SOURCE_IMAGE##*@}" >> "$GITHUB_OUTPUT" && echo "name=${TARGET_IMAGE%:*}" >> "$GITHUB_OUTPUT"'
 
 [tasks."release:sign"]
 description = "Sign the release image by its digest, keylessly (REFERENCE)"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/release-sign.ts"
+run = 'cosign sign --yes "$REFERENCE"'
 
 [tasks."trivy:scan"]
-description = "Scan the infrastructure's code for misconfigurations with the pinned image, and write the SARIF report (TRIVY_IMAGE)"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/trivy-scan.ts"
+description = "Scan the infrastructure's code for misconfigurations with the pinned Trivy, and write the SARIF report for code scanning"
+run = "trivy config --format sarif --output trivy.sarif --exit-code 1 --skip-dirs infrastructure/.cache --ignorefile infrastructure/.trivyignore infrastructure"
 
 [tasks."zap:list-targets"]
-description = "Write targets=<JSON list> of the public URLs the ZAP baseline scans: the audience of each Worker and ZAP_SITE_URLS"
+description = "Write targets=<JSON list> of the public URLs the ZAP baseline scans as the output of the step: the audience of each Worker and ZAP_SITE_URLS"
 depends = ["typed:install"]
-run = "node .github/tools/src/bin/zap-targets.ts"
+run = 'node shared/tools/src/bin/show-zap-targets.ts >> "$GITHUB_OUTPUT"'
 
 [tasks."worker:smoke"]
 description = "Ask the deployed Worker, with no credential, what it should answer, trying again for about a minute; the Worker is the argument"
 depends = ["typed:install"]
 run = "node .github/tools/src/bin/worker-smoke.ts"
 
-[tasks."worker:rollback"]
-description = "Put the Worker back to the version before its deploy; the Worker is the argument"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/worker-rollback.ts"
+[tasks."worker:apply-migrations"]
+description = "Apply the migrations of the status Worker's database on the real one, from the folder of the Worker"
+dir = "{{cwd}}"
+run = "npx wrangler d1 migrations apply status --remote"
 
 [tasks."worker:deploy"]
-description = "Deploy the Worker from its folder, with its migrations first when it has a database and its secrets in a file when it needs them; the Worker is the argument"
-depends = ["typed:install"]
-run = "node .github/tools/src/bin/worker-deploy.ts"
+description = "Deploy the Worker from the folder it was started from"
+dir = "{{cwd}}"
+run = "npx wrangler deploy"
+
+[tasks."worker:deploy-with-secrets"]
+description = "Deploy the build-cache Worker with the three secrets of its storage, in a file only this user reads that is removed when the step ends (R2_ACCOUNT_ID, R2_PARENT_ACCESS_KEY_ID, R2_PARENT_SECRET_ACCESS_KEY)"
+dir = "{{cwd}}"
+run = '''f=$(mktemp) && trap 'rm -f "$f"' EXIT && printf '{"R2_ACCOUNT_ID":"%s","R2_PARENT_ACCESS_KEY_ID":"%s","R2_PARENT_SECRET_ACCESS_KEY":"%s"}' "$R2_ACCOUNT_ID" "$R2_PARENT_ACCESS_KEY_ID" "$R2_PARENT_SECRET_ACCESS_KEY" > "$f" && npx wrangler deploy --secrets-file "$f"'''
+
+[tasks."worker:rollback"]
+description = "Put the Worker back to the version before its deploy, from the folder of the Worker (architecture/runbooks/rolling-back-a-worker.md)"
+dir = "{{cwd}}"
+run = 'npx wrangler rollback --message "Automatic rollback: the smoke test after the deploy failed"'
 
 [tasks."due:records"]
 description = "Write the work records of what falls due, then the next occurrences of closed recurring records (what the due workflow commits)"
