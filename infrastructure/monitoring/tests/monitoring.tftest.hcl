@@ -57,7 +57,7 @@ run "every_scheduled_workflow_is_noticed_when_it_stops" {
   command = plan
 
   assert {
-    condition     = length(healthchecksio_check.workflow) == 14
+    condition     = length(healthchecksio_check.workflow) == 17
     error_message = "Each scheduled workflow has its check."
   }
   assert {

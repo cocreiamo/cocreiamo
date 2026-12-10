@@ -161,6 +161,11 @@ description = "Read the audit log of the edge platform account of the last day t
 depends = ["//:typed:install"]
 run = "node tools/src/bin/audit-fetch-edge-log.ts"
 
+[tasks."audit:check-break-glass"]
+description = "Read the last day of uses of the break-glass (rule bypasses, rulesets changed by hand, grants of the access manager) and write a work record for them; a source that cannot be read fails the task. Arguments: <records directory> [<run url>]"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/audit-check-break-glass.ts"
+
 [tasks."cells:generate-inputs"]
 description = "Write the inputs of the cells and of the platform from the encrypted files of the layers they replace (ADR-0022); prints counts and paths, never a value. Argument: --ref <commit> (default origin/main)"
 depends = ["//:typed:install"]

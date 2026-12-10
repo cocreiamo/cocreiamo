@@ -9,6 +9,10 @@ inputs:
     description: A JSON file of the headers the site adds to the common ones.
     required: false
     default: ""
+  prefix:
+    description: Empty for the live site; pr-<number>/ to publish a preview of a pull request under that prefix of a preview bucket.
+    required: false
+    default: ""
   bucket:
     description: The bucket of the site.
     required: true
@@ -39,9 +43,9 @@ runs:
         R2_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
         FOLDER: ${{ inputs.folder }}
         HEADERS: ${{ inputs.headers }}
+        PREFIX: ${{ inputs.prefix }}
       run: |
-        if [ -n "$HEADERS" ]; then
-          node "$GITHUB_ACTION_PATH/bin/site.ts" publish "$FOLDER" --headers "$HEADERS"
-        else
-          node "$GITHUB_ACTION_PATH/bin/site.ts" publish "$FOLDER"
-        fi
+        args=("$FOLDER")
+        if [ -n "$HEADERS" ]; then args+=(--headers "$HEADERS"); fi
+        if [ -n "$PREFIX" ]; then args+=(--prefix "$PREFIX"); fi
+        node "$GITHUB_ACTION_PATH/bin/site.ts" publish "${args[@]}"

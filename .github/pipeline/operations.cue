@@ -208,3 +208,126 @@ doraWorkflow: #Workflow & {
 		]
 	}
 }
+
+breakGlassAuditWorkflow: #Workflow & {
+	name: "Break-glass audit"
+	about: """
+		Once a day the uses of the break-glass of the owners of the last day are looked for: a rule bypassed, a
+		branch rule overridden, a ruleset changed by a person, a grant of the access manager of Google Cloud.
+		Each use becomes a work record in a pull request, signed by the App that proposes updates (requirement
+		everyUseOfTheBreakGlassOpensAWorkRecord; the way out itself is architecture/runbooks/break-glass.md). A
+		run that cannot look fails: a use that could not be looked for is never read as no use. It starts only
+		when the repository variable BREAK_GLASS_AUDIT is "true", which the founder sets after the permissions
+		that the reads need are given; until then the schedule runs and ends at once, and the start by hand works.
+		"""
+	on:                       {schedule: [{cron: "23 5 * * *"}], workflow_dispatch: {}}
+	permissions:              {}
+	defaultsWorkingDirectory: "infrastructure"
+	concurrency:              {group: "break-glass-audit", cancelInProgress: false}
+	accepts:                  ["self-repository"]
+	jobs: {
+		read: #Job & {
+			name:           "Look for uses of the break-glass"
+			when:           "github.event_name == 'workflow_dispatch' || \((ci.#Switch & {variable: "BREAK_GLASS_AUDIT"}).expr)"
+			runsOn:         _runnerOfPlatform
+			timeoutMinutes: 10
+			// Main alone enters; the identity of the daily read.
+			environment: environmentOf."audit-archive"
+			permissions: {contents: "read", "id-token": "write"}
+			outputs: found: "${{ steps.look.outputs.found }}"
+			steps: [
+				harden,
+				checkout,
+				installTools.infrastructure,
+				#Use & {uses: actions.googleAuth.uses, with: {workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}", service_account: "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"}},
+				#Run & {id: "look", env: RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}", run: "mise run audit:check-break-glass -- ../work \"$RUN\""},
+				#Use & {"if": "steps.look.outputs.found == 'true'", uses: actions.uploadArtifact.uses, with: {name: "break-glass-record", path: "work/*-the-break-glass-of-the-owners-was-used.md", "retention-days": 1}},
+			]
+		}
+		report: #Job & {
+			name:           "Open the work record"
+			needs:          ["read"]
+			when:           "needs.read.outputs.found == 'true'"
+			runsOn:         _runnerOfPlatform
+			timeoutMinutes: 10
+			environment:    environmentOf.updates
+			permissions: contents: "read"
+			steps: [
+				harden,
+				checkout,
+				#Use & {uses: actions.downloadArtifact.uses, with: {name: "break-glass-record", path: "work"}},
+				_botToken,
+				#Propose & {with: {
+					"add-paths":      "work"
+					branch:           "break-glass/${{ github.run_id }}"
+					"commit-message": "chore: record the use of the break-glass of the owners\n\nAuthored-By: platform / break-glass-audit (none)\n"
+					title:            "chore: record the use of the break-glass of the owners"
+					body: """
+						The daily check found a use of the break-glass of the owners. The record names what happened and when, never who or why; the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. It is closed when an owner has written in its Log whether it was a drill, a real emergency or a misuse.
+
+						"""
+				}},
+			]
+		}
+	}
+}
+
+// The two reusable workflows of the previews are written by hand like site.yml (they run in repositories that have no
+// task runner); their inputs and secrets are declared here and compared with the files by a contract test.
+previewBuildReusable: ci.#Reusable & {
+	file: ".github/workflows/site-preview-build.yml"
+	inputs: {
+		"working-directory": {type: "string", description: "The folder of the monorepo that holds the site (its package.json)", default: "."}
+		folder:              {type: "string", description: "The folder, inside the working directory, the build writes the site to", default: "_site"}
+		headers:             {type: "string", description: "JSON file of the headers the site adds to the common ones; empty for none", default: "headers.json"}
+		"timeout-minutes":   {type: "number", description: "The budget of one job, in minutes; the job fails beyond it", default: 15}
+	}
+	secrets: {from: "none", names: []}
+}
+
+previewPublishReusable: ci.#Reusable & {
+	file: ".github/workflows/site-preview.yml"
+	inputs: {
+		folder:            {type: "string", description: "The folder of the site inside the artifact", default: "_site"}
+		headers:           {type: "string", description: "The headers file inside the artifact; empty for none", default: "headers.json"}
+		"preview-host":    {type: "string", description: "The name the previews are served under (pr-N.preview-host), the entry of the list of sites that names the preview bucket", required: true}
+		"tools-ref":       {type: "string", description: "The commit of cocreiamo/cocreiamo the actions of services/sites are taken from; empty for the commit of the run, which is the default branch", default: ""}
+		"timeout-minutes": {type: "number", description: "The budget of one job, in minutes; the job fails beyond it", default: 15}
+	}
+	secrets: {from: "repository", names: ["PREVIEW_R2_ACCOUNT_ID", "PREVIEW_R2_ACCESS_KEY_ID", "PREVIEW_R2_SECRET_ACCESS_KEY"]}
+}
+
+wwwPreviewWorkflow: #Workflow & {
+	name: "Company site preview build"
+	about: """
+		Builds the company site for each pull request that changes www/ and keeps it as an artifact. It holds no
+		secret; the preview is published by www-preview-publish.yml when this has finished (ADR 0002 of
+		services/sites). The name of this workflow is the one that file waits for.
+		"""
+	on: pull_request: paths: ["www/**", ".github/workflows/www-preview.yml", ".github/workflows/site-preview-build.yml"]
+	permissions: contents: "read"
+	accepts: ["self-repository"]
+	jobs: "build-www": #Call & {
+		reusable:    previewBuildReusable
+		permissions: contents: "read"
+		with: "working-directory": "www"
+	}
+}
+
+wwwPreviewPublishWorkflow: #Workflow & {
+	name: "Company site preview"
+	about: """
+		Publishes the preview of a pull request of this repository at pr-N.preview.cocreiamo.com once the build of
+		Company site preview build has finished. A workflow_run workflow runs the file of the default branch, so a
+		pull request cannot change what holds the token of the preview bucket, which cannot write the live site.
+		It treats the build as data (ADR 0002 of services/sites).
+		"""
+	on: workflow_run: {workflows: [wwwPreviewWorkflow.name], types: ["completed"]}
+	permissions: contents: "read"
+	accepts: ["self-repository", "dangerous-triggers"]
+	jobs: "publish-www": #Call & {
+		reusable:    previewPublishReusable
+		permissions: {contents: "read", actions: "read", "pull-requests": "write"}
+		with: "preview-host": "preview.cocreiamo.com"
+	}
+}

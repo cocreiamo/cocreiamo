@@ -3,12 +3,16 @@
 # self-repository: the reusable workflow or the composite action is the one of this same commit, which is the code under review.
 # secrets-inherit: the secrets of an Environment reach a reusable workflow only through inherit; the called job reads only those of its Environment.
 # github-app: a backup must reach every repository of the installation, with read-only permissions.
+# dangerous-triggers: a workflow_run workflow is the file of the default branch and treats the artifact it downloads as data (ADR 0002 of services/sites).
 rules:
   self-repository:
     ignore:
       - scheduled-failure.yml
       - restore-drill.yml
       - dora.yml
+      - break-glass-audit.yml
+      - www-preview.yml
+      - www-preview-publish.yml
       - scorecard.yml
       - codeql.yml
       - osv-scanner.yml
@@ -39,6 +43,7 @@ rules:
     ignore:
       - restore-drill.yml
       - dora.yml
+      - break-glass-audit.yml
       - scorecard.yml
       - codeql.yml
       - osv-scanner.yml
@@ -59,3 +64,6 @@ rules:
   github-app:
     ignore:
       - backup.yml
+  dangerous-triggers:
+    ignore:
+      - www-preview-publish.yml

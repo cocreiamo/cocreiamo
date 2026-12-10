@@ -32,6 +32,7 @@ reversible = [
   "google_billing_budget",
   "google_essential_contacts_contact",
   "google_monitoring_notification_channel",
+  "google_logging_organization_sink",
   "google_logging_project_sink",
   "google_project_service",
   "healthchecksio_check",
@@ -114,6 +115,7 @@ google_kms_key_ring = "a key ring can never be deleted"
 google_logging_project_bucket_config = "a log bucket holds the audit log, which its deletion loses"
 google_org_policy_policy = "a constraint on the whole organization"
 google_organization_iam_member = "a permission on the whole organization"
+google_privileged_access_manager_entitlement = "who may take a permission for a while, and which"
 google_project = "the identifier of a project stays reserved after its deletion"
 google_project_iam_audit_config = "what the audit log records"
 google_project_iam_member = "a permission on a project"

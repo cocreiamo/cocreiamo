@@ -2,7 +2,13 @@
 # is named like its verification in requirements/. They plan the
 # unit against providers that are simulated: no credential, nothing touched.
 
-mock_provider "google" {}
+mock_provider "google" {
+  mock_resource "google_logging_organization_sink" {
+    defaults = {
+      writer_identity = "serviceAccount:o000000000000-1@gcp-sa-logging.iam.gserviceaccount.com"
+    }
+  }
+}
 mock_provider "google" {
   alias = "counted"
 }
@@ -342,5 +348,81 @@ run "test_the_restore_drill_reads_one_secret_through_federation_from_main_alone"
       !contains([for m in google_organization_iam_member.pipeline : m.member], local.restore_identity)
     )
     error_message = "The identity of the drill holds no role in the project or the organization."
+  }
+}
+
+# The break-glass of the owners on Google Cloud: a temporary grant, short,
+# with a justification, of roles the identity that applies already holds, and
+# never of the role that writes an access policy.
+run "test_the_owners_grant_is_temporary_short_and_justified" {
+  command = plan
+
+  assert {
+    condition     = google_privileged_access_manager_entitlement.repair_the_pipeline.max_request_duration == "3600s"
+    error_message = "A grant of the break-glass lasts at most an hour."
+  }
+  assert {
+    condition     = length(google_privileged_access_manager_entitlement.repair_the_pipeline.requester_justification_config[0].unstructured) == 1
+    error_message = "A grant of the break-glass asks the owner to say why."
+  }
+  assert {
+    condition     = length(google_privileged_access_manager_entitlement.repair_the_pipeline.eligible_users) == 1 && length(google_privileged_access_manager_entitlement.repair_the_pipeline.eligible_users[0].principals) == 1
+    error_message = "Only the owner may ask for the grant."
+  }
+  assert {
+    condition     = google_privileged_access_manager_entitlement.repair_the_pipeline.parent == "organizations/000000000000"
+    error_message = "The grant is on the organization."
+  }
+}
+
+run "test_the_owners_grant_gives_only_roles_the_pipeline_holds" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for binding in google_privileged_access_manager_entitlement.repair_the_pipeline.privileged_access[0].gcp_iam_access[0].role_bindings :
+      contains([for access in google_organization_iam_member.pipeline : access.role if access.member == local.pipeline.apply], binding.role)
+    ])
+    error_message = "A grant may hold only roles that the identity that applies holds on the organization."
+  }
+  assert {
+    condition = alltrue([
+      for binding in google_privileged_access_manager_entitlement.repair_the_pipeline.privileged_access[0].gcp_iam_access[0].role_bindings :
+      binding.role != "roles/resourcemanager.organizationAdmin"
+    ])
+    error_message = "A grant never gives the role that writes the access policy of the organization: it could keep its own access."
+  }
+}
+
+run "test_a_grant_longer_than_an_hour_is_refused" {
+  command = plan
+
+  variables {
+    break_glass_max_seconds = 7200
+  }
+
+  expect_failures = [var.break_glass_max_seconds]
+}
+
+run "test_a_grant_shorter_than_the_platform_allows_is_refused" {
+  command = plan
+
+  variables {
+    break_glass_max_seconds = 600
+  }
+
+  expect_failures = [var.break_glass_max_seconds]
+}
+
+run "test_the_daily_read_of_the_break_glass_log_reads_one_view_only" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      google_project_iam_member.audit_reads_the_bucket.role == "roles/logging.viewAccessor",
+      length(google_project_iam_member.audit_reads_the_bucket.condition) == 1,
+      google_logging_organization_sink.break_glass.filter == "protoPayload.serviceName=\"privilegedaccessmanager.googleapis.com\"",
+    ])
+    error_message = "The daily read sees one view of one bucket, and the sink carries only the entries of the access manager."
   }
 }

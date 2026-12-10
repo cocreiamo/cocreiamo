@@ -14,6 +14,9 @@ _base: {
 	heartbeat:           pipeline.heartbeatWorkflow
 	"restore-drill":     pipeline.restoreDrillWorkflow
 	dora:                pipeline.doraWorkflow
+	"break-glass-audit": pipeline.breakGlassAuditWorkflow
+	"www-preview":       pipeline.wwwPreviewWorkflow
+	"www-preview-publish": pipeline.wwwPreviewPublishWorkflow
 	"pull-request":   pipeline.pullRequestWorkflow
 	labeler:          pipeline.labelerWorkflow
 	scorecard:        pipeline.scorecardWorkflow
@@ -100,6 +103,19 @@ generated: ".github/tools/src/generated/site.ts": {
 	}
 }
 
+// The inputs and secrets of the two reusable workflows of the previews, for the contract test that compares them with
+// the files (written by hand like site.yml).
+generated: ".github/tools/src/generated/preview.ts": {
+	from:    ".github/pipeline"
+	format:  "ts-const"
+	exports: "previewWorkflows"
+	content: [for r in [pipeline.previewBuildReusable, pipeline.previewPublishReusable] {
+		file:    r.file
+		inputs:  {for k, v in r.inputs {(k): {type: v.type, required: v.required, if v.default != _|_ {default: v.default}}}}
+		secrets: r.secrets.names
+	}]
+}
+
 // What zizmor is told to accept in a file, and why: it is the design and not a mistake (the reason of each is
 // in the `about` of the file that asks), so it is read beside the rule and nowhere else.
 generated: ".github/zizmor.yml": {
@@ -110,10 +126,11 @@ generated: ".github/zizmor.yml": {
 		self-repository: the reusable workflow or the composite action is the one of this same commit, which is the code under review.
 		secrets-inherit: the secrets of an Environment reach a reusable workflow only through inherit; the called job reads only those of its Environment.
 		github-app: a backup must reach every repository of the installation, with read-only permissions.
+		dangerous-triggers: a workflow_run workflow is the file of the default branch and treats the artifact it downloads as data (ADR 0002 of services/sites).
 		"""
 	pins: {}
 	content: rules: {
-		for rule in ["self-repository", "secrets-inherit", "github-app"] {
+		for rule in ["self-repository", "secrets-inherit", "github-app", "dangerous-triggers"] {
 			(rule): ignore: [for name, w in _workflows if list.Contains(w.accepts, rule) || (_base[name].on.schedule != _|_ && list.Contains(["self-repository", "secrets-inherit"], rule)) {"\(name).yml"}]
 		}
 	}
