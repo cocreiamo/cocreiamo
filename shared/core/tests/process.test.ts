@@ -50,7 +50,7 @@ describe("the one place a program is started", () => {
                 encoding: "utf8",
             },
         );
-        expect(result.status).toBeNull();
+        expect(result.status, result.stderr + String(result.error)).toBeNull();
         expect(result.signal).toBe("SIGKILL");
     });
 
