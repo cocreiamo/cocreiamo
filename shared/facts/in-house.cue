@@ -70,31 +70,221 @@ inHouse: {
 	}
 	"architecture/tools/src/bin/model-sources.ts":                        _seed & {purpose: "The typed command model-sources of architecture/tools; purpose to be written by the census"}
 	"architecture/tools/src/bin/monthly-review.ts":                       _seed & {purpose: "The typed command monthly-review of architecture/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/adopt-draft.ts":                        _seed & {purpose: "The typed command adopt-draft of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts":               _seed & {purpose: "The typed command audit-fetch-edge-log of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/bootstrap.ts":                          _seed & {purpose: "The typed command bootstrap of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-inputs.ts":              _seed & {purpose: "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-scaffold.ts":            _seed & {purpose: "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/code-test.ts":                          _seed & {purpose: "The typed command code-test of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/generate.ts":                           _seed & {purpose: "The typed command generate of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/inventory-show.ts":                     _seed & {purpose: "The typed command inventory-show of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-apply.ts":                     _seed & {purpose: "The typed command pipeline-apply of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-apps.ts":                      _seed & {purpose: "The typed command pipeline-apps of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-classify.ts":                  _seed & {purpose: "The typed command pipeline-classify of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-drift-report.ts":              _seed & {purpose: "The typed command pipeline-drift-report of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-handover.ts":                  _seed & {purpose: "The typed command pipeline-handover of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-heartbeat.ts":                 _seed & {purpose: "The typed command pipeline-heartbeat of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-leak-check.ts":                _seed & {purpose: "The typed command pipeline-leak-check of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-plan.ts":                      _seed & {purpose: "The typed command pipeline-plan of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-show-diagnostics.ts":          _seed & {purpose: "The typed command pipeline-show-diagnostics of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-update-token-permissions.ts":  _seed & {purpose: "The typed command pipeline-update-token-permissions of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/plan-show.ts":                          _seed & {purpose: "The typed command plan-show of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/secrets-set.ts":                        _seed & {purpose: "The typed command secrets-set of infrastructure/tools; purpose to be written by the census"}
-	"releases/tools/src/bin/copy.ts":                                     _seed & {purpose: "The typed command copy of releases/tools; purpose to be written by the census"}
-	"services/build-cache/src/index.ts":                                  _seed & {purpose: "The Worker of services/build-cache; purpose to be written by the census"}
-	"services/sites/bin/site.ts":                                         _seed & {purpose: "The Worker of services/sites; purpose to be written by the census"}
-	"services/sites/src/index.ts":                                        _seed & {purpose: "The Worker of services/sites; purpose to be written by the census"}
-	"services/status/src/index.ts":                                       _seed & {purpose: "The Worker of services/status; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/adopt-draft.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Writes a draft of the code of what exists on a platform with read-only credentials, into .cache/, for a person to clean"
+		reason:     "Shrink pending: the Cloudflare part is already cf-terraforming; what remains is the choice of the tool and the read-only sign-in per platform, which no tool does"
+		alternatives: [
+			{name: "cf-terraforming (Cloudflare's own tool)", url: "https://github.com/cloudflare/cf-terraforming", read: "2026-12-10"},
+			{name: "tofu plan -generate-config-out", url: "https://opentofu.org/docs/language/import/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Reads the audit log of the edge platform account once a day with the reading token and keeps it only encrypted"
+		reason:     "Shrink pending: Cloudflare Logpush of audit logs to R2 would replace the fetch, but it was not verified in the census (plan, destination and encryption of the entries that name people); the encrypted archive stays until it is"
+		alternatives: [
+			{name: "Cloudflare Logpush", url: "https://developers.cloudflare.com/logs/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/bootstrap.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Plans or applies the bootstrap by hand with the maintainer's own sign-in"
+		reason:     "Shrink pending: the wrapper stays as the census says (the sign-in and the arguments are ours); terragrunt run --all covers the rest"
+		alternatives: [
+			{name: "terragrunt run --all", url: "https://terragrunt.gruntwork.io/docs/features/units/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/code-test.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Runs the OpenTofu tests of every unit that has them, in parallel, each with its own plugin directory"
+		reason:     "Shrink pending: tofu test is native and the Bazel macro tofu_suite already runs it per unit; this runner stays for the shared plugin cache and the parallel run on a maintainer's machine until the macro replaces it"
+		alternatives: [
+			{name: "tofu test", url: "https://opentofu.org/docs/cli/commands/test/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/generate.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Writes the map of the platform, the list of tests not yet written and the index of the ADRs"
+		reason:     "Shrink pending: the index of the ADRs is the adrs tool (already pinned); the map is drawn by hand-written code from architecture.toml, and D2 or Structurizr would replace it with a dependency for one diagram"
+		alternatives: [
+			{name: "adrs", url: "https://github.com/joshrotenberg/adrs", read: "2026-12-10"},
+			{name: "D2", url: "https://d2lang.com/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/inventory-show.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Prints the inventory of production (components, artefacts, kinds of account) from architecture.toml"
+		reason:     "Shrink pending: a rendering of one TOML file; the generator of the map above will carry it"
+		alternatives: [
+			{name: "D2", url: "https://d2lang.com/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-apply.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Applies the plan that was approved, from the encrypted saved plans of the same run"
+		reason:     "No tool applies an approved plan while keeping the plan encrypted and every value out of the public log (ADR-0008)"
+		alternatives: [
+			{name: "OpenTofu plan and apply", url: "https://opentofu.org/docs/cli/commands/plan/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-apps.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Compares the GitHub Apps of the organization with apps/*.json"
+		reason:     "The Terraform GitHub provider cannot manage Apps, and Scorecard and Allstar do not read them"
+		alternatives: [
+			{name: "Terraform GitHub provider", url: "https://registry.terraform.io/providers/integrations/github/latest/docs", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-classify.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Decides whether the pipeline may approve a plan by itself: no destroy, replace, import or one-way door, nothing the apply runs from changed"
+		reason:     "Shrink pending: the destroy and replace rules over tofu show -json are Rego for conftest; the gate (the reviewer verdict and the switch) stays typed. Not applied in this change: it needs conftest pinned and its lock written, and the 562 lines carry per-type narrowing rules that must be ported with tests"
+		alternatives: [
+			{name: "conftest (OPA policies on JSON)", url: "https://www.conftest.dev/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-drift-report.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Writes the plan summary of a drift as a problem report of work/ for the pull request the workflow opens"
+		reason:     "Shrunk: the pull request is peter-evans/create-pull-request on the fixed branch drift/open; only the text of the record is ours"
+		alternatives: [
+			{name: "peter-evans/create-pull-request", url: "https://github.com/peter-evans/create-pull-request", read: "2026-12-10"},
+			{name: "gh issue create and edit", url: "https://cli.github.com/manual/gh_issue", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-handover.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Hands credentials listed in secrets/handovers to the Environments that need them, without printing a value"
+		reason:     "Shrink pending: github_actions_environment_secret would replace it where the value may enter the state; these values must not (ADR-0008), so the command stays until each is classified"
+		alternatives: [
+			{name: "github_actions_environment_secret", url: "https://registry.terraform.io/providers/integrations/github/latest/docs", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-heartbeat.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Tells the heartbeat service that the drift check ran to the end, trying again four times"
+		reason:     "Healthchecks is a plain ping and its Terraform provider only creates checks; curl --retry would do and then this command is deleted (effort S, not done here)"
+		alternatives: [
+			{name: "Healthchecks HTTP API", url: "https://healthchecks.io/docs/http_api/", read: "2026-12-10"},
+			{name: "curl --retry", url: "https://curl.se/docs/manpage.html", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-leak-check.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Searches the public logs of the pipeline runs for any value of the encrypted files, and fails on a finding"
+		reason:     "Shrink pending: GitHub masking covers registered secrets and gitleaks covers patterns, but only this search knows the exact values of our encrypted files; the pattern part can move to gitleaks --no-git later"
+		alternatives: [
+			{name: "gitleaks", url: "https://github.com/gitleaks/gitleaks", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-plan.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Plans every unit that changed, saves the plans encrypted and writes the public summary without values"
+		reason:     "Atlantis, Terragrunt run --all and OpenTofu cover plan and apply but not a public log without values with encrypted plans (ADR-0008)"
+		alternatives: [
+			{name: "OpenTofu plan", url: "https://opentofu.org/docs/cli/commands/plan/", read: "2026-12-10"},
+			{name: "Atlantis", url: "https://www.runatlantis.io/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-show-diagnostics.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Prints the errors of the units that failed, without the detail that may hold a value"
+		reason:     "The redaction rule is ours (ADR-0008); no tool knows which parts of a provider error are values"
+		alternatives: [
+			{name: "OpenTofu plan", url: "https://opentofu.org/docs/cli/commands/plan/", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/pipeline-update-token-permissions.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Sets the permissions of the platform's tokens from the lines of secrets/token-permissions"
+		reason:     "Shrink pending: Cloudflare token resources would replace it where the token value may enter the state; the token that changes tokens cannot (ADR-0008, requirement R42)"
+		alternatives: [
+			{name: "Cloudflare provider account tokens", url: "https://registry.terraform.io/providers/cloudflare/cloudflare/latest/docs", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/plan-show.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Shows the full detail of the plans and logs of a pipeline run to a maintainer, with their own sign-in"
+		reason:     "Shrink pending: gh run view and gh run download give the logs; the decryption of the saved plans with the maintainer's key is the part that stays"
+		alternatives: [
+			{name: "gh run download", url: "https://cli.github.com/manual/gh_run_download", read: "2026-12-10"},
+		]
+	}
+	"infrastructure/tools/src/bin/secrets-set.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Adds or replaces a secret in an encrypted file without echoing it"
+		reason:     "Shrink pending: sops set takes the value as an argument, which a process list shows, so the no-echo prompt stays until sops reads it from the standard input"
+		alternatives: [
+			{name: "sops set", url: "https://github.com/getsops/sops", read: "2026-12-10"},
+		]
+	}
+	"releases/tools/src/bin/copy.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "The gate between a tested image and a public package: copies by digest and never moves an existing tag"
+		reason:     "skopeo copies, but neither crane (go-containerregistry) nor oras has a mode that refuses to move a tag; the gate is about 120 lines over skopeo"
+		alternatives: [
+			{name: "skopeo", url: "https://github.com/containers/skopeo", read: "2026-12-10"},
+			{name: "go-containerregistry (crane)", url: "https://github.com/google/go-containerregistry", read: "2026-12-10"},
+			{name: "oras", url: "https://oras.land/docs/", read: "2026-12-10"},
+		]
+	}
+	"services/build-cache/src/index.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "The Worker that mints short-lived R2 credentials for GitHub OIDC writers"
+		reason:     "No off-the-shelf broker from a GitHub OIDC token to R2 temporary credentials; it uses the R2 temporary credentials API and jose (already used)"
+		alternatives: [
+			{name: "R2 temporary access credentials", url: "https://developers.cloudflare.com/r2/api/s3/tokens/", read: "2026-12-10"},
+		]
+	}
+	"services/sites/bin/site.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "The command that publishes, rolls back and checks a site served from R2 by the sites Worker"
+		reason:     "Thin wrapper over the versioned pointer in R2 that is the product; Workers Static Assets keep versions and rollback and are a candidate to evaluate (effort L, not done)"
+		alternatives: [
+			{name: "Workers Static Assets", url: "https://developers.cloudflare.com/workers/static-assets/", read: "2026-12-10"},
+		]
+	}
+	"services/sites/src/index.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "The Worker that serves versioned sites from R2"
+		reason:     "The versioned pointer in R2 is the product; Workers Static Assets are a candidate to evaluate (effort L, not done)"
+		alternatives: [
+			{name: "Workers Static Assets", url: "https://developers.cloudflare.com/workers/static-assets/", read: "2026-12-10"},
+		]
+	}
+	"services/status/src/index.ts": {
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "The Worker of the status page: schedule, queue checks, uptime history and the check of OIDC claims"
+		reason:     "UptimeFlare is the closest and the code follows its day-uptime method, but it has no per-site GitHub OIDC configuration; Kysely or Drizzle would add a dependency for eleven raw queries"
+		alternatives: [
+			{name: "UptimeFlare", url: "https://github.com/lyc8503/UptimeFlare", read: "2026-12-10"},
+			{name: "Drizzle", url: "https://orm.drizzle.team/", read: "2026-12-10"},
+		]
+	}
 	"shared/core/src/bin/generate.ts":                                    _seed & {purpose: "The typed command generate of shared/core; purpose to be written by the census"}
 	"shared/core/src/bin/third-party-check.ts":                           _seed & {purpose: "The typed command third-party-check of shared/core; purpose to be written by the census"}
 	"shared/core/src/bin/vet.ts":                                         _seed & {purpose: "The typed command vet of shared/core; purpose to be written by the census"}
