@@ -944,6 +944,376 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 }
             }
+        },
+        "cis-controls-v8-ig1": {
+            "version": "v8.1 (2024-08), IG1",
+            "items": {
+                "CIS-1.1": {
+                    "control": "inventory-of-production-is-generated",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:by-hand"]
+                },
+                "CIS-1.2": {
+                    "control": "an-asset-outside-the-inventory-is-found-within-a-week",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-2.1": {
+                    "control": "every-piece-of-software-in-use-is-listed-with-its-version",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-2.2": {
+                    "control": "no-software-in-use-is-past-its-suppliers-end-of-support",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-2.3": {
+                    "control": "unauthorised-software-is-removed-or-approved-within-a-week",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "CIS-3.1": {
+                    "control": "every-class-of-data-has-an-owner-a-retention-and-a-disposal-rule",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-3.2": {
+                    "control": "every-datastore-is-in-the-data-inventory",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-3.3": {
+                    "control": "no-datastore-is-readable-by-anyone-outside-its-named-readers",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-3.4": {
+                    "control": "every-data-class-has-a-declared-retention-period-enforced-by-expiry",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-3.5": {
+                    "control": "a-clients-data-is-erased-when-asked",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:aClientsDataIsErasedWhenAsked"
+                    ]
+                },
+                "CIS-3.6": {
+                    "control": "every-device-with-company-data-is-disk-encrypted",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-4.1": {
+                    "control": "environments-are-hardened-to-a-baseline",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "pending:test",
+                        "test:environmentsAreHardenedToABaseline"
+                    ]
+                },
+                "CIS-4.2": {
+                    "control": "every-zone-carries-the-hardened-edge-baseline",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CIS-4.3": {
+                    "control": "work-devices-follow-one-security-baseline",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-4.4": {
+                    "control": "infrastructure-code-is-scanned-for-misconfiguration",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:infrastructureCodeIsScannedForMisconfiguration"
+                    ]
+                },
+                "CIS-4.5": {
+                    "control": "work-devices-follow-one-security-baseline",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-4.6": {
+                    "control": "administrative-interfaces-are-reached-only-over-encrypted-protocols",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-4.7": {
+                    "control": "default-accounts-are-disabled-or-unusable",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-5.1": {
+                    "control": "accounts-are-inventoried-with-an-owner",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-5.2": {
+                    "control": "every-credential-is-unique-strong-and-rotated-on-a-date",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-5.3": {
+                    "control": "a-dormant-account-is-disabled-after-45-days",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-5.4": {
+                    "control": "administrator-rights-sit-only-on-dedicated-accounts",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-6.1": {
+                    "control": "access-rights-are-declared-in-code-and-reviewed-quarterly",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-6.2": {
+                    "control": "access-is-revoked-the-same-day-it-is-no-longer-needed",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-6.3": {
+                    "control": "externally-exposed-applications-require-multi-factor-sign-in",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CIS-6.4": {
+                    "control": "externally-exposed-applications-require-multi-factor-sign-in",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:attestation", "pending:test"]
+                },
+                "CIS-6.5": {
+                    "control": "privileged-accounts-use-more-than-one-factor",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:test",
+                        "test:privilegedAccountsUseMoreThanOneFactor"
+                    ]
+                },
+                "CIS-7.1": {
+                    "control": "vulnerability-management-policy-names-scanners-scope-and-cadence",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-7.2": {
+                    "control": "a-known-vulnerability-is-patched-within-its-severity-time",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-7.3": {
+                    "control": "operating-systems-in-use-update-themselves-or-are-declared-out-of-scope",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "CIS-7.4": {
+                    "control": "dependency-updates-are-proposed-automatically",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": [
+                        "pending:attestation",
+                        "pending:test",
+                        "test:dependencyUpdatesAreProposedAutomatically"
+                    ]
+                },
+                "CIS-8.1": {
+                    "control": "every-platform-audit-log-is-collected-and-kept-in-europe",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-8.2": {
+                    "control": "every-platform-audit-log-is-collected-and-kept-in-europe",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-8.3": {
+                    "control": "audit-log-storage-has-room-for-the-full-retention",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-9.1": {
+                    "control": "administrator-access-requires-a-supported-up-to-date-browser",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-9.2": {
+                    "control": "work-devices-resolve-names-through-a-filtering-resolver",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-10.1": {
+                    "control": "every-work-device-runs-maintained-anti-malware",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-10.2": {
+                    "control": "every-work-device-runs-maintained-anti-malware",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-10.3": {
+                    "control": "work-devices-follow-one-security-baseline",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-11.1": {
+                    "control": "each-night-the-last-backup-is-restored-into-a-throwaway-database",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
+                    ]
+                },
+                "CIS-11.2": {
+                    "control": "every-datastore-is-backed-up-each-night",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-11.3": {
+                    "control": "recovery-data-is-encrypted-and-its-key-is-held-apart",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-11.4": {
+                    "control": "one-backup-copy-is-isolated-from-the-production-account",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic"]
+                },
+                "CIS-12.1": {
+                    "control": "network-infrastructure-is-supported-and-patched",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:attestation"]
+                },
+                "CIS-14.1": {
+                    "control": "the-founder-gets-security-training-every-three-months",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:theFounderGetsSecurityTrainingEveryThreeMonths"
+                    ]
+                },
+                "CIS-14.2": {
+                    "control": "the-founders-training-covers-every-awareness-topic-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-14.3": {
+                    "control": "the-founders-training-covers-every-awareness-topic-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-14.4": {
+                    "control": "the-founders-training-covers-every-awareness-topic-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-14.5": {
+                    "control": "the-founder-gets-security-training-every-three-months",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:theFounderGetsSecurityTrainingEveryThreeMonths"
+                    ]
+                },
+                "CIS-14.6": {
+                    "control": "the-founder-gets-security-training-every-three-months",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"component\":\"organization\"},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": [
+                        "pending:periodic",
+                        "test:theFounderGetsSecurityTrainingEveryThreeMonths"
+                    ]
+                },
+                "CIS-14.7": {
+                    "control": "the-founders-training-covers-every-awareness-topic-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-14.8": {
+                    "control": "the-founders-training-covers-every-awareness-topic-each-year",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-15.1": {
+                    "control": "a-supplier-is-used-only-with-a-register-line-and-security-assessment",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"}]}]}",
+                    "evidence": ["pending:test"]
+                },
+                "CIS-17.1": {
+                    "control": "a-named-role-manages-every-incident-and-has-a-backup",
+                    "applicability": "applicable",
+                    "condition": "{\"component\":\"organization\"}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-17.2": {
+                    "control": "incident-reporting-contacts-are-published-and-reviewed-yearly",
+                    "applicability": "applicable",
+                    "condition": "{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                },
+                "CIS-17.3": {
+                    "control": "a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks",
+                    "applicability": "applicable",
+                    "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"processes-personal-data\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"public-monorepo\"}]},{\"fact\":\"is-essential-or-important-entity\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]},{\"component\":\"organization\"}]}",
+                    "evidence": ["pending:periodic", "pending:test"]
+                }
+            }
         }
     }
 }
