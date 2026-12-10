@@ -33,4 +33,4 @@ export * as sysml from "./sysml.ts";
 export * as trace from "./trace.ts";
 export * as work from "./work.ts";
 export * as lots from "./lots.ts";
-export { testTitles, titlesOf } from "./test-titles.ts";
+export { nodeTestTitles, testTitles, titlesOf } from "./test-titles.ts";

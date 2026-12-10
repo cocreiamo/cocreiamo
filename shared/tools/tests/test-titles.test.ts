@@ -2,7 +2,11 @@ import { expect, test } from "vitest";
 
 import { requirementsOf } from "../../core/src/requirements.ts";
 import { testFaults } from "../../core/src/trace.ts";
-import { testTitles, titlesOf } from "../../core/src/test-titles.ts";
+import {
+    nodeTestTitles,
+    testTitles,
+    titlesOf,
+} from "../../core/src/test-titles.ts";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -46,4 +50,11 @@ test("the titles of the tree include the tests of the node:test runner", () => {
     writeFileSync(join(dir, "b.node-test.ts"), 'test("test_two", f);\n');
     writeFileSync(join(dir, "c.ts"), 'test("test_three", f);\n');
     expect([...testTitles(dir)].toSorted()).toEqual(["test_one", "test_two"]);
+});
+
+test("the titles of the node:test runner alone are those of its files", () => {
+    const dir = mkdtempSync(join(tmpdir(), "titles-"));
+    writeFileSync(join(dir, "a.test.ts"), 'test("test_one", f);\n');
+    writeFileSync(join(dir, "b.node-test.ts"), 'test("test_two", f);\n');
+    expect([...nodeTestTitles(dir)]).toEqual(["test_two"]);
 });

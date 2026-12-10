@@ -122,25 +122,6 @@ resource "github_repository_ruleset" "this" {
     }
   }
 
-  # The break-glass of the owners (decisions 2026-12-09-every-automatic-block-has-a-break-glass-for-the-owners
-  # and 2026-12-09-keep-our-own-pipeline-and-a-break-glass-from-existing-tools):
-  # the role of the organization's owners, and only when they open a pull
-  # request, so that the use is a pull request with its trail, never a push
-  # past the rule. The mode is a variable that refuses anything else.
-  #
-  # GAP-009: the identity that plans reads this list as empty, so until the
-  # list is ignored in the plan (a follow-up change, see
-  # docs/runbooks/break-glass.md) every plan of this unit shows it as a change.
-  dynamic "bypass_actors" {
-    for_each = each.value.break_glass ? [1] : []
-
-    content {
-      actor_type  = "OrganizationAdmin"
-      actor_id    = 1
-      bypass_mode = var.break_glass_bypass_mode
-    }
-  }
-
   rules {
     required_signatures = true
     non_fast_forward    = true

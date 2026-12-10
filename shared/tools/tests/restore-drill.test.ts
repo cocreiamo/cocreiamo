@@ -21,8 +21,9 @@ const answering = (body: unknown, status = 200) => {
         asked.push({
             url,
             auth:
-                (init?.headers as Record<string, string>)["Authorization"] ??
-                "",
+                (init?.headers as Record<string, string> | undefined)?.[
+                    "Authorization"
+                ] ?? "",
         });
         return Promise.resolve(Response.json(body, { status }));
     }) as unknown as typeof fetch;

@@ -54,21 +54,33 @@ export function titlesOf(text: string): Set<string> {
     return found;
 }
 
-function* testFiles(directory: string): Generator<string> {
+const VITEST_OR_NODE = /\.(?:node-)?test\.ts$/;
+const NODE = /\.node-test\.ts$/;
+
+function* testFiles(directory: string, kind: RegExp): Generator<string> {
     for (const entry of readdirSync(directory, { withFileTypes: true })) {
         if (skipped.has(entry.name) || entry.name.startsWith("bazel-"))
             continue;
         const path = join(directory, entry.name);
-        if (entry.isDirectory()) yield* testFiles(path);
-        else if (/\.(?:node-)?test\.ts$/.test(entry.name)) yield path;
+        if (entry.isDirectory()) yield* testFiles(path, kind);
+        else if (kind.test(entry.name)) yield path;
     }
+}
+
+function titlesUnder(root: string, kind: RegExp): Set<string> {
+    const all = new Set<string>();
+    for (const path of testFiles(root, kind))
+        for (const title of titlesOf(readFileSync(path, "utf8")))
+            all.add(title);
+    return all;
 }
 
 /** The titles of every `*.test.ts` (Vitest) and `*.node-test.ts` (node:test) under `root`. */
 export function testTitles(root: string): Set<string> {
-    const all = new Set<string>();
-    for (const path of testFiles(root))
-        for (const title of titlesOf(readFileSync(path, "utf8")))
-            all.add(title);
-    return all;
+    return titlesUnder(root, VITEST_OR_NODE);
+}
+
+/** The titles of the `*.node-test.ts` files under `root`: what `vitest list` does not see. */
+export function nodeTestTitles(root: string): Set<string> {
+    return titlesUnder(root, NODE);
 }

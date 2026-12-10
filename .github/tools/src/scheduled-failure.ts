@@ -137,6 +137,8 @@ export function report(source: Source, failure: Failure): Report {
     };
 }
 
+const gh = (...args: string[]): string => capture("gh", args);
+
 /** The platform as `gh` shows it. */
 export function ghSource(
     repository: string,
@@ -144,7 +146,6 @@ export function ghSource(
     base: string,
     root: string,
 ): Source {
-    const gh = (...args: string[]): string => capture("gh", args);
     return {
         jobs: () =>
             gh(

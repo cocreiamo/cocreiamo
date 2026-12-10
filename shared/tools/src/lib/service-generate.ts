@@ -1,10 +1,11 @@
 // The generated files of a service (the ADR index and the list of tests not written yet) and the
 // traceability between its requirements model and its tests (requirements/requirements-model.md). The model
-// is read through the JSON export of the validator; the tests are those the test runner lists.
+// is read through the JSON export of the validator; the tests are those Vitest lists and those of node:test.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
 
 import { capture } from "../../../core/src/exec.ts";
+import { nodeTestTitles } from "../../../core/src/test-titles.ts";
 import {
     exportModel,
     identifier,
@@ -102,9 +103,12 @@ export function generate(
 ): number {
     const model = exportModel(null, { root });
     const found = verifications(model);
-    const tests = testNames(
-        capture("npx", ["vitest", "list", "--json"], { cwd: root }),
-    );
+    const tests = new Set([
+        ...testNames(
+            capture("npx", ["vitest", "list", "--json"], { cwd: root }),
+        ),
+        ...[...nodeTestTitles(root)].filter((t) => t.startsWith("test_")),
+    ]);
     const faults = traceFaults(model, found, tests);
     const adrs = (
         JSON.parse(capture("adrs", ["export", "json"], { cwd: root })) as {
