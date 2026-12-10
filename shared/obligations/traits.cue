@@ -157,8 +157,8 @@ traits: {
 		]
 	}
 	"uses-ai": {
-		title: "Uses AI"
-		plain: "It has AI features: people are told when they deal with AI, generated content is marked, and whether it is high-risk is decided and written down."
+		title:   "Uses AI"
+		plain:   "It has AI features: people are told when they deal with AI, generated content is marked, and whether it is high-risk is decided and written down."
 		selects: [{item: "legal/AIA-50"}, {item: "legal/AIA-6"}]
 	}
 	"handles-health-data": {
@@ -200,13 +200,13 @@ traits: {
 		]
 	}
 	"country-it": {
-		title: "Serves people in Italy"
-		plain: "The Italian law that transposes the EU rules applies: the NIS2 law, the cookie rule, the consumer code."
+		title:   "Serves people in Italy"
+		plain:   "The Italian law that transposes the EU rules applies: the NIS2 law, the cookie rule, the consumer code."
 		selects: [{item: "legal/IT-NIS2-138", owner: "client"}]
 	}
 	"large-company-client": {
-		title: "A client above the Italian accessibility threshold"
-		plain: "The client is a large company: if its average turnover is above 500 million euros, the Italian accessibility law (L. 4/2004) also binds its site; confirm the turnover with the client."
+		title:   "A client above the Italian accessibility threshold"
+		plain:   "The client is a large company: if its average turnover is above 500 million euros, the Italian accessibility law (L. 4/2004) also binds its site; confirm the turnover with the client."
 		selects: [{item: "legal/IT-L4-ACC-DECL", owner: "client"}]
 	}
 }
@@ -214,11 +214,11 @@ traits: {
 // Presets: optional starting sets of traits. A thing adds to or removes from them; they never force or hide.
 presets: [string]: [...#TraitName]
 presets: {
-	"static-site": ["serves-public-eu"]
+	"static-site":    ["serves-public-eu"]
 	"wordpress-site": ["serves-public-eu", "collects-personal-data", "runs-third-party-plugins", "uses-cookies-or-analytics"]
-	"e-commerce": ["serves-public-eu", "collects-personal-data", "user-accounts", "takes-payments", "sells-to-consumers", "uses-cookies-or-analytics"]
-	saas: ["serves-public-eu", "collects-personal-data", "user-accounts", "distributed-as-software", "customer-hosted-data"]
-	"internal-tool": []
+	"e-commerce":     ["serves-public-eu", "collects-personal-data", "user-accounts", "takes-payments", "sells-to-consumers", "uses-cookies-or-analytics"]
+	saas:             ["serves-public-eu", "collects-personal-data", "user-accounts", "distributed-as-software", "customer-hosted-data"]
+	"internal-tool":  []
 }
 
 // The traits facts bring with them, so a fact cannot be declared without its trait.

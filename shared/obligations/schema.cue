@@ -33,7 +33,7 @@ package obligations
 #Profile: {
 	title: string & !=""
 	// Read by the founder before work starts: one sentence, no jargon.
-	plain: string & !=""
+	plain:   string & !=""
 	selects: [...#Select]
 	// The day by which a profile that selects nothing yet must select something (flagged for review).
 	review_by?: #Date
@@ -41,19 +41,19 @@ package obligations
 
 #TraitName: =~"^[a-z][a-z0-9-]*$"
 
-#Country:   "IT" | "EU-other" | "non-EU"
-#SizeClass: "micro" | "small" | "medium" | "large" | "public-body" | "ours"
-#Sector:    "none" | "health" | "finance" | "public-sector" | "energy" | "transport" | "digital-infrastructure"
+#Country:      "IT" | "EU-other" | "non-EU"
+#SizeClass:    "micro" | "small" | "medium" | "large" | "public-body" | "ours"
+#Sector:       "none" | "health" | "finance" | "public-sector" | "energy" | "transport" | "digital-infrastructure"
 #DataCategory: "identity" | "contact" | "account" | "usage" | "payment" | "health" | "minors" | "location" | "user-content"
 
 // The facts a thing declares. Facts derive traits (facts.cue); they never name a client.
 #Facts: {
 	// The countries whose people the thing serves; the law of each applies.
-	countries: [#Country, ...#Country]
+	countries:       [#Country, ...#Country]
 	data_categories: [...#DataCategory]
-	payments:   bool
-	size_class: #SizeClass
-	sector:     #Sector
+	payments:        bool
+	size_class:      #SizeClass
+	sector:          #Sector
 }
 
 // The split of the personal-data roles and of what each party owns (the statement of applicability).
@@ -61,9 +61,9 @@ package obligations
 	controller: "client" | "us" | "none"
 	processor:  "us" | "none"
 	// The providers that host or process for the thing, by the name of the company.
-	providers: [...string]
-	client_owns: [...string]
-	we_own: [...string]
+	providers:     [...string]
+	client_owns:   [...string]
+	we_own:        [...string]
 	providers_own: [...string]
 }
 
@@ -76,10 +76,10 @@ package obligations
 #Thing: {
 	kind: "client-project" | "product" | "internal-tool" | "own-site"
 	// A preset is only where the traits start; `traits` adds, `removes` takes away with a decision.
-	preset?: string
-	facts:   #Facts
-	traits: [...#TraitName]
-	removes: [...#Removal]
+	preset?:        string
+	facts:          #Facts
+	traits:         [...#TraitName]
+	removes:        [...#Removal]
 	responsibility: #Responsibility
 	// Overrides of the default owner of an item for this thing.
 	owners: [#ItemRef]: #Owner
@@ -87,12 +87,12 @@ package obligations
 
 // A regulation the organization watches: its sources, the profiles it feeds and the next review.
 #Tracked: {
-	title: string & !=""
+	title:   string & !=""
 	sources: [...{url: =~"^https://", what: string & !=""}] & [_, ...]
 	// The layers and traits whose obligations come from it.
-	feeds: [...string] & [_, ...]
+	feeds:       [...string] & [_, ...]
 	next_review: #Date
 	// Verified at the source on a day, or not, with the reason; nothing unverified is stated as fact.
 	verified: {on: #Date, note: string & !=""} | {on: "no", reason: string & !=""}
-	dates: [...{day: #Date, what: string & !=""}]
+	dates:    [...{day: #Date, what: string & !=""}]
 }
