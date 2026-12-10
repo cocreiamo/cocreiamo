@@ -140,58 +140,95 @@
             "title": "Code that sets a cookie",
             "files": ["services/*/src/**/*.ts", "www/**/*.ts", "www/**/*.html"],
             "pattern": "(Set-Cookie|document\\.cookie)"
+        },
+        "wordpress-theme": {
+            "title": "A WordPress theme in the public tree",
+            "files": [
+                "**/wp-content/themes/*/style.css",
+                "**/wp-content/themes/*/theme.json"
+            ]
         }
     },
     "facts": {
         "processes-minors-data": {
             "contradicted_by": [],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does any product or client site of the organization knowingly process personal data of minors?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": false
         },
         "takes-payments": {
             "contradicted_by": ["payment-sdk"],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does the organization, a product or a client site take payments online?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": false
         },
         "processes-personal-data": {
             "contradicted_by": ["personal-data-field"],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does a product or a client site of ours process personal data beyond the operator's own logs?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": true
         },
         "is-dns-or-registrar-reseller": {
             "contradicted_by": [],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does the organization provide DNS service or resell domain registrations to others?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": false
         },
         "is-essential-or-important-entity": {
             "contradicted_by": [],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Is the organization an essential or important entity under NIS2 (by size or by sector)?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": false
         },
         "places-products-on-the-eu-market": {
             "contradicted_by": [],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does the organization place a product with digital elements on the EU market (Cyber Resilience Act)?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": false
         },
         "receives-mail-on-own-domain": {
             "contradicted_by": [],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does the organization receive mail on its own domains?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": true
         },
         "is-a-microenterprise-under-the-eaa": {
             "contradicted_by": [],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Is the organization a microenterprise that the European Accessibility Act exempts for services?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": true
         },
         "runs-wordpress": {
-            "contradicted_by": [],
+            "contradicted_by": ["wordpress-theme"],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does any client site run WordPress?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": true
         },
         "has-staff": {
             "contradicted_by": [],
+            "decision": "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md",
             "question": "Does the organization have staff or contractors other than the founder?",
-            "state": "asked"
+            "review_by": "2027-06-10",
+            "state": "answered",
+            "value": false
         }
     },
     "controls": {
