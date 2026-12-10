@@ -11,6 +11,8 @@ export const SECTIONS = {
     company_sending: ["mail_from_label", "zone"],
     project: ["billing_account", "labels", "project_id", "project_name"],
     server_side_tagging: ["container_config", "hostname", "startup_cpu_boost"],
+    budget_channel: ["display_name", "email", "id"],
+    interfaces_off: ["reason"],
     records: [
         "comment",
         "content",
@@ -74,7 +76,8 @@ export function cellFaults(data: unknown): string[] {
         const direct =
             section === "company_sending" ||
             section === "project" ||
-            section === "server_side_tagging";
+            section === "server_side_tagging" ||
+            section === "budget_channel";
         const entries: [string, unknown][] = direct
             ? [[section, body]]
             : Object.entries(body);

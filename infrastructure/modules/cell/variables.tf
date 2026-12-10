@@ -226,3 +226,35 @@ variable "server_side_tagging" {
     error_message = "The tagging server answers at a name of a zone of this cell."
   }
 }
+
+variable "budget_channel" {
+  description = "The notification channel of the project's budget alert, adopted as it was made: its identifier, its display name and the address it mails."
+  type = object({
+    id           = string
+    display_name = string
+    email        = string
+  })
+  default = null
+
+  validation {
+    condition     = var.budget_channel == null || var.project != null
+    error_message = "A budget channel lives in the tenant's project: a cell without one has none."
+  }
+}
+
+variable "interfaces_off" {
+  description = "The interfaces of the tenant's project to turn off, each with the reason it is not needed (work/2026-12-10-the-client-projects-are-wholly-under-code.md). An entry is first adopted, then removed: its removal turns the interface off."
+  type = map(object({
+    reason = string
+  }))
+  default = {}
+
+  validation {
+    condition     = length(var.interfaces_off) == 0 || var.project != null
+    error_message = "Interfaces are turned off in the tenant's project: a cell without one has none."
+  }
+  validation {
+    condition     = !contains(keys(var.interfaces_off), "run.googleapis.com") || var.server_side_tagging == null
+    error_message = "The tagging servers need the interface of Cloud Run."
+  }
+}

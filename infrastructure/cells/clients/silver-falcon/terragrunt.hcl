@@ -190,5 +190,17 @@ generate "imports" {
       to       = google_cloud_run_domain_mapping.tagging[each.key]
       id       = "locations/${local.tagging_region}/namespaces/${var.project.project_id}/domainmappings/${each.value}"
     }
+
+    import {
+      for_each = var.budget_channel == null || var.project == null ? {} : { this = var.budget_channel }
+      to       = google_monitoring_notification_channel.budget[each.key]
+      id       = "projects/${var.project.project_id}/notificationChannels/${each.value.id}"
+    }
+
+    import {
+      for_each = var.project == null ? {} : var.interfaces_off
+      to       = google_project_service.off[each.key]
+      id       = "${var.project.project_id}/${each.key}"
+    }
   IMPORTS
 }

@@ -45,3 +45,27 @@ resource "google_project_iam_audit_config" "all" {
     log_type = "DATA_WRITE"
   }
 }
+
+# The channel the budget alert of the project mails, made with the budget.
+resource "google_monitoring_notification_channel" "budget" {
+  for_each = var.budget_channel == null || var.project == null ? {} : { this = var.budget_channel }
+
+  project      = google_project.this["this"].project_id
+  type         = "email"
+  display_name = each.value.display_name
+  labels = {
+    email_address = each.value.email
+  }
+}
+
+# Interfaces turned on by hand or by a setup and not needed. Each is adopted
+# here first; removing its entry from the inputs then turns it off, because
+# the removal destroys it and destroying turns it off (a plan the pipeline
+# does not approve by itself, ADR-0021).
+resource "google_project_service" "off" {
+  for_each = var.project == null ? {} : var.interfaces_off
+
+  project            = google_project.this["this"].project_id
+  service            = each.key
+  disable_on_destroy = true
+}
