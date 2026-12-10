@@ -12,8 +12,9 @@ load("@aspect_rules_js//js:defs.bzl", "js_test")
 load("@npm//:defs.bzl", "npm_link_all_packages")
 
 # What every test of the monorepo reads at run time besides its own package, and nowhere else: the typed core
-# every command imports by a relative path, and the JSON Schemas it reads its types from.
-RUNTIME = ["//shared/core:sources", "//shared:schemas"]
+# every command imports by a relative path, the JSON Schemas it reads its types from, and the root tsconfig.json
+# those sources are read with.
+RUNTIME = ["//shared/core:sources", "//shared:schemas", "//:tsconfig_json"]
 
 def _runtime(package):
     return [label for label in RUNTIME if not label.startswith("//%s:" % package)]
