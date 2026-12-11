@@ -405,6 +405,14 @@ export const facts = {
                 },
             ],
         },
+        "infrastructure/tools/src/bin/pipeline-scope.ts": {
+            purpose:
+                "The typed command pipeline-scope of infrastructure/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "infrastructure/tools/src/bin/pipeline-show-diagnostics.ts": {
             verdict: "build",
             owner_role: "platform",
@@ -1053,6 +1061,14 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/third-party-update.ts": {
+            purpose:
+                "The typed command third-party-update of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "shared/tools/src/bin/tofu-test.ts": {
             purpose:
                 "The typed command tofu-test of shared/tools; purpose to be written by the census",
@@ -1116,7 +1132,156 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/worktrees-tool.ts": {
+            purpose:
+                "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/lib/user-content-logs.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Refuses a console or logger call whose argument is a request or response body, form data, a prompt, messages or a whole request or response (requirement noLogCallCarriesUserContent)",
+            reason: "no rule of the pinned Oxlint reads what a log call takes (no-console refuses every call); its JS plugins are alpha and the standalone binary that mise pins ran a plugin config without loading it, as tried on 2026-12-10; ast-grep would fit, as a YAML rule with valid and invalid cases, but it is one more tool in mise, CI and the lock for one rule; the reading here is a pure function on the tracked text with its companion, to be replaced by the Oxlint rule when JS plugins leave alpha in the pinned binary",
+            alternatives: [
+                {
+                    name: "Oxlint JS plugins (jsPlugins)",
+                    url: "https://oxc.rs/docs/guide/usage/linter/js-plugins.html",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "ast-grep rules and rule tests",
+                    url: "https://ast-grep.github.io/guide/test-rule.html",
+                    read: "2026-12-10",
+                },
+            ],
+        },
     },
+    thirdParty: {
+        "Backlog.md": {
+            ref: "main",
+            refresh: true,
+        },
+        "cnpg-plugin-pgbackrest": {
+            ref: "main",
+            refresh: true,
+        },
+        distribution: {
+            ref: "main",
+            refresh: true,
+        },
+        IvorySQL: {
+            ref: "master",
+            refresh: true,
+        },
+        ivorysql_docs: {
+            ref: "v5.6",
+            refresh: true,
+        },
+        keycloak: {
+            ref: "main",
+            refresh: true,
+        },
+        "keycloak-phone-provider": {
+            ref: "main",
+            refresh: true,
+        },
+        loki: {
+            ref: "main",
+            refresh: true,
+        },
+        mailpit: {
+            ref: "develop",
+            refresh: true,
+        },
+        mimir: {
+            ref: "main",
+            refresh: true,
+        },
+        openbao: {
+            ref: "main",
+            refresh: true,
+        },
+        opentofu: {
+            ref: "main",
+            refresh: true,
+        },
+        "packages.groonga.org": {
+            ref: "main",
+            refresh: true,
+        },
+        "pg-schema-diff": {
+            ref: "main",
+            refresh: true,
+        },
+        pg_oidc_validator: {
+            ref: "main",
+            refresh: true,
+        },
+        pgbackrest: {
+            ref: "main",
+            refresh: true,
+        },
+        pgnodemx: {
+            ref: "master",
+            refresh: true,
+        },
+        pgroonga: {
+            ref: "main",
+            refresh: true,
+        },
+        pgvector: {
+            ref: "master",
+            refresh: true,
+        },
+        postgres: {
+            ref: "master",
+            refresh: true,
+        },
+        postgrest: {
+            ref: "main",
+            refresh: true,
+        },
+        "postgrest-openapi": {
+            ref: "main",
+            refresh: true,
+        },
+        pyroscope: {
+            ref: "main",
+            refresh: true,
+        },
+        refine: {
+            ref: "main",
+            refresh: true,
+        },
+        "terraform-provider-keycloak": {
+            ref: "main",
+            refresh: true,
+        },
+        "terraform-provider-postgresql": {
+            ref: "main",
+            refresh: true,
+        },
+        "terraform-provider-vault": {
+            ref: "main",
+            refresh: true,
+        },
+        yarp: {
+            ref: "main",
+            refresh: true,
+        },
+        "opentelemetry-js": {
+            ref: "main",
+            refresh: false,
+            why: "its fork was deleted on 2026-12-05, so there is nothing to refresh it from",
+        },
+    },
+    thirdPartyOrganization: "cocreiamo",
+    notFromAFork:
+        "github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'merge_group'",
 } as const;
 
 export type Facts = typeof facts;

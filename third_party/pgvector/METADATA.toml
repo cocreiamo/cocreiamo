@@ -3,7 +3,7 @@
 upstream = "https://github.com/pgvector/pgvector"
 upstream_ref = "master"
 upstream_commit = "0b853646a82d3028b6c95a498df399023b66cd31"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-pgvector"
+fork = "https://github.com/cocreiamo/pgvector"
 fork_ref = "master"
 fork_commit = "0b853646a82d3028b6c95a498df399023b66cd31"
 license = "PostgreSQL"  # SPDX, read from the upstream licence files kept in this folder

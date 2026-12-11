@@ -226,8 +226,8 @@ auditLogWorkflow: #Workflow & {
 			checkout,
 			installTools.infrastructure,
 			#Use & {uses: actions.googleAuth.uses, with: {workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}", service_account: "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"}},
+			// The encrypted log goes only to the archive of 400 days: no artifact keeps a second copy.
 			#Run & {run: "mise run audit:fetch-edge-log"},
-			#Use & {uses: actions.uploadArtifact.uses, with: {name: "edge-audit-log", path: "infrastructure/.cache/pipeline/artifact", "include-hidden-files": true, "if-no-files-found": "error", "retention-days": 7}},
 		]
 	}
 }

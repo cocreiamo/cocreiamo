@@ -39,7 +39,7 @@ deployWorkflows: {for wn, w in services.workers {
 				name:           "Attest the bundle of the Worker"
 				timeoutMinutes: 10
 				permissions:    {contents: "read", "id-token": "write", attestations: "write"}
-				steps:          [harden, checkout, #Use & {uses: "./.github/actions/attest-worker", with: folder: w.folder}]
+				steps:          [harden, checkout, #Use & {uses: attestWorker, with: folder: w.folder}]
 			}
 			deploy: #Job & {
 				needs:          ["attest"]

@@ -179,7 +179,13 @@ interface Job {
 }
 type Hooks = Record<string, { readonly jobs?: readonly Job[] }>;
 
-const HOOKS = ["pre-commit", "commit-msg", "pre-push", "post-merge"];
+const HOOKS = [
+    "pre-commit",
+    "commit-msg",
+    "pre-push",
+    "post-merge",
+    "post-checkout",
+];
 
 /** The `mise run <task>` calls of the jobs of a lefthook file that name no task of the root, and the hooks it does not define. */
 function hookFaults(text: string, tasks: Tasks): string[] {
@@ -260,36 +266,47 @@ const branchesOf = (clone: string): string[] =>
         .filter(Boolean)
         .toSorted();
 
-const TIDY = jobRun(LEFTHOOK, "post-merge", "remove-what-was-merged");
+const TIDY_JOB = jobRun(LEFTHOOK, "post-merge", "remove-what-was-merged");
+const TIDY = commandsOf("git:tidy");
 
-function tidySurvivors(command: string): [number | null, string[]] {
+function tidySurvivors(
+    commands: readonly string[],
+): [number | null, string[], boolean] {
     const { remote, clone } = cloneOfRemote();
     for (const branch of ["merged", "alive"]) {
         git(clone, "branch", branch);
         git(clone, "push", "-q", "-u", "origin", branch);
     }
     git(clone, "branch", "local-only");
+    const worktree = join(tmp, "wt-merged");
+    git(clone, "worktree", "add", "-q", worktree, "merged");
     git(remote, "branch", "-D", "merged");
-    return [runCommands(stand, [command], clone).status, branchesOf(clone)];
+    const result = runCommands(stand, commands, clone);
+    return [result.status, branchesOf(clone), existsSync(worktree)];
 }
 
 describe("post-merge", () => {
     test("test_tidy_removes_only_branches_whose_remote_is_gone", () => {
+        expect(TIDY_JOB).toBe("mise run git:tidy");
         expect(tidySurvivors(TIDY)).toEqual([
             0,
             ["alive", "local-only", "main"],
+            false,
         ]);
     });
 
     test("test_tidy_removes_only_branches_whose_remote_is_gone_detects_violation", () => {
-        const everyTracked = TIDY.replace(
-            "%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)",
-            "%(if)%(upstream)%(then)%(refname:short)%(end)",
+        const everything = TIDY.map((c) =>
+            c.replace(
+                'worktrees-tool.ts" tidy',
+                'worktrees-tool.ts" tidy --dry-run',
+            ),
         );
-        expect(everyTracked).not.toEqual(TIDY);
-        expect(tidySurvivors(everyTracked)).not.toEqual([
+        expect(everything).not.toEqual(TIDY);
+        expect(tidySurvivors(everything)).not.toEqual([
             0,
             ["alive", "local-only", "main"],
+            false,
         ]);
     });
 
@@ -298,7 +315,7 @@ describe("post-merge", () => {
         git(clone, "checkout", "-q", "-b", "current");
         git(clone, "push", "-q", "-u", "origin", "current");
         git(remote, "branch", "-D", "current");
-        runCommands(stand, [TIDY], clone);
+        runCommands(stand, TIDY, clone);
         expect(branchesOf(clone)).toContain("current");
     });
 });

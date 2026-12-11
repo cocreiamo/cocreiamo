@@ -3,7 +3,7 @@
 upstream = "https://github.com/openbao/openbao"
 upstream_ref = "main"
 upstream_commit = "f8ba1b0394cfa2d942026f65296e2e15ff87314c"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-openbao"
+fork = "https://github.com/cocreiamo/openbao"
 fork_ref = "main"
 fork_commit = "f8ba1b0394cfa2d942026f65296e2e15ff87314c"
 license = "MPL-2.0"  # SPDX, read from the upstream licence files kept in this folder
