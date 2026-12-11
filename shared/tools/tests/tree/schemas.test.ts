@@ -5,13 +5,8 @@ import { expect } from "vitest";
 
 import { loadSchemaMap } from "../../../core/src/map.ts";
 import { verifies } from "../../../core/src/testing.ts";
-import {
-    faultsOf,
-    governedBy,
-    MAP,
-    parseConfiguration,
-    validate,
-} from "../../src/lib/schemas-check.ts";
+import { vetData } from "../../../core/src/vet.ts";
+import { faultsOf, MAP } from "../../src/lib/schemas-check.ts";
 import { repositoryFiles } from "../../src/lib/tree-files.ts";
 import { scratch, write } from "../helpers/scratch-repo.ts";
 
@@ -24,9 +19,7 @@ verifies(
         const files = repositoryFiles(MONOREPO);
         expect(files).toContain("services/status/wrangler.jsonc");
         expect(faultsOf(files, ENTRIES)).toEqual([]);
-        expect(validate(MONOREPO, governedBy(files, ENTRIES).mapping)).toEqual(
-            [],
-        );
+        expect(vetData(MONOREPO)).toEqual([]);
     },
     () => {
         const entries = [
@@ -58,30 +51,18 @@ verifies(
             faultsOf([], entries),
             "a pattern that matches nothing is a fault",
         ).not.toEqual([]);
-        expect(
-            parseConfiguration(
-                "w.jsonc",
-                '{"a": "x//y", /* c */ "b": [1,], // d\n}',
-            ),
-        ).toEqual({ a: "x//y", b: [1] });
         const root = scratch();
+        write(
+            root,
+            "shared/schemas/map.toml",
+            '[[schema]]\nschema = "a.json"\nfiles = ["services/*/wrangler.jsonc"]\n',
+        );
         write(
             root,
             "shared/schemas/a.json",
             '{"type": "object", "required": ["name"]}',
         );
         write(root, "services/x/wrangler.jsonc", "{ // no name\n}");
-        write(root, "infrastructure/ok.yaml", "name: x\n");
-        write(root, "infrastructure/bad.json", "{");
-        expect(
-            validate(root, new Map([["services/x/wrangler.jsonc", "a.json"]])),
-        ).not.toEqual([]);
-        expect(
-            validate(root, new Map([["infrastructure/ok.yaml", "a.json"]])),
-        ).toEqual([]);
-        expect(
-            validate(root, new Map([["infrastructure/bad.json", "a.json"]])),
-            "a file that is not well formed is a fault",
-        ).not.toEqual([]);
+        expect(vetData(root)).not.toEqual([]);
     },
 );

@@ -379,22 +379,24 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Writes the generated files from the CUE registry, the JSON Schemas and the SysML model, and fails when a generated file was edited by hand"
-		keeps:       "the check that no generated file was edited by hand"
-		replaced_by: "cue export for the CUE files and json-schema-to-typescript for the schema types"
-		remaining:   "the writers are still here"
+		keeps:       "what the generators lack: the notice and the pin comment beside each uses line (CUE writes no comments), the key order GitHub documents (CUE orders fields by unification), the TypeScript const of the facts (CUE has no TypeScript output), the union of requirement names, Prettier over each output, and the one comparison that a generated file was not edited by hand, which write and check share"
+		replaced_by: "cue export reads the registry once per run; json-schema-to-typescript writes the schema types; Prettier formats"
+		remaining:   ""
 		alternatives: [
 			{name: "cue export", url: "https://cuelang.org/docs/reference/command/cue-help-export/", read: "2026-12-10"},
+			{name: "json-schema-to-typescript", url: "https://github.com/bcherny/json-schema-to-typescript", read: "2026-12-10"},
 		]
 	}
 	"shared/core/src/bin/third-party-check.ts": _seed & {purpose: "The typed command third-party-check of shared/core; purpose to be written by the census"}
 	"shared/core/src/bin/vet.ts": {
 		verdict:     "shrink"
 		owner_role:  "platform"
-		purpose:     "Vets configuration files against schemas with CUE"
-		keeps:       "nothing once check-jsonschema covers the files"
-		replaced_by: "check-jsonschema"
-		remaining:   "still called by the checks"
+		purpose:     "Vets the configuration files that are not code against the JSON Schemas the map names"
+		keeps:       "the expansion of the globs of the map into one cue vet call per schema, and the JSON copy of a file with comments, which CUE does not read"
+		replaced_by: "cue vet reads each JSON Schema natively with the jsonschema: qualifier (the cue def step and its temporary definition are gone); check-jsonschema, a second validator of the same files, is removed with its pin"
+		remaining:   ""
 		alternatives: [
+			{name: "cue vet with the jsonschema: file qualifier", url: "https://cuelang.org/docs/reference/command/cue-help-filetypes/", read: "2026-12-10"},
 			{name: "check-jsonschema", url: "https://check-jsonschema.readthedocs.io/", read: "2026-12-10"},
 		]
 	}
@@ -402,11 +404,12 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Reports work branches of the remote whose last commit is older than two days"
-		keeps:       "the age limit and the list of work branch names"
-		replaced_by: "GitHub's automatic deletion of merged head branches and the lefthook post-merge job that removes local branches whose remote is gone"
-		remaining:   "the report could become a gh api listing; not done"
+		keeps:       "the age limit of a work branch, which no tool states, and the prefixes of a work branch"
+		replaced_by: "git for-each-ref selects the work branches by their prefixes and strips the remote name; GitHub's automatic deletion of merged head branches and the lefthook post-merge job remove the merged ones"
+		remaining:   ""
 		alternatives: [
 			{name: "Managing the automatic deletion of branches", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches", read: "2026-12-10"},
+			{name: "git for-each-ref (patterns, refname:lstrip)", url: "https://git-scm.com/docs/git-for-each-ref", read: "2026-12-10"},
 		]
 	}
 	"shared/tools/src/bin/capped.ts": _seed & {purpose: "The typed command capped of shared/tools; purpose to be written by the census"}
@@ -414,31 +417,31 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Fails on commented-out code and on a to-do without an id"
-		keeps:       "the check for TOML, YAML and CUE files"
-		replaced_by: "Oxlint rules for TypeScript files"
-		remaining:   "the TypeScript part is still here until an Oxlint rule for commented-out code is enabled"
+		keeps:       "the reading of the files Oxlint does not parse (Python, shell, TOML, YAML, SysML, OpenTofu, JavaScript), and the judgement of one comment, which the Oxlint rule calls"
+		replaced_by: "Oxlint parses every TypeScript file and runs the judgement as the JS plugin rule comments/no-dead-code-or-unowned-todo (src/oxlint/comments.ts); no built-in rule fits: no-warning-comments refuses every to-do, even one with an id, and there is no rule for commented-out code"
+		remaining:   ""
 		alternatives: [
-			{name: "Oxlint rules", url: "https://oxc.rs/docs/guide/usage/linter/rules.html", read: "2026-12-10"},
+			{name: "Oxlint built-in rules (eslint/no-warning-comments)", url: "https://oxc.rs/docs/guide/usage/linter/rules/eslint/no-warning-comments.html", read: "2026-12-10"},
+			{name: "Oxlint JS plugins (alpha; loaded only by the npm distribution, observed with 1.97.0)", url: "https://oxc.rs/docs/guide/usage/linter/js-plugins.html", read: "2026-12-10"},
 		]
 	}
 	"shared/tools/src/bin/components-promote.ts": {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Moves the green/ reference of a component forward after its tests pass"
-		keeps:       "about twenty lines of git logic"
-		replaced_by: "target-determinator for the affected components"
-		remaining:   "the shrink to the git logic is not done"
+		keeps:       "the order of the gate: the tests and checks of the component and of its dependencies, then the push"
+		replaced_by: "one git push of HEAD to green/<folder>, which git refuses when it is not a fast-forward and which creates the ref when it is missing (the three calls to the refs API are gone); Bazel queries name the packages and tests"
+		remaining:   ""
 		alternatives: [
-			{name: "target-determinator", url: "https://github.com/bazel-contrib/target-determinator", read: "2026-12-10"},
+			{name: "git push (fast-forward only without --force)", url: "https://git-scm.com/docs/git-push", read: "2026-12-10"},
+			{name: "GitHub REST API, git references", url: "https://docs.github.com/en/rest/git/refs", read: "2026-12-10"},
 		]
 	}
 	"shared/tools/src/bin/components-show.ts": {
-		verdict:     "shrink"
-		owner_role:  "platform"
-		purpose:     "Says which components a change touches"
-		keeps:       "the mapping from affected Bazel targets to components"
-		replaced_by: "target-determinator, already used for the affected tests"
-		remaining:   "the component walk of lib/components.ts is still here"
+		verdict:    "build"
+		owner_role: "platform"
+		purpose:    "Says which components a change touches, the jobs that check them and the test targets it affects, from one comparison"
+		reason:     "target-determinator already computes the affected targets; what stays is the folder of each affected target among the declared components, the static:check split of a folder and the test query. Reading the affected :component targets instead was rejected: a component target holds its dependencies, so a change of shared/ would touch every folder, against the requirement that a change touches only the folders it lies in"
 		alternatives: [
 			{name: "target-determinator", url: "https://github.com/bazel-contrib/target-determinator", read: "2026-12-10"},
 		]
@@ -447,9 +450,9 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Brings pull requests of a mirror back into the monorepo"
-		keeps:       "a thin adapter for the token and the labels"
-		replaced_by: "Copybara does the copy"
-		remaining:   "the copy logic of lib/mirror.ts is still here"
+		keeps:       "the loop over the labelled pull requests of the mirror (Copybara's github_pr_origin imports one pull request per run), closing those merged in the monorepo, and the token in the environment of the children only"
+		replaced_by: "Copybara imports each pull request (required_labels); gh pr comment --edit-last --create-if-none keeps one announcement (the marker and the reading of comments are gone); one gh pr list reads state and address"
+		remaining:   ""
 		alternatives: [
 			{name: "Copybara", url: "https://github.com/google/copybara", read: "2026-12-10"},
 		]
@@ -458,9 +461,9 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Copies a folder to its public repository"
-		keeps:       "a thin adapter for the token and the labels"
-		replaced_by: "Copybara does the copy"
-		remaining:   "the copy logic of lib/mirror.ts is still here"
+		keeps:       "the token in the environment of Copybara only, and its exit 4 (nothing to migrate) read as success"
+		replaced_by: "Copybara does the whole copy (copy.bara.sky)"
+		remaining:   ""
 		alternatives: [
 			{name: "Copybara", url: "https://github.com/google/copybara", read: "2026-12-10"},
 		]
@@ -474,22 +477,26 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Restores the latest backup into a scratch folder and checks it"
-		keeps:       "the restore drill"
-		replaced_by: "rclone check, or restic check"
-		remaining:   "the custom manifest check is still here"
+		keeps:       "the restore drill no tool does on our archives: age with the founder's identity, then sha256 against the manifest, git fsck, the count of refs and the JSON of github-backup"
+		replaced_by: "rclone lsf finds the latest day and rclone copy downloads it, with the remote from the environment; the aws command line, which no pin held, is gone"
+		remaining:   ""
 		alternatives: [
-			{name: "restic", url: "https://restic.readthedocs.io/", read: "2026-12-10"},
+			{name: "rclone copy and rclone check (sizes and hashes), remote from RCLONE_CONFIG_* variables", url: "https://rclone.org/commands/rclone_check/", read: "2026-12-10"},
+			{name: "rclone with Cloudflare R2", url: "https://rclone.org/s3/#cloudflare-r2", read: "2026-12-10"},
+			{name: "restic (rejected: one repository password both writes and decrypts every snapshot, and asymmetric backups are still an open issue, so the runner would hold the key the founder alone keeps)", url: "https://restic.readthedocs.io/en/stable/100_references.html", read: "2026-12-10"},
 		]
 	}
 	"shared/tools/src/bin/github-export-backup.ts": {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Backs up the organization to object storage, encrypted with age"
-		keeps:       "github-backup and age, already used"
-		replaced_by: "rclone copy to the bucket, or restic for an encrypted, deduplicated, verifiable store (not yet evaluated)"
-		remaining:   "the custom upload and manifest of lib/backup.ts and lib/r2.ts are still here"
+		keeps:       "the order of the run (every repository the organization holds, mirror clone, github-backup JSON, the restore drill on the plaintext, then age to the founder's public recipient) and the manifest the drill reads"
+		replaced_by: "rclone copy uploads and rclone check proves the bucket holds every file with the same size and hash (the count of an aws listing is gone); github-backup and age, already adopted"
+		remaining:   ""
 		alternatives: [
-			{name: "restic", url: "https://restic.readthedocs.io/", read: "2026-12-10"},
+			{name: "rclone copy and rclone check (sizes and hashes), remote from RCLONE_CONFIG_* variables", url: "https://rclone.org/commands/rclone_check/", read: "2026-12-10"},
+			{name: "rclone with Cloudflare R2", url: "https://rclone.org/s3/#cloudflare-r2", read: "2026-12-10"},
+			{name: "restic (rejected: one repository password both writes and decrypts every snapshot, and asymmetric backups are still an open issue, so the runner would hold the key the founder alone keeps)", url: "https://restic.readthedocs.io/en/stable/100_references.html", read: "2026-12-10"},
 		]
 	}
 	"shared/tools/src/bin/hook-pre-bash.ts":                              _seed & {purpose: "The typed command hook-pre-bash of shared/tools; purpose to be written by the census"}
@@ -534,14 +541,16 @@ inHouse: {
 		]
 	}
 	"shared/tools/src/bin/schemas-check.ts": {
-		verdict:    "build"
-		owner_role: "platform"
-		purpose:    "Discovers the configuration files that must have a schema, checks that shared/schemas/map.toml governs each and that each of its patterns matches, and validates every governed file against its schema"
-		reason:     "the validation is adopted: Ajv, the library shared/core already validates records with, and jsonc-parser for the files with comments; what is built is only the discovery of the files that must be governed and the reading of the map, which no validator knows. check-jsonschema did the same validation but needs Python, which the monorepo no longer installs, and ajv-cli takes one schema per call with no map"
+		verdict:     "shrink"
+		owner_role:  "platform"
+		purpose:     "Checks that every configuration file has a JSON Schema and matches it"
+		keeps:       "the discovery of the files that must have a schema, and of the schemas the map names that do not exist"
+		replaced_by: "cue vet matches the files (core/src/vet.ts); its own validation (check-jsonschema, then Ajv), which duplicated it, is removed"
+		remaining:   ""
 		alternatives: [
-			{name: "check-jsonschema", url: "https://check-jsonschema.readthedocs.io/en/stable/usage.html", read: "2026-12-10"},
-			{name: "Ajv (library)", url: "https://ajv.js.org/api.html", read: "2026-12-10"},
-			{name: "ajv-cli", url: "https://github.com/ajv-validator/ajv-cli#readme", read: "2026-12-10"},
+			{name: "cue vet with the jsonschema: file qualifier", url: "https://cuelang.org/docs/reference/command/cue-help-filetypes/", read: "2026-12-10"},
+			{name: "check-jsonschema (needs Python, which the monorepo no longer installs)", url: "https://check-jsonschema.readthedocs.io/en/stable/usage.html", read: "2026-12-10"},
+			{name: "Ajv (library; a second validator of the files cue vet already matches)", url: "https://ajv.js.org/api.html", read: "2026-12-10"},
 			{name: "the REUSE tool, run from its official image, for licenses:check (no in-house component)", url: "https://reuse.software/dev/", read: "2026-12-10"},
 		]
 	}
@@ -550,9 +559,9 @@ inHouse: {
 		verdict:     "shrink"
 		owner_role:  "platform"
 		purpose:     "Writes the ADR index and the list of pending tests of a service"
-		keeps:       "the list of pending tests"
-		replaced_by: "adrs generate toc for the ADR index; tofu test is native"
-		remaining:   "the ADR index is still written here because its generated files are in services/, owned by another lane"
+		keeps:       "the list of pending tests and the trace between the model and the tests, which no tool reads; the notice and introduction above the ADR index"
+		replaced_by: "adrs generate toc writes the ADR index (the README of docs/adr of each service, left out of Prettier as generated)"
+		remaining:   ""
 		alternatives: [
 			{name: "adrs", url: "https://github.com/joshrotenberg/adrs", read: "2026-12-10"},
 		]

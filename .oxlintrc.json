@@ -1,6 +1,7 @@
 {
     "$schema": "./node_modules/oxlint/configuration_schema.json",
     "plugins": ["typescript", "unicorn", "oxc"],
+    "jsPlugins": ["./shared/tools/src/oxlint/comments.ts"],
     "categories": {
         "correctness": "error",
         "suspicious": "error"
@@ -9,6 +10,7 @@
         "typescript/no-explicit-any": "error",
         "typescript/no-non-null-assertion": "error",
         "no-console": "off",
+        "comments/no-dead-code-or-unowned-todo": "error",
         "unicorn/no-process-exit": "error",
         "no-restricted-imports": [
             "error",

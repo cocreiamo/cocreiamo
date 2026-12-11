@@ -29,6 +29,7 @@ import (
 	env?: [string]: string
 	uses:  #Pin
 	with?: {...}
+	if uses == actions.uploadArtifact.uses {with: ci.#UploadArtifact}
 }
 
 // One call to a mise task: the command a person runs, the same one locally and in CI. The secrets and
@@ -60,7 +61,7 @@ environmentOf: {for name, _ in facts.environments {(name): name}}
 
 #Job: {
 	name?:          string
-	runsOn:         string | *"ubuntu-24.04"
+	runsOn:         ci.#Runner | *"ubuntu-24.04"
 	timeoutMinutes: #Duration
 	permissions:    ci.#Permissions
 	environment?:   string

@@ -11,8 +11,6 @@ export const COMMITTER = [
     "--git-committer-email",
     "info@cocreiamo.com",
 ] as const;
-/** The comment that says a pull request is imported; its presence stops a second comment. */
-export const IMPORTED_MARKER = "<!-- imported-into-the-monorepo -->";
 /** Copybara exits with 4 when there is nothing new: the mirror already holds the same files. */
 export const NOTHING_TO_DO = 4;
 
@@ -124,12 +122,11 @@ export function labelledPullRequests(
     );
 }
 
-/** A field of the first pull request of the monorepo whose head is `branch`, or "" when there is none. */
-export function monorepoPullRequestField(
+/** The state and address of the latest pull request of the monorepo whose head is `branch`, or undefined when there is none. */
+export function monorepoPullRequest(
     branch: string,
-    field: "state" | "url",
     env: Readonly<Record<string, string>>,
-): string {
+): { readonly state: string; readonly url: string } | undefined {
     const args = [
         "pr",
         "list",
@@ -140,44 +137,18 @@ export function monorepoPullRequestField(
         "--state",
         "all",
         "--json",
-        field,
+        "state,url",
     ];
     const [first] = list("gh pr list", ghJson(args, env));
-    const value = first?.[field];
-    return typeof value === "string" ? value : "";
-}
-
-/** Whether the pull request already carries the comment that says it is imported. */
-export function alreadyAnnounced(
-    mirror: string,
-    number: number,
-    env: Readonly<Record<string, string>>,
-): boolean {
-    const args = [
-        "pr",
-        "view",
-        String(number),
-        "--repo",
-        mirror,
-        "--json",
-        "comments",
-    ];
-    const view = ghJson(args, env);
-    const comments =
-        (view !== null && typeof view === "object"
-            ? (view as Record<string, unknown>)["comments"]
-            : undefined) ?? [];
-    return (
-        Array.isArray(comments) &&
-        comments.some((comment) => {
-            const body = (comment as Record<string, unknown> | null)?.["body"];
-            return typeof body === "string" && body.includes(IMPORTED_MARKER);
-        })
-    );
+    const state = first?.["state"];
+    const url = first?.["url"];
+    return typeof state === "string" && typeof url === "string"
+        ? { state, url }
+        : undefined;
 }
 
 export function announcement(url: string): string {
-    return `${IMPORTED_MARKER}\nImported into the monorepo, where every change is made and reviewed: ${url}. This pull request is closed when that one merges.`;
+    return `Imported into the monorepo, where every change is made and reviewed: ${url}. This pull request is closed when that one merges.`;
 }
 
 /** Imports the labelled pull requests of the mirror of `folder` into the monorepo, and closes those already merged there. */
@@ -193,8 +164,9 @@ export function updateImports(folder: string, token: string): void {
     };
     for (const number of labelledPullRequests(mirror, env)) {
         const branch = `import/${folder}-pr-${String(number)}`;
+        const imported = monorepoPullRequest(branch, env);
         // Merged in the monorepo: the mirror carries it, so the outside pull request closes.
-        if (monorepoPullRequestField(branch, "state", env) === "MERGED") {
+        if (imported?.state === "MERGED") {
             capture(
                 "gh",
                 [
@@ -204,7 +176,7 @@ export function updateImports(folder: string, token: string): void {
                     "--repo",
                     mirror,
                     "--comment",
-                    `Merged in the monorepo as ${monorepoPullRequestField(branch, "url", env)}; the mirror carries it. Thank you.`,
+                    `Merged in the monorepo as ${imported.url}; the mirror carries it. Thank you.`,
                 ],
                 { env },
             );
@@ -225,8 +197,9 @@ export function updateImports(folder: string, token: string): void {
             );
             continue;
         }
-        const url = monorepoPullRequestField(branch, "url", env);
-        if (url !== "" && !alreadyAnnounced(mirror, number, env))
+        const url = monorepoPullRequest(branch, env)?.url;
+        // One comment, edited at each run: the last comment of the token on that pull request.
+        if (url !== undefined)
             capture(
                 "gh",
                 [
@@ -235,6 +208,8 @@ export function updateImports(folder: string, token: string): void {
                     String(number),
                     "--repo",
                     mirror,
+                    "--edit-last",
+                    "--create-if-none",
                     "--body",
                     announcement(url),
                 ],

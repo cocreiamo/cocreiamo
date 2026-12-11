@@ -27,7 +27,7 @@ import {
     unreachedRepositories,
     writeManifest,
 } from "../lib/backup.ts";
-import { aws, r2Of } from "../lib/r2.ts";
+import { r2Of, uploadChecked } from "../lib/r2.ts";
 import { gitTokenEnvironment, statusWithSecretOnFd3 } from "../lib/run.ts";
 import type { BackupEntry } from "../lib/backup.ts";
 import { statSync } from "node:fs";
@@ -188,26 +188,9 @@ await main(async () => {
                 join(sealed, `${basename(name)}.age`),
                 join(out, name),
             ]);
-        aws(upload.r2, [
-            "cp",
-            sealed,
-            `s3://${upload.r2.bucket}/github/${day}/`,
-            "--recursive",
-            "--only-show-errors",
-        ]);
-        const expected = readdirSync(sealed).length;
-        const stored = aws(upload.r2, [
-            "ls",
-            `s3://${upload.r2.bucket}/github/${day}/`,
-        ])
-            .split("\n")
-            .filter((line) => line.endsWith(".age")).length;
-        if (stored !== expected)
-            throw new Error(
-                `uploaded ${String(expected)} files, the bucket holds ${String(stored)}`,
-            );
+        uploadChecked(upload.r2, sealed, `github/${day}`);
         console.log(
-            `uploaded ${String(expected)} encrypted files to github/${day}/`,
+            `uploaded ${String(readdirSync(sealed).length)} encrypted files to github/${day}/, checked against the bucket`,
         );
     } finally {
         rmSync(work, { recursive: true, force: true });

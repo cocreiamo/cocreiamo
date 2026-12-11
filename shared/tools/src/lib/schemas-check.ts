@@ -9,16 +9,10 @@
 // tool (a file whose name starts with a dot) nor a descriptor of the interfaces, which
 // `interfaces:check` reads.
 //
-// The validator is Ajv, the library shared/core already validates the loaded records with (draft-07, the
-// draft of every schema here); a file is parsed by its suffix, a file with comments (`.jsonc`) by
-// jsonc-parser, which accepts the comments and trailing commas wrangler accepts.
-import { existsSync, readFileSync, statSync } from "node:fs";
+// This module finds which files need a schema; whether a file matches its schema is `cue vet`
+// (shared/core/src/vet.ts, `mise run typed:vet`).
+import { existsSync, statSync } from "node:fs";
 import { join } from "node:path";
-
-import { parse as parseJsonc, type ParseError } from "jsonc-parser";
-import { parse as parseYaml } from "yaml";
-
-import { faultsAgainst } from "../../../core/src/schemas.ts";
 
 import type { SchemaMap } from "../../../core/src/map.ts";
 import { baseName, fullMatch, suffixOf } from "./tree-files.ts";
@@ -90,48 +84,4 @@ export function missingSchemas(root: string, entries: Entries): string[] {
             return !(existsSync(path) && statSync(path).isFile());
         })
         .map((entry) => `${MAP}: the schema ${entry.schema} does not exist`);
-}
-
-/** The value of a configuration file, parsed by its suffix. */
-export function parseConfiguration(name: string, text: string): unknown {
-    const suffix = suffixOf(name);
-    if (suffix === ".yaml" || suffix === ".yml") return parseYaml(text);
-    if (suffix === ".jsonc") {
-        const errors: ParseError[] = [];
-        const value: unknown = parseJsonc(text, errors, {
-            allowTrailingComma: true,
-        });
-        if (errors.length > 0)
-            throw new Error(`not well formed at offset ${errors[0]?.offset}`);
-        return value;
-    }
-    return JSON.parse(text);
-}
-
-/** The faults of each file against its schema. */
-export function validate(
-    root: string,
-    mapping: ReadonlyMap<string, string>,
-): string[] {
-    const faults: string[] = [];
-    for (const [name, schema] of [...mapping].toSorted(([a], [b]) =>
-        a < b ? -1 : a > b ? 1 : 0,
-    )) {
-        let value: unknown;
-        try {
-            value = parseConfiguration(
-                name,
-                readFileSync(join(root, name), "utf8"),
-            );
-        } catch (error) {
-            faults.push(`${name}: ${(error as Error).message}`);
-            continue;
-        }
-        const found = faultsAgainst(join(root, SCHEMAS, schema), value);
-        if (found.length > 0)
-            faults.push(
-                `${name}: does not match ${schema}: ${found.join(" | ")}`,
-            );
-    }
-    return faults;
 }
