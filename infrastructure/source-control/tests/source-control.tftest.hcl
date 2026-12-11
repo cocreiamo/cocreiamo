@@ -49,6 +49,17 @@ run "only_named_actions_run_and_each_is_pinned_by_commit" {
   }
 }
 
+# The flaky-test analytics of the private monorepo upload through Trunk's own
+# action: without it on the list, that repository's checks never start.
+run "trunk_uploads_test_results" {
+  command = plan
+
+  assert {
+    condition     = contains(github_actions_organization_permissions.this.allowed_actions_config[0].patterns_allowed, "trunk-io/analytics-uploader@*")
+    error_message = "Trunk's uploader of test results must be on the list of allowed actions."
+  }
+}
+
 run "a_member_creates_no_repository" {
   command = plan
 
