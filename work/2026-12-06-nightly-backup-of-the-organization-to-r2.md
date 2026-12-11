@@ -11,6 +11,10 @@ satisfies-reason: "A capability the founder asked for; its requirement is writte
 owner: platform
 author: copilot / subagent (sonnet) from cocreiamo
 links: []
+value: 13
+time-criticality: 8
+risk-reduction: 20
+size: 5
 ---
 
 # Nightly backup of the organization to R2, with a restore check

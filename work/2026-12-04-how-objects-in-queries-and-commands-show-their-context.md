@@ -12,6 +12,10 @@ satisfies: none
 satisfies-reason: "an open design question, to be answered by the founder before a requirement is written"
 links: []
 touches: []
+value: 5
+time-criticality: 2
+risk-reduction: 3
+size: 2
 ---
 
 # How objects in queries and commands show which context owns them

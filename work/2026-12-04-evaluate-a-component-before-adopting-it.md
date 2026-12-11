@@ -14,6 +14,10 @@ links:
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "third_party/"
   - "infrastructure/requirements/an-adopted-text-keeps-its-authors-licence.sysml"
+value: 5
+time-criticality: 3
+risk-reduction: 8
+size: 3
 ---
 
 # DSOMM gap: evaluate a component before adopting it

@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md",
   ]
 touches: ["infrastructure/secrets/token-permissions"]
+value: 3
+time-criticality: 3
+risk-reduction: 5
+size: 2
 ---
 
 # Give the read-only edge token the audit log permission

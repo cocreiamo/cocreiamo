@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["infrastructure/monitoring/**", ".github/workflows/**"]
+value: 8
+time-criticality: 5
+risk-reduction: 13
+size: 5
 ---
 
 # Wire cost and status alerts to the backlog

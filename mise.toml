@@ -240,22 +240,28 @@ arg "[targets]" help="The affected test targets, already computed: none for no t
 '''
 shell = "bash -c"
 run = '''
+# In CI, TEST_RESULTS_DIR asks for the build event file Trunk Flaky Tests reads the test results from.
+results=()
+if [ -n "${TEST_RESULTS_DIR:-}" ]; then
+  mkdir -p "$TEST_RESULTS_DIR"
+  results=("--build_event_json_file=$TEST_RESULTS_DIR/bazel.json")
+fi
 if [ -n "${usage_targets:-}" ]; then
   read -ra given <<< "$usage_targets"
   if [ "${given[0]}" = none ]; then
     echo "No test target is affected."
     exit 0
   fi
-  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${given[@]}"
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${results[@]}" "${given[@]}"
 elif base=$(git merge-base "${usage_base}" HEAD 2> /dev/null); then
   affected=$(target-determinator -bazel bazelisk -targets 'tests(//...)' -delete-cached-worktree "$base")
   if [ -z "$affected" ]; then
     echo "No test target is affected."
     exit 0
   fi
-  echo "$affected" | xargs node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test
+  echo "$affected" | xargs node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${results[@]}"
 else
-  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test //...
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${results[@]}" //...
 fi
 '''
 
@@ -348,6 +354,11 @@ run = [
   'cat "$RUNNER_TEMP/task-output.txt"',
   '[ "$WRITE_OUTPUT" != true ] || cat "$RUNNER_TEMP/task-output.txt" >> "$GITHUB_OUTPUT"',
 ]
+
+[tasks."ci:fail"]
+description = "Fail a job with the reason given: the last step of a job whose earlier step may fail without failing it"
+usage = 'arg "<reason>..." help="Why the job fails" var=#true'
+run = 'echo "ci:fail: ${usage_reason}" >&2; exit 1'
 
 [tasks."ci:stop-bazel"]
 description = "Stop the Bazel server a task left running; a folder without Bazel has none, which is not a failure"

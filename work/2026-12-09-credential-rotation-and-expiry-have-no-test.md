@@ -15,6 +15,10 @@ touches:
   - "infrastructure/tests/repository/**"
   - "infrastructure/deadlines.yaml"
   - "infrastructure/secrets/**"
+value: 3
+time-criticality: 3
+risk-reduction: 5
+size: 5
 ---
 
 # Credential rotation (R37) and clear failure of an expired credential (R33) are claimed without a test

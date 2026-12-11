@@ -16,6 +16,10 @@ links:
 touches:
   - "infrastructure/configured-by-hand.yaml"
   - "infrastructure/tests/repository/**"
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 8
 ---
 
 # Things configured by hand have no plan to come under code, and the claim that none is undeclared is untested

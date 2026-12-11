@@ -11,6 +11,10 @@ created: "2026-12-03"
 satisfies: [autonomyByRiskClass]
 links:
   - "strategy/operating-model.md"
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 5
 ---
 
 # Autonomy levels by risk class in `.github` (standard + check of which classes may merge alone)

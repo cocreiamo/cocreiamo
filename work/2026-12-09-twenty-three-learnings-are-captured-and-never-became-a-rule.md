@@ -15,6 +15,10 @@ links: ["work/2026-12-03-learning-distillation-plan.md"]
 touches:
   - "architecture/learnings/"
   - "shared/skills/learning-cycle/SKILL.md"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 5
 ---
 
 # 23 learnings have the status captured: no rule, form or check yet

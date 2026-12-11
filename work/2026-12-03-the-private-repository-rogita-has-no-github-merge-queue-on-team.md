@@ -12,6 +12,10 @@ satisfies: [twoSpeedsMainAndMainGreen]
 links:
   - "decisions/2026-12-03-github-native-merge-queue-is-the-default.md"
   - "strategy/allowed-providers.md"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 2
 ---
 
 # The private repository rogita has no GitHub merge queue on the Team plan

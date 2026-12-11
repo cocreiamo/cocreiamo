@@ -14,6 +14,10 @@ links: []
 touches:
   - "infrastructure/tests/repository/**"
   - "infrastructure/requirements/**"
+value: 8
+time-criticality: 3
+risk-reduction: 13
+size: 8
 ---
 
 # Four credential requirements are claimed without a test: R14, R15, R18, read and write separated

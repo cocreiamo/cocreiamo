@@ -15,6 +15,10 @@ touches:
   - "shared/skills/crossing-a-one-way-door/SKILL.md"
   - "shared/hooks/"
   - "shared/tests/pending.toml"
+value: 8
+time-criticality: 3
+risk-reduction: 13
+size: 5
 ---
 
 # A session hook refuses a one-way-door command that no decision authorises

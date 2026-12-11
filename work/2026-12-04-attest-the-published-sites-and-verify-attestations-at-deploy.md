@@ -16,6 +16,10 @@ links:
     "work/2026-12-04-releases-carry-provenance-an-sbom-and-a-signature.md",
   ]
 touches: [".github/workflows/site.yml", ".github/actions/attest-worker/**"]
+value: 5
+time-criticality: 3
+risk-reduction: 8
+size: 5
 ---
 
 # Attest the published sites and verify the attestations at deploy

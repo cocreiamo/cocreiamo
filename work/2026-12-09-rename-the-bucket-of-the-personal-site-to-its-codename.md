@@ -16,6 +16,10 @@ touches:
   - "services/sites/wrangler.jsonc"
   - "services/sites/tests/**"
   - "infrastructure/cells/mellow-river/**"
+value: 5
+time-criticality: 3
+risk-reduction: 3
+size: 3
 ---
 
 # Rename the bucket, the binding and the host of the personal site to its codename, through the pipeline

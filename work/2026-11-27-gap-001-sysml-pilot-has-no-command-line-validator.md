@@ -10,6 +10,10 @@ created: "2026-11-27"
 closed: null
 origin: gaps.toml GAP-001, moved to a work record on 2026-12-03
 labels: [gap]
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 5
 ---
 
 # GAP-001: The SysML v2 pilot implementation has no command-line validator

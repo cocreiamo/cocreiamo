@@ -16,6 +16,10 @@ touches:
   - "infrastructure/docs/runbooks/upkeep.md"
   - "infrastructure/docs/handover.md"
   - "infrastructure/docs/baseline.md"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 2
 ---
 
 # Documents of the infrastructure folder contradict the code

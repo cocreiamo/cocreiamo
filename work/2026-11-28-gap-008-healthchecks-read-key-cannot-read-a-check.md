@@ -11,6 +11,10 @@ closed: null
 origin: gaps.toml GAP-008, moved to a work record on 2026-12-03
 labels: [gap]
 touches: ["monitoring/terragrunt.hcl"]
+value: 1
+time-criticality: 1
+risk-reduction: 1
+size: 3
 ---
 
 # GAP-008: A read-only Healthchecks key cannot read a check back

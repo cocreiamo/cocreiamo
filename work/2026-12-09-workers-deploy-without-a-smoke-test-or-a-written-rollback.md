@@ -17,6 +17,10 @@ touches:
   - ".github/workflows/deploy-status.yml"
   - ".github/workflows/deploy-build-cache.yml"
   - "services/*/docs/**"
+value: 8
+time-criticality: 3
+risk-reduction: 13
+size: 5
 ---
 
 # A deploy of a Worker has no check after it and no written way back; one Worker serves every site

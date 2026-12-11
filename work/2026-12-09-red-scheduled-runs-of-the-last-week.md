@@ -18,6 +18,10 @@ touches:
   - ".github/workflows/updates.yml"
   - ".github/workflows/drift.yml"
   - ".github/workflows/weekly.yml"
+value: 8
+time-criticality: 13
+risk-reduction: 8
+size: 8
 ---
 
 # Scheduled runs red in the last week: audit log, backup, updates, drift, weekly

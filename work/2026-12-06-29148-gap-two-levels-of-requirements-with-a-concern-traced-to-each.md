@@ -19,6 +19,10 @@ links:
   - "architecture/model/stakeholder/"
   - "architecture/strategy/stakeholders.md"
   - "shared/requirements/requirements-model.md"
+value: 5
+time-criticality: 2
+risk-reduction: 5
+size: 8
 ---
 
 # 29148 gap: two levels of requirements and a concern traced to each

@@ -16,6 +16,10 @@ links:
   - "work/2026-12-03-epic-migration-to-the-operating-model.md"
   - "work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md"
   - "metrics/series.csv"
+value: 2
+time-criticality: 1
+risk-reduction: 1
+size: 8
 ---
 
 # The metrics series also enters Anima's native observability

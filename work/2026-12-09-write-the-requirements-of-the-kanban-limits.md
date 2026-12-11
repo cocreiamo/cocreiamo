@@ -18,6 +18,10 @@ links:
 touches:
   - "shared/"
   - "work/"
+value: 5
+time-criticality: 8
+risk-reduction: 5
+size: 5
 ---
 
 # Write the requirements of the kanban limits, with their tests

@@ -11,6 +11,8 @@ secretSets: {
 	workerDeploy: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
 	// The credentials a site workflow publishes a site to its bucket with (services/sites).
 	sitePublish: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
+	// The key that only uploads test results to Trunk Flaky Tests (shared/facts/flow.cue), created in the Trunk app.
+	flakyTestsUpload: ["TRUNK_API_KEY"]
 }
 
 #Environment: {

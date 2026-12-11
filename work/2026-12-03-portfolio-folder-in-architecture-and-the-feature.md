@@ -11,6 +11,10 @@ created: "2026-12-03"
 satisfies: [portfolioOfVerticalsOnOnePlatform]
 links:
   - "strategy/operating-model.md"
+value: 3
+time-criticality: 1
+risk-reduction: 2
+size: 5
 ---
 
 # Portfolio folder in architecture (epics with scope agreement) and the feature level in each product backlog; link checks (every product work item has a parent; every epic links a strategic theme)

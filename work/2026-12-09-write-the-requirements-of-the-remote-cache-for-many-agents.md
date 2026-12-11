@@ -18,6 +18,10 @@ links:
 touches:
   - ".bazelrc"
   - "services/build-cache/"
+value: 5
+time-criticality: 5
+risk-reduction: 5
+size: 5
 ---
 
 # Write the requirements of the remote build cache for many agents, with their tests

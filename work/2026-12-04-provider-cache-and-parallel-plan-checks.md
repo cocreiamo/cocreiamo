@@ -14,6 +14,10 @@ links: ["architecture/strategy/parallelism-audit.md"]
 touches:
   - "infrastructure/mise-tasks/pipeline/plan"
   - "shared/bazel/tofu_test.sh"
+value: 3
+time-criticality: 2
+risk-reduction: 1
+size: 2
 ---
 
 # Share the provider downloads and plan the Apps and merge settings beside the units

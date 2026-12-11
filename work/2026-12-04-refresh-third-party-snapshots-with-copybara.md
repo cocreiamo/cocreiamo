@@ -14,6 +14,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["third_party/**", ".github/workflows/**"]
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 5
 ---
 
 # Refresh third-party snapshots with Copybara

@@ -13,6 +13,10 @@ outcome: change
 links:
   - "work/2026-12-04-tests-for-every-gap-and-tools-over-home-grown-shell.md"
 touches: ["infrastructure/mise-tasks/**", "infrastructure/tests/repository/**"]
+value: 5
+time-criticality: 5
+risk-reduction: 8
+size: 5
 ---
 
 # Shell glue of the infrastructure tasks that touch the platform is tested for success only

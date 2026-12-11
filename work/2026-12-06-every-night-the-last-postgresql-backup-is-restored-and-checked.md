@@ -13,6 +13,10 @@ satisfies:
 owner: platform
 author: copilot / parent-session (opus) from cocreiamo
 links: []
+value: 8
+time-criticality: 1
+risk-reduction: 13
+size: 5
 ---
 
 # Every night the last PostgreSQL backup is restored and checked

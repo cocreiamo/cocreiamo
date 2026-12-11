@@ -16,6 +16,10 @@ touches:
   - ".github/workflows/plan.yml"
   - ".github/workflows/ci.yml"
   - "infrastructure/mise-tasks/pipeline/**"
+value: 13
+time-criticality: 13
+risk-reduction: 8
+size: 3
 ---
 
 # The plan of a pull request fails without naming its unit, and the failure does not block the merge

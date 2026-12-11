@@ -12,6 +12,10 @@ satisfies: [conformanceByProfile]
 links:
   - "work/2026-12-03-operation-maintenance-and-disposal-records.md"
   - "strategy/life-cycle-records.md"
+value: 5
+time-criticality: 1
+risk-reduction: 3
+size: 2
 ---
 
 # State the support route to the users of a vertical

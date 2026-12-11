@@ -20,6 +20,10 @@ touches:
   - "architecture/compliance/"
   - "SECURITY.md"
   - ".github/workflows/scorecard.yml"
+value: 5
+time-criticality: 2
+risk-reduction: 5
+size: 5
 ---
 
 # OpenSSF Scorecard 5.7 and the OSPS Baseline level 1: exceptions are not written, items are not tracked

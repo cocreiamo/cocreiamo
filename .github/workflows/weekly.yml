@@ -19,6 +19,8 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: links:check-external
+    secrets:
+      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   vulnerabilities:
     permissions:
       contents: read
@@ -28,6 +30,8 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: vulnerabilities:scan
+    secrets:
+      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   critical-path:
     permissions:
       contents: read
@@ -37,6 +41,8 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: ci:check-critical-path
+    secrets:
+      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   branches:
     permissions:
       contents: read
@@ -46,3 +52,5 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: branches:check-age
+    secrets:
+      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}

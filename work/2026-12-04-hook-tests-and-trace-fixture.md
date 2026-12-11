@@ -17,6 +17,10 @@ touches:
     "shared/tests/test_trace.py",
     "shared/hooks/**",
   ]
+value: 5
+time-criticality: 5
+risk-reduction: 2
+size: 3
 ---
 
 # Make the slow tests of shared splittable, and find why one takes 140 s

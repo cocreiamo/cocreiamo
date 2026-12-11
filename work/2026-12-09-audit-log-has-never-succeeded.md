@@ -15,6 +15,10 @@ touches:
   - "infrastructure/mise-tasks/audit/**"
   - "infrastructure/bootstrap/audit-log.tf"
   - ".github/workflows/audit-log.yml"
+value: 8
+time-criticality: 13
+risk-reduction: 8
+size: 3
 ---
 
 # The daily read of the edge audit log has never succeeded

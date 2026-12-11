@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["README.md"]
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 2
 ---
 
 # Register the OpenSSF Best Practices badge

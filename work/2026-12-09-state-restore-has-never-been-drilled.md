@@ -15,6 +15,10 @@ touches:
   - "infrastructure/docs/runbooks/state.md"
   - "infrastructure/docs/baseline.md"
   - ".github/workflows/"
+value: 8
+time-criticality: 3
+risk-reduction: 20
+size: 8
 ---
 
 # A restore of the state is written down and never exercised

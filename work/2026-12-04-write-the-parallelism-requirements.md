@@ -12,6 +12,10 @@ satisfies-reason: "from the parallelism audit of 2026-12-04; the requirements it
 outcome: change
 links: ["architecture/strategy/parallelism-audit.md"]
 touches: ["shared/requirements/**"]
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 3
 ---
 
 # Write the parallelism requirements the founder chooses

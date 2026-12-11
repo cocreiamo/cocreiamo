@@ -12,6 +12,10 @@ links:
   - "work/2026-12-03-epic-migration-to-the-operating-model.md"
   - "work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md"
   - "metrics/series.csv"
+value: 2
+time-criticality: 1
+risk-reduction: 1
+size: 2
 ---
 
 # The AI assistant sends only the measures that are out of threshold

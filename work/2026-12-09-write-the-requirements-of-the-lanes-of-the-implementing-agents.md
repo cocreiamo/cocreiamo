@@ -17,6 +17,10 @@ links:
   ]
 touches:
   - "shared/"
+value: 8
+time-criticality: 8
+risk-reduction: 8
+size: 8
 ---
 
 # Write the requirements of the lanes of the implementing agents, with their tests

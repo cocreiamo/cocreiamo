@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["releases/**", ".github/workflows/publish.yml"]
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 5
 ---
 
 # Releases carry provenance, an SBOM and a signature

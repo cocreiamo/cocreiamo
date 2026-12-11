@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["shared/**"]
+value: 3
+time-criticality: 1
+risk-reduction: 3
+size: 2
 ---
 
 # Measure and gate test coverage

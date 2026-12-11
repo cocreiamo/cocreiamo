@@ -15,6 +15,10 @@ touches:
   - "services/sites/**"
   - "infrastructure/sites/**"
   - "infrastructure/docs/baseline.md"
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 3
 ---
 
 # No drill shows a site can be rebuilt from nothing after its bucket is lost

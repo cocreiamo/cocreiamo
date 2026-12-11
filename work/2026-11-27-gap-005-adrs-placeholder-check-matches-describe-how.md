@@ -10,6 +10,10 @@ created: "2026-11-27"
 closed: null
 origin: gaps.toml GAP-005, moved to a work record on 2026-12-03
 labels: [gap]
+value: 1
+time-criticality: 1
+risk-reduction: 1
+size: 2
 ---
 
 # GAP-005: The placeholder check of adrs matches the words describe how

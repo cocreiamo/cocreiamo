@@ -25,6 +25,10 @@ touches:
     "shared/tests/pending.toml",
     "work/2026-12-06-factory-requirements-for-review.md",
   ]
+value: 13
+time-criticality: 8
+risk-reduction: 8
+size: 8
 ---
 
 # The requirements of the factory, for the founder's review

@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["infrastructure/**", ".devcontainer/**"]
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 3
 ---
 
 # Scan the cloud and environment configuration

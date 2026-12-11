@@ -18,6 +18,10 @@ links:
 touches:
   - "architecture/"
   - "shared/standards/readiness/"
+value: 13
+time-criticality: 3
+risk-reduction: 13
+size: 20
 ---
 
 # Plan the ISO 27001 management system and the statement of applicability inside the single mechanism

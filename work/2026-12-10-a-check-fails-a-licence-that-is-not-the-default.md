@@ -14,6 +14,10 @@ outcome: change
 links: []
 touches:
   - "shared/skills/licensing-repositories/SKILL.md"
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 2
 ---
 
 # A check fails a repository whose licence differs from the default and does not declare the departure

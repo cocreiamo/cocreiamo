@@ -404,9 +404,6 @@ const CHECKS: Record<string, readonly string[]> = {
         "theBaselineChangesOnlyWithADecisionOfTheFounder",
     ],
     "mise run secrets:check": ["checkTaskScansHistoryForCommittedSecrets"],
-    "mise run flaky:check": [
-        "flakyTestsAreRegisteredWithOwnerEvidenceAndExpiry",
-    ],
     "mise run metrics:series-check": ["metricsSeriesIsAppendOnly"],
     "mise run naming:check": ["R28", "R29", "R30"],
     "mise run schemas:check": [

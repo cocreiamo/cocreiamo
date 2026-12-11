@@ -15,6 +15,10 @@ touches:
   - "services/status/**"
   - "infrastructure/status/**"
   - "infrastructure/docs/baseline.md"
+value: 5
+time-criticality: 3
+risk-reduction: 13
+size: 5
 ---
 
 # The history of the status pages lives in one database with no copy and no drill

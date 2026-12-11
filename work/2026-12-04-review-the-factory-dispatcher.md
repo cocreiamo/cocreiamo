@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["shared/mise-tasks/factory/**", "shared/policy/factory.toml"]
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 5
 ---
 
 # Review the factory dispatcher

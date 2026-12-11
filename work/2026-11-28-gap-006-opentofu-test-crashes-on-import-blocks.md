@@ -11,6 +11,10 @@ closed: null
 origin: gaps.toml GAP-006, moved to a work record on 2026-12-03
 labels: [gap]
 touches: ["bootstrap/terragrunt.hcl"]
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 3
 ---
 
 # GAP-006: The OpenTofu test command crashes on a configuration with an import block

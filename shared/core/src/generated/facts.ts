@@ -53,6 +53,7 @@ export const facts = {
             "R2_ACCESS_KEY_ID",
             "R2_SECRET_ACCESS_KEY",
         ],
+        flakyTestsUpload: ["TRUNK_API_KEY"],
     },
     environments: {
         "deploy-sites": {
@@ -1115,6 +1116,17 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+    },
+    flow: {
+        defaultBranch: "main",
+        agentWipLimit: 5,
+        agentMarker: "Generated with [Claude Code]",
+        flakyTests: {
+            orgSlug: "cocreiamo",
+            testCollection: "",
+            cliVersion: "1.0.2",
+            trunkCliVersion: "0.0.14",
         },
     },
 } as const;

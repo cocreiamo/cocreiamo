@@ -12,12 +12,14 @@ _concurrencyByRequest: ci.#Concurrency & {cancelInProgress: "${{ github.event_na
 pullRequestWorkflow: #Workflow & {
 	name: "pull-request"
 	about: """
-		Both jobs are required checks of the main branch: the title of the pull request and the review of its
-		dependencies. They hold no secret and no cloud credential, so they are safe for pull requests from forks.
-		In the merge queue there is no pull request to look at: they succeed without work, so that the required
+		The checks of a pull request itself: its Conventional Commits title, the review of its dependencies,
+		and the flow (its base is main, and an agent's pull request is within the limit of work in progress,
+		shared/facts/flow.cue). They hold no secret and no cloud credential, so they are safe for pull requests
+		from forks. They run on a pull request into any branch, so that a stacked one is seen and refused. In
+		the merge queue there is no pull request to look at: they succeed without work, so that the required
 		checks report there too.
 		"""
-	on:          {pull_request: intoDefaultBranch & {types: ["opened", "edited", "reopened", "synchronize"]}, merge_group: {}}
+	on:          {pull_request: {types: ["opened", "edited", "reopened", "synchronize"]}, merge_group: {}}
 	permissions: {}
 	concurrency: _concurrencyByRequest & {group: "pull-request-${{ github.event.pull_request.number || github.sha }}"}
 	jobs: {
@@ -35,6 +37,17 @@ pullRequestWorkflow: #Workflow & {
 				harden,
 				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.checkout.uses, with: "persist-credentials": false},
 				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.dependencyReview.uses},
+			]
+		}
+		flow: #Job & {
+			name:           "Flow: base and work in progress"
+			timeoutMinutes: 5
+			permissions:    {contents: "read", "pull-requests": "read"}
+			steps: [
+				harden,
+				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.checkout.uses, with: "persist-credentials": false},
+				installTools.root & {"if": "github.event_name == 'pull_request'"},
+				#Run & {"if": "github.event_name == 'pull_request'", env: GH_TOKEN: "${{ github.token }}", run: "mise run //shared:flow:check"},
 			]
 		}
 	}

@@ -15,6 +15,10 @@ links: ["work/2026-12-04-hook-tests-and-trace-fixture.md"]
 touches:
   - "shared/tests/pending.toml"
   - "shared/tests/"
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 20
 ---
 
 # The list of verifications without a test has 146 entries, 40 percent of the 366

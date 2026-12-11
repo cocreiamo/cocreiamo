@@ -37,7 +37,7 @@ import (
 	id?:                  string
 	name?:                string
 	"if"?:                string
-	"continue-on-error"?: bool
+	"continue-on-error"?: bool | ci.#Expression
 	"working-directory"?: string
 	env?: [string]: string
 	run: #Task

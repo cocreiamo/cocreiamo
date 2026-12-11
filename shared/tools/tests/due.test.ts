@@ -45,13 +45,6 @@ const DISPENSATIONS = `# Dispensations
 - **Old base image** is kept for the legacy build. Ends: 2026-12-20
 - A dispensation with no end is no one's concern here.
 `;
-const FLAKY = `[[flaky]]
-test = "tests/test_x.py::test_y"
-evidence = "failed 3 of 40 runs"
-work-item = "2026-12-01-fix-the-race"
-registered = "2026-12-01"
-expires = "2026-12-08"
-`;
 const WAITS =
     "## Description\n\nWhen: 2026-11-04-gate\n\n## Log\n\n- 2026-11-03T00:00Z opened\n";
 
@@ -80,7 +73,6 @@ verifies(
                 "deadlines.yaml": DEADLINES,
                 "rotations.yaml": ROTATIONS,
                 "strategy/dispensations.md": DISPENSATIONS,
-                "tests/flaky.toml": FLAKY,
             },
             [
                 record("2026-11-01-late", "open", 'due: "2026-11-20"\n'),
@@ -94,7 +86,6 @@ verifies(
             "deadline:domain-1-registered-at-a-registrar-auto-renew-hidden-quartz:2026-12-26",
             "dispensation:old-base-image-is-kept-for-the-legacy-build:2026-12-20",
             "due:2026-11-02-later:2026-12-10",
-            "flaky:tests-test-x-py-test-y:2026-12-08",
             "overdue:2026-11-01-late:2026-11-20",
             "rotation:signing-key-of-an-app:2026-12-01",
             "when:2026-11-03-waits",

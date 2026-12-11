@@ -11,6 +11,10 @@ created: "2026-12-03"
 satisfies: [aNotificationOfAOneWayDoorCarriesAnApprovalLinkForThatDoorAlone]
 links:
   - "strategy/operating-model.md"
+value: 3
+time-criticality: 1
+risk-reduction: 3
+size: 5
 ---
 
 # Approval links for one-way doors in notifications

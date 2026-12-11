@@ -15,6 +15,10 @@ touches:
   - ".github/workflows/ci.yml"
   - "shared/mise-tasks/components/show"
   - "mise.toml"
+value: 8
+time-criticality: 8
+risk-reduction: 5
+size: 5
 ---
 
 # Shorten the critical path of CI: compute the affected targets once
