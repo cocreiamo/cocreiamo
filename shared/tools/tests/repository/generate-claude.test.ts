@@ -4,6 +4,7 @@
 // finds any difference. Each check is a function of its inputs; its companion feeds it a
 // deliberately wrong input.
 import { commandRunner } from "../../../core/src/process.ts";
+import { KEEP_LINKS } from "../helpers/keep-links.ts";
 import {
     existsSync,
     readdirSync,
@@ -237,6 +238,7 @@ verifies(
         writeFileSync(join(tmp, "CLAUDE.md"), "nothing\n");
         expect(check(tmp, SHARED)).not.toEqual([]);
         const result = commandRunner.run(process.execPath, [
+            ...KEEP_LINKS,
             ENTRY,
             "check",
             "--root",

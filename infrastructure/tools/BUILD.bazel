@@ -1,6 +1,6 @@
 load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@npm//infrastructure/tools:vitest/package_json.bzl", vitest = "bin")
-load("//shared/bazel:node.bzl", "CORE", "TREE")
+load("//shared/bazel:node.bzl", "CORE", "TREE", "repository_args")
 
 npm_link_all_packages(name = "node_modules")
 
@@ -49,7 +49,7 @@ vitest.vitest_test(
 # The tests of tests/repository/ read the whole tree, declared as TREE (requirement everyTestRunsInTheSandboxWithDeclaredInputs).
 vitest.vitest_test(
     name = "repository_test",
-    args = ["run", "tests/repository"],
+    args = repository_args(),
     chdir = package_name(),
     # rules_js copies a source file of `data` to the output tree only from its own package, and the tree is every package.
     copy_data_to_bin = False,

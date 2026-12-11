@@ -41,6 +41,18 @@ TREE = [
     "//www:files",
 ]
 
+def repository_args():
+    """The Vitest arguments of `repository_test`: the root is the package in the runfiles and the config keeps its links.
+
+    The config of the package sets its root from where its file really is, the checkout, which has no node_modules;
+    `vitest.repository.config.ts` keeps the links of the runfiles, so a module resolves its packages beside the link.
+
+    Returns:
+        The arguments, with the config's path relative to the package.
+    """
+    up = "/".join([".."] * len(native.package_name().split("/")))
+    return ["run", "--root", ".", "--config", up + "/shared/bazel/vitest.repository.config.ts"]
+
 def node_package(vitest_test, deps = [], core = True):
     """Declares everything a package with a package.json needs: its links to the npm store, its files and its Vitest runs.
 
@@ -97,7 +109,7 @@ def node_package(vitest_test, deps = [], core = True):
     if native.glob(["tests/repository/*.test.ts"], allow_empty = True):
         vitest_test(
             name = "repository_test",
-            args = ["run", "tests/repository"],
+            args = repository_args(),
             chdir = native.package_name(),
             data = [":node_modules"] + ([CORE] if core else []) + deps + TREE,
             # rules_js copies a source file of `data` to the output tree only from its own package, and the
