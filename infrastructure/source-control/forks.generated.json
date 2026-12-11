@@ -1,0 +1,33 @@
+{
+    "forks": [
+        "Backlog.md",
+        "IvorySQL",
+        "cnpg-plugin-pgbackrest",
+        "distribution",
+        "dpv",
+        "ivorysql_docs",
+        "keycloak",
+        "keycloak-phone-provider",
+        "loki",
+        "mailpit",
+        "mimir",
+        "openbao",
+        "opentofu",
+        "packages.groonga.org",
+        "pg-schema-diff",
+        "pg_oidc_validator",
+        "pgbackrest",
+        "pgnodemx",
+        "pgroonga",
+        "pgvector",
+        "postgres",
+        "postgrest",
+        "postgrest-openapi",
+        "pyroscope",
+        "refine",
+        "terraform-provider-keycloak",
+        "terraform-provider-postgresql",
+        "terraform-provider-vault",
+        "yarp"
+    ]
+}

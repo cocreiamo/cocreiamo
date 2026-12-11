@@ -91,3 +91,10 @@ generated: "infrastructure/tools/src/generated/names.ts": {
 		backups:           names.backups
 	}
 }
+
+// The forks the unit source-control declares and adopts, each under the name of its upstream.
+generated: "infrastructure/source-control/forks.generated.json": {
+	from:    "shared/facts/third-party.cue"
+	format:  "json"
+	content: forks: facts.forks
+}
