@@ -92,11 +92,9 @@ generated: "infrastructure/tools/src/generated/names.ts": {
 	}
 }
 
-// What the daily reverse check compares, for the command that compares (requirement
-// everyResourceThatExistsIsHeldOrDeclared).
-generated: "infrastructure/tools/src/generated/reality.ts": {
-	from:    "infrastructure/names/reality.cue"
-	format:  "ts-const"
-	exports: "reality"
-	content: names.reality
+// The forks the unit source-control declares and adopts, each under the name of its upstream.
+generated: "infrastructure/source-control/forks.generated.json": {
+	from:   "shared/facts/third-party.cue"
+	format: "json"
+	content: forks: facts.forks
 }

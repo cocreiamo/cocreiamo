@@ -1,8 +1,9 @@
-// `worktrees-tool.ts sparse | third-party NAME... | tidy [--dry-run] | disk [--budget GB] | orphans [--dry-run]`
+// `worktrees-tool.ts add PATH BRANCH [BASE] | sparse | third-party NAME... | tidy [--dry-run] | disk [--budget GB] | orphans [--dry-run]`
 // (decision 2026-12-09-worktrees-and-branches-have-a-lifecycle-and-the-disk-has-a-budget).
 import { main } from "../../../core/src/index.ts";
 import { commandRunner } from "../../../core/src/process.ts";
 import {
+    addWorktree,
     defaultCaches,
     diskSizes,
     includeThirdParty,
@@ -26,6 +27,15 @@ await main(() => {
     );
     const root = process.cwd();
     switch (action) {
+        case "add": {
+            const [path, branch, base] = names;
+            if (path === undefined || branch === undefined)
+                throw new Error("add PATH BRANCH [BASE]");
+            console.log(
+                `worktree:setup: ${addWorktree(commandRunner, root, path, branch, base ?? "origin/main")}`,
+            );
+            return;
+        }
         case "sparse":
             console.log(`worktree:sparse: ${sparse(commandRunner, root)}`);
             return;
@@ -57,6 +67,8 @@ await main(() => {
             return;
         }
         default:
-            throw new Error("sparse | third-party | tidy | disk | orphans");
+            throw new Error(
+                "add | sparse | third-party | tidy | disk | orphans",
+            );
     }
 });

@@ -1,4 +1,4 @@
-# The forks of third-party projects the organization keeps (var.forks): the
+# The forks of third-party projects the organization keeps (local.forks): the
 # source of each snapshot of third_party/ (copy.bara.sky). They existed before
 # the code, so the code adopts them and manages the one thing it must, the
 # name: everything else of a fork (description, features, how it merges) is the
@@ -7,19 +7,25 @@
 #
 # Each fork carries the name of its upstream (decision
 # 2026-12-09-a-fork-keeps-the-name-of-its-upstream), which is its key here and
-# the id of its import. Twelve forks were renamed by hand on 2026-12-10 by the
+# the id of its import. The list is the fact `forks` of
+# shared/facts/third-party.cue, generated into forks.generated.json: no fork is
+# named in this unit. Twelve forks were renamed by hand on 2026-12-10 by the
 # founder's decision, so the plan shows imports only: no rename, no update of
 # the name. Once the plan has imported them the import block does nothing; a
 # simulated provider cannot import, so the tests set the list empty.
 import {
-  for_each = var.adopted_forks
+  for_each = var.adopted_forks == null ? local.forks : var.adopted_forks
   to       = github_repository.fork[each.key]
   id       = each.key
 }
 
+locals {
+  forks = toset(jsondecode(file("${path.module}/forks.generated.json")).forks)
+}
+
 # trivy:ignore:GIT-0001
 resource "github_repository" "fork" {
-  for_each = var.forks
+  for_each = local.forks
 
   name = each.key
 
