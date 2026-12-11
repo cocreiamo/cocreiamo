@@ -58,7 +58,7 @@ _flakyTests: [
 	#Run & {
 		name: "Fail on a failure Trunk does not hold in quarantine"
 		"if": "inputs.test-results != '' && steps.task.outcome == 'failure' && steps.flaky-tests.outcome != 'success'"
-		run:  "mise run //:ci:fail -- the tests failed and Trunk Flaky Tests did not hold every failure in quarantine"
+		run:  "mise run //:ci:report-failure -- the tests failed and Trunk Flaky Tests did not hold every failure in quarantine"
 	},
 ]
 

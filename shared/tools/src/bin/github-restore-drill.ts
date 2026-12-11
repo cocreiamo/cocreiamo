@@ -1,4 +1,4 @@
-// `mise run github:restore-drill`
+// `mise run github:check-restore-drill`
 // The weekly restore drill (lib/restore-drill.ts): reads the age identity with the token of the federated
 // identity (GOOGLE_ACCESS_TOKEN), downloads the latest backup with the keys that only read, opens it and checks
 // it, then removes the identity. The secret's coordinates are facts (shared/facts/backups.cue).

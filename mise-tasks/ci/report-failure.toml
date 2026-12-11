@@ -1,4 +1,4 @@
-["ci:fail"]
+["ci:report-failure"]
 description = "Fail a job with the reason given: the last step of a job whose earlier step may fail without failing it"
 usage = 'arg "<reason>..." help="Why the job fails" var=#true'
-run = 'echo "ci:fail: ${usage_reason}" >&2; exit 1'
+run = 'echo "ci:report-failure: ${usage_reason}" >&2; exit 1'

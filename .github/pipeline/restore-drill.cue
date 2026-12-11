@@ -52,7 +52,7 @@ restoreDrillWorkflow: #Workflow & {
 						R2_SECRET_ACCESS_KEY: "${{ secrets.R2_SECRET_ACCESS_KEY }}"
 						R2_BUCKET:            "${{ vars.R2_BUCKET }}"
 					}
-					run: "mise run //shared:github:restore-drill"
+					run: "mise run //shared:github:check-restore-drill"
 				},
 			]
 		}

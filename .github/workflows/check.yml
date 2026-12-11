@@ -177,7 +177,7 @@ jobs:
         continue-on-error: true
       - name: Fail on a failure Trunk does not hold in quarantine
         if: inputs.test-results != '' && steps.task.outcome == 'failure' && steps.flaky-tests.outcome != 'success'
-        run: mise run //:ci:fail -- the tests failed and Trunk Flaky Tests did not hold every failure in quarantine
+        run: mise run //:ci:report-failure -- the tests failed and Trunk Flaky Tests did not hold every failure in quarantine
       - if: success() && steps.exports-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
