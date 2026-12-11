@@ -632,7 +632,7 @@ id = "BP-updateable_reused_components"
 level = "silver"
 title = "Reused components can be updated"
 verify = "manual"
-evidence = ".github/renovate.json"
+evidence = "renovate.json"
 
 [[item]]
 id = "BP-interfaces_current"

@@ -1,6 +1,6 @@
 // The actions the workflows use that shared/ci/actions.cue does not list, each pinned to a commit with
 // the version the commit is; the pins of both files are written beside every `uses:` of a generated
-// workflow, and the update bot reads both (the custom manager of .github/renovate.json). A pin is
+// workflow, and the update bot reads both (the custom manager of renovate.json). A pin is
 // changed here and nowhere else.
 package pipeline
 

@@ -22,6 +22,8 @@ _workflows: {
 	check:            pipeline.checkWorkflow
 	ci:               pipeline.ciWorkflow
 	coverage:         pipeline.coverageWorkflow
+	mutation:         pipeline.mutationWorkflow
+	"agent-review":   pipeline.agentReviewWorkflow
 	weekly:           pipeline.weeklyWorkflow
 	"www-site":       pipeline.wwwSiteWorkflow
 	backup:           pipeline.backupWorkflow

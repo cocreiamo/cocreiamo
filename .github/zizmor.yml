@@ -10,6 +10,7 @@ rules:
       - check.yml
       - ci.yml
       - coverage.yml
+      - mutation.yml
       - weekly.yml
       - www-site.yml
       - readiness.yml

@@ -53,6 +53,7 @@ export const facts = {
             "R2_ACCESS_KEY_ID",
             "R2_SECRET_ACCESS_KEY",
         ],
+        agentRun: ["CLAUDE_CODE_OAUTH_TOKEN"],
     },
     environments: {
         "deploy-sites": {
@@ -1115,6 +1116,16 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+    },
+    mutation: {
+        "shared/core": {
+            floor: 4,
+            mutate: ["src/**/*.ts", "!src/generated/**", "!src/bin/**"],
+        },
+        "shared/tools": {
+            floor: 0,
+            mutate: ["src/lib/**/*.ts"],
         },
     },
 } as const;
