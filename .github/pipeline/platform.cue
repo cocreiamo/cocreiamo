@@ -45,6 +45,8 @@ _planArtifact: _artifact.plan
 
 _runnerOfPlatform: "ubuntu-26.04"
 
+_planDownloads: #Downloads & {scope: "plan"}
+
 planWorkflow: #Workflow & {
 	name: "Plan"
 	about: """
@@ -69,8 +71,9 @@ planWorkflow: #Workflow & {
 			harden,
 			#Checkout & {with: {"fetch-depth": 0}},
 			installTools.infrastructure,
-		], _cloudSignIn, [
-			#Run & {run: "mise run pipeline:plan -- --affected"},
+		], _planDownloads.restore, _cloudSignIn, [
+			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.
+			#Run & {env: GITHUB_TOKEN: "${{ github.token }}", run: "mise run pipeline:plan -- --affected"},
 			_planArtifact,
 			#Run & {
 				"if": "always() && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
