@@ -67,6 +67,8 @@ planReusable: ci.#Reusable & {
 
 _planScoped: "steps.scope.outputs.run == 'true'"
 
+_planDownloads: #Downloads & {scope: "plan"}
+
 planWorkflow: #Workflow & {
 	reusable: planReusable
 	name:     "Plan"
@@ -81,7 +83,6 @@ planWorkflow: #Workflow & {
 	on:                       {}
 	permissions:              {}
 	defaultsWorkingDirectory: #infrastructure
-	concurrency:              {group: "plan-${{ github.event.pull_request.number || github.sha }}", cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
 	accepts:                  ["self-repository"]
 	jobs: plan: #Job & {
 		name:           "Plan of the changed units"
@@ -104,8 +105,9 @@ planWorkflow: #Workflow & {
 				}
 				run: "mise run pipeline:scope"
 			},
-		], (#CloudSignIn & {only: _planScoped}).steps, [
-			#Run & {"if": _planScoped, run: "mise run pipeline:plan -- --affected"},
+		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [
+			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.
+			#Run & {"if": _planScoped, env: GITHUB_TOKEN: "${{ github.token }}", run: "mise run pipeline:plan -- --affected"},
 			_planArtifact & {_when: "always() && \(_planScoped)"},
 			#Run & {
 				"if": "always() && github.event_name == 'pull_request' && \(_planScoped) && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
