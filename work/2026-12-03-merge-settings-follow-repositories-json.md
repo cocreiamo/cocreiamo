@@ -3,11 +3,11 @@ id: "2026-12-03-merge-settings-follow-repositories-json"
 scope: infrastructure
 title: "Merge settings: the platform must agree with repositories.json (auto-merge on, merged branch deleted)"
 type: incident
-state: open
+state: done
 owner: platform
 author: platform / macro-wave-2026-12-03 (opus)
 created: "2026-12-03"
-closed: null
+closed: "2026-12-12"
 origin: last Apply summary of 2026-12-03 and the inventory of implied requirements (IN-17, IN-18)
 labels: []
 ---
@@ -31,3 +31,4 @@ Close when the section "Merge settings" of the plan of a run after that apply sh
 ## Log
 
 - 2026-12-03, platform / macro-wave-2026-12-03 (opus): created with the macro pull request.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. infrastructure/repositories.json has allow_auto_merge and delete_branch_on_merge true; requirements infrastructure/requirements/auto-merge-is-allowed-on-every-repository.sysml and the-branch-of-a-merged-pull-request-is-deleted.sysml with tests in infrastructure/tools/tests/tree/platform.test.ts (live plan not re-read here)

@@ -3,7 +3,8 @@ id: "2026-12-06-29148-gap-verification-methods-beyond-the-automated-test"
 scope: architecture
 title: "29148 gap: verification methods beyond the automated test"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: author / architecture-profile-29148 from cocreiamo
 priority: normal
@@ -32,3 +33,4 @@ Closure: the skill `specifying-requirements`, the rules of the requirements mode
 ## Log
 
 - 2026-12-06, author / architecture-profile-29148 from cocreiamo: opened with the profile `model/compliance/iso-iec-ieee-29148-2018/`.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. Rule 20 of shared/requirements/requirements-model.md, a-verification-that-is-not-a-test-has-a-record.sysml, set-tool.ts and shared/requirements/records/

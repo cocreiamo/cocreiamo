@@ -3,7 +3,8 @@ id: "2026-12-06-scheduled-check-of-interfaces-across-folders"
 scope: architecture
 title: "Check on a schedule the interfaces that two folders share"
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: author / close-the-12207-profile (opus)
 priority: low
@@ -25,3 +26,4 @@ Condition to start: the first interface that two folders share exists; the found
 ## Log
 
 - 2026-12-06, author / close-the-12207-profile (opus): opened as the part of a gap of the 12207 profile that can be done only once the thing it needs exists. Until it is done, `conformanceByProfile` stays unsatisfied for the clauses named.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, superseded), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. The monorepo and catalog-info.yaml map with .github/workflows/interfaces.yml and shared/tools/src/lib/interfaces-check.ts replace model/interfaces.toml with pins; record-on-failure folds into 2026-12-09-a-failed-scheduled-run-opens-no-work-record.

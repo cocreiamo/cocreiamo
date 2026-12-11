@@ -3,7 +3,8 @@ id: "2026-12-03-anima-checks-that-the-core-never-imports-ee-after-the-freeze"
 scope: architecture
 title: "Anima: a requirement and a check that the core never imports ee/"
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 owner: product
 author: author / architecture-stakeholders (sonnet)
 priority: low
@@ -48,3 +49,4 @@ Done when the requirement exists in anima with this verification, the check and 
 
 - 2026-12-03, author / architecture-stakeholders (sonnet) from architecture: created from the ee/ boundary decision of the founder.
 - 2026-12-03, author / architecture-stakeholders (sonnet) from architecture: the founder confirmed this item as backlog to build: «allora controllo etc entra in backlog come requisito da costruire». The item carries the requirement itself; target repository anima, state `future` until the freeze ends.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, superseded), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. asks for a requirement in anima's old SysML model; anima requirements withdrawn (decision 2026-12-11)

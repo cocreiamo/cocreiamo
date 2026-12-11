@@ -3,7 +3,8 @@ id: "2026-12-03-anima-applies-the-decisions-on-the-contradictions-after-the-free
 scope: architecture
 title: "anima applies the decisions on the contradictions after the freeze"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: author / architecture-contradictions (sonnet)
 priority: low
@@ -33,3 +34,4 @@ Done when the freeze has ended and each is merged.
 ## Log
 
 - 2026-12-03, author / architecture-contradictions (sonnet) from architecture: created from the resolution of the contradictions (strategy/gap-analysis.md).
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, superseded), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. anima requirements withdrawn and anima restarts from scratch (decision 2026-12-11); every bullet widens the withdrawn product text
