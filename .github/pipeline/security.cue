@@ -2,6 +2,7 @@
 package pipeline
 
 import (
+	"encoding/json"
 	"list"
 
 	"cocreiamo.dev/monorepo/shared/ci"
@@ -14,31 +15,57 @@ workflows: "pull-request": pullRequestWorkflow
 pullRequestWorkflow: #Workflow & {
 	name: "pull-request"
 	about: """
-		Both jobs are required checks of the main branch: the title of the pull request and the review of its
-		dependencies. They hold no secret and no cloud credential, so they are safe for pull requests from forks.
-		In the merge queue there is no pull request to look at: they succeed without work, so that the required
-		checks report there too.
+		The title of the pull request, read from the event that started the run and checked as Conventional
+		Commits by the committed the root mise.lock pins: no call to the GitHub API, so the check never fails on
+		the hourly allowance of the repository (requirement aPullRequestRunStaysWithinItsApiBudget). It holds no
+		secret and no cloud credential, so it is safe for pull requests from forks. In the merge queue there is
+		no pull request to look at: it succeeds without work.
 		"""
 	on:          {pull_request: intoDefaultBranch & {types: ["opened", "edited", "reopened", "synchronize"]}, merge_group: {}}
 	permissions: {}
 	concurrency: _concurrencyByRequest & {group: "pull-request-${{ github.event.pull_request.number || github.sha }}"}
-	jobs: {
-		title: #Job & {
-			name:           "Conventional Commits title"
-			timeoutMinutes: 5
-			permissions: "pull-requests": "read"
-			steps: [harden, #Use & {"if": "github.event_name == 'pull_request'", uses: actions.semanticPullRequest.uses, env: GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"}]
-		}
-		dependencies: #Job & {
-			name:           "Dependency review"
-			timeoutMinutes: 5
-			permissions: contents: "read"
-			steps: [
-				harden,
-				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.checkout.uses, with: "persist-credentials": false},
-				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.dependencyReview.uses},
-			]
-		}
+	jobs: title: #Job & {
+		name:           "Conventional Commits title"
+		timeoutMinutes: 5
+		permissions: contents: "read"
+		steps: [
+			harden,
+			#Use & {"if": _isPullRequest, uses: actions.checkout.uses, with: "persist-credentials": false},
+			#Use & {"if": _isPullRequest, uses: actions.miseAction.uses, env: MISE_LOCKED: "1", with: {version: miseVersion, cache: false, install_args: "committed"}},
+			#Run & {"if": _isPullRequest, env: PULL_REQUEST_TITLE: "${{ github.event.pull_request.title }}", run: "mise run //:pull-request:check-title"},
+		]
+	}
+}
+
+_isPullRequest: "github.event_name == 'pull_request'"
+
+workflows: "dependency-review": dependencyReviewWorkflow
+
+// The files the dependency graph of GitHub reads, here and as more ecosystems arrive: a change that touches
+// none of them changes no dependency, so the review, which asks the API, does not run for it.
+_dependencyManifests: [
+	"**/package.json", "**/package-lock.json", "**/pnpm-lock.yaml",
+	"**/pyproject.toml", "**/requirements*.txt", "**/uv.lock",
+	"**/go.mod", "**/go.sum", "**/Cargo.toml", "**/Cargo.lock",
+	".github/workflows/**", ".github/actions/**",
+]
+
+dependencyReviewWorkflow: #Workflow & {
+	name: "Dependency review"
+	about: """
+		The dependencies a pull request adds or changes, against the advisories of GitHub. It asks the API, so it
+		runs only when the pull request changes a file the dependency graph reads (requirement
+		aPullRequestRunStaysWithinItsApiBudget). It holds no secret and no cloud credential, so it is safe for
+		pull requests from forks.
+		"""
+	on: pull_request: intoDefaultBranch & {paths: _dependencyManifests}
+	permissions: {}
+	concurrency: _concurrencyByRequest & {group: "dependency-review-${{ github.event.pull_request.number }}"}
+	jobs: dependencies: #Job & {
+		name:           "Dependency review"
+		timeoutMinutes: 5
+		permissions: contents: "read"
+		steps: [harden, checkout, #Use & {uses: actions.dependencyReview.uses}]
 	}
 }
 
@@ -77,24 +104,58 @@ scorecardWorkflow: #Workflow & {
 
 workflows: "codeql": codeqlWorkflow
 
+// The languages CodeQL analyses here: the matrix of the analysis and the list the job `languages` narrows.
+_codeqlLanguages: ["actions", "javascript-typescript"]
+
 codeqlWorkflow: #Workflow & {
-	name:        "CodeQL"
-	about:       "CodeQL over the languages of the monorepo, on a change, on main and weekly."
+	name: "CodeQL"
+	about: """
+		CodeQL over the languages of the monorepo, on a change, on main and weekly. A pull request and the merge
+		queue analyse only the languages whose files the change touches, as git tells it on the runner (the job
+		`languages`): CodeQL asks the API at every step, and a language with no changed file has nothing new to
+		report (requirement aPullRequestRunStaysWithinItsApiBudget). A push to main and the weekly run analyse
+		every language.
+		"""
 	on:          {pull_request: intoDefaultBranch, merge_group: {}, push: branches: ["main"], schedule: [{cron: "17 4 * * 1"}]}
 	permissions: {}
 	concurrency: _concurrencyByRequest & {group: "codeql-${{ github.event.pull_request.number || github.sha }}"}
-	jobs: analyze: #Job & {
-		timeoutMinutes: 60
-		permissions:    {contents: "read", "security-events": "write"}
-		strategy:       {matrix: language: ["actions", "javascript-typescript"]}
-		steps: [
-			harden,
-			checkout,
-			#Use & {uses: actions.codeqlInit.uses, with: {languages: "${{ matrix.language }}", "build-mode": "none", config: "paths-ignore:\n  - third_party\n"}},
-			#Use & {uses: actions.codeqlAnalyze.uses, with: category: "/language:${{ matrix.language }}"},
-		]
+	jobs: {
+		languages: #Job & {
+			timeoutMinutes: 10
+			permissions: contents: "read"
+			outputs: languages:    "${{ steps.languages.outputs.languages }}"
+			steps: list.Concat([[
+				harden,
+				#Checkout & {with: {"fetch-depth": 0, filter: "blob:none"}},
+				#Use & {uses: actions.miseAction.uses, env: MISE_LOCKED: "1", with: {version: miseVersion, cache: false, install_args: "node java"}},
+			], _codeqlDownloads.restore, [
+				#Run & {
+					id: "languages"
+					env: {
+						BASE:      "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"
+						LANGUAGES: json.Marshal(_codeqlLanguages)
+					}
+					run: "mise run //:codeql:show-languages"
+				},
+			], _codeqlDownloads.save])
+		}
+		analyze: #Job & {
+			needs:          ["languages"]
+			timeoutMinutes: 60
+			permissions:    {contents: "read", "security-events": "write"}
+			strategy:       {matrix: language: _codeqlLanguages}
+			let changed = "contains(fromJSON(needs.languages.outputs.languages), matrix.language)"
+			steps: [
+				harden,
+				#Use & {"if": changed, uses: actions.checkout.uses, with: "persist-credentials": false},
+				#Use & {"if": changed, uses: actions.codeqlInit.uses, with: {languages: "${{ matrix.language }}", "build-mode": "none", config: "paths-ignore:\n  - third_party\n"}},
+				#Use & {"if": changed, uses: actions.codeqlAnalyze.uses, with: category: "/language:${{ matrix.language }}"},
+			]
+		}
 	}
 }
+
+_codeqlDownloads: #Downloads & {scope: "codeql", names: ["npm"]}
 
 workflows: "osv-scanner": osvScannerWorkflow
 
@@ -188,7 +249,8 @@ trivyWorkflow: #Workflow & {
 		], _trivyDownloads.restore, [
 			// The Trivy pinned in mise.toml: the action that wraps it installs it through a second action the organization does not allow.
 			#Run & {run: "mise run //:trivy:scan"},
-			#Use & {"if": "${{ !cancelled() }}", uses: actions.uploadSarif.uses, with: {sarif_file: "trivy.sarif", category: "trivy-config"}},
+			// The merge queue scans and fails on a finding; the report reaches the Security tab from the push to main that follows, so the queue does not spend the API on an upload.
+			#Use & {"if": "${{ !cancelled() && github.event_name != 'merge_group' }}", uses: actions.uploadSarif.uses, with: {sarif_file: "trivy.sarif", category: "trivy-config"}},
 		], _trivyDownloads.save])
 	}
 }

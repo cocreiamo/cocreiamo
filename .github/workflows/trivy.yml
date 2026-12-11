@@ -55,7 +55,7 @@ jobs:
             trivy-${{ runner.os }}-${{ runner.arch }}-trivy-
         id: trivy-restore
       - run: mise run //:trivy:scan
-      - if: ${{ !cancelled() }}
+      - if: ${{ !cancelled() && github.event_name != 'merge_group' }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy.sarif

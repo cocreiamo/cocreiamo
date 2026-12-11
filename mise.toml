@@ -458,6 +458,15 @@ run = 'echo "digest=${SOURCE_IMAGE##*@}" >> "$GITHUB_OUTPUT" && echo "name=${TAR
 description = "Sign the release image by its digest, keylessly (REFERENCE)"
 run = 'cosign sign --yes "$REFERENCE"'
 
+[tasks."pull-request:check-title"]
+description = "Check the title of the pull request (PULL_REQUEST_TITLE, read from the event) as Conventional Commits with committed, with no call to the GitHub API"
+run = 'printenv PULL_REQUEST_TITLE | committed --config shared/ci/pull-request-title.toml --commit-file -'
+
+[tasks."codeql:show-languages"]
+description = "Write languages=<JSON list> as the output of the step: the languages of LANGUAGES whose files changed since BASE, as git tells it; all of them when BASE is empty"
+depends = ["typed:install"]
+run = 'git diff --name-only "${BASE:-HEAD}" HEAD | node shared/tools/src/bin/show-codeql-languages.ts >> "$GITHUB_OUTPUT"'
+
 [tasks."trivy:scan"]
 description = "Scan the infrastructure's code for misconfigurations with the pinned Trivy, and write the SARIF report for code scanning"
 run = "trivy config --format sarif --output trivy.sarif --exit-code 1 --skip-dirs infrastructure/.cache --ignorefile infrastructure/.trivyignore infrastructure"

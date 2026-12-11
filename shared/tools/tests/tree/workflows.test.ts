@@ -53,6 +53,8 @@ const PIPELINE_WORKFLOWS = [
     "deploy-status.yml",
     "publish.yml",
     "trivy.yml",
+    "codeql.yml",
+    "pull-request.yml",
     "zap.yml",
 ];
 const ARCHIVES = "path: ~/.cache/mise/downloads-cas";

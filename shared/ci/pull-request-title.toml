@@ -1,0 +1,9 @@
+# The title of a pull request, checked by committed (`mise run //:pull-request:check-title`). A merge commit
+# carries the title as its message, so it follows the Conventional Commits of committed.toml, with the types
+# release-please reads and with no limit of length or mood: a title says the whole change in one sentence.
+style = "conventional"
+subject_capitalized = false
+imperative_subject = false
+subject_length = 0
+line_length = 0
+allowed_types = ["feat", "fix", "docs", "style", "refactor", "perf", "test", "build", "ci", "chore", "revert"]
