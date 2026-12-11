@@ -60,3 +60,6 @@ jobs:
       fail-fast: false
       matrix:
         target: ${{ fromJSON(needs.targets.outputs.targets) }}
+defaults:
+  run:
+    shell: bash

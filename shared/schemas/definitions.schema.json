@@ -1,0 +1,11 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Definitions the schemas of the repository share",
+    "definitions": {
+        "deadline": {
+            "description": "A date, yyyy-mm-dd, that someone must act on or read back. Every field that uses it is watched by an adapter of the due scan (shared/tools/src/lib/due.ts).",
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+    }
+}

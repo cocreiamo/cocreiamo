@@ -90,6 +90,5 @@ defaultBranch:     "main"
 fullRun:           "github.event_name != 'pull_request' || github.base_ref == '\(defaultBranch)'"
 intoDefaultBranch: {branches: [defaultBranch]}
 stacked: {
-	ci:   ["required", "changes", "affected", "folders", "whole-tree", "www-site"]
-	plan: ["plan"]
+	ci: ["required", "changes", "affected", "plan", "folders", "whole-tree", "www-site"]
 }

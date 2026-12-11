@@ -19,8 +19,8 @@ checkReusable: ci.#Reusable & {
 		"write-output":       {type: "boolean", description: "Whether the lines the task prints, as name=value, are the outputs of this workflow", default: false}
 		"mise-version":       {type: "string", description: "Exact version of mise to set up", required: true}
 		"cache-path":         {type: "string", description: "Directory to cache between runs; empty for no cache", default: ""}
-		"cache-key-file":     {type: "string", description: "File that holds the variable the cache key comes from", default: "mise.toml"}
-		"cache-key-variable": {type: "string", description: "Name of the `NAME = \"value\"` line of that file whose value is the cache key", default: ""}
+		"cache-key-file":     {type: "string", description: "File whose hash is the end of the cache key (the pin of the tool is in it)", default: "mise.toml"}
+		"cache-key-variable": {type: "string", description: "Name of the cache: the start of its key, as the pinned variable it holds the tool of", default: ""}
 		"timeout-minutes":    {type: "number", description: "The budget of the commit moment on this machine class, in minutes; the job fails beyond it", default: 360}
 	}
 	secrets: {from: "none", names: []}
@@ -66,8 +66,7 @@ checkWorkflow: #Workflow & {
 			harden,
 			#Use & {uses: actions.checkout.uses, with: {"fetch-depth": 0, "persist-credentials": false}},
 			#Use & {uses: "./.github/actions/install-tools", with: {folder: "${{ inputs.folder }}", "mise-version": "${{ inputs.mise-version }}"}},
-			#Run & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", id: "key", env: {KEY_FILE: "${{ inputs.cache-key-file }}", KEY_VARIABLE: "${{ inputs.cache-key-variable }}"}, run: "mise run //:ci:cache-key"},
-			#Use & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", uses: actions.cache.uses, with: {path: "${{ inputs.cache-path }}", key: "cache-${{ inputs.cache-key-variable }}-${{ steps.key.outputs.value }}"}},
+			#Use & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", uses: actions.cache.uses, with: {path: "${{ inputs.cache-path }}", key: "cache-${{ inputs.cache-key-variable }}-${{ hashFiles(inputs.cache-key-file) }}"}},
 			// The exports of the model fixtures of the tests (`.cache/model-exports`): each is a run of the pilot of tens of seconds on a loaded runner, and each file is named by the digest of every input of its export, so a stale entry is never read, only unused.
 			#Use & {id: "exports-restore", uses: actions.cacheRestore.uses, with: {
 				path:           ".cache/model-exports"
@@ -102,7 +101,7 @@ checkWorkflow: #Workflow & {
 }
 
 // The jobs of ci.yml that a change may skip, and those only the full CI runs (downloads.cue).
-_skippable: "folders, whole-tree, www-site"
+_skippable: "folders, whole-tree, www-site, plan"
 _fullOnly:  [for name, _ in ciWorkflow.jobs if !list.Contains(stacked.ci, name) {name}]
 // The speed rule of a job of the folders (the threshold maxCommitMomentSeconds of the model); a job never gets a larger budget: a suite longer than it is split into parallel jobs.
 _folderMinutes: 5
@@ -137,12 +136,17 @@ ciWorkflow: #Workflow & {
 			"when":         "always()"
 			timeoutMinutes: 5
 			permissions:    {}
-			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "folders", "whole-tree", "www-site"]
+			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "plan", "folders", "whole-tree", "www-site"]
 			steps: [
 				harden,
 				// A skipped job is a component the change did not reach.
 				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "${{ (\(fullRun)) && '\(_skippable)' || '\(_skippable), \(strings.Join(_fullOnly, ", "))' }}"}},
 			]
+		}
+		// The plan of the units a change touches (plan.yml): it succeeds saying so when there is nothing to plan, so a red plan is the only reason it blocks. It runs in the merge queue too; a pull request from a fork and a push skip it.
+		plan: #Call & {
+			reusable:    planReusable
+			permissions: {contents: "read", "id-token": "write", "pull-requests": "write"}
 		}
 		// The components and the test targets the change affects, from one comparison; a change that cannot be compared (the first push) affects every component and every test.
 		changes: #Check & {

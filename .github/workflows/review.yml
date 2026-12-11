@@ -32,14 +32,6 @@ jobs:
         with:
           folder: .
           mise-version: 2026.11.16
-      - name: Name the month
-        env:
-          PREFIX: review/
-          BASE: main
-          FALLBACK: month
-          GH_TOKEN: ${{ github.token }}
-        run: mise run //:pull-request:adopt
-        id: month
       - name: Write the review of the month
         run: mise run //:review:records
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -57,7 +49,10 @@ jobs:
           token: ${{ steps.token.outputs.token }}
           sign-commits: true
           add-paths: work
-          branch: ${{ steps.month.outputs.branch }}
+          branch: review/monthly
           commit-message: "chore(work): the monthly review of the processes and of the risks"
           title: "chore(work): the monthly review of the processes and of the risks"
           body: The review of the month, prepared from the series of measures, the risks, the open work and the decisions. The copilot brings it to the founder in chat.
+defaults:
+  run:
+    shell: bash

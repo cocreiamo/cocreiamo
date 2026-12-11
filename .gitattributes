@@ -52,6 +52,7 @@
 /.github/workflows/www-site.yml merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/zap.yml merge=regenerate regenerate=generated linguist-generated
 /.github/zizmor.yml merge=regenerate regenerate=generated linguist-generated
+/copy.bara.sky merge=regenerate regenerate=generated linguist-generated
 /infrastructure/backups/names.generated.json merge=regenerate regenerate=generated linguist-generated
 /infrastructure/modules/cell/names.generated.json merge=regenerate regenerate=generated linguist-generated
 /infrastructure/modules/platform-contract/names.generated.json merge=regenerate regenerate=generated linguist-generated
