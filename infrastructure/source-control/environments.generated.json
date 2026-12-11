@@ -48,6 +48,12 @@
             "name": "sites-backup",
             "branch": "main",
             "variables": {}
+        },
+        "restore-drill": {
+            "repository": "cocreiamo",
+            "name": "restore-drill",
+            "branch": "main",
+            "variables": { "R2_BUCKET": "", "GOOGLE_SERVICE_ACCOUNT": "" }
         }
     },
     "private_site_deploy": [

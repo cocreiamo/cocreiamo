@@ -74,3 +74,13 @@ backups: {
 privateSiteEnvironments: {
 	clients: ["mellow-river", "nimble-harbor", "silver-falcon"]
 }
+
+// The weekly restore drill (unit backups): the Environment it enters, the bucket it reads and the identity it
+// becomes by federation (shared/facts/backups.cue).
+restoreDrill: {
+	repository:      environments[facts.backupIdentity.environment].repository
+	environment:     environments[facts.backupIdentity.environment].name
+	reads:           "github"
+	service_account: facts.backupIdentity.reader
+	project:         facts.backupIdentity.project
+}

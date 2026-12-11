@@ -248,6 +248,12 @@ depends = ["//:typed:install"]
 tools = { "github:FiloSottile/age" = "v1.3.1" }
 run = 'node "{{config_root}}/tools/src/bin/github-check-backup.ts"'
 
+[tasks."github:restore-drill"]
+description = "The weekly restore drill: read the age identity from Secret Manager with the federated token, open the latest backup of the organization from R2 with it and check it, then remove the identity"
+depends = ["//:typed:install"]
+tools = { "github:FiloSottile/age" = "v1.3.1" }
+run = 'node "{{config_root}}/tools/src/bin/github-restore-drill.ts"'
+
 [tasks."factory:dispatch"]
 description = "Start the runs of the work records the factory may start, under the daily cap"
 depends = ["//:typed:install"]

@@ -20,6 +20,7 @@ rules:
       - metrics-series.yml
       - plan.yml
       - readiness.yml
+      - restore-drill.yml
       - review.yml
       - site.yml
       - weekly.yml

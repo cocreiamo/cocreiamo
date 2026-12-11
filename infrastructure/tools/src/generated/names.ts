@@ -63,6 +63,15 @@ export const names = {
             branch: "main",
             variables: {},
         },
+        "restore-drill": {
+            repository: "cocreiamo",
+            name: "restore-drill",
+            branch: "main",
+            variables: {
+                R2_BUCKET: "",
+                GOOGLE_SERVICE_ACCOUNT: "",
+            },
+        },
     },
     backups: {
         github: {

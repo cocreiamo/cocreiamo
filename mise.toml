@@ -465,6 +465,11 @@ run = [
   'node "$SHARED/tools/src/bin/work-tool.ts" next --root .',
 ]
 
+[tasks."restore-drill:report"]
+description = "Write the work item of a failed restore drill under work/, keeping the Log of the open one (what the restore drill workflow commits)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/github-restore-drill-report.ts" --root .'
+
 [tasks."review:records"]
 description = "Write the work record of the monthly review of the processes and of the risks (nothing if the month has one), then the next occurrences of closed recurring records"
 depends = ["typed:install"]

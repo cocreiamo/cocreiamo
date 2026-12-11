@@ -9,6 +9,7 @@ mock_provider "cloudflare" {
     defaults = {
       result = [
         { id = "11111111111111111111111111111111", name = "Workers R2 Storage Bucket Item Write", category = "", is_selectable = true, scopes = [] },
+        { id = "22222222222222222222222222222222", name = "Workers R2 Storage Bucket Item Read", category = "", is_selectable = true, scopes = [] },
       ]
     }
   }
@@ -109,4 +110,45 @@ run "the_two_backups_never_share_a_bucket" {
   }
 
   expect_failures = [var.buckets]
+}
+
+run "test_the_restore_drill_holds_credentials_that_only_read_and_only_main_reaches" {
+  command = plan
+
+  assert {
+    condition = (
+      length(cloudflare_account_token.restore_drill.policies) == 1 &&
+      [for group in cloudflare_account_token.restore_drill.policies[0].permission_groups : group.id] == ["22222222222222222222222222222222"] &&
+      keys(jsondecode(cloudflare_account_token.restore_drill.policies[0].resources)) == ["com.cloudflare.edge.r2.bucket.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa_default_backup-github"]
+    )
+    error_message = "The token of the drill reads the objects of the organization's backup bucket and holds no other permission."
+  }
+  assert {
+    condition = (
+      github_repository_environment.restore_drill.environment == "restore-drill" &&
+      github_repository_environment.restore_drill.deployment_branch_policy[0].custom_branch_policies &&
+      !github_repository_environment.restore_drill.deployment_branch_policy[0].protected_branches &&
+      github_repository_environment_deployment_policy.restore_drill_from_main.branch_pattern == "main"
+    )
+    error_message = "Only the main branch enters the Environment of the restore drill."
+  }
+  assert {
+    condition = (
+      toset(keys(github_actions_environment_secret.restore_drill)) == toset(["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]) &&
+      github_actions_environment_variable.restore_drill["R2_BUCKET"].value == "backup-github" &&
+      github_actions_environment_variable.restore_drill["GOOGLE_SERVICE_ACCOUNT"].value == "backup-restore@cocreiamo-infrastructure.iam.gserviceaccount.com"
+    )
+    error_message = "The Environment of the drill holds the reading keys, the bucket of the organization and the identity it becomes."
+  }
+}
+
+# The companion: a deployment policy that admits another branch is refused before a credential is written.
+run "test_the_restore_drill_holds_credentials_that_only_read_and_only_main_reaches_detects_violation" {
+  command = plan
+
+  variables {
+    restore_drill_branch = "*"
+  }
+
+  expect_failures = [var.restore_drill_branch]
 }

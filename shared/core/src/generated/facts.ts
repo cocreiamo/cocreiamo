@@ -61,6 +61,12 @@ export const facts = {
             secrets: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"],
             variables: [],
         },
+        "restore-drill": {
+            repository: "cocreiamo",
+            branches: ["main"],
+            secrets: [],
+            variables: ["R2_BUCKET", "GOOGLE_SERVICE_ACCOUNT"],
+        },
         updates: {
             repository: "cocreiamo",
             branches: ["main"],
@@ -847,6 +853,47 @@ export const facts = {
                 },
             ],
         },
+        "shared/tools/src/bin/github-restore-drill-report.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
+            purpose:
+                "Writes the one work item of a failed restore drill, keeping the Log of the open one",
+            keeps: "a failed scheduled drill visible as a work item",
+            replaced_by:
+                "one generic record of a failed scheduled run, shared by drift, alarms and the drill",
+            remaining:
+                "the text of the record; the pull request is opened by peter-evans/create-pull-request",
+            alternatives: [
+                {
+                    name: "peter-evans/create-pull-request",
+                    url: "https://github.com/peter-evans/create-pull-request",
+                    read: "2026-12-11",
+                },
+            ],
+        },
+        "shared/tools/src/bin/github-restore-drill.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
+            purpose:
+                "Reads the age identity from Secret Manager with the federated token, opens the latest backup with it and wipes it",
+            keeps: "the weekly restore drill of the backups",
+            replaced_by:
+                "restic check --read-data, with the repository key read by the secrets action of the cloud",
+            remaining:
+                "the read of one secret over REST and the private directory; the check is the one of github-check-backup",
+            alternatives: [
+                {
+                    name: "restic",
+                    url: "https://restic.readthedocs.io/",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "google-github-actions/get-secretmanager-secrets",
+                    url: "https://github.com/google-github-actions/get-secretmanager-secrets",
+                    read: "2026-12-11",
+                },
+            ],
+        },
         "shared/tools/src/bin/hook-pre-bash.ts": {
             purpose:
                 "The typed command hook-pre-bash of shared/tools; purpose to be written by the census",
@@ -1416,6 +1463,14 @@ export const facts = {
             exit: "The sites move to the edge (services/sites) and its App is removed from the organization, which ends the dispensation.",
             opentofu: [],
         },
+    },
+    backupIdentity: {
+        project: "cocreiamo-infrastructure",
+        location: "europe-west1",
+        secret: "backup-age-identity",
+        reader: "backup-restore",
+        environment: "restore-drill",
+        drill: "off",
     },
 } as const;
 

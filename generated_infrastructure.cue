@@ -64,6 +64,7 @@ generated: "infrastructure/backups/names.generated.json": {
 	content: {
 		targets:       names.backups
 		app_client_id: names.backupAppClientId
+		restore_drill: names.restoreDrill
 	}
 }
 
@@ -89,5 +90,17 @@ generated: "infrastructure/tools/src/generated/names.ts": {
 		workers:           names.workers
 		environments:      names.environments
 		backups:           names.backups
+	}
+}
+
+// Who may read the age identity of the backups, and from which Environment (unit bootstrap): the drill.
+generated: "infrastructure/bootstrap/restore-drill.generated.json": {
+	from:   "shared/facts/backups.cue"
+	format: "json"
+	content: {
+		secret:      facts.backupIdentity.secret
+		location:    facts.backupIdentity.location
+		reader:      facts.backupIdentity.reader
+		environment: facts.backupIdentity.environment
 	}
 }

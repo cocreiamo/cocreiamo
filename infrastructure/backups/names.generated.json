@@ -6,5 +6,12 @@
             "environment": "sites-backup"
         }
     },
-    "app_client_id": "Iv23liV5UDOQlRtuI8NF"
+    "app_client_id": "Iv23liV5UDOQlRtuI8NF",
+    "restore_drill": {
+        "repository": "cocreiamo",
+        "environment": "restore-drill",
+        "reads": "github",
+        "service_account": "backup-restore",
+        "project": "cocreiamo-infrastructure"
+    }
 }
