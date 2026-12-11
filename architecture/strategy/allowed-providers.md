@@ -14,4 +14,4 @@ A line of this register is the acceptance of a provider: the request is the need
 
 Hostinger is admitted for now, under the first dispensation of [`dispensations.md`](dispensations.md), until its application on the GitHub organization is removed.
 
-Adding a provider is a decision of the founder and a line here. The licences of the components that the platform adopts are a separate list, that of Anima, verified from each product's licence file before adoption ([record](../decisions/2026-12-03-licence-wording-and-the-admission-of-components.md)).
+Adding a provider is a decision of the founder and a line here. What binds us to each provider in use, its limits, what we do when it fails and how we leave it, is the register `shared/facts/providers.cue`, which a test keeps in step with the OpenTofu providers the code declares. The licences of the components that the platform adopts are a separate list, that of Anima, verified from each product's licence file before adoption ([record](../decisions/2026-12-03-licence-wording-and-the-admission-of-components.md)).
