@@ -855,7 +855,6 @@ const TYPED_PARTS = [
     "cue fmt --check",
     "cue vet",
     "bin/vet.ts",
-    "npm test",
 ];
 
 /** What the commit moment of the monorepo does not run of the typed code and of CUE. */
@@ -863,6 +862,11 @@ function typedCheckFaults(tasks: Tasks): string[] {
     const faults: string[] = [];
     if (!(tasks["root:check"]?.depends ?? []).includes("typed:check"))
         faults.push("root:check does not depend on typed:check");
+    // The tests run in a task of their own, which CI splits into parallel jobs; the full check runs both.
+    if (!(tasks["check"]?.depends ?? []).includes("typed:test"))
+        faults.push("check does not depend on typed:test");
+    if (!commandsIn(tasks, "typed:test").join(" ").includes("npm test"))
+        faults.push("typed:test does not run npm test");
     const commands = commandsIn(tasks, "typed:check").join(" ");
     return [
         ...faults,

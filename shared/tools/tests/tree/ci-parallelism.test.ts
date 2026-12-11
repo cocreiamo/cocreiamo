@@ -362,7 +362,7 @@ function typedCheckRun(root: string): string {
             readFileSync(join(root, "mise.toml"), "utf8"),
         ) as { tasks: Tasks }
     ).tasks;
-    return JSON.stringify(tasks["typed:check"]?.run ?? "");
+    return JSON.stringify(tasks["typed:test"]?.run ?? "");
 }
 
 verifies(
