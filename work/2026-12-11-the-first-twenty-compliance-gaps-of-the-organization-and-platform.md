@@ -49,7 +49,7 @@ Kinds: **link** (the evidence exists on main and only needs its line), **build**
 | 19 | a-written-procedure-notifies-authorities-and-clients-within-the-legal-clocks | 3 | the decision on the security address (2026-12-09) and the open record `2026-12-09-write-the-notification-procedures` | build: the runbook with the 24-hour, 72-hour and one-month steps, linked from `SECURITY.md`, a test that it exists and holds them, and a yearly tabletop drill as a work record |
 | 20 | workflows-secure | 2 | public part linked by #163 | private for the private monorepo; build zizmor in CI to replace the pending attestation |
 
-Count: link 4 (rows 2, 3, 5, 7, each with a build beside it), build 12, private 4, exceptions proposed 3 (rows 16, 17, 18). None is closed by this record alone.
+Count, a row may hold two kinds: link 4 (rows 2, 3, 5, 7); build 11 (rows 4, 8 to 14, 17, 19, 20) plus the builds beside rows 2, 5 and 7; private 4 (rows 1, 6, 15, 20); exception proposed 3 (rows 16, 18 and the manual part of 17). None is closed by this record alone.
 
 Acceptance:
 
