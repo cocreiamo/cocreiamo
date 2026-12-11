@@ -7,6 +7,8 @@ import {
     assess,
     assessmentResults,
     componentDefinition,
+    componentsPage,
+    componentsPageFaults,
     type Evidence,
     faults,
     judge,
@@ -631,4 +633,58 @@ test("an item only the client sites have leaves the organization's count and is 
     expect(
         weakenings(before, snapshot(m, organization, clientSites), m),
     ).toEqual([]);
+});
+
+fitness("theComponentsOfComplianceArePublishedFromTheModel", {
+    check: (input: { model: Model; page: string | null }) => [
+        ...componentsPageFaults(input.model, input.page),
+        ...Object.keys(input.model.components)
+            .filter(
+                (name) =>
+                    !componentsPage(input.model).includes(`- \`${name}\`: `),
+            )
+            .map((name) => `${name} is not on the generated page`),
+    ],
+    conforming: { model: model(), page: componentsPage(model()) },
+    violating: {
+        input: {
+            model: model({
+                components: {
+                    ...model().components,
+                    "client-site": {
+                        title: "a client site",
+                        scope: "client-sites",
+                        observed_by: { facts: "clients" },
+                    },
+                },
+            }),
+            page: componentsPage(model()),
+        },
+        violations: [
+            "architecture/compliance/components.md is not what the model gives (it lacks client-site): run mise run compliance:generate and commit it",
+        ],
+    },
+});
+
+test("the page places each component at its level and counts the kinds of evidence", () => {
+    const page = componentsPage(model());
+    expect(page).toContain(
+        "## The organization\n\n- `organization`: o. Scope `organization`",
+    );
+    expect(page).toContain("## The platform\n\n- `container-image`: c.");
+    expect(page).toContain("- `pending`: 1 control.");
+    expect(page).toContain("- `test`: 1 control.");
+    expect(() =>
+        componentsPage(
+            model({
+                components: {
+                    x: {
+                        title: "x",
+                        scope: "elsewhere",
+                        observed_by: { facts: "organization" },
+                    },
+                },
+            }),
+        ),
+    ).toThrow("the scope elsewhere of component x has no level");
 });

@@ -27,3 +27,4 @@ This repository holds, in folders, what used to be separate repositories. Work i
 - A workflow marked DISABLED in its first lines stays disabled until the round that rebinds its credentials; do not enable it.
 - When a check blocks an action, do not work around it; report it.
 - Compliance is computed, never declared: every readiness item's applicability is a typed condition over the facts and its status is met only while its typed evidence holds; no status, applicability or exception is written by hand (`shared/skills/keeping-compliance/SKILL.md`, `mise run compliance:check`).
+- How compliance is organized, for a reader from outside (checklists, components, evidence, one report per component): `architecture/compliance/how-compliance-is-organized.md`.

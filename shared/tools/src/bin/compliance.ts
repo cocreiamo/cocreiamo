@@ -12,6 +12,9 @@ import { dayOf, isoDay } from "../../../core/src/work.ts";
 import {
     assessmentResults,
     componentDefinition,
+    COMPONENTS_PAGE_PATH,
+    componentsPage,
+    componentsPageFaults,
     countsOf,
     faults,
     lapsing,
@@ -97,6 +100,7 @@ await main(async () => {
             `${OSCAL_DIR}/component-definition.json`,
             `${JSON.stringify(componentDefinition(done.model, lastRead(done.model)), null, 2)}\n`,
         );
+        writeText(root, COMPONENTS_PAGE_PATH, componentsPage(done.model));
         process.stdout.write(
             `${JSON.stringify(countsOf(done.assessed), null, 2)}\n`,
         );
@@ -123,6 +127,12 @@ await main(async () => {
         problems.push(
             `${SNAPSHOT_PATH} is not what the model and the facts give: an applicability, a condition or an evidence changed; run mise run compliance:generate and commit it`,
         );
+    problems.push(
+        ...componentsPageFaults(
+            done.model,
+            exists(COMPONENTS_PAGE_PATH) ? text(COMPONENTS_PAGE_PATH) : null,
+        ),
+    );
     const base = snapshotAt(root, values["base-ref"]);
     if (base === null)
         console.error(

@@ -962,9 +962,9 @@
                                 ]
                             },
                             {
-                                "uuid": "5372d4f7-d42f-58e9-9be6-a4c669d19baf",
-                                "control-id": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
-                                "description": "Every administrator signs in with a passkey through the single identity provider and every admin surface sits behind access.",
+                                "uuid": "914348fd-54b0-527c-8de2-a73565c70be2",
+                                "control-id": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
+                                "description": "Every administrative account of the organization signs in with a passkey or a second factor.",
                                 "props": [
                                     {
                                         "name": "applies-when",
@@ -974,7 +974,24 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "de8f4a0c-25aa-5ca3-9a55-97d9b3be984d",
+                                "control-id": "every-administrator-signs-in-through-one-identity-provider",
+                                "description": "Every administrator signs in to every console of the organization through one identity provider, Google Workspace, and every admin surface of ours sits behind access.",
+                                "props": [
+                                    {
+                                        "name": "applies-when",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]}"
+                                    },
+                                    {
+                                        "name": "evidence",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
                                     }
                                 ]
                             },
@@ -4690,9 +4707,9 @@
                                 ]
                             },
                             {
-                                "uuid": "cc773b27-0542-5e00-8216-bb3034bd4b2b",
-                                "control-id": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
-                                "description": "Every administrator signs in with a passkey through the single identity provider and every admin surface sits behind access.",
+                                "uuid": "c5528264-02ec-5966-9eab-af556ed3d91a",
+                                "control-id": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
+                                "description": "Every administrative account of the organization signs in with a passkey or a second factor.",
                                 "props": [
                                     {
                                         "name": "applies-when",
@@ -4702,7 +4719,24 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "badbf4da-871d-5536-a986-0d3ff261dd40",
+                                "control-id": "every-administrator-signs-in-through-one-identity-provider",
+                                "description": "Every administrator signs in to every console of the organization through one identity provider, Google Workspace, and every admin surface of ours sits behind access.",
+                                "props": [
+                                    {
+                                        "name": "applies-when",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]}"
+                                    },
+                                    {
+                                        "name": "evidence",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
                                     }
                                 ]
                             },
@@ -8758,9 +8792,9 @@
                                 ]
                             },
                             {
-                                "uuid": "cb148467-627c-564a-ad1d-53336d9a2c24",
-                                "control-id": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
-                                "description": "Every administrator signs in with a passkey through the single identity provider and every admin surface sits behind access.",
+                                "uuid": "ea706219-51bc-5d3a-bc30-1c67104204b9",
+                                "control-id": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
+                                "description": "Every administrative account of the organization signs in with a passkey or a second factor.",
                                 "props": [
                                     {
                                         "name": "applies-when",
@@ -8770,7 +8804,24 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "428f7ee6-5ae8-5c06-b150-86a4674b1594",
+                                "control-id": "every-administrator-signs-in-through-one-identity-provider",
+                                "description": "Every administrator signs in to every console of the organization through one identity provider, Google Workspace, and every admin surface of ours sits behind access.",
+                                "props": [
+                                    {
+                                        "name": "applies-when",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]}"
+                                    },
+                                    {
+                                        "name": "evidence",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
                                     }
                                 ]
                             },
@@ -11466,9 +11517,9 @@
                                 ]
                             },
                             {
-                                "uuid": "bc9469b8-8e44-5f18-84cc-5fd05a77e78e",
-                                "control-id": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
-                                "description": "Every administrator signs in with a passkey through the single identity provider and every admin surface sits behind access.",
+                                "uuid": "0da33fbd-4b25-5d27-9d93-87eec35a7ebb",
+                                "control-id": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
+                                "description": "Every administrative account of the organization signs in with a passkey or a second factor.",
                                 "props": [
                                     {
                                         "name": "applies-when",
@@ -11478,7 +11529,24 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "0dc7aa42-0a9c-534d-b2f2-71858bbb7bdf",
+                                "control-id": "every-administrator-signs-in-through-one-identity-provider",
+                                "description": "Every administrator signs in to every console of the organization through one identity provider, Google Workspace, and every admin surface of ours sits behind access.",
+                                "props": [
+                                    {
+                                        "name": "applies-when",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]}"
+                                    },
+                                    {
+                                        "name": "evidence",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
                                     }
                                 ]
                             },
@@ -14752,9 +14820,9 @@
                                 ]
                             },
                             {
-                                "uuid": "866b4ea1-80eb-5cd0-a498-edf3c90c29af",
-                                "control-id": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
-                                "description": "Every administrator signs in with a passkey through the single identity provider and every admin surface sits behind access.",
+                                "uuid": "84868795-8399-50c8-962c-e51f41e2707a",
+                                "control-id": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
+                                "description": "Every administrative account of the organization signs in with a passkey or a second factor.",
                                 "props": [
                                     {
                                         "name": "applies-when",
@@ -14764,7 +14832,24 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "7c2d6b25-ea40-50e7-88cd-a3f1b7e4cf79",
+                                "control-id": "every-administrator-signs-in-through-one-identity-provider",
+                                "description": "Every administrator signs in to every console of the organization through one identity provider, Google Workspace, and every admin surface of ours sits behind access.",
+                                "props": [
+                                    {
+                                        "name": "applies-when",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]}"
+                                    },
+                                    {
+                                        "name": "evidence",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
                                     }
                                 ]
                             },
@@ -16899,9 +16984,9 @@
                                 ]
                             },
                             {
-                                "uuid": "2e3d54be-bd6b-5377-b913-ae0f30870779",
-                                "control-id": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
-                                "description": "Every administrator signs in with a passkey through the single identity provider and every admin surface sits behind access.",
+                                "uuid": "f24cdc19-1d79-52b7-a0e2-a5864ea9197a",
+                                "control-id": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
+                                "description": "Every administrative account of the organization signs in with a passkey or a second factor.",
                                 "props": [
                                     {
                                         "name": "applies-when",
@@ -16911,7 +16996,24 @@
                                     {
                                         "name": "evidence",
                                         "ns": "https://cocreiamo.dev/ns/oscal",
-                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:test"
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation"
+                                    }
+                                ]
+                            },
+                            {
+                                "uuid": "8c43c75d-b2e3-57c2-ab6f-c352b659c47a",
+                                "control-id": "every-administrator-signs-in-through-one-identity-provider",
+                                "description": "Every administrator signs in to every console of the organization through one identity provider, Google Workspace, and every admin surface of ours sits behind access.",
+                                "props": [
+                                    {
+                                        "name": "applies-when",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]}"
+                                    },
+                                    {
+                                        "name": "evidence",
+                                        "ns": "https://cocreiamo.dev/ns/oscal",
+                                        "value": "attestation:every-console-of-ours-asks-a-second-factor client-sites/pending:attestation pending:by-hand pending:test pending:test pending:test"
                                     }
                                 ]
                             },

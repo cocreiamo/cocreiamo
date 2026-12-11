@@ -672,7 +672,7 @@ catalogs: {
 			"A.8.5": {
 				"title":   "Secure authentication"
 				"level":   "technological"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor"
 				"narrows": {
 					"any": [
 						{

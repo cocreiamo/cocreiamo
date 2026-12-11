@@ -906,20 +906,22 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "BP-require_2FA": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
-                        "attestation:every-console-of-ours-asks-a-second-factor",
-                        "pending:test"
+                        "attestation:every-console-of-ours-asks-a-second-factor"
                     ]
                 },
                 "BP-secure_2FA": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrator-signs-in-through-one-identity-provider",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "pending:by-hand",
+                        "pending:test",
+                        "pending:test",
                         "pending:test"
                     ]
                 },
@@ -3447,12 +3449,11 @@
                     ]
                 },
                 "A.8.5": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
-                        "attestation:every-console-of-ours-asks-a-second-factor",
-                        "pending:test"
+                        "attestation:every-console-of-ours-asks-a-second-factor"
                     ]
                 },
                 "A.8.6": {
@@ -4184,12 +4185,11 @@
             "version": "v2026.08.28",
             "items": {
                 "OSPS-AC-01.01": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"component\":\"organization\"}]}",
                     "evidence": [
-                        "attestation:every-console-of-ours-asks-a-second-factor",
-                        "pending:test"
+                        "attestation:every-console-of-ours-asks-a-second-factor"
                     ]
                 },
                 "OSPS-AC-02.01": {
@@ -5631,11 +5631,14 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "V6.8.4": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrator-signs-in-through-one-identity-provider",
                     "applicability": "not-applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "pending:by-hand",
+                        "pending:test",
+                        "pending:test",
                         "pending:test"
                     ]
                 },
@@ -5800,11 +5803,14 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "V8.2.4": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrator-signs-in-through-one-identity-provider",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "pending:by-hand",
+                        "pending:test",
+                        "pending:test",
                         "pending:test"
                     ]
                 },
@@ -5837,11 +5843,14 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "V8.4.2": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrator-signs-in-through-one-identity-provider",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "pending:by-hand",
+                        "pending:test",
+                        "pending:test",
                         "pending:test"
                     ]
                 },
@@ -6439,11 +6448,14 @@
                     "evidence": ["test:onlyReadingMethodsAnswered"]
                 },
                 "V13.4.5": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrator-signs-in-through-one-identity-provider",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "pending:by-hand",
+                        "pending:test",
+                        "pending:test",
                         "pending:test"
                     ]
                 },
@@ -7305,11 +7317,14 @@
                     "evidence": ["pending:attestation", "pending:test"]
                 },
                 "PRR-SEC-3": {
-                    "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                    "control": "every-administrator-signs-in-through-one-identity-provider",
                     "applicability": "applicable",
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "pending:by-hand",
+                        "pending:test",
+                        "pending:test",
                         "pending:test"
                     ]
                 },
@@ -9666,7 +9681,7 @@
                         "evidence": ["pending:private"]
                     },
                     "V13.4.5": {
-                        "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                        "control": "every-administrator-signs-in-through-one-identity-provider",
                         "applicability": "applicable",
                         "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
                         "evidence": ["pending:attestation"]
@@ -9861,7 +9876,7 @@
                         "evidence": ["pending:private"]
                     },
                     "PRR-SEC-3": {
-                        "control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every",
+                        "control": "every-administrator-signs-in-through-one-identity-provider",
                         "applicability": "applicable",
                         "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
                         "evidence": ["pending:attestation"]

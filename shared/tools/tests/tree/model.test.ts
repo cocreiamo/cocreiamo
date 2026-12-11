@@ -523,6 +523,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "anExceptionIsCountedApartAndNeverMet",
         "theAuditorOutputIsGeneratedFromTheAssessment",
         "theOrganizationNeverCountsAClientSitePart",
+        "theComponentsOfComplianceArePublishedFromTheModel",
     ],
     "mise run lots:check": [
         "lotTemplatesCarryRequiredFields",

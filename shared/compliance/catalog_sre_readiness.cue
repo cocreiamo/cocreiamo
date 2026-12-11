@@ -286,7 +286,7 @@ catalogs: {
 			"PRR-SEC-3": {
 				"title":   "Access before launch is limited"
 				"level":   "should"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrator-signs-in-through-one-identity-provider"
 				"narrows": {
 					"any": [
 						{

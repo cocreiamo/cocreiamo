@@ -1061,7 +1061,7 @@ catalogs: {
 			"BP-require_2FA": {
 				"title":   "Two-factor sign-in is required of developers"
 				"level":   "gold"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrative-account-signs-in-with-a-passkey-or-a-second-factor"
 				"narrows": {
 					"any": [
 						{
@@ -1076,7 +1076,7 @@ catalogs: {
 			"BP-secure_2FA": {
 				"title":   "Two-factor sign-in is resistant to impersonation"
 				"level":   "gold"
-				"control": "every-administrator-signs-in-with-a-passkey-through-the-single-identity-provider-and-every"
+				"control": "every-administrator-signs-in-through-one-identity-provider"
 				"narrows": {
 					"any": [
 						{
