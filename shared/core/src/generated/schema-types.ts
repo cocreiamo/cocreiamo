@@ -4,12 +4,31 @@ export interface ConfiguredByHand {
     [k: string]: {
         what: string;
         why: string;
+        provider?: string;
+        where_set?:
+            | "console"
+            | "browser"
+            | "command line"
+            | "api"
+            | "platform"
+            | "workstation";
+        owner_role?: "founder" | "platform";
+        api?: "none" | "partial" | "full";
+        status?: "current" | "pending" | "leaving";
+        /**
+         * A date, yyyy-mm-dd, that someone must act on or read back. Every field that uses it is watched by an adapter of the due scan (shared/tools/src/lib/due.ts).
+         */
+        next_check?: string;
+        exit?: string;
     }[];
 }
 
 export type Deadlines = {
     what: string;
     tenant?: string;
+    /**
+     * A date, yyyy-mm-dd, that someone must act on or read back. Every field that uses it is watched by an adapter of the due scan (shared/tools/src/lib/due.ts).
+     */
     expires: string;
     renew: string;
 }[];
@@ -40,7 +59,14 @@ export interface WorkerConfig {
     compatibility_date: string;
     workers_dev: false;
     observability?: {
-        enabled?: boolean;
+        enabled: boolean;
+        head_sampling_rate: number;
+        logs: {
+            /**
+             * The invocation log records the URL with its query and the request headers: off (shared/principles/content-ledger-and-logs-are-three-flows.md)
+             */
+            invocation_logs: false;
+        };
     };
     vars?: {
         [k: string]: string | number | boolean;

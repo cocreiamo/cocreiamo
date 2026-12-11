@@ -5,7 +5,7 @@
 import { readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
-import { FileError, parseTomlText } from "../../../core/src/index.ts";
+import { FileError, facts, parseTomlText } from "../../../core/src/index.ts";
 import { readWorkflow, textOfValue } from "./workflow-view.ts";
 
 export const SKIPPED = new Set([
@@ -98,7 +98,12 @@ export function secretFaults(name: string, text: string): string[] {
     for (const job of readWorkflow(name, text).jobs) {
         if (PULL_REQUEST_CANNOT_START.some((g) => job.condition.includes(g)))
             continue;
-        if (job.hasEnvironment || job.strings.some((s) => SECRET.test(s)))
+        // The one condition a fork cannot satisfy, written once in shared/facts; nothing looser is admitted.
+        const notFromAFork = job.condition.trim() === facts.notFromAFork;
+        if (
+            !notFromAFork &&
+            (job.hasEnvironment || job.strings.some((s) => SECRET.test(s)))
+        )
             faults.push(
                 `${name}: job ${job.id} holds a secret or an environment`,
             );

@@ -37,13 +37,17 @@ const csp = () => {
     ) as Record<string, string[]>;
 };
 
-test("every page loads the bundled Faro when the collector is on, none when off, and nothing from a CDN", () => {
+test("every page but a reporting one loads the bundled Faro when the collector is on, none when off, and nothing from a CDN", () => {
     const found = pages(site);
     assert.ok(found.length > 0, "the site has pages");
     for (const page of found) {
         const html = readFileSync(page, "utf8");
         const loader = /<script[^>]+src="\/assets\/js\/faro\.js[^"]*"/i;
-        if (on) assert.match(html, loader, `${page} loads /assets/js/faro.js`);
+        const reporting = /<meta name="referrer" content="no-referrer"/.test(
+            html,
+        );
+        if (on && !reporting)
+            assert.match(html, loader, `${page} loads /assets/js/faro.js`);
         else assert.doesNotMatch(html, loader, `${page} loads no collector`);
         assert.doesNotMatch(
             html,

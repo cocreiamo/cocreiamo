@@ -54,3 +54,6 @@ jobs:
       task: branches:check-age
     secrets:
       TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
+defaults:
+  run:
+    shell: bash

@@ -9,6 +9,9 @@
 //   deadlines      `deadlines.yaml`: a list of `what`, `expires`, `renew` (and `tenant`)
 //   rotations      `rotations.yaml`: a list of `what`, `rotated`, `every`, `renew`
 //   dispensations  `strategy/dispensations.md`: a list item whose line holds `Ends: yyyy-mm-dd`
+//   configured-by-hand  `infrastructure/configured-by-hand.yaml` (set in `due.toml`): the entries,
+//                  in any section, that carry a `next_check`; due on that date, never earlier (lead 0),
+//                  as "check <entry>: still by hand? exit still valid?"
 //   work           a record with `due` that is overdue (a problem report), and a `future` record
 //                  with `due` that is within its lead time (to take up)
 //   when           a `future` record with a line `When: <stem>, ...` whose work items are all done
@@ -39,10 +42,13 @@ export const AUTHOR = "platform / due-scan (script)";
 const DEFAULT_LEAD = 30;
 const DEFAULT_REMINDER = 7;
 const DATED = ["deadline", "rotation", "dispensation"];
+// Not in DATED: a hand-made entry is due on its day and is not reminded before it.
+export const BY_HAND = "configured-by-hand";
 const FILES = {
     deadlines: "deadlines.yaml",
     rotations: "rotations.yaml",
     dispensations: "strategy/dispensations.md",
+    [BY_HAND]: "infrastructure/configured-by-hand.yaml",
 } as const;
 type FileSource = keyof typeof FILES;
 const ENDS = /\bEnds: (\d{4}-\d{2}-\d{2})\b/;
@@ -82,12 +88,18 @@ const plusDays = (day: Date, days: number): Date =>
 /** One entry of a register: flat keys with a string value. */
 export type RegisterEntry = Readonly<Record<string, string>>;
 
-/** The entries of a register written as a YAML list of flat mappings; a value that is not a string (a date the YAML reader turned into one, a number) is kept as its text. */
+/** The entries of a register written as a YAML list of flat mappings, or as sections that each hold such a list (the entries of every section, in order); a value that is not a string (a date the YAML reader turned into one, a number) is kept as its text. */
 export function yamlList(content: string, file = "register"): RegisterEntry[] {
     const parsed = parseYamlText(file, content);
-    if (!Array.isArray(parsed)) return [];
+    const items: unknown[] = Array.isArray(parsed)
+        ? parsed
+        : parsed !== null && typeof parsed === "object"
+          ? Object.values(parsed).flatMap((section) =>
+                Array.isArray(section) ? (section as unknown[]) : [],
+            )
+          : [];
     const entries: RegisterEntry[] = [];
-    for (const item of parsed as unknown[]) {
+    for (const item of items) {
         if (item === null || typeof item !== "object" || Array.isArray(item))
             continue;
         const entry: Record<string, string> = {};
@@ -174,6 +186,30 @@ export function dispensationsDue(
                 `End or renew the dispensation: ${label}`,
                 `The dispensation \`${label}\` ends on ${isoDay(day)}.`,
                 "Fix what it excuses and remove it, or record a new decision that renews it with a new end date.",
+                name,
+            ),
+        );
+    }
+    return found;
+}
+
+/** An entry of the inventory of what is configured by hand whose `next_check` is a date: due on that day (the lead time of its source is 0), read back against the platform. */
+export function byHandDue(
+    content: string,
+    name = "infrastructure/configured-by-hand.yaml",
+): Due[] {
+    const found: Due[] = [];
+    for (const entry of yamlList(content, name)) {
+        const day = dayOf(entry["next_check"]);
+        const what = entry["what"];
+        if (day === null || !what) continue;
+        found.push(
+            due(
+                `by-hand:${slugOf(what)}:${isoDay(day)}`,
+                day,
+                `Check ${what}: still by hand? exit still valid?`,
+                `The hand-made configuration \`${what}\` is to be read back against the platform on ${isoDay(day)} (next_check).`,
+                "Read it back against the platform: is it still by hand, is its exit still valid? Then write the new next_check, or adopt it by the code, or remove the entry.",
                 name,
             ),
         );
@@ -273,6 +309,7 @@ export interface DueConfig {
     readonly deadlines?: SourceTable;
     readonly rotations?: SourceTable;
     readonly dispensations?: SourceTable;
+    readonly [BY_HAND]?: SourceTable;
     readonly work?: SourceTable;
     readonly when?: SourceTable;
 }
@@ -294,13 +331,87 @@ function settings(
             table.file ??
             (source in FILES ? FILES[source as FileSource] : undefined),
         lead: Math.trunc(
-            table["lead-days"] ?? config["lead-days"] ?? DEFAULT_LEAD,
+            table["lead-days"] ??
+                (source === BY_HAND ? 0 : config["lead-days"]) ??
+                DEFAULT_LEAD,
         ),
     };
 }
 
 const isFile = (path: string): boolean =>
     existsSync(path) && statSync(path).isFile();
+
+// The port is a list of `Due`; each source of dates has one adapter that reads its file into that
+// list. `reads` names the schema field(s) the adapter takes a date from, as [schema file of
+// shared/schemas/, field]; a dated field of a schema that no adapter reads is a deadline nobody
+// watches (`unwatchedDeadlines`). A source with no schema (a deadline in a rotation file, the front
+// matter of a work record) reads nothing here.
+export interface Adapter {
+    readonly read: (content: string, name: string) => Due[];
+    readonly reads: readonly (readonly [string, string])[];
+}
+export const ADAPTERS: Readonly<Record<FileSource, Adapter>> = {
+    deadlines: {
+        read: deadlinesDue,
+        reads: [["deadlines.schema.json", "expires"]],
+    },
+    rotations: { read: rotationsDue, reads: [] },
+    dispensations: { read: dispensationsDue, reads: [] },
+    [BY_HAND]: {
+        read: byHandDue,
+        reads: [["configured-by-hand.schema.json", "next_check"]],
+    },
+};
+export const DEADLINE_REF = "definitions.schema.json#/definitions/deadline";
+const DATE_FIELDS = ["next_check", "expires", "due"];
+
+type Json = Record<string, unknown>;
+const isJson = (value: unknown): value is Json =>
+    typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** The names of the properties of a schema, at any depth, that hold a deadline: those that use the shared `deadline` definition or are named like a date to watch (`renew` is the action to take, a text, not a date). */
+export function datedFields(schema: unknown): Set<string> {
+    const found = new Set<string>();
+    const walk = (node: unknown): void => {
+        if (Array.isArray(node)) node.forEach(walk);
+        else if (isJson(node)) {
+            const properties = node["properties"];
+            if (isJson(properties))
+                for (const [name, sub] of Object.entries(properties))
+                    if (
+                        DATE_FIELDS.includes(name) ||
+                        (isJson(sub) && sub["$ref"] === DEADLINE_REF)
+                    )
+                        found.add(name);
+            Object.values(node).forEach(walk);
+        }
+    };
+    walk(schema);
+    return found;
+}
+
+/** [schema file, field] of the deadlines of the schemas that no adapter reads. */
+export function unwatchedDeadlines(
+    schemas: Readonly<Record<string, unknown>>,
+    adapters: Readonly<Record<string, Adapter>> = ADAPTERS,
+): [string, string][] {
+    const read = new Set(
+        Object.values(adapters).flatMap((a) =>
+            a.reads.map(([file, field]) => `${file}\u0000${field}`),
+        ),
+    );
+    return Object.entries(schemas)
+        .flatMap(([file, schema]) =>
+            [...datedFields(schema)].map((field): [string, string] => [
+                file,
+                field,
+            ]),
+        )
+        .filter(([file, field]) => !read.has(`${file}\u0000${field}`))
+        .toSorted(
+            (a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]),
+        );
+}
 
 export type Collected = readonly [Due, number];
 
@@ -312,20 +423,12 @@ export function collect(
     today: Date,
 ): Collected[] {
     const out: Collected[] = [];
-    const readers: Record<
-        FileSource,
-        (content: string, name: string) => Due[]
-    > = {
-        deadlines: deadlinesDue,
-        rotations: rotationsDue,
-        dispensations: dispensationsDue,
-    };
-    for (const source of Object.keys(readers) as FileSource[]) {
+    for (const source of Object.keys(ADAPTERS) as FileSource[]) {
         const conf = settings(config, source);
         if (conf.file === undefined) continue;
         const path = join(root, conf.file);
         if (conf.enabled && isFile(path))
-            for (const d of readers[source](
+            for (const d of ADAPTERS[source].read(
                 readFileSync(path, "utf8"),
                 conf.file,
             ))
@@ -367,6 +470,17 @@ export function registerFaults(root: string, config: DueConfig): string[] {
                     `${conf.file}: entry ${number} (${entry["what"] ?? "?"}): \`${key}\` is not a date yyyy-mm-dd`,
                 );
         });
+    }
+    const hand = settings(config, BY_HAND);
+    if (hand.file !== undefined && hand.enabled) {
+        const path = join(root, hand.file);
+        if (
+            isFile(path) &&
+            byHandDue(readFileSync(path, "utf8"), hand.file).length === 0
+        )
+            faults.push(
+                `${hand.file}: no entry with a \`next_check\` date; a register read as empty watches nothing`,
+            );
     }
     return faults;
 }

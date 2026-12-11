@@ -96,6 +96,11 @@ description = "Decide whether the pipeline approves this apply itself: switch on
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-classify.ts gate"
 
+[tasks."pipeline:check-scope"]
+description = "Say whether the change has a unit to plan (the pull request is from this repository and touches what a plan reads) and write run=true or run=false for the steps after it"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-scope.ts"
+
 [tasks."pipeline:plan"]
 description = "Plan the units, save each plan encrypted and write the public summary (ADR-0007, ADR-0008); --affected plans only the units a branch changes, compared with the main branch"
 depends = ["//:typed:install"]
@@ -153,7 +158,7 @@ depends = ["model:check", "//:typed:install"]
 run = "node tools/src/bin/generate.ts check"
 
 [tasks."inventory:show"]
-description = "Print the inventory of production: components, artefacts and kinds of account, from architecture.toml"
+description = "Print the inventory of production (components, artefacts, kinds of account, from architecture.toml) and what is configured by hand, by how it leaves"
 depends = ["//:typed:install"]
 run = "node tools/src/bin/inventory-show.ts"
 
