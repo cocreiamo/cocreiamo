@@ -6,8 +6,8 @@ package TheComponentsOfComplianceArePublishedFromTheModel {
         doc /* The compliance tools shall write, from the model alone and where it
              * is read, the page that lists every component of compliance by level
              * (the organization, the platform, the projects) and every kind of
-             * evidence the controls use, and the page shall list every component of
-             * the model. The page is never committed, so it cannot drift from the
+             * evidence the controls use, so that every component of the model is on
+             * the page. The page is never committed, so it cannot drift from the
              * model; a committed copy is refused by the register of committed
              * generated files (aGeneratedFileIsNotEditedByTwoChanges). */
         @FitnessFunction { trigger = Trigger::commit; }

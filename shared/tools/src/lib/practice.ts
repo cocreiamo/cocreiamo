@@ -53,7 +53,7 @@ export function disabledFaults(name: string, text: string): string[] {
 
 // ---- everyRunnerImageIsNamedByVersion ----------------------------------------------
 // A generated workflow cannot name another runner (#Runner of shared/ci/workflow.cue); this reads
-// the workflows written by hand.
+// every workflow, so the output of the vocabulary is checked too.
 
 const VERSIONED = /^[a-z]+-\d+(\.\d+)*(-[a-z0-9]+)*$/;
 
@@ -69,7 +69,7 @@ export function runnerFaults(name: string, text: string): string[] {
 
 // ---- everyUploadedArtifactIsKeptBriefly --------------------------------------------
 // A generated upload cannot keep an artifact longer (#UploadArtifact of shared/ci/workflow.cue); this
-// reads the workflows written by hand.
+// reads every workflow, so the output of the vocabulary is checked too.
 
 export function retentionFaults(
     name: string,
