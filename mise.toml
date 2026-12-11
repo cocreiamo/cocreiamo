@@ -446,7 +446,7 @@ run = [
 [tasks."agent:run"]
 description = "Run a versioned task of shared/agents/tasks with the agent CLI of the adapter (Claude Code headless today), the same locally and in CI: `mise run agent:run -- <task> [--output FILE]`"
 depends = ["typed:install"]
-tools = { "npm:@anthropic-ai/claude-code" = "2.1.341" }
+tools = { claude = "2.1.341" }
 run = 'node "$SHARED/tools/src/bin/agent-run.ts"'
 
 [tasks."agent:comment"]

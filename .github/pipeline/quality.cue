@@ -6,6 +6,7 @@ import (
 	"list"
 	"strings"
 
+	"cocreiamo.dev/monorepo/shared/ci"
 	"cocreiamo.dev/monorepo/shared/facts"
 )
 
@@ -48,30 +49,35 @@ mutationWorkflow: #Workflow & {
 	}}
 }
 
+// The kill switch every job of an agent workflow reads (requirement agentJobsReadKillSwitch).
+_agentsEnabled: ci.#Switch & {variable: "AGENTS_ENABLED"}
+
 agentReviewWorkflow: #Workflow & {
 	name: "Agent review"
 	about: """
 		The advisory review of a pull request by an agent: `mise run agent:run -- review`, the same command a
 		person runs locally, then its findings posted as the one comment of the run on the pull request,
-		replaced at each push; they go back to whoever wrote the change. Advisory: not a required check.
+		replaced at each push; they go back to whoever wrote the change. Advisory: not a required check, and a
+		review that cannot run or a comment that cannot be posted leaves the job green with a warning.
 		Only a pull request whose head is a branch of this repository is reviewed, never one from a fork:
 		the job reads the token of the agent, which a fork must not reach, and the event is pull_request,
-		never pull_request_target. The agent reads the repository and its history and writes nothing; the
+		never the target variant that runs with the secrets for a fork. The agent reads the repository and its history and writes nothing; the
 		token that writes the comment is given only to the step that posts it. One run per pull request:
 		a new push cancels the run before it, to spare the shared allowance of the GitHub API.
 		"""
 	on: pull_request: intoDefaultBranch & {types: ["opened", "synchronize", "reopened", "ready_for_review"]}
 	permissions: {}
 	concurrency: {group: "agent-review-${{ github.event.pull_request.number }}", cancelInProgress: true}
+	accepts: ["self-repository"]
 	jobs: review: #Job & {
 		let _d = #Downloads & {scope: "agent-review"}
 		name:           "Advisory review"
-		"when":         "github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft"
+		"when":         "\(_agentsEnabled.expr) && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft"
 		timeoutMinutes: 30
 		permissions: {contents: "read", "pull-requests": "write"}
 		steps: list.Concat([[harden, #Checkout & {with: "fetch-depth": 0}, installTools.root], _d.restore, [
-			#Run & {run: "mise run agent:run -- review --output .cache/agent/review.md", env: secretEnv.agentRun},
-			#Run & {run: "mise run agent:comment", env: {GH_TOKEN: "${{ github.token }}", PR_NUMBER: "${{ github.event.pull_request.number }}"}},
+			#Run & {id: "review", "continue-on-error": true, run: "mise run agent:run -- review --output .cache/agent/review.md", env: secretEnv.agentRun},
+			#Run & {"if": "steps.review.outcome == 'success'", "continue-on-error": true, run: "mise run agent:comment", env: {GH_TOKEN: "${{ github.token }}", PR_NUMBER: "${{ github.event.pull_request.number }}"}},
 		], _d.save])
 	}
 }

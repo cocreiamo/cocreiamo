@@ -7,5 +7,7 @@ import base from "./vitest.config.ts";
 
 export default mergeConfig(
     base,
-    defineConfig({ test: { exclude: ["tests/tree/**", "**/node_modules/**"] } }),
+    defineConfig({
+        test: { exclude: ["tests/tree/**", "**/node_modules/**"] },
+    }),
 );

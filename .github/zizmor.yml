@@ -11,6 +11,7 @@ rules:
       - ci.yml
       - coverage.yml
       - mutation.yml
+      - agent-review.yml
       - weekly.yml
       - www-site.yml
       - readiness.yml
