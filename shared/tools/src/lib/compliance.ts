@@ -1278,7 +1278,7 @@ export function statementOfApplicability(
         lines.push("| --- | --- | --- | --- | --- |");
         for (const a of assessed.filter((x) => x.framework === framework))
             lines.push(
-                `| ${a.id} | ${a.title.replace(/\|/g, "\\|")} | ${a.control} | ${a.applicability} | ${a.status} |`,
+                `| ${a.id} | ${a.title.replace(/\\/g, "\\\\").replace(/\|/g, "\\|")} | ${a.control} | ${a.applicability} | ${a.status} |`,
             );
         lines.push("");
     }

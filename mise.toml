@@ -51,7 +51,7 @@ SHARED = "{{config_root}}/shared"
 # The REUSE linter, as its project ships it with no install of Python here: the official image, by digest.
 REUSE_IMAGE = "docker.io/fsfe/reuse:6.3.0@sha256:2748d04c2adeb747c9a44831bc99a9cbfd7bf7ff6fc371a4b63204944e3e47b6"
 # Bazel starts from the Java the tools pin, whatever the shell of the person or the agent exports.
-JAVA_HOME = { value = "{{ tools.java.path }}", tools = true }
+JAVA_HOME = { value = "{% if tools.java %}{{ tools.java.path }}{% endif %}", tools = true }
 FOLDERS = "architecture infrastructure releases services/build-cache services/sites services/status shared www"
 SYSML_PILOT_RELEASE = "2026-09.1"
 SYSML_PILOT_VERSION = "0.63.1"

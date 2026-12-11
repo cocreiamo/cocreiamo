@@ -435,8 +435,8 @@ export interface Watched {
 /** The SHA-256 of a page's text: tags, scripts and runs of white space removed. */
 export function pageDigest(html: string): string {
     const textOnly = html
-        .replace(/<script[\s\S]*?<\/script>/gi, " ")
-        .replace(/<style[\s\S]*?<\/style>/gi, " ")
+        .replace(/<script[\s\S]*?<\/script\s*>/gi, " ")
+        .replace(/<style[\s\S]*?<\/style\s*>/gi, " ")
         .replace(/<[^>]+>/g, " ")
         .replace(/\s+/g, " ")
         .trim();
