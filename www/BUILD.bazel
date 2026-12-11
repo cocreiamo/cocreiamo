@@ -53,6 +53,7 @@ ts_project(
         "tests/delivery.test.ts",
         "tests/faro-config.test.ts",
         "tests/privacy.test.ts",
+        "tests/reporting-page.test.ts",
         "tests/site-files.test.ts",
     ],
     no_emit = True,
