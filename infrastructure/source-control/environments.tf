@@ -117,8 +117,8 @@ resource "github_actions_environment_variable" "mirror_app" {
 
 # Where the private monorepo deploys a site: one Environment per site, each
 # entered only from the main branch, so that the credentials of a site's
-# server are read by no other branch. A client site is named by its tenant's
-# codename (ADR-0011), the personal site by what its Environment does. A job
+# server are read by no other branch. Each is named by its tenant's codename
+# (ADR-0011), the personal site included. A job
 # that names an Environment that does not exist creates it open to every
 # branch, so these exist before any workflow uses them.
 locals {
