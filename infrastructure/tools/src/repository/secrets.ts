@@ -98,3 +98,28 @@ export function namesInClear(
     }
     return found;
 }
+
+// A count of the clients tells who they are as surely as a name (the founder's decision of
+// 2026-12-10, `the-public-monorepo-never-counts-the-clients`). A scan for spellings, a second net:
+// a count written in digits elsewhere in a sentence, or in a language not listed, is the reviewer's.
+const COUNTED = [
+    /\b(?:two|three|four|five|both|2|3|4|5)\s+(?:of\s+the\s+)?(?:client|customer|tenant)s?(?:'s?)?\b/iu,
+    /\beach\s+of\s+the\s+(?:two|three|four|five)\s+(?:client|customer|tenant)s?\b/iu,
+    /\b(?:due|tre|quattro|cinque|entramb[ie]|[2-9])\s+(?:i\s+)?(?:clienti|siti\s+dei\s+clienti|tenant)\b/iu,
+];
+
+/** {file: how many sentences count the clients}, never what they say. */
+export function clientCountsInText(
+    files: Readonly<Record<string, string>>,
+): Record<string, number> {
+    const found: Record<string, number> = {};
+    for (const [name, text] of Object.entries(files)) {
+        const hits = COUNTED.reduce(
+            (sum, pattern) =>
+                sum + (text.match(new RegExp(pattern, "giu"))?.length ?? 0),
+            0,
+        );
+        if (hits > 0) found[name] = hits;
+    }
+    return found;
+}

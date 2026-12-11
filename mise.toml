@@ -327,12 +327,18 @@ run = 'node "$SHARED/tools/src/bin/compliance.ts" check --root .'
 [tasks."compliance:generate"]
 description = "Write the snapshot of the compliance items and the OSCAL component definition from the model and the facts"
 depends = ["typed:install"]
-run = 'node "$SHARED/tools/src/bin/compliance.ts" generate --root .'
+run = [
+  'node "$SHARED/tools/src/bin/compliance.ts" generate --root .',
+  "prettier --write shared/readiness/compliance.json shared/readiness/oscal",
+]
 
 [tasks."compliance:report"]
 description = "Write the OSCAL assessment results and the statement of applicability, reading the platform (the weekly run)"
 depends = ["typed:install"]
-run = 'node "$SHARED/tools/src/bin/compliance.ts" report --root .'
+run = [
+  'node "$SHARED/tools/src/bin/compliance.ts" report --root .',
+  "prettier --write shared/readiness/oscal shared/readiness/statement-of-applicability.md",
+]
 
 [tasks."links:check-external"]
 description = "Check that every link of the documents resolves, those to the outside included"

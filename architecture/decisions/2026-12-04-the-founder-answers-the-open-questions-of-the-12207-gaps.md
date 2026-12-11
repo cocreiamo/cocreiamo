@@ -2,7 +2,7 @@
 id: "2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps"
 date: "2026-12-04"
 decided: "Six answers on the gaps of the 12207 profile. (1) A problem report may name an interface across repositories, and the work check requires its description. (2) Every folder of the monorepo that has a design keeps it in model/design/. (3) No concerns are stated for suppliers, partners and investors for now. (4) What happens to a client's data at the end of the relationship, export, erasure and retention, is written now as requirements and as a generic procedure. (5) The first quarterly review of risks and processes is held with the founder in the next session. (6) The parent session moves its own memory to the private monorepo."
-words: "«si» to the six recommendations of the parent session; on the concerns of suppliers, partners and investors: «nessuno per ora»; on the data at the end of a client relationship: «Scrivi fin da subito export, cancellazione eccetera, come farli ... al momento ho 2 clienti ... sono 2 siti WordPress su Hostinger per ora, quindi non abbiamo ancora i loro siti dentro il nostro monorepo, però possiamo già definire il modo di fare ... quando toccheremo quei repo di quei siti vedremo la compliance»"
+words: "«si» to the six recommendations of the parent session; on the concerns of suppliers, partners and investors: «nessuno per ora»; on the data at the end of a client relationship: «Scrivi fin da subito export, cancellazione eccetera, come farli ... al momento ho [the clients] ... sono [the client sites], WordPress su Hostinger per ora, quindi non abbiamo ancora i loro siti dentro il nostro monorepo, però possiamo già definire il modo di fare ... quando toccheremo quei repo di quei siti vedremo la compliance»"
 supersedes: none
 alternatives:
   - "Wait to write the data requirements until the client sites are in the monorepo: not chosen, the founder wants the way of doing it defined now and the compliance read when those repositories are touched."
@@ -21,7 +21,7 @@ recorded_by: copilot
 
 ## Context
 
-The founder was asked, in the chat, the questions that the gap records of the 12207 profile left open ([`the-12207-profile-is-confirmed-and-freelance-supply-is-consulting`](2026-12-04-the-12207-profile-is-confirmed-and-freelance-supply-is-consulting.md)). The answers are in their words above; the answer on data names two clients, and their names are not written here (the repository is public): they are two client sites.
+The founder was asked, in the chat, the questions that the gap records of the 12207 profile left open ([`the-12207-profile-is-confirmed-and-freelance-supply-is-consulting`](2026-12-04-the-12207-profile-is-confirmed-and-freelance-supply-is-consulting.md)). The answers are in their words above; the answer on data speaks of the clients, and their names are not written here (the repository is public): they are client sites.
 
 ## Decision
 
@@ -34,7 +34,7 @@ The founder was asked, in the chat, the questions that the gap records of the 12
 
 ## Consequences
 
-The records of the gaps are closed or updated one by one. The compliance of the two client sites is read when their repositories are touched, not before.
+The records of the gaps are closed or updated one by one. The compliance of the client sites is read when their repositories are touched, not before.
 
 ## Undo
 

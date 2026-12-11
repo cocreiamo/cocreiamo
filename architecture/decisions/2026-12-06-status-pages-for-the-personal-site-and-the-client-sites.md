@@ -1,8 +1,8 @@
 ---
 id: "2026-12-06-status-pages-for-the-personal-site-and-the-client-sites"
 date: "2026-12-06"
-decided: "The personal site gets its status page, and so do the two client sites another host serves: the platform does not serve them, so their cells list them as watched only, with a page at status.<name> and no bucket."
-words: "«si pagina di stato. aggiungi pagina di stato anche per [the two clients].»"
+decided: "The personal site gets its status page, and so does every client site another host serves: the platform does not serve them, so their cells list them as watched only, with a page at status.<name> and no bucket."
+words: "«si pagina di stato. aggiungi pagina di stato anche per [the client sites].»"
 supersedes: none
 authorises: []
 scope: ""
@@ -20,7 +20,7 @@ recorded_by: copilot
 
 ## Context
 
-The status Worker watches every site its list marks as watched and serves each one's page at `status.<name>`. The list is written by the cells, until now only for the sites the platform serves from a bucket. The two client sites are served by another host, from their own repositories, and their zones are in the client cells.
+The status Worker watches every site its list marks as watched and serves each one's page at `status.<name>`. The list is written by the cells, until now only for the sites the platform serves from a bucket. The client sites are served by another host, from their own repositories, and their zones are in the client cells.
 
 ## Decision
 
