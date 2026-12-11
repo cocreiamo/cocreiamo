@@ -1,11 +1,8 @@
-// The smoke test of a deployed Worker, its automatic rollback and the deploy that hands the Worker its
-// secrets through a file. The Worker is asked what it should answer, with no credential and nothing
+// The smoke test of a deployed Worker: it is asked what it should answer, with no credential and nothing
 // written; it is tried again for about a minute because a new version takes a moment to reach every place.
-import { chmodSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+// The deploy and the rollback are wrangler commands of the root mise.toml.
 
-import { FileError, requireEnv } from "../../../shared/core/src/index.ts";
+import { FileError } from "../../../shared/core/src/index.ts";
 
 import { platform } from "./generated/workers.ts";
 
@@ -150,47 +147,3 @@ export const askOverTheNetwork: Ask = async (url, method) => {
         body: await response.text(),
     };
 };
-
-/** The words of the annotation and of the message of the rollback. */
-export function rollbackNotice(worker: WorkerName): string {
-    return `::error::The smoke test of ${worker} failed: rolling back to the previous version (architecture/runbooks/rolling-back-a-worker.md)`;
-}
-
-export const rollbackMessage =
-    "Automatic rollback: the smoke test after the deploy failed";
-
-/** The secrets a build-cache deploy hands the Worker, by name; the three of the storage. */
-export const storageSecrets = [
-    "R2_ACCOUNT_ID",
-    "R2_PARENT_ACCESS_KEY_ID",
-    "R2_PARENT_SECRET_ACCESS_KEY",
-] as const;
-
-/** The content of the file of secrets: JSON, so no character of a value is expanded. */
-export function secretsFile(
-    values: Record<(typeof storageSecrets)[number], string>,
-): string {
-    return `${JSON.stringify(values)}\n`;
-}
-
-/** Writes the file where only this user reads it, outside the checkout; the caller removes it. */
-export function writeSecretsFile(
-    values: Record<(typeof storageSecrets)[number], string>,
-    directory: string = process.env["RUNNER_TEMP"] ?? tmpdir(),
-): string {
-    const folder = mkdtempSync(join(directory, "secrets-"));
-    chmodSync(folder, 0o700);
-    const file = join(folder, "secrets.json");
-    writeFileSync(file, secretsFile(values), { mode: 0o600 });
-    return file;
-}
-
-export function removeSecretsFile(file: string): void {
-    rmSync(join(file, ".."), { recursive: true, force: true });
-}
-
-export function storageSecretValues(
-    env: NodeJS.ProcessEnv,
-): Record<(typeof storageSecrets)[number], string> {
-    return requireEnv(storageSecrets, env);
-}

@@ -122,7 +122,7 @@ depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-heartbeat.ts"
 
 [tasks."pipeline:drift-report"]
-description = "Write a drift as a problem report for the pull request the workflow opens, or updates when one is open (ADR-0010): <summary file> <run url>"
+description = "Write a drift as the problem report of the pull request the workflow opens or updates (ADR-0010): <summary file> <run url>"
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-drift-report.ts"
 
@@ -162,15 +162,10 @@ description = "Read the audit log of the edge platform account of the last day t
 depends = ["//:typed:install"]
 run = "node tools/src/bin/audit-fetch-edge-log.ts"
 
-[tasks."cells:generate-inputs"]
-description = "Write the inputs of the cells and of the platform from the encrypted files of the layers they replace (ADR-0022); prints counts and paths, never a value. Argument: --ref <commit> (default origin/main)"
-depends = ["//:typed:install"]
-run = "node tools/src/bin/cells-generate-inputs.ts"
-
 [tasks."cells:generate-scaffold"]
-description = "Write the directory of a new cell: the one terragrunt.hcl of the template (ADR-0022). Arguments: <codename> [--client]"
-depends = ["//:typed:install"]
-run = "node tools/src/bin/cells-generate-scaffold.ts"
+description = "Write the directory of a new cell: the one terragrunt.hcl of the template (ADR-0022); it refuses a directory that exists. Argument: the path, cells/<codename> or cells/clients/<codename>"
+usage = 'arg "<path>" help="The directory of the cell, for example cells/swift-lagoon"'
+run = 'mkdir "${usage_path}" && cp cells/template.hcl "${usage_path}/terragrunt.hcl"'
 
 [tasks.bootstrap]
 description = "Plan or apply the bootstrap by hand, with the maintainer's own sign-in (docs/runbooks/bootstrap.md). Arguments: plan | apply | <opentofu arguments>"

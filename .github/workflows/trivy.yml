@@ -40,16 +40,21 @@ jobs:
         with:
           version: 2026.11.16
           cache: false
-          install_args: node java
+          install_args: node java trivy
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.npm
           key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
           restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
         id: npm-restore
-      - env:
-          TRIVY_IMAGE: ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
-        run: mise run //:trivy:scan
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: trivy-${{ runner.os }}-${{ runner.arch }}-trivy-${{ github.sha }}
+          restore-keys: |
+            trivy-${{ runner.os }}-${{ runner.arch }}-trivy-
+        id: trivy-restore
+      - run: mise run //:trivy:scan
       - if: ${{ !cancelled() }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
@@ -61,3 +66,9 @@ jobs:
           path: ~/.npm
           key: ${{ steps.npm-restore.outputs.cache-primary-key }}
         id: npm-save
+      - if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: ${{ steps.trivy-restore.outputs.cache-primary-key }}
+        id: trivy-save
