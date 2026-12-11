@@ -323,6 +323,45 @@ export const facts = {
                 },
             ],
         },
+        "infrastructure/tools/src/bin/pipeline-check-reality.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "The reverse drift check: lists what exists on Google Cloud (Cloud Asset Inventory over the organization), Cloudflare and GitHub, and fails on any resource no state holds, the register of things configured by hand does not declare and the platform did not make by itself (everyResourceThatExistsIsHeldOrDeclared)",
+            reason: "the inventory is adopted, not built: Cloud Asset Inventory and the list interfaces of Cloudflare and GitHub; what is ours is the thin comparison with the states, which no maintained tool can do here, because the states are encrypted by OpenTofu (state encryption with a key of Cloud KMS) and every tool read reads state files itself: driftctl is in maintenance mode, covers no Cloudflare and reads state files; Steampipe with its Terraform plugin parses state files and needs a database service; Cloud Custodian judges resources by their attributes and knows no state; Terraformer is archived and only drafts code",
+            alternatives: [
+                {
+                    name: "driftctl (maintenance mode, Apache-2.0)",
+                    url: "https://github.com/snyk/driftctl",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "Steampipe with the GCP and Terraform plugins",
+                    url: "https://hub.steampipe.io/plugins/turbot/terraform",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "Cloud Custodian",
+                    url: "https://github.com/cloud-custodian/cloud-custodian",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "Terraformer (archived)",
+                    url: "https://github.com/GoogleCloudPlatform/terraformer",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "Cloud Asset Inventory, search-all-resources (adopted as the inventory)",
+                    url: "https://docs.cloud.google.com/sdk/gcloud/reference/asset/search-all-resources",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "the drift tools judged in ADR 0023 (Terramate, OpenTaco, Driftive, tfaction, Spacelift): each compares only what the code knows",
+                    url: "https://terramate.io/docs/cli/automation/github-actions/drift-check-workflow",
+                    read: "2026-12-09",
+                },
+            ],
+        },
         "infrastructure/tools/src/bin/pipeline-classify.ts": {
             verdict: "shrink",
             owner_role: "platform",
@@ -575,8 +614,8 @@ export const facts = {
             verdict: "build",
             owner_role: "platform",
             purpose:
-                "The Worker that mints short-lived R2 credentials for GitHub OIDC writers",
-            reason: "No off-the-shelf broker from a GitHub OIDC token to R2 temporary credentials; it uses the R2 temporary credentials API and jose (already used)",
+                "The Worker that serves the Bazel HTTP cache protocol, storing what a GitHub OIDC writer of the default branch sends through its R2 binding, and mints short-lived R2 credentials",
+            reason: "No off-the-shelf broker from a GitHub OIDC token to R2 writes: bazel-remote and nginx WebDAV need a server and a stored password (infrastructure ADR 0015); it uses the R2 binding, the R2 temporary credentials API and jose",
             alternatives: [
                 {
                     name: "R2 temporary access credentials",
@@ -589,12 +628,22 @@ export const facts = {
             verdict: "build",
             owner_role: "platform",
             purpose:
-                "The command that publishes, rolls back and checks a site served from R2 by the sites Worker",
-            reason: "Thin wrapper over the versioned pointer in R2 that is the product; Workers Static Assets keep versions and rollback and are a candidate to evaluate (effort L, not done)",
+                "The command that publishes, rolls back and checks a site served from R2 by the sites Worker, archives the published folder reproducibly for its attestation and sends the configuration of its status page",
+            reason: "Thin wrapper over the versioned pointer in R2 that is the product; Workers Static Assets keep versions and rollback and are a candidate to evaluate (effort L, not done). The archive and the status page are thin adapters: the archive is written by node-tar (pinned), from entries with a fixed time, owner and mode in sorted order; status.toml is read by smol-toml; the token of the run and the request are the runtime's fetch. GNU tar, python and curl in the composite actions were the shell this replaces",
             alternatives: [
                 {
                     name: "Workers Static Assets",
                     url: "https://developers.cloudflare.com/workers/static-assets/",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "node-tar (adopted for the archive: tar/core, entries from memory, so the Worker runtime tests it)",
+                    url: "https://github.com/isaacs/node-tar",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "smol-toml (adopted for status.toml; already pinned by shared/core)",
+                    url: "https://github.com/squirrelchat/smol-toml",
                     read: "2026-12-10",
                 },
             ],
@@ -691,6 +740,44 @@ export const facts = {
                 {
                     name: "OpenCode run",
                     url: "https://opencode.ai/docs/cli/",
+                    read: "2026-12-11",
+                },
+            ],
+        },
+        "shared/tools/src/bin/bazel-credential-helper.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "The Bazel credential helper of a job of the default branch: presents the job's GitHub OIDC token to the build cache",
+            reason: "No maintained helper asks GitHub Actions for an OIDC token: tweag's credential-helper covers static tokens, cloud keys and registries, Aspect's covers its own clusters; the helper is the Bazel specification over one fetch",
+            alternatives: [
+                {
+                    name: "Credential helper specification",
+                    url: "https://github.com/EngFlow/credential-helper-spec",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "tweag/credential-helper",
+                    url: "https://github.com/tweag/credential-helper",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "Aspect Workflows credential helper",
+                    url: "https://docs.aspect.build/workflows/features/external-remote",
+                    read: "2026-12-11",
+                },
+            ],
+        },
+        "shared/tools/src/bin/bazel-remote-cache.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Chooses the configuration of the remote cache a hosted run takes, reading the event and the ref GitHub sets",
+            reason: "The choice is the rule of a requirement and belongs in typed code, not in a condition of a workflow; Bazel reads a user .bazelrc natively and the configurations are in the root .bazelrc",
+            alternatives: [
+                {
+                    name: "bazel-contrib/setup-bazel (bazelrc input)",
+                    url: "https://github.com/bazel-contrib/setup-bazel",
                     read: "2026-12-11",
                 },
             ],
@@ -848,6 +935,39 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/flow-report.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Measures once a day the flow of each monorepo from one bounded read of GitHub cached by gh: lead time, work in progress, first-pass yield, queue ejections and CI failures by cause, the queue run, the records waiting on the founder; appends the day to the flow series and opens a work item for a target missed two days running",
+            reason: "the reads are gh api with its own --cache and GitHub's GraphQL; what no tool computes is the join of the three (a failed required run on a merged pull request, a queue entry that passed later with no push, Trunk's branches beside GitHub's queue) against targets kept as facts; github/issue-metrics gives only the time to close as a Markdown report, not a series or the queue, so adopting it would split the one read in two",
+            alternatives: [
+                {
+                    name: "github/issue-metrics",
+                    url: "https://github.com/github/issue-metrics",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "gh api --cache",
+                    url: "https://cli.github.com/manual/gh_api",
+                    read: "2026-12-11",
+                },
+            ],
+        },
+        "shared/tools/src/bin/founder-report.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "The founder's preflight: lists in one go the expired gcloud sign-in, a bootstrap plan that is not empty, the runs waiting for an approval and the open records labelled waiting-founder or founder-browser, each with its one command",
+            reason: "a thin list over the answers of gcloud, terragrunt plan -detailed-exitcode and gh api; no tool gathers what only one person must do across a cloud, a plan and the platform's approvals",
+            alternatives: [
+                {
+                    name: "gh api, pending deployments of a run",
+                    url: "https://docs.github.com/en/rest/actions/workflow-runs",
+                    read: "2026-12-11",
+                },
+            ],
         },
         "shared/tools/src/bin/generate-claude.ts": {
             purpose:
@@ -1215,7 +1335,7 @@ export const facts = {
         },
         "shared/tools/src/bin/worktrees-tool.ts": {
             purpose:
-                "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
+                "Adds worktrees born without third_party/ and keeps them sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
@@ -1371,6 +1491,39 @@ export const facts = {
         "shared/tools": {
             floor: 14,
             mutate: ["src/lib/**/*.ts"],
+        },
+    },
+    flow: {
+        window_days: 7,
+        bound: 100,
+        cache: "20h",
+        targets: {
+            lead_time_median_hours: 4,
+            wip_agent_pull_requests: 5,
+            first_pass_yield: 0.8,
+            queue_run_minutes: 5,
+            infrastructure_failure_rate: 0.02,
+        },
+        alarm_after_days: 2,
+        repositories: {
+            cocreiamo: {
+                owner: "cocreiamo",
+                required: ["required"],
+                queue: {
+                    kind: "github",
+                    event: "merge_group",
+                    prefix: "gh-readonly-queue/",
+                },
+            },
+            "cocreiamo-private": {
+                owner: "cocreiamo",
+                required: ["check", "names"],
+                queue: {
+                    kind: "trunk",
+                    event: "pull_request",
+                    prefix: "trunk-merge/",
+                },
+            },
         },
     },
     providers: {

@@ -58,7 +58,8 @@ checkWorkflow: #Workflow & {
 	accepts: ["self-repository"]
 	jobs: check: #Job & {
 		timeoutMinutes: "${{ inputs.timeout-minutes }}"
-		permissions: contents: "read"
+		// The token of the job is what the build cache verifies before it stores a write; only a push to the default branch writes (ci:setup-remote-cache).
+		permissions: {contents: "read", "id-token": "write"}
 		outputs: {
 			components: "${{ steps.task.outputs.components }}"
 			checks:     "${{ steps.task.outputs.checks }}"
@@ -76,6 +77,7 @@ checkWorkflow: #Workflow & {
 				"restore-keys": "model-exports-\(_cacheKey)-"
 			}},
 		], _checkDownloads.restore, [
+			#Run & {run: "mise run //:ci:setup-remote-cache"},
 			#Run & {
 				id: "task"
 				env: {
@@ -97,9 +99,9 @@ checkWorkflow: #Workflow & {
 
 // A call of check.yml for a folder and a task, with the version of the tool runner of the whole repository.
 #Check: #Call & {
-	reusable: checkReusable
-	permissions: contents: "read"
-	with: "mise-version":  miseVersion
+	reusable:    checkReusable
+	permissions: {contents: "read", "id-token": "write"}
+	with: "mise-version": miseVersion
 }
 
 // The jobs of ci.yml that a change may skip, and those only the full CI runs (downloads.cue).

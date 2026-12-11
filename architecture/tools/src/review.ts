@@ -116,6 +116,7 @@ export function reviewText(
     risks: readonly [string, string][],
     records: readonly Stored[],
     decisions: readonly string[],
+    flow: readonly Row[] = [],
 ): string {
     const [gaps, opened, future] = workSummary(records);
     const incidents = ofTheMonth(records, month, [
@@ -127,6 +128,7 @@ export function reviewText(
         "repository holds. The copilot brings it to the founder in chat; the founder " +
         "judges, and what does not fit becomes a decision or a work item (risks/README.md).";
     const measures = `### Measures of the way of working\n\n${measuresText(rows)}`;
+    const flowPart = `### Flow of the pull requests\n\n${flowText(flow, month)}`;
     const riskPart =
         `### Open risks (${risks.length})\n\n` +
         lines(
@@ -145,9 +147,15 @@ export function reviewText(
     const acceptance =
         "Acceptance: the founder has read the review in chat, and the Review section of " +
         "each risk it touches is dated.";
-    return [intro, measures, riskPart, workPart, changes, acceptance].join(
-        "\n\n",
-    );
+    return [
+        intro,
+        measures,
+        flowPart,
+        riskPart,
+        workPart,
+        changes,
+        acceptance,
+    ].join("\n\n");
 }
 
 /** The records that already carry the source of `month`: more than one is a violation. */
@@ -221,6 +229,7 @@ export function recordFor(
     risks: readonly [string, string][],
     records: readonly Stored[],
     decisions: readonly string[],
+    flow: readonly Row[] = [],
 ): Stored | undefined {
     const month = monthOf(today);
     if (recordsOfTheMonth(records, month).length > 0) return undefined;
@@ -230,10 +239,43 @@ export function recordFor(
         author: AUTHOR,
         created: today,
         title,
-        description: reviewText(month, rows, risks, records, decisions),
+        description: reviewText(month, rows, risks, records, decisions, flow),
         source: sourceOf(month),
         reason: "the review is held in chat and judged by the founder; it changes no file",
         note: "prepared by the monthly review job",
     });
     return [`${today}-${titleSlug(title)}`, text];
+}
+
+const middle = (values: readonly number[]): number | null => {
+    if (values.length === 0) return null;
+    const ordered = values.toSorted((a, b) => a - b);
+    return ordered[Math.ceil(ordered.length / 2) - 1] ?? null;
+};
+
+/** The flow of the month (architecture/metrics/flow.csv): per repository and measure with a target, the median of the daily values and the days the target was missed. */
+export function flowText(rows: readonly Row[], month: string): string {
+    const groups = new Map<string, Row[]>();
+    for (const row of rows) {
+        if (
+            !(row["day"] ?? "").startsWith(month) ||
+            (row["target"] ?? "") === ""
+        )
+            continue;
+        const key = `${row["repository"] ?? ""} ${row["measure"] ?? ""}`;
+        groups.set(key, [...(groups.get(key) ?? []), row]);
+    }
+    if (groups.size === 0)
+        return "No day of the month is in the flow series yet.";
+    return [...groups]
+        .toSorted(([a], [b]) => a.localeCompare(b))
+        .map(([key, of]) => {
+            const values = of.flatMap((r) =>
+                (r["value"] ?? "") === "" ? [] : [Number(r["value"])],
+            );
+            const median = middle(values);
+            const missed = of.filter((r) => r["met"] === "no").length;
+            return `- ${key}: median ${median === null ? "n/a" : String(median)} (target ${of[0]?.["target"] ?? ""}), missed on ${String(missed)} of ${String(of.length)} days`;
+        })
+        .join("\n");
 }
