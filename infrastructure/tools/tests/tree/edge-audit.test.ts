@@ -40,7 +40,10 @@ test("the edge audit log: each way the contract can be broken is reported", () =
     expect(
         edgeAuditFaults({
             ...good,
-            task: good.task.replace("--no-clobber", ""),
+            task: good.task.replace(
+                "\"cp\",",
+                "\"cp\", \"--no-clobber\",",
+            ),
         }),
     ).toEqual(["the archive may be replaced"]);
     expect(
