@@ -7,7 +7,7 @@ import { expect, test } from "vitest";
 
 import { parseYamlText } from "../../../../shared/core/src/index.ts";
 import { leaves, namesInClear } from "../../src/repository/secrets.ts";
-import { INFRASTRUCTURE, repositoryTexts, run } from "./support.ts";
+import { INFRASTRUCTURE, repositoryTexts, run } from "../tree/support.ts";
 
 test("no real name of a tenant is in a file, where the map can be decrypted", () => {
     const decrypted = run("sops", [

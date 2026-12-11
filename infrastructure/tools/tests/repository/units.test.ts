@@ -14,7 +14,7 @@ import {
     type UnitShape,
 } from "../../src/repository/units.ts";
 import { rejects, specOf } from "../support.ts";
-import { filesUnder, INFRASTRUCTURE, read } from "./support.ts";
+import { filesUnder, INFRASTRUCTURE, read } from "../tree/support.ts";
 
 // Every unit with resources has tests.
 const cellDirectories = new Set(

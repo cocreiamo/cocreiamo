@@ -100,6 +100,9 @@ def node_package(vitest_test, deps = [], core = True):
             args = ["run", "tests/repository"],
             chdir = native.package_name(),
             data = [":node_modules"] + ([CORE] if core else []) + deps + TREE,
+            # rules_js copies a source file of `data` to the output tree only from its own package, and the
+            # tree is every package: the files enter the runfiles as they are, where the test reads them.
+            copy_data_to_bin = False,
             size = "large",
         )
 

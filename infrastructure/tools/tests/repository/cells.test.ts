@@ -15,7 +15,7 @@ import {
     readsAPeer,
 } from "../../src/repository/units.ts";
 import { holds, rejects, specOf } from "../support.ts";
-import { filesUnder, INFRASTRUCTURE, inFolder, read } from "./support.ts";
+import { filesUnder, INFRASTRUCTURE, inFolder, read } from "../tree/support.ts";
 import { test } from "vitest";
 
 const CELLS = join(INFRASTRUCTURE, "cells");
