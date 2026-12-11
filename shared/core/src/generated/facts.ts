@@ -588,12 +588,22 @@ export const facts = {
             verdict: "build",
             owner_role: "platform",
             purpose:
-                "The command that publishes, rolls back and checks a site served from R2 by the sites Worker",
-            reason: "Thin wrapper over the versioned pointer in R2 that is the product; Workers Static Assets keep versions and rollback and are a candidate to evaluate (effort L, not done)",
+                "The command that publishes, rolls back and checks a site served from R2 by the sites Worker, archives the published folder reproducibly for its attestation and sends the configuration of its status page",
+            reason: "Thin wrapper over the versioned pointer in R2 that is the product; Workers Static Assets keep versions and rollback and are a candidate to evaluate (effort L, not done). The archive and the status page are thin adapters: the archive is written by node-tar (pinned), from entries with a fixed time, owner and mode in sorted order; status.toml is read by smol-toml; the token of the run and the request are the runtime's fetch. GNU tar, python and curl in the composite actions were the shell this replaces",
             alternatives: [
                 {
                     name: "Workers Static Assets",
                     url: "https://developers.cloudflare.com/workers/static-assets/",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "node-tar (adopted for the archive: tar/core, entries from memory, so the Worker runtime tests it)",
+                    url: "https://github.com/isaacs/node-tar",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "smol-toml (adopted for status.toml; already pinned by shared/core)",
+                    url: "https://github.com/squirrelchat/smol-toml",
                     read: "2026-12-10",
                 },
             ],
@@ -788,6 +798,25 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/dora-report.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Reports per ISO week the four DORA measures from the completed runs on main of the deploy workflows, read with a token that only reads actions",
+            reason: "Four Keys and the DevLake setups ingest into a service of their own (Google Cloud pipeline and BigQuery, or a DevLake server and its database) and read Cloud Build or GitLab deployments; here the deployments are four GitHub workflows, read by one gh api call each, and the measures are a pure function of the runs, with the metrics of the records beside them",
+            alternatives: [
+                {
+                    name: "Four Keys (dora-team/fourkeys)",
+                    url: "https://cloud.google.com/blog/products/devops-sre/using-the-four-keys-to-measure-your-devops-performance",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "OpenDORA (Apache DevLake configured for DORA)",
+                    url: "https://github.com/DevoteamNL/opendora",
+                    read: "2026-12-11",
+                },
+            ],
         },
         "shared/tools/src/bin/due-scan.ts": {
             purpose:
@@ -1191,7 +1220,7 @@ export const facts = {
         },
         "shared/tools/src/bin/worktrees-tool.ts": {
             purpose:
-                "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
+                "Adds worktrees born without third_party/ and keeps them sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
@@ -1483,6 +1512,12 @@ export const facts = {
             opentofu: [],
         },
     },
+    deployWorkflows: [
+        "apply",
+        "deploy-build-cache",
+        "deploy-sites",
+        "deploy-status",
+    ],
 } as const;
 
 export type Facts = typeof facts;
