@@ -291,12 +291,12 @@ wwwSiteWorkflow: #Workflow & {
 // runs the budgets of Lighthouse once; a push to the default branch only builds and publishes what the pull request
 // already judged (the bucket's token is in an Environment that only the default branch enters). The tools are
 // downloaded once: the packages by the hash of the lock files, Lighthouse by the hash of the file that pins it.
-_siteIsRelease: _onDefaultBranch
+_siteIsRelease:     _onDefaultBranch
 _siteIsPullRequest: "github.event_name == 'pull_request'"
-_siteDirectory: "${{ inputs.working-directory }}"
-_siteFolder:    "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}"
-_siteHeaders:   "${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}"
-_siteHasBudgets: "hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''"
+_siteDirectory:     "${{ inputs.working-directory }}"
+_siteFolder:        "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}"
+_siteHeaders:       "${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}"
+_siteHasBudgets:    "hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''"
 
 // The actions of services/sites, from the commit of the run or the one a caller of another repository pins. Only what a site's job reads is fetched: the actions, the typed command and the one file of the shared core it starts programs with.
 _siteTools: #Use & {
@@ -323,7 +323,7 @@ siteWorkflow: #Workflow & {
 		branch enters, so a workflow of a branch cannot publish. The standard and the exact caller are in
 		`skills/keeping-a-site-repository/SKILL.md`; the steps are the actions of services/sites.
 		"""
-	on:          {}
+	on: {}
 	permissions: contents: "read"
 	accepts: ["self-repository"]
 	jobs: {
@@ -351,8 +351,8 @@ siteWorkflow: #Workflow & {
 				#Use & {"if": "\(_siteIsRelease) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, warm: "true"}},
 				// What is published is what was built: the job that publishes builds nothing.
 				#Use & {"if": _siteIsRelease, uses: actions.uploadArtifact.uses, with: {
-					name: "site"
-					path: "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}\n${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || inputs.working-directory }}\n"
+					name:                   "site"
+					path:                   "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}\n${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || inputs.working-directory }}\n"
 					"include-hidden-files": true
 					"if-no-files-found":    "error"
 					"retention-days":       1
@@ -389,7 +389,7 @@ siteWorkflow: #Workflow & {
 			needs:          ["publish"]
 			when:           "${{ inputs.status }}"
 			timeoutMinutes: 5
-			permissions: {contents: "read", "id-token": "write"}
+			permissions:    {contents: "read", "id-token": "write"}
 			steps: [
 				harden,
 				#Use & {uses: actions.checkout.uses, with: {"persist-credentials": false, "sparse-checkout": "${{ inputs.working-directory }}/status.toml", "sparse-checkout-cone-mode": false}},
