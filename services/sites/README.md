@@ -7,9 +7,9 @@ serves the version that is live.
 ## How a site lies in its bucket
 
 ```text
-current.json                     which version is live, and its headers
+current.json                     which version is live, its headers and its links
 versions/<version>/...           the files of one version
-versions/<version>/_site.json    the headers of that version
+versions/<version>/_site.json    the headers of that version, and the Link of each page
 ```
 
 A version is named by the time of its publication. The newest five are kept.
@@ -104,6 +104,9 @@ bindings of one Worker, about five thousand.
   site's own `404.html`.
 - The security headers common to all, plus the ones the site declares (its
   `Content-Security-Policy`).
+- A `Link` header on each page that preloads its stylesheets and the woff2
+  fonts they declare, read from the build at publication, which the edge
+  replays as Early Hints.
 - No cache for pages, a year for files with a hash in their name, five
   minutes for the rest.
 - Files and folders that start with `_` or `.` are not served, except

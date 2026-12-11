@@ -130,3 +130,15 @@ resource "cloudflare_dns_record" "this" {
     flatten_cname = each.value.flatten_cname
   }
 }
+
+# Every zone that serves one of the sites sends Early Hints: the edge answers
+# a page with 103 and the Link headers it saw on that page, so the browser
+# fetches them while the page is on its way. A zone without a site has nothing
+# to hint.
+resource "cloudflare_zone_setting" "early_hints" {
+  for_each = toset(values(local.site_zones))
+
+  zone_id    = cloudflare_zone.this[each.key].id
+  setting_id = "early_hints"
+  value      = "on"
+}

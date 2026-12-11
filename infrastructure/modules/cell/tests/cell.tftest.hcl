@@ -534,3 +534,34 @@ run "a_site_name_not_served_over_https_refuses_the_zone" {
 
   expect_failures = [cloudflare_zone_setting.hsts]
 }
+
+# Every zone that serves one of the sites sends Early Hints: the edge answers
+# a page with 103 and the Link headers it saw on that page, before the page.
+run "test_every_site_zone_sends_early_hints" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for key in ["plain-example-0", "other-example-0"] :
+      cloudflare_zone_setting.early_hints[key].setting_id == "early_hints" && cloudflare_zone_setting.early_hints[key].value == "on"
+    ])
+    error_message = "Every zone that serves a site turns Early Hints on."
+  }
+}
+
+# The setting follows the zone a site is served from (local.site_zones), so a
+# site zone lacks Early Hints only when the site lies in no zone of the cell,
+# whose setting the cell cannot make: such a site is refused. The value of the
+# setting cannot be fed off in a test: OpenTofu refuses to override a value
+# the configuration sets.
+run "test_every_site_zone_sends_early_hints_detects_violation" {
+  command = plan
+
+  variables {
+    sites = {
+      plain-example-www = { repository = "example-www", bucket = "site-example-www", hostname = "www.example.com" }
+    }
+  }
+
+  expect_failures = [var.sites]
+}

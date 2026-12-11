@@ -89,6 +89,9 @@ describe("the standards of a site", () => {
             }),
         ).toHaveLength(2);
         expect(hostFaults({ files: [], headers: {}, hosts: { hosts: "collector.example" } })).toHaveLength(1);
+        expect(
+            hostFaults({ files: [], headers: {}, hosts: { hosts: [{ host: "*.example", reason: "any host of the zone" }] } }),
+        ).toHaveLength(1);
         expect(policyHosts("not headers")).toEqual([]);
         expect(
             hostFaults({
