@@ -56,6 +56,26 @@ export function labelsIn(build: string): string[] {
 
 const placeOf = (pkg: string): string => (pkg === "" ? "." : pkg);
 
+/** The npm packages the package.json of `pkg` depends on; none when it has no package.json. */
+function dependenciesOf(root: string, pkg: string): Set<string> {
+    const file = join(root, pkg, "package.json");
+    if (!existsSync(file)) return new Set();
+    const manifest = JSON.parse(readFileSync(file, "utf8")) as Record<
+        string,
+        unknown
+    >;
+    return new Set(
+        ["dependencies", "devDependencies", "optionalDependencies"].flatMap(
+            (field) => {
+                const deps = manifest[field];
+                return typeof deps === "object" && deps !== null
+                    ? Object.keys(deps)
+                    : [];
+            },
+        ),
+    );
+}
+
 /** Why `label`, written in the package `from` (a folder relative to `root`), names nothing; undefined when it resolves. */
 export function unresolved(
     root: string,
@@ -74,15 +94,17 @@ export function unresolved(
     const buildFile = join(root, pkg, "BUILD.bazel");
     if (!existsSync(buildFile))
         return `${label}: no BUILD.bazel in ${placeOf(pkg)}`;
-    // `__pkg__` and `__subpackages__` name packages for a visibility, not targets.
-    if (target === "__pkg__" || target === "__subpackages__") return undefined;
     if (target === "" || existsSync(join(root, pkg, target))) return undefined;
+    // `__pkg__` and `__subpackages__` are the package specifications of a visibility, not targets.
+    if (target === "__pkg__" || target === "__subpackages__") return undefined;
     const defined = definedTargets(readFileSync(buildFile, "utf8"));
-    // `npm_link_all_packages(name = "node_modules")` defines `node_modules/<package>` for each npm package it links.
-    const [head = "", ...rest] = target.split("/");
+    if (defined.has(target)) return undefined;
+    // npm_link_all_packages(name = "node_modules") declares one link per dependency of the package.json.
+    const linked = /^node_modules\/(.+)$/.exec(target)?.[1];
     if (
-        defined.has(target) ||
-        (rest.length > 0 && head === "node_modules" && defined.has(head))
+        linked !== undefined &&
+        defined.has("node_modules") &&
+        dependenciesOf(root, pkg).has(linked)
     )
         return undefined;
     return `${label}: no target or file ${target} in ${placeOf(pkg)}`;
