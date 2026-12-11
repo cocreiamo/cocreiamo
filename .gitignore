@@ -23,3 +23,6 @@ _site/
 # The fixtures of the fork keep theirs.
 .terraform/
 !third_party/**/.terraform/
+
+# The setup files Stryker writes beside the configuration while it runs in place.
+stryker-setup-*.js

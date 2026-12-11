@@ -33,13 +33,13 @@ describe("the ratchet of a coverage floor", () => {
 
     test("a measure below the floor, a floor left behind and no floor are each a fault", () => {
         expect(ratchetFaults(97.9, 98), "below the floor").toEqual([
-            "coverage 97.90 is below the floor 98",
+            "measure 97.90 is below the floor 98",
         ]);
         expect(ratchetFaults(99.1, 98), "a floor left behind").toEqual([
-            "coverage 99.10 is more than 1 above the floor 98: raise the floor to 99 in this change",
+            "measure 99.10 is more than 1 above the floor 98: raise the floor to 99 in this change",
         ]);
         expect(ratchetFaults(90.0, undefined), "no floor").toEqual([
-            "no coverage floor is declared",
+            "no floor is declared",
         ]);
     });
 

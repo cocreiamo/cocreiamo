@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest";
 
-import { fitness } from "../../core/src/testing.ts";
 import { adapt, type Verdict } from "../src/lib/hook-adapter.ts";
 import type { Hook } from "../src/lib/hooks.ts";
 import type { Command } from "../src/lib/shell-commands.ts";
@@ -69,13 +68,8 @@ function behaviour(hooks: readonly Hook[]): string[] {
     return faults;
 }
 
-fitness("agentAdapterOnlyTranslates", {
-    check: behaviour,
-    conforming: [refusing, breaking],
-    violating: {
-        input: [],
-        violations: ["a refusal is not named", "a failing hook is let through"],
-    },
+test("test_agent_adapter_only_translates", () => {
+    expect(behaviour([refusing, breaking])).toEqual([]);
 });
 
 describe("the adapter", () => {

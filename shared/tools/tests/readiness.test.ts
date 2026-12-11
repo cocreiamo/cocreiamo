@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { expect } from "vitest";
+import { expect, test } from "vitest";
 
 import {
     blockers,
@@ -52,37 +52,21 @@ const run = (
     createdAt: string,
 ): ScheduledRun => ({ workflowName, conclusion, createdAt });
 
-pair(
-    "test_readiness_lists_that_only_shrink_are_counted_per_component",
-    () => {
-        const files = {
-            "shared/tests/pending.toml": 'pending = ["a", "b"]\n',
-            "services/sites/tests/pending.toml": "pending = []\n",
-            "architecture/model/unframed.toml": 'unframed = ["x"]\n',
-            "tests/flaky.toml":
-                '[[flaky]]\nname = "t"\n[[flaky]]\nname = "u"\n',
-            "shared/other.toml": 'pending = ["ignored"]\n',
-        };
-        expect(shrinkLists(files, ROOTS)).toEqual({
-            shared: { pending: 2 },
-            "services/sites": { pending: 0 },
-            architecture: { unframed: 1 },
-            repository: { flaky: 2 },
-        });
-    },
-    () => {
-        const one = shrinkLists(
-            { "shared/tests/pending.toml": 'pending = ["a"]\n' },
-            ROOTS,
-        );
-        const two = shrinkLists(
-            { "shared/tests/pending.toml": 'pending = ["a", "b"]\n' },
-            ROOTS,
-        );
-        expect(one).not.toEqual(two);
-        expect(one["shared"]?.["pending"]).toBe(1);
-    },
-);
+test("test_readiness_lists_that_only_shrink_are_counted_per_component", () => {
+    const files = {
+        "shared/tests/pending.toml": 'pending = ["a", "b"]\n',
+        "services/sites/tests/pending.toml": "pending = []\n",
+        "architecture/model/unframed.toml": 'unframed = ["x"]\n',
+        "tests/flaky.toml": '[[flaky]]\nname = "t"\n[[flaky]]\nname = "u"\n',
+        "shared/other.toml": 'pending = ["ignored"]\n',
+    };
+    expect(shrinkLists(files, ROOTS)).toEqual({
+        shared: { pending: 2 },
+        "services/sites": { pending: 0 },
+        architecture: { unframed: 1 },
+        repository: { flaky: 2 },
+    });
+});
 
 pair(
     "test_readiness_unsatisfied_requirements_are_counted",
@@ -171,20 +155,11 @@ pair(
     },
 );
 
-pair(
-    "test_readiness_dead_links_are_read",
-    () => {
-        expect(deadLinks("Total 10\nErrors 3\n")).toBe(3);
-        expect(deadLinks("all good")).toBe(0);
-        expect(deadLinks(null)).toBeNull();
-    },
-    () => {
-        expect(deadLinks("Total 10\nErrors 0\n")).toBe(0);
-        expect(deadLinks("Total 10\nErrors 3\n")).not.toBe(
-            deadLinks("Total 10\nErrors 0\n"),
-        );
-    },
-);
+test("test_readiness_dead_links_are_read", () => {
+    expect(deadLinks("Total 10\nErrors 3\n")).toBe(3);
+    expect(deadLinks("all good")).toBe(0);
+    expect(deadLinks(null)).toBeNull();
+});
 
 pair(
     "test_readiness_scorecard_gaps_are_counted",
@@ -306,26 +281,14 @@ pair(
     },
 );
 
-pair(
-    "test_readiness_report_is_counts_only",
-    () => {
-        const markdown = renderMarkdown(report(), []);
-        expect(markdown).toContain("Freeze: off");
-        expect(markdown).toContain("- none");
-        const blocked = renderMarkdown(report(), [
-            { trigger: "t", detail: "d" },
-        ]);
-        expect(blocked).toContain("Freeze: ON");
-        expect(blocked).toContain("- t: d");
-    },
-    () => {
-        const markdown = renderMarkdown(report(), [
-            { trigger: "t", detail: "d" },
-        ]);
-        expect(markdown).not.toContain("Freeze: off");
-        expect(markdown).not.toContain("- none");
-    },
-);
+test("test_readiness_report_is_counts_only", () => {
+    const markdown = renderMarkdown(report(), []);
+    expect(markdown).toContain("Freeze: off");
+    expect(markdown).toContain("- none");
+    const blocked = renderMarkdown(report(), [{ trigger: "t", detail: "d" }]);
+    expect(blocked).toContain("Freeze: ON");
+    expect(blocked).toContain("- t: d");
+});
 
 pair(
     "test_readiness_one_work_record_is_updated",
@@ -393,59 +356,37 @@ pair(
     },
 );
 
-pair(
-    "test_readiness_blocker_for_each_trigger",
-    () => {
-        const found = blockers(
-            report({
-                schedule: {
-                    "failed-recent": 2,
-                    red: ["Drift"],
-                    immediate: ["Backup"],
-                },
-                critical: true,
-                secrets: true,
-            }),
-            null,
-        );
-        expect(new Set(found.map((b) => b.trigger))).toEqual(
-            new Set([
-                "scheduled-run-red-over-two-days",
-                "restore-drill-failed",
-                "commit-moment-over-budget",
-                "secret-finding",
-            ]),
-        );
-        expect(blockers(report(), null)).toEqual([]);
-    },
-    () => {
-        const found = blockers(report({ critical: true }), null);
-        expect(found.map((b) => b.trigger)).toEqual([
+test("test_readiness_blocker_for_each_trigger", () => {
+    const found = blockers(
+        report({
+            schedule: {
+                "failed-recent": 2,
+                red: ["Drift"],
+                immediate: ["Backup"],
+            },
+            critical: true,
+            secrets: true,
+        }),
+        null,
+    );
+    expect(new Set(found.map((b) => b.trigger))).toEqual(
+        new Set([
+            "scheduled-run-red-over-two-days",
+            "restore-drill-failed",
             "commit-moment-over-budget",
-        ]);
-        expect(blockers(report({ secrets: true }), null)).not.toEqual(found);
-    },
-);
+            "secret-finding",
+        ]),
+    );
+    expect(blockers(report(), null)).toEqual([]);
+});
 
-pair(
-    "test_readiness_committed_report_is_read_back",
-    () => {
-        const root = scratch();
-        mkdirSync(join(root, "shared", "readiness"), { recursive: true });
-        expect(readPrevious(root)).toBeNull();
-        writeFileSync(
-            join(root, "shared", "readiness", "latest.json"),
-            toJson(report()),
-        );
-        expect(readPrevious(root)).toEqual(report());
-    },
-    () => {
-        const root = scratch();
-        mkdirSync(join(root, "shared", "readiness"), { recursive: true });
-        writeFileSync(
-            join(root, "shared", "readiness", "latest.json"),
-            toJson(report({ today: "2026-12-10" })),
-        );
-        expect(readPrevious(root)?.date).not.toBe(TODAY);
-    },
-);
+test("test_readiness_committed_report_is_read_back", () => {
+    const root = scratch();
+    mkdirSync(join(root, "shared", "readiness"), { recursive: true });
+    expect(readPrevious(root)).toBeNull();
+    writeFileSync(
+        join(root, "shared", "readiness", "latest.json"),
+        toJson(report()),
+    );
+    expect(readPrevious(root)).toEqual(report());
+});

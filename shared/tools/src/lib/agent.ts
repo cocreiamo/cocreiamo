@@ -24,8 +24,6 @@ export interface AgentTask {
     readonly prompt: string;
 }
 
-/** The secret the adapter of Claude Code reads (shared/facts/secrets.cue, set `agentRun`). */
-export const CLAUDE_CODE_SECRET = "CLAUDE_CODE_OAUTH_TOKEN";
 /** The model every task runs with: Sonnet, the founder's choice for subagents. */
 export const MODEL = "claude-sonnet-5-5";
 /** A run that has not answered in this time is killed. */
@@ -35,7 +33,11 @@ export const TASK_NAME = /^[a-z][a-z0-9-]*$/;
 /** The task `name`, read from `<root>/shared/agents/tasks/<name>.md`; fails with the file and the field. */
 export function parseTask(name: string, file: string, text: string): AgentTask {
     if (!TASK_NAME.test(name))
-        throw new FileError(file, "name", "must be lowercase words joined by -");
+        throw new FileError(
+            file,
+            "name",
+            "must be lowercase words joined by -",
+        );
     const { front, body } = splitFrontMatter(file, text);
     const data = parseYamlText(file, front);
     if (data === null || typeof data !== "object" || Array.isArray(data))
@@ -97,27 +99,27 @@ export function claudeCodeArguments(task: AgentTask): string[] {
     ];
 }
 
+const CLAUDE = "claude";
+
 export const claudeCode: AgentAdapter = {
-    program: "claude",
+    program: CLAUDE,
     run(task, cwd, runner) {
-        const result = runner.run(this.program, claudeCodeArguments(task), {
+        const result = runner.run(CLAUDE, claudeCodeArguments(task), {
             cwd,
             timeout: TIMEOUT_MS,
             maxBuffer: 64 * 1024 * 1024,
         });
         if (result.error !== undefined)
             throw new Error(
-                `${this.program} could not run task ${task.name}: ${result.error.message}`,
+                `${CLAUDE} could not run task ${task.name}: ${result.error.message}`,
             );
         if (result.status !== 0)
             throw new Error(
-                `${this.program} ended ${String(result.status)} on task ${task.name}:\n${result.stderr}`,
+                `${CLAUDE} ended ${String(result.status)} on task ${task.name}:\n${result.stderr}`,
             );
         const answer = result.stdout.trim();
         if (answer === "")
-            throw new Error(
-                `${this.program} gave no answer on task ${task.name}`,
-            );
+            throw new Error(`${CLAUDE} gave no answer on task ${task.name}`);
         return `${answer}\n`;
     },
 };
