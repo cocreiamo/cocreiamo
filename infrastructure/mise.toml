@@ -172,6 +172,11 @@ description = "Read the audit log of the edge platform account of the last day t
 depends = ["//:typed:install"]
 run = "node tools/src/bin/audit-fetch-edge-log.ts"
 
+[tasks."audit:check-break-glass"]
+description = "Read the last day of uses of the break-glass (rule bypasses, rulesets changed by hand, grants of the access manager) and write a work record for them"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/audit-check-break-glass.ts"
+
 [tasks."cells:generate-scaffold"]
 description = "Write the directory of a new cell: the one terragrunt.hcl of the template (ADR-0022); it refuses a directory that exists. Argument: the path, cells/<codename> or cells/clients/<codename>"
 usage = 'arg "<path>" help="The directory of the cell, for example cells/swift-lagoon"'

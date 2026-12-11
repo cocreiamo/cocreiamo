@@ -2,7 +2,13 @@
 # is named like its verification in requirements/. They plan the
 # unit against providers that are simulated: no credential, nothing touched.
 
-mock_provider "google" {}
+mock_provider "google" {
+  mock_resource "google_logging_organization_sink" {
+    defaults = {
+      writer_identity = "serviceAccount:o000000000000-1@gcp-sa-logging.iam.gserviceaccount.com"
+    }
+  }
+}
 mock_provider "google" {
   alias = "counted"
 }
@@ -369,4 +375,56 @@ run "test_the_restore_drill_reads_one_secret_through_federation_from_main_alone_
   }
 
   expect_failures = [var.restore_drill_branch]
+}
+
+# The break-glass of the owners on Google Cloud: a temporary grant, short, with a justification, of roles the
+# identity that applies already holds, and never of the role that writes an access policy.
+run "test_a_grant_of_the_break_glass_is_temporary_short_and_justified" {
+  command = plan
+
+  assert {
+    condition     = google_privileged_access_manager_entitlement.repair_the_pipeline.max_request_duration == "3600s"
+    error_message = "A grant of the break-glass lasts at most an hour."
+  }
+  assert {
+    condition     = length(google_privileged_access_manager_entitlement.repair_the_pipeline.requester_justification_config[0].unstructured) == 1
+    error_message = "A grant of the break-glass asks the owner to say why."
+  }
+  assert {
+    condition     = length(google_privileged_access_manager_entitlement.repair_the_pipeline.eligible_users) == 1 && google_privileged_access_manager_entitlement.repair_the_pipeline.eligible_users[0].principals == toset(["user:first@example.org"])
+    error_message = "Only the owner, the first contact of the encrypted inputs, may ask for the grant."
+  }
+  assert {
+    condition = alltrue([
+      for binding in google_privileged_access_manager_entitlement.repair_the_pipeline.privileged_access[0].gcp_iam_access[0].role_bindings :
+      binding.role != "roles/resourcemanager.organizationAdmin" &&
+      contains([for access in google_organization_iam_member.pipeline : access.role if access.member == local.pipeline.apply], binding.role)
+    ])
+    error_message = "A grant holds only roles the identity that applies holds on the organization, never the one that writes its access policy."
+  }
+}
+
+# The companion: a grant longer than an hour, or shorter than the platform allows, is refused.
+run "test_a_grant_of_the_break_glass_is_temporary_short_and_justified_detects_violation" {
+  command = plan
+
+  variables {
+    break_glass_max_seconds = 7200
+  }
+
+  expect_failures = [var.break_glass_max_seconds]
+}
+
+run "test_the_daily_read_of_the_break_glass_log_reads_one_view_only" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      google_project_iam_member.audit_reads_the_bucket.role == "roles/logging.viewAccessor",
+      google_project_iam_member.audit_reads_the_bucket.member == local.pipeline.audit,
+      length(google_project_iam_member.audit_reads_the_bucket.condition) == 1,
+      google_logging_organization_sink.break_glass.filter == "protoPayload.serviceName=\"privilegedaccessmanager.googleapis.com\"",
+    ])
+    error_message = "The daily read sees one view of one bucket, and the sink carries only the entries of the access manager."
+  }
 }
