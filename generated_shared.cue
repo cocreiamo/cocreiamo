@@ -58,6 +58,8 @@ generated: "shared/core/src/generated/compliance.json": {
 		part_exceptions: compliance.part_exceptions
 		weakenings:      compliance.weakenings
 	}
+}
+
 // Copybara's configuration, the whole file: the mirrors, the import of their pull requests and one workflow per
 // fork of third_party/ (shared/facts/copybara.cue).
 generated: "copy.bara.sky": {

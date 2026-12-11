@@ -86,8 +86,22 @@ created_by_hand_to_import:
 cloudflare:
   - what: the token of the account that only turns the single sign-on of the dashboard off, kept offline by the founder
     why: it is the way back into the dashboard when the Workspace cannot sign anyone in (docs/runbooks/dashboard-sign-in.md); a token kept in the repository would need Google to decrypt it, which is what has failed
+    provider: cloudflare
+    where_set: workstation
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the way back into the dashboard must not depend on the sign-in it replaces"
   - what: the application of Zero Trust that the platform creates for the single sign-on of the dashboard, and its policy that admits the company domain
     why: created by the platform with the connector; deleting its policy locks every administrator out, so it is left as the platform makes it; restricting it to the Workspace alone is done in the dashboard after the first sign-in (docs/runbooks/dashboard-sign-in.md)
+    provider: cloudflare
+    where_set: platform
+    owner_role: founder
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the platform creates it with the connector and deleting its policy locks every administrator out"
   - what: the certificate authority of the account for SSH access
     why: the provider has no resource for it; not used while no machine exists
     provider: cloudflare

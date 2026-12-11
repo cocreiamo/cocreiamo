@@ -2,6 +2,7 @@
 // shared/schemas (`map.toml` says which schema governs which files), reading the schema natively with
 // the `jsonschema:` qualifier: one schema, the JSON file, and no second copy to drift.
 import {
+    existsSync,
     globSync,
     mkdirSync,
     mkdtempSync,
@@ -119,7 +120,9 @@ export function vetData(root: string): string[] {
                     JSON.stringify(
                         withSharedDefinitions(
                             readJson(join(root, "shared/schemas", schema)),
-                            readJson(join(root, "shared/schemas", SHARED)),
+                            existsSync(join(root, "shared/schemas", SHARED))
+                                ? readJson(join(root, "shared/schemas", SHARED))
+                                : null,
                         ),
                     ),
                 );

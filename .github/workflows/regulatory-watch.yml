@@ -60,3 +60,6 @@ jobs:
             Work records written by the regulatory watch: a tracked regulation whose review is due, a key date within its lead time, or a source whose text changed since the watch read it last.
 
             Each record names its source in the field source; a record that exists for a source is never written again. Read the source, update shared/obligations/watch.cue (dates, digests, next review), and close the record.
+defaults:
+  run:
+    shell: bash
