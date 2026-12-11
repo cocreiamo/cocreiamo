@@ -10,6 +10,10 @@ satisfies: [platformThingsAreRequestedFromThePlatform]
 outcome: change
 links: []
 touches: []
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 3
 ---
 
 # Check that a product repository holds no platform setting

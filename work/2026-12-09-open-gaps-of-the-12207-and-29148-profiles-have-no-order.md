@@ -15,6 +15,10 @@ links: []
 touches:
   - "architecture/model/compliance/"
   - "work/"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 2
 ---
 
 # Eight 29148 gaps and the 12207 profile are open with no order and no owner during the stabilisation period

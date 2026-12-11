@@ -11,6 +11,10 @@ created: "2026-12-03"
 satisfies: [oneInterfaceToTheFounder]
 links:
   - "strategy/operating-model.md"
+value: 5
+time-criticality: 3
+risk-reduction: 2
+size: 2
 ---
 
 # The coordinator session becomes a copilot: briefs are work items in git, not temporary files

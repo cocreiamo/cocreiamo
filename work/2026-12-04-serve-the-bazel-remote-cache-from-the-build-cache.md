@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["services/build-cache/**", "infrastructure/build-cache/**"]
+value: 8
+time-criticality: 5
+risk-reduction: 5
+size: 8
 ---
 
 # Serve the Bazel remote cache from the build cache

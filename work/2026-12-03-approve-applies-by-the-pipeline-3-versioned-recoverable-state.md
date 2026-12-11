@@ -10,6 +10,10 @@ created: "2026-12-03"
 closed: null
 origin: founder decision 60 of 2026-12-03, relayed by the coordinator
 labels: []
+value: 5
+time-criticality: 3
+risk-reduction: 13
+size: 5
 ---
 
 # Automatic approval of applies, 3 of 3: versioned, recoverable state

@@ -10,6 +10,9 @@
 name: Check
 on:
   workflow_call:
+    secrets:
+      TRUNK_API_KEY:
+        required: true
     inputs:
       timeout-minutes:
         default: 360
@@ -52,6 +55,11 @@ on:
       cache-key-variable:
         default: ""
         description: "Name of the cache: the start of its key, as the pinned variable it holds the tool of"
+        type: string
+        required: false
+      test-results:
+        default: ""
+        description: "The test results the task writes, uploaded to Trunk Flaky Tests: `junit` (Vitest), `bazel` (the build event file of Bazel), or empty for a task that is not only tests"
         type: string
         required: false
     outputs:
@@ -141,6 +149,7 @@ jobs:
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-
         id: bazel-disk-restore
       - env:
+          TEST_RESULTS_DIR: ${{ inputs.test-results != '' && format('{0}/.cache/test-results', github.workspace) || '' }}
           WRITE_OUTPUT: ${{ inputs.write-output }}
           TASK: ${{ inputs.task }}
           ARGUMENTS: ${{ inputs.arguments }}
@@ -148,9 +157,27 @@ jobs:
         working-directory: ${{ inputs.folder }}
         run: mise run //:ci:run
         id: task
+        continue-on-error: ${{ inputs.test-results != '' }}
       - if: always()
         working-directory: ${{ inputs.folder }}
         run: mise run //:ci:stop-bazel
+      - name: Upload the test results to Trunk Flaky Tests
+        if: always() && inputs.test-results != '' && steps.task.outcome != 'skipped' && '' != ''
+        uses: trunk-io/analytics-uploader@6bc623e3c4b7a80d7a35badde2a8e8be1e78605d # v3.0.0
+        with:
+          org-slug: cocreiamo
+          test-collection-id: ""
+          token: ${{ secrets.TRUNK_API_KEY }}
+          junit-paths: ${{ inputs.test-results == 'junit' && format('{0}/.cache/test-results/*.xml', github.workspace) || '' }}
+          bazel-bep-path: ${{ inputs.test-results == 'bazel' && format('{0}/.cache/test-results/bazel.json', github.workspace) || '' }}
+          previous-step-outcome: ${{ steps.task.outcome }}
+          cli-version: 1.0.2
+          trunk-cli-version: 0.0.14
+        id: flaky-tests
+        continue-on-error: true
+      - name: Fail on a failure Trunk does not hold in quarantine
+        if: inputs.test-results != '' && steps.task.outcome == 'failure' && steps.flaky-tests.outcome != 'success'
+        run: mise run //:ci:fail -- the tests failed and Trunk Flaky Tests did not hold every failure in quarantine
       - if: success() && steps.exports-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

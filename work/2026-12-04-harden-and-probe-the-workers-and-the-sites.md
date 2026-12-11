@@ -14,6 +14,10 @@ links:
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "work/2026-12-04-property-tests-and-a-dynamic-scan-for-the-workers-and-sites.md"
   - "architecture/model/stakeholder/security-control-with-the-owner.sysml"
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 8
 ---
 
 # DSOMM gap: harden and probe the Workers and the sites

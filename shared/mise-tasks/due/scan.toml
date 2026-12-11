@@ -1,4 +1,4 @@
 ["due:scan"]
-description = "Turn the dates written in files into work records: deadlines, rotations, dispensations, flaky-test expiries, due and future records"
+description = "Turn the dates written in files into work records: deadlines, rotations, dispensations, hand-made configuration to check, due and future records"
 depends = ["//:typed:install"]
 run = 'node "{{config_root}}/tools/src/bin/due-scan.ts"'

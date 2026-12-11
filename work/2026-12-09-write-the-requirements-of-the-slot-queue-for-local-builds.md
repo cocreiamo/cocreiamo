@@ -17,6 +17,10 @@ links:
   ]
 touches:
   - "shared/"
+value: 5
+time-criticality: 5
+risk-reduction: 5
+size: 5
 ---
 
 # Write the requirements of the slot queue for local Bazel builds, with their tests

@@ -14,6 +14,10 @@ links:
   - "strategy/dispensations.md"
   - "decisions/2026-11-28-nothing-left-to-memory.md"
   - "decisions/2026-11-29-an-agent-keeps-no-private-memory.md"
+value: 2
+time-criticality: 2
+risk-reduction: 2
+size: 1
 ---
 
 # The memory of the parent session holds only preferences and pointers

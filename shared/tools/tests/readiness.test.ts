@@ -56,15 +56,12 @@ pair(
             "shared/tests/pending.toml": 'pending = ["a", "b"]\n',
             "services/sites/tests/pending.toml": "pending = []\n",
             "architecture/model/unframed.toml": 'unframed = ["x"]\n',
-            "tests/flaky.toml":
-                '[[flaky]]\nname = "t"\n[[flaky]]\nname = "u"\n',
             "shared/other.toml": 'pending = ["ignored"]\n',
         };
         expect(shrinkLists(files, ROOTS)).toEqual({
             shared: { pending: 2 },
             "services/sites": { pending: 0 },
             architecture: { unframed: 1 },
-            repository: { flaky: 2 },
         });
     },
     () => {

@@ -15,6 +15,10 @@ links: ["work/2026-12-04-ci-critical-path.md"]
 touches:
   - ".github/workflows/check.yml"
   - "shared/tests/test_workflow_shell.py"
+value: 13
+time-criticality: 20
+risk-reduction: 13
+size: 1
 ---
 
 # A task that fails inside the step that tees it to the output file passes the job

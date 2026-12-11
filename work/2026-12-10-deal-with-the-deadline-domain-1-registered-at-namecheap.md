@@ -11,6 +11,10 @@ due: "2026-12-26"
 source: "deadline:domain-1-registered-at-namecheap-auto-renew-hidden-quartz:2026-12-26"
 links: []
 touches: []
+value: 3
+time-criticality: 8
+risk-reduction: 3
+size: 2
 ---
 
 # Deal with the deadline: domain 1, registered at Namecheap, auto-renew (hidden-quartz)

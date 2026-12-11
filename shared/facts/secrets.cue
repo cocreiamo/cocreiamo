@@ -14,6 +14,8 @@ secretSets: {
 	// The credentials the daily run of the metering ledger appends with and reads its sources with
 	// (infrastructure/ledger): the bucket under lock, and the analytics of the edge account.
 	ledgerRecord: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "CLOUDFLARE_ANALYTICS_TOKEN"]
+	// The key that only uploads test results to Trunk Flaky Tests (shared/facts/flow.cue), created in the Trunk app.
+	flakyTestsUpload: ["TRUNK_API_KEY"]
 }
 
 #Environment: {

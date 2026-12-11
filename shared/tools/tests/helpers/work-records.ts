@@ -16,7 +16,7 @@ export function record(
         `---\ntype: work-item\nstate: ${state}\nowner: platform\n` +
             'author: platform / instance-1 (sonnet) from .github\ncreated: "' +
             stem.slice(0, 10) +
-            `"\nsatisfies: none\nsatisfies-reason: "none"\n${extra}links: []\ntouches: []\n---\n\n# A record\n\n${body}`,
+            `"\nsatisfies: none\nsatisfies-reason: "none"\nvalue: 3\ntime-criticality: 2\nrisk-reduction: 2\nsize: 1\n${extra}links: []\ntouches: []\n---\n\n# A record\n\n${body}`,
     ];
 }
 

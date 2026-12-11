@@ -10,6 +10,10 @@ created: "2026-12-03"
 closed: null
 origin: founder decision of 2026-12-03 (code-owner review off in architecture and .github)
 labels: []
+value: 3
+time-criticality: 1
+risk-reduction: 8
+size: 1
 ---
 
 # Bring back the review of the code owners when the AI author App opens the pull requests

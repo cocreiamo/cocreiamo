@@ -10,6 +10,10 @@ satisfies: [onlyTheReviewerWritesTheVerdictAndTheFindingsReview]
 outcome: change
 links: []
 touches: []
+value: 5
+time-criticality: 3
+risk-reduction: 8
+size: 3
 ---
 
 # Require the verdict check from the reviewer identity only

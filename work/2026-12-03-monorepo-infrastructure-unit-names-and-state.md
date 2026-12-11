@@ -16,6 +16,10 @@ touches:
   - "infrastructure/build-cache/"
   - "infrastructure/sites/"
   - "infrastructure/status/"
+value: 2
+time-criticality: 2
+risk-reduction: 2
+size: 3
 ---
 
 # Monorepo: names for the infrastructure units that do not collide with services

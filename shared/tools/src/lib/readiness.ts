@@ -33,7 +33,6 @@ const LIST_FILES: Readonly<Record<string, string>> = {
     "pending.toml": "pending",
     "unframed.toml": "unframed",
     "inspections-pending.toml": "inspections-pending",
-    "flaky.toml": "flaky",
     "gaps.toml": "gaps",
 };
 /** A scheduled workflow whose last run failing is a blocker at once, without the two days. */

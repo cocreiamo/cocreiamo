@@ -11,6 +11,10 @@ due: "2027-01-09"
 source: "deadline:restore-drill-of-the-status-database-d1-time-travel-monthly:2027-01-09"
 links: []
 touches: []
+value: 3
+time-criticality: 8
+risk-reduction: 3
+size: 2
 ---
 
 # Deal with the deadline: restore drill of the status database (D1 Time Travel), monthly

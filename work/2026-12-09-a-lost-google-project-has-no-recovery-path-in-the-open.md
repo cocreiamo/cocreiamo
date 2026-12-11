@@ -17,6 +17,10 @@ touches:
   - "infrastructure/bootstrap/**"
   - "infrastructure/tests/repository/**"
   - "infrastructure/docs/runbooks/bootstrap.md"
+value: 8
+time-criticality: 3
+risk-reduction: 20
+size: 8
 ---
 
 # Bootstrap and state requirements (R2, R7, R8) have no test and nothing shows a rebuild from an empty project

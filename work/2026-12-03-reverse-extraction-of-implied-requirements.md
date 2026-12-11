@@ -15,6 +15,10 @@ links:
   - "work/2026-12-03-compliance-profile-12207-2026.md"
   - "compliance/README.md"
   - "shared/requirements/traceability.sysml"
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 20
 ---
 
 # Reverse extraction of the requirements that are implied and not written

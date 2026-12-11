@@ -10,6 +10,10 @@ satisfies: [publicTextNamesNoRealSubtenant]
 outcome: change
 links: []
 touches: []
+value: 8
+time-criticality: 3
+risk-reduction: 13
+size: 5
 ---
 
 # Check that public text names no real subtenant

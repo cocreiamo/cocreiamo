@@ -15,6 +15,10 @@ links:
 touches:
   - ".github/workflows/"
   - "infrastructure/"
+value: 20
+time-criticality: 20
+risk-reduction: 13
+size: 8
 ---
 
 # Monorepo: rebind the credentials, the pipeline and the deploys to the monorepo

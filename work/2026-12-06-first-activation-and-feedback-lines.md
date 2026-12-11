@@ -12,6 +12,10 @@ satisfies: [conformanceByProfile]
 links:
   - "work/2026-12-03-analysis-assumptions-validation-criteria-and-activation.md"
   - "strategy/life-cycle-records.md"
+value: 2
+time-criticality: 1
+risk-reduction: 1
+size: 1
 ---
 
 # First activation line and first summary of user feedback

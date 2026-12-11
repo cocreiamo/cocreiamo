@@ -11,6 +11,10 @@ owner: platform
 author: coordinator
 links:
   - 'Jon Udell, InfoWorld, 2026-09-22, "The agent coordination protocol hiding in plain sight: GitHub issues"'
+value: 1
+time-criticality: 1
+risk-reduction: 2
+size: 5
 ---
 
 # Evaluate git-native review and tracking tools

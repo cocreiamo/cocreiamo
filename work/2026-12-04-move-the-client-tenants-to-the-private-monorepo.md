@@ -20,6 +20,10 @@ touches:
     "infrastructure/tenants.enc.yaml",
     "infrastructure/bootstrap/**",
   ]
+value: 13
+time-criticality: 5
+risk-reduction: 13
+size: 13
 ---
 
 # Move the client tenants to the private monorepo

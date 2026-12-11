@@ -17,6 +17,10 @@ touches:
   - "infrastructure/monitoring/**"
   - ".github/workflows/backup.yml"
   - ".github/workflows/audit-log.yml"
+value: 8
+time-criticality: 8
+risk-reduction: 8
+size: 3
 ---
 
 # Only the drift check has a heartbeat: a schedule that stops or runs hours late goes unseen

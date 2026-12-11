@@ -1,0 +1,4 @@
+["flow:check"]
+description = "Check a pull request on its way to main: its base is main (no stack) and, opened by an agent, it is within the limit of work in progress (shared/facts/flow.cue); in GitHub Actions, from the event of the pull request"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/flow-check.ts"'

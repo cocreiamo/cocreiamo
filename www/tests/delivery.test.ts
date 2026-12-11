@@ -7,7 +7,7 @@ import { receiverOrigin } from "../faro/config.ts";
 import { headersFor, telemetryOn } from "../faro/flag.ts";
 
 const site = "_site";
-const on = telemetryOn(process.env);
+const on = await telemetryOn(process.env);
 // The headers the build wrote for the state of the flag.
 const headers = JSON.parse(readFileSync("_headers.json", "utf8")) as Record<
     string,
@@ -94,12 +94,12 @@ test("the committed headers allow the receiver, and the flag off turns the polic
     assert.doesNotMatch(policy(headersFor(committed, false)), /faro/);
 });
 
-test("the flag is on unless TELEMETRY is off", () => {
-    assert.equal(telemetryOn({}), true);
-    assert.equal(telemetryOn({ TELEMETRY: "on" }), true);
-    assert.equal(telemetryOn({ TELEMETRY: "" }), true);
-    assert.equal(telemetryOn({ TELEMETRY: "off" }), false);
-    assert.equal(telemetryOn({ TELEMETRY: " OFF " }), false);
+test("the flag is on unless TELEMETRY is off", async () => {
+    assert.equal(await telemetryOn({}), true);
+    assert.equal(await telemetryOn({ TELEMETRY: "on" }), true);
+    assert.equal(await telemetryOn({ TELEMETRY: "" }), true);
+    assert.equal(await telemetryOn({ TELEMETRY: "off" }), false);
+    assert.equal(await telemetryOn({ TELEMETRY: " OFF " }), false);
 });
 
 test("the CSP allows no inline code, no eval, no wildcard and no foreign script", () => {

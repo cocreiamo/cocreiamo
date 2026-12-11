@@ -15,6 +15,10 @@ touches:
   - "infrastructure/docs/runbooks/pipeline.md"
   - "infrastructure/doors.toml"
   - "infrastructure/docs/runbooks/leaked-credential.md"
+value: 5
+time-criticality: 3
+risk-reduction: 8
+size: 5
 ---
 
 # Automatic blocks of the pipeline have no written break-glass (decision of pull request 94)

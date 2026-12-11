@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["architecture/**", "CONTRIBUTING.md", ".github/**"]
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 2
 ---
 
 # Write the security case and the test policy

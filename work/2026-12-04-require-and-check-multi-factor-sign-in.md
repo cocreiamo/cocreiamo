@@ -14,6 +14,10 @@ links:
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "infrastructure/configured-by-hand.yaml"
   - "work/2026-12-04-inventories-and-a-decommissioning-process.md"
+value: 5
+time-criticality: 3
+risk-reduction: 13
+size: 3
 ---
 
 # DSOMM gap: require and check sign-in with more than one factor

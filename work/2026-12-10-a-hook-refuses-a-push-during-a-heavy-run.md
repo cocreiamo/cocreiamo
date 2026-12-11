@@ -14,6 +14,10 @@ outcome: change
 links: []
 touches:
   - "shared/skills/protecting-heavy-runs/SKILL.md"
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 3
 ---
 
 # A hook refuses a push or a return to draft while the heavy run of that pull request is in progress

@@ -23,6 +23,8 @@ jobs:
       mise-version: 2026.11.16
       folder: shared
       task: test-coverage
+    secrets:
+      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   infrastructure:
     permissions:
       contents: read
@@ -32,6 +34,8 @@ jobs:
       mise-version: 2026.11.16
       folder: infrastructure
       task: test-coverage
+    secrets:
+      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   architecture:
     permissions:
       contents: read
@@ -41,6 +45,8 @@ jobs:
       mise-version: 2026.11.16
       folder: architecture
       task: test-coverage
+    secrets:
+      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
 defaults:
   run:
     shell: bash

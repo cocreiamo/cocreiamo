@@ -25,6 +25,7 @@ actions: {
 	createAppToken:        {uses: "actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc", version: "v3.4.0"}
 	dependencyReview:      {uses: "actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec", version: "v5.0.1", githubApi: true}
 	labeler:               {uses: "actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13", version: "v7.0.0", githubApi: true}
+	trunkUploader:         {uses: "trunk-io/analytics-uploader@6bc623e3c4b7a80d7a35badde2a8e8be1e78605d", version: "v3.0.0"}
 	sbom:                  {uses: "anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56", version: "v0.24.4"}
 	awsCredentials:        {uses: "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5", version: "v6.3.1"}
 	codeqlAnalyze:         {uses: "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5", githubApi: true}

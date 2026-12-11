@@ -16,6 +16,10 @@ touches:
   - "shared/requirements/"
   - "shared/tests/test_model.py"
   - "shared/tests/pending.toml"
+value: 8
+time-criticality: 3
+risk-reduction: 8
+size: 20
 ---
 
 # 54 requirements of shared/ are approved and their only verification is on the pending list

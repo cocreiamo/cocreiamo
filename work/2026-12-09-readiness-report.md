@@ -9,6 +9,10 @@ source: readiness-report
 satisfies: none
 satisfies-reason: "a standing report: it gathers the counts of the gaps and satisfies no requirement by itself"
 outcome: record
+value: 5
+time-criticality: 5
+risk-reduction: 3
+size: 2
 ---
 
 # The weekly readiness report

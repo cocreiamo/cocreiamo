@@ -21,6 +21,10 @@ links:
   - "shared/requirements/requirement-text-avoids-vague-language.sysml"
   - "shared/mise-tasks/requirements/language_tool.py"
   - "architecture/mise.toml"
+value: 3
+time-criticality: 1
+risk-reduction: 3
+size: 8
 ---
 
 # 29148 gap: the qualities of a requirement and of the set are checked

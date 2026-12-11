@@ -14,6 +14,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: [".github/workflows/**"]
+value: 5
+time-criticality: 3
+risk-reduction: 13
+size: 3
 ---
 
 # Turn secret scanning alerts into work records

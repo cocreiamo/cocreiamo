@@ -11,6 +11,10 @@ closed: null
 origin: GitHub issue cocreiamo/infrastructure#17
 labels: []
 satisfies: [spendingReported]
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 1
 ---
 
 # Add a second contact for spending and suspension notices

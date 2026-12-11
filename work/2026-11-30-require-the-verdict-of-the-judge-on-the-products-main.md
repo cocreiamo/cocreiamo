@@ -10,6 +10,10 @@ created: "2026-11-30"
 closed: null
 origin: GitHub issue cocreiamo/infrastructure#101
 labels: []
+value: 5
+time-criticality: 2
+risk-reduction: 5
+size: 2
 ---
 
 # Require the verdict of the judge on the product's main branch, and allow auto-merge

@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-adopt-the-security-workflows-of-the-gap-report.md",
   ]
 touches: [".github/workflows/**"]
+value: 3
+time-criticality: 2
+risk-reduction: 8
+size: 3
 ---
 
 # Move the runner hardening from audit to block

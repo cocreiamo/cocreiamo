@@ -10,6 +10,10 @@ satisfies: [legalTextIsMergedOnlyAfterTheFounderReadsIt]
 outcome: change
 links: []
 touches: []
+value: 8
+time-criticality: 3
+risk-reduction: 13
+size: 2
 ---
 
 # Require the founder's review on legal texts

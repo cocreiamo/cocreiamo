@@ -18,6 +18,10 @@ touches:
   - ".github/workflows/check.yml"
   - ".github/workflows/deploy-build-cache.yml"
   - "shared/tests/test_workflow_shell.py"
+value: 5
+time-criticality: 3
+risk-reduction: 8
+size: 5
 ---
 
 # Shell glue of workflows without a test that makes it fail

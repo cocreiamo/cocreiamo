@@ -17,6 +17,10 @@ touches:
     "shared/bazel/**",
     "shared/mise-tasks/requirements/sysml_reader.py",
   ]
+value: 5
+time-criticality: 5
+risk-reduction: 5
+size: 5
 ---
 
 # Start Bazel from one environment and release idle servers

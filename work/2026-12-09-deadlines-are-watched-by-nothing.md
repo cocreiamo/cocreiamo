@@ -12,6 +12,10 @@ satisfies-reason: "a gap found by the audit of the platform folders; it satisfie
 outcome: change
 links: ["work/2026-12-03-monorepo-rebind-the-pipeline-and-the-deploys.md"]
 touches: ["infrastructure/deadlines.yaml", ".github/workflows/due.yml"]
+value: 13
+time-criticality: 13
+risk-reduction: 13
+size: 3
 ---
 
 # The dates of deadlines.yaml are watched by nothing: the daily scan is disabled

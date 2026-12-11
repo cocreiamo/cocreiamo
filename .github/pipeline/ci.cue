@@ -35,7 +35,8 @@ ciWorkflow: #Workflow & {
 		`affected` job tests in the sandbox of Bazel. The `root` job runs the checks that span the
 		folders, and `required` is the one job the ruleset requires: it passes when every job that ran
 		passed, so a folder is added or renamed without touching the ruleset. It holds no secret and no
-		cloud credential, so it is safe for pull requests from forks.
+		cloud credential, so it is safe for pull requests from forks; the one secret it passes is the key
+		that only uploads test results to Trunk Flaky Tests, which a fork never receives.
 		"""
 	on: {
 		pull_request: {}
@@ -79,6 +80,7 @@ ciWorkflow: #Workflow & {
 			with: {
 				folder:            "."
 				task:              "affected:test"
+				"test-results":    "bazel"
 				arguments:         "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} ${{ needs.changes.outputs.tests }}"
 				"timeout-minutes": 30
 			}
@@ -107,6 +109,7 @@ ciWorkflow: #Workflow & {
 				folder:               "."
 				task:                 "typed:test"
 				arguments:            "--shard=${{ matrix.shard }}/\(_typedTestShards)"
+				"test-results":       "junit"
 				"cache-path":         "shared/.cache/sysml-pilot"
 				"cache-key-variable": "SYSML_PILOT_VERSION"
 				"timeout-minutes":    _folderMinutes

@@ -2,7 +2,9 @@ package pipeline
 
 import (
 	"list"
+
 	"cocreiamo.dev/monorepo/shared/ci"
+	"cocreiamo.dev/monorepo/shared/facts"
 )
 
 // check.yml: sets up the tool runner, installs the tools of one folder from its lock file and runs one task.
@@ -18,8 +20,9 @@ checkReusable: ci.#Reusable & {
 		"cache-key-file":     {type: "string", description: "File whose hash is the end of the cache key (the pin of the tool is in it)", default: "mise.toml"}
 		"cache-key-variable": {type: "string", description: "Name of the cache: the start of its key, as the pinned variable it holds the tool of", default: ""}
 		"timeout-minutes":    {type: "number", description: "The budget of the commit moment on this machine class, in minutes; the job fails beyond it", default: 360}
+		"test-results":       {type: "string", description: "The test results the task writes, uploaded to Trunk Flaky Tests: `junit` (Vitest), `bazel` (the build event file of Bazel), or empty for a task that is not only tests", default: ""}
 	}
-	secrets: {from: "none", names: []}
+	secrets: {from: "repository", names: facts.secretSets.flakyTestsUpload}
 }
 
 // A run on the default branch (a push, or a start by hand from it) is the only one that saves a cache.
@@ -28,6 +31,36 @@ _onDefaultBranch: "(github.event_name == 'push' || github.event_name == 'workflo
 _cacheKey: "${{ runner.os }}-${{ runner.arch }}"
 
 _checkDownloads: #Downloads & {scope: "${{ inputs.folder }}-${{ inputs.task }}"}
+
+// Where a task that only runs tests writes its results (TEST_RESULTS_DIR, read by the Vitest configuration and by affected:test).
+_testResults: "${{ inputs.test-results != '' && format('{0}/.cache/test-results', github.workspace) || '' }}"
+_trunk:       facts.flow.flakyTests
+
+// The tests are run, their results go to Trunk Flaky Tests, and the job fails when a test failed that Trunk does not hold in quarantine, or the task failed with no test failed (the uploader then returns the status of the task). With no collection declared the upload never runs and a failed task fails the job as before; an upload that fails with the tests green (an outage of Trunk) never fails it.
+_flakyTests: [
+	#Use & {
+		id:                  "flaky-tests"
+		name:                "Upload the test results to Trunk Flaky Tests"
+		"if":                "always() && inputs.test-results != '' && steps.task.outcome != 'skipped' && '\(_trunk.testCollection)' != ''"
+		"continue-on-error": true
+		uses:                actions.trunkUploader.uses
+		with: {
+			"org-slug":              _trunk.orgSlug
+			"test-collection-id":    _trunk.testCollection
+			token:                   "${{ secrets.TRUNK_API_KEY }}"
+			"junit-paths":           "${{ inputs.test-results == 'junit' && format('{0}/.cache/test-results/*.xml', github.workspace) || '' }}"
+			"bazel-bep-path":        "${{ inputs.test-results == 'bazel' && format('{0}/.cache/test-results/bazel.json', github.workspace) || '' }}"
+			"previous-step-outcome": "${{ steps.task.outcome }}"
+			"cli-version":           _trunk.cliVersion
+			"trunk-cli-version":     _trunk.trunkCliVersion
+		}
+	},
+	#Run & {
+		name: "Fail on a failure Trunk does not hold in quarantine"
+		"if": "inputs.test-results != '' && steps.task.outcome == 'failure' && steps.flaky-tests.outcome != 'success'"
+		run:  "mise run //:ci:fail -- the tests failed and Trunk Flaky Tests did not hold every failure in quarantine"
+	},
+]
 
 workflows: "check": checkWorkflow
 
@@ -74,7 +107,10 @@ checkWorkflow: #Workflow & {
 		], _checkDownloads.restore, [
 			#Run & {
 				id: "task"
+				// A task that only runs tests may fail and still pass the job: the steps of _flakyTests decide.
+				"continue-on-error": "${{ inputs.test-results != '' }}"
 				env: {
+					TEST_RESULTS_DIR: _testResults
 					WRITE_OUTPUT: "${{ inputs.write-output }}"
 					TASK:         "${{ inputs.task }}"
 					ARGUMENTS:    "${{ inputs.arguments }}"
@@ -86,6 +122,7 @@ checkWorkflow: #Workflow & {
 			},
 			// The Bazel server outlives the task; left running, the runner's cleanup of orphan processes waited on it past the job's limit and the leg was cancelled after its check had passed. A folder without Bazel has no server to stop, which is not a failure.
 			#Run & {"if": "always()", "working-directory": "${{ inputs.folder }}", run: "mise run //:ci:stop-bazel"},
+		], _flakyTests, [
 			#Use & {id: "exports-save", "if": "success() && steps.exports-restore.outputs.cache-hit != 'true' && \(_onDefaultBranch)", uses: actions.cacheSave.uses, with: {path: ".cache/model-exports", key: "${{ steps.exports-restore.outputs.cache-primary-key }}"}},
 		], _checkDownloads.save])
 	}

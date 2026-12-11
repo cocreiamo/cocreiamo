@@ -14,6 +14,10 @@ links:
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "work/2026-12-04-write-the-security-case-and-the-test-policy.md"
   - "architecture/risks/2026-12-03-the-organization-depends-on-one-person.md"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 1
 ---
 
 # DSOMM gap: the people practices for an organization of one person

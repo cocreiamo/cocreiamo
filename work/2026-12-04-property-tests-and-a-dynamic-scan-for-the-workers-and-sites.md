@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["services/**", "www/**"]
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 3
 ---
 
 # Property tests and a dynamic scan for the Workers and the sites

@@ -12,6 +12,10 @@ satisfies: [conformanceByProfile]
 links:
   - "work/2026-12-03-record-integration-anomalies-and-interface-checks.md"
   - "decisions/2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps.md"
+value: 1
+time-criticality: 1
+risk-reduction: 3
+size: 3
 ---
 
 # Check on a schedule the interfaces that two folders share

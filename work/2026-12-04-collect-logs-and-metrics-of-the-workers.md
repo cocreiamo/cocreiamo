@@ -14,6 +14,10 @@ links:
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "work/2026-12-04-security-metrics-and-central-audit-logs.md"
   - "services/build-cache/model/requirements/refusal-names-failed-condition.sysml"
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 8
 ---
 
 # DSOMM gap: logs and metrics of the Workers

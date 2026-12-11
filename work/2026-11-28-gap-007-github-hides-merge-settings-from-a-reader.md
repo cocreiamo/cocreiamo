@@ -10,6 +10,10 @@ created: "2026-11-28"
 closed: null
 origin: gaps.toml GAP-007, moved to a work record on 2026-12-03
 labels: [gap]
+value: 1
+time-criticality: 1
+risk-reduction: 2
+size: 3
 ---
 
 # GAP-007: GitHub shows how a repository merges only to a caller that can write it

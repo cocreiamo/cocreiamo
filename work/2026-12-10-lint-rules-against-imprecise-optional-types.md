@@ -15,6 +15,10 @@ links: []
 touches:
   - ".oxlintrc.json"
   - "shared/skills/modeling-data-types/SKILL.md"
+value: 1
+time-criticality: 1
+risk-reduction: 2
+size: 3
 ---
 
 # Evaluate the lint rules that catch an imprecise optional type, and turn on those that hold

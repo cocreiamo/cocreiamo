@@ -10,6 +10,10 @@ created: "2026-12-03"
 closed: null
 origin: founder decision of 2026-12-03 (monorepo; the repository is created through code)
 labels: []
+value: 13
+time-criticality: 8
+risk-reduction: 8
+size: 2
 ---
 
 # Bring the monorepo repository into service: push its history, enforce its rule, reach it with the Apps

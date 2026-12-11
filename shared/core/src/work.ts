@@ -24,6 +24,20 @@ export const STATES = [
 ] as const;
 export const PRIORITIES = ["high", "normal", "low"] as const;
 export const OUTCOMES = ["change", "record"] as const;
+/** The cost of delay of a record (Weighted Shortest Job First): three weights of the delay and the size of the job. */
+export const COST_OF_DELAY = [
+    "value",
+    "time-criticality",
+    "risk-reduction",
+    "size",
+] as const;
+/** The only numbers a weight or a size takes: a relative estimate, never a measure. */
+export const COST_OF_DELAY_SCALE = [1, 2, 3, 5, 8, 13, 20] as const;
+/** The states of a record still to be done: the ones that carry their cost of delay. */
+export const LIVE_STATES = ["in-progress", "open", "future"] as const;
+export type CostOfDelay = Readonly<
+    Record<(typeof COST_OF_DELAY)[number], (typeof COST_OF_DELAY_SCALE)[number]>
+>;
 export const REQUIRED = [
     "type",
     "state",
@@ -45,6 +59,7 @@ export const OPTIONAL = [
     "source",
     "scope",
     "integration",
+    ...COST_OF_DELAY,
 ] as const;
 export const EXPORTED = ["id", "title", "closed", "origin", "labels"] as const;
 export const LISTS = ["links", "touches", "labels"] as const;
@@ -214,6 +229,7 @@ export interface NewRecord {
     readonly every?: string | undefined;
     readonly source?: string | undefined;
     readonly priority?: string;
+    readonly costOfDelay: CostOfDelay;
     readonly evidence?: string | undefined;
     readonly reason: string;
     readonly note: string;
@@ -231,6 +247,7 @@ export function recordText(r: NewRecord): string {
         `priority: ${r.priority ?? "normal"}`,
         "satisfies: none",
         `satisfies-reason: ${JSON.stringify(r.reason)}`,
+        ...COST_OF_DELAY.map((key) => `${key}: ${r.costOfDelay[key]}`),
     ];
     for (const [key, value] of [
         ["due", r.due],
@@ -317,6 +334,7 @@ export function recordFaults(stem: string, content: string): string[] {
         faults.push(
             `${stem}.md: priority ${quoted(priority)} is not one of ${listOf(PRIORITIES)}`,
         );
+    faults.push(...costOfDelayFaults(stem, fields));
     const outcome = text(fields, "outcome");
     if (
         outcome !== undefined &&
@@ -398,6 +416,62 @@ export function recordsFaults(records: readonly RecordText[]): string[] {
     return records.flatMap(([stem, content]) => recordFaults(stem, content));
 }
 
+// ---- The cost of delay --------------------------------------------------------------
+
+const onScale = (value: FieldValue | undefined): boolean =>
+    typeof value === "string" &&
+    (COST_OF_DELAY_SCALE as readonly number[]).includes(Number(value)) &&
+    String(Number(value)) === value;
+
+/** The faults of the cost of delay of one record: a record still to be done carries all four numbers, and every number is on the scale. */
+export function costOfDelayFaults(stem: string, fields: Fields): string[] {
+    const live = (LIVE_STATES as readonly string[]).includes(
+        String(fields["state"]),
+    );
+    const faults: string[] = [];
+    for (const key of COST_OF_DELAY) {
+        const value = fields[key];
+        if (value === undefined || value === null || value === "") {
+            if (live)
+                faults.push(
+                    `${stem}.md: missing ${key}, one of ${COST_OF_DELAY_SCALE.join(", ")} (the session proposes it, the founder corrects it)`,
+                );
+        } else if (!onScale(value))
+            faults.push(
+                `${stem}.md: ${key} ${JSON.stringify(value)} is not one of ${COST_OF_DELAY_SCALE.join(", ")}`,
+            );
+    }
+    return faults;
+}
+
+/** The cost of delay of a record, or null when it does not carry all four numbers on the scale. */
+export function costOfDelayOf(fields: Fields): CostOfDelay | null {
+    if (!COST_OF_DELAY.every((key) => onScale(fields[key]))) return null;
+    const n = (key: (typeof COST_OF_DELAY)[number]) =>
+        Number(fields[key]) as (typeof COST_OF_DELAY_SCALE)[number];
+    return {
+        value: n("value"),
+        "time-criticality": n("time-criticality"),
+        "risk-reduction": n("risk-reduction"),
+        size: n("size"),
+    };
+}
+
+/**
+ * The cost of delay a generator proposes for work a date brings (due:scan, work:next): the date makes
+ * it time-critical, the size is that of a small job. The session reviews it and the founder corrects it.
+ */
+export const DATED_COST_OF_DELAY: CostOfDelay = {
+    value: 3,
+    "time-criticality": 8,
+    "risk-reduction": 3,
+    size: 2,
+};
+
+/** Weighted Shortest Job First: the cost of delay divided by the size of the job. */
+export const wsjf = (c: CostOfDelay): number =>
+    (c.value + c["time-criticality"] + c["risk-reduction"]) / c.size;
+
 // ---- The index --------------------------------------------------------------------
 
 const STATE_TITLES: Record<WorkState, string> = {
@@ -422,16 +496,23 @@ export function titleOf(stem: string, fields: Fields, body: string): string {
 const escaped = (title: string): string =>
     title.replace(/([\\`*_[\]<>])/g, "\\$1");
 
-/** The text of work/INDEX.md: records grouped by state, then by type, the higher priority first, then by name. */
+/** The text of work/INDEX.md: records grouped by state, each state in the order of Weighted Shortest Job First (the highest first; a record without its cost of delay last), then by name. */
 export function indexText(records: readonly RecordText[]): string {
-    const entries: { stem: string; fields: Fields; title: string }[] = [];
+    const entries: {
+        stem: string;
+        fields: Fields;
+        title: string;
+        score: number | null;
+    }[] = [];
     for (const [stem, content] of records) {
         const parsed = parse(content);
         if (parsed === null) continue;
+        const cost = costOfDelayOf(parsed.fields);
         entries.push({
             stem,
             fields: parsed.fields,
             title: titleOf(stem, parsed.fields, parsed.body),
+            score: cost === null ? null : wsjf(cost),
         });
     }
     const lines = [INDEX_MARKER, "", "# Work index", ""];
@@ -439,37 +520,24 @@ export function indexText(records: readonly RecordText[]): string {
         const inState = entries.filter((e) => e.fields["state"] === state);
         if (inState.length === 0) continue;
         lines.push(`## ${STATE_TITLES[state]}`, "");
-        for (const kind of TYPES) {
-            const ofKind = inState.filter((e) => e.fields["type"] === kind);
-            if (ofKind.length === 0) continue;
-            const words = kind.replace(/-/g, " ");
+        const sorted = inState.toSorted(
+            (a, b) =>
+                (b.score ?? -1) - (a.score ?? -1) ||
+                (a.stem < b.stem ? -1 : a.stem > b.stem ? 1 : 0),
+        );
+        for (const { stem, fields, title, score } of sorted) {
+            const detail = [
+                ...(score === null ? [] : [`WSJF ${score.toFixed(1)}`]),
+                String(fields["type"]),
+                `owner ${String(fields["owner"])}`,
+            ];
+            if (text(fields, "assignee"))
+                detail.push(`assignee ${text(fields, "assignee")}`);
             lines.push(
-                `### ${words.charAt(0).toUpperCase()}${words.slice(1)}`,
-                "",
+                `- [${escaped(title)}](${stem}.md): ${detail.join(", ")}`,
             );
-            const rank = (e: { fields: Fields }): number => {
-                const i = (PRIORITIES as readonly string[]).indexOf(
-                    String(e.fields["priority"]),
-                );
-                return i < 0 ? 1 : i;
-            };
-            const sorted = ofKind.toSorted(
-                (a, b) =>
-                    rank(a) - rank(b) ||
-                    (a.stem < b.stem ? -1 : a.stem > b.stem ? 1 : 0),
-            );
-            for (const { stem, fields, title } of sorted) {
-                const detail = [`owner ${String(fields["owner"])}`];
-                if (text(fields, "priority"))
-                    detail.push(`priority ${text(fields, "priority")}`);
-                if (text(fields, "assignee"))
-                    detail.push(`assignee ${text(fields, "assignee")}`);
-                lines.push(
-                    `- [${escaped(title)}](${stem}.md): ${detail.join(", ")}`,
-                );
-            }
-            lines.push("");
         }
+        lines.push("");
     }
     return `${lines.join("\n").replace(/\n+$/, "")}\n`;
 }
@@ -713,6 +781,7 @@ export function nextRecords(
                 every,
                 source,
                 priority: text(fields, "priority") ?? "normal",
+                costOfDelay: costOfDelayOf(fields) ?? DATED_COST_OF_DELAY,
                 evidence: "The previous occurrence was closed; see its record.",
                 reason: "a recurring record repeats the work of the one it follows",
                 note: `opened by work:next after ${stem} was closed`,

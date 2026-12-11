@@ -13,6 +13,10 @@ links:
   - "work/2026-12-06-compliance-profile-29148-2018.md"
   - "shared/requirements/requirements-model.md"
   - "shared/requirements/every-requirement-verified.sysml"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 3
 ---
 
 # 29148 gap: verification methods beyond the automated test

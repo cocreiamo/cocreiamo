@@ -15,6 +15,10 @@ links: []
 touches:
   - "architecture/decisions/"
   - "shared/tests/test_records.py"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 3
 ---
 
 # applied_in of 52 decisions names 60 paths that resolve nowhere

@@ -11,6 +11,10 @@ created: "2026-12-06"
 satisfies: [conformanceByProfile]
 links:
   - "work/2026-12-03-give-every-repository-a-place-for-design.md"
+value: 1
+time-criticality: 1
+risk-reduction: 2
+size: 3
 ---
 
 # Check the allocation of requirements to the design of a folder

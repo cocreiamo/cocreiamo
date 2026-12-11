@@ -12,6 +12,10 @@ satisfies-reason: "a gap found by the audit of the platform folders; it satisfie
 outcome: change
 links: ["work/2026-12-04-releases-carry-provenance-an-sbom-and-a-signature.md"]
 touches: ["releases/**", ".github/workflows/publish.yml"]
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 8
 ---
 
 # The release folder has no requirements, and its workflow and rollback are untested

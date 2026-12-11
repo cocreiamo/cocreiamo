@@ -1,7 +1,11 @@
-// The feature flag of the collector: on unless TELEMETRY is "off".
+import { isOn } from "../../shared/core/src/flags.ts";
+
+// The feature flag of the collector, `www-telemetry` of shared/facts/flags.cue, read through OpenFeature:
+// on unless the build sets TELEMETRY to "off".
 export const telemetryOn = (
     env: Readonly<Record<string, string | undefined>>,
-): boolean => env["TELEMETRY"]?.trim().toLowerCase() !== "off";
+): Promise<boolean> =>
+    isOn("www-telemetry", { "www-telemetry": env["TELEMETRY"] ?? "" });
 
 // The headers of the site for a state of the flag: with the collector off, the policy allows no connection.
 export type Headers = Readonly<Record<string, string>>;

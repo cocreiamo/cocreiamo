@@ -16,6 +16,10 @@ touches:
   - ".github/workflows/audit-log.yml"
   - ".github/workflows/updates.yml"
   - "infrastructure/tests/repository/**"
+value: 8
+time-criticality: 8
+risk-reduction: 8
+size: 5
 ---
 
 # A failed scheduled run of the infrastructure opens no work item; only the drift check does

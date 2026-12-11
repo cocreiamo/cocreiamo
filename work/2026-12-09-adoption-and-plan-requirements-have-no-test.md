@@ -14,6 +14,10 @@ links: []
 touches:
   - "infrastructure/tests/repository/**"
   - "infrastructure/requirements/**"
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 3
 ---
 
 # Requirements R10, R22, R23, R24 and R27 (state in clear, adoption, plan detail) are claimed without a test

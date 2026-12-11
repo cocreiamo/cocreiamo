@@ -16,6 +16,10 @@ touches:
   - "shared/AGENTS.md"
   - "shared/tests/test_standards.py"
   - "shared/requirements/core-within-budget.sysml"
+value: 3
+time-criticality: 3
+risk-reduction: 3
+size: 2
 ---
 
 # shared/AGENTS.md is 188 bytes over its 6000-byte budget, the alert is a pytest warning, and its companion cannot fail

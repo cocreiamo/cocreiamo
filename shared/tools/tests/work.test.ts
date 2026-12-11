@@ -5,10 +5,11 @@ import { join } from "node:path";
 
 import { expect } from "vitest";
 
-import { verifies } from "../../core/src/testing.ts";
+import { fitness, verifies } from "../../core/src/testing.ts";
 import {
     claim,
     claimedText,
+    costOfDelayFaults,
     indexFaults,
     indexText,
     parse,
@@ -27,6 +28,10 @@ created: "2026-12-03"
 priority: high
 links: []
 touches: []
+value: 8
+time-criticality: 3
+risk-reduction: 5
+size: 2
 ---
 
 # A title
@@ -142,6 +147,54 @@ verifies(
         expect(expected).toContain("[A title](2026-12-03-a-title.md)");
     },
 );
+
+const fieldsOf = (text: string) => parse(text)?.fields ?? {};
+
+fitness("liveWorkRecordsCarryTheirCostOfDelay", {
+    check: (records: readonly (readonly [string, string])[]) => {
+        const faults = records.flatMap(([stem, text]) =>
+            costOfDelayFaults(stem, fieldsOf(text)),
+        );
+        // The index lists each state in WSJF order: the record of the higher score comes first.
+        const index = indexText(records);
+        const order = records
+            .map(([stem]) => index.indexOf(`(${stem}.md)`))
+            .filter((at) => at >= 0);
+        if (order.some((at, i) => i > 0 && at < (order[i - 1] ?? 0)))
+            faults.push("the index is not in WSJF order");
+        return faults;
+    },
+    conforming: [
+        // WSJF (8 + 3 + 5) / 2 = 8, before (8 + 3 + 5) / 8 = 2.
+        [STEM, GOOD],
+        ["2026-12-03-b", GOOD.replace("size: 2", "size: 8")],
+        // A closed record carries no cost of delay.
+        [
+            "2026-12-03-c",
+            GOOD.replace("state: open", "state: done").replace(
+                /value: 8\ntime-criticality: 3\nrisk-reduction: 5\nsize: 2\n/,
+                "",
+            ),
+        ],
+    ],
+    violating: {
+        // The record of WSJF 2 is given before the one of WSJF 8, which the index lists first.
+        input: [
+            ["2026-12-03-b", GOOD.replace("size: 2", "size: 8")],
+            [STEM, GOOD],
+            ["2026-12-03-d", GOOD.replace("value: 8\n", "")],
+            [
+                "2026-12-03-e",
+                GOOD.replace("risk-reduction: 5", "risk-reduction: 4"),
+            ],
+        ],
+        violations: [
+            "2026-12-03-d.md: missing value, one of 1, 2, 3, 5, 8, 13, 20 (the session proposes it, the founder corrects it)",
+            '2026-12-03-e.md: risk-reduction "4" is not one of 1, 2, 3, 5, 8, 13, 20',
+            "the index is not in WSJF order",
+        ],
+    },
+});
 
 /** Runs a program and returns its output; throws when it fails. */
 function succeed(

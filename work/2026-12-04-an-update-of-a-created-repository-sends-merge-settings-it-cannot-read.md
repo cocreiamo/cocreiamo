@@ -17,6 +17,10 @@ links:
     "infrastructure/repositories.json",
   ]
 touches: ["infrastructure/source-control/repositories.tf"]
+value: 8
+time-criticality: 8
+risk-reduction: 8
+size: 3
 ---
 
 # An update of a created repository sends merge settings it cannot read

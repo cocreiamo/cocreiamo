@@ -1,10 +1,9 @@
 ["static:check"]
-description = "Run every check but the tests: the model, the register of lots, the language, the flaky register, the series, the trace and the set"
+description = "Run every check but the tests: the model, the register of lots, the language, the series, the trace and the set"
 depends = [
   "model:check",
   "lots:check",
   "requirements:language",
-  "flaky:check",
   "metrics:series-check",
   "requirements:check-trace",
   "requirements:check-set",

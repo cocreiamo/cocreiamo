@@ -16,6 +16,10 @@ touches:
   - "shared/mise-tasks/work/work_tool.py"
   - "shared/tests/test_work.py"
   - "work/2026-12-03-operating-model-02-autonomous-identity-a-github-app-per-role.md"
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 2
 ---
 
 # The work check does not resolve satisfies: items 02, 05 and 22 cite requirements that are not in a repository model
