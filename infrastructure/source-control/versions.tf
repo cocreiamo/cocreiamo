@@ -6,6 +6,12 @@ terraform {
       source  = "integrations/github"
       version = "6.13.0"
     }
+    # The github provider has no resource for private vulnerability reporting
+    # (checked in 6.13.0): the platform's interface sets it.
+    restapi = {
+      source  = "mastercard/restapi"
+      version = "3.0.0"
+    }
   }
 }
 
@@ -22,4 +28,16 @@ provider "github" {
   owner = local.organization
 
   app_auth {}
+}
+
+# The same App, through the token the pipeline puts in REST_API_BEARER
+# (pipeline/lib.ts, restBearer): it reads when a plan is made, it changes
+# when a plan is applied.
+provider "restapi" {
+  uri                  = "https://api.github.com"
+  write_returns_object = false
+  headers = {
+    Accept                 = "application/vnd.github+json"
+    "X-GitHub-Api-Version" = "2022-11-28"
+  }
 }
