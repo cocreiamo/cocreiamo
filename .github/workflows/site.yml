@@ -114,11 +114,13 @@ jobs:
         with:
           working-directory: ${{ inputs.working-directory }}
           folder: ${{ inputs.folder }}
+          pin: ${{ hashFiles('.cache/tools/services/sites/src/lighthouse.ts') }}
       - if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''
         uses: ./.cache/tools/services/sites/lighthouse
         with:
           working-directory: ${{ inputs.working-directory }}
           warm: "true"
+          pin: ${{ hashFiles('.cache/tools/services/sites/src/lighthouse.ts') }}
       - if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

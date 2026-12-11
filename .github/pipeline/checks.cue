@@ -291,12 +291,17 @@ wwwSiteWorkflow: #Workflow & {
 // runs the budgets of Lighthouse once; a push to the default branch only builds and publishes what the pull request
 // already judged (the bucket's token is in an Environment that only the default branch enters). The tools are
 // downloaded once: the packages by the hash of the lock files, Lighthouse by the hash of the file that pins it.
-_siteIsRelease: _onDefaultBranch
+_siteIsRelease:     _onDefaultBranch
 _siteIsPullRequest: "github.event_name == 'pull_request'"
-_siteDirectory: "${{ inputs.working-directory }}"
-_siteFolder:    "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}"
-_siteHeaders:   "${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}"
-_siteHasBudgets: "hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''"
+_siteDirectory:     "${{ inputs.working-directory }}"
+_siteFolder:        "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}"
+_siteHeaders:       "${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}"
+_siteHasBudgets:    "hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''"
+_siteToolsPath:     ".cache/tools"
+
+// hashFiles reads only paths relative to the workspace, so the key of the Lighthouse cache is hashed here, where the
+// path of the tools is known, and not in the action from its own absolute path.
+_siteLighthousePin: "${{ hashFiles('\(_siteToolsPath)/services/sites/src/lighthouse.ts') }}"
 
 // The actions of services/sites, from the commit of the run or the one a caller of another repository pins. Only what a site's job reads is fetched: the actions, the typed command, the root package.json and lock that npm ci reads as one workspace, and the one file of the shared core it starts programs with.
 _siteTools: #Use & {
@@ -304,7 +309,7 @@ _siteTools: #Use & {
 	with: {
 		repository:                  "cocreiamo/cocreiamo"
 		ref:                         "${{ inputs.tools-ref || github.sha }}"
-		path:                        ".cache/tools"
+		path:                        _siteToolsPath
 		"sparse-checkout":           "/.node-version\n/package.json\n/package-lock.json\n/services/sites/\n/shared/core/package.json\n/shared/core/src/process.ts\n"
 		"sparse-checkout-cone-mode": false
 		"persist-credentials":       false
@@ -323,7 +328,7 @@ siteWorkflow: #Workflow & {
 		branch enters, so a workflow of a branch cannot publish. The standard and the exact caller are in
 		`skills/keeping-a-site-repository/SKILL.md`; the steps are the actions of services/sites.
 		"""
-	on:          {}
+	on: {}
 	permissions: contents: "read"
 	accepts: ["self-repository"]
 	jobs: {
@@ -346,13 +351,13 @@ siteWorkflow: #Workflow & {
 					hosts:   "${{ inputs.hosts != '' && hashFiles(format('{0}/{1}', inputs.working-directory, inputs.hosts)) != '' && format('{0}/{1}', inputs.working-directory, inputs.hosts) || '' }}"
 				}},
 				// The budgets run once, on a pull request alone.
-				#Use & {"if": "\(_siteIsPullRequest) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, folder: "${{ inputs.folder }}"}},
+				#Use & {"if": "\(_siteIsPullRequest) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, folder: "${{ inputs.folder }}", pin: _siteLighthousePin}},
 				// The default branch is the only one that saves the cache of the tool, so it fills it when it is empty.
-				#Use & {"if": "\(_siteIsRelease) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, warm: "true"}},
+				#Use & {"if": "\(_siteIsRelease) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, warm: "true", pin: _siteLighthousePin}},
 				// What is published is what was built: the job that publishes builds nothing.
 				#Use & {"if": _siteIsRelease, uses: actions.uploadArtifact.uses, with: {
-					name: "site"
-					path: "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}\n${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || inputs.working-directory }}\n"
+					name:                   "site"
+					path:                   "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}\n${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || inputs.working-directory }}\n"
 					"include-hidden-files": true
 					"if-no-files-found":    "error"
 					"retention-days":       1
@@ -389,7 +394,7 @@ siteWorkflow: #Workflow & {
 			needs:          ["publish"]
 			when:           "${{ inputs.status }}"
 			timeoutMinutes: 5
-			permissions: {contents: "read", "id-token": "write"}
+			permissions:    {contents: "read", "id-token": "write"}
 			steps: [
 				harden,
 				#Use & {uses: actions.checkout.uses, with: {"persist-credentials": false, "sparse-checkout": "${{ inputs.working-directory }}/status.toml", "sparse-checkout-cone-mode": false}},

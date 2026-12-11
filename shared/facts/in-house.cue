@@ -58,46 +58,46 @@ _seed: #UnderReview & {
 }
 
 inHouse: {
-	".github/tools/src/bin/ci-cache-key.ts":                              _seed & {purpose: "The typed command ci-cache-key of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/ci-run-task.ts":                               _seed & {purpose: "The typed command ci-run-task of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/ci-stop-bazel.ts":                             _seed & {purpose: "The typed command ci-stop-bazel of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-comment.ts":                          _seed & {purpose: "The typed command pipeline-comment of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-handover.ts":                         _seed & {purpose: "The typed command pipeline-handover of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pipeline-summary.ts":                          _seed & {purpose: "The typed command pipeline-summary of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/pull-request-adopt.ts":                        _seed & {purpose: "The typed command pull-request-adopt of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-copy.ts":                              _seed & {purpose: "The typed command release-copy of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-describe.ts":                          _seed & {purpose: "The typed command release-describe of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/release-sign.ts":                              _seed & {purpose: "The typed command release-sign of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/trivy-scan.ts":                                _seed & {purpose: "The typed command trivy-scan of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-deploy.ts":                             _seed & {purpose: "The typed command worker-deploy of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-rollback.ts":                           _seed & {purpose: "The typed command worker-rollback of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/worker-smoke.ts":                              _seed & {purpose: "The typed command worker-smoke of .github/tools; purpose to be written by the census"}
-	".github/tools/src/bin/zap-targets.ts":                               _seed & {purpose: "The typed command zap-targets of .github/tools; purpose to be written by the census"}
-	"architecture/tools/src/bin/model-sources.ts":                        _seed & {purpose: "The typed command model-sources of architecture/tools; purpose to be written by the census"}
-	"architecture/tools/src/bin/monthly-review.ts":                       _seed & {purpose: "The typed command monthly-review of architecture/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/adopt-draft.ts":                        _seed & {purpose: "The typed command adopt-draft of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts":               _seed & {purpose: "The typed command audit-fetch-edge-log of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/bootstrap.ts":                          _seed & {purpose: "The typed command bootstrap of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-inputs.ts":              _seed & {purpose: "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/cells-generate-scaffold.ts":            _seed & {purpose: "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/caches-prepare.ts":                     _seed & {purpose: "Creates the cache folders the [env] of infrastructure/mise.toml names, which OpenTofu refuses to start without"}
-	"infrastructure/tools/src/bin/code-test.ts":                          _seed & {purpose: "The typed command code-test of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/generate.ts":                           _seed & {purpose: "The typed command generate of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/inventory-show.ts":                     _seed & {purpose: "The typed command inventory-show of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-apply.ts":                     _seed & {purpose: "The typed command pipeline-apply of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-apps.ts":                      _seed & {purpose: "The typed command pipeline-apps of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-classify.ts":                  _seed & {purpose: "The typed command pipeline-classify of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-drift-report.ts":              _seed & {purpose: "The typed command pipeline-drift-report of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-handover.ts":                  _seed & {purpose: "The typed command pipeline-handover of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-heartbeat.ts":                 _seed & {purpose: "The typed command pipeline-heartbeat of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-leak-check.ts":                _seed & {purpose: "The typed command pipeline-leak-check of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-plan.ts":                      _seed & {purpose: "The typed command pipeline-plan of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-show-diagnostics.ts":          _seed & {purpose: "The typed command pipeline-show-diagnostics of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/pipeline-update-token-permissions.ts":  _seed & {purpose: "The typed command pipeline-update-token-permissions of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/plan-show.ts":                          _seed & {purpose: "The typed command plan-show of infrastructure/tools; purpose to be written by the census"}
-	"infrastructure/tools/src/bin/secrets-set.ts":                        _seed & {purpose: "The typed command secrets-set of infrastructure/tools; purpose to be written by the census"}
-	"releases/tools/src/bin/copy.ts":                                     _seed & {purpose: "The typed command copy of releases/tools; purpose to be written by the census"}
-	"services/build-cache/src/index.ts":                                  _seed & {purpose: "The Worker of services/build-cache; purpose to be written by the census"}
+	".github/tools/src/bin/ci-cache-key.ts":                             _seed & {purpose: "The typed command ci-cache-key of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/ci-run-task.ts":                              _seed & {purpose: "The typed command ci-run-task of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/ci-stop-bazel.ts":                            _seed & {purpose: "The typed command ci-stop-bazel of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pipeline-comment.ts":                         _seed & {purpose: "The typed command pipeline-comment of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pipeline-handover.ts":                        _seed & {purpose: "The typed command pipeline-handover of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pipeline-summary.ts":                         _seed & {purpose: "The typed command pipeline-summary of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/pull-request-adopt.ts":                       _seed & {purpose: "The typed command pull-request-adopt of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/release-copy.ts":                             _seed & {purpose: "The typed command release-copy of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/release-describe.ts":                         _seed & {purpose: "The typed command release-describe of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/release-sign.ts":                             _seed & {purpose: "The typed command release-sign of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/trivy-scan.ts":                               _seed & {purpose: "The typed command trivy-scan of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/worker-deploy.ts":                            _seed & {purpose: "The typed command worker-deploy of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/worker-rollback.ts":                          _seed & {purpose: "The typed command worker-rollback of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/worker-smoke.ts":                             _seed & {purpose: "The typed command worker-smoke of .github/tools; purpose to be written by the census"}
+	".github/tools/src/bin/zap-targets.ts":                              _seed & {purpose: "The typed command zap-targets of .github/tools; purpose to be written by the census"}
+	"architecture/tools/src/bin/model-sources.ts":                       _seed & {purpose: "The typed command model-sources of architecture/tools; purpose to be written by the census"}
+	"architecture/tools/src/bin/monthly-review.ts":                      _seed & {purpose: "The typed command monthly-review of architecture/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/adopt-draft.ts":                       _seed & {purpose: "The typed command adopt-draft of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/audit-fetch-edge-log.ts":              _seed & {purpose: "The typed command audit-fetch-edge-log of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/bootstrap.ts":                         _seed & {purpose: "The typed command bootstrap of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/cells-generate-inputs.ts":             _seed & {purpose: "The typed command cells-generate-inputs of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/cells-generate-scaffold.ts":           _seed & {purpose: "The typed command cells-generate-scaffold of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/caches-prepare.ts":                    _seed & {purpose: "Creates the cache folders the [env] of infrastructure/mise.toml names, which OpenTofu refuses to start without"}
+	"infrastructure/tools/src/bin/code-test.ts":                         _seed & {purpose: "The typed command code-test of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/generate.ts":                          _seed & {purpose: "The typed command generate of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/inventory-show.ts":                    _seed & {purpose: "The typed command inventory-show of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-apply.ts":                    _seed & {purpose: "The typed command pipeline-apply of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-apps.ts":                     _seed & {purpose: "The typed command pipeline-apps of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-classify.ts":                 _seed & {purpose: "The typed command pipeline-classify of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-drift-report.ts":             _seed & {purpose: "The typed command pipeline-drift-report of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-handover.ts":                 _seed & {purpose: "The typed command pipeline-handover of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-heartbeat.ts":                _seed & {purpose: "The typed command pipeline-heartbeat of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-leak-check.ts":               _seed & {purpose: "The typed command pipeline-leak-check of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-plan.ts":                     _seed & {purpose: "The typed command pipeline-plan of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-show-diagnostics.ts":         _seed & {purpose: "The typed command pipeline-show-diagnostics of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-update-token-permissions.ts": _seed & {purpose: "The typed command pipeline-update-token-permissions of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/plan-show.ts":                         _seed & {purpose: "The typed command plan-show of infrastructure/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/secrets-set.ts":                       _seed & {purpose: "The typed command secrets-set of infrastructure/tools; purpose to be written by the census"}
+	"releases/tools/src/bin/copy.ts":                                    _seed & {purpose: "The typed command copy of releases/tools; purpose to be written by the census"}
+	"services/build-cache/src/index.ts":                                 _seed & {purpose: "The Worker of services/build-cache; purpose to be written by the census"}
 	"services/sites/bin/site.ts": {
 		verdict:    "build"
 		owner_role: "platform"

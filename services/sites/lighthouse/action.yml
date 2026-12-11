@@ -13,6 +13,9 @@ inputs:
     description: Download the tool and run nothing ("true" or "false"); for the default branch, which is the only one that saves the cache.
     required: false
     default: "false"
+  pin:
+    description: The hash of src/lighthouse.ts, which pins the version of the tool; the caller hashes it, because hashFiles reads only paths relative to the workspace.
+    required: true
 
 runs:
   using: composite
@@ -22,7 +25,7 @@ runs:
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.npm/_npx
-        key: lighthouse-${{ runner.os }}-${{ hashFiles(format('{0}/../src/lighthouse.ts', github.action_path)) }}
+        key: lighthouse-${{ runner.os }}-${{ inputs.pin }}
     - if: steps.tool.outputs.cache-hit != 'true' || inputs.warm != 'true'
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
