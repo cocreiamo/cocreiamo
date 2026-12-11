@@ -7,7 +7,7 @@ export default defineConfig({
             include: ["src/**"],
             reportsDirectory: ".cache/coverage",
             reporter: ["text-summary", "json-summary"],
-            thresholds: { statements: 79 },
+            thresholds: { statements: 79, autoUpdate: true },
         },
         testTimeout: 120_000,
         include: ["tests/**/*.test.ts"],

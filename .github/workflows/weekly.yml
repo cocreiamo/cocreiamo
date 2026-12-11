@@ -73,3 +73,6 @@ jobs:
       folder: .
       mise-version: 2026.11.16
       task: branches:check-age
+defaults:
+  run:
+    shell: bash

@@ -70,3 +70,6 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           BACKUP_AGE_RECIPIENT: ${{ vars.BACKUP_AGE_RECIPIENT }}
         run: mise run //shared:github:export-backup
+defaults:
+  run:
+    shell: bash

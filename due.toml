@@ -1,3 +1,7 @@
 # Where the scan reads the deadlines register of this repository (shared/mise-tasks/due/due_scan.py).
 [deadlines]
 file = "infrastructure/deadlines.yaml"
+
+# The entries of the inventory of what is configured by hand are due on their next_check.
+[configured-by-hand]
+file = "infrastructure/configured-by-hand.yaml"

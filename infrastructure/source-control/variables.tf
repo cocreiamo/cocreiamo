@@ -60,3 +60,75 @@ variable "break_glass_bypass_mode" {
     error_message = "The owners bypass a rule only in the mode pull_request: `always` is a standing way past it and `exempt` leaves no entry in the log."
   }
 }
+
+variable "forks" {
+  description = "The forks of third-party projects the organization keeps, each by the name of its upstream, which is the name it carries on the platform and the id of its import"
+  type        = set(string)
+  default = [
+    "Backlog.md",
+    "IvorySQL",
+    "cnpg-plugin-pgbackrest",
+    "distribution",
+    "dpv",
+    "ivorysql_docs",
+    "keycloak",
+    "keycloak-phone-provider",
+    "loki",
+    "mailpit",
+    "mimir",
+    "openbao",
+    "opentofu",
+    "packages.groonga.org",
+    "pg-schema-diff",
+    "pg_oidc_validator",
+    "pgbackrest",
+    "pgnodemx",
+    "pgroonga",
+    "pgvector",
+    "postgres",
+    "postgrest",
+    "postgrest-openapi",
+    "pyroscope",
+    "refine",
+    "terraform-provider-keycloak",
+    "terraform-provider-postgresql",
+    "terraform-provider-vault",
+    "yarp",
+  ]
+}
+
+variable "adopted_forks" {
+  description = "The members of var.forks that already exist and are imported into the state by the plan"
+  type        = set(string)
+  default = [
+    "Backlog.md",
+    "IvorySQL",
+    "cnpg-plugin-pgbackrest",
+    "distribution",
+    "dpv",
+    "ivorysql_docs",
+    "keycloak",
+    "keycloak-phone-provider",
+    "loki",
+    "mailpit",
+    "mimir",
+    "openbao",
+    "opentofu",
+    "packages.groonga.org",
+    "pg-schema-diff",
+    "pg_oidc_validator",
+    "pgbackrest",
+    "pgnodemx",
+    "pgroonga",
+    "pgvector",
+    "postgres",
+    "postgrest",
+    "postgrest-openapi",
+    "pyroscope",
+    "refine",
+    "terraform-provider-keycloak",
+    "terraform-provider-postgresql",
+    "terraform-provider-vault",
+    "yarp",
+  ]
+}

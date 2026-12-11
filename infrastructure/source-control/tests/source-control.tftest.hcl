@@ -10,6 +10,7 @@ variables {
 
   # A simulated provider cannot import.
   adopted_repositories = []
+  adopted_forks        = []
 }
 
 # Part of R21: a job gets no more than it asks for.
@@ -474,4 +475,30 @@ run "test_a_bypass_mode_exempt_is_refused" {
   }
 
   expect_failures = [var.break_glass_bypass_mode]
+}
+
+# The forks the organization keeps are declared by the code, each under the
+# name of its upstream (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream),
+# and none is ever destroyed by a plan.
+run "every_fork_is_declared_by_the_code" {
+  command = plan
+
+  assert {
+    condition     = length(github_repository.fork) == 29
+    error_message = "The 29 forks of the organization must be declared."
+  }
+
+  assert {
+    condition     = alltrue([for key, fork in github_repository.fork : fork.name == key])
+    error_message = "A fork must carry the name of its upstream."
+  }
+}
+
+run "no_fork_name_is_a_prefixed_name" {
+  command = plan
+
+  assert {
+    condition     = length([for key in var.forks : key if startswith(key, "anima-")]) == 0
+    error_message = "A fork carries the name of its upstream, never a product prefix."
+  }
 }

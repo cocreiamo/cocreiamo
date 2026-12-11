@@ -49,12 +49,9 @@ depends = ["//:typed:install"]
 run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools -- --maxWorkers 4"
 
 [tasks.test-coverage]
-description = "Run every test of this folder with the coverage of the statements of tools/src; fails below the floor of vitest.config.ts. Slow: not part of check; the coverage workflow runs it, with the ratchet"
+description = "Run every test of this folder with the coverage of the statements of tools/src; fails below the floor of vitest.config.ts. Slow: not part of check; the coverage workflow runs it. Vitest rewrites the floor when the measure rises (thresholds.autoUpdate)"
 depends = ["//:typed:install"]
-run = [
-  "npm run coverage --workspace tools",
-  'node "{{config_root}}/tools/src/bin/ratchet.ts" vitest tools/.cache/coverage/coverage-summary.json tools/vitest.config.ts',
-]
+run = ["npm run coverage --workspace tools"]
 
 [tasks.setup]
 description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
@@ -236,6 +233,12 @@ description = "Mirror a component folder from its green ref to its public reposi
 depends = ["//:typed:install"]
 tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }
 run = 'node "{{config_root}}/tools/src/bin/components-update-mirror.ts"'
+
+[tasks."snapshots:update"]
+description = "Refresh a snapshot of third_party/ from its fork with Copybara and rewrite its METADATA.toml (no name, or --check: compare the forks of shared/facts/third-party.cue with every METADATA.toml)"
+depends = ["//:typed:install"]
+tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }
+run = 'node "{{config_root}}/tools/src/bin/third-party-update.ts"'
 
 [tasks."github:export-backup"]
 description = "Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest; checked, then encrypted with age before upload"

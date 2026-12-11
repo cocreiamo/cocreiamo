@@ -25,3 +25,6 @@ jobs:
       PREVIEW_R2_ACCOUNT_ID: ${{ secrets.PREVIEW_R2_ACCOUNT_ID }}
       PREVIEW_R2_ACCESS_KEY_ID: ${{ secrets.PREVIEW_R2_ACCESS_KEY_ID }}
       PREVIEW_R2_SECRET_ACCESS_KEY: ${{ secrets.PREVIEW_R2_SECRET_ACCESS_KEY }}
+defaults:
+  run:
+    shell: bash

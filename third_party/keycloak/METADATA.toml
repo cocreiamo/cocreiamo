@@ -3,7 +3,7 @@
 upstream = "https://github.com/keycloak/keycloak"
 upstream_ref = "main"
 upstream_commit = "cac9f50d01bbe32e398e8008d148391945b2770e"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-keycloak"
+fork = "https://github.com/cocreiamo/keycloak"
 fork_ref = "main"
 fork_commit = "cac9f50d01bbe32e398e8008d148391945b2770e"
 license = "Apache-2.0"  # SPDX, read from the upstream licence files kept in this folder

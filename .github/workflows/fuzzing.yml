@@ -66,3 +66,6 @@ jobs:
           mode: ${{ github.event_name == 'pull_request' && 'code-change' || 'batch' }}
           fuzz-seconds: ${{ github.event_name == 'pull_request' && 300 || 1800 }}
           output-sarif: true
+defaults:
+  run:
+    shell: bash

@@ -68,3 +68,6 @@ jobs:
           path: dora.md
           if-no-files-found: error
           retention-days: 7
+defaults:
+  run:
+    shell: bash

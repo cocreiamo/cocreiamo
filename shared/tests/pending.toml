@@ -68,7 +68,6 @@ pending = [
   "test_code_scanning_runs_on_every_change_and_weekly",
   "test_whole_history_is_scanned_for_secrets_on_schedule",
   "test_builds_share_a_remote_cache_and_run_only_affected_targets",
-  "test_third_party_snapshots_are_refreshed_from_upstream",
   "test_dependency_updates_are_proposed_automatically",
   "test_links_in_documents_resolve",
   "test_hosted_runs_restrict_outbound_traffic",

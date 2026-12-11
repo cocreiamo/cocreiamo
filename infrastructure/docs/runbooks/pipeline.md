@@ -49,8 +49,13 @@ the run again.
 
 ## When a job fails
 
-The log of the job says which unit failed and nothing else. Read the rest
-with `mise run plan:show -- <id>`.
+The log of the job ends with one error line for each cause: the unit whose plan
+failed, the Apps that differ from their files (an App installed before its file
+is merged, or a file whose App does not exist yet), or the stage that stopped
+the run (sign-in, credentials, planning, sealing, summary). Read the detail of a
+unit with `mise run plan:show -- <id>`. The plan of a pull request is part of
+the check `required`, so a red plan blocks the merge, in the queue too; a change
+no plan reads, a push and a pull request from a fork pass saying why.
 
 ## Answer a drift pull request
 
