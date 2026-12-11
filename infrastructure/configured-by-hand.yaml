@@ -84,6 +84,24 @@ created_by_hand_to_import:
     exit: "none: adopted by the code where the provider allows it; the rest is gap 7 and 9"
 
 cloudflare:
+  - what: the value of the token 'sso-break-glass' of the account, which only turns the single sign-on of the dashboard off, kept offline by the founder; the token itself is declared and adopted by code (access/), only its value is by hand
+    why: it is the way back into the dashboard when the Workspace cannot sign anyone in (docs/runbooks/dashboard-sign-in.md); a token kept in the repository would need Google to decrypt it, which is what has failed
+    provider: cloudflare
+    where_set: workstation
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the way back into the dashboard must not depend on the sign-in it replaces"
+  - what: the application of Zero Trust that the platform creates for the single sign-on of the dashboard, and its policy that admits the company domain
+    why: created by the platform with the connector; deleting its policy locks every administrator out, so it is left as the platform makes it; restricting it to the Workspace alone is done in the dashboard after the first sign-in (docs/runbooks/dashboard-sign-in.md)
+    provider: cloudflare
+    where_set: platform
+    owner_role: founder
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the platform creates it with the connector and deleting its policy locks every administrator out"
   - what: the certificate authority of the account for SSH access
     why: the provider has no resource for it; not used while no machine exists
     provider: cloudflare
@@ -636,7 +654,7 @@ google_cloud:
     next_check: "2027-03-09"
     exit: "none: the billing account has no interface to create it; the roles on it are described by the code"
   - what: the consent screen and the client of the Google sign-in used by Cloudflare Access
-    why: a client and its consent screen can only be created in the browser; created on 2026-11-28 in the project of the bootstrap, for members of the organization only, with its id and secret in secrets/apply/
+    why: a client and its consent screen can only be created in the browser, and Google has no interface that creates an OAuth client of a web application; created on 2026-11-28 in the project of the bootstrap, for members of the organization only; its id and secret are entered only in the identity provider of Zero Trust, which infrastructure/access adopts and whose client it never reads (ignore_changes)
     provider: google_cloud
     where_set: browser
     owner_role: founder
