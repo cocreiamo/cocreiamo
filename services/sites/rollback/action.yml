@@ -35,7 +35,11 @@ runs:
         R2_ACCESS_KEY_ID: ${{ inputs.access-key-id }}
         R2_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
         VERSION: ${{ inputs.version }}
-      run: |
-        site="$GITHUB_ACTION_PATH/../bin/site.ts"
-        if [ -n "$VERSION" ]; then node "$site" rollback "$VERSION"; else node "$site" rollback; fi
-        node "$site" versions
+      run: node "$GITHUB_ACTION_PATH/../bin/site.ts" rollback "$VERSION"
+    - shell: bash
+      env:
+        SITE_BUCKET: ${{ inputs.bucket }}
+        R2_ACCOUNT_ID: ${{ inputs.account-id }}
+        R2_ACCESS_KEY_ID: ${{ inputs.access-key-id }}
+        R2_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
+      run: node "$GITHUB_ACTION_PATH/../bin/site.ts" versions

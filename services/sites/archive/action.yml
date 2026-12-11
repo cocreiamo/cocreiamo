@@ -14,10 +14,13 @@ outputs:
 runs:
   using: composite
   steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: ${{ github.action_path }}/../../../.node-version
+    - shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npm ci --omit=dev --no-audit --no-fund
     - shell: bash
       env:
         SITE_FOLDER: ${{ inputs.folder }}
-      run: |
-        set -euo pipefail
-        tar --create --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
-          --file "$RUNNER_TEMP/site.tar" --directory "$SITE_FOLDER" .
+      run: node "$GITHUB_ACTION_PATH/../bin/site.ts" archive "$SITE_FOLDER" "$RUNNER_TEMP/site.tar"

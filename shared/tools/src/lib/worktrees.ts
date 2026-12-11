@@ -3,7 +3,7 @@
 // function of the facts it is given (the clock included); the commands only gather facts and act.
 import { existsSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
 import type { RunsACommand } from "../../../core/src/process.ts";
 
@@ -177,6 +177,49 @@ export function sparse(
     git(runner, where, "config", "--worktree", MARKER, "applied");
     return `sparse checkout of ${folders.length} folders, without ${excluded.join(", ")}`;
 }
+
+/**
+ * Adds a linked worktree born without the excluded folders: git adds it without a checkout (its index
+ * is empty), the sparse patterns are written, then `git checkout` writes only what they include. No
+ * file of an excluded folder is ever written, so the disk never holds them even for a moment; the
+ * post-checkout hook stays only for a worktree added another way.
+ */
+export function addWorktree(
+    runner: RunsACommand,
+    root: string,
+    path: string,
+    branch: string,
+    base: string,
+    excluded: readonly string[] = EXCLUDED,
+): string {
+    const where = resolve(root, path);
+    const exists =
+        runner.run("git", [
+            "-C",
+            root,
+            "rev-parse",
+            "--verify",
+            "--quiet",
+            `refs/heads/${branch}`,
+        ]).status === 0;
+    git(
+        runner,
+        root,
+        "worktree",
+        "add",
+        "--no-checkout",
+        ...(exists ? [where, branch] : ["-b", branch, where, base]),
+    );
+    const said = sparse(runner, where, excluded);
+    git(runner, where, "checkout");
+    return `${where}: ${said}`;
+}
+
+/** The excluded folders that are on the disk of a worktree. */
+export const writtenExcluded = (
+    where: string,
+    excluded: readonly string[] = EXCLUDED,
+): string[] => excluded.filter((folder) => existsSync(join(where, folder)));
 
 /** Includes `third_party/<name>` in this worktree. */
 export function includeThirdParty(
