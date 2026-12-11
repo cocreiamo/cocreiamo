@@ -354,6 +354,10 @@ description = "Stop the Bazel server a task left running; a folder without Bazel
 dir = "{{cwd}}"
 run = "bazelisk shutdown 2>/dev/null || true"
 
+[tasks."pull-request:fetch"]
+description = "Bring into the working tree what the open pull request of a scheduled workflow already holds, from its fixed branch, so the run adds to it and the pull request loses nothing (BRANCH, TAKE: the paths); nothing when the branch does not exist"
+run = 'if git fetch --no-tags origin "$BRANCH"; then git checkout FETCH_HEAD -- $TAKE; fi'
+
 [tasks."pipeline:summarize"]
 description = "Say whether the plan wrote a summary (found=true or found=false as the output of the step) or add its text to the summary of the step (append): the mode is the argument"
 usage = 'arg "<mode>" help="found or append"'

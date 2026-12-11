@@ -35,6 +35,11 @@ jobs:
         with:
           folder: .
           mise-version: 2026.11.16
+      - name: Take what the open pull request holds
+        env:
+          BRANCH: readiness/weekly
+          TAKE: shared/readiness work
+        run: mise run //:pull-request:fetch
       - name: Report
         env:
           GH_TOKEN: ${{ github.token }}
