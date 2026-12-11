@@ -167,7 +167,6 @@ pending = [
   "test_a_notification_of_a_one_way_door_carries_an_approval_link_for_that_door_alone",
   "test_the_assistant_sends_only_the_measures_beyond_their_threshold",
   "test_the_product_observability_holds_every_line_of_the_metrics_series",
-  "test_a_difference_from_the_recorded_series_fails_the_copy_check",
   "test_each_run_that_tests_a_component_for_a_cluster_uses_a_cluster_of_its_own",
   "test_each_night_the_last_backup_is_restored_into_a_throwaway_database",
   "test_a_restored_backup_matches_its_manifest",

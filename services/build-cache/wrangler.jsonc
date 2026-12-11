@@ -1,10 +1,10 @@
 {
+    "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "invocation_logs": false } },
     "$schema": "node_modules/wrangler/config-schema.json",
     "name": "build-cache",
     "main": "src/index.ts",
     "compatibility_date": "2026-11-01",
     "workers_dev": false,
-    "observability": { "enabled": true },
     "vars": { "AUDIENCE": "https://cache.cocreiamo.com", "BUCKET": "build-cache" },
     "secrets": { "required": ["R2_ACCOUNT_ID", "R2_PARENT_ACCESS_KEY_ID", "R2_PARENT_SECRET_ACCESS_KEY"] },
 }
