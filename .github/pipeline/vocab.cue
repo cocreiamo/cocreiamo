@@ -170,7 +170,11 @@ installTools: {for folder in ["root", "infrastructure"] {
 		"name":        name
 		"on":          on
 		"permissions": permissions
-		if defaultsWorkingDirectory != _|_ {"defaults": run: "working-directory": defaultsWorkingDirectory}
+		// A step with no shell runs as `bash -e {0}`, without pipefail; only `bash` runs as `bash -eo pipefail {0}`.
+		"defaults": run: {
+			"shell": "bash"
+			if defaultsWorkingDirectory != _|_ {"working-directory": defaultsWorkingDirectory}
+		}
 		if concurrency != _|_ {"concurrency": concurrency.out}
 		"jobs": {for k, j in jobs {(k): j.out}}
 	}

@@ -25,7 +25,7 @@ export interface Target {
 
 interface CueEntry {
     readonly from: string;
-    readonly format: "yaml" | "json" | "ts-const";
+    readonly format: "yaml" | "json" | "ts-const" | "text";
     readonly about?: string;
     readonly pins?: Readonly<Record<string, string>>;
     readonly exports?: string;
@@ -119,6 +119,15 @@ function cueTarget(root: string, path: string, entry: CueEntry): Target {
         const text = `# ${notice(entry.from)}\n${about}${withPins(body, entry.pins ?? {})}`;
         return { path, content: formatted(root, path, text) };
     }
+    if (entry.format === "text") {
+        if (typeof entry.content !== "string")
+            throw new Error(`${path}: a text file is written from a string`);
+        // No formatter reads the file (a Starlark file has none): the CUE value is the text.
+        return {
+            path,
+            content: `# ${notice(entry.from)}\n${entry.content}`,
+        };
+    }
     const name = entry.exports ?? "facts";
     const text = [
         `// ${notice(entry.from)}`,
@@ -159,6 +168,9 @@ export function cueTargets(root: string): Target[] {
 export const SCHEMA_TYPES_PATH = "shared/core/src/generated/schema-types.ts";
 export const REQUIREMENTS_PATH = "shared/core/src/generated/requirements.ts";
 
+/** The schema that holds the definitions the others share by `$ref`: it describes no file, so it has no type. */
+export const SHARED_DEFINITIONS = "definitions";
+
 const pascal = (name: string): string =>
     name.replace(/(^|[-_.])([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
 
@@ -168,6 +180,7 @@ export async function schemaTypeTarget(root: string): Promise<Target> {
     const names = readdirSync(directory)
         .filter((file) => file.endsWith(".schema.json"))
         .map((file) => file.replace(/\.schema\.json$/, ""))
+        .filter((name) => name !== SHARED_DEFINITIONS)
         .toSorted();
     const blocks: string[] = [
         `// ${notice("shared/schemas/*.schema.json")}`,
@@ -181,6 +194,7 @@ export async function schemaTypeTarget(root: string): Promise<Target> {
         blocks.push(
             await compile(schema, pascal(name), {
                 bannerComment: "",
+                cwd: `${directory}/`,
                 additionalProperties: false,
                 format: false,
             }),

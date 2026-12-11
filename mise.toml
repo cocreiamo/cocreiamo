@@ -263,6 +263,27 @@ else
 fi
 '''
 
+[tasks."git:tidy"]
+description = "Remove the worktrees and local branches whose work is finished (merged or closed, or without a pull request past the limit) and the Bazel output bases whose workspace is gone; only what is clean and already on the remote, never by force"
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" tidy'
+
+[tasks."disk:check"]
+description = "Report what the worktrees and the caches use and fail over the budget of the model"
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" disk'
+
+[tasks."bazel:clean"]
+description = "Remove the Bazel output bases whose workspace is gone and whose server is not running"
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" orphans'
+
+[tasks."third_party:set"]
+description = "Include folders of third_party/ in this worktree, which checks out none of them by default"
+usage = 'arg "<names>" help="The folders of third_party/, for example postgres" var=#true'
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" third-party ${usage_names}'
+
+[tasks."worktree:prepare"]
+description = "Check out a new worktree without third_party/; the post-checkout hook of lefthook runs it"
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" sparse'
+
 [tasks."git:setup"]
 description = "Write the merge driver of the generated and lock files into the git configuration (git reads drivers only from there); the post-merge hook that writes them again is installed with the others by lefthook (`mise run setup`); running it again changes nothing"
 run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" setup'

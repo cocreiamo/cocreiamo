@@ -5,10 +5,12 @@
 # whose name starts with a date): a type's glob is matched on the file name alone, which is why a path
 # glob never applied. Outside a decision, a quoted misspelling is caught.
 # A client identifier of a GitHub App is a random string, not a word.
+# The `scf` field of a readiness checklist holds control identifiers of the Secure Controls Framework.
 [default]
 extend-ignore-re = [
   "alls-green",
   "Iv23[A-Za-z0-9]{16}",
+  "(?m)^scf = .*$",
   "(?m)^words: .*$",
   "(?m)^- .*\\[words\\]$",
 ]

@@ -3,7 +3,7 @@
 upstream = "https://github.com/percona/pg_oidc_validator"
 upstream_ref = "main"
 upstream_commit = "70c1c12330c46eb337d10829cf9662a605f1da81"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-pg-oidc-validator"
+fork = "https://github.com/cocreiamo/pg_oidc_validator"
 fork_ref = "main"
 fork_commit = "70c1c12330c46eb337d10829cf9662a605f1da81"
 license = "Apache-2.0"  # SPDX, read from the upstream licence files kept in this folder

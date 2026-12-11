@@ -45,3 +45,6 @@ jobs:
           configurationFile: .github/renovate-global.json
           token: ${{ steps.token.outputs.token }}
           renovate-version: 45.6.3
+defaults:
+  run:
+    shell: bash

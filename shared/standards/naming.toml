@@ -363,14 +363,11 @@ check = "live"
 
 [repository-fork]
 discover = "gh:forks"
-grammar = "<product>-<component>, in kebab case: the fork of an adopted component; a fork that keeps its upstream's name is legacy and is never renamed, because a renamed fork breaks its users' remotes"
-pattern = '^[a-z0-9]+-[a-z0-9]+(-[a-z0-9]+)*$'
-legacy_pattern = '^[A-Za-z0-9._-]+$'
-legacy_end = "until revoked"
-legacy_max = 13
-example = "anima-keycloak"
+grammar = "the name of its upstream repository, unchanged: the fork of an adopted component carries no product prefix, so a fork and its upstream are found by the same name (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream)"
+pattern = '^[A-Za-z0-9._-]+$'
+example = "pg_oidc_validator"
 counter_example = "Bad Name"
-max_length = 50
+max_length = 100
 owner = "platform"
 scope = "organization"
 check = "live"
