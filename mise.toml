@@ -146,6 +146,7 @@ depends = [
   "//releases:check",
   "//www:check",
   "root:check",
+  "typed:test",
 ]
 
 [tasks."work:check"]
@@ -227,7 +228,7 @@ sources = [
 outputs = ["node_modules/.package-lock.json"]
 
 [tasks."typed:check"]
-description = "The checks of the typed code and of CUE, at the commit moment: the types (strict), the lint, the format and the evaluation of every CUE package, the configuration files against their schemas, and the tests of the typed code"
+description = "The static checks of the typed code and of CUE, at the commit moment: the types (strict), the lint, the format and the evaluation of every CUE package, the configuration files against their schemas; the tests are typed:test"
 depends = ["typed:install"]
 run = [
   "npx --no-install tsc -p tsconfig.json",
@@ -235,7 +236,23 @@ run = [
   "cue fmt --check ./...",
   "cue vet ./...",
   "node shared/core/src/bin/vet.ts .",
-  "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools --workspace .github/tools",
+]
+
+[tasks."typed:test"]
+description = "Run the tests of the typed code of every workspace (vitest); extra arguments go to vitest, so CI splits them into parallel jobs with --shard=<i>/<n>"
+depends = ["typed:install"]
+run = 'node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools --workspace .github/tools -- --maxWorkers 4 --passWithNoTests'
+
+[tasks.pre-push]
+description = "The fast rule checks lanes kept meeting only in CI, run together before a push (requirement theFastRuleChecksRunBeforeAPushAndInCi): the language of the requirements, the names, the work records, the generated files, and no secret leaves the machine; CI runs each of them too"
+depends = [
+  "secrets:check",
+  "generate:check",
+  "naming:check",
+  "work:check",
+  "work:index:check",
+  "//shared:requirements:language",
+  "//architecture:requirements:language",
 ]
 
 [tasks."affected:test"]

@@ -239,10 +239,10 @@ describe("hooks", () => {
     test("test_every_installed_hook_names_a_task_that_exists_detects_violation", () => {
         expect(
             hookFaults(
-                LEFTHOOK.replace("mise run secrets:check", "mise run nope"),
+                LEFTHOOK.replace("mise run pre-push", "mise run nope"),
                 TASKS,
             ),
-        ).toEqual(["pre-push: no-secret-leaves-the-machine runs no task nope"]);
+        ).toEqual(["pre-push: fast-rule-checks runs no task nope"]);
     });
 });
 
@@ -904,7 +904,6 @@ const TYPED_PARTS = [
     "cue fmt --check",
     "cue vet",
     "bin/vet.ts",
-    "npm test",
 ];
 
 /** What the commit moment of the monorepo does not run of the typed code and of CUE. */
@@ -912,6 +911,11 @@ function typedCheckFaults(tasks: Tasks): string[] {
     const faults: string[] = [];
     if (!(tasks["root:check"]?.depends ?? []).includes("typed:check"))
         faults.push("root:check does not depend on typed:check");
+    // The tests run in a task of their own, which CI splits into parallel jobs; the full check runs both.
+    if (!(tasks["check"]?.depends ?? []).includes("typed:test"))
+        faults.push("check does not depend on typed:test");
+    if (!commandsIn(tasks, "typed:test").join(" ").includes("npm test"))
+        faults.push("typed:test does not run npm test");
     const commands = commandsIn(tasks, "typed:check").join(" ");
     return [
         ...faults,
@@ -941,4 +945,94 @@ test("the commit moment of the monorepo depends on the typed check", () => {
     expect(
         typedCheckFaults({ ...TASKS, "root:check": { depends: [] } }),
     ).toEqual(["root:check does not depend on typed:check"]);
+});
+
+// ---- theFastRuleChecksRunBeforeAPushAndInCi -------------------------------------------------------
+
+/** The rules the requirement names, each as the end of the task that checks it. */
+const FAST_RULES = [
+    "requirements:language",
+    "naming:check",
+    "work:check",
+    "generate:check",
+];
+
+interface PushInput {
+    readonly lefthook: string;
+    readonly root: Tasks;
+    /** The tasks of each folder, by folder, for a dependency written `//<folder>:<task>`. */
+    readonly folders: Readonly<Record<string, Tasks>>;
+}
+
+/** Whether CI runs `task`: a root task through root:check, a task of a folder through its check or static:check. */
+function ranInCi(task: string, input: PushInput): boolean {
+    const scoped = /^\/\/([^:]+):(.+)$/.exec(task);
+    if (scoped === null)
+        return (input.root["root:check"]?.depends ?? []).includes(task);
+    const tasks = input.folders[scoped[1] ?? ""] ?? {};
+    const name = scoped[2] ?? "";
+    return ["check", "static:check"].some((entry) =>
+        (tasks[entry]?.depends ?? []).includes(name),
+    );
+}
+
+/** A rule the pre-push hook does not check, and a check of the hook that CI does not run. */
+function prePushFaults(input: PushInput): string[] {
+    const faults: string[] = [];
+    const hooks = parseYamlText("lefthook.yml", input.lefthook) as Hooks;
+    if (
+        !(hooks["pre-push"]?.jobs ?? []).some(
+            (job) => job.run === "mise run pre-push",
+        )
+    )
+        faults.push("the pre-push hook does not run mise run pre-push");
+    const depends = input.root["pre-push"]?.depends ?? [];
+    for (const rule of FAST_RULES)
+        if (!depends.some((task) => task.endsWith(rule)))
+            faults.push(`pre-push does not check ${rule}`);
+    for (const task of depends)
+        if (!ranInCi(task, input))
+            faults.push(`pre-push runs ${task}, which CI does not run`);
+    return faults;
+}
+
+const PUSH: PushInput = {
+    lefthook: LEFTHOOK,
+    root: TASKS,
+    folders: Object.fromEntries(
+        ["shared", "architecture"].map((folder) => [
+            folder,
+            tasksOf(join(MONOREPO, folder, "mise.toml")),
+        ]),
+    ),
+};
+
+fitness("theFastRuleChecksRunBeforeAPushAndInCi", {
+    check: prePushFaults,
+    conforming: PUSH,
+    violating: {
+        input: {
+            ...PUSH,
+            lefthook: LEFTHOOK.replace(
+                "mise run pre-push",
+                "mise run secrets:check",
+            ),
+            root: {
+                ...TASKS,
+                "pre-push": {
+                    depends: [
+                        ...(TASKS["pre-push"]?.depends ?? []).filter(
+                            (task) => !task.endsWith("naming:check"),
+                        ),
+                        "//shared:model:export",
+                    ],
+                },
+            },
+        },
+        violations: [
+            "the pre-push hook does not run mise run pre-push",
+            "pre-push does not check naming:check",
+            "pre-push runs //shared:model:export, which CI does not run",
+        ],
+    },
 });

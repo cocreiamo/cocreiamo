@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // site check <folder> [--headers <file.json>] [--hosts <file.json>]   what the site lacks of what every site must hold
 // site publish <folder> [--headers <file.json>]   upload a built site and make it live
+// site lighthouse <folder> [--runs <n>] | --warm        the budgets of a site, by Lighthouse CI, one run unless more are asked
 // site rollback [<version>]                        go back to the version before, or to the one named
 // site versions                                    list the versions in the bucket
 //
@@ -20,8 +21,10 @@ import {
     S3Client,
 } from "@aws-sdk/client-s3";
 
+import { spawnSync } from "../../../shared/core/src/process.ts";
 import { check } from "../src/check.ts";
 import { CURRENT } from "../src/layout.ts";
+import { lighthouseArguments, lighthouseWarmArguments } from "../src/lighthouse.ts";
 import { publish, rollback, versions } from "../src/publish.ts";
 import type { SiteFile, Store } from "../src/types.ts";
 
@@ -113,6 +116,14 @@ try {
             const done = await publish(r2(), { version: now(), files: filesOf(folder), headers });
             console.log(`live: ${done.version}${done.removed.length ? `; removed: ${done.removed.join(", ")}` : ""}`);
         }
+    } else if (command === "lighthouse") {
+        const at = rest.indexOf("--runs");
+        const lhciArgs = rest.includes("--warm") ? lighthouseWarmArguments() : undefined;
+        const folder = rest.find((arg, index) => !arg.startsWith("--") && (at === -1 || index !== at + 1));
+        if (!folder && !lhciArgs) throw new Error("lighthouse needs the folder of the built site");
+        const runs = at === -1 ? 1 : Number(valueOf(rest, at));
+        const done = spawnSync("npx", lhciArgs ?? lighthouseArguments(folder as string, runs), { stdio: "inherit" });
+        if (done.status !== 0) throw new Error("lighthouse: a budget of the site is not met");
     } else if (command === "rollback") {
         const done = await rollback(r2(), rest[0]);
         console.log(`live: ${done.to} (was ${done.from})`);
@@ -122,7 +133,7 @@ try {
         for (const version of await versions(store)) console.log(version === live ? `${version}  live` : version);
     } else {
         throw new Error(
-            "usage: site check <folder> [--headers <file.json>] [--hosts <file.json>] | site publish <folder> [--headers <file.json>] | site rollback [<version>] | site versions",
+            "usage: site check <folder> [--headers <file.json>] [--hosts <file.json>] | site lighthouse <folder> [--runs <n>] | site publish <folder> [--headers <file.json>] | site rollback [<version>] | site versions",
         );
     }
 } catch (error) {
