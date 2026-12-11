@@ -317,19 +317,19 @@ run "the_audit_archive_environment_admits_only_main_detects_violation" {
   expect_failures = [var.audit_archive_branch]
 }
 
-# Every deploy of a client site, and the publication of the personal site, run
+# Every deploy of a site of a tenant, the personal site included, runs
 # from an Environment of the private monorepo that only the main branch enters,
-# one per site, named by the tenant's codename (ADR-0011) or by its function.
+# one per site, named by the tenant's codename (ADR-0011).
 run "each_private_site_deploy_is_entered_from_main_only" {
   command = plan
 
   assert {
     condition = toset(keys(github_repository_environment.private_site_deploy)) == toset([
+      "deploy-mellow-river",
       "deploy-nimble-harbor",
       "deploy-silver-falcon",
-      "publish-personal-site",
     ])
-    error_message = "There is one Environment per client site, named deploy-<codename>, and one for the personal site."
+    error_message = "There is one Environment per client site, named deploy-<codename>, the personal site included."
   }
 
   assert {
