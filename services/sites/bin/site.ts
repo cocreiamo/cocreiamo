@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // site check <folder> [--headers <file.json>] [--hosts <file.json>]   what the site lacks of what every site must hold
 // site publish <folder> [--headers <file.json>]   upload a built site and make it live
+// site preview <folder> --host <preview host> [--headers <file.json>]
+//                                                  publish a built site as the preview of the pull request the run names (ADR 0002)
 // site lighthouse <folder> [--runs <n>] | --warm        the budgets of a site, by Lighthouse CI, one run unless more are asked
 // site rollback [<version>]                        go back to the version before, or to the one named
 // site versions                                    list the versions in the bucket
@@ -13,7 +15,7 @@
 // R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY. The credentials are
 // of a token that can read and write that bucket alone.
 
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 import {
@@ -28,9 +30,10 @@ import {
 import { spawnSync } from "../../../shared/core/src/process.ts";
 import { archiveOf } from "../src/archive.ts";
 import { check } from "../src/check.ts";
-import { CURRENT } from "../src/layout.ts";
+import { CURRENT, previewPrefix } from "../src/layout.ts";
 import { lighthouseArguments, lighthouseWarmArguments } from "../src/lighthouse.ts";
-import { publish, rollback, versions } from "../src/publish.ts";
+import { previewRun } from "../src/preview.ts";
+import { prefixed, publish, rollback, versions } from "../src/publish.ts";
 import { runToken, sendStatus, statusConfiguration } from "../src/status.ts";
 import type { SiteFile, Store } from "../src/types.ts";
 
@@ -104,15 +107,21 @@ function valueOf(rest: string[], at: number): string {
 
 const [command, ...rest] = process.argv.slice(2);
 try {
-    if (command === "check" || command === "publish") {
+    if (command === "check" || command === "publish" || command === "preview") {
         const at = rest.indexOf("--headers");
+        // An empty file name is no headers: the action passes what its caller gave.
         const headersFile = at === -1 ? "" : valueOf(rest, at);
         const headers = headersFile ? JSON.parse(readFileSync(headersFile, "utf8")) : {};
         const hostsAt = rest.indexOf("--hosts");
         const hostsFile = hostsAt === -1 ? "" : valueOf(rest, hostsAt);
         const hosts = hostsFile ? JSON.parse(readFileSync(hostsFile, "utf8")) : undefined;
+        const hostAt = rest.indexOf("--host");
         const folder = rest.find(
-            (arg, index) => !arg.startsWith("--") && (at === -1 || index !== at + 1) && (hostsAt === -1 || index !== hostsAt + 1),
+            (arg, index) =>
+                !arg.startsWith("--") &&
+                (at === -1 || index !== at + 1) &&
+                (hostsAt === -1 || index !== hostsAt + 1) &&
+                (hostAt === -1 || index !== hostAt + 1),
         );
         if (!folder) throw new Error(`${command} needs the folder of the built site`);
         if (command === "check") {
@@ -120,6 +129,24 @@ try {
             for (const fault of faults) console.error(fault);
             if (faults.length) throw new Error(`${faults.length} faults: the site is not what every site must be`);
             console.log("the site holds what every site must hold");
+        } else if (command === "preview") {
+            const host = hostAt === -1 ? "" : valueOf(rest, hostAt);
+            if (!/^[a-z0-9.-]+$/.test(host)) throw new Error("preview needs --host, the name the previews are served under");
+            const run = previewRun({
+                eventName: need("GITHUB_EVENT_NAME"),
+                ref: need("GITHUB_REF"),
+                repository: need("GITHUB_REPOSITORY"),
+                event: JSON.parse(readFileSync(need("GITHUB_EVENT_PATH"), "utf8")),
+            });
+            if ("skip" in run) {
+                console.log(`no preview: ${run.skip}`);
+            } else {
+                // The built site is read as files and uploaded; nothing of it is run.
+                const done = await publish(prefixed(r2(), previewPrefix(run.publish)), { version: now(), files: filesOf(folder), headers });
+                const address = `https://pr-${run.publish}.${host}/`;
+                console.log(`preview: ${address} (${done.version}; not indexed; refused after the days of the preview host)`);
+                if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Preview of pull request ${run.publish}: ${address}\n`);
+            }
         } else {
             const done = await publish(r2(), { version: now(), files: filesOf(folder), headers });
             console.log(`live: ${done.version}${done.removed.length ? `; removed: ${done.removed.join(", ")}` : ""}`);
@@ -154,7 +181,7 @@ try {
         console.log(`status: sent ${existsSync(file) ? file : "the defaults"}`);
     } else {
         throw new Error(
-            "usage: site check <folder> [--headers <file.json>] [--hosts <file.json>] | site lighthouse <folder> [--runs <n>] | site publish <folder> [--headers <file.json>] | site rollback [<version>] | site versions | site archive <folder> <file> | site status <site-directory>",
+            "usage: site check <folder> [--headers <file.json>] [--hosts <file.json>] | site lighthouse <folder> [--runs <n>] | site publish <folder> [--headers <file.json>] | site preview <folder> --host <preview host> [--headers <file.json>] | site rollback [<version>] | site versions | site archive <folder> <file> | site status <site-directory>",
         );
     }
 } catch (error) {

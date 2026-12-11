@@ -9,5 +9,6 @@ generated: "infrastructure/backups/names.generated.json": {
 	content: {
 		targets:       names.backups
 		app_client_id: names.backupAppClientId
+		restore_drill: names.restoreDrill
 	}
 }

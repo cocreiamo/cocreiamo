@@ -1,0 +1,6 @@
+{
+    "secret": "backup-age-identity",
+    "location": "europe-west1",
+    "reader": "backup-restore",
+    "environment": "restore-drill"
+}

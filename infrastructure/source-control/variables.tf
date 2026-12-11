@@ -66,3 +66,14 @@ variable "adopted_forks" {
   type        = set(string)
   default     = null
 }
+
+variable "break_glass_bypass_mode" {
+  description = "How the organization's owners bypass the rule of a main branch: only through a pull request."
+  type        = string
+  default     = "pull_request"
+
+  validation {
+    condition     = var.break_glass_bypass_mode == "pull_request"
+    error_message = "The owners bypass a rule only in the mode pull_request: `always` is a standing way past it and `exempt` leaves no entry in the log."
+  }
+}

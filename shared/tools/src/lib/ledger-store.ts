@@ -5,7 +5,19 @@ import { join } from "node:path";
 
 import { capture } from "../../../core/src/index.ts";
 import { alreadyWritten, putOnceArgs } from "./ledger.ts";
-import { awsEnvironment, endpointOf, type R2 } from "./r2.ts";
+import type { R2 } from "./r2.ts";
+
+function endpointOf(r2: R2): string {
+    return `https://${r2.account}.r2.cloudflarestorage.com`;
+}
+
+function awsEnvironment(r2: R2): Record<string, string> {
+    return {
+        AWS_ACCESS_KEY_ID: r2.accessKeyId,
+        AWS_SECRET_ACCESS_KEY: r2.secretAccessKey,
+        AWS_DEFAULT_REGION: "auto",
+    };
+}
 
 function run(r2: R2, args: readonly string[]): string {
     return capture("aws", [...args, "--endpoint-url", endpointOf(r2)], {

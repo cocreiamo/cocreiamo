@@ -1,7 +1,8 @@
 # The rules of the protected branches (requirement R20): a branch changes
 # only through a pull request whose checks pass, its history is never
 # rewritten or deleted, and every commit on it is signed. Nobody
-# bypasses the rules of a main branch.
+# bypasses the rules of a main branch, except the owners of the organization
+# through a pull request, the way out of the break-glass (below).
 #
 # The settings of a repository are not here: the platform shows how a
 # repository merges pull requests only to an identity that can write to it,
@@ -91,6 +92,21 @@ resource "github_repository_ruleset" "this" {
   name        = each.value.name
   target      = "branch"
   enforcement = contains(local.history_pending_repositories, each.value.repository) ? "disabled" : "active"
+
+  # The break-glass of the owners (requirement theOwnersBypassOfARulesetIsOnlyThroughAPullRequest): the role
+  # of the organization's owners bypasses the rule of a main branch, and only by opening a pull request, so
+  # a use leaves its trail; architecture/runbooks/break-glass.md. GAP-009: the identity that plans reads
+  # this list as empty, so a plan of this unit shows it as a change until the follow-up of
+  # work/2026-12-11-the-break-glass-needs-a-bootstrap-apply-and-two-follow-ups.md.
+  dynamic "bypass_actors" {
+    for_each = contains(keys(local.main_rules), each.key) ? [var.break_glass_bypass_mode] : []
+
+    content {
+      actor_type  = "OrganizationAdmin"
+      actor_id    = 1
+      bypass_mode = bypass_actors.value
+    }
+  }
 
   conditions {
     ref_name {

@@ -1,0 +1,48 @@
+name: Publish the preview of a pull request
+description: Upload a built site under pr-<number>/ of the preview bucket of its site, for the pull request the run names (ADR 0002 of services/sites). The command decides whether this run may publish; the built site is uploaded and never run.
+
+inputs:
+  folder:
+    description: The folder of the built site.
+    required: true
+  headers:
+    description: A JSON file of the headers the site adds to the common ones; empty for none.
+    required: false
+    default: ""
+  host:
+    description: The name the previews are served under, pr-<number>.<host>.
+    required: true
+  bucket:
+    description: The preview bucket of the site.
+    required: true
+  account-id:
+    description: The account that holds the bucket.
+    required: true
+  access-key-id:
+    description: The access key of a token that reads and writes the preview bucket alone.
+    required: true
+  secret-access-key:
+    description: The secret of that token.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: ${{ github.action_path }}/../../../.node-version
+        cache: npm
+        cache-dependency-path: .cache/tools/package-lock.json
+    - shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npm ci --omit=dev --no-audit --no-fund
+    - shell: bash
+      env:
+        SITE_BUCKET: ${{ inputs.bucket }}
+        R2_ACCOUNT_ID: ${{ inputs.account-id }}
+        R2_ACCESS_KEY_ID: ${{ inputs.access-key-id }}
+        R2_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
+        FOLDER: ${{ inputs.folder }}
+        HEADERS: ${{ inputs.headers }}
+        PREVIEW_HOST: ${{ inputs.host }}
+      run: node "$GITHUB_ACTION_PATH/../bin/site.ts" preview "$FOLDER" --host "$PREVIEW_HOST" --headers "$HEADERS"
