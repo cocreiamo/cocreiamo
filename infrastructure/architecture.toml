@@ -257,9 +257,4 @@ what = "mirrors anima/, every hour"
 [[edges]]
 from = "unit:access"
 to = "edge:dashboard-sign-in"
-what = "creates; verifies the domain with a record"
-
-[[edges]]
-from = "unit:access"
-to = "cloud:state"
-what = "reads the client of the Google sign-in"
+what = "adopts the identity provider; creates the connector and verifies the domain with a record"

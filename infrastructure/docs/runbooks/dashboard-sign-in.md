@@ -3,8 +3,11 @@
 Every sign-in of the company domain to the dashboard of the edge platform
 goes through the Google Workspace once the single sign-on connector is on
 (decision `2026-12-10-cloudflare-dashboard-sign-in-goes-through-the-workspace`
-of `architecture/decisions/`). The unit is `access/`; the secret that holds
-the client of the Google sign-in is declared in `bootstrap/sign-in-client.tf`.
+of `architecture/decisions/`). The unit is `access/`. It adopts the
+identity provider "Google (cocreiamo.com)" that already exists in Zero Trust
+and never reads its client: the id and the secret of the Google OAuth client
+live only in that identity provider, entered by the founder in the dashboard,
+so no plan needs a credential and no file is uploaded anywhere.
 
 While the connector is on, no password sign-in of the domain is left: if the
 Workspace cannot sign anyone in, the only way back is the token of the last
@@ -15,56 +18,47 @@ which names this token as the plan for a lockout).
 
 ## Turning it on, once
 
-Until step 2 is done, every plan leaves `access/` out with a warning that
-names the unit and the secret (`tools/src/pipeline/plan.ts`), and fails
-nothing.
-
-1. **The bootstrap is applied** with the secret, who reads it and who lists
-   its versions (`docs/runbooks/bootstrap.md`).
-2. **The founder puts the client in the secret, in the Google Cloud console,
-   project `cocreiamo-infrastructure`.** In APIs and Services, Credentials:
-   open the OAuth client used by Cloudflare Access, or, if there is none,
-   Create credentials, OAuth client ID, type **Web application** (the consent
-   screen is Internal, members of the organization only). Its authorised
-   JavaScript origin is `https://<team name>.cloudflareaccess.com` and its
-   authorised redirect URI
-   `https://<team name>.cloudflareaccess.com/cdn-cgi/access/callback` (the
-   team name is in Zero Trust, Settings, Team name and domain). Add a new
-   client secret and download the client's JSON file: it has the form
-   `{"web": {"client_id": "...", "client_secret": "...", ...}}`, which the
-   unit reads as it is. In Security, Secret Manager, open
-   `cloudflare-sign-in-client`, New version, upload that file unchanged.
-   Delete the downloaded file, and disable the client's older secret. The
-   value is never pasted into a chat, a terminal of a session or a
-   repository.
+1. **The identity provider exists**: Zero Trust, Integrations, Identity
+   providers, "Google (cocreiamo.com)", type Google, PKCE on, using the one
+   OAuth client "cloudflare-access" of project `cocreiamo-infrastructure`
+   (consent screen Internal, so only members of the Workspace can sign in).
+   The first plan imports it; it creates nothing and changes nothing of its
+   client. To rotate the client secret, add a new secret to the OAuth client
+   in the Google Cloud console, paste it into the identity provider in the
+   dashboard, then disable the old one: the code does not undo it.
+2. **Type Google, not Google Workspace.** Dashboard single sign-on accepts any
+   identity provider of Zero Trust; Google Workspace adds only the groups of
+   the Workspace, read through the Admin SDK, which nothing here uses.
+   The dashboard single sign-on page names no type it requires (read on
+   2026-12-11).
 3. **The founder creates the way back in.** In the dashboard of the edge
    platform, Manage account, Account API tokens: a token with the one
-   permission `SSO Connector Edit` on the account. Write it where the
-   recovery codes of the accounts are kept offline, never in the repository:
+   permission `SSO Connector Edit` on the account. Keep it in the
+   founder's offline folder, beside the recovery codes of the accounts, and
+   nowhere else: never in the repository, a session or a secret store, because
    a copy encrypted there would need Google to be read, which is what failed
    when it is needed.
 4. **The first plan of the new unit** is made from the maintainer's machine,
    which creates its state (`docs/runbooks/pipeline.md`).
 5. **The pull request that adds the unit is merged and applied.** The apply
-   creates the identity provider, the connector (still off) and the TXT
+   imports the identity provider, creates the connector (still off) and the TXT
    record that verifies the domain; the platform polls the record for up to
    two days and sends an email with the result.
 6. **The founder tries the sign-in.** In Zero Trust, Integrations, Identity
-   providers, Google Workspace: open the link the platform gives to
-   authorise it to read the groups, then select Test. Both must succeed.
+   providers, "Google (cocreiamo.com)": select Test, which must succeed.
 7. **The connector is turned on** by a pull request that sets `enforced =
 true` in `access/terragrunt.hcl`; after its apply, sign out and sign in
    again through the Workspace.
 8. **Only the Workspace signs in.** In Zero Trust, Access controls,
    Applications, the application of the dashboard single sign-on,
    Authentication: turn off "Accept all available identity providers" and
-   keep Google Workspace alone. Never delete its policy that admits the
+   keep "Google (cocreiamo.com)" alone. Never delete its policy that admits the
    domain: it locks every administrator out.
 
 ## When the Workspace cannot sign anyone in
 
-1. From any machine, with the token of step 3 in the environment and the
-   account and connector ids (the account id is in
+1. From any machine, with the token of step 3, taken from the founder's
+   offline folder, in the environment, and the account and connector ids (the account id is in
    `modules/platform-contract/contract.json`; the connector id is listed by
    `GET /accounts/{account_id}/sso_connectors`):
 

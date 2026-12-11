@@ -9,3 +9,9 @@ variable "enforced" {
   type        = bool
   default     = false
 }
+
+variable "adopted_identity_providers" {
+  description = "The id of the identity provider of the Google sign-in, made by hand in the dashboard and imported into the state by the plan; empty in the tests, whose simulated provider cannot import."
+  type        = set(string)
+  default     = ["046126c6-b8eb-4d23-9873-e1955784d079"]
+}

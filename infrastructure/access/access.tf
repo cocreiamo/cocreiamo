@@ -7,33 +7,41 @@
 locals {
   account_id   = module.contract.account_id
   email_domain = "cocreiamo.com"
-
-  # The file the console of Google gives for an OAuth client of a web
-  # application: its id and its secret under "web".
-  client = jsondecode(data.google_secret_manager_secret_version.sign_in_client.secret_data).web
 }
 
-# Plan and apply both read it: the secret of the identity provider is not a
-# write-only attribute of the provider, so the plan needs the value the apply
-# will send. Both identities already decrypt the state, which holds it anyway.
-data "google_secret_manager_secret_version" "sign_in_client" {
-  secret = "cloudflare-sign-in-client"
+# The identity provider existed before the code: the founder made it in the
+# dashboard with the OAuth client of the Google sign-in (configured-by-hand.yaml),
+# so the code adopts it. Once the plan has imported it the block does nothing;
+# a simulated provider cannot import, so the tests set the list empty.
+import {
+  for_each = var.adopted_identity_providers
+  to       = cloudflare_zero_trust_access_identity_provider.workspace
+  id       = "accounts/${local.account_id}/${each.value}"
 }
 
+# Type google, not google-apps: the OAuth client's consent screen is Internal,
+# so only members of the Workspace can sign in, and the dashboard's single
+# sign-on accepts any identity provider of Zero Trust. google-apps adds only
+# the groups of the Workspace, read through the Admin SDK, which nothing here
+# uses.
 resource "cloudflare_zero_trust_access_identity_provider" "workspace" {
   account_id = local.account_id
-  name       = "Google Workspace"
-  type       = "google-apps"
+  name       = "Google (${local.email_domain})"
+  type       = "google"
 
   config = {
-    client_id     = local.client.client_id
-    client_secret = local.client.client_secret
-    apps_domain   = local.email_domain
-    pkce_enabled  = true
+    pkce_enabled = true
+  }
+
+  # The client of the Google sign-in is the founder's, entered in the
+  # dashboard: the code never holds or reads its id or its secret, so no plan
+  # needs a credential, and a client rotated in the console is not undone.
+  lifecycle {
+    ignore_changes = [config.client_id, config.client_secret]
   }
 }
 
-# While `enforced` is false the connector exists and the domain is verified,
+# While `enabled` is false the connector exists and the domain is verified,
 # but password sign-in still works: it is turned on only after the sign-in
 # through the Workspace was tried.
 resource "cloudflare_sso_connector" "workspace" {

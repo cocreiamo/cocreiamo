@@ -94,6 +94,5 @@ flowchart LR
     edge_status_worker -->|"reads which sites to check"| edge_site_list
     unit_source_control -->|"keeps main from being rewritten or deleted"| repo_anima
     repo_cocreiamo -->|"mirrors anima/, every hour"| repo_anima
-    unit_access -->|"creates; verifies the domain with a record"| edge_dashboard_sign_in
-    unit_access -->|"reads the client of the Google sign-in"| cloud_state
+    unit_access -->|"adopts the identity provider; creates the connector and verifies the domain with a record"| edge_dashboard_sign_in
 ```

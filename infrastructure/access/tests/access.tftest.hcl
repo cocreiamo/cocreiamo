@@ -17,28 +17,21 @@ mock_provider "cloudflare" {
   }
 }
 
-mock_provider "google" {
-  mock_data "google_secret_manager_secret_version" {
-    defaults = {
-      secret_data = "{\"web\":{\"client_id\":\"an-id.apps.googleusercontent.com\",\"client_secret\":\"built-at-run-time\"}}"
-    }
-  }
-}
-
 variables {
-  contract_file = "../modules/platform-contract/tests/filled.json"
+  contract_file              = "../modules/platform-contract/tests/filled.json"
+  adopted_identity_providers = []
 }
 
-run "the_identity_provider_is_the_workspace_of_the_company_domain" {
+run "the_identity_provider_is_the_google_sign_in_and_holds_no_credential" {
   command = plan
 
   assert {
-    condition     = cloudflare_zero_trust_access_identity_provider.workspace.type == "google-apps" && cloudflare_zero_trust_access_identity_provider.workspace.config.apps_domain == "cocreiamo.com"
-    error_message = "The identity provider of the dashboard is the Google Workspace of the company domain."
+    condition     = cloudflare_zero_trust_access_identity_provider.workspace.type == "google" && cloudflare_zero_trust_access_identity_provider.workspace.name == "Google (cocreiamo.com)" && cloudflare_zero_trust_access_identity_provider.workspace.config.pkce_enabled
+    error_message = "The identity provider is the Google sign-in the dashboard already has, with PKCE."
   }
   assert {
-    condition     = cloudflare_zero_trust_access_identity_provider.workspace.config.client_id == "an-id.apps.googleusercontent.com"
-    error_message = "The client of the Google sign-in comes from the secret the pipeline reads, never from the code."
+    condition     = cloudflare_zero_trust_access_identity_provider.workspace.config.client_id == null && cloudflare_zero_trust_access_identity_provider.workspace.config.client_secret == null
+    error_message = "The code holds no client of the Google sign-in: the plan reads no credential."
   }
 }
 
@@ -46,8 +39,8 @@ run "the_connector_covers_the_company_domain_and_is_off_until_turned_on" {
   command = plan
 
   assert {
-    condition     = cloudflare_sso_connector.workspace.email_domain == cloudflare_zero_trust_access_identity_provider.workspace.config.apps_domain
-    error_message = "The connector covers the domain of the Workspace, and no other."
+    condition     = cloudflare_sso_connector.workspace.email_domain == "cocreiamo.com"
+    error_message = "The connector covers the company domain, and no other."
   }
   assert {
     condition     = cloudflare_sso_connector.workspace.enabled == false && cloudflare_sso_connector.workspace.begin_verification

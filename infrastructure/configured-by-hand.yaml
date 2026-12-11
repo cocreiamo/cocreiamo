@@ -645,7 +645,7 @@ google_cloud:
     next_check: "2027-03-09"
     exit: "none: the billing account has no interface to create it; the roles on it are described by the code"
   - what: the consent screen and the client of the Google sign-in used by Cloudflare Access
-    why: a client and its consent screen can only be created in the browser, and Google has no interface that creates an OAuth client of a web application; created on 2026-11-28 in the project of the bootstrap, for members of the organization only; its id and secret are the value of the secret below, which infrastructure/access reads
+    why: a client and its consent screen can only be created in the browser, and Google has no interface that creates an OAuth client of a web application; created on 2026-11-28 in the project of the bootstrap, for members of the organization only; its id and secret are entered only in the identity provider of Zero Trust, which infrastructure/access adopts and whose client it never reads (ignore_changes)
     provider: google_cloud
     where_set: browser
     owner_role: founder
@@ -653,15 +653,6 @@ google_cloud:
     status: current
     next_check: "2027-03-09"
     exit: "none: a client and its consent screen can only be created in the browser"
-  - what: the value of the secret cloudflare-sign-in-client of Secret Manager, the file of the client of the Google sign-in
-    why: it is a credential, entered by the founder in the console so that it passes through no repository and no session (docs/runbooks/dashboard-sign-in.md); the secret itself and who reads it are code (bootstrap/sign-in-client.tf)
-    provider: google_cloud
-    where_set: console
-    owner_role: founder
-    api: full
-    status: current
-    next_check: "2027-03-09"
-    exit: "none: a credential passes through no repository and no session, so a person enters it"
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline

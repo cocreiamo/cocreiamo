@@ -152,7 +152,6 @@ export type RequirementName =
     | "aTranscriptIsKeptOnlyAfterAScanFindsNoSecret"
     | "aTriggerRecognisesAnAutomatedAccountOnlyByItsPermanentIdentifier"
     | "aUnitThatReadsAnotherUnitsFileDeclaresADependency"
-    | "aUnitWaitingForASecretIsLeftOutOfThePlan"
     | "authorisationsHaveScopeClassEnd"
     | "authorsReceiveSecurityTrainingWhenARiskAppears"
     | "autoMergeIsAllowedOnEveryRepository"

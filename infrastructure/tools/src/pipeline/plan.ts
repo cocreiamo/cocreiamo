@@ -13,12 +13,11 @@ import {
     appendFileSync,
     existsSync,
     mkdirSync,
-    readdirSync,
     readFileSync,
     rmSync,
     writeFileSync,
 } from "node:fs";
-import { basename, dirname, join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 
 import { parseJsonText } from "../../../../shared/core/src/index.ts";
 import { type AppsResult, checkApps } from "./apps.ts";
@@ -68,73 +67,6 @@ export function plannedUnits(json: string): { unit: string; file: string }[] {
         });
 }
 
-/** A unit that reads a secret of Secret Manager, and the secret it reads. */
-export interface SecretRead {
-    readonly unit: string;
-    readonly secret: string;
-}
-
-const SECRET_READ =
-    /data\s+"google_secret_manager_secret_version"\s+"[^"]+"\s*\{[^}]*?\bsecret\s*=\s*"([^"]+)"/g;
-
-/** The secrets each unit of the tree reads with a data source of its own files, outside the hidden folders. */
-export function secretsRead(root: string, folder = ""): SecretRead[] {
-    const found: SecretRead[] = [];
-    const here = join(root, folder);
-    const entries = readdirSync(here, { withFileTypes: true });
-    if (folder !== "" && existsSync(join(here, "terragrunt.hcl")))
-        for (const entry of entries) {
-            if (!entry.isFile() || !entry.name.endsWith(".tf")) continue;
-            const text = readFileSync(join(here, entry.name), "utf8");
-            for (const match of text.matchAll(SECRET_READ))
-                if (match[1] !== undefined)
-                    found.push({ unit: folder, secret: match[1] });
-        }
-    for (const entry of entries) {
-        if (!entry.isDirectory()) continue;
-        if (entry.name.startsWith(".") || entry.name === "node_modules")
-            continue;
-        found.push(
-            ...secretsRead(
-                root,
-                folder === "" ? entry.name : `${folder}/${entry.name}`,
-            ),
-        );
-    }
-    return found;
-}
-
-/** The project of the state, where the secrets the units read are kept (root.hcl); none in a tree without it. */
-export function projectOf(root: string): string | undefined {
-    const file = join(root, "root.hcl");
-    if (!existsSync(file)) return undefined;
-    return /^\s*project\s*=\s*"([^"]+)"/m.exec(readFileSync(file, "utf8"))?.[1];
-}
-
-/**
- * The units that read a secret a person has not stored yet: the plan of such a unit can only fail,
- * so it is left out and said so. Only a listing that names an enabled version is evidence of the
- * secret; a secret that does not exist, has no enabled version or cannot be listed waits. Only the
- * names of the versions are listed, never a value.
- */
-export function waitingForASecret(context: Context): SecretRead[] {
-    const project = projectOf(context.root);
-    if (project === undefined) return [];
-    return secretsRead(context.root).filter(({ secret }) => {
-        const listed = context.exec("gcloud", [
-            "secrets",
-            "versions",
-            "list",
-            secret,
-            `--project=${project}`,
-            "--filter=state:enabled",
-            "--limit=1",
-            "--format=value(name)",
-        ]);
-        return listed.status !== 0 || listed.stdout.trim() === "";
-    });
-}
-
 export function plan(
     context: Context,
     argv: readonly string[],
@@ -176,13 +108,10 @@ async function planned(
         credentials(context, "plan");
         await restBearer(context);
         at("planning");
-        const waiting = waitingForASecret(context);
-        const skipped = [...new Set(waiting.map(({ unit }) => unit))];
 
         // Terragrunt keeps a copy of each unit in .cache/, and would take the copies for units.
         const filter = ["--filter", "!./.cache/**"];
         if (affected) filter.push("--filter", "[origin/main...HEAD]");
-        for (const unit of skipped) filter.push("--filter", `!./${unit}`);
 
         // The identity that plans cannot write the state, so it cannot lock it.
         const ran = context.exec(
@@ -228,14 +157,6 @@ async function planned(
         const unitsFile = join(out, "artifact", "units");
         writeFileSync(unitsFile, "");
         const parts: string[] = ["### Plan\n\n"];
-        for (const { unit, secret } of waiting) {
-            parts.push(
-                `**${unit}**: not planned: the secret ${secret} of Secret Manager has no enabled version yet, and only the founder stores it\n\n`,
-            );
-            context.out(
-                `::warning title=${plain(`${unit} waits for a secret`)}::${plain(`the unit ${unit} was not planned: the secret ${secret} of Secret Manager does not exist or has no enabled version; the founder stores it (the runbook of the unit), then this check runs again`)}`,
-            );
-        }
         const inPlan = plannedUnits(join(out, "json"));
         for (const { unit, file } of inPlan) {
             const block = planSummary(
@@ -251,27 +172,16 @@ async function planned(
         }
         const report = join(out, "report.json");
         const failed: string[] = [];
-        // A unit left out may still run (a negated filter does not hold against the units the Git
-        // filter finds) and fail on the missing secret: that is not a failure of the plan.
-        const isSkipped = (name: string): boolean =>
-            skipped.some(
-                (unit) =>
-                    name === unit ||
-                    name === `${basename(context.root)}/${unit}`,
-            );
-        let skippedFailed = false;
         if (existsSync(report) && readFileSync(report, "utf8").trim() !== "") {
             for (const entry of reportOf(report)) {
-                if (entry.Result !== "failed") continue;
-                if (isSkipped(String(entry.Name))) {
-                    skippedFailed = true;
-                    continue;
+                if (entry.Result === "failed") {
+                    failed.push(String(entry.Name));
+                    parts.push(
+                        `**${String(entry.Name)}**: the plan failed\n\n`,
+                    );
                 }
-                failed.push(String(entry.Name));
-                parts.push(`**${String(entry.Name)}**: the plan failed\n\n`);
             }
         }
-        if (status !== 0 && skippedFailed && failed.length === 0) status = 0;
         if (inPlan.length === 0 && status === 0)
             parts.push("No unit is affected.\n\n");
         parts.push(
