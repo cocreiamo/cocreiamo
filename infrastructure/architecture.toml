@@ -24,7 +24,6 @@ host = "Hosting platform"
 "repo:sites" = "sites: the Worker that serves the sites"
 "repo:build-cache" = "build-cache: the Worker that gives credentials"
 "repo:publish" = "publish: copies a released image"
-"repo:anima" = "anima: the read-only mirror of the product"
 "repo:cocreiamo-www" = "cocreiamo-www: a site"
 "repo:status" = "status: the Worker of the status pages"
 "unit:bootstrap" = "bootstrap: what the pipeline needs to run"
@@ -243,16 +242,6 @@ what = "reads which sites to check"
 "worker-bundles" = "The three Workers, deployed by the pipeline after their tests pass."
 "site-versions" = "The versions of each site in its own bucket, five kept, one live."
 "state-objects" = "The state of each unit, encrypted, with its earlier versions kept."
-
-[[edges]]
-from = "unit:source-control"
-to = "repo:anima"
-what = "keeps main from being rewritten or deleted"
-
-[[edges]]
-from = "repo:cocreiamo"
-to = "repo:anima"
-what = "mirrors anima/, every hour"
 
 [[edges]]
 from = "unit:access"
