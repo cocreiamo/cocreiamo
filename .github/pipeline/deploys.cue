@@ -14,6 +14,8 @@ _deploySecrets: {
 	status:        secretEnv.workerDeploy
 }
 
+for name, w in deployWorkflows {workflows: "deploy-\(name)": w}
+
 deployWorkflows: {for wn, w in services.workers {
 	(wn): #Workflow & {
 		"name": "Deploy \(wn)"

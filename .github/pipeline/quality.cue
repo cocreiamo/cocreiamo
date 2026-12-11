@@ -15,6 +15,8 @@ _mutationPackages: [for pkg, _ in facts.mutation {pkg}]
 
 _mutationCache: {for pkg in _mutationPackages {(pkg): "\(pkg)/.cache/mutation/incremental.json"}}
 
+workflows: "mutation": mutationWorkflow
+
 mutationWorkflow: #Workflow & {
 	name: "Mutation"
 	about: """
@@ -51,6 +53,8 @@ mutationWorkflow: #Workflow & {
 
 // The kill switch every job of an agent workflow reads (requirement agentJobsReadKillSwitch).
 _agentsEnabled: ci.#Switch & {variable: "AGENTS_ENABLED"}
+
+workflows: "agent-review": agentReviewWorkflow
 
 agentReviewWorkflow: #Workflow & {
 	name: "Agent review"
