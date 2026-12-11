@@ -2,7 +2,9 @@
 # CodeQL over the languages of the monorepo, on a change, on main and weekly.
 name: CodeQL
 on:
-  pull_request: {}
+  pull_request:
+    branches:
+      - main
   merge_group: {}
   push:
     branches:

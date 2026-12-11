@@ -17,6 +17,7 @@
 /.claude/rules/** merge=regenerate regenerate=generated linguist-generated
 /.claude/skills/** merge=regenerate regenerate=generated linguist-generated
 /.gitattributes merge=regenerate regenerate=generated linguist-generated
+/.github/tools/src/generated/downloads.ts merge=regenerate regenerate=generated linguist-generated
 /.github/tools/src/generated/preview.ts merge=regenerate regenerate=generated linguist-generated
 /.github/tools/src/generated/site.ts merge=regenerate regenerate=generated linguist-generated
 /.github/tools/src/generated/workers.ts merge=regenerate regenerate=generated linguist-generated

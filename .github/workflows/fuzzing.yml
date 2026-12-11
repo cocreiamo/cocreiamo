@@ -5,6 +5,8 @@
 name: Fuzzing
 on:
   pull_request:
+    branches:
+      - main
     paths:
       - shared/tools/src/lib/workflow-guards.ts
       - shared/tools/fuzz/**
