@@ -11,3 +11,9 @@ variable "token_that_changes_tokens" {
   ephemeral   = true
   default     = ""
 }
+
+variable "previews_file" {
+  description = "Another file of the previews, for the tests; previews.generated.json when null."
+  type        = string
+  default     = null
+}

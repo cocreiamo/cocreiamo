@@ -72,6 +72,14 @@ export const names = {
                 GOOGLE_SERVICE_ACCOUNT: "",
             },
         },
+        "preview-cocreiamo-www": {
+            repository: "cocreiamo",
+            name: "preview-cocreiamo-www",
+            branch: "main",
+            variables: {
+                SITE_BUCKET: "",
+            },
+        },
     },
     backups: {
         github: {

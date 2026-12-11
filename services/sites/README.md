@@ -90,6 +90,24 @@ uploaded, which suits pages and images and not videos.
 
 It rewrites the pointer, uploads nothing, and prints the versions kept.
 
+## Previews of pull requests
+
+A pull request of a site of this repository gets its built site at
+`https://pr-N.<preview host>/`. A workflow started by the pull request builds
+the site with no secret and keeps it as an artifact; when it has finished, a
+workflow started by `workflow_run`, which runs from the default branch, enters
+the Environment of the previews and runs `site preview <folder> --host <preview
+host> --headers <file>` (the action `preview/`). The command reads the run
+GitHub describes (`GITHUB_EVENT_NAME`, `GITHUB_REF`, `GITHUB_REPOSITORY`,
+`GITHUB_EVENT_PATH`), publishes nothing for a fork or a failed build, refuses
+any other run, and uploads the files under `pr-N/` of the preview bucket. The
+Worker serves a preview when the list of sites holds the preview host with
+`{"binding": "<preview binding>", "preview": true, "days": 14}`; every answer
+carries `X-Robots-Tag: noindex, nofollow` and a preview older than its days is
+refused with 410. A site gets previews by a line in `previews` of
+`shared/facts/sites.cue`. The reasons are in
+`docs/adr/0002-a-preview-of-a-pull-request-in-a-bucket-of-its-own.md`.
+
 ## Adding a site
 
 In `wrangler.jsonc`, the bucket in `r2_buckets`. Then the Worker is deployed.
