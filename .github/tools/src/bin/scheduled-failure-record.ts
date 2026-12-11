@@ -1,11 +1,10 @@
 // `mise run //:scheduled-failure:report`: writes the record of a failed scheduled run and names its branch
 // (GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_WORKFLOW, GITHUB_SERVER_URL, DEFAULT_BRANCH).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 import { main, requireEnv } from "../../../../shared/core/src/index.ts";
 
-import { outputLine, writeOutputs } from "../output.ts";
 import { ghSource, report } from "../scheduled-failure.ts";
 
 await main(() => {
@@ -28,9 +27,9 @@ await main(() => {
     const file = join(root, found.record);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, found.text);
-    writeOutputs(
-        outputLine("branch", found.branch) +
-            outputLine("record", found.record) +
-            outputLine("title", found.title),
-    );
+    // Each value is one line (a branch, a path, a title), so it is written as GitHub reads `name=value`.
+    const lines = `branch=${found.branch}\nrecord=${found.record}\ntitle=${found.title}\n`;
+    const outputs = process.env["GITHUB_OUTPUT"];
+    if (outputs === undefined || outputs === "") process.stdout.write(lines);
+    else appendFileSync(outputs, lines);
 });
