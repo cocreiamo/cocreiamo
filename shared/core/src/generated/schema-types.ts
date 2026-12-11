@@ -59,7 +59,14 @@ export interface WorkerConfig {
     compatibility_date: string;
     workers_dev: false;
     observability?: {
-        enabled?: boolean;
+        enabled: boolean;
+        head_sampling_rate: number;
+        logs: {
+            /**
+             * The invocation log records the URL with its query and the request headers: off (shared/principles/content-ledger-and-logs-are-three-flows.md)
+             */
+            invocation_logs: false;
+        };
     };
     vars?: {
         [k: string]: string | number | boolean;
