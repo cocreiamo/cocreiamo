@@ -2,10 +2,10 @@
 id: "2026-12-11-hsts-for-subdomains-counts-only-the-names-that-serve-web-pages"
 date: "2026-12-11"
 decided: "A zone whose Strict-Transport-Security header covers its subdomains is refused only for a name that serves web pages and is not served over HTTPS: a name the edge answers, the zone apex, www, or a name the cell declares as a site. A name that serves no web page (a mail host, the target of a mail exchanger, DKIM, SPF and other text records, service records and similar) is not counted. The rule stays strict for every web name: one the edge does not serve under its certificate is admitted only when its record names who serves it over HTTPS."
-words: "«si ok \"Decisione B … il controllo conta solo i nomi che servono pagine web …\" come proponi»"
+words: '«si ok "Decisione B … il controllo conta solo i nomi che servono pagine web …" come proponi»'
 supersedes: none
 authorises: []
-scope: "infrastructure/modules/cell"
+scope: ""
 alternatives:
   - "Count every address and alias record of the zone (the rule as first written): not chosen, it refused a zone for its mail host, which no browser visits, so a zone that keeps mail on another host could never cover its subdomains."
   - "Turn off the coverage of subdomains on the zones that have such names: not chosen, it weakens the header for every web name of the zone to keep a check that was counting the wrong names."
