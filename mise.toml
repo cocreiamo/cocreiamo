@@ -390,7 +390,7 @@ run = [
 [tasks."ci:setup-remote-cache"]
 description = "Add to the user's .bazelrc the configuration of the remote cache this run takes: the writing one only for a push to the default branch, the reading one for every other run (requirement aPullRequestNeverWritesTheBuildCache)"
 dir = "{{cwd}}"
-run = 'node "$MISE_CONFIG_ROOT/shared/tools/src/bin/bazel-remote-cache.ts" "$HOME/.bazelrc"'
+run = 'node "$MISE_CONFIG_ROOT/shared/tools/src/bin/bazel-remote-cache.ts" "$MISE_CONFIG_ROOT/.bazelrc" "$HOME/.bazelrc"'
 
 [tasks."ci:stop-bazel"]
 description = "Stop the Bazel server a task left running; a folder without Bazel has none, which is not a failure"

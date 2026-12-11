@@ -8,7 +8,8 @@ import { expect, test } from "vitest";
 
 import { verifies } from "../../../core/src/testing.ts";
 import {
-    bazelrcLine,
+    bazelrcLines,
+    configOptions,
     expiryOf,
     helperAnswer,
     REMOTE_CACHE,
@@ -57,9 +58,28 @@ verifies(
                 REMOTE_CACHE.read,
             );
         expect(remoteCacheConfig(WRITER)).toBe(REMOTE_CACHE.write);
-        expect(bazelrcLine(RUNS[0] ?? WRITER)).toBe(
-            "common --config=remote-cache\n",
+        const rc = readFileSync(join(MONOREPO, ".bazelrc"), "utf8");
+        // Written out, so a run that queries an older revision, whose .bazelrc lacks the configuration, still starts.
+        for (const run of RUNS) {
+            const lines = bazelrcLines(rc, run);
+            expect(lines).not.toMatch(
+                /--config=|--credential_helper=|_results=true/,
+            );
+            expect(lines).toContain(
+                "common --remote_upload_local_results=false\n",
+            );
+        }
+        const written = bazelrcLines(rc, WRITER);
+        expect(written).not.toMatch(/--config=/);
+        expect(
+            written.lastIndexOf("--remote_upload_local_results=true"),
+        ).toBeGreaterThan(
+            written.lastIndexOf("--remote_upload_local_results=false"),
         );
+        expect(() => configOptions("common:a --config=a\n", "a")).toThrow(
+            /itself/,
+        );
+        expect(() => configOptions(rc, "absent")).toThrow(/no option/);
         expect(
             wiringFaults(
                 readFileSync(

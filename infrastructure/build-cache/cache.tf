@@ -7,6 +7,7 @@ locals {
     bucket_items  = "Workers R2 Storage Bucket Item Write"
     worker_script = "Workers Scripts Write"
     account_read  = "Account Settings Read"
+    bucket_read   = "Workers R2 Storage Read"
   }
   permission = {
     for key, name in local.permissions :
@@ -90,8 +91,9 @@ resource "cloudflare_account_token" "parent" {
   }]
 }
 
-# The token the repository of the Worker deploys with: the Worker, and no
-# bucket.
+# The token the repository of the Worker deploys with: the Worker, and a
+# read of the bucket it binds, as the token of the status Worker holds its
+# database and queue; it writes no object (the bucket is read by anyone).
 resource "cloudflare_account_token" "deploy" {
   provider = cloudflare.tokens
 
@@ -103,6 +105,7 @@ resource "cloudflare_account_token" "deploy" {
     permission_groups = [
       { id = local.permission.worker_script },
       { id = local.permission.account_read },
+      { id = local.permission.bucket_read },
     ]
     resources = jsonencode({ "com.cloudflare.api.account.${local.account_id}" = "*" })
   }]

@@ -32,9 +32,39 @@ export function remoteCacheConfig(run: RunContext): RemoteCacheConfig {
         : REMOTE_CACHE.read;
 }
 
-/** The line a run adds to the user's .bazelrc, which Bazel reads after the one of the workspace. */
-export function bazelrcLine(run: RunContext): string {
-    return `common --config=${remoteCacheConfig(run)}\n`;
+/**
+ * The options of a configuration of the root .bazelrc, a nested --config expanded in place, in the
+ * order Bazel applies them.
+ */
+export function configOptions(bazelrc: string, config: string): string[] {
+    const lines = rcLines(bazelrc);
+    const expand = (name: string, seen: readonly string[]): string[] => {
+        if (seen.includes(name))
+            throw new Error(`.bazelrc: --config=${name} includes itself`);
+        const options = lines
+            .filter((line) => line.config === name)
+            .flatMap((line) => line.options)
+            .flatMap((option) =>
+                option.startsWith("--config=")
+                    ? expand(option.slice("--config=".length), [...seen, name])
+                    : [option],
+            );
+        if (options.length === 0)
+            throw new Error(`.bazelrc: no option of the configuration ${name}`);
+        return options;
+    };
+    return expand(config, []);
+}
+
+/**
+ * The lines a run adds to the user's .bazelrc, which Bazel reads after the one of the workspace: the
+ * options of its configuration written out, not a --config, because Bazel refuses a --config the
+ * workspace does not define and a run also queries older revisions (the comparison of the changes).
+ */
+export function bazelrcLines(bazelrc: string, run: RunContext): string {
+    return configOptions(bazelrc, remoteCacheConfig(run))
+        .map((option) => `common ${option}\n`)
+        .join("");
 }
 
 /** The answer of a credential helper, as Bazel reads it (the credential helper specification). */

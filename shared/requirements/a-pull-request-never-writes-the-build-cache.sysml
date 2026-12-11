@@ -4,8 +4,8 @@ package APullRequestNeverWritesTheBuildCache {
 
     requirement aPullRequestNeverWritesTheBuildCache {
         doc /* A hosted build shall upload to the remote cache only when it runs
-             * for a push to the default branch; a pull request, a queued change,
-             * a start by hand and every other run shall read the cache and upload
+             * for a push to the default branch: a pull request, a queued change,
+             * a start by hand and every other run reads the cache and uploads
              * nothing. The check reads the configuration of the build tool and
              * the choice a run makes; the refusal of a write that does not come
              * from the default branch is the cache service's own, verified there. */

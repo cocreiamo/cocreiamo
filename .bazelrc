@@ -17,7 +17,8 @@ run --noshow_progress
 run --ui_event_filters=-info
 build --show_result=0
 # The remote cache of the organization (services/build-cache): a hosted run takes one of these two,
-# chosen by shared/tools/src/bin/bazel-remote-cache.ts (requirement aPullRequestNeverWritesTheBuildCache).
+# chosen by shared/tools/src/bin/bazel-remote-cache.ts, which writes its options out in the user .bazelrc
+# (requirement aPullRequestNeverWritesTheBuildCache).
 # An unreachable cache is a miss, never a failure: Bazel builds what it cannot fetch.
 common:remote-cache --remote_cache=https://cache.cocreiamo.com
 common:remote-cache --remote_upload_local_results=false
