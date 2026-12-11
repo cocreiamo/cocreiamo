@@ -18,7 +18,7 @@ import {
     rmSync,
     writeFileSync,
 } from "node:fs";
-import { dirname, join, relative } from "node:path";
+import { basename, dirname, join, relative } from "node:path";
 
 import { parseJsonText } from "../../../../shared/core/src/index.ts";
 import { type AppsResult, checkApps } from "./apps.ts";
@@ -88,15 +88,16 @@ export function unitsOf(root: string, folder = ""): string[] {
     return found.toSorted();
 }
 
-/** The bucket of the states, as `root.hcl` declares it for every unit. */
-export function stateBucketOf(root: string): string {
-    const file = join(root, "root.hcl");
+/** Where `root.hcl` keeps the states of every unit: a bucket, or another backend (a throwaway tree keeps them on disk). */
+export type StateStore = { kind: "bucket"; bucket: string } | { kind: "other" };
+
+export function stateStoreOf(root: string): StateStore {
     const match = /^\s*state_bucket\s*=\s*"([^"]+)"/m.exec(
-        readFileSync(file, "utf8"),
+        readFileSync(join(root, "root.hcl"), "utf8"),
     );
-    if (match?.[1] === undefined)
-        throw new Error(`${file}: no state_bucket in its locals`);
-    return match[1];
+    return match?.[1] === undefined
+        ? { kind: "other" }
+        : { kind: "bucket", bucket: match[1] };
 }
 
 /** The units whose state object is not in a listing of the bucket (`gcloud storage ls`, one object a line). */
@@ -119,7 +120,9 @@ export function unitsWithoutState(
  */
 function stateless(context: Context): string[] {
     if (context.env["GITHUB_ACTIONS"] !== "true") return [];
-    const bucket = stateBucketOf(context.root);
+    const store = stateStoreOf(context.root);
+    if (store.kind === "other") return [];
+    const { bucket } = store;
     const listing = context.exec("gcloud", [
         "storage",
         "ls",
@@ -243,16 +246,27 @@ async function planned(
         }
         const report = join(out, "report.json");
         const failed: string[] = [];
+        // A unit left out for want of state may still run (the negated filter does not hold against the
+        // units the Git filter finds) and fail on loading it: that is not a failure of the plan.
+        const isSkipped = (name: string): boolean =>
+            skipped.some(
+                (unit) =>
+                    name === unit ||
+                    name === `${basename(context.root)}/${unit}`,
+            );
+        let skippedFailed = false;
         if (existsSync(report) && readFileSync(report, "utf8").trim() !== "") {
             for (const entry of reportOf(report)) {
-                if (entry.Result === "failed") {
-                    failed.push(String(entry.Name));
-                    parts.push(
-                        `**${String(entry.Name)}**: the plan failed\n\n`,
-                    );
+                if (entry.Result !== "failed") continue;
+                if (isSkipped(String(entry.Name))) {
+                    skippedFailed = true;
+                    continue;
                 }
+                failed.push(String(entry.Name));
+                parts.push(`**${String(entry.Name)}**: the plan failed\n\n`);
             }
         }
+        if (status !== 0 && skippedFailed && failed.length === 0) status = 0;
         if (inPlan.length === 0 && status === 0)
             parts.push("No unit is affected.\n\n");
         parts.push(
