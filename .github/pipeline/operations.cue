@@ -11,6 +11,9 @@ import (
 
 _readRun: {actions: "read", contents: "read", "pull-requests": "read"}
 
+_recordDownloads:    #Downloads & {scope: "scheduled-failure"}
+_heartbeatDownloads: #Downloads & {scope: "heartbeat"}
+
 scheduledFailureReusable: ci.#Reusable & {
 	file:    ".github/workflows/scheduled-failure.yml"
 	inputs:  {}
@@ -38,10 +41,11 @@ scheduledFailureWorkflow: #Workflow & {
 		environment:    environmentOf.updates
 		concurrency:    {group: "scheduled-failure-${{ github.workflow }}", cancelInProgress: false}
 		permissions:    _readRun
-		steps: [
+		steps: list.Concat([[
 			harden,
 			checkout,
 			installTools.root,
+		], _recordDownloads.restore, [
 			_botToken,
 			#Run & {id: "record", env: {GH_TOKEN: "${{ github.token }}", DEFAULT_BRANCH: "${{ github.event.repository.default_branch }}"}, run: "mise run //:scheduled-failure:report"},
 			#Propose & {
@@ -57,7 +61,7 @@ scheduledFailureWorkflow: #Workflow & {
 						"""
 				}
 			},
-		]
+		], _recordDownloads.save])
 	}
 }
 
@@ -87,12 +91,13 @@ heartbeatWorkflow: #Workflow & {
 		timeoutMinutes: 5
 		environment:    environmentOf.updates
 		permissions: contents: "read"
-		steps: [
+		steps: list.Concat([[
 			harden,
 			checkout,
 			installTools.root,
+		], _heartbeatDownloads.restore, [
 			#Run & {env: {HEARTBEAT_URLS: "${{ secrets.HEARTBEAT_URLS }}", CHECK: "${{ inputs.check }}"}, run: "mise run //:heartbeat:post -- \"$CHECK\""},
-		]
+		], _heartbeatDownloads.save])
 	}
 }
 
@@ -113,7 +118,7 @@ heartbeatWorkflow: #Workflow & {
 				heartbeat: #Call & {
 					reusable: heartbeatReusable
 					needs:    _others
-					when:     "${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}"
+					when:     "${{ always() && (\(fullRun)) && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}"
 					permissions: contents: "read"
 					with: check:           name
 				}
@@ -121,7 +126,7 @@ heartbeatWorkflow: #Workflow & {
 			"failed-run": #Call & {
 				reusable:    scheduledFailureReusable
 				needs:       list.Concat([_others, _beats])
-				when:        "${{ always() && github.event_name == 'schedule' && \(failedWhen) }}"
+				when:        "${{ always() && (\(fullRun)) && github.event_name == 'schedule' && \(failedWhen) }}"
 				permissions: _readRun
 			}
 		}
@@ -311,7 +316,7 @@ wwwPreviewWorkflow: #Workflow & {
 		secret; the preview is published by www-preview-publish.yml when this has finished (ADR 0002 of
 		services/sites). The name of this workflow is the one that file waits for.
 		"""
-	on: pull_request: paths: ["www/**", ".github/workflows/www-preview.yml", ".github/workflows/site-preview-build.yml"]
+	on: pull_request: intoDefaultBranch & {paths: ["www/**", ".github/workflows/www-preview.yml", ".github/workflows/site-preview-build.yml"]}
 	concurrency: {group: "www-preview-${{ github.event.pull_request.number }}", cancelInProgress: true}
 	permissions: contents: "read"
 	accepts: ["self-repository"]

@@ -5,6 +5,8 @@
 name: Company site preview build
 on:
   pull_request:
+    branches:
+      - main
     paths:
       - www/**
       - .github/workflows/www-preview.yml

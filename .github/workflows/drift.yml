@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   failed-run:
-    if: ${{ always() && github.event_name == 'schedule' && ((needs.drift.result == 'failure' && needs.drift.outputs.summary != 'true') || needs.report.result == 'failure') }}
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && ((needs.drift.result == 'failure' && needs.drift.outputs.summary != 'true') || needs.report.result == 'failure') }}
     needs:
       - drift
       - report
