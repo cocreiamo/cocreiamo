@@ -3,7 +3,7 @@
 upstream = "https://github.com/postgres/postgres"
 upstream_ref = "master"
 upstream_commit = "f68727292ae2e5dcce7d439a897b5dd96c4414c0"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-postgres"
+fork = "https://github.com/cocreiamo/postgres"
 fork_ref = "master"
 fork_commit = "f68727292ae2e5dcce7d439a897b5dd96c4414c0"
 license = "PostgreSQL"  # SPDX, read from the upstream licence files kept in this folder

@@ -72,3 +72,6 @@ jobs:
           path: ~/.cache/trivy
           key: ${{ steps.trivy-restore.outputs.cache-primary-key }}
         id: trivy-save
+defaults:
+  run:
+    shell: bash

@@ -35,6 +35,14 @@ import {
 } from "./lib.ts";
 import { type Plan, planSummary } from "./summary.ts";
 
+/** Text for a workflow command: no line end, no percent sign, no `::` that would start another command. */
+export const plain = (text: string): string =>
+    text.replaceAll(/[\r%]/g, "").replaceAll("\n", ";").replaceAll("::", ": :");
+
+/** The line a reader of the job log sees first: an error naming the unit or the stage, never a value (ADR-0008). */
+export const annotation = (title: string, message: string): string =>
+    `::error title=${plain(title)}::${plain(message)}`;
+
 export interface PlanDependencies {
     readonly apps: (context: Context) => Promise<AppsResult>;
     readonly classify: (context: Context, argv: readonly string[]) => number;
@@ -64,13 +72,40 @@ export function plan(
     dependencies: PlanDependencies = planDependencies,
 ): Promise<number> {
     return finish(context, async () => {
+        let stage = "start";
+        try {
+            return await planned(context, argv, dependencies, (name) => {
+                stage = name;
+            });
+        } catch (error) {
+            context.out(
+                annotation(
+                    "Plan failed",
+                    `stopped at the stage: ${stage} (detail in the encrypted artifact of the run)`,
+                ),
+            );
+            throw error;
+        }
+    });
+}
+
+async function planned(
+    context: Context,
+    argv: readonly string[],
+    dependencies: PlanDependencies,
+    at: (stage: string) => void,
+): Promise<number> {
+    {
         const affected = argv.includes("--affected");
         const out = outOf(context);
         rmSync(out, { recursive: true, force: true });
         for (const part of ["artifact/plans", "json", "log"])
             mkdirSync(join(out, part), { recursive: true });
+        at("sign-in");
         signIn(context);
+        at("credentials");
         credentials(context, "plan");
+        at("planning");
 
         // Terragrunt keeps a copy of each unit in .cache/, and would take the copies for units.
         const filter = ["--filter", "!./.cache/**"];
@@ -108,18 +143,20 @@ export function plan(
                 join(out, "log", "plan.log"),
                 join(out, "report.json"),
             ]);
+        at("sealing");
         seal(context, "plan");
         for (const line of results(context)) context.out(line);
 
         // The Apps (ADR-0018) read GitHub, not the plan.
         const apps = await dependencies.apps(context);
 
+        at("summary");
         // The summary, unit by unit.
         const unitsFile = join(out, "artifact", "units");
         writeFileSync(unitsFile, "");
         const parts: string[] = ["### Plan\n\n"];
-        const planned = plannedUnits(join(out, "json"));
-        for (const { unit, file } of planned) {
+        const inPlan = plannedUnits(join(out, "json"));
+        for (const { unit, file } of inPlan) {
             const block = planSummary(
                 unit,
                 parseJsonText(file, readFileSync(file, "utf8")) as Plan,
@@ -132,15 +169,18 @@ export function plan(
             }
         }
         const report = join(out, "report.json");
+        const failed: string[] = [];
         if (existsSync(report) && readFileSync(report, "utf8").trim() !== "") {
             for (const entry of reportOf(report)) {
-                if (entry.Result === "failed")
+                if (entry.Result === "failed") {
+                    failed.push(String(entry.Name));
                     parts.push(
                         `**${String(entry.Name)}**: the plan failed\n\n`,
                     );
+                }
             }
         }
-        if (planned.length === 0 && status === 0)
+        if (inPlan.length === 0 && status === 0)
             parts.push("No unit is affected.\n\n");
         parts.push(
             "Addresses and actions only. The detail is in the encrypted artifact of the run: `mise run plan:show -- <run id>`.\n",
@@ -149,6 +189,30 @@ export function plan(
         writeFileSync(summary, parts.join(""));
         appendFileSync(summary, `### Apps\n\n${apps.lines.join("\n")}\n`);
         if (apps.code !== 0) status = 1;
+
+        // Where the run is read from: one line for each unit that failed, one for the Apps, one for a
+        // run that stopped before any unit ran.
+        for (const name of failed)
+            context.out(
+                annotation(
+                    `Plan of ${name}`,
+                    `the plan failed for the unit ${name} (the errors are above and in the encrypted artifact)`,
+                ),
+            );
+        if (apps.code !== 0)
+            context.out(
+                annotation(
+                    "Apps differ from their files",
+                    apps.lines.join("\n"),
+                ),
+            );
+        if (status !== 0 && apps.code === 0 && failed.length === 0)
+            context.out(
+                annotation(
+                    "Plan failed",
+                    "OpenTofu failed before any unit ran (the errors are in the encrypted artifact)",
+                ),
+            );
 
         // Whether the pipeline may approve the apply by itself (ADR-0021). Only the plan of a merge
         // to main is classified: that is the commit an apply runs from.
@@ -176,5 +240,5 @@ export function plan(
             readFileSync(unitsFile, "utf8") !== "" || apps.code !== 0;
         writeOutput(context, `changes=${changes ? "true" : "false"}`);
         return status;
-    });
+    }
 }

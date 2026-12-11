@@ -34,3 +34,6 @@ jobs:
           mise-version: 2026.11.16
       - run: mise run //:typed:install
       - run: mise run interfaces:test
+defaults:
+  run:
+    shell: bash

@@ -44,11 +44,11 @@ export const ciDownloads = {
             "required",
             "changes",
             "affected",
+            "plan",
             "folders",
             "whole-tree",
             "www-site",
         ],
-        plan: ["plan"],
     },
 } as const;
 

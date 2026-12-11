@@ -31,3 +31,6 @@ jobs:
       status: true
       version: ${{ inputs.version }}
     secrets: inherit
+defaults:
+  run:
+    shell: bash
