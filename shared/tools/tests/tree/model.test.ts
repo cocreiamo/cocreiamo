@@ -470,6 +470,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "reworkRateIsDoneItemsReopenedOrRejudged",
         "rejectedVerdictsAreCountedFromTheLog",
         "costPerWorkItemIsReadFromEndOfTaskNumbers",
+        "theFourDoraMeasuresAreReadFromThePipelineRuns",
         "dueDatesBecomeWorkItems",
         "dueScanIsIdempotent",
         "deadlinesAreWatchedEveryDay",

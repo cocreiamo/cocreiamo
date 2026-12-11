@@ -79,8 +79,6 @@ def third_party(name, fork, ref):
         mode = "SQUASH",
     )
 
-mirror("anima", "anima")
-import_pull_requests("anima", "anima")
 third_party("Backlog.md", "https://github.com/cocreiamo/Backlog.md", "main")
 third_party("cnpg-plugin-pgbackrest", "https://github.com/cocreiamo/cnpg-plugin-pgbackrest", "main")
 third_party("distribution", "https://github.com/cocreiamo/distribution", "main")
