@@ -47,7 +47,7 @@ used.
 
 The test policy of the repository. Each point names what proves it.
 
-- Logic is TypeScript in strict mode, configuration and wiring are CUE, and YAML and HCL hold no logic; the checks of the typed code run with `mise run typed:check` (`MIGRATION.md`).
+- Logic is TypeScript in strict mode, configuration and wiring are CUE, and YAML and HCL hold no logic; the checks of the typed code run with `mise run typed:check` and its tests with `mise run typed:test` (`MIGRATION.md`).
 - A change that changes behaviour comes with a test that fails without it. A fix comes with the test that would have caught the defect; the reviewer reads this, and no check proves it.
 - A check of the repository is a requirement of the folder's model, with a test named like its verification and a `_detects_violation` companion that feeds it a wrong input (`shared/requirements/requirements-model.md`, rules 5 to 7; checked by `mise run //shared:check`).
 - Every test file is run by a target of its package (`shared/tests/test_test_coverage.py`).

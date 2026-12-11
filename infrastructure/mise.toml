@@ -131,8 +131,13 @@ description = "Hand the addresses of the heartbeats of the scheduled workflows, 
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-heartbeat-handover.ts"
 
+[tasks."pipeline:fetch-alarms"]
+description = "Read the alarms that otherwise only send an e-mail (heartbeats down, budget thresholds crossed) into the evidence of a work record: <evidence file>"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-alarms.ts"
+
 [tasks."pipeline:drift-report"]
-description = "Write a drift as the problem report of the pull request the workflow opens or updates (ADR-0010): <summary file> <run url>"
+description = "Write a drift, or with --alarms the alarms raised, as the problem report of the pull request the workflow opens or updates (ADR-0010): [--alarms] <evidence file> <run url>"
 depends = ["//:typed:install"]
 run = "node tools/src/bin/pipeline-drift-report.ts"
 

@@ -38,6 +38,7 @@ locals {
     "monitoring.googleapis.com",
     "orgpolicy.googleapis.com",
     "privilegedaccessmanager.googleapis.com",
+    "pubsub.googleapis.com",
     "serviceusage.googleapis.com",
     "storage.googleapis.com",
     "sts.googleapis.com",

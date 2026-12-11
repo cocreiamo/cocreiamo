@@ -20,6 +20,8 @@ scheduledFailureReusable: ci.#Reusable & {
 	secrets: {from: "environment", names: ["BOT_APP_PRIVATE_KEY"]}
 }
 
+workflows: "scheduled-failure": scheduledFailureWorkflow
+
 scheduledFailureWorkflow: #Workflow & {
 	reusable: scheduledFailureReusable
 	name:     "Scheduled failure"
@@ -70,6 +72,8 @@ heartbeatReusable: ci.#Reusable & {
 	inputs: check: {type: "string", description: "The name of the workflow, as its check is named in infrastructure/monitoring/", required: true}
 	secrets: {from: "environment", names: ["HEARTBEAT_URLS"]}
 }
+
+workflows: "heartbeat": heartbeatWorkflow
 
 heartbeatWorkflow: #Workflow & {
 	reusable: heartbeatReusable
@@ -143,6 +147,8 @@ watching: {
 	}
 }
 
+workflows: "restore-drill": restoreDrillWorkflow
+
 restoreDrillWorkflow: #Workflow & {
 	name: "Restore drill"
 	about: """
@@ -189,6 +195,8 @@ restoreDrillWorkflow: #Workflow & {
 	}
 }
 
+workflows: "dora": doraWorkflow
+
 doraWorkflow: #Workflow & {
 	name: "DORA"
 	about: """
@@ -218,6 +226,8 @@ doraWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "break-glass-audit": breakGlassAuditWorkflow
 
 breakGlassAuditWorkflow: #Workflow & {
 	name: "Break-glass audit"
@@ -309,6 +319,8 @@ previewPublishReusable: ci.#Reusable & {
 	secrets: {from: "repository", names: ["PREVIEW_R2_ACCOUNT_ID", "PREVIEW_R2_ACCESS_KEY_ID", "PREVIEW_R2_SECRET_ACCESS_KEY"]}
 }
 
+workflows: "www-preview": wwwPreviewWorkflow
+
 wwwPreviewWorkflow: #Workflow & {
 	name: "Company site preview build"
 	about: """
@@ -326,6 +338,8 @@ wwwPreviewWorkflow: #Workflow & {
 		with: "working-directory": "www"
 	}
 }
+
+workflows: "www-preview-publish": wwwPreviewPublishWorkflow
 
 wwwPreviewPublishWorkflow: #Workflow & {
 	name: "Company site preview"

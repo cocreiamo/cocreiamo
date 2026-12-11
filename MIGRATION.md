@@ -36,8 +36,8 @@ Never edit a generated file: it carries the notice. `mise run generate` writes, 
 
 1. `<folder>/tools/package.json`: `"name": "<folder>-tools"`, `"private": true`, `"type": "module"`, scripts `test` (`vitest run`), dependencies on nothing but what you use; `core` is imported by path (`../../shared/core/src/index.ts`) until a workspace alias is needed.
 2. `<folder>/tools/tsconfig.json`: `{ "extends": "../../tsconfig.json", "include": ["src", "tests"] }`. The root `tsconfig.json` is strict with `noUncheckedIndexedAccess`; never relax it in a package. The root one already includes `*/tools` and `services/*/tools`, so `mise run typed:check` type-checks yours.
-3. Register the workspace in `package.json` (`workspaces`), `pnpm-workspace.yaml` and `MODULE.bazel` (`npm.npm_translate_lock` `data`), then `mise run update` (it refreshes `package-lock.json`, `pnpm-lock.yaml` and the Bazel lock). Add the package to the `typed:check` task's `npm test` line (`--workspace <path>`).
-4. `<folder>/tools/BUILD.bazel`: copy `shared/core/BUILD.bazel`; the sandboxed test is the one that needs only its own files. A test that reads the whole tree or runs `cue`, `prettier` or another tool of the machine goes in `tests/tree/` and runs under `typed:check`, outside the sandbox.
+3. Register the workspace in `package.json` (`workspaces`), `pnpm-workspace.yaml` and `MODULE.bazel` (`npm.npm_translate_lock` `data`), then `mise run update` (it refreshes `package-lock.json`, `pnpm-lock.yaml` and the Bazel lock). Add the package to the `typed:test` task's `npm test` line (`--workspace <path>`).
+4. `<folder>/tools/BUILD.bazel`: copy `shared/core/BUILD.bazel`; the sandboxed test is the one that needs only its own files. A test that reads the whole tree or runs `cue`, `prettier` or another tool of the machine goes in `tests/tree/` and runs under `typed:test`, outside the sandbox.
 5. Lint is `oxlint --deny-warnings .` at the root (one `.oxlintrc.json`), format is Prettier, CUE is `cue fmt`; `mise run format` writes all three.
 
 ## Translating a Python check and its companion

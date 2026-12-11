@@ -7,61 +7,62 @@
 rules:
   self-repository:
     ignore:
-      - scheduled-failure.yml
-      - heartbeat.yml
-      - restore-drill.yml
-      - dora.yml
+      - apply.yml
+      - audit-log.yml
+      - backup.yml
       - break-glass-audit.yml
-      - www-preview.yml
-      - www-preview-publish.yml
-      - scorecard.yml
-      - codeql.yml
-      - osv-scanner.yml
-      - fuzzing.yml
-      - trivy.yml
-      - zap.yml
-      - interfaces.yml
       - check.yml
       - ci.yml
+      - codeql.yml
       - coverage.yml
-      - weekly.yml
-      - www-site.yml
-      - backup.yml
-      - mirror.yml
-      - updates.yml
-      - readiness.yml
-      - audit-log.yml
-      - plan.yml
-      - apply.yml
-      - drift.yml
-      - due.yml
-      - review.yml
-      - metrics-series.yml
       - deploy-build-cache.yml
       - deploy-sites.yml
       - deploy-status.yml
-  secrets-inherit:
-    ignore:
-      - restore-drill.yml
       - dora.yml
-      - break-glass-audit.yml
-      - scorecard.yml
-      - codeql.yml
-      - osv-scanner.yml
-      - fuzzing.yml
-      - trivy.yml
-      - zap.yml
-      - interfaces.yml
-      - ci.yml
-      - weekly.yml
-      - www-site.yml
-      - backup.yml
-      - mirror.yml
-      - updates.yml
-      - readiness.yml
-      - audit-log.yml
       - drift.yml
       - due.yml
+      - fuzzing.yml
+      - heartbeat.yml
+      - interfaces.yml
+      - metrics-series.yml
+      - mirror.yml
+      - osv-scanner.yml
+      - plan.yml
+      - readiness.yml
+      - restore-drill.yml
+      - review.yml
+      - scheduled-failure.yml
+      - scorecard.yml
+      - site.yml
+      - trivy.yml
+      - updates.yml
+      - weekly.yml
+      - www-preview-publish.yml
+      - www-preview.yml
+      - www-site.yml
+      - zap.yml
+  secrets-inherit:
+    ignore:
+      - audit-log.yml
+      - backup.yml
+      - break-glass-audit.yml
+      - ci.yml
+      - codeql.yml
+      - dora.yml
+      - drift.yml
+      - due.yml
+      - fuzzing.yml
+      - interfaces.yml
+      - mirror.yml
+      - osv-scanner.yml
+      - readiness.yml
+      - restore-drill.yml
+      - scorecard.yml
+      - trivy.yml
+      - updates.yml
+      - weekly.yml
+      - www-site.yml
+      - zap.yml
   github-app:
     ignore:
       - backup.yml

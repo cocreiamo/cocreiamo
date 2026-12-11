@@ -8,44 +8,8 @@ import (
 	"cocreiamo.dev/monorepo/services"
 )
 
-// Every workflow of .github/workflows that is generated, by its file name without the extension, as written.
-_base: {
-	"scheduled-failure":   pipeline.scheduledFailureWorkflow
-	heartbeat:             pipeline.heartbeatWorkflow
-	"restore-drill":       pipeline.restoreDrillWorkflow
-	dora:                  pipeline.doraWorkflow
-	"break-glass-audit":   pipeline.breakGlassAuditWorkflow
-	"www-preview":         pipeline.wwwPreviewWorkflow
-	"www-preview-publish": pipeline.wwwPreviewPublishWorkflow
-	"pull-request":        pipeline.pullRequestWorkflow
-	labeler:               pipeline.labelerWorkflow
-	scorecard:             pipeline.scorecardWorkflow
-	codeql:                pipeline.codeqlWorkflow
-	"osv-scanner":         pipeline.osvScannerWorkflow
-	fuzzing:               pipeline.fuzzingWorkflow
-	trivy:                 pipeline.trivyWorkflow
-	zap:                   pipeline.zapWorkflow
-	interfaces:            pipeline.interfacesWorkflow
-	check:                 pipeline.checkWorkflow
-	ci:                    pipeline.ciWorkflow
-	coverage:              pipeline.coverageWorkflow
-	weekly:                pipeline.weeklyWorkflow
-	"www-site":            pipeline.wwwSiteWorkflow
-	backup:                pipeline.backupWorkflow
-	mirror:                pipeline.mirrorWorkflow
-	updates:               pipeline.updatesWorkflow
-	readiness:             pipeline.readinessWorkflow
-	"audit-log":           pipeline.auditLogWorkflow
-	promote:               pipeline.promoteWorkflow
-	plan:                  pipeline.planWorkflow
-	apply:                 pipeline.applyWorkflow
-	drift:                 pipeline.driftWorkflow
-	publish:               pipeline.publishWorkflow
-	due:                   pipeline.dueWorkflow
-	review:                pipeline.reviewWorkflow
-	"metrics-series":      pipeline.metricsSeriesWorkflow
-	for name, w in pipeline.deployWorkflows {"deploy-\(name)": w}
-}
+// Every workflow of .github/workflows that is generated, as each file of .github/pipeline declares it, as written.
+_base: pipeline.workflows
 
 // A workflow with a schedule also holds the job that tells its heartbeat and the job that reports its failure
 // (requirements everyScheduledWorkflowTellsAHeartbeat, aFailedScheduledRunOpensOrUpdatesOneWorkRecord).
@@ -131,7 +95,7 @@ generated: ".github/zizmor.yml": {
 	pins: {}
 	content: rules: {
 		for rule in ["self-repository", "secrets-inherit", "github-app", "dangerous-triggers"] {
-			(rule): ignore: [for name, w in _workflows if list.Contains(w.accepts, rule) || (_base[name].on.schedule != _|_ && list.Contains(["self-repository", "secrets-inherit"], rule)) {"\(name).yml"}]
+			(rule): ignore: list.SortStrings([for name, w in _workflows if list.Contains(w.accepts, rule) || (_base[name].on.schedule != _|_ && list.Contains(["self-repository", "secrets-inherit"], rule)) {"\(name).yml"}])
 		}
 	}
 }

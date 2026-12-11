@@ -8,6 +8,8 @@ import { contentType } from "./serve.ts";
 import type { SiteFile, Store } from "./types.ts";
 
 export const KEEP = 5;
+/** The files uploaded at the same time: the bucket takes them in parallel, and a site of hundreds of files is not sent one by one. */
+export const UPLOADS_AT_ONCE = 16;
 
 // The same bucket seen under a prefix of keys: what a preview publishes with.
 export function prefixed(store: Store, prefix: string): Store {
@@ -51,10 +53,32 @@ export async function publish(
     if (!files.some((file) => file.path === "index.html")) throw new Error("the site has no index.html");
     if ((await versions(store)).includes(version)) throw new Error(`version ${version} is already in the bucket`);
     const folder = folderOf(version);
-    for (const file of files) await store.put(`${folder}/${file.path}`, await file.read(), contentType(file.path));
+    await uploadAll(store, folder, files);
     await store.put(`${folder}/${MANIFEST}`, JSON.stringify({ headers: clean }), "application/json");
     await point(store, version);
     return { version, removed: await prune(store) };
+}
+
+// Every file, UPLOADS_AT_ONCE at a time; the first failure stops the others from starting and is thrown.
+async function uploadAll(store: Store, folder: string, files: SiteFile[]): Promise<void> {
+    let next = 0;
+    const worker = async (): Promise<void> => {
+        while (next < files.length) {
+            const file = files[next++] as SiteFile;
+            await store.put(`${folder}/${file.path}`, await file.read(), contentType(file.path));
+        }
+    };
+    const failed = { error: undefined as unknown, set: false };
+    const guarded = async (): Promise<void> => {
+        try {
+            await worker();
+        } catch (error) {
+            next = files.length;
+            if (!failed.set) Object.assign(failed, { error, set: true });
+        }
+    };
+    await Promise.all(Array.from({ length: Math.min(UPLOADS_AT_ONCE, files.length) }, guarded));
+    if (failed.set) throw failed.error;
 }
 
 export async function prune(store: Store, keep = KEEP): Promise<string[]> {

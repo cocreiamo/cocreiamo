@@ -2,6 +2,7 @@
 # plan the unit against a simulated provider: no credential, nothing touched.
 
 mock_provider "github" {}
+mock_provider "restapi" {}
 
 variables {
   owner_username = "someone"
@@ -323,19 +324,19 @@ run "the_audit_archive_environment_admits_only_main_detects_violation" {
   expect_failures = [var.audit_archive_branch]
 }
 
-# Every deploy of a client site, and the publication of the personal site, run
+# Every deploy of a site of a tenant, the personal site included, runs
 # from an Environment of the private monorepo that only the main branch enters,
-# one per site, named by the tenant's codename (ADR-0011) or by its function.
+# one per site, named by the tenant's codename (ADR-0011).
 run "each_private_site_deploy_is_entered_from_main_only" {
   command = plan
 
   assert {
     condition = toset(keys(github_repository_environment.private_site_deploy)) == toset([
+      "deploy-mellow-river",
       "deploy-nimble-harbor",
       "deploy-silver-falcon",
-      "publish-personal-site",
     ])
-    error_message = "There is one Environment per client site, named deploy-<codename>, and one for the personal site."
+    error_message = "There is one Environment per client site, named deploy-<codename>, the personal site included."
   }
 
   assert {
@@ -412,6 +413,33 @@ run "a_mirror_is_never_rewritten_or_deleted" {
     ])
     error_message = "The default branch of a mirror must refuse rewriting and deletion."
   }
+}
+
+# Every public repository takes reports of vulnerabilities privately, where
+# SECURITY.md sends reporters.
+run "test_every_public_repository_takes_private_vulnerability_reports" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name, repository in github_repository.created :
+      repository.visibility != "public" || (
+        contains(keys(restapi_object.private_vulnerability_reporting), name) &&
+        jsondecode(restapi_object.private_vulnerability_reporting[name].data).enabled
+      )
+    ])
+    error_message = "Every public repository must take reports of vulnerabilities privately."
+  }
+}
+
+run "test_every_public_repository_takes_private_vulnerability_reports_detects_violation" {
+  command = plan
+
+  variables {
+    private_vulnerability_reporting = false
+  }
+
+  expect_failures = [var.private_vulnerability_reporting]
 }
 
 # The break-glass of the owners (decisions 2026-12-09-every-automatic-block-has-a-break-glass-for-the-owners

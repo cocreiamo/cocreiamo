@@ -11,7 +11,7 @@ vitest_suite(vitest.vitest_test, data = ["//services:bindings"])
 
 node_tests(
     name = "cli_test",
-    tests = ["tests/cli/site.node-test.ts", "tests/contract/preview-workflows.node-test.ts"],
+    tests = ["tests/cli/site.node-test.ts", "tests/cli/paved-road.node-test.ts", "tests/contract/preview-workflows.node-test.ts"],
     data = ["//:workflows_in_output"],
 )
 
