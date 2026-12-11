@@ -5,8 +5,7 @@ package AFlowTargetMissedTwoDaysRunningOpensOneWorkItem {
     requirement aFlowTargetMissedTwoDaysRunningOpensOneWorkItem {
         doc /* When a measure of the flow misses its target on each of the days the flow facts
              * name, ending today, for one monorepo, the flow report shall write one open work item
-             * for that monorepo and measure, and shall write none while an open record holds the
-             * same source. */
+             * for that monorepo and measure, unless an open record already holds the same source. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-11-flow-is-measured-daily-against-targets"; }
         @Characteristics { type = RequirementType::functional; rationale = "A measure nobody reads changes nothing; a target missed twice becomes work that someone claims and closes."; }

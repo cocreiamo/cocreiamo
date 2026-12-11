@@ -35,6 +35,11 @@ export interface Gathered {
     }[];
 }
 
+const asList = (value: unknown): string[] =>
+    Array.isArray(value)
+        ? value.filter((v): v is string => typeof v === "string")
+        : [];
+
 function labels(text: string): {
     labels: string[];
     links: string[];
@@ -43,10 +48,6 @@ function labels(text: string): {
 } {
     const parsed = parse(text);
     const fields = parsed?.fields ?? {};
-    const asList = (value: unknown): string[] =>
-        Array.isArray(value)
-            ? value.filter((v): v is string => typeof v === "string")
-            : [];
     const heading = /^# (.+)$/m.exec(parsed?.body ?? "")?.[1];
     return {
         labels: asList(fields["labels"]),

@@ -9,8 +9,8 @@ package FlowIsMeasuredDailyFromTheReadOfEachMonorepo {
              * requests of agents by age, the share of merged pull requests with no failed required
              * run and no ejection from the queue, the ejections from the queue by cause, the failed
              * runs by cause (rate limit, server error of the platform, flaky, real), the duration of
-             * a queue run, and the open work records that wait on the founder; it shall write each
-             * value beside its target, and a value it cannot read as empty, never as zero.
+             * a queue run, and the open work records that wait on the founder, each value beside its target and
+             * a value it cannot read as empty, never as zero.
              * Information need: does the work flow from the brief to main without waiting.
              * Indicator: each measure against its target of the flow facts. */
         @FitnessFunction { trigger = Trigger::commit; }

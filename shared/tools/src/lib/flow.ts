@@ -687,6 +687,11 @@ const mark = (
     return verdict === null ? "" : verdict ? "" : " (missed)";
 };
 
+const percent = (v: number | null | undefined): string =>
+    v === null || v === undefined
+        ? "n/a"
+        : `${String(Math.round(v * 1000) / 10)}%`;
+
 /** The flow line of the day for one repository. */
 export function flowLine(
     day: string,
@@ -694,10 +699,6 @@ export function flowLine(
     m: Measures,
     targets: Targets,
 ): string {
-    const percent = (v: number | null | undefined): string =>
-        v === null || v === undefined
-            ? "n/a"
-            : `${String(Math.round(v * 1000) / 10)}%`;
     return [
         `flow ${day} ${repository}:`,
         `lead time median ${show(m["lead_time_median_hours"], "h")}${mark("lead_time_median_hours", m["lead_time_median_hours"], targets)}, p85 ${show(m["lead_time_p85_hours"], "h")};`,
