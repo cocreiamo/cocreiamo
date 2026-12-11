@@ -89,6 +89,7 @@ export type RequirementName =
     | "anEmptySecretStopsTheDeployBeforeWrangler"
     | "anErasureOfAClientsDataIsRecorded"
     | "anEventStartsAnAgentOnce"
+    | "aNewWorktreeNeverWritesThirdParty"
     | "animaInstancePerTenant"
     | "anIntegrationAnomalyNamesItsInterface"
     | "aNotificationOfAOneWayDoorCarriesAnApprovalLinkForThatDoorAlone"

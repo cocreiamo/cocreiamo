@@ -11,5 +11,24 @@
                 ]
             }
         ]
+    },
+    "worktree": {
+        "sparsePaths": [
+            ".claude",
+            ".clusterfuzzlite",
+            ".devcontainer",
+            ".github",
+            ".mise",
+            "LICENSES",
+            "anima",
+            "architecture",
+            "cue.mod",
+            "infrastructure",
+            "releases",
+            "services",
+            "shared",
+            "work",
+            "www"
+        ]
     }
 }
