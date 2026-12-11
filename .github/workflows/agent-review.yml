@@ -143,3 +143,6 @@ jobs:
             ~/.cache/bazelisk
           key: ${{ steps.bazel-disk-restore.outputs.cache-primary-key }}
         id: bazel-disk-save
+defaults:
+  run:
+    shell: bash

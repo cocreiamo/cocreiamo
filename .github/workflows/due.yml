@@ -64,3 +64,6 @@ jobs:
             Work records written by the due scan: things that fall due within their lead time, and the next occurrences of closed recurring records.
 
             Each record names its source in the field source; a record that exists for a source is never written again. Close or drop the records you deal with.
+defaults:
+  run:
+    shell: bash

@@ -589,5 +589,8 @@ inHouse: {
 			{name: "zizmor configuration", url: "https://docs.zizmor.sh/configuration/", read: "2026-12-10"},
 		]
 	}
-	"shared/tools/src/bin/workflows-check.ts": _seed & {purpose: "The typed command workflows-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/workflows-check.ts":        _seed & {purpose: "The typed command workflows-check of shared/tools; purpose to be written by the census"}
+	"infrastructure/tools/src/bin/pipeline-scope.ts": _seed & {purpose: "The typed command pipeline-scope of infrastructure/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/third-party-update.ts":     _seed & {purpose: "The typed command third-party-update of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/worktrees-tool.ts":         _seed & {purpose: "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget"}
 }

@@ -1154,6 +1154,30 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "infrastructure/tools/src/bin/pipeline-scope.ts": {
+            purpose:
+                "The typed command pipeline-scope of infrastructure/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/third-party-update.ts": {
+            purpose:
+                "The typed command third-party-update of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/worktrees-tool.ts": {
+            purpose:
+                "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
     },
     mutation: {
         "shared/core": {

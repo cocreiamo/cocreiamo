@@ -38,3 +38,4 @@ Verified by: a branch with a deliberately broken unit showing the named unit; th
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-10T12:00Z by platform (sonnet): redone in the typed shape. The plan task (infrastructure/tools/src/pipeline/plan.ts) prints one error annotation per failed unit, per difference of the Apps and per stage that stopped the run, with no value and no workflow command in the text; the step `scope` is the typed command `pipeline:scope` (scope.ts), which says when there is nothing to plan; plan.yml is a reusable workflow generated from CUE and called by the job `plan` of ci.yml, which `required` waits for, so a red plan blocks a merge in the pull request and in the merge queue. Requirements aPlanRunsOnlyForAChangeAPlanReads and aFailedPlanNamesTheUnitAndTheReasonInTheLog. Not verified: a hosted plan run in the merge queue and on a fork pull request (the first run will show).

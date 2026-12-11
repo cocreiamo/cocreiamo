@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 
 import { architectureOf, mapFaults } from "../src/models/architecture.ts";
-import { dueBy, handEntries } from "../src/models/by-hand.ts";
+import { dueBy, handEntries, handReport } from "../src/models/by-hand.ts";
 import {
     cellFaults,
     isEncrypted,
@@ -83,4 +83,31 @@ test("hand entries and deadlines are answered by their accessors", () => {
         { what: "a", expires: "2027-01-01", renew: "r" },
     ];
     expect(dueBy(deadlines, "2027-01-15").map((d) => d.what)).toEqual(["a"]);
+});
+
+test("the entries are listed by how they leave, and the section of what was left out is no entry", () => {
+    const entry = {
+        what: "w",
+        why: "y",
+        provider: "p",
+        where_set: "console" as const,
+        owner_role: "founder" as const,
+        api: "none" as const,
+        status: "current" as const,
+        next_check: "2027-03-09",
+    };
+    const report = handReport({
+        edge: [
+            { ...entry, exit: "none: stays" },
+            { ...entry, what: "v", exit: "work: work/a.md" },
+        ],
+        not_adopted: [{ what: "n", why: "m" }],
+    }).join("\n");
+    expect(report).toContain("none: 1 of 2");
+    expect(report).toContain("when: 0 of 2");
+    expect(report).toContain("work: 1 of 2");
+    expect(report).toContain(
+        "- [current] p, console, founder: v (work: work/a.md)",
+    );
+    expect(report).not.toContain(": n ");
 });
