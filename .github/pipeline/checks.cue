@@ -383,6 +383,20 @@ siteWorkflow: #Workflow & {
 				#Use & {uses: actions.downloadArtifact.uses, with: {name: "site", path: _siteDirectory}},
 				#Use & {id: "archive", "if": "inputs.attest", uses: "./.cache/tools/services/sites/archive", with: folder: _siteFolder},
 				#Use & {"if": "inputs.attest", uses: actions.attestBuildProvenance.uses, with: {"subject-path": "${{ steps.archive.outputs.path }}", "subject-name": "site"}},
+				// The bill of materials of what builds the site, from its lock file at the commit published, beside the provenance (releasedArtefactsCarryProvenanceAndBillOfMaterials).
+				#Use & {"if": "inputs.attest", uses: actions.checkout.uses, with: {path: ".cache/source", "persist-credentials": false}},
+				#Use & {"if": "inputs.attest", uses: actions.sbom.uses, with: {
+					path:                    ".cache/source/${{ inputs.working-directory }}"
+					format:                  "spdx-json"
+					"output-file":           "${{ runner.temp }}/site.spdx.json"
+					"upload-artifact":       false
+					"upload-release-assets": false
+				}},
+				#Use & {"if": "inputs.attest", uses: actions.attest.uses, with: {
+					"subject-path": "${{ steps.archive.outputs.path }}"
+					"subject-name": "site"
+					"sbom-path":    "${{ runner.temp }}/site.spdx.json"
+				}},
 				#Use & {uses: "./.cache/tools/services/sites", with: {
 					folder:              _siteFolder
 					headers:             _siteHeaders
