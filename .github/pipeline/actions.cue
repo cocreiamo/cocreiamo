@@ -24,7 +24,7 @@ actions: {
 	labeler:               {uses: "actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13", version: "v7.0.0"}
 	semanticPullRequest:   {uses: "amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5", version: "v6.1.4"}
 	sbom:                  {uses: "anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56", version: "v0.24.4"}
-	awsCredentials:        {uses: "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5", version: "v6.3.1"}
+	awsCredentials:        {uses: "aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e", version: "v6.3.2"}
 	codeqlAnalyze:         {uses: "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5"}
 	codeqlInit:            {uses: "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5"}
 	uploadSarif:           {uses: "github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5"}
