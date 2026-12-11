@@ -13,7 +13,14 @@ import { join } from "node:path";
 
 import { type Context, finish, refuse } from "./context.ts";
 import { showDiagnostics } from "./diagnostics.ts";
-import { credentials, outOf, results, seal, signIn } from "./lib.ts";
+import {
+    credentials,
+    outOf,
+    restBearer,
+    results,
+    seal,
+    signIn,
+} from "./lib.ts";
 
 /** A unit is a directory of this repository and nothing else. */
 export const UNIT = /^[a-z0-9][a-z0-9/_-]*$/;
@@ -37,12 +44,13 @@ export function apply(
         argv: readonly string[],
     ) => number = showDiagnostics,
 ): Promise<number> {
-    return finish(context, () => {
+    return finish(context, async () => {
         const out = outOf(context);
         mkdirSync(join(out, "log"), { recursive: true });
         rmSync(join(out, "report.json"), { force: true });
         signIn(context);
         credentials(context, "apply");
+        await restBearer(context);
 
         const has = (path: string): boolean =>
             existsSync(join(context.root, path));

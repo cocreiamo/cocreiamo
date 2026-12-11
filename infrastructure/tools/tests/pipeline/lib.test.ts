@@ -1,10 +1,16 @@
 // What a run prints and keeps: the result of each unit, the sealing of a log, the credentials.
+import { generateKeyPairSync } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect } from "vitest";
 
-import { credentials, results, seal } from "../../src/pipeline/lib.ts";
+import {
+    credentials,
+    restBearer,
+    results,
+    seal,
+} from "../../src/pipeline/lib.ts";
 import { fake, MARKER, OPAQUE, variant } from "./support.ts";
 
 variant(
@@ -129,5 +135,37 @@ variant(
         const f = fake();
         credentials(f.context, "plan");
         expect(f.context.env["PLAIN_TOKEN"]).toBeUndefined();
+    },
+);
+
+// The provider of the platform's interface gets the token of the App the run holds, and nothing
+// on a machine without one (requirement everyPublicRepositoryTakesPrivateVulnerabilityReports).
+variant(
+    "test_the_interface_provider_gets_the_token_of_the_app",
+    async () => {
+        const { privateKey } = generateKeyPairSync("rsa", {
+            modulusLength: 2048,
+            privateKeyEncoding: { type: "pkcs8", format: "pem" },
+            publicKeyEncoding: { type: "spki", format: "pem" },
+        });
+        const f = fake({
+            env: {
+                GITHUB_APP_ID: "1",
+                GITHUB_APP_PEM_FILE: privateKey,
+                GITHUB_APP_INSTALLATION_ID: "2",
+            },
+            answer: () => ({ body: { token: "installation-token" } }),
+        });
+        await restBearer(f.context);
+        expect(f.context.env["REST_API_BEARER"]).toBe("installation-token");
+        expect(f.fetched.map((x) => x.url)).toEqual([
+            "https://api.github.com/app/installations/2/access_tokens",
+        ]);
+    },
+    async () => {
+        const f = fake();
+        await restBearer(f.context);
+        expect(f.context.env["REST_API_BEARER"]).toBeUndefined();
+        expect(f.fetched).toEqual([]);
     },
 );

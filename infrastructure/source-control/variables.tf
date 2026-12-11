@@ -50,6 +50,17 @@ variable "platform_project" {
   default     = "cocreiamo-infrastructure"
 }
 
+variable "private_vulnerability_reporting" {
+  description = "Whether a public repository takes reports of vulnerabilities privately, as SECURITY.md promises."
+  type        = bool
+  default     = true
+
+  validation {
+    condition     = var.private_vulnerability_reporting
+    error_message = "A public repository takes reports of vulnerabilities privately: SECURITY.md sends reporters there."
+  }
+}
+
 variable "adopted_forks" {
   description = "The forks that already exist and are imported into the state by the plan; null means every fork of forks.generated.json, all of which exist"
   type        = set(string)

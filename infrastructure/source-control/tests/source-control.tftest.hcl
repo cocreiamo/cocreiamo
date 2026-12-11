@@ -2,6 +2,7 @@
 # plan the unit against a simulated provider: no credential, nothing touched.
 
 mock_provider "github" {}
+mock_provider "restapi" {}
 
 variables {
   owner_username = "someone"
@@ -407,6 +408,33 @@ run "a_mirror_is_never_rewritten_or_deleted" {
     ])
     error_message = "The default branch of a mirror must refuse rewriting and deletion."
   }
+}
+
+# Every public repository takes reports of vulnerabilities privately, where
+# SECURITY.md sends reporters.
+run "test_every_public_repository_takes_private_vulnerability_reports" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name, repository in github_repository.created :
+      repository.visibility != "public" || (
+        contains(keys(restapi_object.private_vulnerability_reporting), name) &&
+        jsondecode(restapi_object.private_vulnerability_reporting[name].data).enabled
+      )
+    ])
+    error_message = "Every public repository must take reports of vulnerabilities privately."
+  }
+}
+
+run "test_every_public_repository_takes_private_vulnerability_reports_detects_violation" {
+  command = plan
+
+  variables {
+    private_vulnerability_reporting = false
+  }
+
+  expect_failures = [var.private_vulnerability_reporting]
 }
 
 # The forks the organization keeps are declared by the code, each under the
