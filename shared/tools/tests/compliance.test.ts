@@ -12,6 +12,7 @@ import {
     type Evidence,
     faults,
     judge,
+    lapsing,
     type Model,
     newlyApplicable,
     type Observed,
@@ -98,6 +99,7 @@ function model(over: Partial<Model> = {}): Model {
         providers: {},
         private_records: {},
         exceptions: {},
+        part_exceptions: {},
         weakenings: {},
         ...over,
     };
@@ -451,6 +453,56 @@ fitness("anExceptionIsCountedApartAndNeverMet", {
             .filter((s) => !["F-1 met", "F-2 excepted"].includes(s)),
     conforming: excepted("2027-01-01"),
     violating: { input: excepted("2026-12-01"), violations: ["F-2 unmet"] },
+});
+
+const partExcepted = (expires: string, other: Evidence): Model =>
+    model({
+        controls: {
+            ...model().controls,
+            "images-are-scanned": {
+                ...model().controls["images-are-scanned"],
+                evidence: {
+                    kind: "parts",
+                    parts: [other, { kind: "excepted", part_exception: "p" }],
+                },
+            } as Model["controls"][string],
+        },
+        part_exceptions: {
+            p: {
+                control: "images-are-scanned",
+                decision: "architecture/decisions/d.md",
+                owner_role: "founder",
+                reason: "r",
+                compensating_control: "policies-exist",
+                words: "«sì»",
+                expires,
+            },
+        },
+    });
+
+test("an exception of one part excepts its item only while it is fresh and every other part is met", () => {
+    const status = (m: Model): string | undefined =>
+        assess(m, withImage, readings()).find((a) => a.id === "F-2")?.status;
+    const met: Evidence = { kind: "test", requirement: "policiesExist" };
+    const open: Evidence = {
+        kind: "pending",
+        planned: "by-hand",
+        requirement: "imagesAreScanned",
+        todo: "t",
+    };
+    expect(status(partExcepted("2027-01-01", met))).toBe("excepted");
+    expect(status(partExcepted("2026-12-01", met))).toBe("unmet");
+    expect(status(partExcepted("2027-01-01", open))).toBe("unmet");
+    expect(shapeFaults(partExcepted("2027-01-01", met))).toEqual([]);
+    expect(
+        shapeFaults({
+            ...partExcepted("2027-01-01", met),
+            part_exceptions: {},
+        }),
+    ).toEqual(["control images-are-scanned part 2: no part exception p"]);
+    expect(lapsing(partExcepted("2026-12-20", met), TODAY)).toContain(
+        "part exception p (images-are-scanned) ends on 2026-12-20",
+    );
 });
 
 fitness("theAuditorOutputIsGeneratedFromTheAssessment", {

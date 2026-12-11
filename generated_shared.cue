@@ -52,6 +52,7 @@ generated: "shared/core/src/generated/compliance.json": {
 		providers:       compliance.providers
 		private_records: compliance.private_records
 		exceptions:      compliance.exceptions
+		part_exceptions: compliance.part_exceptions
 		weakenings:      compliance.weakenings
 	}
 }

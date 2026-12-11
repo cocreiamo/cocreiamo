@@ -3100,7 +3100,7 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind": "attestation"
+					"kind":        "attestation"
 					"attestation": "every-console-of-ours-asks-a-second-factor"
 				},
 				{
@@ -3162,32 +3162,30 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind": "attestation"
+					"kind":        "attestation"
 					"attestation": "every-console-of-ours-asks-a-second-factor"
 				},
 				{
-					"kind": "pending"
-					"planned": "test"
+					"kind":        "pending"
+					"planned":     "test"
 					"requirement": "googleCloudGrantsRolesOnlyToAccountsOfTheWorkspaceDirectory"
-					"todo": "Google Cloud: its consoles are entered with the Workspace account by construction, and the organization policy iam.allowedPolicyMemberDomains already refuses a role to an account of another directory (infrastructure/organization/tests/organization.tftest.hcl, run roles_only_to_accounts_of_known_directories). Test: give that run a requirement of the model and a failing companion (a plan with the list open); then this part is test evidence."
+					"todo":        "Google Cloud: its consoles are entered with the Workspace account by construction, and the organization policy iam.allowedPolicyMemberDomains already refuses a role to an account of another directory (infrastructure/organization/tests/organization.tftest.hcl, run roles_only_to_accounts_of_known_directories). Test: give that run a requirement of the model and a failing companion (a plan with the list open); then this part is test evidence."
 				},
 				{
-					"kind": "pending"
-					"planned": "test"
+					"kind":        "pending"
+					"planned":     "test"
 					"requirement": "cloudflareDashboardSignInGoesThroughTheWorkspace"
-					"todo": "Cloudflare: dashboard single sign-on is free on every plan since 2025-09-25 and takes an identity provider of Cloudflare Zero Trust, Google Workspace among them; it needs the email domain verified by a TXT record, and while the connector is on no password sign-in is left. The connector has no OpenTofu resource, so it is configured through the API as an entry of infrastructure/configured-by-hand.yaml. Test: a weekly read-only GET of /accounts/{account_id}/sso_connectors that fails when the connector of the company domain is missing or disabled."
+					"todo":        "Cloudflare: the identity provider of the Workspace, the single sign-on connector of the company domain and its TXT verification record are code in infrastructure/access, created with the connector off (decision 2026-12-10-cloudflare-dashboard-sign-in-goes-through-the-workspace). The pull request that turns it on (enforced = true, after the domain is verified and the sign-in was tried, infrastructure/docs/runbooks/dashboard-sign-in.md) makes this part a test: a requirement of the model whose fitness check reads infrastructure/access and fails when the connector of the domain of the Workspace is not enabled, with its failing companion."
 				},
 				{
-					"kind": "pending"
-					"planned": "test"
-					"requirement": "githubOrganizationRequiresASecondFactor"
-					"todo": "GitHub: single sign-on of an organization through SAML needs GitHub Enterprise Cloud, and the organization is on the Team plan. Proposed to the founder, not accepted: an exception for this part, with a passkey on every member as the compensating control. Test of the compensating control: a scheduled read of GET /orgs/{org} that fails when two_factor_requirement_enabled is false."
+					"kind":           "excepted"
+					"part_exception": "github-sign-in-outside-the-workspace"
 				},
 				{
-					"kind": "pending"
-					"planned": "by-hand"
+					"kind":        "pending"
+					"planned":     "by-hand"
 					"requirement": "hostingerSignInIsLinkedToTheWorkspace"
-					"todo": "Hostinger: Google can be linked as a social sign-in of the account, but nothing lets the account require it, so the password stays. Proposed to the founder, not accepted: link the Workspace account, and an exception for what Hostinger cannot enforce, with a passkey or second factor on the account as the compensating control."
+					"todo":        "Hostinger: Google can be linked as a social sign-in of the account, but nothing lets the account require it, so the password stays. Proposed to the founder, not accepted: link the Workspace account, and an exception for what Hostinger cannot enforce, with a passkey or second factor on the account as the compensating control."
 				},
 				{
 					"kind": "client-sites"

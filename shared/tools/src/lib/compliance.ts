@@ -61,6 +61,7 @@ export type Evidence =
     | { readonly kind: "private"; readonly record: string }
     | { readonly kind: "parts"; readonly parts: readonly Evidence[] }
     | { readonly kind: "client-sites"; readonly evidence: Evidence }
+    | { readonly kind: "excepted"; readonly part_exception: string }
     | {
           readonly kind: "pending";
           readonly planned: EvidenceKind;
@@ -160,6 +161,16 @@ export interface Exception {
     readonly words: string;
     readonly expires: string;
 }
+/** An exception of one part of a control's evidence: the item is excepted only while every other part is met. */
+export interface PartException {
+    readonly control: string;
+    readonly decision: string;
+    readonly owner_role: string;
+    readonly reason: string;
+    readonly compensating_control: string;
+    readonly words: string;
+    readonly expires: string;
+}
 export interface Weakening {
     readonly item: string;
     readonly what: string;
@@ -175,6 +186,7 @@ export interface Model {
     readonly providers: Readonly<Record<string, Provider>>;
     readonly private_records: Readonly<Record<string, PrivateRecord>>;
     readonly exceptions: Readonly<Record<string, Exception>>;
+    readonly part_exceptions: Readonly<Record<string, PartException>>;
     readonly weakenings: Readonly<Record<string, Weakening>>;
 }
 
@@ -188,6 +200,7 @@ const MODEL_KEYS = [
     "providers",
     "private_records",
     "exceptions",
+    "part_exceptions",
     "weakenings",
 ] as const;
 
@@ -530,12 +543,46 @@ export function judge(
         }
         case "client-sites":
             return judge(evidence.evidence, model, readings);
+        case "excepted": {
+            const e = model.part_exceptions[evidence.part_exception];
+            if (e === undefined)
+                return {
+                    met: false,
+                    why: `no part exception ${evidence.part_exception}`,
+                };
+            return {
+                met: false,
+                why: fresh(today, e.expires)
+                    ? `excepted until ${e.expires}: ${e.reason}`
+                    : `the exception ${evidence.part_exception} ended on ${e.expires}`,
+            };
+        }
         case "pending":
             return {
                 met: false,
                 why: `no evidence yet (${evidence.planned} for ${evidence.requirement})`,
             };
     }
+}
+
+/** True when the evidence is unmet only by parts excepted by a fresh exception: the item is then excepted, never met. */
+export function exceptedByParts(
+    evidence: Evidence,
+    model: Model,
+    readings: Readings,
+): boolean {
+    const unmet = (
+        evidence.kind === "parts" ? evidence.parts : [evidence]
+    ).filter((p) => !judge(p, model, readings).met);
+    return (
+        unmet.length > 0 &&
+        unmet.every((p) => {
+            if (p.kind === "parts") return exceptedByParts(p, model, readings);
+            if (p.kind !== "excepted") return false;
+            const e = model.part_exceptions[p.part_exception];
+            return e !== undefined && fresh(readings.today, e.expires);
+        })
+    );
 }
 
 // ---- Scope: the client sites are a world apart ----------------------------------------
@@ -680,12 +727,14 @@ export function assess(
             const verdict =
                 evidence === null ? NO_PART : judge(evidence, model, readings);
             const exception = exceptions.get(id);
+            const byParts =
+                evidence !== null && exceptedByParts(evidence, model, readings);
             const status: Status =
                 applies === "not-applicable"
                     ? "not-applicable"
                     : verdict.met
                       ? "met"
-                      : exception === undefined
+                      : exception === undefined && !byParts
                         ? "unmet"
                         : "excepted";
             out.push({
@@ -797,6 +846,14 @@ export function faults(
                 `exception ${name}: the decision does not hold the words quoted`,
             );
     }
+    for (const [name, e] of Object.entries(model.part_exceptions)) {
+        if (!exists(e.decision))
+            found.push(`part exception ${name}: no decision ${e.decision}`);
+        else if (!decisionText(e.decision).includes(e.words.slice(1, -1)))
+            found.push(
+                `part exception ${name}: the decision does not hold the words quoted`,
+            );
+    }
     for (const [name, w] of Object.entries(model.weakenings)) {
         if (!exists(w.decision))
             found.push(`weakening ${name}: no decision ${w.decision}`);
@@ -842,6 +899,8 @@ export function leaves(evidence: Evidence): string[] {
             return leaves(evidence.evidence).map((l) => `client-sites/${l}`);
         case "pending":
             return [`pending:${evidence.planned}`];
+        case "excepted":
+            return [`excepted:${evidence.part_exception}`];
         case "test":
             return [`test:${evidence.requirement}`];
         case "scorecard":
@@ -1000,6 +1059,9 @@ export function lapsing(model: Model, today: string): string[] {
     for (const [n, e] of Object.entries(model.exceptions))
         if (soon(e.expires))
             out.push(`exception ${n} (${e.item}) ends on ${e.expires}`);
+    for (const [n, e] of Object.entries(model.part_exceptions))
+        if (soon(e.expires))
+            out.push(`part exception ${n} (${e.control}) ends on ${e.expires}`);
     for (const [n, f] of Object.entries(model.facts))
         if (f.state === "answered" && soon(f.review_by))
             out.push(`fact ${n} is to review by ${f.review_by}`);
@@ -1411,6 +1473,7 @@ const EVIDENCE_FIELDS: Readonly<Record<string, readonly string[]>> = {
     private: ["record"],
     parts: ["parts"],
     "client-sites": ["evidence"],
+    excepted: ["part_exception"],
     pending: ["planned", "requirement", "todo"],
 };
 
@@ -1466,6 +1529,10 @@ function evidenceFaults(e: unknown, model: Model, at: string): string[] {
         }
         case "client-sites":
             return evidenceFaults(r["evidence"], model, `${at} client-sites`);
+        case "excepted":
+            return String(r["part_exception"]) in model.part_exceptions
+                ? []
+                : [`${at}: no part exception ${String(r["part_exception"])}`];
         case "pending":
             return text(r["todo"])
                 ? []
@@ -1543,6 +1610,19 @@ export function shapeFaults(model: Model): string[] {
             found.push(
                 `exception ${n}: no compensating control ${e.compensating_control}`,
             );
+    }
+    for (const [n, e] of Object.entries(model.part_exceptions)) {
+        human("part exception", n, e.words, "", e.expires);
+        if (!(e.compensating_control in model.controls))
+            found.push(
+                `part exception ${n}: no compensating control ${e.compensating_control}`,
+            );
+        const control = model.controls[e.control];
+        if (
+            control === undefined ||
+            !leaves(control.evidence).includes(`excepted:${n}`)
+        )
+            found.push(`part exception ${n}: no part of ${e.control} names it`);
     }
     for (const [n, p] of Object.entries(model.providers)) {
         if (!p.certificate_url.startsWith("https://"))

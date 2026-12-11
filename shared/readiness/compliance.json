@@ -919,8 +919,8 @@
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"private-monorepo\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "excepted:github-sign-in-outside-the-workspace",
                         "pending:by-hand",
-                        "pending:test",
                         "pending:test",
                         "pending:test"
                     ]
@@ -5636,8 +5636,8 @@
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "excepted:github-sign-in-outside-the-workspace",
                         "pending:by-hand",
-                        "pending:test",
                         "pending:test",
                         "pending:test"
                     ]
@@ -5808,8 +5808,8 @@
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "excepted:github-sign-in-outside-the-workspace",
                         "pending:by-hand",
-                        "pending:test",
                         "pending:test",
                         "pending:test"
                     ]
@@ -5848,8 +5848,8 @@
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "excepted:github-sign-in-outside-the-workspace",
                         "pending:by-hand",
-                        "pending:test",
                         "pending:test",
                         "pending:test"
                     ]
@@ -6453,8 +6453,8 @@
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"worker\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "excepted:github-sign-in-outside-the-workspace",
                         "pending:by-hand",
-                        "pending:test",
                         "pending:test",
                         "pending:test"
                     ]
@@ -7322,8 +7322,8 @@
                     "condition": "{\"all\":[{\"any\":[{\"all\":[{\"any\":[{\"component\":\"organization\"},{\"component\":\"product\"}]},{\"detected\":\"oauth-or-oidc\"}]},{\"component\":\"client-site\"},{\"component\":\"organization\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"},{\"component\":\"worker\"}]},{\"any\":[{\"component\":\"client-site\"},{\"component\":\"private-monorepo\"},{\"component\":\"product\"},{\"component\":\"public-monorepo\"}]}]}",
                     "evidence": [
                         "attestation:every-console-of-ours-asks-a-second-factor",
+                        "excepted:github-sign-in-outside-the-workspace",
                         "pending:by-hand",
-                        "pending:test",
                         "pending:test",
                         "pending:test"
                     ]
