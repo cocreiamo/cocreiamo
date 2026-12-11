@@ -1,10 +1,10 @@
 {
+    "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "invocation_logs": false } },
     "$schema": "node_modules/wrangler/config-schema.json",
     "name": "sites",
     "main": "src/index.ts",
     "compatibility_date": "2026-11-01",
     "workers_dev": false,
-    "observability": { "enabled": true },
     "kv_namespaces": [{ "binding": "SITES", "id": "aa7cb00efe4041a485c626cc009d31ff" }],
     "r2_buckets": [
         { "binding": "SITE_COCREIAMO_WWW", "bucket_name": "site-cocreiamo-www" },

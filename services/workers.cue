@@ -25,8 +25,25 @@ sitesList: id: "aa7cb00efe4041a485c626cc009d31ff"
 	// What the deployed Worker is asked before a deploy is called done (workers.ts of .github/tools).
 	smokeUrl: string
 	// The configuration of the Worker, as wrangler reads it.
-	wrangler: {...}
+	wrangler: {
+		"observability": #Observability
+		...
+	}
 }
+
+// The logs of a Worker hold only infrastructure debugging (shared/principles/content-ledger-and-logs-are-three-flows.md):
+// the invocation log, which records the URL with its query and the request headers, is off; what the Worker
+// logs itself, its errors and its exceptions stay (requirement everyWorkerDeclaresItsLogsAndRecordsNoInvocation).
+#Observability: {
+	enabled: true
+	// Every invocation that logs is kept: the traffic is small.
+	head_sampling_rate: number & >0 & <=1 | *1
+	logs: invocation_logs: false
+}
+
+// How long the platform keeps the logs of a Worker, in days: the limit of Workers Logs, the same on every
+// plan (https://developers.cloudflare.com/workers/observability/logs/workers-logs/, read 2026-12-10).
+logsRetentionDays: 7
 
 workers: [string]: #Worker
 workers: {
@@ -40,7 +57,6 @@ workers: {
 			"main":               "src/index.ts"
 			"compatibility_date": "2026-11-01"
 			"workers_dev":        false
-			"observability": enabled: true
 			// No route: the name the Worker answers at is attached, and the bucket and the secrets are created, by infrastructure/.
 			"vars": {
 				// What a job must ask its token for; a token asked for anything else is refused.
@@ -60,7 +76,6 @@ workers: {
 			"main":               "src/index.ts"
 			"compatibility_date": "2026-11-01"
 			"workers_dev":        false
-			"observability": enabled: true
 			// The one list of the sites, and one bucket per site: both come from shared/facts. The names attached to this Worker are written by infrastructure/ (unit sites).
 			"kv_namespaces": [{"binding": "SITES", "id": sitesList.id}]
 			"r2_buckets":    [for _, s in facts.sites {{"binding": s.binding, "bucket_name": s.bucket}}]
@@ -76,7 +91,6 @@ workers: {
 			"main":               "src/index.ts"
 			"compatibility_date": "2026-11-01"
 			"workers_dev":        false
-			"observability": enabled: true
 			// No route: the names status.<host> the Worker answers at are attached, and the database and the queue are created, by infrastructure/.
 			"vars": {
 				// What a job of the shared site workflow must ask its token for.
