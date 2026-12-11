@@ -157,13 +157,26 @@ export async function installationToken(
  * the calls its provider cannot make. On the maintainer's machine, their own sign-in stays.
  */
 export async function githubToken(context: Context): Promise<void> {
+    await appTokenInto(context, "GH_TOKEN");
+}
+
+/**
+ * On a runner, puts in REST_API_BEARER a token of the App whose credentials are in the environment,
+ * for the provider of the platform's interface (source-control/versions.tf), which cannot sign in as
+ * an App. Without App credentials nothing is set.
+ */
+export async function restBearer(context: Context): Promise<void> {
+    await appTokenInto(context, "REST_API_BEARER");
+}
+
+async function appTokenInto(context: Context, name: string): Promise<void> {
     const { env } = context;
     if (
         (env["GITHUB_APP_ID"] ?? "") === "" ||
         (env["GITHUB_APP_PEM_FILE"] ?? "") === ""
     )
         return;
-    env["GH_TOKEN"] = await installationToken(context, 540);
+    env[name] = await installationToken(context, 540);
 }
 
 /**

@@ -17,6 +17,7 @@ generated: "shared/core/src/generated/facts.ts": {
 		thirdParty:             facts.thirdParty
 		thirdPartyOrganization: facts.thirdPartyOrganization
 		notFromAFork:           facts.notFromAFork
+		providers:              facts.providers
 	}
 }
 
