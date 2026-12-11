@@ -2,9 +2,10 @@
 package monorepo
 
 import (
+	"list"
+
+	"cocreiamo.dev/monorepo/.github/pipeline"
 	"cocreiamo.dev/monorepo/shared/facts"
-	"cocreiamo.dev/monorepo/shared/obligations"
-	"cocreiamo.dev/monorepo/shared/compliance"
 )
 
 generated: "shared/core/src/generated/facts.ts": {
@@ -22,42 +23,9 @@ generated: "shared/core/src/generated/facts.ts": {
 		thirdPartyOrganization: facts.thirdPartyOrganization
 		notFromAFork:           facts.notFromAFork
 		providers:              facts.providers
-	}
-}
-
-// The organization of compliance by traits, read by shared/tools/src/lib/obligations.ts. It is
-// JSON so that a check can read the version of a base revision with `git show`.
-generated: "shared/obligations/generated/model.json": {
-	from:   "shared/obligations"
-	format: "json"
-	content: {
-		layers:  obligations.layers
-		traits:  obligations.traits
-		presets: obligations.presets
-		derived: obligations.derived
-		things:  obligations.things
-		tracked: obligations.tracked
-		legal:   obligations.legal
-	}
-}
-
-// The compliance model as JSON for the engine of `mise run compliance:check` to read; JSON and not a
-// `ts-const`, because the literal types of every item would weigh on every compile.
-generated: "shared/core/src/generated/compliance.json": {
-	from:   "shared/compliance"
-	format: "json"
-	content: {
-		components:      compliance.components
-		detectors:       compliance.detectors
-		facts:           compliance.facts
-		controls:        compliance.controls
-		catalogs:        compliance.catalogs
-		attestations:    compliance.attestations
-		providers:       compliance.providers
-		private_records: compliance.private_records
-		exceptions:      compliance.exceptions
-		part_exceptions: compliance.part_exceptions
-		weakenings:      compliance.weakenings
+		// The workflows whose completed run on main is a deployment, which the DORA measures read: the apply of the
+		// platform and the deploy of each Worker.
+		deployWorkflows: list.Concat([["apply"], [for name, _ in pipeline.deployWorkflows {"deploy-\(name)"}]])
 	}
 }
 

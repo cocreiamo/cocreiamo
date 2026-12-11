@@ -14,6 +14,7 @@ node_package(
 node_tests(
     name = "cli_test",
     tests = [
+        "tests/cli/archive.node-test.ts",
         "tests/cli/paved-road.node-test.ts",
         "tests/cli/site.node-test.ts",
     ],

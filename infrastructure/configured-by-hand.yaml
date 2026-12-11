@@ -441,15 +441,15 @@ github:
     status: current
     next_check: "2027-03-09"
     exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
-  - what: the repository cocreiamo/anima in the installation of the App cocreiamo-updates, which writes the mirror of anima/ (workflow Mirror)
-    why: the platform lets only a person's sign-in change an installation (GAP-010); the old repository was deleted and a new one created on 2026-12-05 (decision 2026-12-05-anima-restarts-from-the-monorepo), so it was added in the interface, in the founder's browser, on 2026-12-05 (decision 2026-12-05-the-roadmap-publishes-from-the-monorepo)
+  - what: the deletion of the repository cocreiamo/anima, the read-only mirror of anima/, after the change that removed its mirror, its ruleset and its writer of the build cache from the code has merged
+    why: deleting a repository is a person's act and a plan never does it; the founder decided on 2026-12-11 («eliminalo pure il repo anima», decision 2026-12-11-the-mirror-repository-of-anima-is-deleted). Its ruleset leaves the state through a removed block and goes with the repository, and its place in the installation of the App cocreiamo-updates goes with it too
     provider: github
-    where_set: browser
+    where_set: command line
     owner_role: founder
-    api: none
-    status: current
-    next_check: "2027-03-09"
-    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
+    api: full
+    status: pending
+    next_check: "2026-12-18"
+    exit: "none: deleting a repository is a person's act and a plan never does it; the entry is the record of it"
   - what: the Apps cocreiamo-ai-author, cocreiamo-ai-reviewer, cocreiamo-ai-assistant and cocreiamo-promote, which exist with no installation since the old repository cocreiamo/anima, their only one, was deleted on 2026-12-05
     why: their files in apps/ declare them not installed; they are installed again, by the founder, when the product's agents and promotion come back in the monorepo
     provider: github
