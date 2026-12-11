@@ -4,6 +4,7 @@ package pipeline
 
 import (
 	"list"
+	"strings"
 
 	"cocreiamo.dev/monorepo/shared/ci"
 )
@@ -29,6 +30,8 @@ checkReusable: ci.#Reusable & {
 _onDefaultBranch: "(github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)"
 
 _cacheKey: "${{ runner.os }}-${{ runner.arch }}"
+
+_checkDownloads: #Downloads & {scope: "${{ inputs.folder }}-${{ inputs.task }}"}
 
 checkWorkflow: #Workflow & {
 	reusable: checkReusable
@@ -59,29 +62,18 @@ checkWorkflow: #Workflow & {
 			checks:     "${{ steps.task.outputs.checks }}"
 			tests:      "${{ steps.task.outputs.tests }}"
 		}
-		steps: [
+		steps: list.Concat([[
 			harden,
 			#Use & {uses: actions.checkout.uses, with: {"fetch-depth": 0, "persist-credentials": false}},
 			#Use & {uses: "./.github/actions/install-tools", with: {folder: "${{ inputs.folder }}", "mise-version": "${{ inputs.mise-version }}"}},
 			#Use & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", uses: actions.cache.uses, with: {path: "${{ inputs.cache-path }}", key: "cache-${{ inputs.cache-key-variable }}-${{ hashFiles(inputs.cache-key-file) }}"}},
-			// The archives Bazel downloads (toolchains, npm packages, providers), kept by checksum; the lock of the modules names every one.
-			#Use & {id: "bazel-restore", uses: actions.cacheRestore.uses, with: {
-				path:           "~/.cache/bazel-repo"
-				key:            "bazel-repo-\(_cacheKey)-${{ hashFiles('MODULE.bazel.lock') }}"
-				"restore-keys": "bazel-repo-\(_cacheKey)-"
-			}},
-			// What Bazel built, kept by content: the disk cache of `.bazelrc` and the Bazel that bazelisk fetched. A key per job and per commit of the default branch, the newest one restored.
-			#Use & {id: "bazel-disk-restore", uses: actions.cacheRestore.uses, with: {
-				path:           "~/.cache/bazel/disk\n~/.cache/bazelisk\n"
-				key:            "bazel-disk-\(_cacheKey)-${{ inputs.folder }}-${{ inputs.task }}-${{ github.sha }}"
-				"restore-keys": "bazel-disk-\(_cacheKey)-${{ inputs.folder }}-${{ inputs.task }}-\nbazel-disk-\(_cacheKey)-\n"
-			}},
 			// The exports of the model fixtures of the tests (`.cache/model-exports`): each is a run of the pilot of tens of seconds on a loaded runner, and each file is named by the digest of every input of its export, so a stale entry is never read, only unused.
 			#Use & {id: "exports-restore", uses: actions.cacheRestore.uses, with: {
 				path:           ".cache/model-exports"
 				key:            "model-exports-\(_cacheKey)-${{ hashFiles('mise.toml', 'shared/tools/src/lib/sysml-export.ts', 'shared/tools/src/lib/sysml-pilot.ts', 'shared/core/src/sysml.ts', 'shared/requirements/traceability.sysml') }}"
 				"restore-keys": "model-exports-\(_cacheKey)-"
 			}},
+		], _checkDownloads.restore, [
 			#Run & {
 				id: "task"
 				env: {
@@ -96,10 +88,8 @@ checkWorkflow: #Workflow & {
 			},
 			// The Bazel server outlives the task; left running, the runner's cleanup of orphan processes waited on it past the job's limit and the leg was cancelled after its check had passed. A folder without Bazel has no server to stop, which is not a failure.
 			#Run & {"if": "always()", "working-directory": "${{ inputs.folder }}", run: "mise run //:ci:stop-bazel"},
-			#Use & {id: "bazel-save", "if": "success() && steps.bazel-restore.outputs.cache-hit != 'true' && \(_onDefaultBranch)", uses: actions.cacheSave.uses, with: {path: "~/.cache/bazel-repo", key: "${{ steps.bazel-restore.outputs.cache-primary-key }}"}},
 			#Use & {id: "exports-save", "if": "success() && steps.exports-restore.outputs.cache-hit != 'true' && \(_onDefaultBranch)", uses: actions.cacheSave.uses, with: {path: ".cache/model-exports", key: "${{ steps.exports-restore.outputs.cache-primary-key }}"}},
-			#Use & {id: "bazel-disk-save", "if": "success() && \(_onDefaultBranch)", uses: actions.cacheSave.uses, with: {path: "~/.cache/bazel/disk\n~/.cache/bazelisk\n", key: "${{ steps.bazel-disk-restore.outputs.cache-primary-key }}"}},
-		]
+		], _checkDownloads.save])
 	}
 }
 
@@ -110,6 +100,9 @@ checkWorkflow: #Workflow & {
 	with: "mise-version":  miseVersion
 }
 
+// The jobs of ci.yml that a change may skip, and those only the full CI runs (downloads.cue).
+_skippable: "folders, whole-tree, www-site"
+_fullOnly:  [for name, _ in ciWorkflow.jobs if !list.Contains(stacked.ci, name) {name}]
 // The speed rule of a job of the folders (the threshold maxCommitMomentSeconds of the model); a job never gets a larger budget: a suite longer than it is split into parallel jobs.
 _folderMinutes: 5
 // The parallel jobs the tests of shared/ are split into, so that each fits _folderMinutes.
@@ -147,7 +140,7 @@ ciWorkflow: #Workflow & {
 			steps: [
 				harden,
 				// A skipped job is a component the change did not reach.
-				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "folders, www-site"}},
+				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "${{ (\(fullRun)) && '\(_skippable)' || '\(_skippable), \(strings.Join(_fullOnly, ", "))' }}"}},
 			]
 		}
 		// The components and the test targets the change affects, from one comparison; a change that cannot be compared (the first push) affects every component and every test.
@@ -171,9 +164,9 @@ ciWorkflow: #Workflow & {
 			}
 		}
 		// What spans the folders: licences, secrets, workflows, the generated files, the root files.
-		root:            #Check & {with: {folder: ".", task: "root:check", "timeout-minutes": 10}}
-		links:           #Check & {with: {folder: ".", task: "links:check", "timeout-minutes": 10}}
-		vulnerabilities: #Check & {with: {folder: ".", task: "vulnerabilities:scan", "timeout-minutes": 15}}
+		root:            #Check & {"when": fullRun, with: {folder: ".", task: "root:check", "timeout-minutes": 10}}
+		links:           #Check & {"when": fullRun, with: {folder: ".", task: "links:check", "timeout-minutes": 10}}
+		vulnerabilities: #Check & {"when": fullRun, with: {folder: ".", task: "vulnerabilities:scan", "timeout-minutes": 15}}
 		// The checks of each affected component that are not yet Bazel targets: the model, the lint, the trace. A folder with the task `static:check` (shared/) runs only those here; its tests are `whole-tree`.
 		folders: #Check & {
 			needs:    ["changes"]

@@ -1,7 +1,11 @@
 // The workflows of the scans and the checks that run on a trigger: they hold no logic of their own.
 package pipeline
 
-import "cocreiamo.dev/monorepo/shared/ci"
+import (
+	"list"
+
+	"cocreiamo.dev/monorepo/shared/ci"
+)
 
 _concurrencyByRequest: ci.#Concurrency & {cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
 
@@ -13,7 +17,7 @@ pullRequestWorkflow: #Workflow & {
 		In the merge queue there is no pull request to look at: they succeed without work, so that the required
 		checks report there too.
 		"""
-	on:          {pull_request: types: ["opened", "edited", "reopened", "synchronize"], merge_group: {}}
+	on:          {pull_request: intoDefaultBranch & {types: ["opened", "edited", "reopened", "synchronize"]}, merge_group: {}}
 	permissions: {}
 	concurrency: _concurrencyByRequest & {group: "pull-request-${{ github.event.pull_request.number || github.sha }}"}
 	jobs: {
@@ -42,7 +46,7 @@ labelerWorkflow: #Workflow & {
 		Labels a pull request by the top-level folders it changes (.github/labeler.yml). It runs on the pull
 		request event, so a pull request from a fork, whose token cannot write, is not labelled.
 		"""
-	on: pull_request: {}
+	on: pull_request: intoDefaultBranch
 	permissions: {}
 	concurrency: {group: "labeler-${{ github.event.pull_request.number }}", cancelInProgress: true}
 	jobs: label: #Job & {
@@ -68,7 +72,7 @@ scorecardWorkflow: #Workflow & {
 codeqlWorkflow: #Workflow & {
 	name:        "CodeQL"
 	about:       "CodeQL over the languages of the monorepo, on a change, on main and weekly."
-	on:          {pull_request: {}, merge_group: {}, push: branches: ["main"], schedule: [{cron: "17 4 * * 1"}]}
+	on:          {pull_request: intoDefaultBranch, merge_group: {}, push: branches: ["main"], schedule: [{cron: "17 4 * * 1"}]}
 	permissions: {}
 	concurrency: _concurrencyByRequest & {group: "codeql-${{ github.event.pull_request.number || github.sha }}"}
 	jobs: analyze: #Job & {
@@ -114,7 +118,7 @@ fuzzingWorkflow: #Workflow & {
 		hour over all of it. The target and how to add one are in .clusterfuzzlite/.
 		"""
 	on: {
-		pull_request: paths: ["shared/tools/src/lib/workflow-guards.ts", "shared/tools/fuzz/**", "shared/core/src/**", ".clusterfuzzlite/**", ".github/workflows/fuzzing.yml"]
+		pull_request:      intoDefaultBranch & {paths: ["shared/tools/src/lib/workflow-guards.ts", "shared/tools/fuzz/**", "shared/core/src/**", ".clusterfuzzlite/**", ".github/workflows/fuzzing.yml"]}
 		schedule:          [{cron: "11 3 * * 4"}]
 		workflow_dispatch: {}
 	}
@@ -141,6 +145,8 @@ fuzzingWorkflow: #Workflow & {
 	}
 }
 
+_trivyDownloads: #Downloads & {scope: "trivy", names: ["npm", "trivy"]}
+
 trivyWorkflow: #Workflow & {
 	name: "Trivy"
 	about: """
@@ -150,8 +156,8 @@ trivyWorkflow: #Workflow & {
 		in infrastructure/.trivyignore, beside its reason and its expiry.
 		"""
 	on: {
-		pull_request: paths: ["infrastructure/**", ".github/workflows/trivy.yml"]
-		merge_group: {}
+		pull_request: intoDefaultBranch & {paths: ["infrastructure/**", ".github/workflows/trivy.yml"]}
+		merge_group:  {}
 		push: branches: ["main"]
 		schedule:          [{cron: "29 4 * * 3"}]
 		workflow_dispatch: {}
@@ -161,14 +167,15 @@ trivyWorkflow: #Workflow & {
 	jobs: config: #Job & {
 		timeoutMinutes: 15
 		permissions:    {contents: "read", "security-events": "write"}
-		steps: [
+		steps: list.Concat([[
 			harden,
 			checkout,
 			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java trivy"}},
+		], _trivyDownloads.restore, [
 			// The Trivy pinned in mise.toml: the action that wraps it installs it through a second action the organization does not allow.
 			#Run & {run: "mise run //:trivy:scan"},
 			#Use & {"if": "${{ !cancelled() }}", uses: actions.uploadSarif.uses, with: {sarif_file: "trivy.sarif", category: "trivy-config"}},
-		]
+		], _trivyDownloads.save])
 	}
 }
 
