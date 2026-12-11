@@ -122,7 +122,7 @@ inHouse: {
 	"shared/tools/src/bin/hook-refuse-bare-python.ts":                    _seed & {purpose: "The typed command hook-refuse-bare-python of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-door-without-decision.ts":          _seed & {purpose: "The typed command hook-refuse-door-without-decision of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-heavy-local-run.ts":                _seed & {purpose: "The typed command hook-refuse-heavy-local-run of shared/tools; purpose to be written by the census"}
-	"shared/tools/src/bin/hook-refuse-hook-bypass.ts": _seed & {purpose: "The typed command hook-refuse-hook-bypass of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/hook-refuse-hook-bypass.ts":                    _seed & {purpose: "The typed command hook-refuse-hook-bypass of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-push-during-heavy-run.ts":          _seed & {purpose: "The typed command hook-refuse-push-during-heavy-run of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-github-polling.ts":                 _seed & {purpose: "The typed command hook-refuse-github-polling of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/hook-refuse-recursive-rm-of-temporary-root.ts": _seed & {purpose: "The typed command hook-refuse-recursive-rm-of-temporary-root of shared/tools; purpose to be written by the census"}

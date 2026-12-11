@@ -27,6 +27,7 @@ node.toolchain(
 npm = use_extension("@aspect_rules_js//npm:extensions.bzl", "npm")
 npm.npm_translate_lock(
     name = "npm",
+    npmrc = "//:.npmrc",
     data = [
         "//:package.json",
         "//:pnpm-workspace.yaml",

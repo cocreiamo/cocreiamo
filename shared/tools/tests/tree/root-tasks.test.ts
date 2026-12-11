@@ -324,7 +324,7 @@ describe("pre-commit is light", () => {
         const result = runCommands(stand, commands, repo);
         expect(result.status, result.stderr).toBe(0);
         expect(stand.calls("oxlint")).toEqual(["shared/tools/src/x.ts"]);
-        expect(stand.calls("npx")).toEqual(["vitest related --run src/x.ts"]);
+        expect(stand.calls("npx")).toEqual(["--no-install vitest related --run src/x.ts"]);
     });
 
     test("test_the_pre_commit_hook_runs_only_the_tests_related_to_the_staged_files_detects_violation", () => {
