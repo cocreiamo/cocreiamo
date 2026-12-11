@@ -19,7 +19,6 @@ flowchart LR
         repo_sites["sites: the Worker that serves the sites"]
         repo_build_cache["build-cache: the Worker that gives credentials"]
         repo_publish["publish: copies a released image"]
-        repo_anima["anima: the read-only mirror of the product"]
         repo_cocreiamo_www["cocreiamo-www: a site"]
         repo_status["status: the Worker of the status pages"]
     end
@@ -33,7 +32,6 @@ flowchart LR
         unit_sites["sites: the deploy token of the Worker and the registry of the sites"]
         unit_build_cache["build-cache: the bucket and tokens of the cache"]
         unit_backups["backups: the buckets and tokens of the nightly backups"]
-        unit_ledger["ledger: the bucket under lock and the tokens of the metering ledger"]
         unit_status["status: database, queue and deploy token of the monitor"]
         unit_monitoring["monitoring: heartbeat of the drift check"]
         unit_cells["cells: one tenant each, with its zones, mail, sites, status pages and project"]
@@ -45,7 +43,6 @@ flowchart LR
         edge_cache_worker["Worker: build-cache"]
         edge_cache_bucket["Bucket: build cache and mirror"]
         edge_backup_buckets["Buckets: nightly backups"]
-        edge_ledger_bucket["Bucket: the metering ledger, locked"]
         edge_status_worker["Worker: status"]
         edge_site_list["The one list of the sites"]
         edge_status_store["Database and queue of the status pages"]
@@ -92,8 +89,4 @@ flowchart LR
     unit_sites -->|"writes"| edge_site_list
     edge_sites_worker -->|"reads which bucket to serve"| edge_site_list
     edge_status_worker -->|"reads which sites to check"| edge_site_list
-    unit_source_control -->|"keeps main from being rewritten or deleted"| repo_anima
-    repo_cocreiamo -->|"mirrors anima/, every hour"| repo_anima
-    unit_ledger -->|"creates, with a lock without end"| edge_ledger_bucket
-    unit_ledger -->|"writes the credentials of the ledger"| repo_cocreiamo
 ```

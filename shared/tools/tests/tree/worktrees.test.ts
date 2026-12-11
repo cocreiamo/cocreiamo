@@ -1,12 +1,21 @@
 // The lifecycle of worktrees and branches and the disk budget: each decision is a function of facts,
 // with a case that must refuse next to the case that must act.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect } from "vitest";
 
+import { commandRunner } from "../../../core/src/process.ts";
 import { verifies } from "../../../core/src/testing.ts";
 import {
+    readSettings,
+    SETTINGS,
+    sparseDrift,
+    sparsePathsFor,
+    topLevelDirectories,
+} from "../../src/lib/setup-tool.ts";
+import {
+    addWorktree,
     cacheFaults,
     LIMITS,
     orphanedBases,
@@ -14,7 +23,9 @@ import {
     parseWorktrees,
     sparseDirectories,
     verdict,
+    writtenExcluded,
 } from "../../src/lib/worktrees.ts";
+import { git, scratch, scratchRepo, write } from "../helpers/scratch-repo.ts";
 import { MONOREPO } from "../helpers/tree-roots.ts";
 
 const BASE = { onRemote: true, clean: true, ageDays: 1 };
@@ -178,5 +189,53 @@ verifies(
                 "build --disk_cache=~/.cache/b\ncommon --repository_cache=~/.cache/r\nbuild --experimental_disk_cache_gc_max_size=10G\nbuild --experimental_disk_cache_gc_max_age=14d\nbuild --disk_cache=/home/someone/x",
             ),
         ).toEqual(["a cache path names a user"]);
+    },
+);
+
+/** A repository with two folders, one excluded, and a worktree path beside it. */
+function repositoryWithThirdParty(): string {
+    const root = scratchRepo();
+    write(root, "shared/a.txt");
+    write(root, "third_party/fork/b.txt");
+    write(root, "README.md");
+    git(root, "add", ".");
+    git(root, "commit", "-q", "-m", "chore: start");
+    return root;
+}
+
+verifies(
+    "aNewWorktreeNeverWritesThirdParty",
+    () => {
+        const root = repositoryWithThirdParty();
+        const where = join(scratch(), "lane");
+        addWorktree(commandRunner, root, where, "lane", "main");
+        expect(writtenExcluded(where)).toEqual([]);
+        expect(existsSync(join(where, "shared", "a.txt"))).toBe(true);
+        expect(existsSync(join(where, "README.md"))).toBe(true);
+        const settings = readSettings(join(MONOREPO, SETTINGS));
+        expect(
+            sparseDrift(
+                settings,
+                sparsePathsFor(topLevelDirectories(MONOREPO)),
+            ),
+        ).toEqual([]);
+    },
+    () => {
+        const root = repositoryWithThirdParty();
+        const where = join(scratch(), "plain");
+        git(root, "worktree", "add", "-q", "-b", "plain", where, "main");
+        expect(writtenExcluded(where), "git worktree add alone").toEqual([
+            "third_party",
+        ]);
+        expect(
+            sparseDrift(
+                { worktree: { sparsePaths: ["shared"] } },
+                sparsePathsFor(["shared", "third_party", "www"]),
+            ),
+            "a top-level folder missing from the settings",
+        ).toHaveLength(1);
+        expect(sparsePathsFor(["shared", "www"]), "no fork, no list").toBe(
+            undefined,
+        );
     },
 );
