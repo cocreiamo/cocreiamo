@@ -32,12 +32,18 @@ which names this token as the plan for a lockout).
    The dashboard single sign-on page names no type it requires (read on
    2026-12-11).
 3. **The founder creates the way back in.** In the dashboard of the edge
-   platform, Manage account, Account API tokens: a token with the one
-   permission `SSO Connector Edit` on the account. Keep it in the
+   platform, Manage account, Account API tokens: a token named
+   `sso-break-glass` with the one permission `SSO Connector Write` on the
+   account, no end date and no address filter. Its value is kept in the
    founder's offline folder, beside the recovery codes of the accounts, and
-   nowhere else: never in the repository, a session or a secret store, because
-   a copy encrypted there would need Google to be read, which is what failed
-   when it is needed.
+   nowhere else: never in the repository, a state, a chat, a session or a
+   secret store, because a copy encrypted there would need Google to be read,
+   which is what failed when it is needed. Only the value is by hand: the
+   token itself is declared in `access/access.tf` and adopted by its id
+   (`adopted_tokens` in `access/variables.tf`), so the plan shows it imported
+   with no change and `prevent_destroy` keeps the code from deleting it. If it
+   is lost or leaked, the founder says so in the chat and the change to a new
+   token is a decision, made in a pull request that replaces the declaration.
 4. **The first plan of the new unit** is made from the maintainer's machine,
    which creates its state (`docs/runbooks/pipeline.md`).
 5. **The pull request that adds the unit is merged and applied.** The apply
@@ -57,7 +63,7 @@ true` in `access/terragrunt.hcl`; after its apply, sign out and sign in
 
 ## When the Workspace cannot sign anyone in
 
-1. From any machine, with the token of step 3, taken from the founder's
+1. From any machine, with the token of step 3 (`sso-break-glass`), taken from the founder's
    offline folder, in the environment, and the account and connector ids (the account id is in
    `modules/platform-contract/contract.json`; the connector id is listed by
    `GET /accounts/{account_id}/sso_connectors`):

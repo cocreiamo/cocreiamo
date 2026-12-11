@@ -15,3 +15,17 @@ variable "adopted_identity_providers" {
   type        = set(string)
   default     = ["046126c6-b8eb-4d23-9873-e1955784d079"]
 }
+
+variable "adopted_tokens" {
+  description = "The id of the token of the account that turns the single sign-on off, made by hand in the dashboard and imported into the state by the plan; empty in the tests, whose simulated provider cannot import."
+  type        = set(string)
+  default     = ["da003b2dcdba0263dbbcea4e4bfb9e92"]
+}
+
+variable "token_that_changes_tokens" {
+  description = "The token that creates the tokens declared here; empty when a plan is made."
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+  default     = ""
+}

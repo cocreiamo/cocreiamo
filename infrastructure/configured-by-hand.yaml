@@ -84,7 +84,7 @@ created_by_hand_to_import:
     exit: "none: adopted by the code where the provider allows it; the rest is gap 7 and 9"
 
 cloudflare:
-  - what: the token of the account that only turns the single sign-on of the dashboard off, kept offline by the founder
+  - what: the value of the token 'sso-break-glass' of the account, which only turns the single sign-on of the dashboard off, kept offline by the founder; the token itself is declared and adopted by code (access/), only its value is by hand
     why: it is the way back into the dashboard when the Workspace cannot sign anyone in (docs/runbooks/dashboard-sign-in.md); a token kept in the repository would need Google to decrypt it, which is what has failed
     provider: cloudflare
     where_set: workstation

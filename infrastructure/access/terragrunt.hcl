@@ -12,3 +12,9 @@ terraform {
 
   exclude_from_copy = [".cache/**", "**/.terraform/**"]
 }
+
+inputs = {
+  # Present only when the pipeline applies: a plan reads tokens with the
+  # token that reads (docs/runbooks/secrets.md).
+  token_that_changes_tokens = get_env("CLOUDFLARE_BOOTSTRAP_TOKEN", "")
+}
