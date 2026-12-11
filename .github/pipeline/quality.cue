@@ -28,13 +28,13 @@ mutationWorkflow: #Workflow & {
 		runs in its own jobs, outside ci.yml. It holds no secret, so it is safe for pull requests from forks.
 		"""
 	on: {
-		pull_request: intoDefaultBranch & {paths: list.Concat([[for pkg in _mutationPackages {"\(pkg)/**"}], ["package-lock.json"]])}
-		schedule: [{cron: "41 2 * * *"}]
+		pull_request:      intoDefaultBranch & {paths: list.Concat([[for pkg in _mutationPackages {"\(pkg)/**"}], ["package-lock.json"]])}
+		schedule:          [{cron: "41 2 * * *"}]
 		workflow_dispatch: {}
 	}
 	permissions: {}
 	concurrency: _concurrencyByRequest & {group: "mutation-${{ github.event.pull_request.number || github.sha }}"}
-	accepts: ["self-repository"]
+	accepts:     ["self-repository"]
 	jobs: {for pkg in _mutationPackages {
 		let _task = strings.TrimPrefix(pkg, "shared/")
 		(_task): #Job & {
@@ -69,13 +69,14 @@ agentReviewWorkflow: #Workflow & {
 		(the requirement agentJobsNeverCheckOutPullRequestCode, the accepted finding dangerous-triggers). Only a
 		pull request whose head is a branch of this repository is reviewed: the diff of a fork would reach the
 		agent that holds the token. The agent reads files and the git history and writes nothing; the token that
-		writes the comment is given only to the steps that call the API. One run per pull request: a newer run of
-		the checks cancels the review before it, to spare the shared allowance of the GitHub API.
+		writes the comment is given only to the steps that call the API. One run per pull request at a time: a newer run of
+		the checks waits for the review before it, and only the newest waiting one runs, to spare the shared allowance of
+		the GitHub API.
 		"""
 	on: workflow_run: {workflows: [ciWorkflow.name], types: ["completed"]}
 	permissions: {}
-	concurrency: {group: "agent-review-${{ github.event.workflow_run.pull_requests[0].number || github.run_id }}", cancelInProgress: true}
-	accepts: ["self-repository", "dangerous-triggers"]
+	concurrency: {group: "agent-review-${{ github.event.workflow_run.pull_requests[0].number || github.run_id }}", cancelInProgress: false}
+	accepts:     ["self-repository", "dangerous-triggers"]
 	let _pr = {
 		GH_TOKEN:  "${{ github.token }}"
 		GH_REPO:   "${{ github.repository }}"
@@ -86,7 +87,7 @@ agentReviewWorkflow: #Workflow & {
 		name:           "Advisory review"
 		"when":         "\(_agentsEnabled.expr) && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.pull_requests[0].number"
 		timeoutMinutes: 30
-		permissions: {contents: "read", "pull-requests": "write"}
+		permissions:    {contents: "read", "pull-requests": "write"}
 		steps: list.Concat([[harden, #Checkout, installTools.root], _d.restore, [
 			#Run & {id: "diff", "continue-on-error": true, run: "mise run agent:fetch-diff", env: _pr},
 			#Run & {id: "review", "if": "steps.diff.outcome == 'success'", "continue-on-error": true, run: "mise run agent:run -- review --output .cache/agent/review.md", env: secretEnv.agentRun},

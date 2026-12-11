@@ -9,8 +9,9 @@
 # (the requirement agentJobsNeverCheckOutPullRequestCode, the accepted finding dangerous-triggers). Only a
 # pull request whose head is a branch of this repository is reviewed: the diff of a fork would reach the
 # agent that holds the token. The agent reads files and the git history and writes nothing; the token that
-# writes the comment is given only to the steps that call the API. One run per pull request: a newer run of
-# the checks cancels the review before it, to spare the shared allowance of the GitHub API.
+# writes the comment is given only to the steps that call the API. One run per pull request at a time: a newer run of
+# the checks waits for the review before it, and only the newest waiting one runs, to spare the shared allowance of
+# the GitHub API.
 name: Agent review
 on:
   workflow_run:
@@ -21,7 +22,7 @@ on:
 permissions: {}
 concurrency:
   group: agent-review-${{ github.event.workflow_run.pull_requests[0].number || github.run_id }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   review:
     name: Advisory review

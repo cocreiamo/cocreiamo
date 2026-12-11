@@ -490,7 +490,10 @@ run = 'node "$SHARED/tools/src/bin/agent-run.ts"'
 [tasks."agent:fetch-diff"]
 description = "Write the diff of the pull request PR_NUMBER, read from the API as text, to .cache/agent/change.diff, which the review task reads; the head is never checked out"
 tools = { gh = "2.106.0" }
-run = ['mkdir -p .cache/agent', 'gh pr diff "$PR_NUMBER" > .cache/agent/change.diff']
+run = [
+  'mkdir -p .cache/agent',
+  'gh pr diff "$PR_NUMBER" > .cache/agent/change.diff',
+]
 
 [tasks."agent:post-review"]
 description = "Post the answer of the review task as the one comment of this run on the pull request PR_NUMBER, replacing the last one it posted; a step of its own, so the agent never holds the token that writes"
