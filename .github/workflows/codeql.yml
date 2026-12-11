@@ -45,3 +45,6 @@ jobs:
         language:
           - actions
           - javascript-typescript
+defaults:
+  run:
+    shell: bash

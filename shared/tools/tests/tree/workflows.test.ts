@@ -18,7 +18,12 @@ import { expect } from "vitest";
 
 import { parseTomlText } from "../../../core/src/index.ts";
 import { verifies } from "../../../core/src/testing.ts";
+import {
+    codeScanningFaults,
+    releaseFaults,
+} from "../../src/lib/supply-chain.ts";
 import { readThreshold } from "../../src/lib/thresholds.ts";
+import { repositoryFiles } from "../../src/lib/tree-files.ts";
 import { pair } from "../helpers/pair.ts";
 
 const SHARED = resolve(import.meta.dirname, "../../..");
@@ -962,43 +967,115 @@ verifies(
     },
 );
 
-const RELEASE_STEPS = [
-    "mise run //:release:sign",
-    "anchore/sbom-action@",
-    "actions/attest-build-provenance@",
-];
+/** Every workflow of the monorepo, by file name. */
+const allWorkflows = (): Map<string, string> =>
+    new Map(yml().map((n) => [n, read(join(WORKFLOWS, n))]));
+
+/** The composite actions of the monorepo, by the `uses:` that names them. */
+const localActions = (): Map<string, string> => {
+    const root = join(MONOREPO, ".github", "actions");
+    return new Map(
+        readdirSync(root).map((n) => [
+            `./.github/actions/${n}`,
+            read(join(root, n, "action.yml")),
+        ]),
+    );
+};
 
 verifies(
     "releasedArtefactsCarryProvenanceAndBillOfMaterials",
     () => {
-        expect(
-            missing(read(join(WORKFLOWS, "publish.yml")), ...RELEASE_STEPS),
-        ).toEqual([]);
-        const action = read(
-            join(MONOREPO, ".github", "actions", "attest-worker", "action.yml"),
-        );
+        expect(releaseFaults(allWorkflows(), localActions())).toEqual([]);
         expect(
             missing(
-                action,
-                "anchore/sbom-action@",
-                "actions/attest-build-provenance@",
+                read(join(WORKFLOWS, "publish.yml")),
+                "mise run //:release:sign",
             ),
         ).toEqual([]);
-        for (const name of ["build-cache", "sites", "status"])
-            expect(
-                missing(
-                    read(join(WORKFLOWS, `deploy-${name}.yml`)),
-                    "./.github/actions/attest-worker",
-                    "- attest",
-                ),
-            ).toEqual([]);
     },
     () => {
-        const publish = read(join(WORKFLOWS, "publish.yml"));
-        for (const step of RELEASE_STEPS)
-            expect(missing(publish.replaceAll(step, "removed"), step)).toEqual([
-                step,
-            ]);
+        const workflows = allWorkflows();
+        const actions = localActions();
+        const without = (file: string, from: string, to: string): string[] =>
+            releaseFaults(
+                new Map([
+                    ...workflows,
+                    [file, (workflows.get(file) ?? "").replaceAll(from, to)],
+                ]),
+                actions,
+            );
+        // The image: its bill of materials no longer attested.
+        expect(
+            without("publish.yml", "sbom-path:", "subject-path:").join("\n"),
+        ).toMatch(/publish\.yml: job (copy|attest) .*bill of materials/);
+        // A Worker: the deploy no longer joined to the job that attests its bundle.
+        expect(
+            without(
+                "deploy-status.yml",
+                "    needs:\n      - attest\n",
+                "",
+            ).join("\n"),
+        ).toMatch(/deploy-status\.yml: job deploy .*provenance/);
+        // A site: its provenance gone from the reusable workflow, or a caller that turns it off.
+        expect(
+            without(
+                "site.yml",
+                "actions/attest-build-provenance@",
+                "actions/other@",
+            ).join("\n"),
+        ).toMatch(/site\.yml: job publish .*provenance/);
+        expect(
+            without("www-site.yml", "attest: true", "attest: false").join("\n"),
+        ).toMatch(/www-site\.yml: job publish-www .*attest: true/);
+        // The composite action of the Workers without its SBOM attestation.
+        const bare = new Map(actions);
+        bare.set(
+            "./.github/actions/attest-worker",
+            (actions.get("./.github/actions/attest-worker") ?? "").replace(
+                /sbom-path:.*\n/,
+                "",
+            ),
+        );
+        expect(releaseFaults(workflows, bare).join("\n")).toMatch(
+            /deploy-build-cache\.yml: job attest .*bill of materials/,
+        );
+    },
+);
+
+verifies(
+    "codeScanningRunsOnEveryChangeAndWeekly",
+    () => {
+        expect(
+            codeScanningFaults(
+                read(join(WORKFLOWS, "codeql.yml")),
+                repositoryFiles(MONOREPO),
+            ),
+        ).toEqual([]);
+    },
+    () => {
+        const codeql = read(join(WORKFLOWS, "codeql.yml"));
+        const files = repositoryFiles(MONOREPO);
+        expect(
+            codeScanningFaults(codeql, [...files, "tools/new.py"]).join("\n"),
+        ).toMatch(/language python .* not in the matrix/);
+        expect(
+            codeScanningFaults(
+                codeql.replace(/^ {2}merge_group:.*\n/m, ""),
+                files,
+            ).join("\n"),
+        ).toMatch(/no merge_group trigger/);
+        expect(
+            codeScanningFaults(
+                codeql.replace(/^ {2}schedule:\n( {4}.*\n)+/m, ""),
+                files,
+            ).join("\n"),
+        ).toMatch(/no schedule trigger/);
+        expect(
+            codeScanningFaults(
+                codeql.replace(/^ {2}pull_request:.*\n( {4}.*\n)*/m, ""),
+                files,
+            ).join("\n"),
+        ).toMatch(/no pull_request trigger/);
     },
 );
 

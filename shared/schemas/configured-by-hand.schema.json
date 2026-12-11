@@ -39,6 +39,36 @@
                             }
                         }
                     }
+                },
+                "provider": {
+                    "type": "string",
+                    "minLength": 1
+                },
+                "where_set": {
+                    "enum": [
+                        "console",
+                        "browser",
+                        "command line",
+                        "api",
+                        "platform",
+                        "workstation"
+                    ]
+                },
+                "owner_role": {
+                    "enum": ["founder", "platform"]
+                },
+                "api": {
+                    "enum": ["none", "partial", "full"]
+                },
+                "status": {
+                    "enum": ["current", "pending", "leaving"]
+                },
+                "next_check": {
+                    "$ref": "definitions.schema.json#/definitions/deadline"
+                },
+                "exit": {
+                    "type": "string",
+                    "pattern": "^(none|when|work): .+"
                 }
             }
         }

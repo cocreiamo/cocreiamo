@@ -4,8 +4,8 @@
 # pipeline needs no permission on the platform's state.
 #
 # The values only the platform knows (the account, the registry, the sending
-# account, the folder) are in contract.json, written by `mise run
-# cells:generate-inputs`; none grants anything (ADR-0008). Until a value is
+# account, the folder) are in contract.json, written once by
+# the migration to cells, and committed; none grants anything (ADR-0008). Until a value is
 # written the output refuses, so a plan that needs it fails and never runs on
 # an empty string. The platform units read each value back from the real
 # platform and fail their plan when one differs.
@@ -29,7 +29,7 @@ locals {
   status_environment = local.names.status_environment
   mail_configuration = local.names.mail_configuration_set
   registry_title     = local.names.registry_title
-  missing_message    = "The platform contract has no value yet: run `mise run cells:generate-inputs` and commit modules/platform-contract/contract.json."
+  missing_message    = "The platform contract has no value yet: write the four values in modules/platform-contract/contract.json and commit it."
   unfilled           = [for key in ["account_id", "registry_namespace_id", "sending_account", "folder"] : key if try(local.values[key], "") == ""]
 }
 

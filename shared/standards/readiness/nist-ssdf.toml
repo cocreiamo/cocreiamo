@@ -1,0 +1,315 @@
+# Checklist of NIST Secure Software Development Framework (SP 800-218): one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+# scf: ids of the Secure Controls Framework controls whose official mapping names this item (SCF 2026.4).
+
+[framework]
+id = "nist-ssdf"
+name = "NIST Secure Software Development Framework (SP 800-218)"
+version = "Version 1.1 (2022-02)"
+read = "2026-12-09"
+
+[[item]]
+id = "PO.1.1"
+level = "po-prepare-the-organization"
+title = "Security requirements for the development infrastructure and process are documented and maintained"
+verify = "manual"
+scf = ["PRM-09", "TDA-06", "TDA-11.1"]
+
+[[item]]
+id = "PO.1.2"
+level = "po-prepare-the-organization"
+title = "Security requirements for software we write are documented and maintained"
+verify = "manual"
+evidence = "shared/agents/core.md"
+scf = ["CPL-02", "TDA-06", "TDA-11.1"]
+
+[[item]]
+id = "PO.1.3"
+level = "po-prepare-the-organization"
+title = "Security requirements are passed to third parties supplying components"
+verify = "manual"
+
+[[item]]
+id = "PO.2.1"
+level = "po-prepare-the-organization"
+title = "Roles and responsibilities cover every part of the software life cycle"
+verify = "manual"
+evidence = "shared/roles"
+scf = ["HRS-02", "HRS-04"]
+
+[[item]]
+id = "PO.2.2"
+level = "po-prepare-the-organization"
+title = "Role-based training is given to everyone with a secure development role"
+verify = "manual"
+scf = ["SAT-05", "SAT-05.1", "SAT-05.2", "SAT-06"]
+
+[[item]]
+id = "PO.2.3"
+level = "po-prepare-the-organization"
+title = "Management commitment to secure development is stated and conveyed"
+verify = "manual"
+scf = ["GOV-05", "GOV-05.1"]
+
+[[item]]
+id = "PO.3.1"
+level = "po-prepare-the-organization"
+title = "The tools or tool types of each toolchain are specified and how they connect"
+verify = "manual"
+evidence = "mise.toml"
+scf = ["TDA-03", "TDA-05.3"]
+
+[[item]]
+id = "PO.3.2"
+level = "po-prepare-the-organization"
+title = "Tools and toolchains are deployed, operated and maintained securely"
+verify = "manual"
+scf = ["OPS-04", "OPS-05", "TDA-02", "TDA-03", "TDA-05.3"]
+
+[[item]]
+id = "PO.3.3"
+level = "po-prepare-the-organization"
+title = "Tools produce records that show secure development practice"
+verify = "manual"
+scf = ["TDA-03", "TDA-08.2", "TDA-08.3", "TDA-21.1", "TDA-21.2", "TDA-21.4"]
+
+[[item]]
+id = "PO.4.1"
+level = "po-prepare-the-organization"
+title = "Criteria for software security checks are defined and tracked"
+verify = "manual"
+scf = ["TDA-17"]
+
+[[item]]
+id = "PO.4.2"
+level = "po-prepare-the-organization"
+title = "The information supporting the criteria is gathered and safeguarded"
+verify = "manual"
+scf = ["OPS-04", "TDA-03", "TDA-06"]
+
+[[item]]
+id = "PO.5.1"
+level = "po-prepare-the-organization"
+title = "Each development environment is separated and protected"
+verify = "manual"
+scf = ["TDA-15", "TDA-15.1"]
+
+[[item]]
+id = "PO.5.2"
+level = "po-prepare-the-organization"
+title = "Development endpoints are secured and hardened on a risk basis"
+verify = "manual"
+scf = ["CFG-03.2", "CFG-04", "CFG-05"]
+
+[[item]]
+id = "PS.1.1"
+level = "ps-protect-the-software"
+title = "All code is stored under least privilege"
+verify = "manual"
+scf = ["TDA-16.1"]
+
+[[item]]
+id = "PS.2.1"
+level = "ps-protect-the-software"
+title = "Integrity verification information is available to acquirers"
+verify = "manual"
+evidence = ".github/actions/attest-worker"
+scf = ["TDA-06.5"]
+
+[[item]]
+id = "PS.3.1"
+level = "ps-protect-the-software"
+title = "Files and data of each release are archived securely"
+verify = "manual"
+scf = ["BCD-28", "TDA-16.3", "TDA-16.4"]
+
+[[item]]
+id = "PS.3.2"
+level = "ps-protect-the-software"
+title = "Provenance data of every component of a release is kept and shared, for example as an SBOM"
+verify = "manual"
+scf = ["TDA-08.3", "TDA-21.4"]
+
+[[item]]
+id = "PW.1.1"
+level = "pw-produce-well-secured-software"
+title = "Risk modelling such as threat modelling assesses the security risk of the software"
+verify = "manual"
+scf = ["TDA-05.2"]
+
+[[item]]
+id = "PW.1.2"
+level = "pw-produce-well-secured-software"
+title = "Security requirements, risks and design decisions are tracked and maintained"
+verify = "manual"
+scf = ["TDA-06", "TDA-11.1"]
+
+[[item]]
+id = "PW.1.3"
+level = "pw-produce-well-secured-software"
+title = "Standardised security features and services are used where appropriate"
+verify = "manual"
+scf = ["TDA-03.2", "TDA-05", "TDA-11.1"]
+
+[[item]]
+id = "PW.2.1"
+level = "pw-produce-well-secured-software"
+title = "The design is reviewed by someone not involved in it, or by automated process"
+verify = "manual"
+scf = ["TDA-05.4"]
+
+[[item]]
+id = "PW.4.1"
+level = "pw-produce-well-secured-software"
+title = "Well-secured third-party components are acquired and maintained"
+verify = "manual"
+evidence = "mise.lock"
+scf = ["TDA-11.3"]
+
+[[item]]
+id = "PW.4.2"
+level = "pw-produce-well-secured-software"
+title = "Well-secured components are built in-house where third-party ones do not fit"
+verify = "manual"
+scf = ["TDA-03.1", "TDA-04", "TDA-05", "TDA-06"]
+
+[[item]]
+id = "PW.4.4"
+level = "pw-produce-well-secured-software"
+title = "Third-party components are verified against our requirements through their life"
+verify = "auto:vulnerabilities:scan"
+scf = ["TDA-11.1", "TDA-11.2", "TDA-21.1", "TDA-21.2", "TDA-21.4"]
+
+[[item]]
+id = "PW.5.1"
+level = "pw-produce-well-secured-software"
+title = "Secure coding practices fitting the language and environment are followed"
+verify = "manual"
+scf = ["TDA-03.2", "TDA-05", "TDA-06", "TDA-11.1", "TDA-13.1", "TDA-17"]
+
+[[item]]
+id = "PW.6.1"
+level = "pw-produce-well-secured-software"
+title = "Compilers, interpreters and build tools that improve executable security are used"
+verify = "manual"
+scf = ["TDA-03", "TDA-05", "TDA-05.3"]
+
+[[item]]
+id = "PW.6.2"
+level = "pw-produce-well-secured-software"
+title = "The security features of those tools are chosen, configured and used as approved"
+verify = "manual"
+scf = ["TDA-05", "TDA-05.3", "TDA-06"]
+
+[[item]]
+id = "PW.7.1"
+level = "pw-produce-well-secured-software"
+title = "It is decided whether code review or code analysis is needed, and which"
+verify = "manual"
+evidence = ".github/workflows/codeql.yml"
+scf = ["TDA-17"]
+
+[[item]]
+id = "PW.7.2"
+level = "pw-produce-well-secured-software"
+title = "Review and analysis follow secure coding standards and findings are triaged"
+verify = "manual"
+evidence = ".github/workflows/codeql.yml"
+scf = ["TDA-17.1", "TDA-17.2"]
+
+[[item]]
+id = "PW.8.1"
+level = "pw-produce-well-secured-software"
+title = "It is decided whether executable code testing is needed, and which types"
+verify = "manual"
+scf = ["TDA-06", "TDA-17"]
+
+[[item]]
+id = "PW.8.2"
+level = "pw-produce-well-secured-software"
+title = "Tests are scoped, run and documented, and findings are triaged"
+verify = "manual"
+evidence = ".github/workflows/fuzzing.yml"
+scf = ["TDA-17"]
+
+[[item]]
+id = "PW.9.1"
+level = "pw-produce-well-secured-software"
+title = "A secure baseline is defined so default settings are secure"
+verify = "manual"
+scf = ["CFG-04", "TDA-03.2", "TDA-11.1", "TDA-13.1"]
+
+[[item]]
+id = "PW.9.2"
+level = "pw-produce-well-secured-software"
+title = "The default settings are implemented and documented for administrators"
+verify = "manual"
+scf = ["TDA-03.2", "TDA-11.1", "TDA-13.1"]
+
+[[item]]
+id = "RV.1.1"
+level = "rv-respond-to-vulnerabilities"
+title = "Information on vulnerabilities is gathered from acquirers, users and public sources and credible reports are investigated"
+verify = "manual"
+evidence = ".github/workflows/osv-scanner.yml"
+scf = ["TDA-04", "TDA-08.2", "TDA-08.3", "TDA-21.4"]
+
+[[item]]
+id = "RV.1.2"
+level = "rv-respond-to-vulnerabilities"
+title = "Code is reviewed, analysed or tested to find undetected vulnerabilities"
+verify = "manual"
+evidence = ".github/workflows/codeql.yml"
+scf = ["TDA-05.4"]
+
+[[item]]
+id = "RV.1.3"
+level = "rv-respond-to-vulnerabilities"
+title = "A policy covers vulnerability disclosure and remediation, with roles and processes"
+verify = "manual"
+evidence = "SECURITY.md"
+scf = ["THR-12"]
+
+[[item]]
+id = "RV.2.1"
+level = "rv-respond-to-vulnerabilities"
+title = "Each vulnerability is analysed to gather what is needed to plan the response"
+verify = "manual"
+scf = ["TDA-17"]
+
+[[item]]
+id = "RV.2.2"
+level = "rv-respond-to-vulnerabilities"
+title = "A risk response is planned and implemented for each vulnerability"
+verify = "manual"
+evidence = "shared/skills/handling-a-reported-vulnerability/SKILL.md"
+scf = ["TDA-05.2", "TDA-06", "TDA-17", "VPM-06"]
+
+[[item]]
+id = "RV.3.1"
+level = "rv-respond-to-vulnerabilities"
+title = "The root cause of each vulnerability is analysed"
+verify = "manual"
+scf = ["TDA-17"]
+
+[[item]]
+id = "RV.3.2"
+level = "rv-respond-to-vulnerabilities"
+title = "Root causes are analysed over time to find patterns"
+verify = "manual"
+scf = ["TDA-17"]
+
+[[item]]
+id = "RV.3.3"
+level = "rv-respond-to-vulnerabilities"
+title = "The software is searched for similar vulnerabilities to remove a class of them"
+verify = "manual"
+scf = ["TDA-06", "TDA-17"]
+
+[[item]]
+id = "RV.3.4"
+level = "rv-respond-to-vulnerabilities"
+title = "The development process is reviewed and updated so a root cause does not recur"
+verify = "manual"
+scf = ["TDA-02", "TDA-05", "TDA-06", "TDA-14.1"]

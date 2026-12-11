@@ -67,23 +67,81 @@ export type ByHandRegister = Readonly<
     Record<string, readonly Readonly<Record<string, unknown>>[] | null>
 >;
 
+/** What every entry of the register says, but a section of what was evaluated and left out (`not_adopted`), which says what and why only. */
+export const HAND_FIELDS = [
+    "api",
+    "exit",
+    "next_check",
+    "owner_role",
+    "provider",
+    "status",
+    "what",
+    "where_set",
+    "why",
+] as const;
+const NOT_ADOPTED = "not_adopted";
+const EXIT = /^(none|when|work): \S/;
+const WORK_RECORD = /work\/[\w.-]+\.md/g;
+const CLOSED = ["closed", "done", "resolved"];
+
+/** The state line of a work record of the monorepo, `undefined` when it does not exist; the record is read through this function so a test can give another. */
+export type RecordState = (name: string) => string | undefined;
+
 export function byHandFaults(
     register: ByHandRegister | null | undefined,
+    state: RecordState = () => "open",
 ): string[] {
     const sections = Object.entries(register ?? {});
     const faults = sections.length > 0 ? [] : ["the register is empty"];
     for (const [section, entries] of sections) {
         if (entries === null || entries.length === 0)
             faults.push(`${section}: empty`);
-        for (const entry of entries ?? [])
+        for (const entry of entries ?? []) {
+            const keys = Object.keys(entry).toSorted();
+            if (section === NOT_ADOPTED) {
+                if (
+                    keys.join() !== "what,why" ||
+                    !entry["what"] ||
+                    !entry["why"]
+                )
+                    faults.push(
+                        `${section}: an entry does not say what and why`,
+                    );
+                continue;
+            }
+            const name = String(entry["what"] ?? "").slice(0, 50);
             if (
-                !Object.keys(entry).every((key) =>
-                    ["what", "why", "inventory"].includes(key),
-                ) ||
-                !entry["what"] ||
-                !entry["why"]
-            )
-                faults.push(`${section}: an entry does not say what and why`);
+                keys.filter((key) => key !== "inventory").join() !==
+                    HAND_FIELDS.join() ||
+                !Object.values(entry).every(Boolean)
+            ) {
+                faults.push(
+                    `${section}: ${name}: the fields are not exactly ${HAND_FIELDS.join(", ")}`,
+                );
+                continue;
+            }
+            const exit = String(entry["exit"]);
+            if (!EXIT.test(exit))
+                faults.push(
+                    `${section}: ${name}: exit is not none, when or work with a text`,
+                );
+            const records = exit.match(WORK_RECORD) ?? [];
+            for (const record of records) {
+                const found = state(record);
+                if (found === undefined)
+                    faults.push(
+                        `${section}: ${name}: exit names ${record}, which does not exist`,
+                    );
+                else if (CLOSED.includes(found))
+                    faults.push(
+                        `${section}: ${name}: exit names ${record}, which is closed`,
+                    );
+            }
+            if (exit.startsWith("work: ") && records.length === 0)
+                faults.push(
+                    `${section}: ${name}: exit says work and names no work record`,
+                );
+        }
     }
     return faults;
 }
