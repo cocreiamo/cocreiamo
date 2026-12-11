@@ -22,6 +22,7 @@ generated: "shared/core/src/generated/facts.ts": {
 		thirdParty:             facts.thirdParty
 		thirdPartyOrganization: facts.thirdPartyOrganization
 		notFromAFork:           facts.notFromAFork
+		flow:                   facts.flow
 		providers:              facts.providers
 		// The workflows whose completed run on main is a deployment, which the DORA measures read: the apply of the
 		// platform and the deploy of each Worker.

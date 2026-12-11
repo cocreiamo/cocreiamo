@@ -494,3 +494,13 @@ run = [
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --series architecture/metrics/series.csv',
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --check-series architecture/metrics/series.csv',
 ]
+
+[tasks."flow:report"]
+description = "Measure the flow of each monorepo from GitHub over the last days, append the day to architecture/metrics/flow.csv and open a work item for a target missed two days running (what the due workflow commits)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/flow-report.ts" --root . --write architecture/metrics/flow.csv --alarms'
+
+[tasks."founder:report"]
+description = "The founder's preflight: list in one go everything only the founder can do, each with its one command (the session runs it at the start of every day)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/founder-report.ts" --root . --root ../cocreiamo-private'
