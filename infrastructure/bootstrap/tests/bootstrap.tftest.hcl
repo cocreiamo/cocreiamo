@@ -315,3 +315,18 @@ run "federation_trusts_only_the_monorepo" {
     error_message = "Only the monorepo's jobs may be accepted by the federation."
   }
 }
+
+# Part of aCostOrStatusAlarmBecomesAWorkRecord: the budget speaks to a topic
+# that the identity of the drift check alone may pull.
+run "the_budget_speaks_to_a_topic_the_drift_check_pulls" {
+  command = plan
+
+  assert {
+    condition     = google_billing_budget.account.all_updates_rule[0].schema_version == "1.0"
+    error_message = "The budget publishes its notifications in the schema the drift check reads."
+  }
+  assert {
+    condition     = google_pubsub_subscription_iam_member.budget_reader.role == "roles/pubsub.subscriber"
+    error_message = "The drift check may pull the budget's subscription, and no more."
+  }
+}

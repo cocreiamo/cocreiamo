@@ -253,6 +253,7 @@ driftWorkflow: #Workflow & {
 				changes: "${{ steps.plan.outputs.changes }}"
 				plan:    "${{ steps.plan.outcome }}"
 				summary: "${{ steps.summary.outputs.found }}"
+				alarms:  "${{ steps.alarms.outputs.found }}"
 			}
 			steps: list.Concat([[
 				harden,
@@ -273,6 +274,14 @@ driftWorkflow: #Workflow & {
 				// Said only when the comparison ran to the end, with or without a difference: the heartbeat watches
 				// that the check runs, not what it finds.
 				#Run & {run: "mise run pipeline:heartbeat"},
+				// The alarms that otherwise only send an e-mail, a heartbeat down or a budget threshold crossed,
+				// become a work record like a difference (requirement aCostOrStatusAlarmBecomesAWorkRecord).
+				#Run & {id: "alarms", "if": "always()", run: "mise run pipeline:fetch-alarms -- .cache/pipeline/alarms.md"},
+				#Use & {
+					"if": "always() && steps.alarms.outputs.found == 'true'"
+					uses: actions.uploadArtifact.uses
+					with: {name: "alarms", path: "infrastructure/.cache/pipeline/alarms.md", "include-hidden-files": true, "retention-days": 1}
+				},
 			]])
 		}
 		report: #Job & {
@@ -324,6 +333,54 @@ driftWorkflow: #Workflow & {
 						The daily drift check found that the resources differ from the code. The record `${{ steps.record.outputs.record }}` holds the plan summary (addresses and actions only, ADR-0008); the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}.
 
 						While this pull request is open, the check updates it and opens no other. The record stays open until a plan of every unit reports no difference.
+						"""
+				}},
+			]
+		}
+		alarms: #Job & {
+			name:           "Record the alarms"
+			needs:          ["drift"]
+			when:           "always() && needs.drift.outputs.alarms == 'true'"
+			runsOn:         _runnerOfPlatform
+			timeoutMinutes: 10
+			environment:    environmentOf.updates
+			permissions:    {contents: "read", "pull-requests": "read"}
+			steps: [
+				harden,
+				checkout,
+				installTools.infrastructure,
+				#Use & {uses: actions.downloadArtifact.uses, with: {name: "alarms", path: "infrastructure/.cache/pipeline"}},
+				#Use & {id: "token", uses: actions.createAppToken.uses, with: {
+					"client-id":                "${{ vars.BOT_APP_CLIENT_ID }}"
+					"private-key":              "${{ secrets.BOT_APP_PRIVATE_KEY }}"
+					owner:                      "${{ github.repository_owner }}"
+					repositories:               "cocreiamo"
+					"permission-contents":      "write"
+					"permission-pull-requests": "write"
+				}},
+				// One branch for every alarm: the action opens the pull request or updates the open one. The task writes the record.
+				#Run & {
+					id: "record"
+					env: {
+						RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+					}
+					run: "mise run pipeline:drift-report -- --alarms .cache/pipeline/alarms.md \"$RUN\""
+				},
+				#Use & {id: "pull-request", uses: actions.createPullRequest.uses, with: {
+					token:          "${{ steps.token.outputs.token }}"
+					"sign-commits": true
+					"add-paths":    "infrastructure/work"
+					branch:         "alarm/open"
+					"commit-message": """
+						chore: record the alarms raised on ${{ steps.record.outputs.day }}
+
+						Authored-By: platform / drift-check (none)
+						"""
+					title: "chore: record a cost or status alarm as a problem report"
+					body: """
+						The daily check read an alarm that otherwise only sends an e-mail: a heartbeat down or a budget threshold crossed. The record `${{ steps.record.outputs.record }}` names each one (shares of the budget, never an amount); the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}.
+
+						While this pull request is open, the check updates it and opens no other.
 						"""
 				}},
 			]
