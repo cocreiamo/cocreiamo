@@ -21,6 +21,7 @@ rules:
       - plan.yml
       - readiness.yml
       - review.yml
+      - site.yml
       - weekly.yml
       - www-site.yml
   secrets-inherit:
