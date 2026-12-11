@@ -23,7 +23,7 @@ const run = (
         ? Promise.resolve({ stdout: result.stdout })
         : Promise.reject(new Error(`${program} failed: ${result.stderr}`));
 };
-const workflow = readFileSync(resolve(here, "../../../../.github/workflows/site.yml"), "utf8");
+const workflow = readFileSync(resolve(here, "../../status/action.yml"), "utf8");
 
 test("the workflow sends the configuration where and how the contract says", () => {
     assert.match(workflow, /-X POST/);

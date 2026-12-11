@@ -1,0 +1,23 @@
+name: Archive a site
+description: Put the site as published into one archive whose bytes anyone can rebuild from the files (sorted, no dates, no owners), so that its digest is the subject of one attestation however many files.
+
+inputs:
+  folder:
+    description: The folder of the built site.
+    required: true
+
+outputs:
+  path:
+    description: The archive.
+    value: ${{ runner.temp }}/site.tar
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SITE_FOLDER: ${{ inputs.folder }}
+      run: |
+        set -euo pipefail
+        tar --create --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+          --file "$RUNNER_TEMP/site.tar" --directory "$SITE_FOLDER" .
