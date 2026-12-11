@@ -1261,6 +1261,8 @@ export const facts = {
         },
     },
     thirdPartyOrganization: "cocreiamo",
+    notFromAFork:
+        "github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'merge_group'",
 } as const;
 
 export type Facts = typeof facts;

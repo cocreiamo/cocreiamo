@@ -7,6 +7,7 @@ import (
 	"list"
 
 	"cocreiamo.dev/monorepo/shared/ci"
+	"cocreiamo.dev/monorepo/shared/facts"
 )
 
 #infrastructure: "infrastructure"
@@ -74,9 +75,10 @@ planWorkflow: #Workflow & {
 	name:     "Plan"
 	about: """
 		Called by `ci.yml`, whose job `required` waits for it: a red plan blocks a merge, in the pull
-		request and in the merge queue. The job always runs and always ends in success or failure; the
-		step `scope` says when there is nothing to plan (a pull request from a fork, a push, a change no
-		plan reads), and the steps after it wait on its answer. A plan of the units a change touches is
+		request and in the merge queue. The job enters its Environment only for a pull request from a
+		branch of this repository and in the merge queue, a condition a fork cannot meet; elsewhere it is
+		skipped. When it runs it ends in success or failure; the step `scope` says when there is nothing
+		to plan (a change no plan reads), and the steps after it wait on its answer. A plan of the units a change touches is
 		made with the identity that only reads (ADR 0006, 0007, 0008): addresses and actions, never a
 		value.
 		"""
@@ -88,6 +90,7 @@ planWorkflow: #Workflow & {
 		name:           "Plan of the changed units"
 		runsOn:         _runnerOfPlatform
 		timeoutMinutes: 10
+		"when":         facts.notFromAFork
 		environment:    "plan"
 		permissions:    {contents: "read", "id-token": "write", "pull-requests": "write"}
 		steps: list.Concat([[
