@@ -42,8 +42,8 @@ mutationWorkflow: #Workflow & {
 			permissions: contents: "read"
 			steps: list.Concat([[harden, checkout, installTools.root], _d.restore, [
 				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.cacheRestore.uses, with: {path: _mutationCache[pkg], key: "mutation-\(_task)-${{ github.sha }}", "restore-keys": "mutation-\(_task)-"}},
-				#Run & {run: "mise run //shared:mutation:\(_task)"},
-				#Use & {"if": "success() && github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)", uses: actions.cacheSave.uses, with: {path: _mutationCache[pkg], key: "mutation-\(_task)-${{ github.sha }}"}},
+				#Run & {run: "mise run //shared:mutation:check-\(_task)"},
+				#Use & {"if": "success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)", uses: actions.cacheSave.uses, with: {path: _mutationCache[pkg], key: "mutation-\(_task)-${{ github.sha }}"}},
 			], _d.save])
 		}
 	}}
@@ -55,29 +55,38 @@ _agentsEnabled: ci.#Switch & {variable: "AGENTS_ENABLED"}
 agentReviewWorkflow: #Workflow & {
 	name: "Agent review"
 	about: """
-		The advisory review of a pull request by an agent: `mise run agent:run -- review`, the same command a
-		person runs locally, then its findings posted as the one comment of the run on the pull request,
-		replaced at each push; they go back to whoever wrote the change. Advisory: not a required check, and a
-		review that cannot run or a comment that cannot be posted leaves the job green with a warning.
-		Only a pull request whose head is a branch of this repository is reviewed, never one from a fork:
-		the job reads the token of the agent, which a fork must not reach, and the event is pull_request,
-		never the target variant that runs with the secrets for a fork. The agent reads the repository and its history and writes nothing; the
-		token that writes the comment is given only to the step that posts it. One run per pull request:
-		a new push cancels the run before it, to spare the shared allowance of the GitHub API.
+		The advisory review of a pull request by an agent, after the checks of the pull request finish: `mise run
+		agent:fetch-diff` reads the diff of the pull request from the API as text, `mise run agent:run -- review`
+		reviews it, the same commands a person runs locally, and `mise run agent:post-review` posts the findings
+		as the one comment of the run on the pull request, replaced at each push. Advisory: not a required check,
+		and a review that cannot run or a comment that cannot be posted leaves the job green with a warning.
+		It runs on workflow_run, so the code that runs is the default branch's, never the pull request's: the
+		head is never checked out and the diff is never applied or executed, only read by the agent as text
+		(the requirement agentJobsNeverCheckOutPullRequestCode, the accepted finding dangerous-triggers). Only a
+		pull request whose head is a branch of this repository is reviewed: the diff of a fork would reach the
+		agent that holds the token. The agent reads files and the git history and writes nothing; the token that
+		writes the comment is given only to the steps that call the API. One run per pull request: a newer run of
+		the checks cancels the review before it, to spare the shared allowance of the GitHub API.
 		"""
-	on: pull_request: intoDefaultBranch & {types: ["opened", "synchronize", "reopened", "ready_for_review"]}
+	on: workflow_run: {workflows: [ciWorkflow.name], types: ["completed"]}
 	permissions: {}
-	concurrency: {group: "agent-review-${{ github.event.pull_request.number }}", cancelInProgress: true}
-	accepts: ["self-repository"]
+	concurrency: {group: "agent-review-${{ github.event.workflow_run.pull_requests[0].number || github.run_id }}", cancelInProgress: true}
+	accepts: ["self-repository", "dangerous-triggers"]
+	let _pr = {
+		GH_TOKEN:  "${{ github.token }}"
+		GH_REPO:   "${{ github.repository }}"
+		PR_NUMBER: "${{ github.event.workflow_run.pull_requests[0].number }}"
+	}
 	jobs: review: #Job & {
 		let _d = #Downloads & {scope: "agent-review"}
 		name:           "Advisory review"
-		"when":         "\(_agentsEnabled.expr) && github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft"
+		"when":         "\(_agentsEnabled.expr) && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.pull_requests[0].number"
 		timeoutMinutes: 30
 		permissions: {contents: "read", "pull-requests": "write"}
-		steps: list.Concat([[harden, #Checkout & {with: "fetch-depth": 0}, installTools.root], _d.restore, [
-			#Run & {id: "review", "continue-on-error": true, run: "mise run agent:run -- review --output .cache/agent/review.md", env: secretEnv.agentRun},
-			#Run & {"if": "steps.review.outcome == 'success'", "continue-on-error": true, run: "mise run agent:comment", env: {GH_TOKEN: "${{ github.token }}", PR_NUMBER: "${{ github.event.pull_request.number }}"}},
+		steps: list.Concat([[harden, #Checkout, installTools.root], _d.restore, [
+			#Run & {id: "diff", "continue-on-error": true, run: "mise run agent:fetch-diff", env: _pr},
+			#Run & {id: "review", "if": "steps.diff.outcome == 'success'", "continue-on-error": true, run: "mise run agent:run -- review --output .cache/agent/review.md", env: secretEnv.agentRun},
+			#Run & {"if": "steps.review.outcome == 'success'", "continue-on-error": true, run: "mise run agent:post-review", env: _pr},
 		], _d.save])
 	}
 }

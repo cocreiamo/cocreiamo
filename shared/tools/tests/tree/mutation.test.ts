@@ -89,7 +89,7 @@ describe("the mutation floors", () => {
                 pkg,
             ).toBe(true);
             const name = pkg.replace(/^shared\//, "");
-            const task = tasks[`mutation:${name}`];
+            const task = tasks[`mutation:check-${name}`];
             expect(task?.dir, pkg).toBe(`{{config_root}}/${name}`);
             expect(task?.run?.join("\n"), pkg).toContain('ratchet.ts" stryker');
         }

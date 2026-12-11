@@ -14,9 +14,9 @@ alternatives:
 applied_in:
   - "renovate.json: the configuration at the root (moved from .github/renovate.json)"
   - "shared/facts/mutation.cue and generated_shared.cue: the floors and the generated Stryker configuration of each package"
-  - "shared/mise.toml: mutation:core and mutation:tools; shared/tools/src/lib/ratchet.ts, kind stryker"
+  - "shared/mise.toml: mutation:check-core and mutation:check-tools; shared/tools/src/lib/ratchet.ts, kind stryker"
   - "shared/requirements/mutation-scores-follow-the-floor.sysml, shared/requirements/requirements-model.md (rules 6 and 7)"
-  - "mise.toml: agent:run and agent:comment; shared/tools/src/lib/agent.ts; shared/agents/tasks/review.md"
+  - "mise.toml: agent:run, agent:fetch-diff and agent:post-review; shared/tools/src/lib/agent.ts; shared/agents/tasks/review.md"
   - "shared/requirements/agent-tasks-run-behind-one-adapter.sysml"
   - ".github/pipeline/quality.cue: the workflows Mutation and Agent review"
 recorded_by: copilot

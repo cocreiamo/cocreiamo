@@ -241,6 +241,9 @@ const OUTSIDE =
 const NOT_RUN =
     "Stryker reported no result for it: its code runs in a child process, which per-test coverage does not see";
 
+const NOT_MEASURED =
+    "written after the run of Stryker that read the others; kept until a run says whether another test kills its mutants";
+
 /** The folders, relative to shared/, whose companions mutation does not reach. */
 const KEPT_FOLDERS: Readonly<Record<string, string>> = {
     "core/tests/tree/": READS_THE_REPOSITORY,
@@ -316,6 +319,12 @@ const KEPT_COMPANIONS: Readonly<Record<string, string>> = {
     test_required_checks_run_in_the_merge_queue_and_are_never_skipped_detects_violation:
         UNIQUE,
     test_workflows_run_on_standard_hosted_runners_detects_violation: UNIQUE,
+    test_a_hand_made_configuration_is_rechecked_by_its_next_check_date_detects_violation:
+        NOT_MEASURED,
+    test_every_deadline_of_a_schema_is_read_by_an_adapter_of_the_due_scan_detects_violation:
+        NOT_MEASURED,
+    test_every_workflow_step_runs_bash_with_pipefail_detects_violation:
+        NOT_MEASURED,
 };
 
 /** The companions of every test file under `root`, by the file's path relative to it. */

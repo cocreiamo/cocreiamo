@@ -90,8 +90,8 @@ jobs:
           path: shared/tools/.cache/mutation/incremental.json
           key: mutation-tools-${{ github.sha }}
           restore-keys: mutation-tools-
-      - run: mise run //shared:mutation:tools
-      - if: success() && github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      - run: mise run //shared:mutation:check-tools
+      - if: success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: shared/tools/.cache/mutation/incremental.json
@@ -208,8 +208,8 @@ jobs:
           path: shared/core/.cache/mutation/incremental.json
           key: mutation-core-${{ github.sha }}
           restore-keys: mutation-core-
-      - run: mise run //shared:mutation:core
-      - if: success() && github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+      - run: mise run //shared:mutation:check-core
+      - if: success() && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: shared/core/.cache/mutation/incremental.json

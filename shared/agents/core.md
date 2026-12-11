@@ -7,7 +7,7 @@ Loaded with it: `agents/founder.md`.
 - Decide from what is known; the unknown is the first test of the task; reading existing logs is not a spike. (enforced: brief)
 - Write in waves, verify in batches; a block is done when its wave is verified; a live system changes one unit at a time. (enforced: hand-back)
 - Every CI step is one call to a command that a real integration test runs; a step never run is unverified. (enforced: check)
-- Every check is a requirement with its test, seen failing by the mutation score of its package; a `_detects_violation` companion only where mutation does not reach. (enforced: model, mutation)
+- Every check is a requirement with a test seen failing by mutation, or by a `_detects_violation` companion where mutation fails. (enforced: model, check)
 - One home per fact; a generated file is never edited by hand. (enforced: check, promotion)
 - A name states the role, never the product; every named thing has a class with one formula (`skills/naming/SKILL.md`). (enforced: check)
 - A check or permission that denies an action is reported, never worked around (`principles/handling-denials.md`). (enforced: hand-back)

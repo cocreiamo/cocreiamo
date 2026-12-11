@@ -12,5 +12,8 @@
         "services/status",
         "www",
         ".github/tools"
-    ]
+    ],
+    "overrides": {
+        "minimatch": "11.0.8"
+    }
 }
