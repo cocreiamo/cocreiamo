@@ -88,6 +88,7 @@ fitness("aStackedPullRequestRunsOnlyTheChecksOfWhatItTouches", {
             ),
         ),
         violations: [
+            "codeql.yml: job languages runs for a pull request stacked on another branch; give it the condition fullRun, take pull requests only into the default branch (intoDefaultBranch), or declare it in `stacked` of .github/pipeline/downloads.cue",
             "codeql.yml: job analyze runs for a pull request stacked on another branch; give it the condition fullRun, take pull requests only into the default branch (intoDefaultBranch), or declare it in `stacked` of .github/pipeline/downloads.cue",
         ],
     },

@@ -106,6 +106,7 @@ export type RequirementName =
     | "applyOnlyFromMainAfterApproval"
     | "appReachesDataOnlyThroughGateway"
     | "appServesOneAudience"
+    | "aPullRequestRunStaysWithinItsApiBudget"
     | "aPushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed"
     | "aQuotationOfTheFounderIsVerbatimInItsOriginalLanguageAndWhole"
     | "architectureSplitByUse"
