@@ -16,4 +16,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-Decision 66 of the simplification list of 2026-12-03, late evening, the founder's answers «si perfetto» and «si per tutto» to the copilot's list. The 12207 record forms are those of [`strategy/life-cycle-records.md`](../strategy/life-cycle-records.md) and [`strategy/knowledge.md`](../strategy/knowledge.md). The one-way doors are those of [`one-way-doors`](2026-11-28-one-way-doors.md).
+Decision 66 of the simplification list of 2026-12-03, late evening, the founder's answers «si perfetto» and «si per tutto» to the copilot's list. The 12207 record forms are those of `strategy/life-cycle-records.md` (in the private knowledge base) and `strategy/knowledge.md` (in the private knowledge base). The one-way doors are those of [`one-way-doors`](2026-11-28-one-way-doors.md).

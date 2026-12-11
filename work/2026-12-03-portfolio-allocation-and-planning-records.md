@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.2.3 (c, f, g) and 6.3.1 (c, d): [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.2.3 (c, f, g) and 6.3.1 (c, d): `compliance/README.md` (in the private knowledge base).
 
 `portfolio/` has only a README: no record says which resources a vertical receives, and none redirects, ends or closes a project. Epics and projects do not record their performance criteria or the resources committed to them outside the budget decisions.
 

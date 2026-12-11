@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.2.2, 6.3.3 (b), 6.3.5 (e), 6.4.3, 6.4.5, 6.4.7 (a), 6.4.8 (e) and 6.4.9: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.2.2, 6.3.3 (b), 6.3.5 (e), 6.4.3, 6.4.5, 6.4.7 (a), 6.4.8 (e) and 6.4.9: `compliance/README.md` (in the private knowledge base).
 
 These gaps are not owned by this repository; each is a request to the repository that owns the fix. This item tracks them until each has its own work item there.
 

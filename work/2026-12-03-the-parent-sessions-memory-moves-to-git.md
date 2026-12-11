@@ -20,9 +20,9 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses dispensation `parent-session-memory` of `strategy/dispensations.md`: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses dispensation `parent-session-memory` of `strategy/dispensations.md`: `compliance/README.md` (in the private knowledge base).
 
-The parent session keeps a memory outside git. The declared exception ([`record`](../architecture/decisions/2026-12-03-the-parent-sessions-memory-holds-only-preferences-and-pointers.md)) is that it holds only preferences and pointers; knowledge goes to git.
+The parent session keeps a memory outside git. The declared exception (`record` (in the private knowledge base)) is that it holds only preferences and pointers; knowledge goes to git.
 
 Do: move the preferences and pointers to a file that the session reads from git at its start (the place is chosen with the founder, in `cocreiamo/.github` if the file is for every session), and delete the memory outside git.
 

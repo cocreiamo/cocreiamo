@@ -15,7 +15,7 @@ links:
 
 ## Risk
 
-Hostinger is admitted by a dispensation until the shared hosting of the two sites expires ([record](../decisions/2026-12-03-hostinger-is-admitted-for-now-the-first-dispensation.md)). If the end passes without the application being removed, a provider outside the list keeps access to repositories of the organization.
+Hostinger is admitted by a dispensation until the shared hosting of the two sites expires (record (in the private knowledge base)). If the end passes without the application being removed, a provider outside the list keeps access to repositories of the organization.
 
 ## Impact and likelihood
 
@@ -23,7 +23,7 @@ Impact medium, likelihood medium: the dispensation has an end date and nothing c
 
 ## Treatment plan
 
-The register of [dispensations](../strategy/dispensations.md) gives each departure an end and the work that brings it to an end; the date is in `deadlines.yaml` of infrastructure and the removal in its `configured-by-hand.yaml`. The risk is reviewed with the register.
+The register of dispensations (in the private knowledge base) gives each departure an end and the work that brings it to an end; the date is in `deadlines.yaml` of infrastructure and the removal in its `configured-by-hand.yaml`. The risk is reviewed with the register.
 
 ## Review
 

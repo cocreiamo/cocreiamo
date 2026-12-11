@@ -11,4 +11,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-Same answer as [`2026-12-03-delivery-names-build-tools-and-security-checks`](2026-12-03-delivery-names-build-tools-and-security-checks.md). The licence of `ee/` is in [`2026-12-03-ee-takes-the-polyform-free-trial-licence`](2026-12-03-ee-takes-the-polyform-free-trial-licence.md).
+Same answer as [`2026-12-03-delivery-names-build-tools-and-security-checks`](2026-12-03-delivery-names-build-tools-and-security-checks.md). The licence of `ee/` is in `2026-12-03-ee-takes-the-polyform-free-trial-licence` (in the private knowledge base).

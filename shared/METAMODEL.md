@@ -1,6 +1,6 @@
 # Content metamodel
 
-The element types that the organization writes, where each lives, in which format, and which other element types it must link to. It is the content metamodel approved by the founder on 2026-12-03 (decision [`the-six-inferences-and-six-additions-are-approved`](../architecture/decisions/2026-12-03-the-six-inferences-and-six-additions-are-approved.md), «si per tutto»). The terms are in `GLOSSARY.md`.
+The element types that the organization writes, where each lives, in which format, and which other element types it must link to. It is the content metamodel approved by the founder on 2026-12-03 (decision `the-six-inferences-and-six-additions-are-approved` (in the private knowledge base), «si per tutto»). The terms are in `GLOSSARY.md`.
 
 This document describes only what exists or was decided. Where something is neither, the cell says **gap**. A link that a check enforces says which check; a link that is only a convention says **convention**. Names of places: the folder `shared/` and the folder `architecture/` of the monorepo, a product folder such as `anima/`.
 

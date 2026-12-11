@@ -16,7 +16,7 @@ links:
 
 The founder works alone ([record](../decisions/2026-12-03-the-founder-works-alone-as-a-freelancer.md)) and governs everything: they decide design and one-way doors, approve applies and releases, and are the one interface to the agents. If the founder is unavailable (illness, an accident, a long absence), the decisions that only they may take wait, and the company, its brands and its subtenants have no one to act. The agents are not a substitute: autonomy is limited by risk class and the one-way doors stay with the founder.
 
-The founder's confirmed concern of knowing the state without asking ([record](../decisions/2026-12-03-the-stakeholder-concerns-are-confirmed.md)) bears on this risk: a state that can be read without the founder is part of what continuity needs. It is an input to the design, not its answer.
+The founder's confirmed concern of knowing the state without asking (record (in the private knowledge base)) bears on this risk: a state that can be read without the founder is part of what continuity needs. It is an input to the design, not its answer.
 
 ## Impact and likelihood
 

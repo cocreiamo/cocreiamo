@@ -11,4 +11,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-The founder said yes to all the recommendations of the list except those that have a record of their own (C18, C20 and C25, and C28). The recommendations are in the inventory summarised by [`strategy/gap-analysis.md`](../strategy/gap-analysis.md). Anima is frozen, so what concerns it is a work item for the end of the freeze.
+The founder said yes to all the recommendations of the list except those that have a record of their own (C18, C20 and C25, and C28). The recommendations are in the inventory summarised by `strategy/gap-analysis.md` (in the private knowledge base). Anima is frozen, so what concerns it is a work item for the end of the freeze.

@@ -25,7 +25,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.3, 5.3, 6.3 (outcome i), 6.4 (trace upward), 6.5.1: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.3, 5.3, 6.3 (outcome i), 6.4 (trace upward), 6.5.1: `compliance/README.md` (in the private knowledge base).
 
 The stakeholder requirements (model/stakeholder/) and the system requirements of the repositories are two levels that nothing links: a system requirement does not name the stakeholder requirement it derives from, and a stakeholder requirement does not name the concern of strategy/stakeholders.md that it serves. The requirements of an interface are not traced to both sides.
 

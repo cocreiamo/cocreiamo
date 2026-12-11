@@ -10,7 +10,7 @@ priority: low
 created: "2026-12-04"
 satisfies: [conformanceByProfile]
 links:
-  - "architecture/compliance/README.md"
+  - "README (in the private knowledge base)"
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "work/2026-12-04-write-the-security-case-and-the-test-policy.md"
   - "architecture/risks/2026-12-03-the-organization-depends-on-one-person.md"

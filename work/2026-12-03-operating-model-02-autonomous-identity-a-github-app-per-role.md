@@ -17,7 +17,7 @@ links:
 
 ## Description
 
-Gap 2 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 2, in the order of that section.
+Gap 2 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 2, in the order of that section.
 
 Autonomous identity: a GitHub App per role with least privilege, installed per repository (platform); the founder installs credentials.
 

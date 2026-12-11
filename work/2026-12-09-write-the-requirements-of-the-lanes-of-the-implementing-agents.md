@@ -13,7 +13,7 @@ satisfies-reason: "phase 2 of the reorganisation: the requirement of this group 
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-09-the-reorganisation-runs-in-six-phases-in-large-batches.md",
+    "2026-12-09-the-reorganisation-runs-in-six-phases-in-large-batches (in the private knowledge base)",
   ]
 touches:
   - "shared/"

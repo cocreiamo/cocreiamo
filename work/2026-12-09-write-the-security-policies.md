@@ -14,7 +14,7 @@ satisfies-reason: "follows a decision of the founder of 2026-12-09; the requirem
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-09-security-policies-are-few-short-and-one-per-theme.md",
+    "2026-12-09-security-policies-are-few-short-and-one-per-theme (in the private knowledge base)",
   ]
 touches:
   - "architecture/policies/**"
@@ -24,7 +24,7 @@ touches:
 
 ## Description
 
-Decision [security policies are few, short and one per theme](../architecture/decisions/2026-12-09-security-policies-are-few-short-and-one-per-theme.md): write them in English in one dedicated folder, one per theme, each pointing to the requirements and tests that enforce it. Policies with legal or public effect are merged after the founder confirms their summary in the chat.
+Decision security policies are few, short and one per theme (in the private knowledge base): write them in English in one dedicated folder, one per theme, each pointing to the requirements and tests that enforce it. Policies with legal or public effect are merged after the founder confirms their summary in the chat.
 
 Acceptance:
 

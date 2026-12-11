@@ -19,7 +19,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.6.3: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.6.3: `compliance/README.md` (in the private knowledge base).
 
 The series of metrics measures the way of working. Nothing measures the requirements: how many by status, how often one changes, how many are traced and verified, how many open assumptions and unresolved placeholders remain.
 

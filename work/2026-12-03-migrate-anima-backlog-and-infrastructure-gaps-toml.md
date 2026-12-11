@@ -18,7 +18,7 @@ links:
 
 ## Description
 
-Gap 14 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); added after gaps 1 and 2, priority 14.
+Gap 14 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); added after gaps 1 and 2, priority 14.
 
 Migrate anima backlog and infrastructure gaps.toml to `work/`.
 

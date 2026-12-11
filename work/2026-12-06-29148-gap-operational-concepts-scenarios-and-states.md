@@ -17,9 +17,9 @@ satisfies:
   ]
 links:
   - "work/2026-12-06-compliance-profile-29148-2018.md"
-  - "architecture/strategy/vision.md"
-  - "architecture/strategy/operating-model.md"
-  - "architecture/strategy/tenant-as-the-unit.md"
+  - "vision (in the private knowledge base)"
+  - "operating-model (in the private knowledge base)"
+  - "tenant-as-the-unit (in the private knowledge base)"
   - "architecture/runbooks/"
 ---
 
@@ -27,7 +27,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.2 (preliminary concepts), 6.3 (context of use), 6.4 (system description), 9.3, 9.4, 9.5, A: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.2 (preliminary concepts), 6.3 (context of use), 6.4 (system description), 9.3, 9.4, 9.5, A: `compliance/README.md` (in the private knowledge base).
 
 No operational concept is written for the platform or for a tenant, there are no use cases or scenarios, and the modes and states of the system (a lot, a release, a tenant, an agent) are not modelled. The pieces are spread across the vision, the operating model, the tenant as the unit and the runbooks.
 

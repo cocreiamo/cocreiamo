@@ -18,7 +18,7 @@ links:
 
 ## Description
 
-Gap 12 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 12, in the order of that section.
+Gap 12 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 12, in the order of that section.
 
 Delete GitHub issues after export and switch issues off (platform).
 

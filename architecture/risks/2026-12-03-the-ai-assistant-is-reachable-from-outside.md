@@ -14,7 +14,7 @@ links:
 
 ## Risk
 
-The AI assistant (OpenClaw) takes the founder's messages from a chat channel and acts on the organization. Input that it reads can be hostile, the channels have their own risks (an unofficial channel risks the ban of the account and keeps session credentials on disk), the project publishes frequent releases and security advisories, and skills from outside were reported as malicious ([operating model](../strategy/operating-model.md), section on the assistant).
+The AI assistant (OpenClaw) takes the founder's messages from a chat channel and acts on the organization. Input that it reads can be hostile, the channels have their own risks (an unofficial channel risks the ban of the account and keeps session credentials on disk), the project publishes frequent releases and security advisories, and skills from outside were reported as malicious (operating model (in the private knowledge base), section on the assistant).
 
 ## Impact and likelihood
 

@@ -21,11 +21,11 @@ links:
 
 ## Description
 
-Gap 22 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); added after gaps 1 and 2, priority 22.
+Gap 22 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); added after gaps 1 and 2, priority 22.
 
 OpenClaw's minimal identity (a GitHub App: write `work/` records, send `repository_dispatch`).
 
-OpenClaw's own tool is a small MCP server with two functions: write a `work/` record change through a branch and pull request, and send `repository_dispatch`. It holds the OpenClaw App key and is the only tool the gateway has; no ClawHub skills are installed (see the interface server section of [`strategy/operating-model.md`](../architecture/strategy/operating-model.md)).
+OpenClaw's own tool is a small MCP server with two functions: write a `work/` record change through a branch and pull request, and send `repository_dispatch`. It holds the OpenClaw App key and is the only tool the gateway has; no ClawHub skills are installed (see the interface server section of `strategy/operating-model.md` (in the private knowledge base)).
 
 When: after the public monorepo exists ([decision](../architecture/decisions/2026-12-03-the-factory-and-the-assistant-wait-for-the-public-monorepo.md)).
 

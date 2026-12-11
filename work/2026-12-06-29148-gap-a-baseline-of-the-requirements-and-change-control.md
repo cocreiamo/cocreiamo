@@ -24,7 +24,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.5.3, 6.6.2: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.5.3, 6.6.2: `compliance/README.md` (in the private knowledge base).
 
 The requirements are in git, but no set of them is named as the approved baseline, and a change to a requirement has no recorded impact assessment before the approval. The founder's yes on a pull request is the only control.
 

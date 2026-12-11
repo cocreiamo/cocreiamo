@@ -13,7 +13,7 @@ satisfies-reason: "phase 3 of the reorganisation designs the single mechanism; t
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-09-the-reorganisation-runs-in-six-phases-in-large-batches.md",
+    "2026-12-09-the-reorganisation-runs-in-six-phases-in-large-batches (in the private knowledge base)",
   ]
 touches:
   - "architecture/"

@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.7, 9.6 (assumptions and dependencies): [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.7, 9.6 (assumptions and dependencies): `compliance/README.md` (in the private knowledge base).
 
 An assumption made about a requirement is written nowhere in the model, so it is neither seen nor validated, and a change that makes it false is not found.
 

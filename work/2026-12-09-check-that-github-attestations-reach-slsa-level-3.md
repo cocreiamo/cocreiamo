@@ -12,7 +12,7 @@ created: "2026-12-09"
 satisfies: none
 satisfies-reason: "follows a decision of the founder of 2026-12-09; the requirements it adds are named when it is done"
 outcome: change
-links: ["architecture/decisions/2026-12-09-releases-aim-at-slsa-level-3.md"]
+links: ["2026-12-09-releases-aim-at-slsa-level-3 (in the private knowledge base)"]
 touches:
   - "releases/**"
 ---
@@ -21,7 +21,7 @@ touches:
 
 ## Description
 
-Decision [releases aim at SLSA level 3](../architecture/decisions/2026-12-09-releases-aim-at-slsa-level-3.md): before the claim, read GitHub's documentation on artifact attestations and the SLSA specification, and find out whether attestations made by a reusable workflow reach level 3 for the releases of this repository.
+Decision releases aim at SLSA level 3 (in the private knowledge base): before the claim, read GitHub's documentation on artifact attestations and the SLSA specification, and find out whether attestations made by a reusable workflow reach level 3 for the releases of this repository.
 
 Acceptance:
 

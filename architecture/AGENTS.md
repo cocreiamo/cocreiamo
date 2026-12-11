@@ -1,6 +1,6 @@
 # Architecture: instructions for AI agents
 
-This folder is the architecture of the organization in its part read to decide and to remember: strategy, capabilities, products, the decisions of the founder, compliance reviews and learnings (`README.md` has the layout and the rule that splits it from `shared/`).
+This folder holds what code, tests and checks read: the requirements model, the typed tools, the series of measures and the few records they name. The rest of the architecture (strategy, most decisions, learnings, postmortems, compliance reviews) is in the private knowledge base (`README.md` has the layout and the rule that decides what stays).
 
 ## Start here
 
@@ -22,17 +22,12 @@ A decision is recorded as in `shared/skills/recording-decisions/SKILL.md`, from 
 
 ## Where facts live
 
-| Kind of fact                              | Home                                             |
-| ----------------------------------------- | ------------------------------------------------ |
-| Vision, goals, milestones                 | `strategy/`                                      |
-| What the organization and products can do | `capabilities/`, `products/`                     |
-| Decisions of the founder                  | `decisions/`                                     |
-| Stakeholder and compliance requirements   | `model/` (`compliance/README.md`)                |
-| Compliance reviews and dispensations      | `compliance/`                                    |
-| Design of a folder (SysML elements)       | `model/design/` of that folder, once it has one  |
-| Procedures to carry out                   | `runbooks/`                                      |
-| Work approved for later                   | `work/`                                          |
-| What was learned before it became a rule  | `learnings/`                                     |
-| The checks of the records                 | `shared/tests/`, run by `mise run records:check` |
-| Principles, standards, skills, agents     | `shared/` at the root of the monorepo            |
-| Tool versions                             | `mise.toml` and `mise.lock`                      |
+| Kind of fact                           | Home                                              |
+| -------------------------------------- | ------------------------------------------------- |
+| Requirements and their sources         | `model/`                                          |
+| Decision records that a check names    | `decisions/` (the others: private knowledge base) |
+| Learnings that code names              | `learnings/` (the others: private knowledge base) |
+| Vision, strategy, postmortems, reviews | The private knowledge base                        |
+| The checks of the records              | `shared/tests/`, run by `mise run records:check`  |
+| Principles, standards, skills, agents  | `shared/` at the root of the monorepo             |
+| Tool versions                          | `mise.toml` and `mise.lock`                       |

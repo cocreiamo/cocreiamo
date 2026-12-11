@@ -17,7 +17,7 @@ links:
 
 ## Description
 
-Gap 5 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 5, in the order of that section.
+Gap 5 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 5, in the order of that section.
 
 Autonomy levels by risk class in `.github` (standard + check of which classes may merge alone).
 

@@ -13,7 +13,7 @@ satisfies-reason: "a step by hand of the move of the pipeline; the decision it s
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-04-the-copilot-is-preauthorised-to-finish-the-move-to-the-monorepo.md",
+    "2026-12-04-the-copilot-is-preauthorised-to-finish-the-move-to-the-monorepo (in the private knowledge base)",
   ]
 touches: ["infrastructure/configured-by-hand.yaml"]
 ---

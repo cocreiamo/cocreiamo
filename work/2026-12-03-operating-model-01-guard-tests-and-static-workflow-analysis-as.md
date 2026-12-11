@@ -19,7 +19,7 @@ links:
 
 ## Description
 
-Gap 1 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 1, in the order of that section.
+Gap 1 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 1, in the order of that section.
 
 Guard tests and static workflow analysis as shared required checks (.github), before anything is switched on.
 

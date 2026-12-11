@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.8, 6.3 (outcome e), 9.4: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.8, 6.3 (outcome e), 9.4: `compliance/README.md` (in the private knowledge base).
 
 A requirement has no status (proposed, approved, baselined) and no stability. Priority exists only on a stakeholder requirement, risk only as an optional name, and architecture does not require rationale and type, which shared does.
 

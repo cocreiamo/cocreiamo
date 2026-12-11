@@ -14,8 +14,8 @@ satisfies-reason: "follows a decision of the founder of 2026-12-09; the requirem
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-09-one-mechanism-for-compliance-catalogs-requirements-and-tests.md",
-    "architecture/decisions/2026-12-09-frameworks-map-to-one-set-of-controls-and-anima-starts-at-zero-debt.md",
+    "2026-12-09-one-mechanism-for-compliance-catalogs-requirements-and-tests (in the private knowledge base)",
+    "2026-12-09-frameworks-map-to-one-set-of-controls-and-anima-starts-at-zero-debt (in the private knowledge base)",
   ]
 touches:
   - "architecture/compliance/**"
@@ -27,7 +27,7 @@ touches:
 
 ## Description
 
-Decision [one mechanism for compliance](../architecture/decisions/2026-12-09-one-mechanism-for-compliance-catalogs-requirements-and-tests.md): frameworks become OSCAL catalogs; each item points to one SysML requirement that has its test. The existing clause matrices and the TOML checklists become views over them, kept in one place.
+Decision one mechanism for compliance (in the private knowledge base): frameworks become OSCAL catalogs; each item points to one SysML requirement that has its test. The existing clause matrices and the TOML checklists become views over them, kept in one place.
 
 Acceptance:
 

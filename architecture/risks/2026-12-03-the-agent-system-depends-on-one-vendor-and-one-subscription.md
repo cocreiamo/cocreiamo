@@ -14,7 +14,7 @@ links:
 
 ## Risk
 
-The agents run on the founder's subscription and on one model family; the AI assistant shares that quota with the founder's other work ([operating model](../strategy/operating-model.md)). A change of terms, a price, a quota or an outage of the vendor stops the factory. The decision that the agent system is vendor-neutral ([record](../decisions/2026-12-03-the-agent-system-is-vendor-neutral.md)) treats this as a design constraint: Claude Code is one adapter among others.
+The agents run on the founder's subscription and on one model family; the AI assistant shares that quota with the founder's other work (operating model (in the private knowledge base)). A change of terms, a price, a quota or an outage of the vendor stops the factory. The decision that the agent system is vendor-neutral ([record](../decisions/2026-12-03-the-agent-system-is-vendor-neutral.md)) treats this as a design constraint: Claude Code is one adapter among others.
 
 ## Impact and likelihood
 
