@@ -15,10 +15,10 @@ no token; `PUT` stores one for a job that may write (the conditions below),
 presenting its token as `Authorization: Bearer <token>`. A `/cas/` body
 whose SHA-256 differs from its key is refused with 422 and not stored.
 
-| Who                               | `--remote_cache`                          | Writes |
-| --------------------------------- | ----------------------------------------- | ------ |
+| Who                               | `--remote_cache`                           | Writes |
+| --------------------------------- | ------------------------------------------ | ------ |
 | A pull request, a fork, a person  | `https://cache.cocreiamo.com` (the bucket) | no     |
-| A push to `main` of a listed file | `https://cache-credentials.cocreiamo.com` | yes    |
+| A push to `main` of a listed file | `https://cache-credentials.cocreiamo.com`  | yes    |
 
 The root `.bazelrc` holds the two configurations; CI chooses one.
 

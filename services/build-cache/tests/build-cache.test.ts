@@ -344,7 +344,13 @@ describe("cache", () => {
         [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
 
     /** `bearer` is the token, or null for no header. */
-    const send = (method: string, path: string, bearer: string | null, body?: Uint8Array, settings: Partial<Record<keyof Env, string | undefined>> = {}) =>
+    const send = (
+        method: string,
+        path: string,
+        bearer: string | null,
+        body?: Uint8Array,
+        settings: Partial<Record<keyof Env, string | undefined>> = {},
+    ) =>
         service.fetch(
             new Request(new URL(path, CACHE_ADDRESS), {
                 method,

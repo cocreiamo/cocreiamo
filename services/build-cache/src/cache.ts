@@ -26,12 +26,18 @@ export async function cacheEntry(
     if (request.method === "GET") {
         const object = await env.CACHE.get(key);
         if (!object) return new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
-        return new Response(object.body, { status: 200, headers: { "Content-Length": String(object.size), "Content-Type": "application/octet-stream" } });
+        return new Response(object.body, {
+            status: 200,
+            headers: { "Content-Length": String(object.size), "Content-Type": "application/octet-stream" },
+        });
     }
     if (request.method === "HEAD") {
         const object = await env.CACHE.head(key);
         if (!object) return new Response(null, { status: 404, headers: { "Cache-Control": "no-store" } });
-        return new Response(null, { status: 200, headers: { "Content-Length": String(object.size), "Content-Type": "application/octet-stream" } });
+        return new Response(null, {
+            status: 200,
+            headers: { "Content-Length": String(object.size), "Content-Type": "application/octet-stream" },
+        });
     }
     if (request.method !== "PUT") return answer(405, { error: "method_not_allowed" }, { Allow: "GET, HEAD, PUT" });
     // Verified with no audience, a token asked for any other service would pass.
