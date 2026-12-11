@@ -1,5 +1,5 @@
 // The built site keeps the promise of aReportingPageLoadsNoTelemetry (checked on the sources by
-// shared/tools/tests/tree/telemetry.test.ts): a reporting page, marked by its referrer policy, loads no
+// shared/tools/tests/repository/telemetry.test.ts): a reporting page, marked by its referrer policy, loads no
 // telemetry. Run after the build, like the other tests of this folder.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";

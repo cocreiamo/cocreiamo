@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 
 import { fitness } from "../../../core/src/testing.ts";
-import { trackedText, type TextFile } from "../../src/lib/tracked-text.ts";
+import { declaredText, type TextFile } from "../../src/lib/tracked-text.ts";
 import {
     allowed,
     buildConfig,
@@ -202,7 +202,7 @@ const layoutName = "www/src/_includes/base.njk";
 fitness("aReportingPageLoadsNoTelemetry", {
     check: reportingFaults,
     conforming: {
-        pages: trackedText(MONOREPO, ["www/src"]).filter((page) =>
+        pages: declaredText(MONOREPO, ["www/src/**"]).filter((page) =>
             /\.(md|njk)$/.test(page.name),
         ),
         layout: {

@@ -1,0 +1,24 @@
+package ARegisterEveryLaneAddsToHoldsOneEntryPerFile {
+    private import Shared::*;
+    private import Traceability::*;
+
+    requirement aRegisterEveryLaneAddsToHoldsOneEntryPerFile {
+        doc /* The toolchain shall keep each entry of a register that
+             * every lane adds to (the in-house components) in a file of
+             * its own, named from the key of the entry, so that two
+             * changes that add or judge different entries never edit the
+             * same file. */
+        frame CollidingWork::collidingWork;
+        @FitnessFunction { trigger = Trigger::commit; }
+        @Source { kind = SourceKind::decision; decision = "2026-12-11-flow-without-hotspots"; }
+        @Characteristics { type = RequirementType::quality; rationale = "The merge queue of GitHub runs no local merge driver, so every merge left the other open pull requests conflicting on the one list of in-house components."; }
+        subject tools : Toolchain;
+    }
+
+    satisfy aRegisterEveryLaneAddsToHoldsOneEntryPerFile by toolchain;
+
+    verification def test_a_register_every_lane_adds_to_holds_one_entry_per_file {
+        subject tools : Toolchain;
+        objective { verify aRegisterEveryLaneAddsToHoldsOneEntryPerFile; }
+    }
+}

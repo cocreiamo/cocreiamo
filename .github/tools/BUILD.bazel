@@ -26,7 +26,7 @@ filegroup(
 
 # The tests that need only their own files: hermetic, in the sandbox, run by `mise run test`
 # and by the affected job of ci.yml. The tests of tests/tree/ read the whole tree and run cue and prettier of the
-# machine; `mise run typed:check` runs them (the same moment, outside the sandbox).
+# machine; `mise run typed:test` runs them (the same moment, outside the sandbox).
 vitest.vitest_test(
     name = "npm_test",
     args = [
