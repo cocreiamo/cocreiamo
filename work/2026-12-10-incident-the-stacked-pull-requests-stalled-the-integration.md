@@ -9,10 +9,13 @@ author: "coordinator session"
 priority: high
 created: "2026-12-10"
 closed: "2026-12-11"
-severity: "medium: impact on the whole delivery flow of both monorepos for about a day; urgency high, every open change was blocked"
 ---
 
 # Incident: the pull requests stacked on the typed migration stalled the integration into main
+
+## Description
+
+Severity: medium: impact on the whole delivery flow of both monorepos for about a day; urgency high, every open change was blocked.
 
 Recorded late, on 2026-12-11. The rule asks for the record before any fix, and it was not written on time. That is itself one of the causes in the postmortem.
 

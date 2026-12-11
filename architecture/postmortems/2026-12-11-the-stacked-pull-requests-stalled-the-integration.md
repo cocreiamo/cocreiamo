@@ -45,6 +45,7 @@ The to-be flow plan approved on 2026-12-11, built as pull requests into main:
 ## Effectiveness review
 
 2026-12-21. Counted then, from the flow measures:
+
 - pull requests with a base other than main: target 0;
 - queue ejections caused by flaky tests: target 0;
 - conflicts after a merge on the registers or generated files: target 0;
