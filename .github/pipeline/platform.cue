@@ -47,6 +47,8 @@ _runnerOfPlatform: "ubuntu-26.04"
 
 _planDownloads: #Downloads & {scope: "plan"}
 
+workflows: "plan": planWorkflow
+
 planWorkflow: #Workflow & {
 	name: "Plan"
 	about: """
@@ -83,6 +85,8 @@ planWorkflow: #Workflow & {
 		]])
 	}
 }
+
+workflows: "apply": applyWorkflow
 
 applyWorkflow: #Workflow & {
 	name: "Apply"
@@ -183,6 +187,8 @@ applyWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "drift": driftWorkflow
 
 driftWorkflow: #Workflow & {
 	name: "Drift"
@@ -287,6 +293,8 @@ driftWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "publish": publishWorkflow
 
 publishWorkflow: #Workflow & {
 	name: "Publish"

@@ -33,6 +33,8 @@ _cacheKey: "${{ runner.os }}-${{ runner.arch }}"
 
 _checkDownloads: #Downloads & {scope: "${{ inputs.folder }}-${{ inputs.task }}"}
 
+workflows: "check": checkWorkflow
+
 checkWorkflow: #Workflow & {
 	reusable: checkReusable
 	name:     "Check"
@@ -109,6 +111,8 @@ _folderMinutes: 5
 _sharedTestShards: 4
 
 _ciConcurrency: ci.#Concurrency & {group: "ci-${{ github.event.pull_request.number || github.sha }}", cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
+
+workflows: "ci": ciWorkflow
 
 ciWorkflow: #Workflow & {
 	name: "ci"
@@ -204,6 +208,8 @@ ciWorkflow: #Workflow & {
 	}
 }
 
+workflows: "coverage": coverageWorkflow
+
 coverageWorkflow: #Workflow & {
 	name: "Coverage"
 	about: """
@@ -222,6 +228,8 @@ coverageWorkflow: #Workflow & {
 		architecture:   #Check & {with: {folder: "architecture", task: "test-coverage", "timeout-minutes": 10}}
 	}
 }
+
+workflows: "weekly": weeklyWorkflow
 
 weeklyWorkflow: #Workflow & {
 	name: "Weekly"
@@ -263,6 +271,8 @@ siteReusable: ci.#Reusable & {
 	}
 	secrets: {from: "environment", names: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]}
 }
+
+workflows: "www-site": wwwSiteWorkflow
 
 wwwSiteWorkflow: #Workflow & {
 	name: "Company site by hand"
