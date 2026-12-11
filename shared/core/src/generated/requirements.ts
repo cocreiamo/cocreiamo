@@ -315,6 +315,7 @@ export type RequirementName =
     | "everyRequirementFramesAConcern"
     | "everyRequirementHasSource"
     | "everyRequirementVerified"
+    | "everyResourceThatExistsIsHeldOrDeclared"
     | "everyResourceTypeOfTheCodeIsClassifiedOnce"
     | "everyResponseCarriesSecurityHeaders"
     | "everyRunnerImageIsNamedByVersion"

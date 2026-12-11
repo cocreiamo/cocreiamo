@@ -111,7 +111,8 @@ export function byHandFaults(
             }
             const name = String(entry["what"] ?? "").slice(0, 50);
             if (
-                keys.join() !== HAND_FIELDS.join() ||
+                keys.filter((key) => key !== "inventory").join() !==
+                    HAND_FIELDS.join() ||
                 !Object.values(entry).every(Boolean)
             ) {
                 faults.push(
