@@ -21,10 +21,11 @@ commit-msg:
     - name: conventional-commits
       run: committed --commit-file {1}
 
+# The fast rule checks, and no secret leaves the machine: one task, so CI and the hook name the same checks.
 pre-push:
   jobs:
-    - name: no-secret-leaves-the-machine
-      run: mise run secrets:check
+    - name: fast-rule-checks
+      run: mise run pre-push
 
 post-merge:
   jobs:

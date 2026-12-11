@@ -237,6 +237,18 @@ description = "Run the tests of the typed code of every workspace (vitest); extr
 depends = ["typed:install"]
 run = 'node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools --workspace .github/tools -- --maxWorkers 4 --passWithNoTests'
 
+[tasks.pre-push]
+description = "The fast rule checks lanes kept meeting only in CI, run together before a push (requirement theFastRuleChecksRunBeforeAPushAndInCi): the language of the requirements, the names, the work records, the generated files, and no secret leaves the machine; CI runs each of them too"
+depends = [
+  "secrets:check",
+  "generate:check",
+  "naming:check",
+  "work:check",
+  "work:index:check",
+  "//shared:requirements:language",
+  "//architecture:requirements:language",
+]
+
 [tasks."affected:test"]
 description = "Test, in the sandbox, the Bazel test targets a change affects: the ones given (from `components:show --tests`, computed once by CI), or those found between its merge base with a revision and HEAD"
 usage = '''
