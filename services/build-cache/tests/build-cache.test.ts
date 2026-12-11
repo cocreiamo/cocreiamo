@@ -336,3 +336,79 @@ describe("credentials", () => {
         for (const response of responses) expect(response.headers.get("Cache-Control"), String(response.status)).toBe("no-store");
     });
 });
+
+describe("cache", () => {
+    const CACHE_ADDRESS = "https://cache.example";
+    const content = new TextEncoder().encode("an output of an action");
+    const digestOf = async (bytes: Uint8Array) =>
+        [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+
+    /** `bearer` is the token, or null for no header. */
+    const send = (method: string, path: string, bearer: string | null, body?: Uint8Array, settings: Partial<Record<keyof Env, string | undefined>> = {}) =>
+        service.fetch(
+            new Request(new URL(path, CACHE_ADDRESS), {
+                method,
+                headers: bearer === null ? {} : { Authorization: `Bearer ${bearer}` },
+                ...(body ? { body } : {}),
+            }),
+            { ...env, ...settings } as Env,
+        );
+
+    test("test_cache_entry_read_by_anyone", async () => {
+        const hash = await digestOf(content);
+        expect((await send("GET", `/cas/${hash}`, null)).status).toBe(404);
+        expect((await send("HEAD", `/cas/${hash}`, null)).status).toBe(404);
+        expect((await send("PUT", `/cas/${hash}`, await sign(), content)).status).toBe(200);
+        const read = await send("GET", `/cas/${hash}`, null);
+        expect(read.status).toBe(200);
+        expect(new Uint8Array(await read.arrayBuffer())).toEqual(content);
+        const head = await send("HEAD", `/cas/${hash}`, null);
+        expect(head.status).toBe(200);
+        expect(head.headers.get("Content-Length")).toBe(String(content.length));
+        for (const path of [`/cas/${hash.toUpperCase()}`, `/cas/${hash}/`, `/cas/${hash.slice(1)}`, `/mirror/${hash}`, "/ac/"]) {
+            expect((await send("GET", path, null)).status, path).toBe(404);
+        }
+        for (const method of ["POST", "DELETE", "PATCH"]) {
+            const response = await send(method, `/ac/${hash}`, await sign());
+            expect(response.status, method).toBe(405);
+            expect(response.headers.get("Allow"), method).toBe("GET, HEAD, PUT");
+        }
+    });
+
+    test("test_only_writer_stores_cache_entry", async () => {
+        const hash = await digestOf(new TextEncoder().encode("a record of an action"));
+        const record = new TextEncoder().encode("a record of an action");
+        const refused: [string | null, number][] = [
+            [null, 401],
+            ["not-a-token", 401],
+            [await sign({}, { key: strangerKey }), 401],
+            [await sign({ event_name: "pull_request" }), 403],
+            [await sign({ event_name: "merge_group", ref: "refs/heads/gh-readonly-queue/main/pr-1-0" }), 403],
+            [await sign({ ref: "refs/heads/feature" }), 403],
+        ];
+        for (const [bearer, status] of refused) {
+            const response = await send("PUT", `/ac/${hash}`, bearer, record);
+            expect(response.status, String(bearer).slice(0, 20)).toBe(status);
+            expect((await send("GET", `/ac/${hash}`, null)).status).toBe(404);
+        }
+        for (const value of [undefined, ""]) {
+            expect((await send("PUT", `/ac/${hash}`, await sign(), record, { AUDIENCE: value })).status).toBe(500);
+        }
+        expect((await send("GET", `/ac/${hash}`, null)).status).toBe(404);
+        const stored = await send("PUT", `/ac/${hash}`, await sign(), record);
+        expect(stored.status).toBe(200);
+        expect(stored.headers.get("Cache-Control")).toBe("no-store");
+        expect(new Uint8Array(await (await send("GET", `/ac/${hash}`, null)).arrayBuffer())).toEqual(record);
+    });
+
+    test("test_content_entry_matches_its_digest", async () => {
+        const other = new TextEncoder().encode("something else");
+        const hash = await digestOf(new TextEncoder().encode("what the key names"));
+        const response = await send("PUT", `/cas/${hash}`, await sign(), other);
+        expect(response.status).toBe(422);
+        expect(await response.json()).toEqual({ error: "digest_mismatch" });
+        expect((await send("GET", `/cas/${hash}`, null)).status).toBe(404);
+        // The action cache is keyed by the digest of the action, not of the body: only a trusted writer stores it.
+        expect((await send("PUT", `/ac/${hash}`, await sign(), other)).status).toBe(200);
+    });
+});

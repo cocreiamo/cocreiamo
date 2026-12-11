@@ -6,7 +6,23 @@ job writes it, with credentials that last an hour. The design is decided in
 infrastructure/ (ADR 0015); what is local is in
 [`docs/adr/`](docs/adr/README.md).
 
-## What a job sends
+## The cache of Bazel
+
+The Worker speaks the Bazel HTTP cache protocol
+([ADR 0002](docs/adr/0002-the-worker-speaks-the-bazel-cache-protocol.md)):
+`GET` and `HEAD` of `/ac/<sha256>` and `/cas/<sha256>` read an entry, with
+no token; `PUT` stores one for a job that may write (the conditions below),
+presenting its token as `Authorization: Bearer <token>`. A `/cas/` body
+whose SHA-256 differs from its key is refused with 422 and not stored.
+
+| Who                               | `--remote_cache`                          | Writes |
+| --------------------------------- | ----------------------------------------- | ------ |
+| A pull request, a fork, a person  | `https://cache.cocreiamo.com` (the bucket) | no     |
+| A push to `main` of a listed file | `https://cache-credentials.cocreiamo.com` | yes    |
+
+The root `.bazelrc` holds the two configurations; CI chooses one.
+
+## What a job sends for credentials
 
 ```sh
 token="$(curl --silent --fail \
