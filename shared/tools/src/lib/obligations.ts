@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 
 import {
     isoDay,
+    DATED_COST_OF_DELAY,
     parse,
     recordText,
     text,
@@ -522,6 +523,7 @@ export function watchRecords(
                 description: `${item.what}\n\nWhat to do: ${item.action}\n\nAcceptance: shared/obligations/watch.cue no longer names this occurrence as pending.`,
                 due: item.day,
                 source: item.source,
+                costOfDelay: DATED_COST_OF_DELAY,
                 reason: "finding the compliance that applies is the organization's job; the watch is its schedule",
                 note: `opened by obligations:scan from ${item.source}`,
             }),

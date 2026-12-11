@@ -24,3 +24,17 @@ run --ui_event_filters=-info
 build --show_result=0
 # rules_ts asks for a choice; the tsconfig.json of the monorepo sets skipLibCheck.
 common --@aspect_rules_ts//ts:skipLibCheck=honor_tsconfig
+# The remote cache of the organization (services/build-cache): a hosted run takes one of these two,
+# chosen by shared/tools/src/bin/bazel-remote-cache.ts, which writes its options out in the user .bazelrc
+# (requirement aPullRequestNeverWritesTheBuildCache).
+# An unreachable cache is a miss, never a failure: Bazel builds what it cannot fetch.
+common:remote-cache --remote_cache=https://cache.cocreiamo.com
+common:remote-cache --remote_upload_local_results=false
+common:remote-cache --remote_timeout=10s
+common:remote-cache --remote_retries=1
+# The Worker takes the writes; the bucket's own name cannot.
+common:remote-cache-write --config=remote-cache
+common:remote-cache-write --remote_cache=https://cache-credentials.cocreiamo.com
+common:remote-cache-write --remote_upload_local_results=true
+common:remote-cache-write --credential_helper=cache-credentials.cocreiamo.com=%workspace%/shared/tools/src/bin/bazel-credential-helper.ts
+common:remote-cache-write --credential_helper_cache_duration=4m

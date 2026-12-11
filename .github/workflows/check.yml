@@ -80,6 +80,7 @@ jobs:
     timeout-minutes: ${{ inputs.timeout-minutes }}
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
@@ -148,6 +149,7 @@ jobs:
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-
         id: bazel-disk-restore
+      - run: mise run //:ci:setup-remote-cache
       - env:
           TEST_RESULTS_DIR: ${{ inputs.test-results != '' && format('{0}/.cache/test-results', github.workspace) || '' }}
           WRITE_OUTPUT: ${{ inputs.write-output }}

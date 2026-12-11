@@ -17,7 +17,8 @@ application.
   [security policy](../../SECURITY.md) until a dedicated address is
   published.
 - **Not in scope today**: there is no cluster, no hosted application, no
-  log, metric or trace store, no analytics and no backup of personal data.
+  log, metric or trace store of our own and no backup of personal data;
+  the analytics run for tenants are processing on their behalf, below.
   The record of the previous platform listed fourteen activities; ten of
   them described stores that no longer exist.
 
@@ -37,18 +38,29 @@ application.
 No special category of data and no data about criminal convictions is
 processed. No decision is taken by automated means about a person.
 
+## Processing on behalf of tenants (Article 30(2))
+
+| #   | Activity                                   | Controller                                  | Data subjects                 | Categories of personal data                                                                         | Sub-processor                                        |
+| --- | ------------------------------------------ | ------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| T1  | Server-side analytics of the tenant's site | each tenant whose site is measured this way | visitors of the tenant's site | IP address, user agent, page and referrer, analytics cookie identifiers, events the container sends | Google (Cloud Run, Cloud Logging), in `europe-west1` |
+
+What the server forwards, and to which analytics vendor, is decided by the
+tenant's container and belongs to the tenant's own record. The servers, their
+configuration and who owns what are in
+[server-side tagging](../server-side-tagging.md).
+
 ## Processors and recipients
 
-| Processor                 | Service                                         | Data                                         |
-| ------------------------- | ----------------------------------------------- | -------------------------------------------- |
-| GitHub, Inc.              | repositories, pipeline, contributor identities  | activities 1, 2                              |
-| CLA Assistant (SAP)       | signature of the contributor agreement          | activity 3                                   |
-| Google (Workspace, Cloud) | mail, directory, keys and state of the pipeline | activity 4; the state holds no personal data |
-| Amazon Web Services (SES) | sending mail                                    | activity 5                                   |
-| Mailtrap (Railsware)      | sending mail for one tenant                     | activity 5                                   |
-| Cloudflare, Inc.          | DNS, protection of the sites, mail routing      | activities 6, 7                              |
-| Healthchecks.io           | heartbeat                                       | none                                         |
-| Domain registrars         | registration of the domains                     | registrant data of the owner of each domain  |
+| Processor                 | Service                                                                         | Data                                                              |
+| ------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| GitHub, Inc.              | repositories, pipeline, contributor identities                                  | activities 1, 2                                                   |
+| CLA Assistant (SAP)       | signature of the contributor agreement                                          | activity 3                                                        |
+| Google (Workspace, Cloud) | mail, directory, keys and state of the pipeline; the tagging servers of tenants | activity 4; sub-processor of T1; the state holds no personal data |
+| Amazon Web Services (SES) | sending mail                                                                    | activity 5                                                        |
+| Mailtrap (Railsware)      | sending mail for one tenant                                                     | activity 5                                                        |
+| Cloudflare, Inc.          | DNS, protection of the sites, mail routing                                      | activities 6, 7                                                   |
+| Healthchecks.io           | heartbeat                                                                       | none                                                              |
+| Domain registrars         | registration of the domains                                                     | registrant data of the owner of each domain                       |
 
 ## Transfers outside the European Union
 
@@ -78,5 +90,7 @@ terms.
 - Where each processor keeps the data and the mechanism of each transfer,
   not verified against the current terms of each processor.
 - Whether a dedicated address for privacy requests is needed.
+- The written processing agreement (Article 28) with each tenant whose site
+  is measured through a tagging server we run (T1).
 - This record is rewritten when the first application is hosted for a
   tenant.

@@ -1,0 +1,4 @@
+["flow:report"]
+description = "Measure the flow of each monorepo from GitHub over the last days, append the day to architecture/metrics/flow.csv and open a work item for a target missed two days running (what the due workflow commits)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/flow-report.ts" --root . --write architecture/metrics/flow.csv --alarms'

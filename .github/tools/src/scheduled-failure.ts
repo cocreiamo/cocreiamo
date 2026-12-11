@@ -6,6 +6,7 @@
 // failed jobs and steps, never a value.
 import { capture } from "../../../shared/core/src/index.ts";
 import {
+    DATED_COST_OF_DELAY,
     parse,
     readRecords,
     recordText,
@@ -127,6 +128,7 @@ export function report(source: Source, failure: Failure): Report {
             author: WHO,
             created,
             title: `A scheduled run of ${failure.workflow} failed`,
+            costOfDelay: DATED_COST_OF_DELAY,
             priority: "high",
             source: kind,
             reason: "an alert of a failed scheduled run; it satisfies no requirement",

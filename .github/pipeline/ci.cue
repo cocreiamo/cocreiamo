@@ -9,7 +9,7 @@ import (
 // A call of check.yml for a folder and a task, with the version of the tool runner of the whole repository.
 #Check: #Call & {
 	reusable: checkReusable
-	permissions: contents: "read"
+	permissions: {contents: "read", "id-token": "write"}
 	with: "mise-version":  miseVersion
 }
 

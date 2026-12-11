@@ -34,7 +34,7 @@ _checkDownloads: #Downloads & {scope: "${{ inputs.folder }}-${{ inputs.task }}"}
 
 // Where a task that only runs tests writes its results (TEST_RESULTS_DIR, read by the Vitest configuration and by affected:test).
 _testResults: "${{ inputs.test-results != '' && format('{0}/.cache/test-results', github.workspace) || '' }}"
-_trunk:       facts.flow.flakyTests
+_trunk:       facts.pullRequestFlow.flakyTests
 
 // The tests are run, their results go to Trunk Flaky Tests, and the job fails when a test failed that Trunk does not hold in quarantine, or the task failed with no test failed (the uploader then returns the status of the task). With no collection declared the upload never runs and a failed task fails the job as before; an upload that fails with the tests green (an outage of Trunk) never fails it.
 _flakyTests: [
@@ -87,7 +87,8 @@ checkWorkflow: #Workflow & {
 	accepts: ["self-repository"]
 	jobs: check: #Job & {
 		timeoutMinutes: "${{ inputs.timeout-minutes }}"
-		permissions: contents: "read"
+		// The token of the job is what the build cache verifies before it stores a write; only a push to the default branch writes (ci:setup-remote-cache).
+		permissions: {contents: "read", "id-token": "write"}
 		outputs: {
 			components: "${{ steps.task.outputs.components }}"
 			checks:     "${{ steps.task.outputs.checks }}"
@@ -105,6 +106,7 @@ checkWorkflow: #Workflow & {
 				"restore-keys": "model-exports-\(_cacheKey)-"
 			}},
 		], _checkDownloads.restore, [
+			#Run & {run: "mise run //:ci:setup-remote-cache"},
 			#Run & {
 				id: "task"
 				// A task that only runs tests may fail and still pass the job: the steps of _flakyTests decide.

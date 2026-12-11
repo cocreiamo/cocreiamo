@@ -63,6 +63,8 @@ workers: {
 				"AUDIENCE": "https://\(host)"
 				"BUCKET":   "build-cache"
 			}
+			// The cache a job of the default branch writes through the Worker (ADR 0002 of the folder).
+			"r2_buckets": [{"binding": "CACHE", "bucket_name": "build-cache"}]
 			// Written at each deploy from the secrets of this repository.
 			"secrets": required: ["R2_ACCOUNT_ID", "R2_PARENT_ACCESS_KEY_ID", "R2_PARENT_SECRET_ACCESS_KEY"]
 		}

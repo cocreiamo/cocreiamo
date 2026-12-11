@@ -1,6 +1,6 @@
 // `mise run //shared:flow:check`: the two rules of a pull request on its way to main that no setting of
 // GitHub enforces: its base is the default branch (no stack), and an agent's pull request is within the
-// limit of work in progress (src/lib/flow.ts, shared/facts/flow.cue). It reads the pull request from the
+// limit of work in progress (src/lib/pull-request-flow.ts, shared/facts/pull-request-flow.cue). It reads the pull request from the
 // event GitHub Actions writes, the open ones through one `gh pr list`, and the history from git.
 import { readFileSync } from "node:fs";
 
@@ -16,7 +16,7 @@ import {
     parseOpenPullRequests,
     stackFault,
     wipFault,
-} from "../lib/flow.ts";
+} from "../lib/pull-request-flow.ts";
 
 const CHECK = "shared/tools/src/bin/flow-check.ts";
 
@@ -60,8 +60,8 @@ await main(() => {
         capture("git", ["log", "--format=%cI", "HEAD^1", "--", CHECK]),
     );
     const faults = [
-        stackFault(number, base, facts.flow),
-        wipFault(number, open, facts.flow, landed),
+        stackFault(number, base, facts.pullRequestFlow),
+        wipFault(number, open, facts.pullRequestFlow, landed),
     ].filter((f) => f !== null);
     for (const fault of faults) console.error(`flow:check: ${fault}`);
     if (faults.length > 0) process.exitCode = 1;
