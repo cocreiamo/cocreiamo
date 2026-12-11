@@ -1,0 +1,4 @@
+["pipeline:drift-report"]
+description = "Write a drift, or with --alarms the alarms raised, as the problem report of the pull request the workflow opens or updates (ADR-0010): [--alarms] <evidence file> <run url>"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-drift-report.ts"

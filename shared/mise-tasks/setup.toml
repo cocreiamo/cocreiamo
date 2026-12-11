@@ -1,0 +1,3 @@
+[setup]
+description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
+run = "mise run setup:install"

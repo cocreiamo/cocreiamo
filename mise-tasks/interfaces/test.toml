@@ -1,0 +1,4 @@
+["interfaces:test"]
+description = "Run the contract test of every provider against its consumers, across the folders (the scheduled check)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/interfaces-check.ts" test --root .'

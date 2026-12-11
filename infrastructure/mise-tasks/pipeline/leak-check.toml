@@ -1,0 +1,4 @@
+["pipeline:leak-check"]
+description = "Search the public logs of pipeline runs for a value that must never be public (ADR-0008, R19); the last run of each pipeline workflow, or the run id after --"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-leak-check.ts"

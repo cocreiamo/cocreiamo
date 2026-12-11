@@ -1,0 +1,3 @@
+["pull-request:fetch"]
+description = "Bring into the working tree what the open pull request of a scheduled workflow already holds, from its fixed branch, so the run adds to it and the pull request loses nothing (BRANCH, TAKE: the paths); nothing when the branch does not exist"
+run = 'if git fetch --no-tags origin "$BRANCH"; then git checkout FETCH_HEAD -- $TAKE; fi'

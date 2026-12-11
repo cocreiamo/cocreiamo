@@ -1,0 +1,8 @@
+["ci:run"]
+description = "Run the task a reusable workflow was asked for (TASK, ARGUMENTS) from the folder it was started from; with WRITE_OUTPUT=true the lines it prints are also the outputs of the step"
+dir = "{{cwd}}"
+run = [
+  'set -f; mise run "$TASK" $ARGUMENTS > "$RUNNER_TEMP/task-output.txt"',
+  'cat "$RUNNER_TEMP/task-output.txt"',
+  '[ "$WRITE_OUTPUT" != true ] || cat "$RUNNER_TEMP/task-output.txt" >> "$GITHUB_OUTPUT"',
+]

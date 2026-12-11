@@ -1,0 +1,4 @@
+["requirements:check-trace"]
+description = "Check the backward trace with the attributes of every requirement required: type and rationale"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/trace-tool.ts" --require-attributes --check-tests'

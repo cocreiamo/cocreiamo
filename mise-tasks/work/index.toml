@@ -1,0 +1,4 @@
+["work:index"]
+description = "Write work/INDEX.md from the records (generated where it is read, never committed)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/work-tool.ts" index --root .'

@@ -1,0 +1,4 @@
+["worker:rollback"]
+description = "Put the Worker back to the version before its deploy, from the folder of the Worker (architecture/runbooks/rolling-back-a-worker.md)"
+dir = "{{cwd}}"
+run = 'npx wrangler rollback --message "Automatic rollback: the smoke test after the deploy failed"'

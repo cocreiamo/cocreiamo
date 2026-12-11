@@ -1,0 +1,4 @@
+["flaky:check"]
+description = "Check the register of flaky tests: each entry has its evidence, an owner work item and an expiry that has not passed"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/flaky-check.ts"'

@@ -1,0 +1,4 @@
+["worker:deploy"]
+description = "Deploy the Worker from the folder it was started from"
+dir = "{{cwd}}"
+run = "npx wrangler deploy"

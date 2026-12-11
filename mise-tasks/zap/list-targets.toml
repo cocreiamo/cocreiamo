@@ -1,0 +1,4 @@
+["zap:list-targets"]
+description = "Write targets=<JSON list> of the public URLs the ZAP baseline scans as the output of the step: the audience of each Worker and ZAP_SITE_URLS"
+depends = ["typed:install"]
+run = 'node shared/tools/src/bin/show-zap-targets.ts >> "$GITHUB_OUTPUT"'

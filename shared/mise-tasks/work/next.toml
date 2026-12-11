@@ -1,0 +1,4 @@
+["work:next"]
+description = "Create the next occurrence of each closed work record that has `every`"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" next'

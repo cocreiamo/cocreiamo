@@ -1,0 +1,4 @@
+["requirements:trace"]
+description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the requirements each work item satisfies"
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}}'

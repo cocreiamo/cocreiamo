@@ -1,0 +1,4 @@
+["pipeline:heartbeat"]
+description = "Tell the heartbeat that the drift check has run to the end (ADR-0010)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-heartbeat.ts"

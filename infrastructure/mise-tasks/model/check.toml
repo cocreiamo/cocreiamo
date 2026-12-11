@@ -1,0 +1,3 @@
+["model:check"]
+description = "Validate the SysML v2 requirements model"
+run = "bazelisk test //infrastructure:model_check"

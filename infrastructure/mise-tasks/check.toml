@@ -1,0 +1,9 @@
+[check]
+description = "Run every check"
+depends = [
+  "model:check",
+  "generate:check",
+  "code:check",
+  "requirements:trace",
+  "test",
+]

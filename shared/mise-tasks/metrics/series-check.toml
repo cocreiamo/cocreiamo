@@ -1,0 +1,4 @@
+["metrics:series-check"]
+description = "Fail when the history of the time series ever deleted or changed a line"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/metrics-report.ts" --check-series metrics/series.csv'

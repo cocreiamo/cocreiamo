@@ -1,0 +1,4 @@
+["requirements:check-set"]
+description = "Check the requirements as a set: concerns and their framing, assumptions, the records of verifications that are no test, duplicates, contradicting thresholds and the baseline"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/set-tool.ts" check'

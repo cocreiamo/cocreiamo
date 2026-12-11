@@ -1,0 +1,4 @@
+["requirements:language"]
+description = "Check the language of requirement text: vague terms, escape clauses, one shall, passive without an actor"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/language-tool.ts"'

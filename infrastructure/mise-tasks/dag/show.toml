@@ -1,0 +1,4 @@
+["dag:show"]
+description = "Print the graph of the units, in DOT: which unit applies after which (the dependency blocks of the units)"
+depends = ["caches:prepare"]
+run = "terragrunt dag graph --no-tips"

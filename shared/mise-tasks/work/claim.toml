@@ -1,0 +1,4 @@
+["work:claim"]
+description = "Claim an open work record by creating and pushing its branch work/<record>; never forces; fails when the branch exists"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" claim'

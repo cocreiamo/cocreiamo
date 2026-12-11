@@ -1,0 +1,5 @@
+["cells:test-trial"]
+description = "Try the migration to cells on a throwaway tree: what a change selects, the action of a removed block, and whether a failed cell stops the others"
+dir = "tools"
+depends = ["//:typed:install"]
+run = "npx --no-install vitest run tests/tree/cells-trial.test.ts"

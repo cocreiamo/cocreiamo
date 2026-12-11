@@ -1,0 +1,4 @@
+["review:set-verdict"]
+description = "Set the verdict of the judge, the commit status judge/verdict, on the full head commit of a pull request (skills/judging-a-lot/SKILL.md)"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" set-verdict'

@@ -1,0 +1,4 @@
+["readiness:report"]
+description = "Print the weekly readiness report: counts only of every list that may only fall, the scheduled runs, the Scorecard and the framework checklists, compared with the last committed report; with --write it writes the report and the one work record"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/readiness-report.ts" --root .'

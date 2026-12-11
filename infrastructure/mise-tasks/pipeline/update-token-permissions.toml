@@ -1,0 +1,4 @@
+["pipeline:update-token-permissions"]
+description = "Give the pipeline's own tokens of the edge platform the permissions listed in secrets/token-permissions; no value is printed or written"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-update-token-permissions.ts"

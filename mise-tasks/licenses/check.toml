@@ -1,0 +1,6 @@
+["licenses:check"]
+description = "Check that every file states its licence and copyright"
+# After the install: `reuse` lists the ignored files once, at its start, so a node_modules that appears while it walks would be read as files of the repository.
+# As the user of the checkout, so git in the image owns the repository it reads.
+depends = ["typed:install"]
+run = 'docker run --rm --user "$(id -u):$(id -g)" --volume "$PWD:/data" --workdir /data "$REUSE_IMAGE" lint'

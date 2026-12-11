@@ -1,0 +1,8 @@
+[generate]
+description = "Write the generated files: those CUE describes (workflows, configuration, the typed facts), the types of the JSON Schemas, the names of the requirements, the agent files (.claude/) from the skills"
+depends = ["typed:install"]
+run = [
+  "node shared/core/src/bin/generate.ts write --root .",
+  'node "$SHARED/tools/src/bin/generate-claude.ts" write --root .',
+  'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes write --root .',
+]

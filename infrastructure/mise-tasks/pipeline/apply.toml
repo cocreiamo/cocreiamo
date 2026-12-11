@@ -1,0 +1,4 @@
+["pipeline:apply"]
+description = "Apply the saved plans of a run, as they were approved; never plans again (ADR-0007)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-apply.ts"

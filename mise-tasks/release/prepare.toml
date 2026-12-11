@@ -1,0 +1,4 @@
+["release:prepare"]
+description = "Open or update the release pull request of a component, from its green ref"
+usage = 'arg "<component>" help="The folder of the component, for example services/status"'
+run = "release-please release-pr --repo-url=cocreiamo/cocreiamo --token=\"$GH_TOKEN\" --config-file=release-please-config.json --manifest-file=.release-please-manifest.json --target-branch=\"green/${usage_component}\""

@@ -1,0 +1,8 @@
+["generate:check"]
+description = "Fail on any difference between a generated file and what its generator writes"
+depends = ["typed:install"]
+run = [
+  "node shared/core/src/bin/generate.ts check --root .",
+  'node "$SHARED/tools/src/bin/generate-claude.ts" check --root .',
+  'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes check --root .',
+]

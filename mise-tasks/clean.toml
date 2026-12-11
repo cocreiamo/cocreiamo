@@ -1,0 +1,6 @@
+[clean]
+description = "Remove the outputs of Bazel and the caches of the tools, never a tracked file"
+run = [
+  "bazelisk clean",
+  "git clean -f -d -x -- ':(glob)**/.cache/**' ':(exclude,glob)third_party/**' ':(exclude,glob).worktrees/**' ':(exclude,glob)**/node_modules/**'",
+]

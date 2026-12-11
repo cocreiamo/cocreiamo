@@ -1,0 +1,4 @@
+["model:matrix"]
+description = "Print the compliance matrix, a view generated from the requirements of model/compliance"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/model-sources.ts matrix"

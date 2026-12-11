@@ -1,0 +1,4 @@
+["naming:check"]
+description = "Check that every name of the repository belongs to its class and matches its formula (naming.toml of the organization and of the repository)"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/naming-check.ts"'

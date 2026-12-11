@@ -1,0 +1,4 @@
+["generate:check"]
+description = "Fail if a generated file is out of date; writes nothing"
+depends = ["model:check", "//:typed:install"]
+run = "node tools/src/bin/generate.ts check"

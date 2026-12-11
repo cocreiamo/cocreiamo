@@ -1,0 +1,4 @@
+["setup:check"]
+description = "Check that the installed adapters of the neutral hooks still match their source: the git hooks and the entry of Claude Code's Bash hook; fails naming what drifted"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/setup-tool.ts" check'
