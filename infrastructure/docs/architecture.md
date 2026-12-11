@@ -19,7 +19,6 @@ flowchart LR
         repo_sites["sites: the Worker that serves the sites"]
         repo_build_cache["build-cache: the Worker that gives credentials"]
         repo_publish["publish: copies a released image"]
-        repo_anima["anima: the read-only mirror of the product"]
         repo_cocreiamo_www["cocreiamo-www: a site"]
         repo_status["status: the Worker of the status pages"]
     end
@@ -90,6 +89,4 @@ flowchart LR
     unit_sites -->|"writes"| edge_site_list
     edge_sites_worker -->|"reads which bucket to serve"| edge_site_list
     edge_status_worker -->|"reads which sites to check"| edge_site_list
-    unit_source_control -->|"keeps main from being rewritten or deleted"| repo_anima
-    repo_cocreiamo -->|"mirrors anima/, every hour"| repo_anima
 ```

@@ -1,47 +1,9 @@
 # Single entry point for the maintainer and CI: `mise run check`. Tool versions come from the root mise.toml.
+# The requirements were withdrawn on 2026-12-11 (decision 2026-12-11-the-requirements-of-anima-are-withdrawn-and-anima-restarts-from-scratch):
+# their checks leave with them and come back with the first requirement of the restart.
 
 [settings]
 lockfile = true
-
-[env]
-# OMG SysML v2 Pilot Implementation, the validator of requirements/.
-SYSML_PILOT_RELEASE = "2026-09.1"
-SYSML_PILOT_VERSION = "0.63.1"
-SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
-
-[tasks."model:check"]
-description = "Validate the SysML v2 requirements model"
-run = "bazelisk test //anima:model_check"
-
-[tasks."requirements:trace"]
-description = "Check the backward trace of the requirements: a source each, the requirement each verification names, the attributes each carries"
-depends = ["//:typed:install"]
-run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}} --model requirements --require-attributes'
-dir = "{{config_root}}"
-
-[tasks."requirements:language"]
-description = "Check the language of the requirements: no vague term, no escape clause, one shall"
-depends = ["//:typed:install"]
-run = 'node "$SHARED/tools/src/bin/language-tool.ts" --root {{config_root}} --model requirements'
-dir = "{{config_root}}"
-
-[tasks."requirements:check-set"]
-description = "Check the requirements as a set: concerns and their framing, assumptions, records, duplicates, thresholds and the baseline"
-depends = ["//:typed:install"]
-run = 'node "$SHARED/tools/src/bin/set-tool.ts" check --root {{config_root}} --model requirements'
-dir = "{{config_root}}"
-
-[tasks."requirements:generate-lists"]
-description = "Write the list of unframed requirements (it only shrinks) and the baseline (a new or changed entry needs --decision <id>)"
-depends = ["//:typed:install"]
-run = 'node "$SHARED/tools/src/bin/set-tool.ts" generate --root {{config_root}} --model requirements'
-dir = "{{config_root}}"
-
-[tasks."requirements:view"]
-description = "Render the requirements as one Markdown view in .cache/views/ (never committed)"
-depends = ["//:typed:install"]
-run = 'node "$SHARED/tools/src/bin/view-tool.ts" --root {{config_root}} --model requirements'
-dir = "{{config_root}}"
 
 [tasks."naming:check"]
 description = "Check that every name belongs to its class and matches its formula (the organization's standard)"
@@ -50,10 +12,4 @@ run = 'node "$SHARED/tools/src/bin/naming-check.ts" --root {{config_root}}'
 
 [tasks.check]
 description = "Run every check"
-depends = [
-  "model:check",
-  "requirements:trace",
-  "requirements:language",
-  "requirements:check-set",
-  "naming:check",
-]
+depends = ["naming:check"]
