@@ -85,6 +85,11 @@ describe("when the check landed", () => {
             ),
         ).toBe("2026-12-11T10:04:30Z");
     });
+    test("is written in UTC whatever the offset git prints", () => {
+        expect(
+            landedAt("2026-12-11T10:04:30+01:00\n2026-12-11T09:30:00Z\n"),
+        ).toBe("2026-12-11T09:04:30Z");
+    });
     test("is null when no commit of the default branch touched it", () => {
         expect(landedAt("")).toBeNull();
         expect(landedAt("\n")).toBeNull();

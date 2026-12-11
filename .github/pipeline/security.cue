@@ -46,7 +46,7 @@ pullRequestWorkflow: #Workflow & {
 			permissions:    {contents: "read", "pull-requests": "read"}
 			steps: [
 				harden,
-				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.checkout.uses, with: "persist-credentials": false},
+				#Use & {"if": "github.event_name == 'pull_request'", uses: actions.checkout.uses, with: {"persist-credentials": false, "fetch-depth": 0, filter: "blob:none"}},
 				installTools.root & {"if": "github.event_name == 'pull_request'"},
 				#Run & {"if": "github.event_name == 'pull_request'", env: GH_TOKEN: "${{ github.token }}", run: "mise run //shared:flow:check"},
 			]

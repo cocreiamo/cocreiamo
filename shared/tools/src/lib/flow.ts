@@ -37,14 +37,15 @@ export const byAgent = (
 
 /**
  * When the check landed on the default branch, or null while it has not landed: the oldest of the
- * committer dates of the commits of that branch that touched it, one a line, as
- * `gh api --paginate --jq` prints them.
+ * committer dates of the commits of that branch that touched it, one a line, as `git log --format=%cI`
+ * prints them, written in UTC like the `createdAt` of GitHub so the two compare as text.
  */
 export function landedAt(lines: string): string | null {
     const dates = lines
         .split("\n")
         .map((line) => line.trim())
         .filter((line) => line !== "")
+        .map((line) => new Date(line).toISOString().replace(/\.\d{3}Z$/, "Z"))
         .toSorted();
     return dates[0] ?? null;
 }
