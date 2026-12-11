@@ -155,6 +155,15 @@ describe("the folder argument", () => {
         const done = site(store, ["check", built(store.dir, PAGES)]);
         assert.doesNotMatch(done.stderr, /needs the folder/);
     });
+
+    test("an empty headers or hosts file, as an action passes an empty input, is the same as none", () => {
+        const store = bucket("empty-options");
+        const folder = built(store.dir, PAGES);
+        const published = site(store, ["publish", folder, "--headers", ""]);
+        assert.equal(published.status, 0, published.stderr);
+        const checked = site(store, ["check", folder, "--headers", "", "--hosts", ""]);
+        assert.doesNotMatch(checked.stderr, /needs the folder|ENOENT/);
+    });
 });
 
 describe("versions and rollback", () => {
@@ -178,6 +187,8 @@ describe("versions and rollback", () => {
         const back = site(store, ["rollback"]);
         assert.equal(back.status, 0, back.stderr);
         assert.match(back.stdout, /live: 2026-12-01T10-01-00Z \(was 2026-12-01T10-02-00Z\)/);
+        const empty = site(store, ["rollback", ""]);
+        assert.match(empty.stdout, /live: 2026-12-01T10-00-00Z \(was 2026-12-01T10-01-00Z\)/, "an empty version is the one before");
         const named = site(store, ["rollback", "2026-12-01T10-00-00Z"]);
         assert.match(named.stdout, /live: 2026-12-01T10-00-00Z/);
         assert.equal((JSON.parse(objects(store)["current.json"] as string) as { version: string }).version, "2026-12-01T10-00-00Z");
@@ -234,7 +245,7 @@ describe("the command", () => {
 const text = (file: string) => readFileSync(join(HERE, "..", "..", file), "utf8");
 
 describe("the actions that call the command", () => {
-    const actions = ["action.yml", "check/action.yml", "rollback/action.yml"];
+    const actions = ["action.yml", "archive/action.yml", "check/action.yml", "rollback/action.yml", "status/action.yml"];
 
     for (const file of actions) {
         test(`${file} installs no development package and calls only commands the command knows`, () => {
@@ -242,12 +253,18 @@ describe("the actions that call the command", () => {
             assert.match(yaml, /npm ci --omit=dev/);
             const called = [...yaml.matchAll(/(?:site\.ts|\$site)"? (\w+)/g)].map((match) => match[1] as string);
             assert.ok(called.length > 0);
-            for (const command of called) assert.ok(["check", "publish", "rollback", "versions"].includes(command), command);
+            for (const command of called)
+                assert.ok(["archive", "check", "publish", "rollback", "status", "versions"].includes(command), command);
         });
     }
 
-    test("every action passes the headers file only when one was given", () => {
-        for (const file of ["action.yml", "check/action.yml"]) assert.match(text(file), /if \[ -n "\$HEADERS" \]/);
+    test("every step of an action is one line that calls one command, never a script", () => {
+        for (const file of actions) {
+            const yaml = text(file);
+            assert.doesNotMatch(yaml, /run: [|>]/, file);
+            for (const [, line] of yaml.matchAll(/run: (.*)/g))
+                assert.doesNotMatch(line ?? "", /;|&&|\|\||\bif\b|python|curl|tar /, `${file}: ${line}`);
+        }
     });
 });
 

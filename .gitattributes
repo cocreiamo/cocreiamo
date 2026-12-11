@@ -29,6 +29,7 @@
 /infrastructure/sites/deploy.generated.json merge=regenerate regenerate=generated linguist-generated
 /infrastructure/sites/previews.generated.json merge=regenerate regenerate=generated linguist-generated
 /infrastructure/source-control/environments.generated.json merge=regenerate regenerate=generated linguist-generated
+/infrastructure/source-control/forks.generated.json merge=regenerate regenerate=generated linguist-generated
 /infrastructure/tools/src/generated/names.ts merge=regenerate regenerate=generated linguist-generated
 /services/build-cache/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated
 /services/sites/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated

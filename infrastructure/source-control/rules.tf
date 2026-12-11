@@ -168,28 +168,14 @@ resource "github_repository_ruleset" "this" {
   }
 }
 
-# The public mirrors of components: Copybara writes each from the green ref of
-# its folder in the monorepo (copy.bara.sky), so a mirror takes no pull request
-# and its commits are not signed; its history is never rewritten or deleted.
-# A change is made in the monorepo, never in the mirror.
-resource "github_repository_ruleset" "mirror" {
-  for_each = toset(["anima"])
+# The rule of the mirror cocreiamo/anima leaves the code: the repository is
+# deleted by a person (decision 2026-12-11-the-mirror-repository-of-anima-is-deleted),
+# and the rule goes with it, so the plan neither destroys nor recreates it.
+removed {
+  from = github_repository_ruleset.mirror
 
-  repository  = each.key
-  name        = "mirror"
-  target      = "branch"
-  enforcement = "active"
-
-  conditions {
-    ref_name {
-      include = ["~DEFAULT_BRANCH"]
-      exclude = []
-    }
-  }
-
-  rules {
-    non_fast_forward = true
-    deletion         = true
+  lifecycle {
+    destroy = false
   }
 }
 

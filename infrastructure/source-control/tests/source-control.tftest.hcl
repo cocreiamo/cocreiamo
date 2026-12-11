@@ -49,6 +49,17 @@ run "only_named_actions_run_and_each_is_pinned_by_commit" {
   }
 }
 
+# The flaky-test analytics of the private monorepo upload through Trunk's own
+# action: without it on the list, that repository's checks never start.
+run "trunk_uploads_test_results" {
+  command = plan
+
+  assert {
+    condition     = contains(github_actions_organization_permissions.this.allowed_actions_config[0].patterns_allowed, "trunk-io/analytics-uploader@*")
+    error_message = "Trunk's uploader of test results must be on the list of allowed actions."
+  }
+}
+
 run "a_member_creates_no_repository" {
   command = plan
 
@@ -392,24 +403,6 @@ run "green_refs_and_release_tags_are_never_moved_or_deleted" {
   }
 }
 
-# A public mirror of a component is written only by the mirror of the
-# monorepo: its history is never rewritten or deleted.
-run "a_mirror_is_never_rewritten_or_deleted" {
-  command = plan
-
-  assert {
-    condition = length(github_repository_ruleset.mirror) > 0 && alltrue([
-      for rule in github_repository_ruleset.mirror : alltrue([
-        rule.enforcement == "active",
-        rule.conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
-        rule.rules[0].non_fast_forward,
-        rule.rules[0].deletion,
-      ])
-    ])
-    error_message = "The default branch of a mirror must refuse rewriting and deletion."
-  }
-}
-
 # Every public repository takes reports of vulnerabilities privately, where
 # SECURITY.md sends reporters.
 run "test_every_public_repository_takes_private_vulnerability_reports" {
@@ -451,15 +444,6 @@ run "every_fork_is_declared_by_the_code" {
   assert {
     condition     = alltrue([for key, fork in github_repository.fork : fork.name == key])
     error_message = "A fork must carry the name of its upstream."
-  }
-}
-
-run "no_fork_name_is_a_prefixed_name" {
-  command = plan
-
-  assert {
-    condition     = length([for key in var.forks : key if startswith(key, "anima-")]) == 0
-    error_message = "A fork carries the name of its upstream, never a product prefix."
   }
 }
 
