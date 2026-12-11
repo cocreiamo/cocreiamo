@@ -6,7 +6,7 @@ export const facts = {
             allow_merge_commit: true,
             allow_rebase_merge: false,
             allow_squash_merge: true,
-            allow_update_branch: false,
+            allow_update_branch: true,
             delete_branch_on_merge: true,
             has_issues: false,
             merge_commit_message: "PR_TITLE",
@@ -20,7 +20,7 @@ export const facts = {
             allow_merge_commit: true,
             allow_rebase_merge: false,
             allow_squash_merge: true,
-            allow_update_branch: false,
+            allow_update_branch: true,
             delete_branch_on_merge: true,
             merge_commit_message: "PR_TITLE",
             merge_commit_title: "MERGE_MESSAGE",
@@ -656,6 +656,30 @@ export const facts = {
                 },
             ],
         },
+        "shared/tools/src/bin/flow-check.ts": {
+            purpose:
+                "Fails a pull request whose base is not main, and one of an agent beyond the limit of work in progress of the repository (shared/facts/flow.cue)",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "No setting of GitHub refuses a pull request by its base or counts the open ones of a kind; rulesets protect the target branch, not the base a pull request picks, and Trunk's merge queue has no limit of open pull requests. The command is two pure functions over the answer of gh pr list.",
+            alternatives: [
+                {
+                    name: "GitHub rulesets",
+                    url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "GitHub merge queue",
+                    url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "Trunk merge queue",
+                    url: "https://docs.trunk.io/merge-queue",
+                    read: "2026-12-11",
+                },
+            ],
+        },
         "shared/tools/src/bin/capped.ts": {
             purpose:
                 "The typed command capped of shared/tools; purpose to be written by the census",
@@ -761,14 +785,6 @@ export const facts = {
         "shared/tools/src/bin/due-scan.ts": {
             purpose:
                 "The typed command due-scan of shared/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        "shared/tools/src/bin/flaky-check.ts": {
-            purpose:
-                "The typed command flaky-check of shared/tools; purpose to be written by the census",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
@@ -1127,6 +1143,14 @@ export const facts = {
             testCollection: "",
             cliVersion: "1.0.2",
             trunkCliVersion: "0.0.14",
+        },
+    },
+    flags: {
+        "www-telemetry": {
+            description:
+                "The browser telemetry of the company site (Grafana Faro); the build turns it off with TELEMETRY=off",
+            default: true,
+            owner: "www",
         },
     },
 } as const;

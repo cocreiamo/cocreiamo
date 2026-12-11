@@ -15,5 +15,6 @@ generated: "shared/core/src/generated/facts.ts": {
 		clients:      facts.clients
 		inHouse:      facts.inHouse
 		flow:         facts.flow
+		flags:        facts.flags
 	}
 }

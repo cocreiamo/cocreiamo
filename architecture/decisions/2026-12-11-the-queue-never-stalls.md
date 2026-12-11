@@ -19,7 +19,7 @@ applied_in:
   - "shared/tools/src/bin/flow-check.ts"
   - "shared/core/src/work.ts"
   - "shared/core/src/flags.ts"
-  - "infrastructure/repositories.json"
+  - "shared/facts/repositories.cue"
 recorded_by: copilot
 ---
 
@@ -30,7 +30,7 @@ Measured on 2026-12-11: a run of the merge queue takes about seven minutes and t
 ## Decision
 
 1. Flaky tests by adoption. The jobs that only run tests (the tests of `shared/` and the affected Bazel targets) write JUnit results and upload them with Trunk's uploader action, pinned by commit, with the two CLIs it installs pinned by version (`shared/facts/flow.cue`). Detection and quarantine are Trunk's: a run whose every failed test is quarantined passes; a run with any other failure, or a failure that is not a test, fails as before. While the test collection is not created in the Trunk app, the upload step is generated but never runs, and a failed test fails the job as today. `tests/flaky.toml` and its check are retired.
-2. No keeper of ours. The repository allows updating a branch from the pull request (`allow_update_branch` in `infrastructure/repositories.json`, read by OpenTofu and applied by the founder's own sign-in, never from a session). A branch behind main needs nothing; a conflict is resolved by the author, and the hotspot lane removes the files that cause them.
+2. No keeper of ours. The repository allows updating a branch from the pull request (`allow_update_branch` in `shared/facts/repositories.cue`, generated into the input OpenTofu reads and applied by the founder's own sign-in, never from a session). A branch behind main needs nothing; a conflict is resolved by the author, and the hotspot lane removes the files that cause them.
 3. A pull request whose base is not main fails its check (`flow:check`).
 4. A pull request of an agent beyond the fifth open one of the repository fails its check; the limit is one fact (`shared/facts/flow.cue`).
 5. Unfinished work lands on main switched off: behind a feature flag read through OpenFeature, or behind an abstraction (Branch by Abstraction), never in a stack of pull requests. Flags are declared in CUE and read by OpenFeature's in-memory provider; a flag exists only when a change needs it.

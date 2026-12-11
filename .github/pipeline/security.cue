@@ -22,6 +22,7 @@ pullRequestWorkflow: #Workflow & {
 	on:          {pull_request: {types: ["opened", "edited", "reopened", "synchronize"]}, merge_group: {}}
 	permissions: {}
 	concurrency: _concurrencyByRequest & {group: "pull-request-${{ github.event.pull_request.number || github.sha }}"}
+	accepts:     ["self-repository"]
 	jobs: {
 		title: #Job & {
 			name:           "Conventional Commits title"

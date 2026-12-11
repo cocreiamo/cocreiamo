@@ -20,11 +20,12 @@ package facts
 
 // What every repository of the organization has; a repository states only where it differs.
 _standard: #Repository & {
-	allow_auto_merge:            true
-	allow_merge_commit:          true
-	allow_rebase_merge:          false
-	allow_squash_merge:          true
-	allow_update_branch:         false
+	allow_auto_merge:   true
+	allow_merge_commit: true
+	allow_rebase_merge: false
+	allow_squash_merge: true
+	// A pull request behind main can be brought up to date from its page; the merge queue tests it with main anyway (decision 2026-12-11-the-queue-never-stalls).
+	allow_update_branch:         true
 	delete_branch_on_merge:      true
 	merge_commit_message:        "PR_TITLE"
 	merge_commit_title:          "MERGE_MESSAGE"

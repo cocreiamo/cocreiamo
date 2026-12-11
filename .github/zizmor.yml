@@ -6,6 +6,7 @@
 rules:
   self-repository:
     ignore:
+      - pull-request.yml
       - interfaces.yml
       - check.yml
       - ci.yml
