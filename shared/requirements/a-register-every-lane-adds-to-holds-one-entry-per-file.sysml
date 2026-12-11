@@ -2,6 +2,7 @@ package ARegisterEveryLaneAddsToHoldsOneEntryPerFile {
     private import Shared::*;
     private import Traceability::*;
 
+    requirement aRegisterEveryLaneAddsToHoldsOneEntryPerFile {
         doc /* The toolchain shall keep each entry of a register that
              * every lane adds to (the in-house components, the files
              * written from CUE, the generated workflows, and the tasks
