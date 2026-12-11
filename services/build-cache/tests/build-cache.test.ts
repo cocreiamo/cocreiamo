@@ -152,7 +152,7 @@ describe("writers", () => {
         await expectRefused({ repository_id: undefined }, "repository_id");
         await expectRefused({ repository_owner_id: "220197848" }, "repository_owner_id");
         await expectRefused({ repository_owner_id: undefined }, "repository_owner_id");
-        await expectRefused({ repository: "stranger/anima" }, "repository");
+        await expectRefused({ repository: "stranger/cocreiamo" }, "repository");
         await expectRefused({ repository: "cocreiamo/other" }, "repository");
         await expectRefused({ repository: undefined }, "repository");
     });
@@ -178,11 +178,11 @@ describe("writers", () => {
 
     test("test_only_listed_workflow_writes", async () => {
         expect((await ask(await sign())).status).toBe(200);
-        const other = "cocreiamo/anima/.github/workflows/other.yml@refs/heads/main";
+        const other = "cocreiamo/cocreiamo/.github/workflows/other.yml@refs/heads/main";
         await expectRefused({ workflow_ref: other, job_workflow_ref: other }, "workflow_ref");
         const elsewhere = good.workflow_ref.replace("@refs/heads/main", "@refs/heads/feature");
         await expectRefused({ workflow_ref: elsewhere, job_workflow_ref: elsewhere }, "workflow_ref");
-        const foreign = good.workflow_ref.replace("cocreiamo/anima/", "stranger/anima/");
+        const foreign = good.workflow_ref.replace("cocreiamo/cocreiamo/", "stranger/cocreiamo/");
         await expectRefused({ workflow_ref: foreign, job_workflow_ref: foreign }, "workflow_ref");
         await expectRefused({ workflow_ref: undefined }, "workflow_ref");
     });

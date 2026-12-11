@@ -16,6 +16,7 @@ import {
 import { dirname, join, relative, resolve } from "node:path";
 
 import { FileError, parseJsonText } from "../../../core/src/index.ts";
+import { EXCLUDED, sparseDirectories } from "./worktrees.ts";
 
 /** The shared folder this file belongs to. */
 export const SHARED = resolve(import.meta.dirname, "../../..");
@@ -118,12 +119,73 @@ export function installClaude(
     const command = adapterCommand(project, shared);
     const path = join(project, SETTINGS);
     const settings = readSettings(path);
-    const result = merged(settings, command);
+    const result = withSparsePaths(
+        merged(settings, command),
+        sparsePathsFor(topLevelDirectories(project)),
+    );
     if (result !== settings) {
         mkdirSync(dirname(path), { recursive: true });
         writeFileSync(path, `${JSON.stringify(result, null, 2)}\n`);
     }
     return command;
+}
+
+/**
+ * The folders Claude Code checks out in a worktree it makes (`worktree.sparsePaths`): every tracked
+ * top-level folder but the excluded, only in a project that has one of them; none otherwise.
+ */
+export function sparsePathsFor(
+    topLevel: readonly string[],
+    excluded: readonly string[] = EXCLUDED,
+): string[] | undefined {
+    return topLevel.some((d) => excluded.includes(d))
+        ? sparseDirectories(topLevel, excluded)
+        : undefined;
+}
+
+function sparsePathsOf(settings: Settings): unknown {
+    const worktree = settings["worktree"];
+    return isRecord(worktree) ? worktree["sparsePaths"] : undefined;
+}
+
+/** The settings with `worktree.sparsePaths` set to the paths; everything else is left as it is. */
+export function withSparsePaths(
+    settings: Settings,
+    paths: readonly string[] | undefined,
+): Settings {
+    if (
+        paths === undefined ||
+        JSON.stringify(sparsePathsOf(settings)) === JSON.stringify(paths)
+    )
+        return settings;
+    const result: Record<string, unknown> = structuredClone({ ...settings });
+    const worktree = isRecord(result["worktree"]) ? result["worktree"] : {};
+    result["worktree"] = { ...worktree, sparsePaths: [...paths] };
+    return result;
+}
+
+/** A fault when the committed `worktree.sparsePaths` is not the list the tree asks for (a top-level folder added or removed). */
+export function sparseDrift(
+    settings: Settings,
+    paths: readonly string[] | undefined,
+): string[] {
+    if (paths === undefined) return [];
+    return JSON.stringify(sparsePathsOf(settings)) === JSON.stringify(paths)
+        ? []
+        : [
+              `${SETTINGS} worktree.sparsePaths is not ${JSON.stringify(paths)}, every top-level folder but ${EXCLUDED.join(", ")}`,
+          ];
+}
+
+/** The tracked top-level folders of the project; none when it is not a git repository. */
+export function topLevelDirectories(project: string): string[] {
+    const result = commandRunner.run(
+        "git",
+        ["-C", project, "ls-tree", "-d", "--name-only", "HEAD"],
+        {},
+    );
+    if (result.status !== 0) return [];
+    return result.stdout.split("\n").filter((d) => d !== "");
 }
 
 /** Runs lefthook in the project and returns its exit status. */

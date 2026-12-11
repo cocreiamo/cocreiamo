@@ -5,6 +5,8 @@
 // `fork` and `fork_ref` of each METADATA.toml all read this one list.
 package facts
 
+import "list"
+
 thirdPartyOrganization: "cocreiamo"
 
 #Snapshot: {
@@ -52,3 +54,22 @@ thirdParty: {
 		why:     "its fork was deleted on 2026-12-05, so there is nothing to refresh it from"
 	}
 }
+
+// The forks the organization keeps, each under the name of its upstream (decision
+// 2026-12-09-a-fork-keeps-the-name-of-its-upstream): the fork of every snapshot that is refreshed, and a
+// fork that feeds no snapshot. infrastructure/source-control declares and adopts each one, under this
+// name, from infrastructure/source-control/forks.generated.json (requirement
+// everyForkIsDeclaredUnderTheNameOfItsUpstream).
+forksWithoutSnapshot: [string]: string
+forksWithoutSnapshot: {
+	"dpv": "archived; kept as the record of an earlier adoption, no snapshot is taken from it"
+}
+
+// A product prefix is never part of the name of a fork.
+#ForkName: string & =~"^[A-Za-z0-9._-]+$" & !~"^anima-"
+
+forks: [...#ForkName]
+forks: list.SortStrings([
+	for name, snapshot in thirdParty if snapshot.refresh {name},
+	for name, _ in forksWithoutSnapshot {name},
+])
