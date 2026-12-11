@@ -4,20 +4,20 @@ load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 component(deps = ["//shared"])
 
 model_check(
+    srcs = glob(["requirements/**/*.sysml"]),
     first = [
         "//shared:requirements/traceability.sysml",
         "requirements/anima.sysml",
         "//shared:requirements/concerns/stakeholders.sysml",
         "//shared:requirements/concerns/subtenants-personal-data-is-protected-and-never-public.sysml",
     ] + glob(["requirements/concerns/*.sysml"]),
-    srcs = glob(["requirements/**/*.sysml"]),
 )
 
 model_export(
     name = "model_export",
     srcs = [
-        "//shared:requirements/traceability.sysml",
         "//shared:requirements/concerns/stakeholders.sysml",
         "//shared:requirements/concerns/subtenants-personal-data-is-protected-and-never-public.sysml",
+        "//shared:requirements/traceability.sysml",
     ] + glob(["requirements/**/*.sysml"]),
 )

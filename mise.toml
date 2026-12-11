@@ -110,12 +110,13 @@ depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/workflows-check.ts" --root .'
 
 [tasks.generate]
-description = "Write the generated files: those CUE describes (workflows, configuration, the typed facts), the types of the JSON Schemas, the names of the requirements, the agent files (.claude/) from the skills"
+description = "Write the generated files: those CUE describes (workflows, configuration, the typed facts), the types of the JSON Schemas, the names of the requirements, the agent files (.claude/) from the skills, the BUILD files of the TypeScript packages (Gazelle)"
 depends = ["typed:install"]
 run = [
   "node shared/core/src/bin/generate.ts write --root .",
   'node "$SHARED/tools/src/bin/generate-claude.ts" write --root .',
   'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes write --root .',
+  "bazelisk run //:gazelle",
 ]
 
 [tasks."generate:check"]
@@ -125,6 +126,7 @@ run = [
   "node shared/core/src/bin/generate.ts check --root .",
   'node "$SHARED/tools/src/bin/generate-claude.ts" check --root .',
   'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes check --root .',
+  "bazelisk run //:gazelle.check",
 ]
 
 [tasks.check]
@@ -221,10 +223,9 @@ sources = [
 outputs = ["node_modules/.package-lock.json"]
 
 [tasks."typed:check"]
-description = "The checks of the typed code and of CUE, at the commit moment: the types (strict), the lint, the format and the evaluation of every CUE package, the configuration files against their schemas, and the tests of the typed code"
+description = "The checks of the typed code and of CUE, at the commit moment (the types, strict, are a Bazel test of each package: `mise run test`): the lint, the format and the evaluation of every CUE package, the configuration files against their schemas, and the tests of the typed code"
 depends = ["typed:install"]
 run = [
-  "npx --no-install tsc -p tsconfig.json",
   "oxlint --deny-warnings .",
   "cue fmt --check ./...",
   "cue vet ./...",

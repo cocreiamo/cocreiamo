@@ -1,7 +1,7 @@
 // The consistency of the Bazel files with the npm packages of the monorepo, as functions of the texts
 // (tests/tree/bazel-consistency.test.ts feeds them the tree). Three rules:
-//   1. every folder with a package.json has a BUILD.bazel with its test (the macro `node_package`, which
-//      declares `npm_test`, or a target of that name);
+//   1. every folder with a package.json has a BUILD.bazel with its test (the macro `node_package` given its
+//      Vitest, which declares `npm_test`, or a target of that name);
 //   2. every label a BUILD.bazel names resolves: its package has a BUILD.bazel, and the target is a name
 //      defined there (literally or by a macro of shared/bazel) or a file of the package;
 //   3. every package.json of a workspace is a `data` of `npm.npm_translate_lock` in MODULE.bazel, or the
@@ -11,8 +11,7 @@ import { dirname, join } from "node:path";
 
 /** The names a macro of shared/bazel declares in the package that calls it. */
 export const MACRO_TARGETS: Readonly<Record<string, readonly string[]>> = {
-    node_package: ["node_modules", "files", "npm_test"],
-    vitest_suite: ["npm_test"],
+    node_package: ["node_modules"],
     node_tests: [],
     component: ["files", "component", "tests"],
 };
@@ -36,6 +35,9 @@ export function definedTargets(build: string): Set<string> {
     for (const [macro, declared] of Object.entries(MACRO_TARGETS))
         if (new RegExp(`\\b${macro}\\(`).test(text))
             for (const name of declared) names.add(name);
+    // node_package declares the Vitest run only when it is given the Vitest of its workspace.
+    if (/\bnode_package\([^)]*\bvitest_test\s*=/.test(text))
+        for (const name of ["npm_test", "npm_test_files"]) names.add(name);
     return names;
 }
 
@@ -91,6 +93,8 @@ export function unresolved(
         // `//pkg` alone names the package: a component lists its dependencies so.
         target = name ?? "";
     } else target = label.slice(1);
+    // `:__pkg__` and `:__subpackages__` are visibilities, not targets.
+    if (target.startsWith("__")) return undefined;
     const buildFile = join(root, pkg, "BUILD.bazel");
     if (!existsSync(buildFile))
         return `${label}: no BUILD.bazel in ${placeOf(pkg)}`;
