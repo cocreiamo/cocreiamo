@@ -8,7 +8,6 @@ import { facts } from "../../../core/src/facts.ts";
 import { fitness } from "../../../core/src/testing.ts";
 import {
     componentPaths,
-    entryFileFaults,
     entryFileOf,
     inHouseFaults,
     type InHouseInput,
@@ -47,22 +46,6 @@ const entryFiles: Record<string, string> = Object.fromEntries(
         .filter((name) => name.endsWith(".cue"))
         .map((name) => [name, readFileSync(resolve(ENTRIES, name), "utf8")]),
 );
-
-fitness("aRegisterEveryLaneAddsToHoldsOneEntryPerFile", {
-    check: entryFileFaults,
-    conforming: entryFiles,
-    violating: {
-        input: {
-            "schema.cue": "package inhouse\n",
-            "a-x.cue": `package inhouse\n\ninHouse: "a/bin/x.ts": {}\ninHouse: "a/bin/y.ts": {}\n`,
-            "a-z.cue": `package inhouse\n\ninHouse: "a/src/bin/w.ts": {}\n`,
-        },
-        violations: [
-            "a-x.cue holds 2 entries, not one",
-            "a-z.cue holds the entry of a/src/bin/w.ts, which belongs in a-w.cue",
-        ],
-    },
-});
 
 describe("the folder of in-house entries", () => {
     test("every entry of the facts has its own file", () => {

@@ -116,3 +116,7 @@ providers: {
 		opentofu:  []
 	}
 }
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _providers = providers
+typed: providers: _providers

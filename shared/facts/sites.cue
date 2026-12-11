@@ -20,3 +20,7 @@ _siteIds: [
 ]
 
 sites: {for id in _siteIds {(id): #Site & {"id": id}}}
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _sites = sites
+typed: sites: _sites

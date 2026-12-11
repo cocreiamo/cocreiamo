@@ -1,5 +1,5 @@
 // copy.bara.sky, the whole file: the mirrors of components, the import of their pull requests, and one
-// workflow per fork of third_party/. It is written by `mise run generate` (generated_shared.cue); the
+// workflow per fork of third_party/. It is written by `mise run generate` (generated/copy.bara.sky.cue); the
 // forks come from third-party.cue, so a fork is named in one place.
 package facts
 

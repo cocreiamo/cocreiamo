@@ -52,3 +52,11 @@ thirdParty: {
 		why:     "its fork was deleted on 2026-12-05, so there is nothing to refresh it from"
 	}
 }
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _thirdParty = thirdParty
+let _thirdPartyOrganization = thirdPartyOrganization
+typed: {
+	thirdParty:             _thirdParty
+	thirdPartyOrganization: _thirdPartyOrganization
+}

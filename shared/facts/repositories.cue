@@ -1,5 +1,5 @@
 // The repositories of the organization and the settings the platform writes to each: the one
-// source of infrastructure/repositories.json (generated, see generated_infrastructure.cue) and of
+// source of infrastructure/repositories.json (generated, see generated/infrastructure-repositories.json.cue) and of
 // the typed names `facts.repositories` in TypeScript.
 package facts
 
@@ -38,3 +38,7 @@ repositories: {
 	cocreiamo:           _standard & {has_issues: false}
 	"cocreiamo-private": _standard
 }
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _repositories = repositories
+typed: repositories: _repositories

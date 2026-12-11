@@ -10,3 +10,7 @@ _codenames: [
 ]
 
 clients: {for c in _codenames {(c): {codename: #Codename & c}}}
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _clients = clients
+typed: clients: _clients
