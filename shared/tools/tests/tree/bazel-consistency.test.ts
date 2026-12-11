@@ -84,6 +84,19 @@ test("the consistency rules detect a violation", () => {
     ).toHaveLength(1);
     expect(labelFaults(ROOT, "shared/core", '# "//nowhere:t"\n')).toEqual([]);
     expect(
+        labelFaults(
+            ROOT,
+            "shared/core",
+            'x = [":node_modules/ajv", "//releases:__subpackages__"]',
+        ),
+    ).toEqual([]);
+    expect(
+        labelFaults(ROOT, "shared/core", 'x = [":node_modules/no-such-dep"]'),
+    ).toHaveLength(1);
+    expect(
+        labelFaults(ROOT, "shared/core", 'x = ["//nowhere:__subpackages__"]'),
+    ).toHaveLength(1);
+    expect(
         translationFaults(
             ["a", "b"],
             'npm.npm_translate_lock(\n    data = ["//a:package.json"],\n)\n',
