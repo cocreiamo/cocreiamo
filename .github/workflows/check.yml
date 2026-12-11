@@ -91,10 +91,45 @@ jobs:
           key: cache-${{ inputs.cache-key-variable }}-${{ hashFiles(inputs.cache-key-file) }}
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
+          path: .cache/model-exports
+          key: model-exports-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'shared/tools/src/lib/sysml-export.ts', 'shared/tools/src/lib/sysml-pilot.ts', 'shared/core/src/sysml.ts', 'shared/requirements/traceability.sysml') }}
+          restore-keys: model-exports-${{ runner.os }}-${{ runner.arch }}-
+        id: exports-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
+        id: npm-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/tflint-plugins
+          key: tflint-rulesets-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/.tflint.hcl') }}
+        id: tflint-rulesets-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/plugins
+          key: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/**/.terraform.lock.hcl') }}
+          restore-keys: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-
+        id: opentofu-providers-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/cue
+          key: cue-modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('cue.mod/module.cue') }}
+        id: cue-modules-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: trivy-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-${{ github.sha }}
+          restore-keys: |
+            trivy-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-
+        id: trivy-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
           path: ~/.cache/bazel-repo
           key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock') }}
           restore-keys: bazel-repo-${{ runner.os }}-${{ runner.arch }}-
-        id: bazel-restore
+        id: bazel-repo-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -105,12 +140,6 @@ jobs:
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-${{ inputs.folder }}-${{ inputs.task }}-
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-
         id: bazel-disk-restore
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: .cache/model-exports
-          key: model-exports-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.toml', 'shared/tools/src/lib/sysml-export.ts', 'shared/tools/src/lib/sysml-pilot.ts', 'shared/core/src/sysml.ts', 'shared/requirements/traceability.sysml') }}
-          restore-keys: model-exports-${{ runner.os }}-${{ runner.arch }}-
-        id: exports-restore
       - env:
           WRITE_OUTPUT: ${{ inputs.write-output }}
           TASK: ${{ inputs.task }}
@@ -122,18 +151,48 @@ jobs:
       - if: always()
         working-directory: ${{ inputs.folder }}
         run: mise run //:ci:stop-bazel
-      - if: success() && steps.bazel-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ~/.cache/bazel-repo
-          key: ${{ steps.bazel-restore.outputs.cache-primary-key }}
-        id: bazel-save
       - if: success() && steps.exports-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/model-exports
           key: ${{ steps.exports-restore.outputs.cache-primary-key }}
         id: exports-save
+      - if: success() && steps.npm-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: ${{ steps.npm-restore.outputs.cache-primary-key }}
+        id: npm-save
+      - if: success() && steps.tflint-rulesets-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/tflint-plugins
+          key: ${{ steps.tflint-rulesets-restore.outputs.cache-primary-key }}
+        id: tflint-rulesets-save
+      - if: success() && steps.opentofu-providers-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/plugins
+          key: ${{ steps.opentofu-providers-restore.outputs.cache-primary-key }}
+        id: opentofu-providers-save
+      - if: success() && steps.cue-modules-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/cue
+          key: ${{ steps.cue-modules-restore.outputs.cache-primary-key }}
+        id: cue-modules-save
+      - if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: ${{ steps.trivy-restore.outputs.cache-primary-key }}
+        id: trivy-save
+      - if: success() && steps.bazel-repo-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel-repo
+          key: ${{ steps.bazel-repo-restore.outputs.cache-primary-key }}
+        id: bazel-repo-save
       - if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

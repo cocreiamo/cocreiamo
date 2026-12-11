@@ -6,6 +6,8 @@
 name: Trivy
 on:
   pull_request:
+    branches:
+      - main
     paths:
       - infrastructure/**
       - .github/workflows/trivy.yml
@@ -39,9 +41,21 @@ jobs:
           version: 2026.11.16
           cache: false
           install_args: node java trivy
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
+        id: npm-restore
       - run: mise run //:trivy:scan
       - if: ${{ !cancelled() }}
         uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           sarif_file: trivy.sarif
           category: trivy-config
+      - if: success() && steps.npm-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: ${{ steps.npm-restore.outputs.cache-primary-key }}
+        id: npm-save
