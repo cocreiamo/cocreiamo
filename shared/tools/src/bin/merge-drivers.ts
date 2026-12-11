@@ -8,7 +8,13 @@ import { parseArgs } from "node:util";
 
 import { main } from "../../../core/src/command.ts";
 import { commandRunner } from "../../../core/src/process.ts";
-import { block, regenerate, setup, withBlock } from "../lib/merge-drivers.ts";
+import {
+    block,
+    regenerate,
+    setup,
+    withBlock,
+    trackedBeside,
+} from "../lib/merge-drivers.ts";
 
 await main(async () => {
     const { values, positionals } = parseArgs({
@@ -32,9 +38,11 @@ await main(async () => {
             await import("../../../core/src/generate.ts");
         const { GENERATED_DIRECTORIES } =
             await import("../lib/generate-claude.ts");
+        const files = generatedPaths(root);
         const wanted = block({
-            files: generatedPaths(root),
+            files,
             folders: GENERATED_DIRECTORIES,
+            tracked: trackedBeside(commandRunner, root, files),
         });
         const file = join(root, ".gitattributes");
         const text = readFileSync(file, "utf8");

@@ -8,25 +8,34 @@ import { readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
 
+import { fitness } from "../../../core/src/testing.ts";
+
 import { GENERATED_DIRECTORIES } from "../../src/lib/generate-claude.ts";
 import {
     ATTRIBUTE,
     DRIVER,
     GROUPS,
+    type Outputs,
     block,
     entries,
+    folderPatternFaults,
     regenerate,
     setup,
+    trackedBeside,
     withBlock,
 } from "../../src/lib/merge-drivers.ts";
 import { git, scratch, scratchRepo, write } from "../helpers/scratch-repo.ts";
 
 const root = resolve(import.meta.dirname, "../../../..");
 const bin = join(root, "shared/tools/src/bin/merge-drivers.ts");
-const outputs = () => ({
-    files: generatedPaths(root),
-    folders: GENERATED_DIRECTORIES,
-});
+const outputs = () => {
+    const files = generatedPaths(root);
+    return {
+        files,
+        folders: GENERATED_DIRECTORIES,
+        tracked: trackedBeside(commandRunner, root, files),
+    };
+};
 const made: string[] = [];
 afterEach(() => {
     for (const path of made.splice(0))
@@ -72,6 +81,53 @@ function attributeOf(
         found.set(fields[index] ?? "", fields[index + 2] ?? "");
     return found;
 }
+
+const folderOutputs: Outputs = {
+    files: ["gen/a.ts", "gen/b.ts", "mixed/c.json"],
+    folders: [],
+    tracked: [
+        "gen/a.ts",
+        "gen/b.ts",
+        "gen/hand.ts",
+        "mixed/c.json",
+        "mixed/d.md",
+    ],
+};
+
+fitness("theMergeAttributesOfGeneratedFilesNameTheirFolders", {
+    check: ({ text, outputs: given }: { text: string; outputs: Outputs }) =>
+        folderPatternFaults(text, given),
+    conforming: {
+        text: readFileSync(join(root, ".gitattributes"), "utf8"),
+        outputs: outputs(),
+    },
+    violating: {
+        input: {
+            text: [
+                "/gen/a.ts merge=regenerate regenerate=generated linguist-generated",
+                "/gen/b.ts merge=regenerate regenerate=generated linguist-generated",
+                "/mixed/c.json merge=regenerate regenerate=generated linguist-generated",
+            ].join("\n"),
+            outputs: folderOutputs,
+        },
+        violations: [
+            "gen/a.ts is named alone; gen/ holds more generated files than written ones, so its pattern is gen/*",
+            "gen/b.ts is named alone; gen/ holds more generated files than written ones, so its pattern is gen/*",
+        ],
+    },
+});
+
+describe("the attributes of the generated files by folder", () => {
+    test("a folder of generated files is one pattern and its written file an exception", () => {
+        expect(block(folderOutputs).split("\n").slice(1, -2).slice(-3)).toEqual(
+            [
+                "/gen/* merge=regenerate regenerate=generated linguist-generated",
+                "/gen/hand.ts -merge -regenerate -linguist-generated",
+                "/mixed/c.json merge=regenerate regenerate=generated linguist-generated",
+            ],
+        );
+    });
+});
 
 describe("the attributes of the generated files and the lock files", () => {
     test("the generated block of .gitattributes is what the output list of the generator writes", () => {
@@ -162,7 +218,7 @@ describe("a merge of a generated file and a lock file", () => {
             ".gitattributes",
             withBlock(
                 "* text=auto\n",
-                block({ files: ["generated.txt"], folders: [] }),
+                block({ files: ["generated.txt"], folders: [], tracked: [] }),
             ),
         );
         write(path, "mise.lock", "pins of the base\n");

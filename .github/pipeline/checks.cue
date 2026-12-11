@@ -33,6 +33,8 @@ _cacheKey: "${{ runner.os }}-${{ runner.arch }}"
 
 _checkDownloads: #Downloads & {scope: "${{ inputs.folder }}-${{ inputs.task }}"}
 
+workflows: "check": checkWorkflow
+
 checkWorkflow: #Workflow & {
 	reusable: checkReusable
 	name:     "Check"
@@ -105,10 +107,12 @@ _skippable: "folders, whole-tree, www-site, plan"
 _fullOnly:  [for name, _ in ciWorkflow.jobs if !list.Contains(stacked.ci, name) {name}]
 // The speed rule of a job of the folders (the threshold maxCommitMomentSeconds of the model); a job never gets a larger budget: a suite longer than it is split into parallel jobs.
 _folderMinutes: 5
-// The parallel jobs the tests of shared/ are split into, so that each fits _folderMinutes.
-_sharedTestShards: 4
+// The parallel jobs the tests of the typed code are split into, so that each fits _folderMinutes (decision 2026-12-11-flow-without-hotspots).
+_typedTestShards: 8
 
 _ciConcurrency: ci.#Concurrency & {group: "ci-${{ github.event.pull_request.number || github.sha }}", cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
+
+workflows: "ci": ciWorkflow
 
 ciWorkflow: #Workflow & {
 	name: "ci"
@@ -185,13 +189,13 @@ ciWorkflow: #Workflow & {
 				"timeout-minutes":    _folderMinutes
 			}
 		}
-		// The tests of shared/ (its `test` task) read the model and files of the whole tree, which no change of another folder names, so every change runs them, without waiting for `changes`. One run is longer than the budget of a folder job, so vitest splits the test files across parallel jobs (`--shard`).
+		// The tests of the typed code of every workspace (`typed:test`) read the model and files of the whole tree, which no change of another folder names, so every change runs them, without waiting for `changes`, and `root` does not run them again. One run is longer than the budget of a folder job, so vitest splits the test files of each workspace across parallel jobs (`--shard`).
 		"whole-tree": #Check & {
-			strategy: {matrix: shard: list.Range(1, _sharedTestShards+1, 1)}
+			strategy: {matrix: shard: list.Range(1, _typedTestShards+1, 1)}
 			with: {
-				folder:               "shared"
-				task:                 "test"
-				arguments:            "--shard=${{ matrix.shard }}/\(_sharedTestShards)"
+				folder:               "."
+				task:                 "typed:test"
+				arguments:            "--shard=${{ matrix.shard }}/\(_typedTestShards)"
 				"cache-path":         "shared/.cache/sysml-pilot"
 				"cache-key-variable": "SYSML_PILOT_VERSION"
 				"timeout-minutes":    _folderMinutes
@@ -208,6 +212,8 @@ ciWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "coverage": coverageWorkflow
 
 coverageWorkflow: #Workflow & {
 	name: "Coverage"
@@ -227,6 +233,8 @@ coverageWorkflow: #Workflow & {
 		architecture:   #Check & {with: {folder: "architecture", task: "test-coverage", "timeout-minutes": 10}}
 	}
 }
+
+workflows: "weekly": weeklyWorkflow
 
 weeklyWorkflow: #Workflow & {
 	name: "Weekly"
@@ -268,6 +276,8 @@ siteReusable: ci.#Reusable & {
 	}
 	secrets: {from: "environment", names: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]}
 }
+
+workflows: "www-site": wwwSiteWorkflow
 
 wwwSiteWorkflow: #Workflow & {
 	name: "Company site by hand"
@@ -319,6 +329,8 @@ _siteTools: #Use & {
 		"persist-credentials":       false
 	}
 }
+
+workflows: "site": siteWorkflow
 
 siteWorkflow: #Workflow & {
 	reusable: siteReusable

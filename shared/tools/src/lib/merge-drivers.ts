@@ -85,37 +85,126 @@ export const GROUPS: readonly Group[] = [
     },
 ];
 
-/** What the generator writes, from the generator's own list: the files it names and the folders it replaces. */
+/** What the generator writes, from the generator's own list (the files it names and the folders it replaces), and the tracked files of the folders of those files, to tell the written files of a folder apart. */
 export interface Outputs {
     readonly files: readonly string[];
     readonly folders: readonly string[];
+    readonly tracked: readonly string[];
 }
 
-/** Every `[pattern, group]` of `.gitattributes`: anchored to the root, in the order of the groups. */
-export function entries(outputs: Outputs): [string, string][] {
-    const result: [string, string][] = [];
+/** A line of the block: a pattern given to a group, or a written file that a pattern of its folder must not reach. */
+export type Entry =
+    | {
+          readonly kind: "group";
+          readonly pattern: string;
+          readonly group: string;
+      }
+    | { readonly kind: "exception"; readonly pattern: string };
+
+const folderOf = (path: string): string =>
+    path.includes("/") ? path.slice(0, path.lastIndexOf("/")) : "";
+
+/**
+ * The patterns of the generated files (requirement theMergeAttributesOfGeneratedFilesNameTheirFolders): a folder
+ * with more generated files than written ones is one pattern, and each written file of it an exception, so a new
+ * generated file there does not edit the block; any other generated file is named alone.
+ */
+function generatedEntries(
+    outputs: Outputs,
+    owners: ReadonlyMap<string, string>,
+): Entry[] {
+    const generated = new Set([...outputs.files, ".gitattributes"]);
+    const byFolder = new Map<string, string[]>();
+    for (const file of generated) {
+        const folder = folderOf(file);
+        byFolder.set(folder, [...(byFolder.get(folder) ?? []), file]);
+    }
+    const children = new Map<string, string[]>();
+    for (const file of outputs.tracked) {
+        const folder = folderOf(file);
+        if (!byFolder.has(folder) || generated.has(file)) continue;
+        children.set(folder, [...(children.get(folder) ?? []), file]);
+    }
+    const rows: { key: string; entries: Entry[] }[] = [];
+    for (const [folder, files] of byFolder) {
+        const others = children.get(folder) ?? [];
+        if (folder !== "" && files.length >= 2 && files.length > others.length)
+            rows.push({
+                key: `${folder}/*`,
+                entries: [
+                    {
+                        kind: "group",
+                        pattern: `/${folder}/*`,
+                        group: "generated",
+                    },
+                    ...others.toSorted().map((file): Entry => {
+                        const owner = owners.get(file);
+                        return owner === undefined
+                            ? { kind: "exception", pattern: `/${file}` }
+                            : {
+                                  kind: "group",
+                                  pattern: `/${file}`,
+                                  group: owner,
+                              };
+                    }),
+                ],
+            });
+        else
+            for (const file of files)
+                rows.push({
+                    key: file,
+                    entries: [
+                        {
+                            kind: "group",
+                            pattern: `/${file}`,
+                            group: "generated",
+                        },
+                    ],
+                });
+    }
+    for (const folder of outputs.folders)
+        rows.push({
+            key: `${folder}/**`,
+            entries: [
+                { kind: "group", pattern: `/${folder}/**`, group: "generated" },
+            ],
+        });
+    return rows
+        .toSorted((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+        .flatMap((line) => line.entries);
+}
+
+/** Every line of the block of `.gitattributes`: anchored to the root, in the order of the groups. */
+export function entries(outputs: Outputs): Entry[] {
+    // A file another group owns keeps that group after a pattern of its folder, which a later line would override.
+    const owners = new Map(
+        GROUPS.flatMap((group) =>
+            group.patterns.map((pattern) => [pattern, group.name] as const),
+        ),
+    );
+    const result: Entry[] = [];
     for (const group of GROUPS) {
-        const patterns =
-            group.name === "generated"
-                ? [
-                      ...outputs.files,
-                      ...outputs.folders.map((folder) => `${folder}/**`),
-                      ".gitattributes",
-                  ].toSorted()
-                : group.patterns;
-        for (const pattern of patterns)
-            result.push([`/${pattern}`, group.name]);
+        if (group.name === "generated")
+            result.push(...generatedEntries(outputs, owners));
+        else
+            for (const pattern of group.patterns)
+                result.push({
+                    kind: "group",
+                    pattern: `/${pattern}`,
+                    group: group.name,
+                });
     }
     return result;
 }
 
-/** The block of `.gitattributes`: one line per file. */
+/** The block of `.gitattributes`. */
 export function block(outputs: Outputs): string {
     return [
         BEGIN,
-        ...entries(outputs).map(
-            ([pattern, group]) =>
-                `${pattern} merge=${DRIVER} ${ATTRIBUTE}=${group} linguist-generated`,
+        ...entries(outputs).map((entry) =>
+            entry.kind === "group"
+                ? `${entry.pattern} merge=${DRIVER} ${ATTRIBUTE}=${entry.group} linguist-generated`
+                : `${entry.pattern} -merge -${ATTRIBUTE} -linguist-generated`,
         ),
         END,
         "",
@@ -240,4 +329,43 @@ export function regenerate(
         lines(runner, root, ["commit", "--amend", "--no-edit", "--quiet"]);
     }
     return groups;
+}
+
+/** The paths git tracks directly in the folders of `files` (not below them), from the root. */
+export function trackedBeside(
+    runner: RunsACommand,
+    root: string,
+    files: readonly string[],
+): string[] {
+    const folders = [...new Set(files.map(folderOf))].filter((f) => f !== "");
+    if (folders.length === 0) return [];
+    return lines(runner, root, [
+        "ls-files",
+        "--",
+        ...folders.map((folder) => `:(top,glob)${folder}/*`),
+    ]);
+}
+
+/** The faults of a block (requirement theMergeAttributesOfGeneratedFilesNameTheirFolders): a generated file named alone in a folder that holds more generated files than written ones. */
+export function folderPatternFaults(text: string, outputs: Outputs): string[] {
+    const generated = new Set([...outputs.files, ".gitattributes"]);
+    const count = (folder: string, inside: (file: string) => boolean): number =>
+        outputs.tracked.filter(
+            (file) => folderOf(file) === folder && inside(file),
+        ).length;
+    const faults: string[] = [];
+    for (const line of text.split("\n")) {
+        const path = /^\/(\S+) merge=/.exec(line)?.[1];
+        if (path === undefined || !generated.has(path)) continue;
+        const folder = folderOf(path);
+        const mine = [...generated].filter(
+            (f) => folderOf(f) === folder,
+        ).length;
+        const others = count(folder, (file) => !generated.has(file));
+        if (folder !== "" && mine >= 2 && mine > others)
+            faults.push(
+                `${path} is named alone; ${folder}/ holds more generated files than written ones, so its pattern is ${folder}/*`,
+            );
+    }
+    return faults;
 }
