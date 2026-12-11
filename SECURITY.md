@@ -7,9 +7,11 @@ are made on the default branch only.
 
 ## Reporting a vulnerability
 
-Report vulnerabilities privately through the private vulnerability reporting
-of the affected repository: open its **Security** tab and choose **Report a
-vulnerability**.
+Report vulnerabilities privately, in one of two ways:
+
+- through the private vulnerability reporting of the affected repository: open
+  its **Security** tab and choose **Report a vulnerability**;
+- by email to security@cocreiamo.com.
 
 Do not open a public issue for a suspected vulnerability.
 
