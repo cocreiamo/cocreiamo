@@ -1,0 +1,50 @@
+name: Lighthouse budgets of a site
+description: Run the budgets of the site (its lighthouserc.json) over its built folder, once; or, with warm, only download the tool into the cache.
+
+inputs:
+  working-directory:
+    description: The folder of the monorepo that holds the site and its lighthouserc.json.
+    required: true
+  folder:
+    description: The folder, inside the working directory, the build wrote the site to.
+    required: false
+    default: _site
+  warm:
+    description: Download the tool and run nothing ("true" or "false"); for the default branch, which is the only one that saves the cache.
+    required: false
+    default: "false"
+  pin:
+    description: The hash of src/lighthouse.ts, which pins the version of the tool; the caller hashes it, because hashFiles reads only paths relative to the workspace.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # The tool is downloaded once per version: the key is the hash of the file that pins it.
+    - id: tool
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.npm/_npx
+        key: lighthouse-${{ runner.os }}-${{ inputs.pin }}
+    - if: steps.tool.outputs.cache-hit != 'true' || inputs.warm != 'true'
+      uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: ${{ github.action_path }}/../../../.node-version
+    - if: steps.tool.outputs.cache-hit != 'true' || inputs.warm != 'true'
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: npm ci --omit=dev --no-audit --no-fund
+    - if: inputs.warm == 'true' && steps.tool.outputs.cache-hit != 'true'
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/../bin/site.ts" lighthouse --warm
+    - if: inputs.warm != 'true'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        SITE_FOLDER: ${{ inputs.folder }}
+      run: node "$GITHUB_ACTION_PATH/../bin/site.ts" lighthouse "$SITE_FOLDER"
+    - if: inputs.warm == 'true' && steps.tool.outputs.cache-hit != 'true'
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.npm/_npx
+        key: ${{ steps.tool.outputs.cache-primary-key }}

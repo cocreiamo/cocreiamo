@@ -34,6 +34,8 @@ reversible = [
   "google_monitoring_notification_channel",
   "google_logging_project_sink",
   "google_project_service",
+  "google_pubsub_subscription",
+  "google_pubsub_topic",
   "healthchecksio_check",
 ]
 
@@ -119,6 +121,7 @@ google_organization_iam_member = "a permission on the whole organization"
 google_project = "the identifier of a project stays reserved after its deletion"
 google_project_iam_audit_config = "what the audit log records"
 google_project_iam_member = "a permission on a project"
+google_pubsub_subscription_iam_member = "who may read what a topic carries"
 google_resource_manager_lien = "the protection that refuses the deletion of a project"
 google_service_account = "an identity"
 google_storage_bucket = "a bucket name is global and stays reserved; its access settings decide visibility"
@@ -127,3 +130,4 @@ google_tags_location_tag_binding = "tags drive policies"
 google_tags_tag_key = "tags drive policies"
 google_tags_tag_value = "tags drive policies"
 mailtrap_domain = "a sending domain speaks to people outside"
+restapi_object = "a call to a platform's own interface may change any setting it reaches"

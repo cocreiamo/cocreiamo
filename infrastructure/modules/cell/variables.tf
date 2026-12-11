@@ -9,13 +9,13 @@ variable "zones" {
     name   = string
     id     = string
     dnssec = string
-    # Only for a zone whose site we serve: whether browsers are told to use
-    # HTTPS for its subdomains too, and whether the zone asks to be in the
-    # browsers' own list, which is not undone in less than months.
+    # Every zone tells browsers to use HTTPS; the input says whether for its
+    # subdomains too, and whether the zone asks to be in the browsers' own
+    # list, which is not undone in less than months.
     hsts = optional(object({
       include_subdomains = bool
       preload            = bool
-    }))
+    }), { include_subdomains = false, preload = false })
   }))
   default = {}
 
@@ -40,6 +40,11 @@ variable "records" {
     priority      = optional(number)
     comment       = optional(string)
     flatten_cname = optional(bool)
+    # Who serves this web name over HTTPS, under a certificate of its own,
+    # when the edge does not: written only after the name was seen answering
+    # over HTTPS, because a zone that covers its subdomains makes a browser
+    # refuse it otherwise.
+    https_served_by = optional(string)
   }))
   default = {}
 
@@ -50,6 +55,10 @@ variable "records" {
   validation {
     condition     = alltrue([for key, record in var.records : startswith(key, "${record.zone}/${record.type}/")])
     error_message = "The key of a record begins with its zone and its type."
+  }
+  validation {
+    condition     = alltrue([for record in var.records : record.https_served_by == null || trimspace(coalesce(record.https_served_by, " ")) != ""])
+    error_message = "A record that names who serves it over HTTPS names someone."
   }
 }
 

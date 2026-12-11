@@ -19,7 +19,6 @@
 /.gitattributes merge=regenerate regenerate=generated linguist-generated
 /.github/tools/src/generated/* merge=regenerate regenerate=generated linguist-generated
 /.github/workflows/* merge=regenerate regenerate=generated linguist-generated
-/.github/workflows/site.yml -merge -regenerate -linguist-generated
 /.github/zizmor.yml merge=regenerate regenerate=generated linguist-generated
 /copy.bara.sky merge=regenerate regenerate=generated linguist-generated
 /infrastructure/backups/names.generated.json merge=regenerate regenerate=generated linguist-generated
