@@ -50,10 +50,12 @@ deployWorkflows: {for wn, w in services.workers {
 					checkout,
 					#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
 					#Run & {run: "mise run //\(w.folder):test"},
-					#Run & {name: "Deploy", env: _deploySecrets[wn], run: "mise run //:worker:deploy -- \(wn)"},
+					// The migrations of a database go before the code that needs them; the secrets of the storage go with the deploy, in a file removed after it.
+					if wn == "status" {#Run & {name: "Apply the migrations of the database", "working-directory": w.folder, env: secretEnv.workerDeploy, run: "mise run //:worker:apply-migrations"}},
+					#Run & {name: "Deploy", "working-directory": w.folder, env: _deploySecrets[wn], run: [if wn == "build-cache" {"mise run //:worker:deploy-with-secrets"}, "mise run //:worker:deploy"][0]},
 					// The deployed Worker is asked what it should answer, with no credential and nothing written.
 					#Run & {name: "Smoke test the deployed Worker", id: "smoke", run: "mise run //:worker:smoke -- \(wn)"},
-					#Run & {name: "Roll the Worker back to the previous version", "if": "failure() && steps.smoke.outcome == 'failure'", env: secretEnv.workerDeploy, run: "mise run //:worker:rollback -- \(wn)"},
+					#Run & {name: "Roll the Worker back to the previous version", "if": "failure() && steps.smoke.outcome == 'failure'", "working-directory": w.folder, env: secretEnv.workerDeploy, run: "mise run //:worker:rollback"},
 				]
 			}
 		}

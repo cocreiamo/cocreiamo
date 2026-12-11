@@ -1,0 +1,36 @@
+# The git hooks of the monorepo, run by lefthook (https://lefthook.dev/configuration/). It extends the generic
+# jobs of shared/lefthook.yml (conflict markers; regenerate after a merge); `mise run setup` installs the hooks.
+extends:
+  - shared/lefthook.yml
+
+pre-commit:
+  jobs:
+    - name: formatting
+      run: prettier --check --ignore-unknown {staged_files}
+    - name: toml-formatting
+      glob: "*.toml"
+      run: taplo fmt --check {staged_files}
+    - name: spelling
+      run: typos {staged_files}
+    - name: typed-check
+      glob: ["*.ts", "*.cue", "shared/schemas/*"]
+      run: mise run typed:check
+
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: committed --commit-file {1}
+
+pre-push:
+  jobs:
+    - name: no-secret-leaves-the-machine
+      run: mise run secrets:check
+
+post-merge:
+  jobs:
+    - name: remove-what-was-merged
+      run: >-
+        git fetch --prune --quiet;
+        git for-each-ref --format='%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)' refs/heads
+        | xargs -r -n1 git branch -D;
+        git worktree prune

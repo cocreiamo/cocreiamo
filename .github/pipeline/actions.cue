@@ -37,11 +37,9 @@ actions: {
 	createPullRequest:     {uses: "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1", version: "v8.1.3"}
 	renovate:              {uses: "renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5", version: "v48.0.1"}
 	cosignInstaller:       {uses: "sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab", version: "v4.1.4"}
+	dockerLogin:           {uses: "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550", version: "v4.8.0"}
 	zapBaseline:           {uses: "zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25", version: "v0.15.0"}
 }
-
-// The image of the scanner of misconfigurations, by digest, with the version the digest is.
-images: trivy: {ref: "ghcr.io/aquasecurity/trivy@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36", version: "v0.77.0"}
 
 // The version of mise every workflow sets up.
 miseVersion: "2026.11.16"
