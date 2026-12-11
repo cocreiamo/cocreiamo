@@ -26,4 +26,4 @@ The public monorepo of the cocreiamo organization: the platform as code, the arc
 
 ## Licences
 
-AGPL-3.0-only by default, as `REUSE.toml` says. `anima/` is AGPL-3.0-or-later (its `ee/` will carry its own licence), `releases/` is Apache-2.0 and the words and images of `www/` are all rights reserved; each is stated in the REUSE.toml of its folder. The texts are in `LICENSES/`.
+AGPL-3.0-or-later by default, as `REUSE.toml` says. `anima/` follows the default (its `ee/` will carry its own licence), `releases/` is Apache-2.0 and the words and images of `www/` are all rights reserved; each is stated in the REUSE.toml of its folder. The texts are in `LICENSES/`.

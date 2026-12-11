@@ -5,7 +5,7 @@ version = 1
 path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
-SPDX-License-Identifier = "AGPL-3.0-only"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
 
 # What the site says and shows: its pages, its images, its marks.
 [[annotations]]

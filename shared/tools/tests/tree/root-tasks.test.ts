@@ -379,6 +379,38 @@ describe("pre-commit", () => {
     });
 });
 
+describe("pre-commit is light", () => {
+    const preCommitRuns = (text: string): string[] =>
+        (
+            (parseYamlText("lefthook.yml", text) as Hooks)["pre-commit"]
+                ?.jobs ?? []
+        ).map((job) => job.run ?? "");
+    const wholeCheck = (commands: readonly string[]) =>
+        commands.some((command) => /mise run [\w:/]*check\b/.test(command));
+
+    test("test_the_pre_commit_hook_runs_only_the_tests_related_to_the_staged_files", () => {
+        expect(wholeCheck(preCommitRuns(LEFTHOOK))).toBe(false);
+        stand.add("oxlint");
+        stand.add("npx");
+        stage({ "shared/tools/src/x.ts": "export const x = 1;\n" });
+        const result = preCommit();
+        expect(result.status, result.stderr).toBe(0);
+        expect(stand.calls("oxlint")).toEqual(["shared/tools/src/x.ts"]);
+        expect(stand.calls("npx")).toEqual([
+            "--no-install vitest related --run ./src/x.ts",
+        ]);
+    });
+
+    test("test_the_pre_commit_hook_runs_only_the_tests_related_to_the_staged_files_detects_violation", () => {
+        const heavy = `${LEFTHOOK}\n`.replace(
+            "pre-commit:\n  jobs:\n",
+            "pre-commit:\n  jobs:\n    - name: whole\n      run: mise run typed:check\n",
+        );
+        expect(heavy).not.toEqual(`${LEFTHOOK}\n`);
+        expect(wholeCheck(preCommitRuns(heavy))).toBe(true);
+    });
+});
+
 // ---- setup, update ----------------------------------------------------------------------------
 
 const SETUP_CALLS: Record<string, string[]> = {

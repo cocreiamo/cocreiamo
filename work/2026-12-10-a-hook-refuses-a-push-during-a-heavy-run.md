@@ -3,13 +3,13 @@ id: "2026-12-10-a-hook-refuses-a-push-during-a-heavy-run"
 scope: .
 title: "A hook refuses a push or a return to draft while the heavy run of that pull request is in progress"
 type: work-item
-state: open
+state: done
+closed: "2026-12-10"
 owner: enabling
 author: "enabling / skill-intent"
 priority: normal
 created: "2026-12-10"
-satisfies: none
-satisfies-reason: "the requirement is to be written with the check; it serves aLotNeverRunsTheWholeHeavySuiteToExplore and the rule 1 of protecting-heavy-runs"
+satisfies: [aPushIsRefusedWhileAHeavyRunOfTheBranchIsInProgress]
 outcome: change
 links: []
 touches:
@@ -29,3 +29,4 @@ Acceptance: the hook, its requirement, its test and its `_detects_violation` com
 ## Log
 
 - 2026-12-10T00:00Z opened by enabling / skill-intent
+- 2026-12-10T12:30Z done by enabling / checks: The hook refuse-push-during-heavy-run (shared/tools/src/lib/hook-heavy-run.ts) refuses a push or a return to draft while a ci.yml run of the branch is in progress; requirement aPushIsRefusedWhileAHeavyRunOfTheBranchIsInProgress, its test and its companion exist; rule 1 of the skill is deleted from prose.

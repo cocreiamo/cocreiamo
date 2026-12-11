@@ -26,7 +26,7 @@ run = [
 [tasks."worker:check"]
 description = "Check that the Worker builds from its configuration"
 depends = ["install"]
-run = "npx wrangler deploy --dry-run"
+run = "npx --no-install wrangler deploy --dry-run"
 
 [tasks."model:check"]
 description = "Validate the SysML v2 requirements model"

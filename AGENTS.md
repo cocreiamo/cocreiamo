@@ -25,6 +25,8 @@ This repository holds, in folders, what used to be separate repositories. Work i
 - Never write a secret, a person's name or a real tenant name here: the repository is public. Never decrypt `*.enc.yaml`.
 - Never say how many clients there are, in words or digits: write "the client sites" or "a client site" (the founder, 2026-12-10, `architecture/decisions/2026-12-10-the-public-monorepo-never-counts-the-clients.md`; checked with the real names in `infrastructure/tools/tests/tree/real-names.test.ts`).
 - A workflow marked DISABLED in its first lines stays disabled until the round that rebinds its credentials; do not enable it.
+- Adopt a tool only at a pinned version: exact, with its lock file or digest, never latest or a range, and never fetched by a task on its own (`shared/tools/src/lib/practice.ts`, requirement `everyToolIsAdoptedAtAPinnedVersion`).
+- Locally run only the tests of the files you touched; the full verification belongs to CI (`shared/skills/verifying-hosted-first/SKILL.md`, rule 19).
 - When a check blocks an action, do not work around it; report it.
 - Compliance is computed, never declared: every readiness item's applicability is a typed condition over the facts and its status is met only while its typed evidence holds; no status, applicability or exception is written by hand (`shared/skills/keeping-compliance/SKILL.md`, `mise run compliance:check`).
 - How compliance is organized, for a reader from outside (checklists, components, evidence, one report per component): `architecture/compliance/how-compliance-is-organized.md`.

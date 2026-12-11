@@ -107,6 +107,10 @@ function deploy(line: string, env: Record<string, string>) {
     return { stand, directory, checkout, temporary, result };
 }
 
+/** The arguments wrangler received through npx, without the flag that keeps npx from downloading it (everyToolIsAdoptedAtAPinnedVersion). */
+const wranglerArguments = (call: string): string =>
+    call.replace(/^--no-install /, "");
+
 /** What is wrong with the way the line hands the secrets to the Worker, or [] when nothing. */
 function secretsFileFaults(line: string): string[] {
     const { stand, directory, checkout, temporary, result } = deploy(
@@ -116,7 +120,7 @@ function secretsFileFaults(line: string): string[] {
     const faults: string[] = [];
     if (
         result.status !== 0 ||
-        !(stand.calls("npx")[0] ?? "").startsWith(
+        !wranglerArguments(stand.calls("npx")[0] ?? "").startsWith(
             "wrangler deploy --secrets-file ",
         )
     )
@@ -149,8 +153,8 @@ verifies(
     },
     () => {
         const open = secretsLine().replace(
-            "npx wrangler",
-            'chmod 644 "$f" && npx wrangler',
+            "npx --no-install wrangler",
+            'chmod 644 "$f" && npx --no-install wrangler',
         );
         expect(secretsFileFaults(open)).toContain(
             "the file is readable by others",
@@ -234,7 +238,7 @@ verifies(
         stand.add("npx");
         const lines = taskLines("worker:apply-migrations").join("\n");
         expect(sh(lines, scratch(), {}, stand).status).toBe(0);
-        expect(stand.calls("npx")).toEqual([
+        expect(stand.calls("npx").map(wranglerArguments)).toEqual([
             "wrangler d1 migrations apply status --remote",
         ]);
     },
