@@ -429,22 +429,22 @@ run = "node .github/tools/src/bin/worker-smoke.ts"
 [tasks."worker:apply-migrations"]
 description = "Apply the migrations of the status Worker's database on the real one, from the folder of the Worker"
 dir = "{{cwd}}"
-run = "npx wrangler d1 migrations apply status --remote"
+run = "npx --no-install wrangler d1 migrations apply status --remote"
 
 [tasks."worker:deploy"]
 description = "Deploy the Worker from the folder it was started from"
 dir = "{{cwd}}"
-run = "npx wrangler deploy"
+run = "npx --no-install wrangler deploy"
 
 [tasks."worker:deploy-with-secrets"]
 description = "Deploy the build-cache Worker with the three secrets of its storage, in a file only this user reads that is removed when the step ends (R2_ACCOUNT_ID, R2_PARENT_ACCESS_KEY_ID, R2_PARENT_SECRET_ACCESS_KEY)"
 dir = "{{cwd}}"
-run = ''': "${R2_ACCOUNT_ID:?is empty}" "${R2_PARENT_ACCESS_KEY_ID:?is empty}" "${R2_PARENT_SECRET_ACCESS_KEY:?is empty}" && f=$(mktemp) && trap 'rm -f "$f"' EXIT && printf '{"R2_ACCOUNT_ID":"%s","R2_PARENT_ACCESS_KEY_ID":"%s","R2_PARENT_SECRET_ACCESS_KEY":"%s"}' "$R2_ACCOUNT_ID" "$R2_PARENT_ACCESS_KEY_ID" "$R2_PARENT_SECRET_ACCESS_KEY" > "$f" && npx wrangler deploy --secrets-file "$f"'''
+run = ''': "${R2_ACCOUNT_ID:?is empty}" "${R2_PARENT_ACCESS_KEY_ID:?is empty}" "${R2_PARENT_SECRET_ACCESS_KEY:?is empty}" && f=$(mktemp) && trap 'rm -f "$f"' EXIT && printf '{"R2_ACCOUNT_ID":"%s","R2_PARENT_ACCESS_KEY_ID":"%s","R2_PARENT_SECRET_ACCESS_KEY":"%s"}' "$R2_ACCOUNT_ID" "$R2_PARENT_ACCESS_KEY_ID" "$R2_PARENT_SECRET_ACCESS_KEY" > "$f" && npx --no-install wrangler deploy --secrets-file "$f"'''
 
 [tasks."worker:rollback"]
 description = "Put the Worker back to the version before its deploy, from the folder of the Worker (architecture/runbooks/rolling-back-a-worker.md)"
 dir = "{{cwd}}"
-run = 'npx wrangler rollback --message "Automatic rollback: the smoke test after the deploy failed"'
+run = 'npx --no-install wrangler rollback --message "Automatic rollback: the smoke test after the deploy failed"'
 
 [tasks."due:records"]
 description = "Write the work records of what falls due, then the next occurrences of closed recurring records (what the due workflow commits)"
