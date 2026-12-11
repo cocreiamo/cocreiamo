@@ -1,25 +1,11 @@
-// The paved road of a static site: what the typed command asks of Lighthouse (one run, a pinned
-// version) and how a publication uploads (several files at once, nothing live until all are up).
+// The paved road of a static site: how a publication uploads (several files at once, nothing live
+// until all are up). What the typed command asks of Lighthouse is in tests/lighthouse.test.ts.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { LIGHTHOUSE_VERSION, lighthouseArguments } from "../../src/lighthouse.ts";
 import { UPLOADS_AT_ONCE, publish } from "../../src/publish.ts";
 import type { SiteFile, Store } from "../../src/types.ts";
-
-test("lighthouse runs once, on the folder, with the pinned version", () => {
-    const args = lighthouseArguments("_site");
-    assert.deepEqual(args.slice(0, 2), ["--yes", `@lhci/cli@${LIGHTHOUSE_VERSION}`]);
-    assert.ok(args.includes("autorun"));
-    assert.ok(args.includes("--collect.staticDistDir=_site"));
-    assert.ok(args.includes("--collect.numberOfRuns=1"));
-});
-
-test("lighthouse takes the number of runs when a caller asks for it", () => {
-    assert.ok(lighthouseArguments("_site", 3).includes("--collect.numberOfRuns=3"));
-    assert.throws(() => lighthouseArguments("_site", 0), /runs/);
-});
 
 function slowStore() {
     const puts: string[] = [];
