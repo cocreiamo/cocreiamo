@@ -11,6 +11,9 @@ secretSets: {
 	workerDeploy: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
 	// The credentials a site workflow publishes a site to its bucket with (services/sites).
 	sitePublish: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
+	// The credentials the daily run of the metering ledger appends with and reads its sources with
+	// (infrastructure/ledger): the bucket under lock, and the analytics of the edge account.
+	ledgerRecord: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "CLOUDFLARE_ANALYTICS_TOKEN"]
 }
 
 #Environment: {
@@ -38,6 +41,8 @@ environments: {
 	"deploy-status": {repository: "cocreiamo", secrets: []}
 	backup:          {repository: "cocreiamo", secrets: []}
 	"sites-backup":  {repository: "cocreiamo-private", secrets: []}
+	// The daily run of the metering ledger: main alone enters, and its token can only add to the bucket.
+	ledger: {repository: "cocreiamo", secrets: secretSets.ledgerRecord, variables: ["R2_BUCKET", "LEDGER_APP_CLIENT_ID"]}
 }
 
 // For the TypeScript code (shared/core/src/generated/facts.ts).

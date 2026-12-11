@@ -91,6 +91,7 @@ aws_sesv2_email_identity = "a sending identity speaks for a domain to people out
 cloudflare_account_token = "it issues a credential"
 cloudflare_workers_custom_domain = "it publishes a name to the world"
 cloudflare_r2_custom_domain = "it makes a bucket public under a name"
+cloudflare_r2_bucket_lock = "a lock without end keeps every object it covers for ever, and a bucket with a rule cannot be emptied"
 cloudflare_zone = "a zone moves the authority of a domain"
 cloudflare_zone_dnssec = "a signed zone breaks resolution if its key is wrong or removed late"
 github_actions_environment_secret = "a secret of an Environment is a credential"

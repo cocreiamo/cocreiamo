@@ -74,3 +74,11 @@ backups: {
 privateSiteEnvironments: {
 	clients: ["mellow-river", "nimble-harbor", "silver-falcon"]
 }
+
+// The metering ledger (decision 2026-12-10-the-metering-ledger-starts-now): its bucket, an identifier
+// that grants nothing, and the Environment of the one workflow that appends to it.
+ledger: {
+	bucket:      "cocreiamo-ledger"
+	repository:  environments.ledger.repository
+	environment: environments.ledger.name
+}

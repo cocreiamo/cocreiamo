@@ -63,6 +63,15 @@ export const names = {
             branch: "main",
             variables: {},
         },
+        ledger: {
+            repository: "cocreiamo",
+            name: "ledger",
+            branch: "main",
+            variables: {
+                R2_BUCKET: "",
+                LEDGER_APP_CLIENT_ID: "",
+            },
+        },
     },
     backups: {
         github: {

@@ -315,6 +315,15 @@ github:
     status: current
     next_check: "2027-03-09"
     exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
+  - what: the App cocreiamo-ledger, which reads the usage of the organization (organization administration and actions, read only) for the metering ledger, and its installation on all repositories of the organization
+    why: an App and its key are created in the browser, and only a person's sign-in chooses the repositories of an installation (GAP-010); its key is set by the founder straight into the secret LEDGER_APP_PRIVATE_KEY of the Environment ledger alone, and its client identifier, which grants nothing, becomes the input app_client_id of the unit ledger; decided by the founder on 2026-12-10 (decision 2026-12-10-the-metering-ledger-starts-now), not created yet
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the Secret Manager interface turned on in the project of the infrastructure, and its secret backup-age-identity, which holds the age identity that decrypts the nightly backups (of the organization and of the client sites)
     why: the key that opens the backups must survive the loss of GitHub and of R2, so it lives at a third provider and in an offline copy kept by the founder; its value is never in code nor in a state, and no identity of the pipeline holds a role on it; created on 2026-12-07 by the founder's sign-in, the founder's word «ok secret manager fai tutto tu»
     provider: google_cloud

@@ -1,6 +1,6 @@
 // The plan lists only the units that change, and nothing a plan holds is public.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 import { expect } from "vitest";
 
@@ -354,5 +354,135 @@ variant(
     },
     async () => {
         expect(annotation("t", "line one\nline two")).not.toContain("\n");
+    },
+);
+
+/** A tree of two units, dns and ledger, whose state bucket holds the state of dns alone. */
+/** A tree of the units dns, ledger and bootstrap (excluded); terragrunt answers with the report given as {name: result}. */
+function stateTree(
+    listing: { status: number; stdout: string },
+    env = {},
+    report: Record<string, string> = {},
+    rootHcl = 'locals {\n  state_bucket = "the-state"\n}\n',
+) {
+    const f = fake({
+        env,
+        respond: (call) => {
+            if (call.program === "sops") return { stdout: "{}" };
+            if (call.program === "gcloud" && call.args[0] === "storage")
+                return listing;
+            if (call.program !== "terragrunt") return undefined;
+            const entries = Object.entries(report);
+            if (entries.length === 0) return undefined;
+            const file = call.args[call.args.indexOf("--report-file") + 1];
+            writeFileSync(
+                file ?? "",
+                JSON.stringify(
+                    entries.map(([Name, Result]) => ({
+                        // Terragrunt names a unit from the folder above the tree: ROOT stands for it.
+                        Name: Name.replace(
+                            "ROOT",
+                            basename(call.options.cwd ?? ""),
+                        ),
+                        Result,
+                    })),
+                ),
+            );
+            return {
+                status: entries.some(([, r]) => r === "failed") ? 1 : 0,
+            };
+        },
+    });
+    f.write("root.hcl", rootHcl);
+    f.write("dns/terragrunt.hcl");
+    f.write("ledger/terragrunt.hcl");
+    f.write("bootstrap/terragrunt.hcl", "exclude {\n  if = true\n}\n");
+    return f;
+}
+const DNS_ONLY = { status: 0, stdout: "gs://the-state/dns/default.tfstate\n" };
+
+variant(
+    "test_the_plan_lists_only_the_units_that_change_skips_a_unit_without_state",
+    async () => {
+        const f = stateTree(DNS_ONLY, { GITHUB_ACTIONS: "true" });
+        expect(await plan(f.context, ["--affected"], dependencies())).toBe(0);
+        const [call] = f.callsOf("terragrunt");
+        expect(call).toContain("--filter !./ledger");
+        expect(call).not.toContain("!./dns");
+        expect(call).not.toContain("!./bootstrap");
+        expect(f.read(".cache/pipeline/summary.md")).toContain(
+            "**ledger**: not planned",
+        );
+        expect(f.printed.join("\n")).toContain("mise run pipeline:plan");
+    },
+    async () => {
+        // On the maintainer's machine the plan is the one that creates the state: nothing is skipped.
+        const local = stateTree(DNS_ONLY);
+        await plan(local.context, ["--affected"], dependencies());
+        expect(local.callsOf("terragrunt")[0]).not.toContain("!./ledger");
+        // A listing that failed proves nothing: every unit is planned.
+        const failed = stateTree(
+            { status: 1, stdout: "" },
+            { GITHUB_ACTIONS: "true" },
+        );
+        await plan(failed.context, ["--affected"], dependencies());
+        expect(failed.callsOf("terragrunt")[0]).not.toContain("!./ledger");
+    },
+);
+
+variant(
+    "test_the_plan_lists_only_the_units_that_change_a_skipped_unit_terragrunt_still_ran",
+    async () => {
+        // The negated filter did not hold against the units the Git filter found (run 48805936725): the
+        // unit without state ran and failed on loading it, which is not a failure of the plan.
+        const f = stateTree(
+            DNS_ONLY,
+            { GITHUB_ACTIONS: "true" },
+            {
+                "ROOT/ledger": "failed",
+                "ROOT/dns": "succeeded",
+            },
+        );
+        expect(await plan(f.context, ["--affected"], dependencies())).toBe(0);
+        expect(annotations(f)).toEqual([]);
+        const summary = f.read(".cache/pipeline/summary.md");
+        expect(summary).toContain("**ledger**: not planned");
+        expect(summary).not.toContain("the plan failed");
+    },
+    async () => {
+        // A unit with state that fails still fails the plan.
+        const f = stateTree(
+            DNS_ONLY,
+            { GITHUB_ACTIONS: "true" },
+            {
+                "ROOT/dns": "failed",
+                "ROOT/ledger": "failed",
+            },
+        );
+        expect(await plan(f.context, ["--affected"], dependencies())).toBe(1);
+        const [found, ...others] = annotations(f);
+        expect(others).toEqual([]);
+        expect(found).toContain("/dns");
+    },
+);
+
+variant(
+    "test_the_plan_lists_only_the_units_that_change_a_tree_without_a_state_bucket",
+    async () => {
+        // A tree whose states are not in a bucket (a local backend) has no listing to read: nothing is skipped.
+        const f = stateTree(
+            DNS_ONLY,
+            { GITHUB_ACTIONS: "true" },
+            {},
+            "terraform {}\n",
+        );
+        expect(await plan(f.context, ["--affected"], dependencies())).toBe(0);
+        expect(f.callsOf("gcloud").join("\n")).not.toContain("storage");
+        expect(f.callsOf("terragrunt")[0]).not.toContain("!./ledger");
+    },
+    async () => {
+        const f = stateTree(DNS_ONLY, { GITHUB_ACTIONS: "true" });
+        await plan(f.context, ["--affected"], dependencies());
+        expect(f.callsOf("terragrunt")[0]).toContain("!./ledger");
     },
 );
