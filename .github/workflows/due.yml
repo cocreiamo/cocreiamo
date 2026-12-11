@@ -37,13 +37,9 @@ jobs:
           mise-version: 2026.11.16
       - name: Take the records of the open pull request
         env:
-          PREFIX: due/scan-
-          BASE: ${{ github.ref_name }}
-          FALLBACK: day
+          BRANCH: due/scan
           TAKE: work
-          GH_TOKEN: ${{ github.token }}
-        run: mise run //:pull-request:adopt
-        id: open
+        run: mise run //:pull-request:fetch
       - name: Scan
         run: mise run //:due:records
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -61,7 +57,7 @@ jobs:
           token: ${{ steps.token.outputs.token }}
           sign-commits: true
           add-paths: work
-          branch: ${{ steps.open.outputs.branch }}
+          branch: due/scan
           commit-message: "chore(work): records of what is due"
           title: "chore(work): records of what is due"
           body: |

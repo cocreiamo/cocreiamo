@@ -350,7 +350,7 @@ export function uncovered(root: string, typedCheck: string): string[] {
             folder !== null && existsSync(join(folder, "BUILD.bazel"))
                 ? readFileSync(join(folder, "BUILD.bazel"), "utf8")
                 : "";
-        if (!/(?:_test|_suite)\(/.test(build))
+        if (!/(?:_test|_suite|node_package)\(/.test(build))
             missing.push(relative(root, path));
     }
     return missing;

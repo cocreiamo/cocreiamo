@@ -57,6 +57,7 @@ resource "github_actions_organization_permissions" "this" {
       "aws-actions/configure-aws-credentials@*",
       "burnett01/rsync-deployments@*",
       "cocreiamo/*",
+      "docker/login-action@*",
       "fsfe/reuse-action@*",
       "google-github-actions/auth@*",
       "google/clusterfuzzlite/actions/build_fuzzers@*",

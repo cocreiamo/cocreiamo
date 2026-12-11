@@ -36,7 +36,7 @@ const seconds = (requirement: string): Map<string, number> => {
     if (declared === undefined)
         throw new Error(`${requirement} holds no threshold`);
     return new Map(
-        [...declared].map(([name, [value, unit]]) => {
+        [...declared].map(([name, { value, unit }]) => {
             if (name.endsWith("Seconds") && unit !== "s")
                 throw new Error(`${name} is a duration in seconds`);
             return [name, Number(value)];

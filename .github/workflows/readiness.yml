@@ -35,15 +35,11 @@ jobs:
         with:
           folder: .
           mise-version: 2026.11.16
-      - name: Take the record of the open pull request
+      - name: Take what the open pull request holds
         env:
-          PREFIX: readiness/
-          BASE: main
-          FALLBACK: day
+          BRANCH: readiness/weekly
           TAKE: shared/readiness work
-          GH_TOKEN: ${{ github.token }}
-        run: mise run //:pull-request:adopt
-        id: open
+        run: mise run //:pull-request:fetch
       - name: Report
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,7 +61,7 @@ jobs:
           add-paths: |
             work
             shared/readiness
-          branch: ${{ steps.open.outputs.branch }}
+          branch: readiness/weekly
           commit-message: |
             chore(work): the weekly readiness report
 

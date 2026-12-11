@@ -19,8 +19,8 @@ checkReusable: ci.#Reusable & {
 		"write-output":       {type: "boolean", description: "Whether the lines the task prints, as name=value, are the outputs of this workflow", default: false}
 		"mise-version":       {type: "string", description: "Exact version of mise to set up", required: true}
 		"cache-path":         {type: "string", description: "Directory to cache between runs; empty for no cache", default: ""}
-		"cache-key-file":     {type: "string", description: "File that holds the variable the cache key comes from", default: "mise.toml"}
-		"cache-key-variable": {type: "string", description: "Name of the `NAME = \"value\"` line of that file whose value is the cache key", default: ""}
+		"cache-key-file":     {type: "string", description: "File whose hash is the end of the cache key (the pin of the tool is in it)", default: "mise.toml"}
+		"cache-key-variable": {type: "string", description: "Name of the cache: the start of its key, as the pinned variable it holds the tool of", default: ""}
 		"timeout-minutes":    {type: "number", description: "The budget of the commit moment on this machine class, in minutes; the job fails beyond it", default: 360}
 	}
 	secrets: {from: "none", names: []}
@@ -66,8 +66,7 @@ checkWorkflow: #Workflow & {
 			harden,
 			#Use & {uses: actions.checkout.uses, with: {"fetch-depth": 0, "persist-credentials": false}},
 			#Use & {uses: "./.github/actions/install-tools", with: {folder: "${{ inputs.folder }}", "mise-version": "${{ inputs.mise-version }}"}},
-			#Run & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", id: "key", env: {KEY_FILE: "${{ inputs.cache-key-file }}", KEY_VARIABLE: "${{ inputs.cache-key-variable }}"}, run: "mise run //:ci:cache-key"},
-			#Use & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", uses: actions.cache.uses, with: {path: "${{ inputs.cache-path }}", key: "cache-${{ inputs.cache-key-variable }}-${{ steps.key.outputs.value }}"}},
+			#Use & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", uses: actions.cache.uses, with: {path: "${{ inputs.cache-path }}", key: "cache-${{ inputs.cache-key-variable }}-${{ hashFiles(inputs.cache-key-file) }}"}},
 			// The exports of the model fixtures of the tests (`.cache/model-exports`): each is a run of the pilot of tens of seconds on a loaded runner, and each file is named by the digest of every input of its export, so a stale entry is never read, only unused.
 			#Use & {id: "exports-restore", uses: actions.cacheRestore.uses, with: {
 				path:           ".cache/model-exports"

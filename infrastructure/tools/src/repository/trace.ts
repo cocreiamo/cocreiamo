@@ -10,13 +10,13 @@ import {
     type Model,
 } from "../model.ts";
 
-/** Short names of the requirements that no verification reaches. */
+/** Short names of the requirements that no verification reaches; `verified` holds the identifiers the shared reader gives (`verifications` of shared/core/src/sysml.ts). */
 export function unverified(
     model: Model,
     verified: ReadonlySet<string>,
 ): string[] {
     function isVerified(requirement: Element): boolean {
-        if (verified.has(requirement["@id"])) return true;
+        if (verified.has(identifier(requirement) ?? "")) return true;
         const nested = children(model, requirement).filter((c) =>
             isRequirement(model, c),
         );

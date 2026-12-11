@@ -46,12 +46,12 @@ on:
         required: false
       cache-key-file:
         default: mise.toml
-        description: File that holds the variable the cache key comes from
+        description: File whose hash is the end of the cache key (the pin of the tool is in it)
         type: string
         required: false
       cache-key-variable:
         default: ""
-        description: Name of the `NAME = "value"` line of that file whose value is the cache key
+        description: "Name of the cache: the start of its key, as the pinned variable it holds the tool of"
         type: string
         required: false
     outputs:
@@ -85,16 +85,10 @@ jobs:
           folder: ${{ inputs.folder }}
           mise-version: ${{ inputs.mise-version }}
       - if: inputs.cache-path != '' && inputs.cache-key-variable != ''
-        env:
-          KEY_FILE: ${{ inputs.cache-key-file }}
-          KEY_VARIABLE: ${{ inputs.cache-key-variable }}
-        run: mise run //:ci:cache-key
-        id: key
-      - if: inputs.cache-path != '' && inputs.cache-key-variable != ''
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ inputs.cache-path }}
-          key: cache-${{ inputs.cache-key-variable }}-${{ steps.key.outputs.value }}
+          key: cache-${{ inputs.cache-key-variable }}-${{ hashFiles(inputs.cache-key-file) }}
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/model-exports

@@ -64,7 +64,8 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: mise run //:worker:deploy -- sites
+        working-directory: services/sites
+        run: mise run //:worker:deploy
       - name: Smoke test the deployed Worker
         run: mise run //:worker:smoke -- sites
         id: smoke
@@ -73,7 +74,8 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: mise run //:worker:rollback -- sites
+        working-directory: services/sites
+        run: mise run //:worker:rollback
 defaults:
   run:
     shell: bash

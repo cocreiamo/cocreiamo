@@ -60,11 +60,18 @@ jobs:
           cache: false
           install_args: node java
       - run: mise run //services/status:test
+      - name: Apply the migrations of the database
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        working-directory: services/status
+        run: mise run //:worker:apply-migrations
       - name: Deploy
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: mise run //:worker:deploy -- status
+        working-directory: services/status
+        run: mise run //:worker:deploy
       - name: Smoke test the deployed Worker
         run: mise run //:worker:smoke -- status
         id: smoke
@@ -73,7 +80,8 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: mise run //:worker:rollback -- status
+        working-directory: services/status
+        run: mise run //:worker:rollback
 defaults:
   run:
     shell: bash

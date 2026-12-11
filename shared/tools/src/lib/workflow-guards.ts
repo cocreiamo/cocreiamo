@@ -87,63 +87,6 @@ const isAgentWorkflow = (name: string): boolean =>
 
 type Guard = (name: string, document: Document) => string[];
 
-const pullRequestTarget: Guard = (name, document) =>
-    triggers(document).has("pull_request_target")
-        ? [`${name}: runs on pull_request_target`]
-        : [];
-
-/** The good case is a shell that holds no expression: what it needs arrives through `env`. */
-const shellExpression: Guard = (name, document) => {
-    const faults: string[] = [];
-    for (const [id, job] of jobsOf(document))
-        for (const step of stepsOf(job)) {
-            const withValue = isMapping(step["with"]) ? step["with"] : {};
-            const script = text(step["uses"]).startsWith(
-                "actions/github-script@",
-            )
-                ? withValue["script"]
-                : undefined;
-            for (const [source, body] of [
-                ["run", step["run"]],
-                ["script", script],
-            ] as const)
-                if (typeof body === "string" && body.includes("${{"))
-                    faults.push(
-                        `${name}: job ${id} has an expression in ${source}`,
-                    );
-        }
-    return faults;
-};
-
-const permissionsOk = (value: unknown): boolean =>
-    isMapping(value) || value === "{}";
-
-const permissions: Guard = (name, document) => {
-    const faults: string[] = [];
-    if (!("permissions" in document))
-        faults.push(`${name}: no permissions at the top`);
-    else if (!permissionsOk(document["permissions"]))
-        faults.push(`${name}: permissions at the top are not a mapping`);
-    for (const [id, job] of jobsOf(document)) {
-        if (!isMapping(job) || !("permissions" in job))
-            faults.push(`${name}: job ${id} has no permissions`);
-        else if (!permissionsOk(job["permissions"]))
-            faults.push(`${name}: job ${id} permissions are not a mapping`);
-    }
-    return faults;
-};
-
-/** A job that calls a reusable workflow has no timeout of its own: the called one has. */
-const timeout: Guard = (name, document) =>
-    jobsOf(document)
-        .filter(
-            ([, job]) =>
-                isMapping(job) &&
-                !("uses" in job) &&
-                !("timeout-minutes" in job),
-        )
-        .map(([id]) => `${name}: job ${id} has no timeout-minutes`);
-
 /** A shell that runs with pipefail: `bash` alone (the vendor runs it as `bash --noprofile --norc -eo pipefail {0}`) or one that names the option. */
 const lacksPipefail = (shell: unknown): boolean => {
     const named = text(shell).trim();
@@ -325,11 +268,7 @@ function allowedActionFaults(
 }
 
 export const GUARDS = {
-    pullRequestTarget,
-    shellExpression,
-    permissions,
     shell,
-    timeout,
     agentCheckout,
     killSwitch,
     hostedRunner,

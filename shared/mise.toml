@@ -49,12 +49,9 @@ depends = ["//:typed:install"]
 run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools -- --maxWorkers 4"
 
 [tasks.test-coverage]
-description = "Run every test of this folder with the coverage of the statements of tools/src; fails below the floor of vitest.config.ts. Slow: not part of check; the coverage workflow runs it, with the ratchet"
+description = "Run every test of this folder with the coverage of the statements of tools/src; fails below the floor of vitest.config.ts. Slow: not part of check; the coverage workflow runs it. Vitest rewrites the floor when the measure rises (thresholds.autoUpdate)"
 depends = ["//:typed:install"]
-run = [
-  "npm run coverage --workspace tools",
-  'node "{{config_root}}/tools/src/bin/ratchet.ts" vitest tools/.cache/coverage/coverage-summary.json tools/vitest.config.ts',
-]
+run = ["npm run coverage --workspace tools"]
 
 [tasks.setup]
 description = "Install the adapters of the neutral hooks in this project (hooks/README.md); running it again changes nothing"
