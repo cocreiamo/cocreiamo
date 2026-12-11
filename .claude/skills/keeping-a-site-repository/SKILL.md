@@ -67,6 +67,7 @@ Rules 8 onwards (the workflow of a site): the repository has one workflow, which
 
 11. **A site with a status page says so.** The caller adds `status: true` to `with:` and gives the job `site` `permissions: { contents: read, id-token: write }`. After each publication the site's `status.toml` (`name`, `paths`, `expect`), or nothing for the defaults (the home page answers 200), is sent to the one monitor with a token of the run, which names the repository; no secret is involved. The monitor and its page at `status.<site>` are `services/status/` (ADR-0017 of `infrastructure/`).
 12. **What is published comes out with an attestation.** A called job holds no more than its caller grants, so the caller gives the job `site` `permissions: { contents: read, id-token: write, attestations: write }` (also without a status page), and adds `attest: true` to `with:` to have the publishing job sign the build provenance (SLSA, `actions/attest-build-provenance`) of the site's archive; with `attest` off (the default) nothing is signed. Verify with `gh attestation verify`.
+13. **The shared workflow and `services/sites/` are the first paved road**: what every site must meet (security headers, the declared Content-Security-Policy, accessibility to WCAG 2.2 AA) is met by default through them, and a readiness item they settle is labelled _paved road_ (`skills/writing-fitness-functions/SKILL.md`, rule 24). Enforcer: the reviewer's reading; not checked.
 
 ## Questions to answer before proposing
 

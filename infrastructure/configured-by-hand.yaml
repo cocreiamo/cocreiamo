@@ -133,6 +133,8 @@ google_workspace:
   # The whole directory is configured by hand (ADR-0012): the only provider that describes it is archived.
   - what: the founder's user, the only one, with the public addresses of the company as aliases of its mailbox
     why: no maintained provider describes users
+  - what: the alias security@ of the domain, for reports of vulnerabilities, delivered to the founder's mailbox for now (decision 2026-12-09)
+    why: no maintained provider describes users or their aliases; to be created in the admin console by the founder, then this line says created on its date
   - what: the role of super administrator, held by the founder alone
     why: no maintained provider describes roles of administration
   - what: the two domains of the directory, a primary one and a secondary one
