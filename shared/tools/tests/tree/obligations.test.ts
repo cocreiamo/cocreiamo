@@ -10,6 +10,7 @@ import {
     mappingFaults,
     obligationsOf,
     onboarding,
+    pageDigest,
     statement,
     thingFaults,
     traitsOf,
@@ -331,5 +332,13 @@ describe("the regulatory watch", () => {
             new Map([["https://example.org/a", "bbb"]]),
         );
         expect(items).toEqual([]);
+    });
+});
+
+describe("the digest of a page", () => {
+    test("a script or style block closed by a tag with attributes or white space is removed whole", () => {
+        const plain = pageDigest("<p>same text</p>");
+        expect(pageDigest("<p>same text</p><script>var a = 1;</script\t\n bar>")).toBe(plain);
+        expect(pageDigest("<p>same text</p><style>p { color: red }</style foo>")).toBe(plain);
     });
 });
