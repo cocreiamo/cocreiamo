@@ -12,6 +12,25 @@ const root = resolve(import.meta.dirname, "../../../..");
 const workflow = (): string =>
     readFileSync(join(root, ".github/workflows/due.yml"), "utf8");
 
+/** What the pull request commits: the records and the day of the flow series, nothing else. */
+const COMMITTED = ["work", "architecture/metrics/flow.csv"];
+
+/** The paths of `add-paths:`, written inline or as a block. */
+function addPaths(text: string): string[] {
+    const inline = /^\s*add-paths: ([^|\n][^\n]*)$/m.exec(text)?.[1];
+    if (inline !== undefined)
+        return inline
+            .split(",")
+            .map((p) => p.trim())
+            .filter((p) => p !== "");
+    const block =
+        /^(\s*)add-paths: \|\n((?:\1\s+\S[^\n]*\n)+)/m.exec(text)?.[2] ?? "";
+    return block
+        .split("\n")
+        .map((p) => p.trim())
+        .filter((p) => p !== "");
+}
+
 /** The faults of the workflow: text analysis, so that no parser is needed. */
 function workflowFaults(text: string): string[] {
     const faults: string[] = [];
@@ -35,8 +54,11 @@ function workflowFaults(text: string): string[] {
         text.includes("gh issue")
     )
         faults.push("a pull request is made outside the action");
-    if (!text.includes("add-paths: work"))
-        faults.push("the files committed are not limited to work/");
+    const committed = addPaths(text);
+    if (committed.join(" ") !== COMMITTED.join(" "))
+        faults.push(
+            `the files committed are not exactly ${COMMITTED.join(" and ")}: ${committed.join(", ") || "none"}`,
+        );
     if (!text.includes("branch: due/scan\n"))
         faults.push("the pull request does not keep one fixed branch");
     if (text.includes("gh pr comment"))
@@ -69,7 +91,8 @@ verifies(
             good.replaceAll("sign-commits: true", "sign-commits: false"),
             `${good}\n gh pr create\n`,
             good.replaceAll("branch: due/scan\n", "branch: x\n"),
-            good.replaceAll("add-paths: work", "add-paths: ."),
+            good.replace(/add-paths: \|\n(\s+)work\n/, "add-paths: |\n$1.\n"),
+            good.replace(/(add-paths: \|\n(\s+)work\n)/, "$1$2shared\n"),
             good.replace(/(create-pull-request@)[0-9a-f]{40}/, "$1v8"),
         ])
             expect(workflowFaults(bad).length).toBeGreaterThan(0);

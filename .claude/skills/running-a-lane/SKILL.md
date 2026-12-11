@@ -30,19 +30,7 @@ A lane is one implementing agent and the one pull request it carries to main. Th
 6. **The lane never enqueues or merges its own pull request.** The driver does, after reading its report.
 7. **The report is four lines:** the pull request and its number; the state of CI with the run; what is left, each with its reason; what only the founder can do, if anything (it also goes to `mise run founder:report` as a record labelled `waiting-founder` or `founder-browser`).
 8. **The session runs `mise run founder:report` at the start of every day** and brings its list to the founder in chat, numbered, each line with its one command.
-
-## The brief of a lane
-
-Copy the headings and fill each; one that does not apply says "none". Point to a decision, a record or a rule; never copy it.
-
-- **Lane**: its name, the branch `feat/<slug>` from `origin/main`, and the one pull request into main.
-- **Goal**: the outcome in one paragraph, with the founder's words when a decision asked for it.
-- **Owned paths**: the globs the lane may change.
-- **Hotspots**: the hotspot files this lane owns (rule 3), and those it must not touch because another lane owns them.
-- **Requirements**: each new requirement, with its test and its failing companion.
-- **Adopt before building**: the native tools and the alternatives to read first; the entry of `shared/facts/in-house.cue` for anything built.
-- **Stop**: the point at which the lane reports instead of going on.
-- **Report**: the four lines of rule 7.
+9. **The driver writes the brief of a lane from `references/lane-brief.md`**, every heading filled or "none"; the brief points to the decision, the record or the rule and never copies it.
 
 ## Questions to answer before proposing
 
