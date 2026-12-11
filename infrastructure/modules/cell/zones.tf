@@ -26,6 +26,22 @@ resource "cloudflare_zone_dnssec" "this" {
   status  = each.value.dnssec
 }
 
+# For each zone, the keys (never the names, ADR 0008) of the web names that a
+# browser told to use HTTPS for every subdomain could not reach.
+locals {
+  web_names_without_https = {
+    for key, zone in var.zones : key => sort([
+      for record_key, record in var.records : record_key
+      if record.zone == key && contains(["A", "AAAA", "CNAME"], record.type) && !strcontains(record.name, "_") && record.https_served_by == null && !(
+        record.proxied && (
+          record.name == zone.name ||
+          (endswith(record.name, ".${zone.name}") && !strcontains(trimsuffix(record.name, ".${zone.name}"), "."))
+        )
+      )
+    ])
+  }
+}
+
 # Every zone tells browsers to come back over HTTPS only, for a year. The edge sends this header itself and replaces the one a site
 # sends, so it is set here and not by what serves the site.
 resource "cloudflare_zone_setting" "hsts" {
@@ -51,17 +67,12 @@ resource "cloudflare_zone_setting" "hsts" {
     # A browser told to use HTTPS for every subdomain fails on one that does
     # not serve it: only names the edge answers, under the edge's certificate,
     # which covers the zone and one level below it. A name with an underscore
-    # (DKIM, DMARC, a verification) is not a host a browser visits.
+    # (DKIM, DMARC, a verification) is not a host a browser visits. A name
+    # served by another host under its own certificate is admitted only when
+    # its record names that host: the exception is written, never assumed.
     precondition {
-      condition = !each.value.include_subdomains || alltrue([
-        for record in values(var.records) :
-        record.proxied && (
-          record.name == var.zones[each.key].name ||
-          (endswith(record.name, ".${var.zones[each.key].name}") && !strcontains(trimsuffix(record.name, ".${var.zones[each.key].name}"), "."))
-        )
-        if record.zone == each.key && contains(["A", "AAAA", "CNAME"], record.type) && !strcontains(record.name, "_")
-      ])
-      error_message = "A zone covers its subdomains only when every name it answers on the web is served by the edge, one level below the zone at most."
+      condition     = !each.value.include_subdomains || length(local.web_names_without_https[each.key]) == 0
+      error_message = "Zone ${each.key} covers its subdomains, but these web names are neither served by the edge (one level below the zone at most) nor named as served over HTTPS by their own host: ${join(", ", local.web_names_without_https[each.key])}. Proxy each name, or set https_served_by on its record after seeing it answer over HTTPS, or stop covering the subdomains."
     }
   }
 }

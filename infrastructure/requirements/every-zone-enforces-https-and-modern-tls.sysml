@@ -10,7 +10,11 @@ package EveryZoneEnforcesHttpsAndModernTls {
              * accepted, TLS 1.3 offered and a Strict-Transport-Security header
              * of six months at least, refusing a zone whose header covers
              * its subdomains while a name it answers on the web is not served
-             * by the edge or lies more than one level below the zone. */
+             * by the edge or lies more than one level below the zone, unless its
+             * record names who serves it over HTTPS under a certificate of its
+             * own; the refusal names the records by their keys. That the named
+             * host really answers over HTTPS is for the reviewer of the input,
+             * not for the check. */
         subject repo : Repository;
     }
 

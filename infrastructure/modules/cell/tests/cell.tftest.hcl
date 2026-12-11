@@ -398,6 +398,60 @@ run "a_zone_covers_its_subdomains_when_the_edge_serves_every_web_name" {
   }
 }
 
+# A web name the edge does not serve is admitted under a zone that covers its
+# subdomains only when its input names who serves it over HTTPS instead.
+run "a_web_name_served_over_https_by_its_own_host_is_named" {
+  command = plan
+
+  variables {
+    sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = true } }
+    }
+    records = {
+      "plain-example-0/A/0000000000"     = { zone = "plain-example-0", name = "pages.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false, https_served_by = "the host of the pages, under its own certificate" }
+      "plain-example-0/CNAME/0000000001" = { zone = "plain-example-0", name = "a.b.example.org", type = "CNAME", content = "host.example.net", ttl = 1, proxied = false, https_served_by = "the host it points to, under its own certificate" }
+    }
+  }
+
+  assert {
+    condition     = cloudflare_zone_setting.hsts["plain-example-0"].value.strict_transport_security.include_subdomains
+    error_message = "A web name served over HTTPS by its own host, and named so, does not keep the zone from covering its subdomains."
+  }
+}
+
+# Naming who serves a name over HTTPS is a statement about that name alone:
+# another web name the edge does not serve still refuses the zone.
+run "an_unnamed_web_name_beside_a_named_one_is_still_refused" {
+  command = plan
+
+  variables {
+    sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
+    }
+    records = {
+      "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "pages.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false, https_served_by = "the host of the pages, under its own certificate" }
+      "plain-example-0/A/0000000001" = { zone = "plain-example-0", name = "old.example.org", type = "A", content = "192.0.2.2", ttl = 1, proxied = false }
+    }
+  }
+
+  expect_failures = [cloudflare_zone_setting.hsts]
+}
+
+run "an_empty_name_of_who_serves_over_https_is_refused" {
+  command = plan
+
+  variables {
+    sites = {}
+    records = {
+      "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "pages.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false, https_served_by = " " }
+    }
+  }
+
+  expect_failures = [var.records]
+}
+
 run "a_zone_does_not_cover_a_name_two_levels_below" {
   command = plan
 
