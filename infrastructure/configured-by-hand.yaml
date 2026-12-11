@@ -324,6 +324,17 @@ github:
     status: current
     next_check: "2027-03-09"
     exit: "none: the key that opens the backups must live at a provider that survives the loss of GitHub and R2, and no pipeline identity may hold a role on it"
+    inventory:
+      - {
+          platform: google,
+          kind: serviceusage.googleapis.com/Service,
+          name: services/secretmanager.googleapis.com,
+        }
+      - {
+          platform: google,
+          kind: secretmanager.googleapis.com/Secret,
+          name: secrets/backup-age-identity,
+        }
   - what: the repositories each of those two Apps is installed on
     why: the platform lets only a person's sign-in change them, not an App, so the pipeline cannot (GAP-010); set on 2026-11-28
     provider: github

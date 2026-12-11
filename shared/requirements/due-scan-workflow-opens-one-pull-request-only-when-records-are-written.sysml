@@ -4,8 +4,8 @@ package DueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten {
 
     requirement dueScanWorkflowOpensOnePullRequestOnlyWhenRecordsAreWritten {
         doc /* The due scan workflow shall open or update one pull request that adds the
-             * records it wrote, committed through the API so that the commit is signed, and it
-             * opens none, commits none and comments nowhere when it wrote nothing new. */
+             * records it wrote and the day of the flow series, and nothing else, committed
+             * through the API so that the commit is signed, and it opens none, commits none and comments nowhere when it wrote nothing new. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-dates-written-in-files-become-backlog-work"; }
         @Characteristics { type = RequirementType::functional; rationale = "People need one place to look, and no noise when nothing is due."; }

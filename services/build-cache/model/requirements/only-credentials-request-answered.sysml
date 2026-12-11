@@ -4,9 +4,9 @@ package OnlyCredentialsRequestAnswered {
 
     requirement onlyCredentialsRequestAnswered {
         @FitnessFunction { trigger = Trigger::commit; }
-        doc /* Only the request for credentials shall be answered: any other
-             * path as not found, any other method as not allowed, naming
-             * the method that is. */
+        doc /* Besides the paths of the cache, only the request for
+             * credentials shall be answered: any other path as not found,
+             * any other method as not allowed, naming the method that is. */
         @Source { kind = SourceKind::adr; adr = "0001"; }
         subject issuer : Issuer;
     }

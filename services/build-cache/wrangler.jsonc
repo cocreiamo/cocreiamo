@@ -6,5 +6,6 @@
     "compatibility_date": "2026-11-01",
     "workers_dev": false,
     "vars": { "AUDIENCE": "https://cache.cocreiamo.com", "BUCKET": "build-cache" },
+    "r2_buckets": [{ "binding": "CACHE", "bucket_name": "build-cache" }],
     "secrets": { "required": ["R2_ACCOUNT_ID", "R2_PARENT_ACCESS_KEY_ID", "R2_PARENT_SECRET_ACCESS_KEY"] },
 }

@@ -13,6 +13,7 @@ jobs:
   links:
     permissions:
       contents: read
+      id-token: write
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 20
@@ -22,6 +23,7 @@ jobs:
   vulnerabilities:
     permissions:
       contents: read
+      id-token: write
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 15
@@ -31,6 +33,7 @@ jobs:
   critical-path:
     permissions:
       contents: read
+      id-token: write
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 10
@@ -40,6 +43,7 @@ jobs:
   branches:
     permissions:
       contents: read
+      id-token: write
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 10

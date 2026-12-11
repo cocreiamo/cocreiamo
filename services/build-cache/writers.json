@@ -4,6 +4,6 @@
         "repository_id": "1482754803",
         "repository_owner_id": "220197847",
         "workflow_refs": ["cocreiamo/cocreiamo/.github/workflows/ci.yml@refs/heads/main"],
-        "reusable_workflow_refs": []
+        "reusable_workflow_refs": ["cocreiamo/cocreiamo/.github/workflows/check.yml@refs/heads/main"]
     }
 ]

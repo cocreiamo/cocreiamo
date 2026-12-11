@@ -45,3 +45,4 @@ resource "google_project_iam_audit_config" "all" {
     log_type = "DATA_WRITE"
   }
 }
+
