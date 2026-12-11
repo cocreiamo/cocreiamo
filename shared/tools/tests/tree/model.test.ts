@@ -432,7 +432,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "closeCommentPostsOnlyNumbers",
         "checkWorkflowDownloadsToolsAgain",
         "everyJobThatInstallsAToolRestoresTheCacheOfItsDownloads",
-        "aPullRequestStackedOnAnotherBranchRunsOnlyTheChecksOfWhatItTouches",
+        "aStackedPullRequestRunsOnlyTheChecksOfWhatItTouches",
         "ruleCitationsResolve",
         "aSkillIsATaskWithAProcedure",
         "hookRefusesRecursiveRemovalOfTemporaryRoot",

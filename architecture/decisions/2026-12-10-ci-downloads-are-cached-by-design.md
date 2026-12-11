@@ -14,7 +14,7 @@ applied_in:
   - ".github/pipeline/downloads.cue: the downloads, their caches and which jobs a stacked pull request runs"
   - ".github/pipeline/checks.cue, security.cue, platform.cue: the workflows that use them"
   - "shared/requirements/every-job-that-installs-a-tool-restores-the-cache-of-its-downloads.sysml"
-  - "shared/requirements/a-pull-request-stacked-on-another-branch-runs-only-the-checks-of-what-it-touches.sysml"
+  - "shared/requirements/a-stacked-pull-request-runs-only-the-checks-of-what-it-touches.sysml"
 recorded_by: copilot
 ---
 

@@ -124,7 +124,7 @@ export function downloadFaults(
     return faults;
 }
 
-// ---- aPullRequestStackedOnAnotherBranchRunsOnlyTheChecksOfWhatItTouches ------------
+// ---- aStackedPullRequestRunsOnlyTheChecksOfWhatItTouches ------------
 
 function pullRequestTrigger(name: string, text: string): Mapping | undefined {
     const document = parseYamlText(name, text);

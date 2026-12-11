@@ -77,7 +77,7 @@ fitness("everyJobThatInstallsAToolRestoresTheCacheOfItsDownloads", {
     },
 });
 
-fitness("aPullRequestStackedOnAnotherBranchRunsOnlyTheChecksOfWhatItTouches", {
+fitness("aStackedPullRequestRunsOnlyTheChecksOfWhatItTouches", {
     check: (input: CiTree) => stackedFaults(input.workflows, ciDownloads),
     conforming: tree(),
     violating: {
