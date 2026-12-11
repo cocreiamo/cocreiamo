@@ -14,7 +14,7 @@ terraform {
 
 # The names and the zones they are under are not public (ADR-0008). The zones
 # are the company's cell's; here the identifier of the one the names are under
-# is copied by `mise run cells:generate-inputs`, and read from no other unit.
+# was copied once from the old layer, and is read from no other unit.
 inputs = merge(
   yamldecode(sops_decrypt_file("${get_terragrunt_dir()}/inputs.enc.yaml")),
   {
