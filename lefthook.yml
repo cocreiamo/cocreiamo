@@ -29,8 +29,9 @@ pre-push:
 post-merge:
   jobs:
     - name: remove-what-was-merged
-      run: >-
-        git fetch --prune --quiet;
-        git for-each-ref --format='%(if:equals=[gone])%(upstream:track)%(then)%(refname:short)%(end)' refs/heads
-        | xargs -r -n1 git branch -D;
-        git worktree prune
+      run: mise run git:tidy
+
+post-checkout:
+  jobs:
+    - name: checkout-without-third-party
+      run: mise run worktree:prepare

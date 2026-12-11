@@ -53,3 +53,6 @@ jobs:
           commit-message: "chore(work): the monthly review of the processes and of the risks"
           title: "chore(work): the monthly review of the processes and of the risks"
           body: The review of the month, prepared from the series of measures, the risks, the open work and the decisions. The copilot brings it to the founder in chat.
+defaults:
+  run:
+    shell: bash

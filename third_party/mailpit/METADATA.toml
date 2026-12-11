@@ -3,7 +3,7 @@
 upstream = "https://github.com/axllent/mailpit"
 upstream_ref = "develop"
 upstream_commit = "54c7033a91c7b3d7650507b0af9318dfce462213"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-mailpit"
+fork = "https://github.com/cocreiamo/mailpit"
 fork_ref = "develop"
 fork_commit = "54c7033a91c7b3d7650507b0af9318dfce462213"
 license = "MIT"  # SPDX, read from the upstream licence files kept in this folder

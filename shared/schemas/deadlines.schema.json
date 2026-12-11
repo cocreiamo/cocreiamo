@@ -7,13 +7,21 @@
         "additionalProperties": false,
         "required": ["what", "expires", "renew"],
         "properties": {
-            "what": { "type": "string", "minLength": 1 },
-            "tenant": { "type": "string", "pattern": "^[a-z]+-[a-z]+$" },
-            "expires": {
+            "what": {
                 "type": "string",
-                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                "minLength": 1
             },
-            "renew": { "type": "string", "minLength": 1 }
+            "tenant": {
+                "type": "string",
+                "pattern": "^[a-z]+-[a-z]+$"
+            },
+            "expires": {
+                "$ref": "definitions.schema.json#/definitions/deadline"
+            },
+            "renew": {
+                "type": "string",
+                "minLength": 1
+            }
         }
     }
 }

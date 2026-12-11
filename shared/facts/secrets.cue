@@ -22,6 +22,11 @@ secretSets: {
 	variables: [...#SecretName]
 }
 
+// The one condition under which a job that a pull request can start may enter an Environment: a
+// pull request from a fork cannot satisfy it (decision 2026-12-11-the-plan-enters-its-environment-only-from-this-repository).
+// The workflow writes it and the check of aWorkflowThatChecksAPullRequestHoldsNoSecret reads it from here.
+notFromAFork: "github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'merge_group'"
+
 environments: [string]: #Environment
 environments: {
 	"deploy-sites":  {repository: "cocreiamo", secrets: secretSets.workerDeploy}

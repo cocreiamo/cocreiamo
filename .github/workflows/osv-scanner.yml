@@ -35,3 +35,6 @@ jobs:
         with:
           sarif_file: results.sarif
           category: osv-scanner
+defaults:
+  run:
+    shell: bash
