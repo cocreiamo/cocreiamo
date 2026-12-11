@@ -13,6 +13,14 @@ filegroup(
             "tests/tree/**",
         ],
     ),
+    visibility = ["//visibility:public"],
+)
+
+# The tests that still run outside the sandbox (shared/tests/not-hermetic.toml): the check of the register reads them.
+filegroup(
+    name = "tree_tests",
+    srcs = glob(["tests/tree/**"], allow_empty = True),
+    visibility = ["//visibility:public"],
 )
 
 # The tests that need only their own files and the schemas: hermetic, in the sandbox, run by `mise run test`

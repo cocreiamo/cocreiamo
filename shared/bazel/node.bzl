@@ -6,13 +6,51 @@ load("@npm//:defs.bzl", "npm_link_all_packages")
 # What every test of the monorepo reads at run time besides its own package: the typed core every command imports.
 CORE = "//shared/core:sources"
 
-def node_package(vitest_test, deps = [], core = True):
-    """Declares everything a package with a package.json needs: its links to the npm store, its files and its Vitest run.
+# Every file of the monorepo outside third_party/, by the files of each package: what a test of
+# `tests/repository/` reads. A glob stops at the boundary of a package, so a new package adds its groups here.
+TREE = [
+    "//:files",
+    "//.github/tools:files",
+    "//.github/tools:tree_tests",
+    "//anima:build",
+    "//anima:files",
+    "//architecture:build",
+    "//architecture:files",
+    "//architecture/tools:files",
+    "//infrastructure:build",
+    "//infrastructure:files",
+    "//infrastructure/tools:files",
+    "//infrastructure/tools:tree_tests",
+    "//releases:build",
+    "//releases:files",
+    "//releases/tools:files",
+    "//releases/tools:tree_tests",
+    "//services:files",
+    "//services/build-cache:build",
+    "//services/build-cache:files",
+    "//services/sites:build",
+    "//services/sites:files",
+    "//services/status:build",
+    "//services/status:files",
+    "//shared:build",
+    "//shared:files",
+    "//shared/bazel:files",
+    "//shared/core:files",
+    "//shared/tools:files",
+    "//www:build",
+    "//www:files",
+]
 
-    This one macro replaces the block that every package used to copy by hand. The tests of
-    `tests/tree/` read the whole tree and run tools of the machine, so they are not in the hermetic run;
-    `mise run typed:check` runs them. The test tests/tree/bazel-consistency.test.ts
-    fails on a package that does not call it.
+def node_package(vitest_test, deps = [], core = True):
+    """Declares everything a package with a package.json needs: its links to the npm store, its files and its Vitest runs.
+
+    This one macro replaces the block that every package used to copy by hand. Every test runs in the
+    sandbox with declared inputs (requirement everyTestRunsInTheSandboxWithDeclaredInputs):
+    `npm_test` runs the tests that read only their package, the core and `deps`; `repository_test` runs
+    those of `tests/repository/`, which read the whole tree and declare it, `TREE`. The tests of
+    `tests/tree/` still run tools of the machine or read git, outside the sandbox; each is an exception of
+    `shared/tests/not-hermetic.toml`, which may only shrink, and `mise run typed:check` runs them. The test
+    tests/tree/bazel-consistency.test.ts fails on a package that does not call this macro.
 
     Args:
         vitest_test: the `vitest_test` macro of the workspace's `@npm//<workspace>:vitest/package_json.bzl`.
@@ -27,7 +65,19 @@ def node_package(vitest_test, deps = [], core = True):
             exclude = [
                 "node_modules/**",
                 ".cache/**",
+            ],
+        ),
+        visibility = ["//visibility:public"],
+    )
+    native.filegroup(
+        name = "unit_files",
+        srcs = native.glob(
+            ["**"],
+            exclude = [
+                "node_modules/**",
+                ".cache/**",
                 "tests/tree/**",
+                "tests/repository/**",
             ],
         ),
     )
@@ -37,11 +87,21 @@ def node_package(vitest_test, deps = [], core = True):
             "run",
             "--exclude",
             "tests/tree/**",
+            "--exclude",
+            "tests/repository/**",
         ],
         chdir = native.package_name(),
-        data = [":files", ":node_modules"] + ([CORE] if core else []) + deps,
+        data = [":unit_files", ":node_modules"] + ([CORE] if core else []) + deps,
         size = "medium",
     )
+    if native.glob(["tests/repository/*.test.ts"], allow_empty = True):
+        vitest_test(
+            name = "repository_test",
+            args = ["run", "tests/repository"],
+            chdir = native.package_name(),
+            data = [":node_modules"] + ([CORE] if core else []) + deps + TREE,
+            size = "large",
+        )
 
 def vitest_suite(vitest_test, data = []):
     """Declares the Vitest run of the workspace of this package.

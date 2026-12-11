@@ -1,0 +1,380 @@
+# The tests that do not yet run in the sandbox of Bazel with declared inputs: the exceptions of the
+# requirement everyTestRunsInTheSandboxWithDeclaredInputs (shared/requirements/every-test-runs-in-the-sandbox-with-declared-inputs.sysml).
+# The register may only shrink: an exception is removed with its fix and the ceiling is lowered in the same
+# change; a new test outside the sandbox fails the check. kind: outside (not run by Bazel), escape (a tag
+# that takes a test out of the sandbox), unseen (what the check cannot see, such as a read of the clock).
+# Effort: S a few hours, M about a day, L several days.
+
+ceiling = 53
+
+[[exception]]
+kind = "outside"
+path = ".github/tools/tests/tree/pull-request-fetch.test.ts"
+reads = "git of the machine to build scratch repositories in the temporary folder"
+fix = "pin git as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = ".github/tools/tests/tree/site-contract.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in .github/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/adopted.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/budgets.test.ts"
+reads = "bazelisk of the machine, to export the model"
+fix = "declare the model export target as data instead of calling Bazel from the test"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/caches.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/cells-trial.test.ts"
+reads = "mise, OpenTofu and Terragrunt installed from the network, and git, to run a unit for real"
+fix = "an integration test of the review moment, not of the commit: move it to a job of that moment with the tools pinned in Bazel and the providers mirrored"
+effort = "L: several days"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/cells.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/edge-audit.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/gaps.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/models.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/names.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/pinning.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/pipeline-machine.test.ts"
+reads = "git of the machine, and mise, OpenTofu and Terragrunt, to build scratch repositories in the temporary folder"
+fix = "pin git and mise, OpenTofu and Terragrunt as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/pipeline.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/platform.test.ts"
+reads = "the tasks of mise of the machine"
+fix = "read the mise.toml files as declared data and parse them, without running mise"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/real-names.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/registers.test.ts"
+reads = "bazelisk of the machine, to export the model"
+fix = "declare the model export target as data instead of calling Bazel from the test"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/secrets.test.ts"
+reads = "git ls-files and gitleaks of the machine"
+fix = "list the files from the declared tree and pin gitleaks as a hermetic binary"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/traceability.test.ts"
+reads = "bazelisk of the machine, to export the model"
+fix = "declare the model export target as data instead of calling Bazel from the test"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "infrastructure/tools/tests/tree/units.test.ts"
+reads = "only files of the tree; it passed in a copy of the tree with no .git and only Node on the PATH"
+fix = "a repository_test target in infrastructure/tools/BUILD.bazel (the macro node_package, or its data TREE) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/core/tests/tree/ci.test.ts"
+reads = "cue of the machine, on the workflow vocabulary"
+fix = "pin cue as a hermetic binary of Bazel and declare cue.mod and the CUE packages"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/core/tests/tree/generated.test.ts"
+reads = "cue of the machine, to compare the generated files with the generator"
+fix = "pin cue as a hermetic binary of Bazel"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/core/tests/tree/vet.test.ts"
+reads = "cue of the machine, on every configuration file"
+fix = "pin cue as a hermetic binary of Bazel"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/backup.test.ts"
+reads = "git of the machine to build scratch repositories in the temporary folder"
+fix = "pin git as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/bare-node.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/bazel-consistency.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/branches.test.ts"
+reads = "git of the machine to build scratch repositories in the temporary folder"
+fix = "pin git as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/ci-parallelism.test.ts"
+reads = "git ls-files and the Java of the machine"
+fix = "list the files from the declared tree and take Java from the toolchain of rules_java"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/comments.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/components-show.test.ts"
+reads = "git, bazelisk and target-determinator of the machine, on the real history"
+fix = "an integration test of the CI entry point: feed the pure functions recorded outputs here, and run the real one in its job"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/files.test.ts"
+reads = "git ls-files and actionlint, oxlint, prettier, shellcheck, taplo, typos and zizmor of the machine"
+fix = "pin each tool as a hermetic binary of Bazel (or its npm package from the pnpm lock) and list the files from the declared tree"
+effort = "L: several days"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/flaky.test.ts"
+reads = "the clock: an entry expires on a day, so the same inputs pass today and fail tomorrow"
+fix = "take the day as a declared input (the day of the commit) or run the expiry at the runtime moment, not as a cached test"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/hooks.test.ts"
+reads = "git of the machine and the home folder of the user (the hooks installed there)"
+fix = "give the test its own HOME in TEST_TMPDIR, pin git as a hermetic binary"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/in-house.test.ts"
+reads = "git ls-files, and the clock for the review dates"
+fix = "list the files from the declared tree, and take the day as a declared input"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/lots-contract.test.ts"
+reads = "git of the machine to build scratch repositories in the temporary folder"
+fix = "pin git as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/merge-drivers.test.ts"
+reads = "git of the machine, and cue, to build scratch repositories in the temporary folder"
+fix = "pin git and cue as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/model.test.ts"
+reads = "bazelisk of the machine and the model export of bazel-bin"
+fix = "declare //shared:model_export and the tasks as data; read them from the runfiles"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/naming.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/practice.test.ts"
+reads = "git, gitleaks and the python3 of the machine"
+fix = "replace the Python script it runs (MIGRATION.md), pin gitleaks, list the files from the declared tree"
+effort = "L: several days"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/public-addresses.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/records.test.ts"
+reads = "the adrs tool of the machine, to create records"
+fix = "pin adrs as a hermetic binary of Bazel"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/requirements.test.ts"
+reads = "the model export of bazel-bin, written by another Bazel call and not declared"
+fix = "declare //shared:model_export as data and read it from the runfiles"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/root-tasks.test.ts"
+reads = "git of the machine, and mise, bazelisk, prettier, taplo, trivy and typos, to build scratch repositories in the temporary folder"
+fix = "pin git and mise, bazelisk, prettier, taplo, trivy and typos as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/schemas.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/security-policy.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/set.test.ts"
+reads = "the model export of bazel-bin and git of the machine"
+fix = "declare //shared:model_export as data and pin git"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/text-language.test.ts"
+reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
+fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/trace-fixture-model.test.ts"
+reads = "bazelisk of the machine, to export a fixture model"
+fix = "a model_export target of the fixture, declared as data"
+effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/workflow-rules-by-vendor.test.ts"
+reads = "zizmor of the machine, on wrong workflows"
+fix = "pin zizmor as a hermetic binary of Bazel"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/workflow-tasks.test.ts"
+reads = "git and npx of the machine, on the tasks of mise"
+fix = "read the tasks as declared data; run the npm binaries from the pnpm lock"
+effort = "M: about a day"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/workflows.test.ts"
+reads = "git of the machine, and actionlint, trivy and zizmor, to build scratch repositories in the temporary folder"
+fix = "pin git and actionlint, trivy and zizmor as hermetic binaries of Bazel (http_archive by checksum, as OpenTofu in MODULE.bazel), give the scratch repositories TEST_TMPDIR"
+effort = "M: about a day"
+
+[[exception]]
+kind = "escape"
+path = "shared/bazel/tofu.bzl"
+tag = "requires-network"
+reads = "the network: `tofu init` of each of the eleven units of infrastructure/ downloads the providers it declares"
+fix = "mirror the providers in Bazel (http_file by checksum of the lock file of each unit) and point tofu at the mirror"
+effort = "L: several days"
+
+[[exception]]
+kind = "unseen"
+path = "www/tests/site-files.test.ts"
+reads = "the clock: the expiry of security.txt is compared with today, so the same inputs pass today and fail on a later day while Bazel keeps the cached pass"
+fix = "take the day as a declared input, or move the expiry to the runtime checks of the status service"
+effort = "S: a few hours"

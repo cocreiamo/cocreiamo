@@ -116,7 +116,7 @@ verifies(
 verifies(
     "workIndexEqualsGeneratorOutput",
     () => {
-        // The records of the real tree are checked by tests/tree/work.test.ts.
+        // The records of the real tree are checked by tests/repository/work.test.ts.
         expect(indexFaults([[STEM, GOOD]], false)).toEqual([]);
     },
     () => {

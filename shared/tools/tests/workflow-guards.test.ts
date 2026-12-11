@@ -1,5 +1,5 @@
 // The guard checks of the workflows: what no workflow may do, and what an agent workflow must do.
-// Each check runs on the workflows of this repository (tests/tree/workflow-guards.test.ts) and finds
+// Each check runs on the workflows of this repository (tests/repository/workflow-guards.test.ts) and finds
 // nothing; its companion hands it a deliberately wrong workflow and expects the fault to be named.
 import { expect } from "vitest";
 

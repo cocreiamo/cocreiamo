@@ -9,3 +9,10 @@ js_library(
     ],
     visibility = ["//visibility:public"],
 )
+
+# The files of this package, which the tests that read the whole tree declare (TREE of shared/bazel/node.bzl).
+filegroup(
+    name = "files",
+    srcs = glob(["*"]),
+    visibility = ["//visibility:public"],
+)

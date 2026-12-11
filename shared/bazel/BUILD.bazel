@@ -33,3 +33,10 @@ js_library(
     srcs = ["node_tests_main.mjs"],
     visibility = ["//visibility:public"],
 )
+
+# The files of this package, which the tests that read the whole tree declare (TREE of node.bzl).
+filegroup(
+    name = "files",
+    srcs = glob(["**"]),
+    visibility = ["//visibility:public"],
+)

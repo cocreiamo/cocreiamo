@@ -8,12 +8,12 @@ lockfile = true
 
 [tasks."records:check"]
 description = "Check the decisions, the learnings, the authorisations and the review reports with the shared checks (requirements R17 to R20, R22, R24, R26 of shared/requirements/shared.sysml)"
-# The checks are those of shared/tools/tests/tree/standards.test.ts; RECORDS_ROOT tells them
+# The checks are those of shared/tools/tests/repository/standards.test.ts; RECORDS_ROOT tells them
 # where the records are. The shared tasks take shared/ as their root: the
 # validator they download is kept in shared/.cache/, which the monorepo ignores.
 depends = ["//:typed:install"]
 dir = "{{env.SHARED}}/tools"
-run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED npx --no-install vitest run tests/tree/standards.test.ts -t "R17|R18|R19|R20|R22|R24|R26|closed with a protection|every closed incident"'
+run = 'RECORDS_ROOT={{config_root}} MISE_PROJECT_ROOT=$SHARED npx --no-install vitest run tests/repository/standards.test.ts -t "R17|R18|R19|R20|R22|R24|R26|closed with a protection|every closed incident"'
 
 [tasks."metrics:series-check"]
 description = "Fail when the history of metrics/series.csv ever deleted or changed a line"

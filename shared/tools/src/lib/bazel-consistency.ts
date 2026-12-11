@@ -11,10 +11,16 @@ import { dirname, join } from "node:path";
 
 /** The names a macro of shared/bazel declares in the package that calls it. */
 export const MACRO_TARGETS: Readonly<Record<string, readonly string[]>> = {
-    node_package: ["node_modules", "files", "npm_test"],
+    node_package: [
+        "node_modules",
+        "files",
+        "unit_files",
+        "npm_test",
+        "repository_test",
+    ],
     vitest_suite: ["npm_test"],
     node_tests: [],
-    component: ["files", "component", "tests"],
+    component: ["files", "build", "component", "tests"],
 };
 
 const withoutComments = (text: string): string =>

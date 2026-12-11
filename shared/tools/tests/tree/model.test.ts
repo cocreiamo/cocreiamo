@@ -418,6 +418,7 @@ const CHECKS: Record<string, readonly string[]> = {
     "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
     "mise run typed:check": [
         "typedCodeAndCueAreCheckedAtTheCommitMoment",
+        "everyTestRunsInTheSandboxWithDeclaredInputs",
         "R2",
         "R3",
         "R4",
