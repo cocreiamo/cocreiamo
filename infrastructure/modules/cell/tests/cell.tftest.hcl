@@ -369,7 +369,7 @@ run "test_every_zone_enforces_https_and_modern_tls_detects_violation" {
       plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
     }
     records = {
-      "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "mail.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false }
+      "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "www.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false }
     }
   }
 
@@ -432,7 +432,8 @@ run "an_unnamed_web_name_beside_a_named_one_is_still_refused" {
     }
     records = {
       "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "pages.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false, https_served_by = "the host of the pages, under its own certificate" }
-      "plain-example-0/A/0000000001" = { zone = "plain-example-0", name = "old.example.org", type = "A", content = "192.0.2.2", ttl = 1, proxied = false }
+      "plain-example-0/A/0000000001" = { zone = "plain-example-0", name = "old.example.org", type = "A", content = "192.0.2.2", ttl = 1, proxied = true }
+      "plain-example-0/A/0000000002" = { zone = "plain-example-0", name = "a.old.example.org", type = "A", content = "192.0.2.2", ttl = 1, proxied = true }
     }
   }
 
@@ -462,6 +463,72 @@ run "a_zone_does_not_cover_a_name_two_levels_below" {
     }
     records = {
       "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "a.b.example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = true }
+    }
+  }
+
+  expect_failures = [cloudflare_zone_setting.hsts]
+}
+
+# A name that serves no web page (a mail host, a mail exchanger, a service
+# record) is not visited by a browser, so it does not keep a zone from covering
+# its subdomains (decision 2026-12-11, only the names that serve web pages count).
+run "a_name_that_serves_no_web_page_does_not_refuse_the_zone" {
+  command = plan
+
+  variables {
+    sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
+    }
+    records = {
+      "plain-example-0/A/0000000000"     = { zone = "plain-example-0", name = "example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = true }
+      "plain-example-0/A/0000000001"     = { zone = "plain-example-0", name = "mail.example.org", type = "A", content = "192.0.2.2", ttl = 1, proxied = false }
+      "plain-example-0/CNAME/0000000002" = { zone = "plain-example-0", name = "autoconfig.mail.example.org", type = "CNAME", content = "mail.example.net", ttl = 1, proxied = false }
+      "plain-example-0/MX/0000000003"    = { zone = "plain-example-0", name = "example.org", type = "MX", content = "mail.example.org", ttl = 1, proxied = false, priority = 10 }
+      "plain-example-0/SRV/0000000004"   = { zone = "plain-example-0", name = "_imaps._tcp.example.org", type = "SRV", content = "0 993 mail.example.org", ttl = 1, proxied = false }
+    }
+  }
+
+  assert {
+    condition     = cloudflare_zone_setting.hsts["plain-example-0"].value.strict_transport_security.include_subdomains
+    error_message = "A name that serves no web page does not keep the zone from covering its subdomains."
+  }
+}
+
+# The zone apex serves web pages even when the edge does not answer it: not
+# served over HTTPS by the edge nor named as served by another host, it refuses.
+run "the_apex_not_served_over_https_refuses_the_zone" {
+  command = plan
+
+  variables {
+    sites = {}
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
+    }
+    records = {
+      "plain-example-0/A/0000000000" = { zone = "plain-example-0", name = "example.org", type = "A", content = "192.0.2.1", ttl = 1, proxied = false }
+    }
+  }
+
+  expect_failures = [cloudflare_zone_setting.hsts]
+}
+
+# A name the cell declares as a site serves web pages wherever it lies: a
+# watched site on a name the edge does not serve, and not named as served over
+# HTTPS by its own host, refuses the zone.
+run "a_site_name_not_served_over_https_refuses_the_zone" {
+  command = plan
+
+  variables {
+    sites = {}
+    watched_sites = {
+      plain-example-shop = { repository = "example-shop", hostname = "shop.example.org" }
+    }
+    zones = {
+      plain-example-0 = { name = "example.org", id = "11111111111111111111111111111111", dnssec = "disabled", hsts = { include_subdomains = true, preload = false } }
+    }
+    records = {
+      "plain-example-0/CNAME/0000000000" = { zone = "plain-example-0", name = "shop.example.org", type = "CNAME", content = "shop.example.net", ttl = 1, proxied = false }
     }
   }
 
