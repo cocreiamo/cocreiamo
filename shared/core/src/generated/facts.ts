@@ -1187,7 +1187,7 @@ export const facts = {
         },
         "shared/tools/src/bin/worktrees-tool.ts": {
             purpose:
-                "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
+                "Adds worktrees born without third_party/ and keeps them sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
