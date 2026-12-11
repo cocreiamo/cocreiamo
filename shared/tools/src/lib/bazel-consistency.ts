@@ -74,8 +74,16 @@ export function unresolved(
     const buildFile = join(root, pkg, "BUILD.bazel");
     if (!existsSync(buildFile))
         return `${label}: no BUILD.bazel in ${placeOf(pkg)}`;
+    // `__pkg__` and `__subpackages__` name packages for a visibility, not targets.
+    if (target === "__pkg__" || target === "__subpackages__") return undefined;
     if (target === "" || existsSync(join(root, pkg, target))) return undefined;
-    if (definedTargets(readFileSync(buildFile, "utf8")).has(target))
+    const defined = definedTargets(readFileSync(buildFile, "utf8"));
+    // `npm_link_all_packages(name = "node_modules")` defines `node_modules/<package>` for each npm package it links.
+    const [head = "", ...rest] = target.split("/");
+    if (
+        defined.has(target) ||
+        (rest.length > 0 && head === "node_modules" && defined.has(head))
+    )
         return undefined;
     return `${label}: no target or file ${target} in ${placeOf(pkg)}`;
 }

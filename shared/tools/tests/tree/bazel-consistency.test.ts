@@ -83,6 +83,17 @@ test("the consistency rules detect a violation", () => {
         labelFaults(ROOT, "shared/core", 'x = ["//nowhere:t"]'),
     ).toHaveLength(1);
     expect(labelFaults(ROOT, "shared/core", '# "//nowhere:t"\n')).toEqual([]);
+    // A visibility of a package and the links of its npm packages are names Bazel defines, not files.
+    expect(
+        labelFaults(
+            ROOT,
+            "shared/core",
+            'x = ["//releases:__subpackages__", "//shared/core:__pkg__", ":node_modules/ajv"]',
+        ),
+    ).toEqual([]);
+    expect(
+        labelFaults(ROOT, "shared/core", 'x = [":no_such_target/ajv"]'),
+    ).toHaveLength(1);
     expect(
         translationFaults(
             ["a", "b"],
