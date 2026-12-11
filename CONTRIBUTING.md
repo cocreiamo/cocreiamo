@@ -26,8 +26,8 @@ mise run check
 
 `mise run check` runs everything CI runs, and `mise run format` formats your
 changes. Run `mise run setup` once to install the shared hooks and their
-adapters (`hooks/README.md`). If the repository defines `mise run hooks:install`, run it to check
-your commits and pushes locally.
+adapters (`hooks/README.md`); it installs the git hooks of `lefthook.yml`, which check your commits and
+pushes locally.
 
 Container work uses podman, which needs no daemon and no root. Docker is not
 used.
@@ -47,7 +47,7 @@ used.
 
 The test policy of the repository. Each point names what proves it.
 
-- Logic is TypeScript in strict mode, configuration and wiring are CUE, and YAML and HCL hold no logic; the checks of the typed code run with `mise run typed:check` (`MIGRATION.md`).
+- Logic is TypeScript in strict mode, configuration and wiring are CUE, and YAML and HCL hold no logic; the checks of the typed code run with `mise run typed:check` and its tests with `mise run typed:test` (`MIGRATION.md`).
 - A change that changes behaviour comes with a test that fails without it. A fix comes with the test that would have caught the defect; the reviewer reads this, and no check proves it.
 - A check of the repository is a requirement of the folder's model, with a test named like its verification and a `_detects_violation` companion that feeds it a wrong input (`shared/requirements/requirements-model.md`, rules 5 to 7; checked by `mise run //shared:check`).
 - Every test file is run by a target of its package (`shared/tests/test_test_coverage.py`).

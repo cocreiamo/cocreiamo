@@ -11,6 +11,7 @@ variables {
 
   # A simulated provider cannot import.
   adopted_repositories = []
+  adopted_forks        = []
 }
 
 # Part of R21: a job gets no more than it asks for.
@@ -318,19 +319,19 @@ run "the_audit_archive_environment_admits_only_main_detects_violation" {
   expect_failures = [var.audit_archive_branch]
 }
 
-# Every deploy of a client site, and the publication of the personal site, run
+# Every deploy of a site of a tenant, the personal site included, runs
 # from an Environment of the private monorepo that only the main branch enters,
-# one per site, named by the tenant's codename (ADR-0011) or by its function.
+# one per site, named by the tenant's codename (ADR-0011).
 run "each_private_site_deploy_is_entered_from_main_only" {
   command = plan
 
   assert {
     condition = toset(keys(github_repository_environment.private_site_deploy)) == toset([
+      "deploy-mellow-river",
       "deploy-nimble-harbor",
       "deploy-silver-falcon",
-      "publish-personal-site",
     ])
-    error_message = "There is one Environment per client site, named deploy-<codename>, and one for the personal site."
+    error_message = "There is one Environment per client site, named deploy-<codename>, the personal site included."
   }
 
   assert {
@@ -434,4 +435,30 @@ run "test_every_public_repository_takes_private_vulnerability_reports_detects_vi
   }
 
   expect_failures = [var.private_vulnerability_reporting]
+}
+
+# The forks the organization keeps are declared by the code, each under the
+# name of its upstream (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream),
+# and none is ever destroyed by a plan.
+run "every_fork_is_declared_by_the_code" {
+  command = plan
+
+  assert {
+    condition     = length(github_repository.fork) == 29
+    error_message = "The 29 forks of the organization must be declared."
+  }
+
+  assert {
+    condition     = alltrue([for key, fork in github_repository.fork : fork.name == key])
+    error_message = "A fork must carry the name of its upstream."
+  }
+}
+
+run "no_fork_name_is_a_prefixed_name" {
+  command = plan
+
+  assert {
+    condition     = length([for key in var.forks : key if startswith(key, "anima-")]) == 0
+    error_message = "A fork carries the name of its upstream, never a product prefix."
+  }
 }

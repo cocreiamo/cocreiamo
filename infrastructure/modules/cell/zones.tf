@@ -26,6 +26,33 @@ resource "cloudflare_zone_dnssec" "this" {
   status  = each.value.dnssec
 }
 
+# For each zone, the keys (never the names, ADR 0008) of the web names that a
+# browser told to use HTTPS for every subdomain could not reach. Only a name
+# that serves web pages counts: one the edge answers, the apex, www, or a site
+# of the cell; a mail host or any other name a browser never visits does not
+# (decision 2026-12-11-hsts-for-subdomains-counts-only-the-names-that-serve-web-pages).
+locals {
+  site_names = toset(concat(
+    [for site in var.sites : site.hostname],
+    [for site in var.watched_sites : site.hostname],
+  ))
+  web_names_without_https = {
+    for key, zone in var.zones : key => sort([
+      for record_key, record in var.records : record_key
+      if(
+        record.zone == key && contains(["A", "AAAA", "CNAME"], record.type) && !strcontains(record.name, "_") &&
+        (record.proxied || record.name == zone.name || record.name == "www.${zone.name}" || contains(local.site_names, record.name)) &&
+        record.https_served_by == null && !(
+          record.proxied && (
+            record.name == zone.name ||
+            (endswith(record.name, ".${zone.name}") && !strcontains(trimsuffix(record.name, ".${zone.name}"), "."))
+          )
+        )
+      )
+    ])
+  }
+}
+
 # Every zone tells browsers to come back over HTTPS only, for a year. The edge sends this header itself and replaces the one a site
 # sends, so it is set here and not by what serves the site.
 resource "cloudflare_zone_setting" "hsts" {
@@ -48,19 +75,14 @@ resource "cloudflare_zone_setting" "hsts" {
       condition     = !each.value.preload || each.value.include_subdomains
       error_message = "The browsers' list takes only a zone that covers its subdomains."
     }
-    # A browser told to use HTTPS for every subdomain fails on one that does
-    # not serve it: only names the edge answers, under the edge's certificate,
-    # which covers the zone and one level below it.
+    # A browser told to use HTTPS for every subdomain fails on a web name that
+    # does not serve it: the edge serves a name under its own certificate,
+    # which covers the zone and one level below it. A web name served by
+    # another host under its own certificate is admitted only when its record
+    # names that host: the exception is written, never assumed.
     precondition {
-      condition = !each.value.include_subdomains || alltrue([
-        for record in values(var.records) :
-        record.proxied && (
-          record.name == var.zones[each.key].name ||
-          (endswith(record.name, ".${var.zones[each.key].name}") && !strcontains(trimsuffix(record.name, ".${var.zones[each.key].name}"), "."))
-        )
-        if record.zone == each.key && contains(["A", "AAAA", "CNAME"], record.type)
-      ])
-      error_message = "A zone covers its subdomains only when every name it answers on the web is served by the edge, one level below the zone at most."
+      condition     = !each.value.include_subdomains || length(local.web_names_without_https[each.key]) == 0
+      error_message = "Zone ${each.key} covers its subdomains, but these names that serve web pages (proxied, the apex, www or a site) are neither served by the edge (one level below the zone at most) nor named as served over HTTPS by their own host: ${join(", ", local.web_names_without_https[each.key])}. Proxy each name, or set https_served_by on its record after seeing it answer over HTTPS, or stop covering the subdomains."
     }
   }
 }

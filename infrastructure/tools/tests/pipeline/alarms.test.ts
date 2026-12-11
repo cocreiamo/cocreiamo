@@ -71,13 +71,9 @@ variant(
         mkdirSync(cwd);
         const g = fake({
             root: cwd,
-            env: { GITHUB_REPOSITORY: "x/y", GITHUB_OUTPUT: output },
+            env: { GITHUB_OUTPUT: output },
             respond: (call) =>
-                call.program === "git"
-                    ? { status: 128 }
-                    : call.line.startsWith("gh pr list")
-                      ? { stdout: "[]" }
-                      : undefined,
+                call.program === "git" ? { status: 128 } : undefined,
         });
         expect(
             await driftReport(g.context, [file, "https://run/1"], ALARMS),
@@ -94,7 +90,10 @@ variant(
         expect(record).toContain("# Alarm: a cost or status alarm is raised");
         expect(record).toContain('The heartbeat "status" is down');
         expect(readFileSync(output, "utf8")).toContain(
-            "branch=alarm/2026-12-09",
+            "record=work/2026-12-09-alarm-a-cost-or-status-alarm-is-raised.md",
+        );
+        expect(g.callsOf("git").join("\n")).toContain(
+            "alarm/open:refs/remotes/origin/alarm/open",
         );
     },
     async () => {

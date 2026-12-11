@@ -95,6 +95,7 @@ jobs:
             /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -113,11 +114,13 @@ jobs:
         with:
           working-directory: ${{ inputs.working-directory }}
           folder: ${{ inputs.folder }}
+          pin: ${{ hashFiles('.cache/tools/services/sites/src/lighthouse.ts') }}
       - if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''
         uses: ./.cache/tools/services/sites/lighthouse
         with:
           working-directory: ${{ inputs.working-directory }}
           warm: "true"
+          pin: ${{ hashFiles('.cache/tools/services/sites/src/lighthouse.ts') }}
       - if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -156,6 +159,7 @@ jobs:
             /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -173,6 +177,25 @@ jobs:
         with:
           subject-path: ${{ steps.archive.outputs.path }}
           subject-name: site
+      - if: inputs.attest
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .cache/source
+          persist-credentials: false
+      - if: inputs.attest
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          path: .cache/source/${{ inputs.working-directory }}
+          format: spdx-json
+          output-file: ${{ runner.temp }}/site.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+      - if: inputs.attest
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: ${{ steps.archive.outputs.path }}
+          subject-name: site
+          sbom-path: ${{ runner.temp }}/site.spdx.json
       - uses: ./.cache/tools/services/sites
         with:
           folder: ${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}
@@ -209,6 +232,7 @@ jobs:
             /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -239,6 +263,7 @@ jobs:
             /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -249,3 +274,6 @@ jobs:
           account-id: ${{ secrets.R2_ACCOUNT_ID }}
           access-key-id: ${{ secrets.R2_ACCESS_KEY_ID }}
           secret-access-key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+defaults:
+  run:
+    shell: bash

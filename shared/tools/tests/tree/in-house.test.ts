@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, test } from "vitest";
 import { parse } from "jsonc-parser";
@@ -8,6 +8,8 @@ import { facts } from "../../../core/src/facts.ts";
 import { fitness } from "../../../core/src/testing.ts";
 import {
     componentPaths,
+    entryFileFaults,
+    entryFileOf,
     inHouseFaults,
     type InHouseInput,
 } from "../../src/lib/in-house.ts";
@@ -38,6 +40,47 @@ const real: InHouseInput = {
     entries,
     today,
 };
+
+const ENTRIES = resolve(ROOT, "shared/facts/in-house");
+const entryFiles: Record<string, string> = Object.fromEntries(
+    readdirSync(ENTRIES)
+        .filter((name) => name.endsWith(".cue"))
+        .map((name) => [name, readFileSync(resolve(ENTRIES, name), "utf8")]),
+);
+
+fitness("aRegisterEveryLaneAddsToHoldsOneEntryPerFile", {
+    check: entryFileFaults,
+    conforming: entryFiles,
+    violating: {
+        input: {
+            "schema.cue": "package inhouse\n",
+            "a-x.cue": `package inhouse\n\ninHouse: "a/bin/x.ts": {}\ninHouse: "a/bin/y.ts": {}\n`,
+            "a-z.cue": `package inhouse\n\ninHouse: "a/src/bin/w.ts": {}\n`,
+        },
+        violations: [
+            "a-x.cue holds 2 entries, not one",
+            "a-z.cue holds the entry of a/src/bin/w.ts, which belongs in a-w.cue",
+        ],
+    },
+});
+
+describe("the folder of in-house entries", () => {
+    test("every entry of the facts has its own file", () => {
+        expect(
+            Object.keys(entries)
+                .map(entryFileOf)
+                .filter((name) => !(name in entryFiles)),
+        ).toEqual([]);
+    });
+    test("a file name drops the leading dot and the src and bin folders", () => {
+        expect(entryFileOf(".github/tools/src/bin/worker-smoke.ts")).toBe(
+            "github-tools-worker-smoke.cue",
+        );
+        expect(entryFileOf("services/sites/src/index.ts")).toBe(
+            "services-sites-index.cue",
+        );
+    });
+});
 
 const good: InHouseInput = {
     found: ["a/bin/x.ts"],
@@ -102,6 +145,14 @@ describe("the list of in-house components", () => {
 
     test("the scan finds the Workers of the monorepo", () => {
         expect(real.found).toContain("services/sites/src/index.ts");
-        expect(real.found.length).toBeGreaterThan(80);
+        expect(real.found).toEqual(
+            Object.keys(entries)
+                .filter(
+                    (path) =>
+                        /(^|\/)bin\/[^/]+\.ts$/.test(path) ||
+                        /^services\/[^/]+\/src\/index\.ts$/.test(path),
+                )
+                .toSorted(),
+        );
     });
 });

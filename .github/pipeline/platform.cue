@@ -3,34 +3,47 @@
 // of its Environment and runs the typed tasks of infrastructure/ and of the root.
 package pipeline
 
-import "list"
+import (
+	"list"
+
+	"cocreiamo.dev/monorepo/shared/ci"
+	"cocreiamo.dev/monorepo/shared/facts"
+)
 
 #infrastructure: "infrastructure"
 
-// The second cloud platform is entered by federation, when the Environment has a role for it.
-_cloudSignIn: [
-	#Use & {
-		uses: actions.googleAuth.uses
-		with: {
-			workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}"
-			service_account:            "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"
-		}
-	},
-	#Use & {
-		"if": "vars.AWS_ROLE_ARN != ''"
-		uses: actions.awsCredentials.uses
-		with: {
-			"role-to-assume": "${{ vars.AWS_ROLE_ARN }}"
-			"aws-region":     "eu-central-1"
-		}
-	},
-]
+// The second cloud platform is entered by federation, when the Environment has a role for it. `only` is the
+// condition a step must also meet (the plan signs in only when it has something to plan).
+#CloudSignIn: {
+	only: string | *""
+	steps: [
+		#Use & {
+			if only != "" {"if": only}
+			uses: actions.googleAuth.uses
+			with: {
+				workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}"
+				service_account:            "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"
+			}
+		},
+		#Use & {
+			"if": [if only != "" {"\(only) && vars.AWS_ROLE_ARN != ''"}, "vars.AWS_ROLE_ARN != ''"][0]
+			uses: actions.awsCredentials.uses
+			with: {
+				"role-to-assume": "${{ vars.AWS_ROLE_ARN }}"
+				"aws-region":     "eu-central-1"
+			}
+		},
+	]
+}
+
+_cloudSignIn: (#CloudSignIn & {}).steps
 
 // The artifact of the plan holds encrypted files only: anyone signed in to GitHub can download it.
 _artifact: {for n in ["plan", "apply"] {
 	(n): #Use & {
-		"if": "always()"
-		uses: actions.uploadArtifact.uses
+		_when: string | *"always()"
+		"if":  _when
+		uses:  actions.uploadArtifact.uses
 		with: {
 			name:                   n
 			path:                   "infrastructure/.cache/pipeline/artifact"
@@ -45,44 +58,72 @@ _planArtifact: _artifact.plan
 
 _runnerOfPlatform: "ubuntu-26.04"
 
+// plan.yml: called by ci.yml, whose job `required` waits for it, so a red plan blocks a merge, in the pull request and in
+// the merge queue. It always ends in success or failure; the step `scope` says when there is nothing to plan.
+planReusable: ci.#Reusable & {
+	file:    ".github/workflows/plan.yml"
+	inputs:  {}
+	secrets: {from: "none", names: []}
+}
+
+_planScoped: "steps.scope.outputs.run == 'true'"
+
 _planDownloads: #Downloads & {scope: "plan"}
 
+workflows: "plan": planWorkflow
+
 planWorkflow: #Workflow & {
-	name: "Plan"
+	reusable: planReusable
+	name:     "Plan"
 	about: """
-		Every pull request from a branch of this repository gets a plan of the units it changes and a
-		public summary of it (ADR 0007, 0008): addresses and actions, never a value. The job signs in
-		as the identity that only reads (ADR 0006). A pull request from a fork gets nothing: no plan,
-		no token.
+		Called by `ci.yml`, whose job `required` waits for it: a red plan blocks a merge, in the pull
+		request and in the merge queue. The job enters its Environment only for a pull request from a
+		branch of this repository and in the merge queue, a condition a fork cannot meet; elsewhere it is
+		skipped. When it runs it ends in success or failure; the step `scope` says when there is nothing
+		to plan (a change no plan reads), and the steps after it wait on its answer. A plan of the units a change touches is
+		made with the identity that only reads (ADR 0006, 0007, 0008): addresses and actions, never a
+		value.
 		"""
-	on: pull_request: paths: ["infrastructure/**", ".github/workflows/plan.yml", ".github/actions/install-tools/**"]
+	on:                       {}
 	permissions:              {}
 	defaultsWorkingDirectory: #infrastructure
-	concurrency:              {group: "plan-${{ github.event.pull_request.number }}", cancelInProgress: true}
 	accepts:                  ["self-repository"]
 	jobs: plan: #Job & {
 		name:           "Plan of the changed units"
-		when:           "github.event.pull_request.head.repo.full_name == github.repository"
 		runsOn:         _runnerOfPlatform
 		timeoutMinutes: 10
+		"when":         facts.notFromAFork
 		environment:    "plan"
 		permissions:    {contents: "read", "id-token": "write", "pull-requests": "write"}
 		steps: list.Concat([[
 			harden,
 			#Checkout & {with: {"fetch-depth": 0}},
 			installTools.infrastructure,
-		], _planDownloads.restore, _cloudSignIn, [
-			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.
-			#Run & {env: GITHUB_TOKEN: "${{ github.token }}", run: "mise run pipeline:plan -- --affected"},
-			_planArtifact,
+			// The pipeline is one folder of the monorepo: a change that touches nothing a plan reads has nothing to plan, and the job then succeeds saying so. A doubt runs the plan.
 			#Run & {
-				"if": "always() && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
+				id: "scope"
+				env: {
+					EVENT:           "${{ github.event_name }}"
+					REPOSITORY:      "${{ github.repository }}"
+					HEAD_REPOSITORY: "${{ github.event.pull_request.head.repo.full_name }}"
+					BASE:            "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"
+				}
+				run: "mise run pipeline:check-scope"
+			},
+		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [
+			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.
+			#Run & {"if": _planScoped, env: GITHUB_TOKEN: "${{ github.token }}", run: "mise run pipeline:plan -- --affected"},
+			_planArtifact & {_when: "always() && \(_planScoped)"},
+			#Run & {
+				"if": "always() && github.event_name == 'pull_request' && \(_planScoped) && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
 				env:  {GH_TOKEN: "${{ github.token }}", PULL_REQUEST: "${{ github.event.pull_request.number }}"}
 				run:  "mise run //:pipeline:comment-plan"
 			},
 		]])
 	}
 }
+
+workflows: "apply": applyWorkflow
 
 applyWorkflow: #Workflow & {
 	name: "Apply"
@@ -133,7 +174,7 @@ applyWorkflow: #Workflow & {
 				// The commit before, to see whether this one changes a handover or the permissions of a token.
 				#Checkout & {with: {"fetch-depth": 2}},
 				installTools.infrastructure,
-				#Run & {id: "handover", run: "mise run //:pipeline:detect-handover -- infrastructure"},
+				#Run & {id: "handover", run: "mise run //:pipeline:detect-handover"},
 			], _cloudSignIn, [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				// Who approves (ADR-0021): the maintainer, unless the switch in doors.toml is on, the plan has no
@@ -153,7 +194,7 @@ applyWorkflow: #Workflow & {
 				// What the maintainer reads before approving: addresses and actions.
 				#Run & {
 					"if": "always() && hashFiles('infrastructure/.cache/pipeline/summary.md') != ''"
-					run:  "mise run //:pipeline:summarize -- append .cache/pipeline/summary.md"
+					run:  "mise run //:pipeline:summarize -- append"
 				},
 				_planArtifact,
 			]])
@@ -183,6 +224,8 @@ applyWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "drift": driftWorkflow
 
 driftWorkflow: #Workflow & {
 	name: "Drift"
@@ -219,7 +262,7 @@ driftWorkflow: #Workflow & {
 			], _cloudSignIn, [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				_planArtifact,
-				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found .cache/pipeline/summary.md"},
+				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found"},
 				#Use & {
 					"if": "always() && steps.summary.outputs.found == 'true'"
 					uses: actions.uploadArtifact.uses
@@ -267,13 +310,11 @@ driftWorkflow: #Workflow & {
 					"permission-contents":      "write"
 					"permission-pull-requests": "write"
 				}},
-				// One open pull request at a time: a difference that lasts updates it. The task writes the record and
-				// says the branch; the action commits it signed.
+				// One branch for every drift: the action opens the pull request or updates the open one. The task writes the record.
 				#Run & {
 					id: "record"
 					env: {
-						GH_TOKEN: "${{ github.token }}"
-						RUN:      "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+						RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 					}
 					run: "mise run pipeline:drift-report -- .cache/pipeline/summary.md \"$RUN\""
 				},
@@ -281,7 +322,7 @@ driftWorkflow: #Workflow & {
 					token:          "${{ steps.token.outputs.token }}"
 					"sign-commits": true
 					"add-paths":    "infrastructure/work"
-					branch:         "${{ steps.record.outputs.branch }}"
+					branch:         "drift/open"
 					"commit-message": """
 						chore: record the drift seen on ${{ steps.record.outputs.day }}
 
@@ -317,12 +358,11 @@ driftWorkflow: #Workflow & {
 					"permission-contents":      "write"
 					"permission-pull-requests": "write"
 				}},
-				// One open pull request at a time: an alarm that lasts updates it.
+				// One branch for every alarm: the action opens the pull request or updates the open one. The task writes the record.
 				#Run & {
 					id: "record"
 					env: {
-						GH_TOKEN: "${{ github.token }}"
-						RUN:      "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+						RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 					}
 					run: "mise run pipeline:drift-report -- --alarms .cache/pipeline/alarms.md \"$RUN\""
 				},
@@ -330,7 +370,7 @@ driftWorkflow: #Workflow & {
 					token:          "${{ steps.token.outputs.token }}"
 					"sign-commits": true
 					"add-paths":    "infrastructure/work"
-					branch:         "${{ steps.record.outputs.branch }}"
+					branch:         "alarm/open"
 					"commit-message": """
 						chore: record the alarms raised on ${{ steps.record.outputs.day }}
 
@@ -347,6 +387,8 @@ driftWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "publish": publishWorkflow
 
 publishWorkflow: #Workflow & {
 	name: "Publish"
@@ -375,9 +417,9 @@ publishWorkflow: #Workflow & {
 				harden,
 				checkout,
 				#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
+				#Use & {uses: actions.dockerLogin.uses, with: {registry: "ghcr.io", username: "${{ github.actor }}", password: "${{ github.token }}"}},
 				#Run & {
 					env: {
-						TOKEN:        "${{ github.token }}"
 						SOURCE_IMAGE: "${{ inputs.source }}"
 						TARGET_IMAGE: "${{ inputs.target }}"
 					}
@@ -403,12 +445,12 @@ publishWorkflow: #Workflow & {
 				#Run & {
 					id: "image"
 					env: {
-						TOKEN:        "${{ github.token }}"
 						SOURCE_IMAGE: "${{ inputs.source }}"
 						TARGET_IMAGE: "${{ inputs.target }}"
 					}
 					run: "mise run //:release:describe"
 				},
+				#Use & {uses: actions.dockerLogin.uses, with: {registry: "ghcr.io", username: "${{ github.actor }}", password: "${{ github.token }}"}},
 				#Use & {uses: actions.cosignInstaller.uses},
 				#Run & {
 					name: "Sign the image by its digest, keyless"

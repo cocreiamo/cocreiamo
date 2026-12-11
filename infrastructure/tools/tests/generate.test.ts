@@ -19,11 +19,21 @@ import {
 } from "../src/generate/pending.ts";
 import {
     children,
-    modelOf,
     referenced,
     thresholds,
     verifications,
+    type Element,
 } from "../src/model.ts";
+
+/** The elements of an export, by id (an element may sit in a `payload`). */
+const modelOf = (exported: readonly unknown[]): Map<string, Element> =>
+    new Map(
+        exported.map((entry) => {
+            const record = entry as { payload?: Element } & Element;
+            const element = record.payload ?? record;
+            return [element["@id"], element];
+        }),
+    );
 
 test("the index of the ADRs has one line per record, in the order of their numbers", () => {
     const text = renderAdrIndex({
@@ -196,10 +206,10 @@ test("the model reader follows the relationships of an export and reads a bound 
                 (e) => e.declaredName,
             ),
     ).toEqual(["limit"]);
-    expect(thresholds(model).get("maxStart")?.get("limit")).toEqual([
-        180,
-        null,
-    ]);
+    expect(thresholds(model).get("maxStart")?.get("limit")).toEqual({
+        value: 180,
+        unit: null,
+    });
     expect([...verifications(model).keys()]).toEqual(["test_x"]);
     expect(requirement && referenced(model, requirement)).toBeUndefined();
 });

@@ -133,6 +133,7 @@ const GENERATED_PREFIXES = [
     ".claude/",
     ".github/workflows/",
     ".github/zizmor.yml",
+    "copy.bara.sky",
     ".github/tools/src/generated/",
     "shared/core/src/generated/",
     "infrastructure/tools/src/generated/",
@@ -349,7 +350,7 @@ export function uncovered(root: string, typedCheck: string): string[] {
             folder !== null && existsSync(join(folder, "BUILD.bazel"))
                 ? readFileSync(join(folder, "BUILD.bazel"), "utf8")
                 : "";
-        if (!/(?:_test|_suite)\(/.test(build))
+        if (!/(?:_test|_suite|node_package)\(/.test(build))
             missing.push(relative(root, path));
     }
     return missing;
@@ -362,7 +363,7 @@ function typedCheckRun(root: string): string {
             readFileSync(join(root, "mise.toml"), "utf8"),
         ) as { tasks: Tasks }
     ).tasks;
-    return JSON.stringify(tasks["typed:check"]?.run ?? "");
+    return JSON.stringify(tasks["typed:test"]?.run ?? "");
 }
 
 verifies(

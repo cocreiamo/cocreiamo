@@ -9,6 +9,8 @@ import (
 
 _concurrencyByRequest: ci.#Concurrency & {cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
 
+workflows: "pull-request": pullRequestWorkflow
+
 pullRequestWorkflow: #Workflow & {
 	name: "pull-request"
 	about: """
@@ -40,6 +42,8 @@ pullRequestWorkflow: #Workflow & {
 	}
 }
 
+workflows: "labeler": labelerWorkflow
+
 labelerWorkflow: #Workflow & {
 	name: "Labeler"
 	about: """
@@ -57,6 +61,8 @@ labelerWorkflow: #Workflow & {
 	}
 }
 
+workflows: "scorecard": scorecardWorkflow
+
 scorecardWorkflow: #Workflow & {
 	name:        "Scorecard"
 	about:       "OpenSSF Scorecard of the monorepo, on a push to main and weekly."
@@ -68,6 +74,8 @@ scorecardWorkflow: #Workflow & {
 		steps:          [harden, checkout, #Use & {uses: actions.scorecard.uses, with: {results_file: "results.sarif", results_format: "sarif", publish_results: true}}]
 	}
 }
+
+workflows: "codeql": codeqlWorkflow
 
 codeqlWorkflow: #Workflow & {
 	name:        "CodeQL"
@@ -87,6 +95,8 @@ codeqlWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "osv-scanner": osvScannerWorkflow
 
 osvScannerWorkflow: #Workflow & {
 	name: "OSV scanner"
@@ -109,6 +119,8 @@ osvScannerWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "fuzzing": fuzzingWorkflow
 
 fuzzingWorkflow: #Workflow & {
 	name: "Fuzzing"
@@ -145,7 +157,9 @@ fuzzingWorkflow: #Workflow & {
 	}
 }
 
-_trivyDownloads: #Downloads & {scope: "trivy", names: ["npm"]}
+_trivyDownloads: #Downloads & {scope: "trivy", names: ["npm", "trivy"]}
+
+workflows: "trivy": trivyWorkflow
 
 trivyWorkflow: #Workflow & {
 	name: "Trivy"
@@ -170,14 +184,16 @@ trivyWorkflow: #Workflow & {
 		steps: list.Concat([[
 			harden,
 			checkout,
-			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
+			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java trivy"}},
 		], _trivyDownloads.restore, [
-			// The image of the version pinned in mise.toml, by digest.
-			#Run & {env: TRIVY_IMAGE: images.trivy.ref, run: "mise run //:trivy:scan"},
+			// The Trivy pinned in mise.toml: the action that wraps it installs it through a second action the organization does not allow.
+			#Run & {run: "mise run //:trivy:scan"},
 			#Use & {"if": "${{ !cancelled() }}", uses: actions.uploadSarif.uses, with: {sarif_file: "trivy.sarif", category: "trivy-config"}},
 		], _trivyDownloads.save])
 	}
 }
+
+workflows: "zap": zapWorkflow
 
 zapWorkflow: #Workflow & {
 	name: "ZAP baseline"
@@ -222,6 +238,8 @@ zapWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "interfaces": interfacesWorkflow
 
 interfacesWorkflow: #Workflow & {
 	name: "Interfaces"

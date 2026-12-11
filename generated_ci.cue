@@ -8,38 +8,8 @@ import (
 	"cocreiamo.dev/monorepo/services"
 )
 
-// Every workflow of .github/workflows that is generated, by its file name without the extension.
-_workflows: {
-	"pull-request":   pipeline.pullRequestWorkflow
-	labeler:          pipeline.labelerWorkflow
-	scorecard:        pipeline.scorecardWorkflow
-	codeql:           pipeline.codeqlWorkflow
-	"osv-scanner":    pipeline.osvScannerWorkflow
-	fuzzing:          pipeline.fuzzingWorkflow
-	trivy:            pipeline.trivyWorkflow
-	zap:              pipeline.zapWorkflow
-	interfaces:       pipeline.interfacesWorkflow
-	check:            pipeline.checkWorkflow
-	ci:               pipeline.ciWorkflow
-	coverage:         pipeline.coverageWorkflow
-	weekly:           pipeline.weeklyWorkflow
-	"www-site":       pipeline.wwwSiteWorkflow
-	site:             pipeline.siteWorkflow
-	backup:           pipeline.backupWorkflow
-	mirror:           pipeline.mirrorWorkflow
-	updates:          pipeline.updatesWorkflow
-	readiness:        pipeline.readinessWorkflow
-	"audit-log":      pipeline.auditLogWorkflow
-	promote:          pipeline.promoteWorkflow
-	plan:             pipeline.planWorkflow
-	apply:            pipeline.applyWorkflow
-	drift:            pipeline.driftWorkflow
-	publish:          pipeline.publishWorkflow
-	due:              pipeline.dueWorkflow
-	review:           pipeline.reviewWorkflow
-	"metrics-series": pipeline.metricsSeriesWorkflow
-	for name, w in pipeline.deployWorkflows {"deploy-\(name)": w}
-}
+// Every workflow of .github/workflows that is generated, as each file of .github/pipeline declares it.
+_workflows: pipeline.workflows
 
 // What GitHub's own schema says of each, evaluated with the registry so a wrong value fails `cue vet`.
 rendered: {for name, w in _workflows {(name): w.rendered}}
@@ -103,7 +73,7 @@ generated: ".github/zizmor.yml": {
 	pins: {}
 	content: rules: {
 		for rule in ["self-repository", "secrets-inherit", "github-app"] {
-			(rule): ignore: [for name, w in _workflows if list.Contains(w.accepts, rule) {"\(name).yml"}]
+			(rule): ignore: list.SortStrings([for name, w in _workflows if list.Contains(w.accepts, rule) {"\(name).yml"}])
 		}
 	}
 }

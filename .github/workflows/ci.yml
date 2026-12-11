@@ -28,6 +28,7 @@ jobs:
       - affected
       - links
       - vulnerabilities
+      - plan
       - folders
       - whole-tree
       - www-site
@@ -41,7 +42,13 @@ jobs:
       - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}
-          allowed-skips: ${{ (github.event_name != 'pull_request' || github.base_ref == 'main') && 'folders, whole-tree, www-site' || 'folders, whole-tree, www-site, root, links, vulnerabilities' }}
+          allowed-skips: ${{ (github.event_name != 'pull_request' || github.base_ref == 'main') && 'folders, whole-tree, www-site, plan' || 'folders, whole-tree, www-site, plan, root, links, vulnerabilities' }}
+  plan:
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    uses: ./.github/workflows/plan.yml
   changes:
     permissions:
       contents: read
@@ -120,9 +127,9 @@ jobs:
     with:
       timeout-minutes: 5
       mise-version: 2026.11.16
-      folder: shared
-      task: test
-      arguments: --shard=${{ matrix.shard }}/4
+      folder: .
+      task: typed:test
+      arguments: --shard=${{ matrix.shard }}/8
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
     strategy:
@@ -133,6 +140,10 @@ jobs:
           - 2
           - 3
           - 4
+          - 5
+          - 6
+          - 7
+          - 8
   www-site:
     if: contains(fromJSON(needs.changes.outputs.components), 'www')
     needs:
@@ -147,3 +158,6 @@ jobs:
       attest: true
       status: true
     secrets: inherit
+defaults:
+  run:
+    shell: bash

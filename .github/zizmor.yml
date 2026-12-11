@@ -6,24 +6,24 @@
 rules:
   self-repository:
     ignore:
-      - interfaces.yml
+      - apply.yml
+      - audit-log.yml
       - check.yml
       - ci.yml
       - coverage.yml
-      - weekly.yml
-      - www-site.yml
-      - site.yml
-      - readiness.yml
-      - audit-log.yml
-      - plan.yml
-      - apply.yml
-      - drift.yml
-      - due.yml
-      - review.yml
-      - metrics-series.yml
       - deploy-build-cache.yml
       - deploy-sites.yml
       - deploy-status.yml
+      - drift.yml
+      - due.yml
+      - interfaces.yml
+      - metrics-series.yml
+      - plan.yml
+      - readiness.yml
+      - review.yml
+      - site.yml
+      - weekly.yml
+      - www-site.yml
   secrets-inherit:
     ignore:
       - ci.yml

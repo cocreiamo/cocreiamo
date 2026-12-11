@@ -8,6 +8,7 @@
 package pipeline
 
 import (
+	"list"
 
 	"cue.dev/x/githubactions"
 
@@ -15,8 +16,7 @@ import (
 	"cocreiamo.dev/monorepo/shared/facts"
 )
 
-#Pin: =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$" | =~"^\\./\\.github/actions/[a-z-]+$" | #SiteTool
-
+#Pin:      =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$" | =~"^\\./\\.github/actions/[a-z-]+$" | #SiteTool
 // The actions of services/sites, which the reusable workflow of the sites checks out beside the site (at the commit of the run, or the one a caller of another repository pins).
 #SiteTool: =~"^\\./\\.cache/tools/services/sites(/[a-z]+)?$"
 #Task:     =~"^mise run (//[a-z./-]*:)?[a-z][a-z0-9:_-]*( -- .*)?$"
@@ -75,6 +75,16 @@ environmentOf: {for name, _ in facts.environments {(name): name}}
 	outputs: [string]: string
 	defaultsWorkingDirectory?: string
 	steps:                     [#Step, ...#Step]
+	// A job that may write attestations releases an artefact: it attests both its provenance and its bill
+	// of materials, itself or through the composite action of the Workers
+	// (requirement releasedArtefactsCarryProvenanceAndBillOfMaterials).
+	_uses: [for s in steps if s.uses != _|_ {s.uses}]
+	if permissions.attestations != _|_ if permissions.attestations == "write" {
+		_attested: {provenance: true, billOfMaterials: true} & {
+			provenance:      list.Contains(_uses, actions.attestBuildProvenance.uses) || list.Contains(_uses, attestWorker)
+			billOfMaterials: (list.Contains(_uses, actions.attest.uses) && list.Contains(_uses, actions.sbom.uses)) || list.Contains(_uses, attestWorker)
+		}
+	}
 	out: {
 		if name != _|_ {"name": name}
 		"runs-on":         runsOn
@@ -91,6 +101,9 @@ environmentOf: {for name, _ in facts.environments {(name): name}}
 		"steps": steps
 	}
 }
+
+// The composite action that bundles a Worker and attests its provenance and its bill of materials.
+attestWorker: "./.github/actions/attest-worker"
 
 // The step every job starts with.
 harden: #Use & {uses: actions.hardenRunner.uses, with: "egress-policy": "audit"}
@@ -172,10 +185,17 @@ installTools: {for folder in ["root", "infrastructure"] {
 		"name":        name
 		"on":          on
 		"permissions": permissions
-		if defaultsWorkingDirectory != _|_ {"defaults": run: "working-directory": defaultsWorkingDirectory}
+		// A step with no shell runs as `bash -e {0}`, without pipefail; only `bash` runs as `bash -eo pipefail {0}`.
+		"defaults": run: {
+			"shell": "bash"
+			if defaultsWorkingDirectory != _|_ {"working-directory": defaultsWorkingDirectory}
+		}
 		if concurrency != _|_ {"concurrency": concurrency.out}
 		"jobs": {for k, j in jobs {(k): j.out}}
 	}
 	// What GitHub's own schema says of the result.
 	rendered: githubactions.#Workflow & out
 }
+
+// Every workflow that is generated, by its file name without the extension: each file of this package declares its own beside its definition (requirement aRegisterEveryLaneAddsToHoldsOneEntryPerFile), so two changes that add different workflows never edit the same line.
+workflows: [string]: #Workflow

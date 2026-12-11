@@ -19,8 +19,8 @@ checkReusable: ci.#Reusable & {
 		"write-output":       {type: "boolean", description: "Whether the lines the task prints, as name=value, are the outputs of this workflow", default: false}
 		"mise-version":       {type: "string", description: "Exact version of mise to set up", required: true}
 		"cache-path":         {type: "string", description: "Directory to cache between runs; empty for no cache", default: ""}
-		"cache-key-file":     {type: "string", description: "File that holds the variable the cache key comes from", default: "mise.toml"}
-		"cache-key-variable": {type: "string", description: "Name of the `NAME = \"value\"` line of that file whose value is the cache key", default: ""}
+		"cache-key-file":     {type: "string", description: "File whose hash is the end of the cache key (the pin of the tool is in it)", default: "mise.toml"}
+		"cache-key-variable": {type: "string", description: "Name of the cache: the start of its key, as the pinned variable it holds the tool of", default: ""}
 		"timeout-minutes":    {type: "number", description: "The budget of the commit moment on this machine class, in minutes; the job fails beyond it", default: 360}
 	}
 	secrets: {from: "none", names: []}
@@ -32,6 +32,8 @@ _onDefaultBranch: "(github.event_name == 'push' || github.event_name == 'workflo
 _cacheKey: "${{ runner.os }}-${{ runner.arch }}"
 
 _checkDownloads: #Downloads & {scope: "${{ inputs.folder }}-${{ inputs.task }}"}
+
+workflows: "check": checkWorkflow
 
 checkWorkflow: #Workflow & {
 	reusable: checkReusable
@@ -66,8 +68,7 @@ checkWorkflow: #Workflow & {
 			harden,
 			#Use & {uses: actions.checkout.uses, with: {"fetch-depth": 0, "persist-credentials": false}},
 			#Use & {uses: "./.github/actions/install-tools", with: {folder: "${{ inputs.folder }}", "mise-version": "${{ inputs.mise-version }}"}},
-			#Run & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", id: "key", env: {KEY_FILE: "${{ inputs.cache-key-file }}", KEY_VARIABLE: "${{ inputs.cache-key-variable }}"}, run: "mise run //:ci:cache-key"},
-			#Use & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", uses: actions.cache.uses, with: {path: "${{ inputs.cache-path }}", key: "cache-${{ inputs.cache-key-variable }}-${{ steps.key.outputs.value }}"}},
+			#Use & {"if": "inputs.cache-path != '' && inputs.cache-key-variable != ''", uses: actions.cache.uses, with: {path: "${{ inputs.cache-path }}", key: "cache-${{ inputs.cache-key-variable }}-${{ hashFiles(inputs.cache-key-file) }}"}},
 			// The exports of the model fixtures of the tests (`.cache/model-exports`): each is a run of the pilot of tens of seconds on a loaded runner, and each file is named by the digest of every input of its export, so a stale entry is never read, only unused.
 			#Use & {id: "exports-restore", uses: actions.cacheRestore.uses, with: {
 				path:           ".cache/model-exports"
@@ -102,14 +103,16 @@ checkWorkflow: #Workflow & {
 }
 
 // The jobs of ci.yml that a change may skip, and those only the full CI runs (downloads.cue).
-_skippable: "folders, whole-tree, www-site"
+_skippable: "folders, whole-tree, www-site, plan"
 _fullOnly:  [for name, _ in ciWorkflow.jobs if !list.Contains(stacked.ci, name) {name}]
 // The speed rule of a job of the folders (the threshold maxCommitMomentSeconds of the model); a job never gets a larger budget: a suite longer than it is split into parallel jobs.
 _folderMinutes: 5
-// The parallel jobs the tests of shared/ are split into, so that each fits _folderMinutes.
-_sharedTestShards: 4
+// The parallel jobs the tests of the typed code are split into, so that each fits _folderMinutes (decision 2026-12-11-flow-without-hotspots).
+_typedTestShards: 8
 
 _ciConcurrency: ci.#Concurrency & {group: "ci-${{ github.event.pull_request.number || github.sha }}", cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
+
+workflows: "ci": ciWorkflow
 
 ciWorkflow: #Workflow & {
 	name: "ci"
@@ -137,12 +140,17 @@ ciWorkflow: #Workflow & {
 			"when":         "always()"
 			timeoutMinutes: 5
 			permissions:    {}
-			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "folders", "whole-tree", "www-site"]
+			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "plan", "folders", "whole-tree", "www-site"]
 			steps: [
 				harden,
 				// A skipped job is a component the change did not reach.
 				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "${{ (\(fullRun)) && '\(_skippable)' || '\(_skippable), \(strings.Join(_fullOnly, ", "))' }}"}},
 			]
+		}
+		// The plan of the units a change touches (plan.yml): it succeeds saying so when there is nothing to plan, so a red plan is the only reason it blocks. It runs in the merge queue too; a pull request from a fork and a push skip it.
+		plan: #Call & {
+			reusable:    planReusable
+			permissions: {contents: "read", "id-token": "write", "pull-requests": "write"}
 		}
 		// The components and the test targets the change affects, from one comparison; a change that cannot be compared (the first push) affects every component and every test.
 		changes: #Check & {
@@ -181,13 +189,13 @@ ciWorkflow: #Workflow & {
 				"timeout-minutes":    _folderMinutes
 			}
 		}
-		// The tests of shared/ (its `test` task) read the model and files of the whole tree, which no change of another folder names, so every change runs them, without waiting for `changes`. One run is longer than the budget of a folder job, so vitest splits the test files across parallel jobs (`--shard`).
+		// The tests of the typed code of every workspace (`typed:test`) read the model and files of the whole tree, which no change of another folder names, so every change runs them, without waiting for `changes`, and `root` does not run them again. One run is longer than the budget of a folder job, so vitest splits the test files of each workspace across parallel jobs (`--shard`).
 		"whole-tree": #Check & {
-			strategy: {matrix: shard: list.Range(1, _sharedTestShards+1, 1)}
+			strategy: {matrix: shard: list.Range(1, _typedTestShards+1, 1)}
 			with: {
-				folder:               "shared"
-				task:                 "test"
-				arguments:            "--shard=${{ matrix.shard }}/\(_sharedTestShards)"
+				folder:               "."
+				task:                 "typed:test"
+				arguments:            "--shard=${{ matrix.shard }}/\(_typedTestShards)"
 				"cache-path":         "shared/.cache/sysml-pilot"
 				"cache-key-variable": "SYSML_PILOT_VERSION"
 				"timeout-minutes":    _folderMinutes
@@ -204,6 +212,8 @@ ciWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "coverage": coverageWorkflow
 
 coverageWorkflow: #Workflow & {
 	name: "Coverage"
@@ -223,6 +233,8 @@ coverageWorkflow: #Workflow & {
 		architecture:   #Check & {with: {folder: "architecture", task: "test-coverage", "timeout-minutes": 10}}
 	}
 }
+
+workflows: "weekly": weeklyWorkflow
 
 weeklyWorkflow: #Workflow & {
 	name: "Weekly"
@@ -265,6 +277,8 @@ siteReusable: ci.#Reusable & {
 	secrets: {from: "environment", names: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]}
 }
 
+workflows: "www-site": wwwSiteWorkflow
+
 wwwSiteWorkflow: #Workflow & {
 	name: "Company site by hand"
 	about: """
@@ -297,19 +311,26 @@ _siteDirectory:     "${{ inputs.working-directory }}"
 _siteFolder:        "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) }}"
 _siteHeaders:       "${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}"
 _siteHasBudgets:    "hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''"
+_siteToolsPath:     ".cache/tools"
 
-// The actions of services/sites, from the commit of the run or the one a caller of another repository pins. Only what a site's job reads is fetched: the actions, the typed command and the one file of the shared core it starts programs with.
+// hashFiles reads only paths relative to the workspace, so the key of the Lighthouse cache is hashed here, where the
+// path of the tools is known, and not in the action from its own absolute path.
+_siteLighthousePin: "${{ hashFiles('\(_siteToolsPath)/services/sites/src/lighthouse.ts') }}"
+
+// The actions of services/sites, from the commit of the run or the one a caller of another repository pins. Only what a site's job reads is fetched: the actions, the typed command, the root package.json and lock that npm ci reads as one workspace, and the one file of the shared core it starts programs with.
 _siteTools: #Use & {
 	uses: actions.checkout.uses
 	with: {
 		repository:                  "cocreiamo/cocreiamo"
 		ref:                         "${{ inputs.tools-ref || github.sha }}"
-		path:                        ".cache/tools"
-		"sparse-checkout":           "/.node-version\n/package.json\n/package-lock.json\n/services/sites/\n/shared/core/src/process.ts\n"
+		path:                        _siteToolsPath
+		"sparse-checkout":           "/.node-version\n/package.json\n/package-lock.json\n/services/sites/\n/shared/core/package.json\n/shared/core/src/process.ts\n"
 		"sparse-checkout-cone-mode": false
 		"persist-credentials":       false
 	}
 }
+
+workflows: "site": siteWorkflow
 
 siteWorkflow: #Workflow & {
 	reusable: siteReusable
@@ -346,9 +367,9 @@ siteWorkflow: #Workflow & {
 					hosts:   "${{ inputs.hosts != '' && hashFiles(format('{0}/{1}', inputs.working-directory, inputs.hosts)) != '' && format('{0}/{1}', inputs.working-directory, inputs.hosts) || '' }}"
 				}},
 				// The budgets run once, on a pull request alone.
-				#Use & {"if": "\(_siteIsPullRequest) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, folder: "${{ inputs.folder }}"}},
+				#Use & {"if": "\(_siteIsPullRequest) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, folder: "${{ inputs.folder }}", pin: _siteLighthousePin}},
 				// The default branch is the only one that saves the cache of the tool, so it fills it when it is empty.
-				#Use & {"if": "\(_siteIsRelease) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, warm: "true"}},
+				#Use & {"if": "\(_siteIsRelease) && \(_siteHasBudgets)", uses: "./.cache/tools/services/sites/lighthouse", with: {"working-directory": _siteDirectory, warm: "true", pin: _siteLighthousePin}},
 				// What is published is what was built: the job that publishes builds nothing.
 				#Use & {"if": _siteIsRelease, uses: actions.uploadArtifact.uses, with: {
 					name:                   "site"
@@ -374,6 +395,20 @@ siteWorkflow: #Workflow & {
 				#Use & {uses: actions.downloadArtifact.uses, with: {name: "site", path: _siteDirectory}},
 				#Use & {id: "archive", "if": "inputs.attest", uses: "./.cache/tools/services/sites/archive", with: folder: _siteFolder},
 				#Use & {"if": "inputs.attest", uses: actions.attestBuildProvenance.uses, with: {"subject-path": "${{ steps.archive.outputs.path }}", "subject-name": "site"}},
+				// The bill of materials of what builds the site, from its lock file at the commit published, beside the provenance (releasedArtefactsCarryProvenanceAndBillOfMaterials).
+				#Use & {"if": "inputs.attest", uses: actions.checkout.uses, with: {path: ".cache/source", "persist-credentials": false}},
+				#Use & {"if": "inputs.attest", uses: actions.sbom.uses, with: {
+					path:                    ".cache/source/${{ inputs.working-directory }}"
+					format:                  "spdx-json"
+					"output-file":           "${{ runner.temp }}/site.spdx.json"
+					"upload-artifact":       false
+					"upload-release-assets": false
+				}},
+				#Use & {"if": "inputs.attest", uses: actions.attest.uses, with: {
+					"subject-path": "${{ steps.archive.outputs.path }}"
+					"subject-name": "site"
+					"sbom-path":    "${{ runner.temp }}/site.spdx.json"
+				}},
 				#Use & {uses: "./.cache/tools/services/sites", with: {
 					folder:              _siteFolder
 					headers:             _siteHeaders

@@ -2,9 +2,8 @@
 import { readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 
-import { capture, main } from "../../../../shared/core/src/index.ts";
+import { capture, main, sysml } from "../../../../shared/core/src/index.ts";
 import { marks, matrixText, modelFaults } from "../model-sources.ts";
-import { readModel, sources } from "../sysml.ts";
 
 await main(() => {
     const root = resolve(process.cwd());
@@ -21,13 +20,13 @@ await main(() => {
         ],
         { cwd: top },
     );
-    const model = readModel(
+    const model = sysml.elementsOf(
         join(top, "bazel-bin", "architecture", "model_export.json"),
     );
     if (process.argv[2] === "matrix") {
         console.log(
             matrixText(
-                sources(model),
+                sysml.sources(model),
                 marks(model, "Applicability"),
                 marks(model, "Example"),
             ),
