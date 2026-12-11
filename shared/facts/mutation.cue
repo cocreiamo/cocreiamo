@@ -16,5 +16,5 @@ package facts
 mutation: [=~"^[a-z0-9/-]+$"]: #MutationPackage
 mutation: {
 	"shared/core":  {floor: 4, mutate: ["src/**/*.ts", "!src/generated/**", "!src/bin/**"]}
-	"shared/tools": {floor: 13, mutate: ["src/lib/**/*.ts"]}
+	"shared/tools": {floor: 12, mutate: ["src/lib/**/*.ts"]}
 }

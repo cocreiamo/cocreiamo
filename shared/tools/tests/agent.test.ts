@@ -1,8 +1,6 @@
-// The agent port (requirement agentTasksRunBehindOneAdapter): every task of shared/agents/tasks is read
-// into one shape, and the adapter of Claude Code runs it headless with only the tools that read.
-import { readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
-
+// The agent port (requirement agentTasksRunBehindOneAdapter): a task is read into one shape, and the adapter
+// of Claude Code runs it headless with only the tools that read. The real tasks of shared/agents/tasks are
+// read by tests/tree/agent-tasks.test.ts, outside the hermetic run.
 import { describe, expect, test } from "vitest";
 
 import { fakeRunner } from "../../core/tests/fake-runner.ts";
@@ -10,13 +8,10 @@ import {
     ADAPTERS,
     claudeCode,
     claudeCodeArguments,
-    loadTask,
     MODEL,
     parseTask,
 } from "../src/lib/agent.ts";
 
-const MONOREPO = resolve(import.meta.dirname, "..", "..", "..");
-const TASKS = join(MONOREPO, "shared", "agents", "tasks");
 const task = parseTask(
     "review",
     "review.md",
@@ -25,15 +20,6 @@ const task = parseTask(
 
 describe("the agent port", () => {
     test("test_agent_tasks_run_behind_one_adapter", () => {
-        const names = readdirSync(TASKS)
-            .filter((file) => file.endsWith(".md"))
-            .map((file) => file.slice(0, -3));
-        expect(names).toContain("review");
-        for (const name of names) {
-            const loaded = loadTask(MONOREPO, name);
-            expect(loaded.access, name).toBe("read");
-            expect(loaded.prompt.length, name).toBeGreaterThan(0);
-        }
         expect(Object.keys(ADAPTERS)).toEqual(["claude-code"]);
 
         const args = claudeCodeArguments(task);
