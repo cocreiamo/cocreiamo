@@ -145,7 +145,7 @@ fuzzingWorkflow: #Workflow & {
 	}
 }
 
-_trivyDownloads: #Downloads & {scope: "trivy", names: ["npm"]}
+_trivyDownloads: #Downloads & {scope: "trivy", names: ["npm", "trivy"]}
 
 trivyWorkflow: #Workflow & {
 	name: "Trivy"
@@ -170,10 +170,10 @@ trivyWorkflow: #Workflow & {
 		steps: list.Concat([[
 			harden,
 			checkout,
-			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java"}},
+			#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, cache: false, install_args: "node java trivy"}},
 		], _trivyDownloads.restore, [
-			// The image of the version pinned in mise.toml, by digest.
-			#Run & {env: TRIVY_IMAGE: images.trivy.ref, run: "mise run //:trivy:scan"},
+			// The Trivy pinned in mise.toml: the action that wraps it installs it through a second action the organization does not allow.
+			#Run & {run: "mise run //:trivy:scan"},
 			#Use & {"if": "${{ !cancelled() }}", uses: actions.uploadSarif.uses, with: {sarif_file: "trivy.sarif", category: "trivy-config"}},
 		], _trivyDownloads.save])
 	}

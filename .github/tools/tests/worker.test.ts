@@ -1,19 +1,10 @@
-import { readFileSync, rmSync, statSync } from "node:fs";
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-
 import { describe, expect, test } from "vitest";
 
 import {
     askOnce,
     isStatusDocument,
     parseWorker,
-    removeSecretsFile,
-    rollbackNotice,
-    secretsFile,
     smoke,
-    writeSecretsFile,
     type Ask,
     type Reply,
 } from "../src/worker.ts";
@@ -113,28 +104,5 @@ describe("the Workers", () => {
         expect(() => parseWorker("nobody")).toThrow(
             /the Workers are build-cache, sites, status/,
         );
-        expect(rollbackNotice("sites")).toContain("smoke test of sites failed");
-    });
-});
-
-describe("the secrets of the storage", () => {
-    const values = {
-        R2_ACCOUNT_ID: "a",
-        R2_PARENT_ACCESS_KEY_ID: "b",
-        R2_PARENT_SECRET_ACCESS_KEY: 'c"d',
-    };
-
-    test("are written as JSON, so no character of a value is expanded", () => {
-        expect(JSON.parse(secretsFile(values))).toEqual(values);
-    });
-
-    test("go to a file only this user reads, removed afterwards", () => {
-        const directory = mkdtempSync(join(tmpdir(), "worker-"));
-        const file = writeSecretsFile(values, directory);
-        expect(statSync(file).mode & 0o777).toBe(0o600);
-        expect(readFileSync(file, "utf8")).toBe(secretsFile(values));
-        removeSecretsFile(file);
-        expect(() => statSync(file)).toThrow();
-        rmSync(directory, { recursive: true });
     });
 });

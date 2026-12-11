@@ -1,0 +1,550 @@
+# Checklist of internet.nl website and mail tests and MDN HTTP Observatory tests: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+# scf: ids of the Secure Controls Framework controls whose official mapping names this item (SCF 2026.4).
+
+[framework]
+id = "internet-nl-and-observatory"
+name = "internet.nl website and mail tests and MDN HTTP Observatory tests"
+version = "internet.nl v1.12.1 tests, MDN HTTP Observatory algorithm version 4"
+read = "2026-12-09"
+
+[[item]]
+id = "INL-WEB-IPV6-ns_aaaa"
+level = "web-ipv6"
+title = "The name servers of the domain have IPv6 addresses"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-IPV6-ns_reach"
+level = "web-ipv6"
+title = "The name servers are reachable over IPv6"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-IPV6-web_aaaa"
+level = "web-ipv6"
+title = "The web server has an IPv6 address"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-IPV6-web_reach"
+level = "web-ipv6"
+title = "The web server is reachable over IPv6"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-IPV6-web_ipv46"
+level = "web-ipv6"
+title = "The IPv6 and IPv4 sites serve the same content"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-DNSSEC-dnssec_exists"
+level = "web-dnssec"
+title = "The domain is signed with DNSSEC"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-DNSSEC-dnssec_valid"
+level = "web-dnssec"
+title = "The DNSSEC signature is valid"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-https_exists"
+level = "web-tls"
+title = "The site is available over HTTPS"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-https_forced"
+level = "web-tls"
+title = "HTTP requests are redirected to HTTPS"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-https_hsts"
+level = "web-tls"
+title = "HSTS is sent with a long enough lifetime"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-http_compression"
+level = "web-tls"
+title = "HTTP compression is off on secure connections"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-fs_params"
+level = "web-tls"
+title = "Key exchange uses secure forward-secrecy parameters"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-tls_ciphers"
+level = "web-tls"
+title = "Only secure cipher suites are offered"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-tls_cipher_order"
+level = "web-tls"
+title = "Cipher suites are offered in a good order of preference"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-tls_version"
+level = "web-tls"
+title = "Only secure TLS versions are offered"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-tls_compression"
+level = "web-tls"
+title = "TLS compression is off"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-renegotiation_secure"
+level = "web-tls"
+title = "Secure renegotiation is supported"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-renegotiation_client"
+level = "web-tls"
+title = "Client-initiated renegotiation is refused"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-cert_trust"
+level = "web-tls"
+title = "The certificate chains to a trusted authority"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-cert_pubkey"
+level = "web-tls"
+title = "The certificate public key is strong enough"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-cert_signature"
+level = "web-tls"
+title = "The certificate signature algorithm is secure"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-cert_hostmatch"
+level = "web-tls"
+title = "The certificate matches the host name"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-web_caa"
+level = "web-tls"
+title = "A CAA record limits which authorities may issue certificates"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-dane_exists"
+level = "web-tls"
+title = "DANE records exist"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-dane_valid"
+level = "web-tls"
+title = "DANE records are valid"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-zero_rtt"
+level = "web-tls"
+title = "TLS 0-RTT is not accepted"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-ocsp_stapling"
+level = "web-tls"
+title = "OCSP stapling is enabled"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-kex_hash_func"
+level = "web-tls"
+title = "The key exchange hash function is secure"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-extended_master_secret"
+level = "web-tls"
+title = "The extended master secret is used"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-TLS-pq_kex_support"
+level = "web-tls"
+title = "Post-quantum hybrid key exchange is supported"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-APPSECPRIV-http_x_frame"
+level = "web-appsecpriv"
+title = "X-Frame-Options or an equivalent limits framing"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-APPSECPRIV-http_referrer_policy"
+level = "web-appsecpriv"
+title = "A referrer policy is sent"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-APPSECPRIV-http_csp"
+level = "web-appsecpriv"
+title = "A Content-Security-Policy is sent"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-APPSECPRIV-http_x_content_type"
+level = "web-appsecpriv"
+title = "X-Content-Type-Options nosniff is sent"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-APPSECPRIV-http_securitytxt"
+level = "web-appsecpriv"
+title = "A security.txt file is published"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-RPKI-web_rpki_exists"
+level = "web-rpki"
+title = "Routes of the web server addresses have RPKI records"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-RPKI-web_rpki_valid"
+level = "web-rpki"
+title = "Those RPKI records are valid"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-RPKI-ns_rpki_exists"
+level = "web-rpki"
+title = "Routes of the name server addresses have RPKI records"
+verify = "manual"
+
+[[item]]
+id = "INL-WEB-RPKI-ns_rpki_valid"
+level = "web-rpki"
+title = "Those RPKI records are valid"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-IPV6-ns_aaaa"
+level = "mail-ipv6"
+title = "The name servers of the domain have IPv6 addresses"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-IPV6-ns_reach"
+level = "mail-ipv6"
+title = "The name servers are reachable over IPv6"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-IPV6-mx_aaaa"
+level = "mail-ipv6"
+title = "The mail servers have IPv6 addresses"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-IPV6-mx_reach"
+level = "mail-ipv6"
+title = "The mail servers are reachable over IPv6"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-DNSSEC-dnssec_exists"
+level = "mail-dnssec"
+title = "The domain is signed with DNSSEC"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-DNSSEC-dnssec_valid"
+level = "mail-dnssec"
+title = "The DNSSEC signature is valid"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-DNSSEC-dnssec_mx_exists"
+level = "mail-dnssec"
+title = "The mail server domains are signed with DNSSEC"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-DNSSEC-dnssec_mx_valid"
+level = "mail-dnssec"
+title = "Their DNSSEC signatures are valid"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-AUTH-dmarc"
+level = "mail-auth"
+title = "A DMARC record exists"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-AUTH-dmarc_policy"
+level = "mail-auth"
+title = "The DMARC policy is strict enough"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-AUTH-dkim"
+level = "mail-auth"
+title = "DKIM signing is in place"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-AUTH-spf"
+level = "mail-auth"
+title = "An SPF record exists"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-AUTH-spf_policy"
+level = "mail-auth"
+title = "The SPF policy is strict enough"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-starttls_exists"
+level = "mail-tls"
+title = "Mail servers offer STARTTLS"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-fs_params"
+level = "mail-tls"
+title = "Key exchange uses secure forward-secrecy parameters"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-tls_ciphers"
+level = "mail-tls"
+title = "Only secure cipher suites are offered"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-tls_cipher_order"
+level = "mail-tls"
+title = "Cipher suites are offered in a good order of preference"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-tls_version"
+level = "mail-tls"
+title = "Only secure TLS versions are offered"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-tls_compression"
+level = "mail-tls"
+title = "TLS compression is off"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-renegotiation_secure"
+level = "mail-tls"
+title = "Secure renegotiation is supported"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-renegotiation_client"
+level = "mail-tls"
+title = "Client-initiated renegotiation is refused"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-cert_trust"
+level = "mail-tls"
+title = "The certificate chains to a trusted authority"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-cert_pubkey"
+level = "mail-tls"
+title = "The certificate public key is strong enough"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-cert_signature"
+level = "mail-tls"
+title = "The certificate signature algorithm is secure"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-cert_hostmatch"
+level = "mail-tls"
+title = "The certificate matches the host name"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-mail_caa"
+level = "mail-tls"
+title = "A CAA record limits which authorities may issue certificates"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-dane_exists"
+level = "mail-tls"
+title = "DANE records exist"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-dane_valid"
+level = "mail-tls"
+title = "DANE records are valid"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-dane_rollover"
+level = "mail-tls"
+title = "DANE key rollover follows the safe procedure"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-zero_rtt"
+level = "mail-tls"
+title = "TLS 0-RTT is not accepted"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-kex_hash_func"
+level = "mail-tls"
+title = "The key exchange hash function is secure"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-extended_master_secret"
+level = "mail-tls"
+title = "The extended master secret is used"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-TLS-pq_kex_support"
+level = "mail-tls"
+title = "Post-quantum hybrid key exchange is supported"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-RPKI-mail_rpki_exists"
+level = "mail-rpki"
+title = "Routes of the mail server addresses have RPKI records"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-RPKI-mail_rpki_valid"
+level = "mail-rpki"
+title = "Those RPKI records are valid"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-RPKI-ns_rpki_exists"
+level = "mail-rpki"
+title = "Routes of the name server addresses have RPKI records"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-RPKI-ns_rpki_valid"
+level = "mail-rpki"
+title = "Those RPKI records are valid"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-RPKI-mail_mx_ns_rpki_exists"
+level = "mail-rpki"
+title = "Routes of the name servers of the mail domains have RPKI records"
+verify = "manual"
+
+[[item]]
+id = "INL-MAIL-RPKI-mail_mx_ns_rpki_valid"
+level = "mail-rpki"
+title = "Those RPKI records are valid"
+verify = "manual"
+
+[[item]]
+id = "MOZ-csp"
+level = "observatory-test"
+title = "A Content-Security-Policy restricts what the page can load"
+verify = "manual"
+
+[[item]]
+id = "MOZ-cookies"
+level = "observatory-test"
+title = "Cookies carry Secure, HttpOnly and SameSite as fits"
+verify = "manual"
+
+[[item]]
+id = "MOZ-cors"
+level = "observatory-test"
+title = "Cross-origin resource sharing is not left open"
+verify = "manual"
+
+[[item]]
+id = "MOZ-redirection"
+level = "observatory-test"
+title = "HTTP redirects to HTTPS on the same host first"
+verify = "manual"
+
+[[item]]
+id = "MOZ-referrer-policy"
+level = "observatory-test"
+title = "A referrer policy is sent"
+verify = "manual"
+
+[[item]]
+id = "MOZ-hsts"
+level = "observatory-test"
+title = "Strict-Transport-Security is sent with a long lifetime"
+verify = "manual"
+
+[[item]]
+id = "MOZ-sri"
+level = "observatory-test"
+title = "External scripts and styles carry subresource integrity"
+verify = "manual"
+
+[[item]]
+id = "MOZ-x-content-type-options"
+level = "observatory-test"
+title = "X-Content-Type-Options nosniff is sent"
+verify = "manual"
+
+[[item]]
+id = "MOZ-x-frame-options"
+level = "observatory-test"
+title = "Framing is restricted"
+verify = "manual"
+
+[[item]]
+id = "MOZ-coep"
+level = "observatory-test"
+title = "Cross-Origin-Embedder-Policy is sent"
+verify = "manual"
+
+[[item]]
+id = "MOZ-coop"
+level = "observatory-test"
+title = "Cross-Origin-Opener-Policy is sent"
+verify = "manual"
+
+[[item]]
+id = "MOZ-corp"
+level = "observatory-test"
+title = "Cross-Origin-Resource-Policy is sent"
+verify = "manual"

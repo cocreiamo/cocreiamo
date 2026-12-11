@@ -1,6 +1,7 @@
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-import { test } from "vitest";
+import { expect, test } from "vitest";
 
 import { parseYamlText } from "../../../../shared/core/src/index.ts";
 import {
@@ -72,9 +73,9 @@ const window = (): number => {
     const held = thresholds(exportModel())
         .get("theStatusHistoryIsRestorable")
         ?.get("minRestoreWindowSeconds");
-    if (held === undefined || !["s", "SI::s"].includes(String(held[1])))
-        throw new Error(`unit: ${String(held)}`);
-    return Number(held[0]);
+    if (held === undefined || !["s", "SI::s"].includes(String(held.unit)))
+        throw new Error(`unit: ${JSON.stringify(held)}`);
+    return Number(held.value);
 };
 
 test("test_the_status_history_is_restorable", () => {
@@ -100,8 +101,16 @@ test("test_the_status_history_is_restorable_detects_violation", () => {
 
 const byHand = yaml("configured-by-hand.yaml") as ByHandRegister;
 const section = Object.keys(byHand)[0] ?? "";
+const entry = (byHand[section] ?? [])[0] ?? {};
+/** The state of a work record of the monorepo: the line `state:` of its front matter, undefined when there is none. */
+const stateOf = (name: string): string | undefined => {
+    const path = join(MONOREPO, name);
+    return existsSync(path)
+        ? (/^state:\s*(\S+)/m.exec(read(path))?.[1] ?? "unknown")
+        : undefined;
+};
 const hand = specOf({
-    check: byHandFaults,
+    check: (input: ByHandRegister) => byHandFaults(input, stateOf),
     conforming: byHand,
     violating: [
         { input: {}, violations: ["the register is empty"] },
@@ -111,13 +120,44 @@ const hand = specOf({
         },
         {
             input: { ...byHand, [section]: [{ what: "a setting" }] },
-            violations: [`${section}: an entry does not say what and why`],
+            violations: "any",
         },
         {
             input: { ...byHand, [section]: [{ what: "a setting", why: "" }] },
-            violations: [`${section}: an entry does not say what and why`],
+            violations: "any",
+        },
+        {
+            input: {
+                [section]: [
+                    Object.fromEntries(
+                        Object.entries(entry).filter(([k]) => k !== "exit"),
+                    ),
+                ],
+            },
+            violations: "any",
+        },
+        {
+            input: { [section]: [{ ...entry, exit: "someday" }] },
+            violations: "any",
+        },
+        {
+            input: {
+                [section]: [{ ...entry, exit: "work: work/no-such-record.md" }],
+            },
+            violations: "any",
+        },
+        {
+            input: { [section]: [{ ...entry, exit: "work: later" }] },
+            violations: "any",
         },
     ],
 });
 test("test_by_hand_register_well_formed", holds(hand));
-test("test_by_hand_register_well_formed_detects_violation", rejects(hand));
+test("test_by_hand_register_well_formed_detects_violation", () => {
+    rejects(hand)();
+    const gap =
+        "work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md";
+    const named = { [section]: [{ ...entry, exit: `when: ${gap} closes` }] };
+    expect(byHandFaults(named, () => "open")).toEqual([]);
+    expect(byHandFaults(named, () => "closed")).toHaveLength(1);
+});

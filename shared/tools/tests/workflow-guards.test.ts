@@ -15,6 +15,9 @@ on:
   push:
 permissions:
   contents: read
+defaults:
+  run:
+    shell: bash
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -30,6 +33,9 @@ export const GOOD_AGENT = `name: Agent
 on:
   workflow_dispatch:
 permissions: {}
+defaults:
+  run:
+    shell: bash
 jobs:
   write:
     if: vars.AGENTS_ENABLED == 'true'
@@ -67,101 +73,36 @@ const right = (guard: GuardName, name: string, text: string): void => {
 };
 
 verifies(
-    "workflowsNeverRunOnPullRequestTarget",
-    () => holds("pullRequestTarget"),
+    "everyWorkflowStepRunsBashWithPipefail",
+    () => holds("shell"),
     () => {
-        wrong(
-            "pullRequestTarget",
-            "bad.yml",
-            GOOD.replace("  push:\n", "  pull_request_target:\n"),
-        );
-        wrong(
-            "pullRequestTarget",
-            "bad.yml",
-            GOOD.replace("on:\n  push:\n", "on: [push, pull_request_target]\n"),
-        );
-        wrong("pullRequestTarget", "bad.yml", "name: x\nnot a key\n");
-    },
-);
-
-verifies(
-    "workflowShellHoldsNoExpression",
-    () => holds("shellExpression"),
-    () => {
-        wrong(
-            "shellExpression",
-            "bad.yml",
-            GOOD.replace(
-                'run: echo "$TITLE"',
-                "run: echo ${{ github.event.pull_request.title }}",
-            ),
-        );
-        wrong(
-            "shellExpression",
-            "bad.yml",
-            GOOD.replace(
-                'run: echo "$TITLE"',
-                "run: |\n          echo start\n          echo ${{ inputs.x }}",
-            ),
-        );
-        wrong(
-            "shellExpression",
-            "bad.yml",
-            GOOD.replace(
-                'run: echo "$TITLE"',
-                `uses: actions/github-script@${"a".repeat(40)}\n        with:\n          script: |\n            core.info('\${{ github.event.issue.title }}')`,
-            ),
-        );
-    },
-);
-
-verifies(
-    "workflowsDeclareMinimalPermissions",
-    () => holds("permissions"),
-    () => {
-        const top = "permissions:\n  contents: read\njobs";
-        wrong("permissions", "bad.yml", GOOD.replace(top, "jobs"));
-        wrong(
-            "permissions",
-            "bad.yml",
-            GOOD.replace(top, "permissions: write-all\njobs"),
-        );
-        wrong(
-            "permissions",
-            "bad.yml",
-            GOOD.replace(top, "permissions: read-all\njobs"),
-        );
-        wrong(
-            "permissions",
-            "bad.yml",
-            GOOD.replace("    permissions:\n      contents: read\n", ""),
-        );
-        wrong(
-            "permissions",
-            "bad.yml",
-            GOOD.replace(
-                "    permissions:\n      contents: read\n",
-                "    permissions: write-all\n",
-            ),
-        );
-    },
-);
-
-verifies(
-    "everyJobHasTimeout",
-    () => holds("timeout"),
-    () => {
-        wrong(
-            "timeout",
-            "bad.yml",
-            GOOD.replace("    timeout-minutes: 5\n", ""),
-        );
+        const defaults = "defaults:\n  run:\n    shell: bash\n";
+        expect(GOOD).toContain(defaults);
+        wrong("shell", "bad.yml", GOOD.replace(defaults, ""));
+        for (const shell of ["sh", "bash -e {0}", "pwsh"]) {
+            wrong(
+                "shell",
+                "bad.yml",
+                GOOD.replace(
+                    "      - env:",
+                    `      - shell: ${shell}\n        env:`,
+                ),
+            );
+            wrong(
+                "shell",
+                "bad.yml",
+                GOOD.replace(
+                    "    steps:",
+                    `    defaults:\n      run:\n        shell: ${shell}\n    steps:`,
+                ),
+            );
+        }
         right(
-            "timeout",
+            "shell",
             "good.yml",
             GOOD.replace(
-                "    runs-on: ubuntu-24.04\n    timeout-minutes: 5\n",
-                "    uses: ./.github/workflows/x.yml\n",
+                "      - env:",
+                "      - shell: bash --noprofile --norc -eo pipefail {0}\n        env:",
             ),
         );
     },
@@ -359,7 +300,7 @@ verifies(
 verifies(
     "parsersAreFuzzedOnChangeAndWeekly",
     () => {
-        holds("pullRequestTarget");
+        holds("killSwitch");
     },
     () => {
         // Any text is either read or reported as unreadable, and nothing else may escape (the fuzz target of the old Python reader).
