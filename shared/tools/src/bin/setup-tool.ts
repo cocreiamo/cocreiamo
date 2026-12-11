@@ -13,6 +13,9 @@ import {
     runLefthook,
     SETTINGS,
     SHARED,
+    sparseDrift,
+    sparsePathsFor,
+    topLevelDirectories,
 } from "../lib/setup-tool.ts";
 
 await main(() => {
@@ -37,11 +40,15 @@ await main(() => {
         );
         return;
     }
-    const faults = claudeDrift(
-        readSettings(resolve(project, SETTINGS)),
-        adapterCommand(project),
-        resolve(SHARED, ADAPTER),
-    );
+    const settings = readSettings(resolve(project, SETTINGS));
+    const faults = [
+        ...claudeDrift(
+            settings,
+            adapterCommand(project),
+            resolve(SHARED, ADAPTER),
+        ),
+        ...sparseDrift(settings, sparsePathsFor(topLevelDirectories(project))),
+    ];
     if (runLefthook(project, "check-install") !== 0)
         faults.push(
             "the git hooks are not installed or no longer match lefthook.yml",
