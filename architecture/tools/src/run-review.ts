@@ -52,6 +52,7 @@ export function run(root: string, today: string, dryRun = false): string {
         openRisks(readDir(join(architecture, "risks"))),
         records,
         decisionsOf(decisions, monthOf(today)),
+        readRows(join(architecture, "metrics", "flow.csv")),
     );
     if (made === undefined)
         return `review: ${monthOf(today)} already has its record`;

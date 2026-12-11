@@ -13,6 +13,7 @@ import { expect, test } from "vitest";
 import { fitness } from "../../../shared/core/src/testing.ts";
 import {
     decisionsOf,
+    flowText,
     latestMeasures,
     measuresText,
     ofTheMonth,
@@ -115,4 +116,32 @@ test("run writes the record once", () => {
     run(root, "2026-12-07");
     run(root, "2027-01-07", true);
     expect(readdirSync(join(root, "work"))).toHaveLength(1);
+});
+
+test("the flow of the month is the median of each measure with a target and the days it was missed", () => {
+    const row = (day: string, value: string, met: string) => ({
+        day,
+        repository: "cocreiamo",
+        measure: "first_pass_yield",
+        value,
+        target: "0.8",
+        met,
+    });
+    const rows = [
+        row("2026-12-10", "0.5", "no"),
+        row("2026-12-11", "0.9", "yes"),
+        row("2026-11-30", "0.1", "no"),
+        {
+            ...row("2026-12-11", "3", ""),
+            measure: "merged_pull_requests",
+            target: "",
+        },
+    ];
+    expect(flowText(rows, "2026-12")).toBe(
+        "- cocreiamo first_pass_yield: median 0.5 (target 0.8), missed on 1 of 2 days",
+    );
+    expect(flowText([], "2026-12")).toMatch(/No day/);
+    expect(recordFor("2026-12-06", [], [], [], [], rows)?.[1]).toContain(
+        "### Flow of the pull requests",
+    );
 });

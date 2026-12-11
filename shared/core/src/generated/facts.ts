@@ -773,6 +773,39 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/flow-report.ts": {
+            purpose:
+                "Measures once a day the flow of each monorepo from one bounded read of GitHub cached by gh: lead time, work in progress, first-pass yield, queue ejections and CI failures by cause, the queue run, the records waiting on the founder; appends the day to the flow series and opens a work item for a target missed two days running",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "the reads are gh api with its own --cache and GitHub's GraphQL; what no tool computes is the join of the three (a failed required run on a merged pull request, a queue entry that passed later with no push, Trunk's branches beside GitHub's queue) against targets kept as facts; github/issue-metrics gives only the time to close as a Markdown report, not a series or the queue, so adopting it would split the one read in two",
+            alternatives: [
+                {
+                    name: "github/issue-metrics",
+                    url: "https://github.com/github/issue-metrics",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "gh api --cache",
+                    url: "https://cli.github.com/manual/gh_api",
+                    read: "2026-12-11",
+                },
+            ],
+        },
+        "shared/tools/src/bin/founder-report.ts": {
+            purpose:
+                "The founder's preflight: lists in one go the expired gcloud sign-in, a bootstrap plan that is not empty, the runs waiting for an approval and the open records labelled waiting-founder or founder-browser, each with its one command",
+            owner_role: "platform",
+            verdict: "build",
+            reason: "a thin list over the answers of gcloud, terragrunt plan -detailed-exitcode and gh api; no tool gathers what only one person must do across a cloud, a plan and the platform's approvals",
+            alternatives: [
+                {
+                    name: "gh api, pending deployments of a run",
+                    url: "https://docs.github.com/en/rest/actions/workflow-runs",
+                    read: "2026-12-11",
+                },
+            ],
+        },
         "shared/tools/src/bin/generate-claude.ts": {
             purpose:
                 "The typed command generate-claude of shared/tools; purpose to be written by the census",
@@ -1115,6 +1148,39 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+    },
+    flow: {
+        window_days: 7,
+        bound: 100,
+        cache: "20h",
+        targets: {
+            lead_time_median_hours: 4,
+            wip_agent_pull_requests: 5,
+            first_pass_yield: 0.8,
+            queue_run_minutes: 5,
+            infrastructure_failure_rate: 0.02,
+        },
+        alarm_after_days: 2,
+        repositories: {
+            cocreiamo: {
+                owner: "cocreiamo",
+                required: ["required"],
+                queue: {
+                    kind: "github",
+                    event: "merge_group",
+                    prefix: "gh-readonly-queue/",
+                },
+            },
+            "cocreiamo-private": {
+                owner: "cocreiamo",
+                required: ["check", "names"],
+                queue: {
+                    kind: "trunk",
+                    event: "pull_request",
+                    prefix: "trunk-merge/",
+                },
+            },
         },
     },
 } as const;
