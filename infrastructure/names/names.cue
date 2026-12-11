@@ -69,11 +69,10 @@ backups: {
 	sites:  {repository: environments."sites-backup".repository, environment: environments."sites-backup".name}
 }
 
-// The Environments of the private monorepo that deploy a site: one for each client, by the codename
-// of its tenant, and the one of the personal site, named by what it does (ADR-0011).
+// The Environments of the private monorepo that deploy a site: one for each tenant, by its codename
+// (ADR-0011); the personal site is the tenant mellow-river like the others (decision 2026-12-09).
 privateSiteEnvironments: {
-	clients:  ["nimble-harbor", "silver-falcon"]
-	personal: "publish-personal-site"
+	clients: ["mellow-river", "nimble-harbor", "silver-falcon"]
 }
 
 // The metering ledger (decision 2026-12-10-the-metering-ledger-starts-now): its bucket, an identifier

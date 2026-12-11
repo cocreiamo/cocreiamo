@@ -57,8 +57,8 @@
         }
     },
     "private_site_deploy": [
+        "deploy-mellow-river",
         "deploy-nimble-harbor",
-        "deploy-silver-falcon",
-        "publish-personal-site"
+        "deploy-silver-falcon"
     ]
 }

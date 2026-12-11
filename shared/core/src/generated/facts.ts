@@ -128,10 +128,10 @@ export const facts = {
     },
     inHouse: {
         ".github/tools/src/bin/worker-smoke.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "After a deploy, asks the Worker what it should answer (the table of expected answers of each Worker) and fails when it does not, trying again for about a minute because a new version takes a moment to reach every place",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "curl --retry --fail treats the answers this check expects (404 and 401 of the build-cache Worker) as errors and cannot read a body, so the table of answers stays typed; the deploy, the migrations and the rollback around it are wrangler commands in mise.toml (verdict of the census of 2026-12-10, shrunk)",
             replaced_by: "curl --retry --retry-all-errors --fail per URL",
             remaining: "",
@@ -149,10 +149,10 @@ export const facts = {
             ],
         },
         "architecture/tools/src/bin/model-sources.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Checks that every requirement of the architecture model names a source (a decision, a standard clause or a stakeholder) and prints the compliance matrix",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "only the rules particular to this folder: a decision source names a file of decisions/, a clause source has an applicability",
             replaced_by:
                 "the one reader of the SysML export and the one set of source rules of shared/core (the local copies of sysml.ts and trace.ts are deleted)",
@@ -174,10 +174,10 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "infrastructure/tools/src/bin/adopt-draft.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Writes a draft of the code of what exists on a platform with read-only credentials, into .cache/, for a person to clean",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: the Cloudflare part is already cf-terraforming; what remains is the choice of the tool and the read-only sign-in per platform, which no tool does",
             replaced_by: "cf-terraforming (Cloudflare's own tool)",
             remaining: "the shrink the census names, as the keeps field says",
@@ -195,10 +195,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/audit-fetch-edge-log.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Reads the audit log of the edge platform account once a day with the reading token and keeps it only encrypted",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: Cloudflare Logpush of audit logs to R2 would replace the fetch, but it was not verified in the census (plan, destination and encryption of the entries that name people); the encrypted archive stays until it is",
             replaced_by: "Cloudflare Logpush",
             remaining: "the shrink the census names, as the keeps field says",
@@ -211,10 +211,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/bootstrap.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Plans or applies the bootstrap by hand with the maintainer's own sign-in",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: the wrapper stays as the census says (the sign-in and the arguments are ours); terragrunt run --all covers the rest",
             replaced_by: "terragrunt run --all",
             remaining: "the shrink the census names, as the keeps field says",
@@ -235,10 +235,10 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "infrastructure/tools/src/bin/code-test.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Runs the OpenTofu tests of every unit that has them, in parallel, each with its own plugin directory",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: tofu test is native and the Bazel macro tofu_suite already runs it per unit; this runner stays for the shared plugin cache and the parallel run on a maintainer's machine until the macro replaces it",
             replaced_by: "tofu test",
             remaining: "the shrink the census names, as the keeps field says",
@@ -251,10 +251,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/generate.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Writes the map of the platform, the list of tests not yet written and the index of the ADRs",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: the index of the ADRs is the adrs tool (already pinned); the map is drawn by hand-written code from architecture.toml, and D2 or Structurizr would replace it with a dependency for one diagram",
             replaced_by: "adrs",
             remaining: "the shrink the census names, as the keeps field says",
@@ -272,10 +272,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/inventory-show.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Prints the inventory of production (components, artefacts, kinds of account) from architecture.toml",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: a rendering of one TOML file; the generator of the map above will carry it",
             replaced_by: "D2",
             remaining: "the shrink the census names, as the keeps field says",
@@ -288,10 +288,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-apply.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Applies the plan that was approved, from the encrypted saved plans of the same run",
-            owner_role: "platform",
-            verdict: "build",
             reason: "No tool applies an approved plan while keeping the plan encrypted and every value out of the public log (ADR-0008)",
             alternatives: [
                 {
@@ -302,10 +302,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-apps.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Compares the GitHub Apps of the organization with apps/*.json",
-            owner_role: "platform",
-            verdict: "build",
             reason: "The Terraform GitHub provider cannot manage Apps, and Scorecard and Allstar do not read them",
             alternatives: [
                 {
@@ -316,10 +316,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-classify.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Decides whether the pipeline may approve a plan by itself: no destroy, replace, import or one-way door, nothing the apply runs from changed",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: the destroy and replace rules over tofu show -json are Rego for conftest; the gate (the reviewer verdict and the switch) stays typed. Not applied in this change: it needs conftest pinned and its lock written, and the 562 lines carry per-type narrowing rules that must be ported with tests",
             replaced_by: "conftest (OPA policies on JSON)",
             remaining: "the shrink the census names, as the keeps field says",
@@ -332,10 +332,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-drift-report.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Writes the plan summary of a drift as a problem report of work/ for the pull request the workflow opens",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrunk: the pull request is peter-evans/create-pull-request on the fixed branch drift/open; only the text of the record is ours",
             replaced_by: "peter-evans/create-pull-request",
             remaining: "",
@@ -353,10 +353,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-handover.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Hands credentials listed in secrets/handovers to the Environments that need them, without printing a value",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: github_actions_environment_secret would replace it where the value may enter the state; these values must not (ADR-0008), so the command stays until each is classified",
             replaced_by: "github_actions_environment_secret",
             remaining: "the shrink the census names, as the keeps field says",
@@ -369,10 +369,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-heartbeat.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Tells the heartbeat service that the drift check ran to the end, trying again four times",
-            owner_role: "platform",
-            verdict: "build",
             reason: "Healthchecks is a plain ping and its Terraform provider only creates checks; curl --retry would do and then this command is deleted (effort S, not done here)",
             alternatives: [
                 {
@@ -388,10 +388,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-leak-check.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Searches the public logs of the pipeline runs for any value of the encrypted files, and fails on a finding",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: GitHub masking covers registered secrets and gitleaks covers patterns, but only this search knows the exact values of our encrypted files; the pattern part can move to gitleaks --no-git later",
             replaced_by: "gitleaks",
             remaining: "the shrink the census names, as the keeps field says",
@@ -404,10 +404,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-plan.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Plans every unit that changed, saves the plans encrypted and writes the public summary without values",
-            owner_role: "platform",
-            verdict: "build",
             reason: "Atlantis, Terragrunt run --all and OpenTofu cover plan and apply but not a public log without values with encrypted plans (ADR-0008)",
             alternatives: [
                 {
@@ -422,11 +422,19 @@ export const facts = {
                 },
             ],
         },
+        "infrastructure/tools/src/bin/pipeline-scope.ts": {
+            purpose:
+                "The typed command pipeline-scope of infrastructure/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "infrastructure/tools/src/bin/pipeline-show-diagnostics.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Prints the errors of the units that failed, without the detail that may hold a value",
-            owner_role: "platform",
-            verdict: "build",
             reason: "The redaction rule is ours (ADR-0008); no tool knows which parts of a provider error are values",
             alternatives: [
                 {
@@ -437,10 +445,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/pipeline-update-token-permissions.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Sets the permissions of the platform's tokens from the lines of secrets/token-permissions",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: Cloudflare token resources would replace it where the token value may enter the state; the token that changes tokens cannot (ADR-0008, requirement R42)",
             replaced_by: "Cloudflare provider account tokens",
             remaining: "the shrink the census names, as the keeps field says",
@@ -453,10 +461,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/plan-show.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Shows the full detail of the plans and logs of a pipeline run to a maintainer, with their own sign-in",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: gh run view and gh run download give the logs; the decryption of the saved plans with the maintainer's key is the part that stays",
             replaced_by: "gh run download",
             remaining: "the shrink the census names, as the keeps field says",
@@ -469,10 +477,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/bin/secrets-set.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Adds or replaces a secret in an encrypted file without echoing it",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "Shrink pending: sops set takes the value as an argument, which a process list shows, so the no-echo prompt stays until sops reads it from the standard input",
             replaced_by: "sops set",
             remaining: "the shrink the census names, as the keeps field says",
@@ -485,10 +493,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/models/architecture.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Reads architecture.toml and finds a node of a kind with no group or an edge to nowhere",
-            owner_role: "platform",
-            verdict: "build",
             reason: "A guard, kept by the decision of 2026-12-10: no vendor tool checks our map file; it is not a reader of the requirements model",
             alternatives: [
                 {
@@ -499,10 +507,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/models/by-hand.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Reads the register of things configured by hand and the deadlines, with typed accessors",
-            owner_role: "platform",
-            verdict: "build",
             reason: "A guard, kept by the decision of 2026-12-10: the register is our own format and no tool reads it",
             alternatives: [
                 {
@@ -513,10 +521,10 @@ export const facts = {
             ],
         },
         "infrastructure/tools/src/models/cell-inputs.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Checks that the inputs of every cell have the typed structure and every value is encrypted",
-            owner_role: "platform",
-            verdict: "build",
             reason: "A guard, kept by the decision of 2026-12-10: it is the only test that an inputs file holds no value in clear; sops filestatus and gitleaks do not know the structure of a cell",
             alternatives: [
                 {
@@ -532,10 +540,10 @@ export const facts = {
             ],
         },
         "releases/tools/src/bin/copy.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "The gate between a tested image and a public package: copies by digest and never moves an existing tag",
-            owner_role: "platform",
-            verdict: "build",
             reason: "skopeo copies, but neither crane (go-containerregistry) nor oras has a mode that refuses to move a tag; the gate is about 120 lines over skopeo",
             alternatives: [
                 {
@@ -556,10 +564,10 @@ export const facts = {
             ],
         },
         "services/build-cache/src/index.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "The Worker that mints short-lived R2 credentials for GitHub OIDC writers",
-            owner_role: "platform",
-            verdict: "build",
             reason: "No off-the-shelf broker from a GitHub OIDC token to R2 temporary credentials; it uses the R2 temporary credentials API and jose (already used)",
             alternatives: [
                 {
@@ -570,10 +578,10 @@ export const facts = {
             ],
         },
         "services/sites/bin/site.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "The command that publishes, rolls back and checks a site served from R2 by the sites Worker",
-            owner_role: "platform",
-            verdict: "build",
             reason: "Thin wrapper over the versioned pointer in R2 that is the product; Workers Static Assets keep versions and rollback and are a candidate to evaluate (effort L, not done)",
             alternatives: [
                 {
@@ -584,9 +592,9 @@ export const facts = {
             ],
         },
         "services/sites/src/index.ts": {
-            purpose: "The Worker that serves versioned sites from R2",
-            owner_role: "platform",
             verdict: "build",
+            owner_role: "platform",
+            purpose: "The Worker that serves versioned sites from R2",
             reason: "The versioned pointer in R2 is the product; Workers Static Assets are a candidate to evaluate (effort L, not done)",
             alternatives: [
                 {
@@ -597,10 +605,10 @@ export const facts = {
             ],
         },
         "services/status/src/index.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "The Worker of the status page: schedule, queue checks, uptime history and the check of OIDC claims",
-            owner_role: "platform",
-            verdict: "build",
             reason: "UptimeFlare is the closest and the code follows its day-uptime method, but it has no per-site GitHub OIDC configuration; Kysely or Drizzle would add a dependency for eleven raw queries",
             alternatives: [
                 {
@@ -616,10 +624,10 @@ export const facts = {
             ],
         },
         "shared/core/src/bin/generate.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Writes the generated files from the CUE registry, the JSON Schemas and the SysML model, and fails when a generated file was edited by hand",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "the check that no generated file was edited by hand",
             replaced_by:
                 "cue export for the CUE files and json-schema-to-typescript for the schema types",
@@ -641,9 +649,9 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/core/src/bin/vet.ts": {
-            purpose: "Vets configuration files against schemas with CUE",
-            owner_role: "platform",
             verdict: "shrink",
+            owner_role: "platform",
+            purpose: "Vets configuration files against schemas with CUE",
             keeps: "nothing once check-jsonschema covers the files",
             replaced_by: "check-jsonschema",
             remaining: "still called by the checks",
@@ -656,10 +664,10 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/branches-check.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Reports work branches of the remote whose last commit is older than two days",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "the age limit and the list of work branch names",
             replaced_by:
                 "GitHub's automatic deletion of merged head branches and the lefthook post-merge job that removes local branches whose remote is gone",
@@ -681,9 +689,9 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/comments-check.ts": {
-            purpose: "Fails on commented-out code and on a to-do without an id",
-            owner_role: "platform",
             verdict: "shrink",
+            owner_role: "platform",
+            purpose: "Fails on commented-out code and on a to-do without an id",
             keeps: "the check for TOML, YAML and CUE files",
             replaced_by: "Oxlint rules for TypeScript files",
             remaining:
@@ -697,10 +705,10 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/components-promote.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Moves the green/ reference of a component forward after its tests pass",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "about twenty lines of git logic",
             replaced_by: "target-determinator for the affected components",
             remaining: "the shrink to the git logic is not done",
@@ -713,9 +721,9 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/components-show.ts": {
-            purpose: "Says which components a change touches",
-            owner_role: "platform",
             verdict: "shrink",
+            owner_role: "platform",
+            purpose: "Says which components a change touches",
             keeps: "the mapping from affected Bazel targets to components",
             replaced_by:
                 "target-determinator, already used for the affected tests",
@@ -729,9 +737,9 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/components-update-imports.ts": {
-            purpose: "Brings pull requests of a mirror back into the monorepo",
-            owner_role: "platform",
             verdict: "shrink",
+            owner_role: "platform",
+            purpose: "Brings pull requests of a mirror back into the monorepo",
             keeps: "a thin adapter for the token and the labels",
             replaced_by: "Copybara does the copy",
             remaining: "the copy logic of lib/mirror.ts is still here",
@@ -744,9 +752,9 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/components-update-mirror.ts": {
-            purpose: "Copies a folder to its public repository",
-            owner_role: "platform",
             verdict: "shrink",
+            owner_role: "platform",
+            purpose: "Copies a folder to its public repository",
             keeps: "a thin adapter for the token and the labels",
             replaced_by: "Copybara does the copy",
             remaining: "the copy logic of lib/mirror.ts is still here",
@@ -799,10 +807,10 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/github-check-backup.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Restores the latest backup into a scratch folder and checks it",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "the restore drill",
             replaced_by: "rclone check, or restic check",
             remaining: "the custom manifest check is still here",
@@ -815,10 +823,10 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/github-export-backup.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Backs up the organization to object storage, encrypted with age",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "github-backup and age, already used",
             replaced_by:
                 "rclone copy to the bucket, or restic for an encrypted, deduplicated, verifiable store (not yet evaluated)",
@@ -888,19 +896,11 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
-        "shared/tools/src/bin/lots-tool.ts": {
-            purpose:
-                "The typed command lots-tool of shared/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
         "shared/tools/src/bin/ledger-record.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Reads each source of usage the organization has (the GitHub usage report and workflow runs, the Cloudflare GraphQL analytics) for one day and appends its records to the metering ledger, one object per producer, written once",
-            owner_role: "platform",
-            verdict: "build",
             reason: "the store, the write-once and the validation are adopted: an R2 bucket under a lock, the conditional put of the aws command line, a JSON Schema checked by Ajv; what is built is only the mapping of each vendor's answer to the fields of the ledger, which no tool knows. Cloudflare Pipelines needs a producer too and keeps Iceberg tables that compaction rewrites; OpenMeter needs Kafka and ClickHouse and still needs a collector per source",
             alternatives: [
                 {
@@ -926,10 +926,10 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/ledger-report.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Computes from the metering ledger alone the monthly report of the cost per tenant and per service, and adds it to the ledger once",
-            owner_role: "platform",
-            verdict: "build",
             reason: "a sum grouped by two keys over a few thousand lines; a query engine (DuckDB, R2 SQL) would add a tool to read what a loop of the same code that validates the records already reads, and the FOCUS tooling of the FinOps Foundation converts a provider's export, which the ledger is not",
             alternatives: [
                 {
@@ -944,11 +944,19 @@ export const facts = {
                 },
             ],
         },
+        "shared/tools/src/bin/lots-tool.ts": {
+            purpose:
+                "The typed command lots-tool of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
         "shared/tools/src/bin/merge-drivers.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Writes the git merge driver into the configuration, writes .gitattributes from the generator's output list, and writes again after a merge the generated and lock files the driver kept our side of",
-            owner_role: "platform",
-            verdict: "build",
             reason: "git has no built-in driver that keeps a side (only text, binary and union), and a driver is read from git configuration only, so something must write it; the driver itself is the command `true`, and the lock files are written again by their own tools (mise lock, npm install --package-lock-only, pnpm import, bazel mod deps), so this is a thin adapter that only maps a file to its owner",
             alternatives: [
                 {
@@ -980,10 +988,10 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/ratchet.ts": {
+            verdict: "adopt",
+            owner_role: "platform",
             purpose:
                 "Fails when the measured test coverage is more than a point above its floor, so the floor is raised in the same change",
-            owner_role: "platform",
-            verdict: "adopt",
             replaced_by:
                 "Vitest coverage.thresholds.autoUpdate, set in shared/tools and architecture/tools; this command is removed when services/ and infrastructure/ stop calling it",
             alternatives: [
@@ -995,10 +1003,10 @@ export const facts = {
             ],
         },
         "shared/tools/src/bin/readiness-report.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Weekly report of the counts that may only fall, the Scorecard result and the framework checklists, compared with the last report",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "the counts and the checklists, which no tool reads",
             replaced_by:
                 "OpenSSF Scorecard JSON for the repository-setting items",
@@ -1017,30 +1025,11 @@ export const facts = {
                 },
             ],
         },
-        "shared/tools/src/lib/user-content-logs.ts": {
-            purpose:
-                "Refuses a console or logger call whose argument is a request or response body, form data, a prompt, messages or a whole request or response (requirement noLogCallCarriesUserContent)",
-            owner_role: "platform",
-            verdict: "build",
-            reason: "no rule of the pinned Oxlint reads what a log call takes (no-console refuses every call); its JS plugins are alpha and the standalone binary that mise pins ran a plugin config without loading it, as tried on 2026-12-10; ast-grep would fit, as a YAML rule with valid and invalid cases, but it is one more tool in mise, CI and the lock for one rule; the reading here is a pure function on the tracked text with its companion, to be replaced by the Oxlint rule when JS plugins leave alpha in the pinned binary",
-            alternatives: [
-                {
-                    name: "Oxlint JS plugins (jsPlugins)",
-                    url: "https://oxc.rs/docs/guide/usage/linter/js-plugins.html",
-                    read: "2026-12-10",
-                },
-                {
-                    name: "ast-grep rules and rule tests",
-                    url: "https://ast-grep.github.io/guide/test-rule.html",
-                    read: "2026-12-10",
-                },
-            ],
-        },
         "shared/tools/src/bin/schemas-check.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Discovers the configuration files that must have a schema, checks that shared/schemas/map.toml governs each and that each of its patterns matches, and validates every governed file against its schema",
-            owner_role: "platform",
-            verdict: "build",
             reason: "the validation is adopted: Ajv, the library shared/core already validates records with, and jsonc-parser for the files with comments; what is built is only the discovery of the files that must be governed and the reading of the map, which no validator knows. check-jsonschema did the same validation but needs Python, which the monorepo no longer installs, and ajv-cli takes one schema per call with no map",
             alternatives: [
                 {
@@ -1074,10 +1063,10 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/service-generate.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Writes the ADR index and the list of pending tests of a service",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "the list of pending tests",
             replaced_by:
                 "adrs generate toc for the ADR index; tofu test is native",
@@ -1108,10 +1097,10 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/show-zap-targets.ts": {
+            verdict: "build",
+            owner_role: "platform",
             purpose:
                 "Prints the public addresses the ZAP baseline scans, from the Worker facts; the one copy of the list",
-            owner_role: "platform",
-            verdict: "build",
             reason: "the ZAP automation framework takes addresses from a plan file but has nothing that derives them from our Worker facts, so one typed command writes the list once (the duplicate in .github/tools was deleted by the census)",
             alternatives: [
                 {
@@ -1132,6 +1121,14 @@ export const facts = {
         "shared/tools/src/bin/sysml-export.ts": {
             purpose:
                 "The typed command sysml-export of shared/tools; purpose to be written by the census",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
+        "shared/tools/src/bin/third-party-update.ts": {
+            purpose:
+                "The typed command third-party-update of shared/tools; purpose to be written by the census",
             owner_role: "platform",
             alternatives: [],
             verdict: "under-review",
@@ -1170,10 +1167,10 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/workflow-guards.ts": {
+            verdict: "shrink",
+            owner_role: "platform",
             purpose:
                 "Checks the generated workflows for rules no vendor tool checks: the agent kill switch, the required merge check, the runner hardening, the standard runner, the allowed-actions list",
-            owner_role: "platform",
-            verdict: "shrink",
             keeps: "the kill switch, the merge gate, the runner hardening, the agent checkout rule, the runner names and the allowed-actions list",
             replaced_by:
                 "zizmor audits dangerous-triggers, template-injection and excessive-permissions (tests/tree/workflow-rules-by-vendor.test.ts runs it on wrong workflows); the CUE vocabulary requires the timeout of every job",
@@ -1200,22 +1197,6 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
-        "infrastructure/tools/src/bin/pipeline-scope.ts": {
-            purpose:
-                "The typed command pipeline-scope of infrastructure/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
-        "shared/tools/src/bin/third-party-update.ts": {
-            purpose:
-                "The typed command third-party-update of shared/tools; purpose to be written by the census",
-            owner_role: "platform",
-            alternatives: [],
-            verdict: "under-review",
-            next_check: "2027-01-10",
-        },
         "shared/tools/src/bin/worktrees-tool.ts": {
             purpose:
                 "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
@@ -1223,6 +1204,25 @@ export const facts = {
             alternatives: [],
             verdict: "under-review",
             next_check: "2027-01-10",
+        },
+        "shared/tools/src/lib/user-content-logs.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Refuses a console or logger call whose argument is a request or response body, form data, a prompt, messages or a whole request or response (requirement noLogCallCarriesUserContent)",
+            reason: "no rule of the pinned Oxlint reads what a log call takes (no-console refuses every call); its JS plugins are alpha and the standalone binary that mise pins ran a plugin config without loading it, as tried on 2026-12-10; ast-grep would fit, as a YAML rule with valid and invalid cases, but it is one more tool in mise, CI and the lock for one rule; the reading here is a pure function on the tracked text with its companion, to be replaced by the Oxlint rule when JS plugins leave alpha in the pinned binary",
+            alternatives: [
+                {
+                    name: "Oxlint JS plugins (jsPlugins)",
+                    url: "https://oxc.rs/docs/guide/usage/linter/js-plugins.html",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "ast-grep rules and rule tests",
+                    url: "https://ast-grep.github.io/guide/test-rule.html",
+                    read: "2026-12-10",
+                },
+            ],
         },
     },
     thirdParty: {
