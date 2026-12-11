@@ -293,6 +293,7 @@ export type RequirementName =
     | "everyDependencyPinned"
     | "everyFileHasTypeAndCacheRule"
     | "everyFileLicensed"
+    | "everyForkIsDeclaredUnderTheNameOfItsUpstream"
     | "everyGapRegistered"
     | "everyHostASiteNamesIsDeclared"
     | "everyInHouseComponentIsJustified"
