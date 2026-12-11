@@ -356,3 +356,76 @@ variant(
         expect(annotation("t", "line one\nline two")).not.toContain("\n");
     },
 );
+
+/** A tree whose unit `access` reads a secret of Secret Manager; gcloud lists its versions as given, terragrunt fails the units given as {name: result}. */
+function secretTree(
+    versions: { status: number; stdout: string },
+    report: Record<string, string> = {},
+) {
+    const f = fake({
+        respond: (call) => {
+            if (call.program === "sops") return { stdout: "{}" };
+            if (call.program === "gcloud" && call.args[0] === "secrets")
+                return versions;
+            if (call.program !== "terragrunt") return undefined;
+            const entries = Object.entries(report);
+            if (entries.length === 0) return undefined;
+            const file = call.args[call.args.indexOf("--report-file") + 1];
+            writeFileSync(
+                file ?? "",
+                JSON.stringify(
+                    entries.map(([Name, Result]) => ({ Name, Result })),
+                ),
+            );
+            return { status: 1 };
+        },
+    });
+    f.write("root.hcl", 'locals {\n  project      = "the-project"\n}\n');
+    f.write("dns/terragrunt.hcl");
+    f.write("access/terragrunt.hcl");
+    f.write(
+        "access/access.tf",
+        'data "google_secret_manager_secret_version" "client" {\n  secret = "the-client"\n}\n',
+    );
+    return f;
+}
+
+const terragruntLine = (f: ReturnType<typeof fake>): string =>
+    f.callsOf("terragrunt").join("\n");
+
+variant(
+    "test_a_unit_waiting_for_a_secret_is_left_out_of_the_plan",
+    async () => {
+        const f = secretTree(
+            { status: 1, stdout: "" },
+            { access: "failed", dns: "succeeded" },
+        );
+        expect(await plan(f.context, [], dependencies())).toBe(0);
+        expect(terragruntLine(f)).toContain("--filter !./access");
+        expect(f.callsOf("gcloud").join("\n")).toContain(
+            "secrets versions list the-client --project=the-project --filter=state:enabled",
+        );
+        expect(annotations(f)).toEqual([]);
+        const warning = f.printed.find((line) => line.startsWith("::warning "));
+        expect(warning).toContain("access");
+        expect(warning).toContain("the-client");
+        expect(f.read(".cache/pipeline/summary.md")).toContain(
+            "**access**: not planned",
+        );
+        // A secret with no enabled version waits too.
+        const empty = secretTree({ status: 0, stdout: "" });
+        await plan(empty.context, [], dependencies());
+        expect(terragruntLine(empty)).toContain("--filter !./access");
+    },
+    async () => {
+        // A secret with an enabled version is planned, and the failure of its unit fails the plan.
+        const f = secretTree(
+            { status: 0, stdout: "projects/1/secrets/the-client/versions/1\n" },
+            { access: "failed" },
+        );
+        expect(await plan(f.context, [], dependencies())).toBe(1);
+        expect(terragruntLine(f)).not.toContain("!./access");
+        expect(f.printed.join("\n")).not.toContain("::warning ");
+        expect(annotations(f).join()).toContain("access");
+    },
+);
