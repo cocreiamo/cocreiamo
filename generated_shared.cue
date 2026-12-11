@@ -1,7 +1,12 @@
 // The files of shared/ that are written from CUE: the typed facts the TypeScript code imports.
 package monorepo
 
-import "cocreiamo.dev/monorepo/shared/facts"
+import (
+	"list"
+
+	"cocreiamo.dev/monorepo/.github/pipeline"
+	"cocreiamo.dev/monorepo/shared/facts"
+)
 
 generated: "shared/core/src/generated/facts.ts": {
 	from:    "shared/facts"
@@ -18,6 +23,9 @@ generated: "shared/core/src/generated/facts.ts": {
 		thirdPartyOrganization: facts.thirdPartyOrganization
 		notFromAFork:           facts.notFromAFork
 		providers:              facts.providers
+		// The workflows whose completed run on main is a deployment, which the DORA measures read: the apply of the
+		// platform and the deploy of each Worker.
+		deployWorkflows: list.Concat([["apply"], [for name, _ in pipeline.deployWorkflows {"deploy-\(name)"}]])
 	}
 }
 
