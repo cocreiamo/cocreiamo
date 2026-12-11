@@ -19,6 +19,7 @@ generated: "shared/core/src/generated/facts.ts": {
 		notFromAFork:           facts.notFromAFork
 		flow:                   facts.flow
 		flags:                  facts.flags
+		providers:              facts.providers
 	}
 }
 
