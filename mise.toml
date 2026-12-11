@@ -293,7 +293,7 @@ description = "Include folders of third_party/ in this worktree, which checks ou
 usage = 'arg "<names>" help="The folders of third_party/, for example postgres" var=#true'
 run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" third-party ${usage_names}'
 
-[tasks."worktree:add"]
+[tasks."worktree:setup"]
 description = "Add a worktree born without third_party/: no file of it is ever written (the way to make a worktree; `git worktree add` writes the whole tree first)"
 usage = '''
 arg "<path>" help="Where the worktree goes, for example .worktrees/my-lane"

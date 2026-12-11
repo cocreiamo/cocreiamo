@@ -32,7 +32,7 @@ await main(() => {
             if (path === undefined || branch === undefined)
                 throw new Error("add PATH BRANCH [BASE]");
             console.log(
-                `worktree:add: ${addWorktree(commandRunner, root, path, branch, base ?? "origin/main")}`,
+                `worktree:setup: ${addWorktree(commandRunner, root, path, branch, base ?? "origin/main")}`,
             );
             return;
         }
