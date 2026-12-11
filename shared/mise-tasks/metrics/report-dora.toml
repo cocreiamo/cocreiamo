@@ -1,0 +1,4 @@
+["metrics:report-dora"]
+description = "Print the four DORA measures per week, read from the completed runs on main of the deploy workflows (a token that only reads actions)"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/dora-report.ts"'

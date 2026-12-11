@@ -15,8 +15,6 @@
 /shared/ @cocreiamo/founder
 
 /anima/ @cocreiamo/founder
-# anima: the requirements of the product, written before any code.
-/anima/requirements/ @cocreiamo/founder
 /anima/ee/ @cocreiamo/founder
 
 /architecture/ @cocreiamo/founder

@@ -30,8 +30,4 @@ runs:
         FOLDER: ${{ inputs.folder }}
         HEADERS: ${{ inputs.headers }}
         HOSTS: ${{ inputs.hosts }}
-      run: |
-        args=("$FOLDER")
-        if [ -n "$HEADERS" ]; then args+=(--headers "$HEADERS"); fi
-        if [ -n "$HOSTS" ]; then args+=(--hosts "$HOSTS"); fi
-        node "$GITHUB_ACTION_PATH/../bin/site.ts" check "${args[@]}"
+      run: node "$GITHUB_ACTION_PATH/../bin/site.ts" check "$FOLDER" --headers "$HEADERS" --hosts "$HOSTS"
