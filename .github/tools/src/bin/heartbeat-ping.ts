@@ -1,9 +1,5 @@
 // `mise run //:heartbeat:post -- <workflow name>`: tells the heartbeat of a scheduled workflow that its run ended well (HEARTBEAT_URLS).
-import {
-    main,
-    requireEnv,
-    secretsOf,
-} from "../../../../shared/core/src/index.ts";
+import { main, secretsOf } from "../../../../shared/core/src/index.ts";
 
 import { ping } from "../heartbeat.ts";
 
@@ -13,6 +9,11 @@ await main(async () => {
         throw new Error(
             "heartbeat-ping: the name of the workflow is the argument",
         );
-    await ping(requireEnv(secretsOf("heartbeat")).HEARTBEAT_URLS, check);
-    console.log(`the heartbeat of ${check} was told`);
+    const [secret] = secretsOf("heartbeat");
+    const told = await ping(process.env[secret], check);
+    console.log(
+        told === "told"
+            ? `the heartbeat of ${check} was told`
+            : `::warning::the heartbeat of ${check} has no address yet (the unit monitoring/ is not applied): nothing is told`,
+    );
 });

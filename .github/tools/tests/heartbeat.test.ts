@@ -15,30 +15,46 @@ const answering = (status: number) => {
 describe("the ping of a heartbeat", () => {
     test("calls the address of the workflow and never prints it", async () => {
         const { asked, call } = answering(200);
-        await ping(
+        const told = await ping(
             JSON.stringify({ backup: URL, weekly: "x" }),
             "backup",
             call,
         );
+        expect(told).toBe("told");
         expect(asked).toEqual([URL]);
+    });
+
+    test("waits, calling nothing, while the secret or the check has no address yet", async () => {
+        for (const urls of [
+            undefined,
+            "",
+            "  ",
+            "{}",
+            JSON.stringify({ weekly: URL }),
+        ]) {
+            const { asked, call } = answering(200);
+            expect(await ping(urls, "backup", call), String(urls)).toBe(
+                "skipped",
+            );
+            expect(asked).toEqual([]);
+            expect(addressOf(urls, "backup")).toBeNull();
+        }
     });
 
     test("refuses an address that is not the service's, and calls nothing (the companion)", async () => {
         for (const urls of [
-            "",
             "not json",
-            "{}",
-            JSON.stringify({ weekly: URL }),
+            "[]",
             JSON.stringify({ backup: "http://hc-ping.com/0a1b" }),
             JSON.stringify({ backup: "https://hc-ping.com.evil.test/0a1b" }),
             JSON.stringify({ backup: "https://hc-ping.com/0a1b?x=1" }),
+            JSON.stringify({ backup: 7 }),
         ]) {
             const { asked, call } = answering(200);
             await expect(ping(urls, "backup", call), urls).rejects.toThrow(
-                "has no address yet",
+                /not a JSON object|not the service's/,
             );
             expect(asked).toEqual([]);
-            expect(addressOf(urls, "backup")).toBeNull();
         }
     });
 

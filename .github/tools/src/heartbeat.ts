@@ -8,37 +8,48 @@ export const ADDRESS = /^https:\/\/hc-ping\.com\/[0-9a-f-]+$/;
 
 const ATTEMPTS = 4;
 
-/** The address of `check` in the object the secret holds, or null when there is none that is the service's. */
-export function addressOf(urls: string, check: string): string | null {
+/**
+ * The address of `check` in the object the secret holds: null while there is none (the secret is empty, or the
+ * check is not in the object yet, because the unit monitoring/ is applied by hand); throws on one that is
+ * not the service's, which is a mistake and not a wait.
+ */
+export function addressOf(
+    urls: string | undefined,
+    check: string,
+): string | null {
+    if (urls === undefined || urls.trim() === "") return null;
     let parsed: unknown;
     try {
         parsed = JSON.parse(urls);
     } catch {
-        return null;
+        throw new Error("the secret of the heartbeats is not a JSON object");
     }
-    if (typeof parsed !== "object" || parsed === null) return null;
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed))
+        throw new Error("the secret of the heartbeats is not a JSON object");
     const found = (parsed as Record<string, unknown>)[check];
-    return typeof found === "string" && ADDRESS.test(found) ? found : null;
+    if (found === undefined) return null;
+    if (typeof found !== "string" || !ADDRESS.test(found))
+        throw new Error(
+            `the heartbeat of ${check} has an address that is not the service's`,
+        );
+    return found;
 }
 
-/** Calls the address, up to four times; throws without it when none answered well. */
+/** Calls the address, up to four times, and says "told"; says "skipped" while there is no address; throws when none answered well. */
 export async function ping(
-    urls: string,
+    urls: string | undefined,
     check: string,
     call: typeof fetch = fetch,
-): Promise<void> {
+): Promise<"told" | "skipped"> {
     const address = addressOf(urls, check);
-    if (address === null)
-        throw new Error(
-            `the heartbeat of ${check} has no address yet: nothing is told`,
-        );
+    if (address === null) return "skipped";
     let last = "no answer";
     for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
         try {
             const answer = await call(address, {
                 signal: AbortSignal.timeout(10_000),
             });
-            if (answer.ok) return;
+            if (answer.ok) return "told";
             last = `status ${String(answer.status)}`;
         } catch {
             last = "no answer";

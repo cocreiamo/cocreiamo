@@ -16,6 +16,7 @@ rules:
       - deploy-build-cache.yml
       - deploy-sites.yml
       - deploy-status.yml
+      - dora.yml
       - drift.yml
       - due.yml
       - fuzzing.yml
@@ -41,6 +42,7 @@ rules:
       - backup.yml
       - ci.yml
       - codeql.yml
+      - dora.yml
       - drift.yml
       - due.yml
       - fuzzing.yml
