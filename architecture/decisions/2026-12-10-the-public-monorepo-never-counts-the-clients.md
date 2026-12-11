@@ -2,7 +2,7 @@
 id: "2026-12-10-the-public-monorepo-never-counts-the-clients"
 date: "2026-12-10"
 decided: "The public monorepo never says how many clients there are, nor anything else that tells who they are: a text says the client sites or a client site, without a number, and a quoted placeholder for them is generic too."
-words: "«\"[the client sites]\" ma neanche parla generico senza numero»"
+words: '«"[the client sites]" ma neanche parla generico senza numero»'
 supersedes: none
 authorises: []
 scope: ""

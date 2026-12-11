@@ -20,6 +20,9 @@ extend-ignore-re = [
 [default.extend-words]
 coordinatore = "coordinatore"
 rendere = "rendere"
+# Italian words the check of counted clients matches in the founder's language (infrastructure/tools/src/repository/secrets.ts).
+momento = "momento"
+tre = "tre"
 # The acronym of the Italian national cybersecurity agency, in the compliance catalog and the watch.
 ACN = "ACN"
 # Terms of the compliance model: the recovery time objective, the Secure Controls Framework domain of

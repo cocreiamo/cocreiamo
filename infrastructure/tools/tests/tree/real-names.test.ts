@@ -17,7 +17,8 @@ test("no public text of the monorepo says how many clients there are", () => {
     const texts = Object.fromEntries(
         Object.entries(repositoryTexts(MONOREPO)).filter(
             ([name]) =>
-                !name.startsWith("third_party/") && !name.startsWith(".claude/"),
+                !name.startsWith("third_party/") &&
+                !name.startsWith(".claude/"),
         ),
     );
     expect(

@@ -4,9 +4,9 @@ package AnExceptionIsCountedApartAndNeverMet {
 
     requirement anExceptionIsCountedApartAndNeverMet {
         doc /* An exception made from the founder's quoted words shall count its
-             * item as excepted, apart from met and unmet, only until the day it
-             * expires and only while the item is otherwise unmet; an exception of
-             * one part of an item shall do so only while every other part is met. */
+             * item, or the one part of an item it names, as excepted, apart from
+             * met and unmet: only until the day it expires, only while the item is
+             * otherwise unmet, and for a part only while every other part is met. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-09-frameworks-map-to-one-set-of-controls-and-anima-starts-at-zero-debt"; }
         @Characteristics { type = RequirementType::quality; rationale = "An accepted risk is a decision, not a control: it must stay visible and end."; }

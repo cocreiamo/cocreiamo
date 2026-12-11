@@ -21,4 +21,9 @@ package ANegativeFactIsCheckedByItsDetectors {
         subject tools : Toolchain;
         objective { verify aNegativeFactIsCheckedByItsDetectors; }
     }
+
+    verification def test_runs_wordpress_cannot_be_denied_beside_a_theme {
+        subject tools : Toolchain;
+        objective { verify aNegativeFactIsCheckedByItsDetectors; }
+    }
 }

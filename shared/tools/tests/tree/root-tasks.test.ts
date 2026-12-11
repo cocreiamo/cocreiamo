@@ -867,7 +867,6 @@ describe("the tasks the workflows run", () => {
 // ---- typedCodeAndCueAreCheckedAtTheCommitMoment -----------------------------------------------
 
 const TYPED_PARTS = [
-    "tsc -p tsconfig.json",
     "oxlint --deny-warnings",
     "cue fmt --check",
     "cue vet",
@@ -881,6 +880,11 @@ function typedCheckFaults(tasks: Tasks): string[] {
     if (!(tasks["root:check"]?.depends ?? []).includes("typed:check"))
         faults.push("root:check does not depend on typed:check");
     const commands = commandsIn(tasks, "typed:check").join(" ");
+    // The type check is the `<name>_typecheck_test` of each ts_project (shared/bazel/typescript.bzl), which the
+    // Bazel tests of the commit moment run: `test` locally, `affected:test` in CI.
+    for (const task of ["test", "affected:test"])
+        if (!commandsIn(tasks, task).join(" ").includes("bazelisk test"))
+            faults.push(`${task} does not run the type check (bazelisk test)`);
     return [
         ...faults,
         ...TYPED_PARTS.filter((part) => !commands.includes(part)).map(
@@ -909,4 +913,10 @@ test("the commit moment of the monorepo depends on the typed check", () => {
     expect(
         typedCheckFaults({ ...TASKS, "root:check": { depends: [] } }),
     ).toEqual(["root:check does not depend on typed:check"]);
+});
+
+test("the type check of the commit moment is the Bazel test of each ts_project", () => {
+    expect(
+        typedCheckFaults({ ...TASKS, test: { run: "bazelisk build //..." } }),
+    ).toEqual(["test does not run the type check (bazelisk test)"]);
 });

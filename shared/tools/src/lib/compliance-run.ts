@@ -103,12 +103,9 @@ export async function assessTree(
         observed,
         readings,
         assessed: assess(model, observed, readings),
-        clientSites: assess(
-            model,
-            observed,
-            readings,
-            "client-sites",
-        ).filter((a) => a.applicability !== "not-applicable"),
+        clientSites: assess(model, observed, readings, "client-sites").filter(
+            (a) => a.applicability !== "not-applicable",
+        ),
     };
 }
 
