@@ -1,0 +1,31 @@
+name: Build a site
+description: Install the packages of a site from its lock file, build it, and test it when asked. The downloaded packages are kept under the hash of the lock files, so a run that changes none downloads nothing.
+
+inputs:
+  working-directory:
+    description: The folder of the monorepo that holds the site.
+    required: true
+  test:
+    description: Run the tests of the site after the build ("true" or "false").
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        # The site's own version where it declares one, else the repository's.
+        node-version-file: ${{ hashFiles(format('{0}/.node-version', inputs.working-directory)) != '' && format('{0}/.node-version', inputs.working-directory) || '.node-version' }}
+        cache: npm
+        cache-dependency-path: "**/package-lock.json"
+    - shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm ci --no-audit --no-fund
+    - shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm run build
+    - if: inputs.test == 'true'
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: npm test

@@ -581,6 +581,7 @@ export type RequirementName =
     | "securityWorkUsesADedicatedAccount"
     | "serverSideComponentsAreScannedForKnownVulnerabilities"
     | "setupRunsItsStepsInOrder"
+    | "siteBudgetsRunByThePinnedTool"
     | "siteDeclaresContentSecurityPolicy"
     | "siteHeadersAdded"
     | "siteTokenReachesItsBucketAlone"
