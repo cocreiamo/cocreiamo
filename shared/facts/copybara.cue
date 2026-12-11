@@ -3,10 +3,7 @@
 // forks come from third-party.cue, so a fork is named in one place.
 package facts
 
-import (
-	"list"
-	"strings"
-)
+import "strings"
 
 _thirdPartyCalls: [for name, snapshot in thirdParty if snapshot.refresh {
 	"third_party(\"\(name)\", \"https://github.com/\(thirdPartyOrganization)/\(name)\", \"\(snapshot.ref)\")"
@@ -100,4 +97,6 @@ def third_party(name, fork, ref):
 
 """#
 
-_copybaraCalls: strings.Join(list.Concat([["mirror(\"anima\", \"anima\")", "import_pull_requests(\"anima\", \"anima\")"], _thirdPartyCalls]), "\n") + "\n"
+// No component has a public mirror since 2026-12-11 (decision 2026-12-11-the-mirror-repository-of-anima-is-deleted):
+// a component that gets one again adds its mirror(...) and import_pull_requests(...) calls here.
+_copybaraCalls: strings.Join(_thirdPartyCalls, "\n") + "\n"

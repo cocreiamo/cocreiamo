@@ -46,7 +46,6 @@ const PIPELINE_WORKFLOWS = [
     "drift.yml",
     "updates.yml",
     "promote.yml",
-    "mirror.yml",
     "backup.yml",
     // These install only the one or two tools they run (`install_args`), a download too small to need the three attempts.
     "deploy-build-cache.yml",
