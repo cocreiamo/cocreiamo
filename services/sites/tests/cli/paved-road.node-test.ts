@@ -2,6 +2,8 @@
 // version) and how a publication uploads (several files at once, nothing live until all are up).
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { test } from "node:test";
 
 import { LIGHTHOUSE_VERSION, lighthouseArguments } from "../../src/lighthouse.ts";
@@ -55,7 +57,10 @@ test("a publication uploads several files at once, never more than the limit", a
 test("the manifest and the pointer come after every file, and a failed file leaves them unwritten", async () => {
     const { store, puts } = slowStore();
     await publish(store, { version: "2026-12-10T10-00-00Z", files: manyFiles(20) });
-    assert.deepEqual(puts.slice(-2).map((key) => key.split("/").pop()), ["_site.json", "current.json"]);
+    assert.deepEqual(
+        puts.slice(-2).map((key) => key.split("/").pop()),
+        ["_site.json", "current.json"],
+    );
 
     const failing = slowStore();
     const put = failing.store.put;
@@ -65,4 +70,15 @@ test("the manifest and the pointer come after every file, and a failed file leav
     };
     await assert.rejects(publish(failing.store, { version: "2026-12-10T10-00-01Z", files: manyFiles(20) }), /refused/);
     assert.ok(!failing.puts.some((key) => key.endsWith("_site.json") || key.endsWith("current.json")));
+});
+
+test("the tools a site job fetches hold the root package.json, so npm ci finds the workspace of its lock", () => {
+    const workflow = readFileSync(resolve(import.meta.dirname, "../../../../.github/workflows/site.yml"), "utf8");
+    const sparse = [...workflow.matchAll(/sparse-checkout: \|\n((?: {12}.+\n)+)/g)].map((found) =>
+        (found[1] ?? "").split("\n").map((line) => line.trim()),
+    );
+    const tools = sparse.filter((paths) => paths.includes("/package-lock.json"));
+    assert.ok(tools.length > 0, "no checkout of the tools fetches the root lock");
+    for (const paths of tools)
+        assert.ok(paths.includes("/package.json"), `the checkout of the tools lacks /package.json: ${paths.join(" ")}`);
 });

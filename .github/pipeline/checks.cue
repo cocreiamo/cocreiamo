@@ -298,14 +298,14 @@ _siteFolder:    "${{ format('{0}/{1}', inputs.working-directory, inputs.folder) 
 _siteHeaders:   "${{ inputs.headers != '' && format('{0}/{1}', inputs.working-directory, inputs.headers) || '' }}"
 _siteHasBudgets: "hashFiles(format('{0}/lighthouserc.json', inputs.working-directory)) != ''"
 
-// The actions of services/sites, from the commit of the run or the one a caller of another repository pins. Only what a site's job reads is fetched: the actions, the typed command and the one file of the shared core it starts programs with.
+// The actions of services/sites, from the commit of the run or the one a caller of another repository pins. Only what a site's job reads is fetched: the actions, the typed command, the root package.json and lock that npm ci reads as one workspace, and the one file of the shared core it starts programs with.
 _siteTools: #Use & {
 	uses: actions.checkout.uses
 	with: {
 		repository:                  "cocreiamo/cocreiamo"
 		ref:                         "${{ inputs.tools-ref || github.sha }}"
 		path:                        ".cache/tools"
-		"sparse-checkout":           "/.node-version\n/package-lock.json\n/services/sites/\n/shared/core/src/process.ts\n"
+		"sparse-checkout":           "/.node-version\n/package.json\n/package-lock.json\n/services/sites/\n/shared/core/package.json\n/shared/core/src/process.ts\n"
 		"sparse-checkout-cone-mode": false
 		"persist-credentials":       false
 	}

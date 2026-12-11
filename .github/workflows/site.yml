@@ -92,8 +92,10 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -152,8 +154,10 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -204,8 +208,10 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -233,8 +239,10 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
+            /shared/core/package.json
             /shared/core/src/process.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
