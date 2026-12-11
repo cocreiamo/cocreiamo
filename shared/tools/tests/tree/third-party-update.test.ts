@@ -21,6 +21,7 @@ import { scratch } from "../helpers/scratch-repo.ts";
 import { MONOREPO } from "../helpers/tree-roots.ts";
 
 const ORGANIZATION = "cocreiamo";
+const UPSTREAM = "https://github.com/up/alpha";
 const SNAPSHOTS: Snapshots = {
     alpha: { ref: "main", refresh: true },
     beta: { ref: "develop", refresh: true },
@@ -65,7 +66,7 @@ function runner(): RunsACommand & { calls: string[] } {
             if (program === "git")
                 return {
                     status: 0,
-                    stdout: `${args.includes("https://github.com/up/alpha") ? "up-commit" : "fork-commit"}\trefs/heads/main\n`,
+                    stdout: `${args.some((a) => a === UPSTREAM) ? "up-commit" : "fork-commit"}\trefs/heads/main\n`,
                     stderr: "",
                 };
             if (program === "gh")
