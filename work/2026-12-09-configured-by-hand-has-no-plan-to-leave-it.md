@@ -38,3 +38,4 @@ Verified by: the tests with companions; the printed list.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-10T12:00Z by platform (sonnet): redone in the typed shape (the first version was written in Python, since replaced). Every entry of infrastructure/configured-by-hand.yaml carries provider, where_set, owner_role, api, status, next_check and exit, checked by `byHandFaults` (infrastructure/tools) with its companion; `mise run inventory:show` prints the entries by exit; the due scan (shared/tools/src/lib/due.ts, source configured-by-hand) opens a work item on each next_check; the founder confirmed the dates in chat on 2026-12-09 («si ok»). The entry of private vulnerability reporting was corrected: the setting is on and its record is done, so it stays by hand until the provider offers it. Item 4 (comparison with production) is still not done.

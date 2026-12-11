@@ -134,3 +134,4 @@ jobs:
 defaults:
   run:
     working-directory: infrastructure
+    shell: bash

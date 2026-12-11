@@ -4,7 +4,12 @@ import { join } from "node:path";
 
 import { expect } from "vitest";
 
-import { plan, type PlanDependencies } from "../../src/pipeline/plan.ts";
+import {
+    annotation,
+    plain,
+    plan,
+    type PlanDependencies,
+} from "../../src/pipeline/plan.ts";
 import { planSummary } from "../../src/pipeline/summary.ts";
 import { fake, MARKER, variant } from "./support.ts";
 
@@ -239,5 +244,117 @@ variant(
                 ],
             }),
         ).toBe("");
+    },
+);
+
+const annotations = (f: { printed: string[] }): string[] =>
+    f.printed.filter((line) => line.startsWith("::error "));
+
+/** A plan whose terragrunt fails and writes the report of the units given as {name: result}. */
+function failingTree(
+    results: Record<string, string>,
+    sopsFails = false,
+): ReturnType<typeof fake> {
+    const f = fake({
+        respond: (call) => {
+            if (call.program === "sops")
+                return sopsFails ? { status: 1 } : { stdout: "{}" };
+            if (call.program !== "terragrunt") return undefined;
+            const report = call.args[call.args.indexOf("--report-file") + 1];
+            writeFileSync(
+                report ?? "",
+                JSON.stringify(
+                    Object.entries(results).map(([Name, Result]) => ({
+                        Name,
+                        Result,
+                    })),
+                ),
+            );
+            return { status: 1 };
+        },
+    });
+    f.write("dns/terragrunt.hcl");
+    return f;
+}
+
+variant(
+    "test_a_failed_plan_names_the_unit_and_the_reason_in_the_log",
+    async () => {
+        const f = failingTree({ "edge/zone": "failed", dns: "succeeded" });
+        expect(await plan(f.context, [], dependencies())).toBe(1);
+        const [found, ...others] = annotations(f);
+        expect(others).toEqual([]);
+        expect(found).toContain("edge/zone");
+        expect(found).toContain("the plan failed");
+        expect(found, "only the unit that failed").not.toContain("dns");
+    },
+    async () => {
+        const f = planTree({ dns: PLAN }, "");
+        expect(await plan(f.context, [], dependencies())).toBe(0);
+        expect(annotations(f), "a plan that passes prints no error").toEqual(
+            [],
+        );
+    },
+);
+
+variant(
+    "test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_difference_of_an_app",
+    async () => {
+        const f = planTree({ dns: PLAN }, "");
+        const code = await plan(
+            f.context,
+            [],
+            dependencies({
+                code: 1,
+                lines: ["apps/demo.json: no installation"],
+            }),
+        );
+        expect(code).toBe(1);
+        const [found, ...others] = annotations(f);
+        expect(others).toEqual([]);
+        expect(found).toContain("Apps differ from their files");
+        expect(found).toContain("apps/demo.json: no installation");
+    },
+    async () => {
+        const f = planTree({ dns: PLAN }, "");
+        await plan(f.context, [], dependencies());
+        expect(annotations(f).join()).not.toContain("Apps differ");
+    },
+);
+
+variant(
+    "test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_stage",
+    async () => {
+        const f = failingTree({}, true);
+        expect(await plan(f.context, [], dependencies())).not.toBe(0);
+        const [found, ...others] = annotations(f);
+        expect(others).toEqual([]);
+        expect(found).toContain("credentials");
+    },
+    async () => {
+        const f = failingTree({});
+        await plan(f.context, [], dependencies());
+        const [found] = annotations(f);
+        expect(found, "a run that stopped before any unit ran").toContain(
+            "before any unit ran",
+        );
+    },
+);
+
+variant(
+    "test_a_failed_plan_names_the_unit_and_the_reason_in_the_log_no_command_injection",
+    async () => {
+        const f = planTree({ dns: PLAN }, "");
+        await plan(
+            f.context,
+            [],
+            dependencies({ code: 1, lines: ["x::error::stop-commands"] }),
+        );
+        expect(annotations(f)).toHaveLength(1);
+        expect(f.printed.join("\n")).not.toContain("x::error::");
+        expect(plain("a%b\nc::d\r")).toBe("ab;c: :d");
+    },
+    async () => {
+        expect(annotation("t", "line one\nline two")).not.toContain("\n");
     },
 );

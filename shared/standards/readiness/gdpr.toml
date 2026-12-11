@@ -1,0 +1,263 @@
+# Checklist of GDPR (Regulation (EU) 2016/679): obligations of the organization as controller: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+# scf: ids of the Secure Controls Framework controls whose official mapping names this item (SCF 2026.4).
+
+[framework]
+id = "gdpr"
+name = "GDPR (Regulation (EU) 2016/679): obligations of the organization as controller"
+version = "Regulation (EU) 2016/679"
+read = "2026-12-09"
+
+[[item]]
+id = "GDPR-5-1a"
+level = "art-5-principles"
+title = "Personal data is processed lawfully, fairly and transparently"
+verify = "manual"
+scf = ["PRI-02"]
+
+[[item]]
+id = "GDPR-5-1b"
+level = "art-5-principles"
+title = "Personal data is collected for stated purposes and not reused incompatibly"
+verify = "manual"
+scf = ["PRI-31.1"]
+
+[[item]]
+id = "GDPR-5-1c"
+level = "art-5-principles"
+title = "Only the personal data needed for the purpose is processed"
+verify = "manual"
+scf = ["PRI-31.1"]
+
+[[item]]
+id = "GDPR-5-1d"
+level = "art-5-principles"
+title = "Personal data is accurate and inaccurate data is erased or corrected without delay"
+verify = "manual"
+scf = ["PRI-35"]
+
+[[item]]
+id = "GDPR-5-1e"
+level = "art-5-principles"
+title = "Personal data is kept in identifiable form no longer than needed"
+verify = "manual"
+scf = ["PRI-30", "PRI-30.1"]
+
+[[item]]
+id = "GDPR-5-1f"
+level = "art-5-principles"
+title = "Personal data is protected against unauthorised processing, loss and damage"
+verify = "manual"
+scf = ["PRI-10"]
+
+[[item]]
+id = "GDPR-5-2"
+level = "art-5-principles"
+title = "The organization can demonstrate compliance with these principles"
+verify = "manual"
+scf = ["CPL-04"]
+
+[[item]]
+id = "GDPR-6"
+level = "lawfulness"
+title = "A legal basis is identified and recorded for each processing"
+verify = "manual"
+
+[[item]]
+id = "GDPR-7"
+level = "lawfulness"
+title = "Where consent is the basis, it is freely given, provable and as easy to withdraw as to give"
+verify = "manual"
+scf = ["PRI-24", "PRI-24.3"]
+
+[[item]]
+id = "GDPR-9"
+level = "lawfulness"
+title = "Special categories of data are processed only under a listed condition, or not at all"
+verify = "manual"
+scf = ["PRI-02", "PRI-12", "PRI-24"]
+
+[[item]]
+id = "GDPR-12"
+level = "data-subject-rights"
+title = "Requests of data subjects are answered in clear language within one month"
+verify = "manual"
+scf = ["CPL-04", "PRI-02", "PRI-21", "PRI-39", "PRI-39.1"]
+
+[[item]]
+id = "GDPR-13"
+level = "data-subject-rights"
+title = "People are told what the controller does with data collected from them"
+verify = "manual"
+evidence = "PRIVACY.md"
+scf = ["PRI-06", "PRI-21", "PRI-22"]
+
+[[item]]
+id = "GDPR-14"
+level = "data-subject-rights"
+title = "People are told what the controller does with data obtained from other sources"
+verify = "manual"
+scf = ["PRI-06", "PRI-21", "PRI-22"]
+
+[[item]]
+id = "GDPR-15"
+level = "data-subject-rights"
+title = "A person can obtain access to their data and a copy"
+verify = "manual"
+scf = ["PRI-39.1"]
+
+[[item]]
+id = "GDPR-16"
+level = "data-subject-rights"
+title = "A person can have inaccurate data rectified"
+verify = "manual"
+scf = ["PRI-39.1"]
+
+[[item]]
+id = "GDPR-17"
+level = "data-subject-rights"
+title = "A person can have their data erased where the law gives the right"
+verify = "manual"
+scf = ["PRI-39.1", "PRI-40"]
+
+[[item]]
+id = "GDPR-18"
+level = "data-subject-rights"
+title = "A person can have processing restricted where the law gives the right"
+verify = "manual"
+scf = ["PRI-29.1", "PRI-37.1", "PRI-39.1"]
+
+[[item]]
+id = "GDPR-19"
+level = "data-subject-rights"
+title = "Recipients are told of a rectification, erasure or restriction"
+verify = "manual"
+scf = ["PRI-37.1"]
+
+[[item]]
+id = "GDPR-20"
+level = "data-subject-rights"
+title = "A person can receive their data in a portable format"
+verify = "manual"
+scf = ["PRI-41", "PRI-41.1"]
+
+[[item]]
+id = "GDPR-21"
+level = "data-subject-rights"
+title = "A person can object to processing and the objection is honoured"
+verify = "manual"
+scf = ["PRI-24"]
+
+[[item]]
+id = "GDPR-22"
+level = "data-subject-rights"
+title = "No decision with legal effect rests solely on automated processing without safeguards"
+verify = "manual"
+
+[[item]]
+id = "GDPR-24"
+level = "controller"
+title = "Technical and organisational measures, with policies, are in place and reviewed"
+verify = "manual"
+scf = ["GOV-04", "PRI-10"]
+
+[[item]]
+id = "GDPR-25"
+level = "controller"
+title = "Data protection is built into design and into the defaults"
+verify = "manual"
+scf = ["PRI-10"]
+
+[[item]]
+id = "GDPR-26"
+level = "controller"
+title = "Where the organization decides purposes jointly with another party, the split of duties is agreed"
+verify = "manual"
+
+[[item]]
+id = "GDPR-28"
+level = "controller"
+title = "Every processor is bound by a contract that meets Article 28"
+verify = "manual"
+scf = ["PRI-14"]
+
+[[item]]
+id = "GDPR-30"
+level = "controller"
+title = "A written record of processing activities is kept, or its exemption is checked and recorded"
+verify = "manual"
+scf = ["CPL-04", "PRI-05"]
+
+[[item]]
+id = "GDPR-31"
+level = "controller"
+title = "The organization cooperates with the supervisory authority on request"
+verify = "manual"
+scf = ["CPL-04"]
+
+[[item]]
+id = "GDPR-32"
+level = "security"
+title = "Security fits the risk: encryption, resilience, restore, and regular testing"
+verify = "manual"
+scf = [
+  "BCD-02",
+  "CPL-07",
+  "CPL-07.2",
+  "CRY-02",
+  "HRS-03",
+  "HRS-04",
+  "IAC-06",
+  "PRI-10",
+  "RSK-02",
+]
+
+[[item]]
+id = "GDPR-33-1"
+level = "breach"
+title = "A personal data breach is notified to the authority within 72 hours where required"
+verify = "manual"
+scf = ["IRO-16.2", "IRO-22"]
+
+[[item]]
+id = "GDPR-33-5"
+level = "breach"
+title = "Every breach, with facts, effects and action, is documented"
+verify = "manual"
+scf = ["IRO-16.1"]
+
+[[item]]
+id = "GDPR-34"
+level = "breach"
+title = "People are told without delay of a breach that is likely to put them at high risk"
+verify = "manual"
+scf = ["IRO-16"]
+
+[[item]]
+id = "GDPR-35"
+level = "controller"
+title = "A data protection impact assessment is done where processing is likely to be high risk"
+verify = "manual"
+scf = ["PRI-03.2", "RSK-19"]
+
+[[item]]
+id = "GDPR-36"
+level = "controller"
+title = "The authority is consulted before processing whose high risk remains"
+verify = "manual"
+scf = ["RSK-19"]
+
+[[item]]
+id = "GDPR-37"
+level = "controller"
+title = "Whether a data protection officer must be designated is assessed and recorded"
+verify = "manual"
+scf = ["PRI-03.2"]
+
+[[item]]
+id = "GDPR-44"
+level = "transfers"
+title = "Every transfer of personal data outside the EEA has a legal basis (adequacy or safeguards)"
+verify = "manual"
+scf = ["DCH-32"]
