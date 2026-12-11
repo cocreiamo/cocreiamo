@@ -176,6 +176,7 @@ readinessWorkflow: #Workflow & {
 			// The open pull request's records are brought in, so the report compares with them and the run adds to them.
 			#Run & {name: "Take what the open pull request holds", env: {BRANCH: "readiness/weekly", TAKE: "shared/readiness work"}, run: "mise run //:pull-request:fetch"},
 			#Run & {name: "Report", env: GH_TOKEN: "${{ github.token }}", run: "mise run readiness:report -- --write"},
+			#Run & {name: "Statement of applicability", env: GH_TOKEN: "${{ github.token }}", run: "mise run compliance:report"},
 			_botToken,
 			#Propose & {name: "Commit, signed, and open or update the pull request", with: {
 				"add-paths":      "work\nshared/readiness\n"

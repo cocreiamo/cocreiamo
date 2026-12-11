@@ -58,16 +58,6 @@ package ReadinessCountsMayOnlyFall {
         objective { verify readinessCountsMayOnlyFall; }
     }
 
-    verification def test_readiness_unanswered_checklist_item_is_a_gap {
-        subject tools : Toolchain;
-        objective { verify readinessCountsMayOnlyFall; }
-    }
-
-    verification def test_readiness_committed_checklists_are_well_formed {
-        subject tools : Toolchain;
-        objective { verify readinessCountsMayOnlyFall; }
-    }
-
     verification def test_readiness_report_is_counts_only {
         subject tools : Toolchain;
         objective { verify readinessCountsMayOnlyFall; }

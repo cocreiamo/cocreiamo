@@ -67,12 +67,14 @@ depends = [
   "generate:check",
   "typed:check",
   "work:check",
+  "obligations:check",
   "work:index:check",
   "naming:check",
   "schemas:check",
   "interfaces:check",
   "comments:check",
   "adr:check",
+  "compliance:check",
   "format:check",
 ]
 
@@ -317,6 +319,21 @@ description = "Print the weekly readiness report: counts only of every list that
 depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/readiness-report.ts" --root .'
 
+[tasks."compliance:check"]
+description = "Compute every readiness item from the facts and fail on a broken contract, a stale snapshot, an item that starts to apply unmet, or a weakening without a decision of the founder"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/compliance.ts" check --root .'
+
+[tasks."compliance:generate"]
+description = "Write the snapshot of the compliance items and the OSCAL component definition from the model and the facts"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/compliance.ts" generate --root .'
+
+[tasks."compliance:report"]
+description = "Write the OSCAL assessment results and the statement of applicability, reading the platform (the weekly run)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/compliance.ts" report --root .'
+
 [tasks."links:check-external"]
 description = "Check that every link of the documents resolves, those to the outside included"
 run = "lychee --no-progress --exclude-path third_party --exclude-path node_modules --exclude-path .cache --exclude-path .worktrees --exclude-path www/src '**/*.md'"
@@ -444,3 +461,18 @@ run = [
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --series architecture/metrics/series.csv',
   'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --check-series architecture/metrics/series.csv',
 ]
+
+[tasks."obligations:check"]
+description = "Check the organization of compliance by traits (every thing has traits, every item maps to a catalog, every watched regulation is within its review, no trait dropped without a decision) and print, in plain words, the obligations of each thing new since the base"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" check --root . --base origin/main'
+
+[tasks."obligations:generate-statement"]
+description = "Write the statement of applicability of one thing (--thing <id> --out <file>): its facts, traits, who owns what, and every obligation its traits bring"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" statement --root .'
+
+[tasks."obligations:scan"]
+description = "Write the work records of the regulatory watch (a review or a key date within 30 days, a tracked source whose text changed) and the digests of the sources read"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" watch --root .'

@@ -20,6 +20,7 @@ rules:
       - due.yml
       - review.yml
       - metrics-series.yml
+      - regulatory-watch.yml
       - deploy-build-cache.yml
       - deploy-sites.yml
       - deploy-status.yml

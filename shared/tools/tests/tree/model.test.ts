@@ -514,12 +514,28 @@ const CHECKS: Record<string, readonly string[]> = {
     ],
     "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
     "mise run adr:check": ["R22"],
+    "mise run compliance:check": [
+        "complianceItemsAreComputedFromFacts",
+        "complianceEvidenceCountsOnlyWhileItHolds",
+        "aNegativeFactIsCheckedByItsDetectors",
+        "anItemThatStartsToApplyHoldsTheChange",
+        "weakeningAComplianceItemNeedsAFounderDecision",
+        "anExceptionIsCountedApartAndNeverMet",
+        "theAuditorOutputIsGeneratedFromTheAssessment",
+    ],
     "mise run lots:check": [
         "lotTemplatesCarryRequiredFields",
         "lotCloseCommentWellFormed",
         "findingsCarryTypeLocationAndScenario",
     ],
     "mise run licenses:check": ["R7"],
+    "mise run obligations:check": [
+        "everyThingDeclaresItsTraits",
+        "everyProfileItemMapsToACatalogItem",
+        "everyTrackedRegulationIsReviewedByItsDate",
+        "aTraitWithoutObligationsIsReviewedByItsDate",
+        "aDroppedTraitNeedsADecisionOfTheFounder",
+    ],
     "mise run workflows:check": [
         "R8",
         "R9",
