@@ -3,7 +3,7 @@
 // with the files written again by their owning tools.
 import { commandRunner, run } from "../../../core/src/process.ts";
 import { generatedPaths } from "../../../core/src/generate.ts";
-import { parseTomlText } from "../../../core/src/index.ts";
+import { miseTasks, parseTomlText } from "../../../core/src/index.ts";
 import { readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
@@ -169,15 +169,15 @@ describe("the attributes of the generated files and the lock files", () => {
 
 describe("the setup", () => {
     test("is a dependency of the install and runs after every mise install", () => {
-        const toml = parseTomlText(
-            "mise.toml",
-            readFileSync(join(root, "mise.toml"), "utf8"),
-        ) as {
-            hooks: { postinstall: string };
-            tasks: Record<
+        const toml = {
+            ...(parseTomlText(
+                "mise.toml",
+                readFileSync(join(root, "mise.toml"), "utf8"),
+            ) as { hooks: { postinstall: string } }),
+            tasks: miseTasks(root) as Record<
                 string,
                 { depends?: string[]; run?: string | string[] }
-            >;
+            >,
         };
         expect(toml.hooks.postinstall).toBe("mise run git:setup");
         expect(toml.tasks["typed:install"]?.depends).toContain("git:setup");

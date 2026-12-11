@@ -1,0 +1,3 @@
+["vulnerabilities:scan"]
+description = "Scan the lock files and declared dependencies of the monorepo for known vulnerabilities"
+run = "trivy fs --scanners vuln --skip-dirs third_party --skip-dirs node_modules --exit-code 1 ."

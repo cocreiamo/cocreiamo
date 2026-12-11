@@ -1,0 +1,4 @@
+[format]
+description = "Write the generated files, then format the repository's files"
+depends = ["caches:prepare", "generate"]
+run = ["tofu fmt -recursive", "terragrunt hcl fmt"]

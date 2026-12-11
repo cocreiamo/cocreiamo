@@ -1,0 +1,3 @@
+["git:tidy"]
+description = "Remove the worktrees and local branches whose work is finished (merged or closed, or without a pull request past the limit) and the Bazel output bases whose workspace is gone; only what is clean and already on the remote, never by force"
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" tidy'

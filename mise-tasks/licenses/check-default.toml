@@ -1,0 +1,4 @@
+["licenses:check-default"]
+description = "Check that a repository whose licence is not the default declares the departure in its REUSE.toml"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/licence-default-check.ts" --root .'

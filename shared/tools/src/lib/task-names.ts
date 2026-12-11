@@ -1,10 +1,11 @@
 // The name of every task of a mise configuration or a mise-tasks folder starts with a standard verb, so a
 // person guesses it: <area>:<verb>[-<object>].
-import { readdirSync, readFileSync, statSync } from "node:fs";
-import { basename, extname, join, relative, sep } from "node:path";
+import { readdirSync, statSync } from "node:fs";
+import { basename, dirname, extname, join, relative, sep } from "node:path";
 
 import { FileError } from "../../../core/src/errors.ts";
 import { parseTomlText } from "../../../core/src/load.ts";
+import { miseTasks } from "../../../core/src/mise-tasks.ts";
 
 export const VERBS: ReadonlySet<string> = new Set([
     "apply",
@@ -155,10 +156,7 @@ export function taskNames(root: string): Set<string> {
         const name = basename(path);
         const below = relative(root, path);
         if (name === "mise.toml") {
-            for (const task of tasksOfMiseToml(
-                path,
-                readFileSync(path, "utf8"),
-            ))
+            for (const task of Object.keys(miseTasks(dirname(path))))
                 names.add(task);
         } else if (
             below.split(sep).includes("mise-tasks") &&

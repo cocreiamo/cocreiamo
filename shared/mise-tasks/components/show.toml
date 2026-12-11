@@ -1,0 +1,4 @@
+["components:show"]
+description = "Print components=<JSON list> of the components with a Bazel target a change affects, between its merge base with a revision and HEAD; checks=<JSON list of {folder, task}>; with --tests, also tests=<the affected test targets>"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/components-show.ts"'

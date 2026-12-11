@@ -1,0 +1,4 @@
+["pipeline:apps"]
+description = "Compare every GitHub App and installation of the organization with its file in apps/ (ADR-0018, R48)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-apps.ts"

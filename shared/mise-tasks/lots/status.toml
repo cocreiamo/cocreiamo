@@ -1,0 +1,4 @@
+["lots:status"]
+description = "List the open pull requests that are lots: state, checks, failing checks with links, verdict, files shared with another, the pull rule; reads only"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" status'

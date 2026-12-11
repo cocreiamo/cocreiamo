@@ -1,0 +1,3 @@
+["disk:check"]
+description = "Report what the worktrees and the caches use and fail over the budget of the model"
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" disk'

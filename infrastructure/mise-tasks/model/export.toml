@@ -1,0 +1,6 @@
+["model:export"]
+description = "Export the model to JSON (Bazel caches it by the content of the files) and print the path of the JSON file"
+run = [
+  "bazelisk build --noshow_progress --ui_event_filters=-info //infrastructure:model_export",
+  'echo "$(bazelisk info bazel-bin)/infrastructure/model_export.json"',
+]

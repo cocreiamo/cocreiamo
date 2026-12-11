@@ -1,0 +1,4 @@
+["pipeline:fetch-alarms"]
+description = "Read the alarms that otherwise only send an e-mail (heartbeats down, budget thresholds crossed) into the evidence of a work record: <evidence file>"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-alarms.ts"

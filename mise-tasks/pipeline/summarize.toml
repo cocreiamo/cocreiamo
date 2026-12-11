@@ -1,0 +1,5 @@
+["pipeline:summarize"]
+description = "Say whether the plan wrote a summary (found=true or found=false as the output of the step) or add its text to the summary of the step (append): the mode is the argument"
+usage = 'arg "<mode>" help="found or append"'
+dir = "{{cwd}}"
+run = 'if [ "$usage_mode" = append ]; then cat .cache/pipeline/summary.md >> "$GITHUB_STEP_SUMMARY"; elif [ -s .cache/pipeline/summary.md ]; then echo found=true >> "$GITHUB_OUTPUT"; else echo found=false >> "$GITHUB_OUTPUT"; fi'

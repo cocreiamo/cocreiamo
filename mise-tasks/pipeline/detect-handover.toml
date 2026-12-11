@@ -1,0 +1,4 @@
+["pipeline:detect-handover"]
+description = "Write changed=true as the output of the step when the last commit changes a handover or the permissions of a token; the folder of the pipeline is where it runs"
+dir = "{{cwd}}"
+run = 'if git diff --quiet HEAD~1 -- secrets/handovers secrets/token-permissions secrets/apply; then :; else test $? -eq 1 && echo changed=true >> "$GITHUB_OUTPUT"; fi'

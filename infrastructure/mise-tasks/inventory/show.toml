@@ -1,0 +1,4 @@
+["inventory:show"]
+description = "Print the inventory of production (components, artefacts, kinds of account, from architecture.toml) and what is configured by hand, by how it leaves"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/inventory-show.ts"

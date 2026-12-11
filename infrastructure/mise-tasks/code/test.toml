@@ -1,0 +1,4 @@
+["code:test"]
+description = "Run the tests of every unit against simulated providers: no credential, nothing touched"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/code-test.ts"

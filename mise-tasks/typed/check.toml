@@ -1,0 +1,9 @@
+["typed:check"]
+description = "The static checks of the typed code and of CUE, at the commit moment (the types, strict, are a Bazel test of each package: `mise run test`): the lint, the format and the evaluation of every CUE package, the configuration files against their schemas; the tests are typed:test"
+depends = ["typed:install"]
+run = [
+  "oxlint --deny-warnings .",
+  "cue fmt --check ./...",
+  "cue vet ./...",
+  "node shared/core/src/bin/vet.ts .",
+]

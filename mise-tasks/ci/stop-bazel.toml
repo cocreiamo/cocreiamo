@@ -1,0 +1,4 @@
+["ci:stop-bazel"]
+description = "Stop the Bazel server a task left running; a folder without Bazel has none, which is not a failure"
+dir = "{{cwd}}"
+run = "bazelisk shutdown 2>/dev/null || true"

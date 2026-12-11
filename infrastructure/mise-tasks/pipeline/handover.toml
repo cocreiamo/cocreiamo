@@ -1,0 +1,4 @@
+["pipeline:handover"]
+description = "Hand the credentials listed in secrets/handovers to the Environments that need them; no value is printed or written"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-handover.ts"

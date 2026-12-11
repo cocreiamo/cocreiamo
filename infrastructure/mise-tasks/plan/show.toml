@@ -1,0 +1,4 @@
+["plan:show"]
+description = "Show the full detail of the plans and logs of a pipeline run, with the maintainer's own sign-in (ADR-0008). Argument: <run id>"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/plan-show.ts"

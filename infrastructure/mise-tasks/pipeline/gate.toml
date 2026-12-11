@@ -1,0 +1,4 @@
+["pipeline:gate"]
+description = "Decide whether the pipeline approves this apply itself: switch on, plan clear, reviewer's verdict positive (ADR-0021)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-classify.ts gate"

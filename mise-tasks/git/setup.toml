@@ -1,0 +1,3 @@
+["git:setup"]
+description = "Write the merge driver of the generated and lock files into the git configuration (git reads drivers only from there); the post-merge hook that writes them again is installed with the others by lefthook (`mise run setup`); running it again changes nothing"
+run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" setup'

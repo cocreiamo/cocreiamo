@@ -1,0 +1,9 @@
+[update]
+description = "Refresh every lock file from its manifest, then the files generated from them"
+run = [
+  "mise lock",
+  "npm install --package-lock-only",
+  "pnpm import",
+  "bazelisk mod deps --lockfile_mode=update",
+  "mise run generate",
+]

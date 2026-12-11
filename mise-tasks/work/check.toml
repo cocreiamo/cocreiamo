@@ -1,0 +1,4 @@
+["work:check"]
+description = "Check the work records of the one backlog, work/"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/work-tool.ts" check --root .'

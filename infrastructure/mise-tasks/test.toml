@@ -1,0 +1,4 @@
+[test]
+description = "Run the automated verifications: the tests of the typed commands, and the tests that read the tree or run the tools of the machine"
+depends = ["generate:check", "//:typed:install"]
+run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools"

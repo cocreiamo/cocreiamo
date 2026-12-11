@@ -1,0 +1,15 @@
+[check]
+description = "Every check of every folder and the checks that span the folders; none waits for another (`//...:check` would run this task again)"
+depends = [
+  "//shared:check",
+  "//anima:check",
+  "//architecture:check",
+  "//infrastructure:check",
+  "//services/build-cache:check",
+  "//services/sites:check",
+  "//services/status:check",
+  "//releases:check",
+  "//www:check",
+  "root:check",
+  "typed:test",
+]

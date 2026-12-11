@@ -1,0 +1,4 @@
+[deploy]
+description = "Start the deploy workflow of a component, which deploys its released digest"
+usage = 'arg "<component>" help="The folder of the component, for example services/status"'
+run = "gh workflow run \"deploy-$(basename \"${usage_component}\").yml\""

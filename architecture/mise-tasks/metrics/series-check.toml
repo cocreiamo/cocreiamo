@@ -1,0 +1,4 @@
+["metrics:series-check"]
+description = "Fail when the history of metrics/series.csv ever deleted or changed a line"
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/metrics-report.ts" --check-series metrics/series.csv'

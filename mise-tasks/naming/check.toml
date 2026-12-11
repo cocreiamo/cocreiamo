@@ -1,0 +1,11 @@
+["naming:check"]
+description = "Check the names of every folder against the organization's register and the folder's own"
+depends = ["typed:install"]
+run = '''
+status=0
+for d in $FOLDERS; do
+  [ -f "$d/naming.toml" ] || continue
+  node "$SHARED/tools/src/bin/naming-check.ts" --root "$d" || status=1
+done
+exit $status
+'''

@@ -1,0 +1,4 @@
+["third_party:set"]
+description = "Include folders of third_party/ in this worktree, which checks out none of them by default"
+usage = 'arg "<names>" help="The folders of third_party/, for example postgres" var=#true'
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" third-party ${usage_names}'

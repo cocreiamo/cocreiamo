@@ -1,0 +1,10 @@
+["adr:check"]
+description = "Check the architecture records of every folder that keeps them"
+run = '''
+status=0
+for d in $FOLDERS; do
+  [ -f "$d/adrs.toml" ] || continue
+  (cd "$d" && adrs doctor --warnings-as-errors) || status=1
+done
+exit $status
+'''

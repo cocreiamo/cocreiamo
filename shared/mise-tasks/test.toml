@@ -1,0 +1,4 @@
+[test]
+description = "Run the tests of the typed commands of shared/ (vitest, which also runs the tests that read the tree or run the tools of the machine; the hermetic ones are Bazel targets too)"
+depends = ["//:typed:install"]
+run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools -- --maxWorkers 4"

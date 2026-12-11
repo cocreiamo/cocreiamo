@@ -1,0 +1,4 @@
+["work:index:check"]
+description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" index --check'

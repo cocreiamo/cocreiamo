@@ -1,0 +1,8 @@
+["worktree:setup"]
+description = "Add a worktree born without third_party/: no file of it is ever written (the way to make a worktree; `git worktree add` writes the whole tree first)"
+usage = '''
+arg "<path>" help="Where the worktree goes, for example .worktrees/my-lane"
+arg "<branch>" help="The branch, made from the base when it does not exist"
+arg "[base]" help="The commit a new branch starts from" default="origin/main"
+'''
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" add "${usage_path}" "${usage_branch}" "${usage_base}"'

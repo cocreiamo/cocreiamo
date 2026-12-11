@@ -1,0 +1,3 @@
+["release:copy"]
+description = "Copy the tested image to the release image through the release gate; the registry sign-in is the step before (SOURCE_IMAGE, TARGET_IMAGE)"
+run = 'mise run releases:copy -- "$SOURCE_IMAGE" "$TARGET_IMAGE"'

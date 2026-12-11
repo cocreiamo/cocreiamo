@@ -1,0 +1,4 @@
+["pipeline:classify"]
+description = "Classify the saved plans: no destroy, replace, import or one-way door lets the pipeline approve the apply (ADR-0021)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-classify.ts classify"

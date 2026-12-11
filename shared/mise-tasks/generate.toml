@@ -1,0 +1,4 @@
+[generate]
+description = "Generate the files Claude Code reads (.claude/skills, .claude/rules, .claude/agents, CLAUDE.md) from the neutral skills, agents and roles"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/generate-claude.ts" write'

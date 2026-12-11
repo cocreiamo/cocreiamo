@@ -1,0 +1,4 @@
+["work:trailers"]
+description = "Check the Authored-By trailer of the commits of a pull request; warns, fails only with --strict"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/work-tool.ts" trailers'

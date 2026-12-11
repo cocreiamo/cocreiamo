@@ -1,0 +1,4 @@
+[bootstrap]
+description = "Plan or apply the bootstrap by hand, with the maintainer's own sign-in (docs/runbooks/bootstrap.md). Arguments: plan | apply | <opentofu arguments>"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/bootstrap.ts"

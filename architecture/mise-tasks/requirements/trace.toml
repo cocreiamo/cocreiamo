@@ -1,0 +1,4 @@
+["requirements:trace"]
+description = "Check the backward trace of the requirements of model/ and the work records that satisfy them"
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}} --model model'

@@ -1,0 +1,7 @@
+["metrics:week"]
+description = "Append the last complete week of the measures to architecture/metrics/series.csv, then check that the series only grew (what the metrics-series workflow commits)"
+depends = ["typed:install"]
+run = [
+  'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --series architecture/metrics/series.csv',
+  'node "$SHARED/tools/src/bin/metrics-report.ts" --root . --check-series architecture/metrics/series.csv',
+]

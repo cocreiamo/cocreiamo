@@ -1,0 +1,4 @@
+["interfaces:check"]
+description = "Check the map of the interfaces: every component declares its descriptor, every consumer names a declared provider, every interface has a contract test"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/interfaces-check.ts" check --root .'

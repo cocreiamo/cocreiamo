@@ -1,0 +1,4 @@
+["requirements:language"]
+description = "Check the language of the requirement text of model/: no vague term, no escape clause, one shall"
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/language-tool.ts" --root {{config_root}} --model model'

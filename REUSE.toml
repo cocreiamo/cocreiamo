@@ -16,6 +16,7 @@ path = [
   ".devcontainer/**",
   ".mise/**",
   "LICENSES/**",
+  "mise-tasks/**",
   "architecture/**",
   "infrastructure/**",
   "services/**",

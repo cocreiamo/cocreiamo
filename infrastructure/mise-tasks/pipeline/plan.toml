@@ -1,0 +1,4 @@
+["pipeline:plan"]
+description = "Plan the units, save each plan encrypted and write the public summary (ADR-0007, ADR-0008); --affected plans only the units a branch changes, compared with the main branch"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-plan.ts"
