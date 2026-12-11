@@ -14,7 +14,7 @@ links:
 
 ## Risk
 
-The modules of ee/ are meant to be adapters outside the ports, so that the AGPL of the core does not reach them. Ports and adapters make that separation possible but do not guarantee it ([record](../decisions/2026-12-03-the-ee-boundary-is-enforced-by-a-check.md)): without a check the boundary can be crossed by one import. The risk is to recipients of the code and to the clarity of the commercial offer. This is not legal advice; the commercial contract is checked case by case.
+The modules of ee/ are meant to be adapters outside the ports, so that the AGPL of the core does not reach them. Ports and adapters make that separation possible but do not guarantee it (record (in the private knowledge base)): without a check the boundary can be crossed by one import. The risk is to recipients of the code and to the clarity of the commercial offer. This is not legal advice; the commercial contract is checked case by case.
 
 ## Impact and likelihood
 

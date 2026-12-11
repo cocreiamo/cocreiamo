@@ -12,11 +12,11 @@ satisfies-reason: "this record holds the requirements of the factory for the fou
 outcome: record
 links:
   [
-    "architecture/decisions/2026-11-29-the-work-is-a-software-factory.md",
+    "2026-11-29-the-work-is-a-software-factory (in the private knowledge base)",
     "architecture/decisions/2026-11-29-a-lot-is-a-pull-request-judged-by-a-fresh-reader.md",
     "architecture/decisions/2026-12-03-the-factory-and-the-assistant-wait-for-the-public-monorepo.md",
     "architecture/decisions/2026-12-03-agents-are-bounded-by-few-fixed-boundaries-not-least-privilege.md",
-    "architecture/strategy/operating-model.md",
+    "operating-model (in the private knowledge base)",
     "architecture/risks/2026-12-03-the-agent-system-depends-on-one-vendor-and-one-subscription.md",
   ]
 touches:

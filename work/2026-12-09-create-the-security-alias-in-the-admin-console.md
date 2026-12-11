@@ -14,7 +14,7 @@ satisfies-reason: "follows a decision of the founder of 2026-12-09; the requirem
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-09-a-security-address-and-written-notification-procedures.md",
+    "2026-12-09-a-security-address-and-written-notification-procedures (in the private knowledge base)",
   ]
 touches:
   - "infrastructure/configured-by-hand.yaml"
@@ -24,7 +24,7 @@ touches:
 
 ## Description
 
-Decision [a security address](../architecture/decisions/2026-12-09-a-security-address-and-written-notification-procedures.md): the copilot creates the alias security@ on the founder's mailbox in the admin console, in the browser (Chrome), with the founder's signed-in session. Google Workspace is configured by hand, so the entry of `infrastructure/configured-by-hand.yaml` is updated when it is done. SECURITY.md already names the address.
+Decision a security address (in the private knowledge base): the copilot creates the alias security@ on the founder's mailbox in the admin console, in the browser (Chrome), with the founder's signed-in session. Google Workspace is configured by hand, so the entry of `infrastructure/configured-by-hand.yaml` is updated when it is done. SECURITY.md already names the address.
 
 Acceptance:
 

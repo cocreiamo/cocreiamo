@@ -11,7 +11,7 @@ authorises: []
 scope: ""
 class: ""
 applied_in:
-  - "architecture/strategy/tenant-as-the-unit.md"
+  - "tenant-as-the-unit (in the private knowledge base)"
 recorded_by: copilot
 ---
 

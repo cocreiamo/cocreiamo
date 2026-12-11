@@ -14,7 +14,7 @@ satisfies-reason: "follows a decision of the founder of 2026-12-09; the requirem
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-09-a-security-address-and-written-notification-procedures.md",
+    "2026-12-09-a-security-address-and-written-notification-procedures (in the private knowledge base)",
   ]
 touches:
   - "architecture/runbooks/**"
@@ -24,7 +24,7 @@ touches:
 
 ## Description
 
-Decision [a security address and written notification procedures](../architecture/decisions/2026-12-09-a-security-address-and-written-notification-procedures.md): write runbooks for the CRA early warning (24 hours), vulnerability notification (72 hours) and final report (14 days after a measure is available), and for a personal data breach: as controller within 72 hours to the supervisory authority, as processor to the client controller without undue delay, with a time of our own that is shorter. Each says who, to whom, through which channel and with what content.
+Decision a security address and written notification procedures (in the private knowledge base): write runbooks for the CRA early warning (24 hours), vulnerability notification (72 hours) and final report (14 days after a measure is available), and for a personal data breach: as controller within 72 hours to the supervisory authority, as processor to the client controller without undue delay, with a time of our own that is shorter. Each says who, to whom, through which channel and with what content.
 
 Acceptance:
 

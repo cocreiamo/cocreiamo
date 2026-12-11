@@ -15,4 +15,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-Decision 65 of the simplification list of 2026-12-03, late evening. The founder did not read the matrix of the 12207 profile: the copilot told it aloud. That counts as "the founder has read the matrix" only when the founder says so (`work/2026-12-03-compliance-profile-12207-2026.md`). The parked items carry a line `When: after the public monorepo exists` ([decision](2026-12-03-the-target-is-one-public-monorepo-and-one-private-monorepo.md)).
+Decision 65 of the simplification list of 2026-12-03, late evening. The founder did not read the matrix of the 12207 profile: the copilot told it aloud. That counts as "the founder has read the matrix" only when the founder says so (`work/2026-12-03-compliance-profile-12207-2026.md`). The parked items carry a line `When: after the public monorepo exists` (decision (in the private knowledge base)).

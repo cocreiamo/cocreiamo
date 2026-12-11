@@ -21,11 +21,11 @@ links:
 
 ## Description
 
-Gap 21 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); added after gaps 1 and 2, priority 21.
+Gap 21 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); added after gaps 1 and 2, priority 21.
 
 The founder's personal assistant must always be available: the OpenClaw gateway runs as a service on the founder's own machine and its runtime is kept at the version the project supports. This is a service requirement, not a security one.
 
-The founder on the boundary, 2026-12-03: «vorrei che tools-deny no … la sicurezza non deve essere a edge secondo me … è un MIO ASSISTENTE»; «non dobbiamo rendere ht-bare bullet proof». The host configuration (tools, user, disk, network) is the founder's choice. The only hard rule is that the host never holds organization credentials with administrator power (see the interface server section of [`strategy/operating-model.md`](../architecture/strategy/operating-model.md)). Updates: pinned version and a deliberate weekly update after reading the advisories, never automatic.
+The founder on the boundary, 2026-12-03: «vorrei che tools-deny no … la sicurezza non deve essere a edge secondo me … è un MIO ASSISTENTE»; «non dobbiamo rendere ht-bare bullet proof». The host configuration (tools, user, disk, network) is the founder's choice. The only hard rule is that the host never holds organization credentials with administrator power (see the interface server section of `strategy/operating-model.md` (in the private knowledge base)). Updates: pinned version and a deliberate weekly update after reading the advisories, never automatic.
 
 When: after the public monorepo exists ([decision](../architecture/decisions/2026-12-03-the-factory-and-the-assistant-wait-for-the-public-monorepo.md)).
 

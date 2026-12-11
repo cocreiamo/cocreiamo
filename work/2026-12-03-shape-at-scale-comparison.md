@@ -22,7 +22,7 @@ links:
 
 ## Description
 
-Read-only comparison, made on 2026-12-03 against the section "Shape at scale" of [`strategy/operating-model.md`](../architecture/strategy/operating-model.md). Nothing compared was changed. Verdicts: consistent, to change, question. Pull requests were read with `gh pr view` and `gh pr diff` (cocreiamo/.github 63, 64, 65; cocreiamo/architecture 7, 8). Rulesets were read in `infrastructure/source-control/rules.tf` as code; the live state, and the one rule configured by hand, were not read.
+Read-only comparison, made on 2026-12-03 against the section "Shape at scale" of `strategy/operating-model.md` (in the private knowledge base). Nothing compared was changed. Verdicts: consistent, to change, question. Pull requests were read with `gh pr view` and `gh pr diff` (cocreiamo/.github 63, 64, 65; cocreiamo/architecture 7, 8). Rulesets were read in `infrastructure/source-control/rules.tf` as code; the live state, and the one rule configured by hand, were not read.
 
 ## To change
 

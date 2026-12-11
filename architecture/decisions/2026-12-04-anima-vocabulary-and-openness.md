@@ -36,4 +36,4 @@ Glossary (the founder corrected the first wording: an instance has one PostgreSQ
 
 ## Supersession
 
-The decision [`the-four-levels-anima-is-the-instance-an-app-is-a-database`](2026-12-03-the-four-levels-anima-is-the-instance-an-app-is-a-database.md) is superseded in what it says about the App and the instance. The App part of [`ports-for-us-catalogue-for-tenants-and-the-meaning-of-an-app`](2026-12-03-ports-for-us-catalogue-for-tenants-and-the-meaning-of-an-app.md) (C27) is superseded in the same way; the field `supersedes` holds one record, so that one is named here. The text of both is left as it was.
+The decision [`the-four-levels-anima-is-the-instance-an-app-is-a-database`](2026-12-03-the-four-levels-anima-is-the-instance-an-app-is-a-database.md) is superseded in what it says about the App and the instance. The App part of `ports-for-us-catalogue-for-tenants-and-the-meaning-of-an-app` (in the private knowledge base) (C27) is superseded in the same way; the field `supersedes` holds one record, so that one is named here. The text of both is left as it was.

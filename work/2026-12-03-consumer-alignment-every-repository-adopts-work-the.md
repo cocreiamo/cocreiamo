@@ -18,7 +18,7 @@ links:
 
 ## Description
 
-Gap 11 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 11, in the order of that section.
+Gap 11 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 11, in the order of that section.
 
 Consumer alignment: every repository adopts `work/`, the generator, the shared workflows; AGENTS.md of consumers say "a work item in work/" instead of "an issue".
 

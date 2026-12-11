@@ -14,7 +14,7 @@ outcome: change
 links:
   [
     "architecture/decisions/2026-12-04-tests-for-every-gap-and-tools-over-home-grown-shell.md",
-    "architecture/decisions/2026-12-04-the-read-only-edge-token-reads-the-audit-log.md",
+    "2026-12-04-the-read-only-edge-token-reads-the-audit-log (in the private knowledge base)",
   ]
 touches:
   [

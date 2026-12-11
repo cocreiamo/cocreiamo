@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.2.1 (d), 6.2.5 (d, e), 6.3.4 (f) and 6.3.8 (d, e): [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.2.1 (d), 6.2.5 (d, e), 6.3.4 (f) and 6.3.8 (d, e): `compliance/README.md` (in the private knowledge base).
 
 The only assessment of the life cycle model and of quality is the learning cycle; there is no periodic review of whether the processes fit, no analysis of check results, and no check that every incident has a record. For risks, the register and the review cycle are written ([`risks/README.md`](../architecture/risks/README.md)), the founder approved impact and likelihood of the six new risks on 2026-12-03.
 

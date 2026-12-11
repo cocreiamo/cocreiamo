@@ -18,7 +18,7 @@ links:
 
 ## Description
 
-Gap 8 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 8, in the order of that section.
+Gap 8 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 8, in the order of that section.
 
 Attack-case suite for agent configuration changes.
 

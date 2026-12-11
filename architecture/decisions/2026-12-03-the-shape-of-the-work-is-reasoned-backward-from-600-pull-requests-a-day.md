@@ -11,4 +11,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-The five gates, the principles and the scale consequences are in the section "Shape at scale" of [`strategy/operating-model.md`](../strategy/operating-model.md). The founder approved each part with «ok» in chat. The mechanism that makes gate 3 hold is researched in the work item `2026-12-03-gate-3-second-factor-research`, and no clause number of a standard is cited until the 12207 profile fixes them.
+The five gates, the principles and the scale consequences are in the section "Shape at scale" of `strategy/operating-model.md` (in the private knowledge base). The founder approved each part with «ok» in chat. The mechanism that makes gate 3 hold is researched in the work item `2026-12-03-gate-3-second-factor-research`, and no clause number of a standard is cited until the 12207 profile fixes them.

@@ -10,8 +10,8 @@ priority: normal
 created: "2026-12-04"
 satisfies: [conformanceByProfile]
 links:
-  - "architecture/compliance/README.md"
-  - "architecture/decisions/2026-12-04-owasp-dsomm-is-a-compliance-profile-run-in-parallel.md"
+  - "README (in the private knowledge base)"
+  - "2026-12-04-owasp-dsomm-is-a-compliance-profile-run-in-parallel (in the private knowledge base)"
   - "work/2026-12-03-compliance-profile-12207-2026.md"
   - "shared/requirements/traceability.sysml"
   - "architecture/model/structure.sysml"
@@ -21,7 +21,7 @@ links:
 
 ## Description
 
-The security profile of the organization: the DevSecOps Maturity Model of OWASP read as SysML requirements, owned by the founder with the copilot, as in [`compliance/README.md`](../architecture/compliance/README.md). It runs in parallel with the profiles of the standards, on the founder's instruction of 2026-12-04 ([decision](../architecture/decisions/2026-12-04-owasp-dsomm-is-a-compliance-profile-run-in-parallel.md)).
+The security profile of the organization: the DevSecOps Maturity Model of OWASP read as SysML requirements, owned by the founder with the copilot, as in `compliance/README.md` (in the private knowledge base). It runs in parallel with the profiles of the standards, on the founder's instruction of 2026-12-04 (decision (in the private knowledge base)).
 
 The profile is the directory [`model/compliance/owasp-dsomm-5-1-0/`](../architecture/model/compliance/owasp-dsomm-5-1-0/): one file per activity of levels 1 and 2 of every dimension, 102 files, each with its source (`OWASP DSOMM 5.1.0` and the dimension, sub-dimension, level and id of the activity), its applicability with the reason, and a verification, which is the founder's validation until a system requirement of a repository derives from it. Where a requirement of a repository already meets an activity the file names it in its header; where it does not, the header names the work item. The matrix is generated: `mise run model:matrix` in `architecture/`.
 

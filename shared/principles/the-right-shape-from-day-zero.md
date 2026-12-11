@@ -1,6 +1,6 @@
 # Do the right shape from day zero
 
-Stated by the founder on 2026-12-09 ([decision](../../architecture/decisions/2026-12-09-the-right-shape-is-built-from-day-zero.md)).
+Stated by the founder on 2026-12-09 (decision (in the private knowledge base)).
 
 ## Principle
 

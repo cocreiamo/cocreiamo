@@ -1,6 +1,6 @@
 # Allowed providers
 
-A provider is a service run by a third party that is given access to the organization or to its data. The rule is principle P7 of [`principles.md`](principles.md): open technology first. A provider outside the platforms already used (Google Cloud, GitHub, Cloudflare) is admitted only if it is on this list. The founder decided the list ([record](../decisions/2026-12-03-allowed-providers-include-fingerprintjs-and-ses.md)).
+A provider is a service run by a third party that is given access to the organization or to its data. The rule is principle P7 of `principles.md` (in the private knowledge base): open technology first. A provider outside the platforms already used (Google Cloud, GitHub, Cloudflare) is admitted only if it is on this list. The founder decided the list ([record](../decisions/2026-12-03-allowed-providers-include-fingerprintjs-and-ses.md)).
 
 | Provider            | For                                          | Condition                                                 | Accepted by                                                                                                                                 | Terms kept                                                   |
 | ------------------- | -------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
@@ -12,6 +12,6 @@ A provider is a service run by a third party that is given access to the organiz
 
 A line of this register is the acceptance of a provider: the request is the need that the line names in "For", the acceptance is the decision record and its date, and the agreement is the provider's own terms, kept by the provider and not copied. A new line is added only with its decision record in the same change (`life-cycle-records.md`, section Acquisition).
 
-Hostinger is admitted for now, under the first dispensation of [`dispensations.md`](dispensations.md), until its application on the GitHub organization is removed.
+Hostinger is admitted for now, under the first dispensation of `dispensations.md` (in the private knowledge base), until its application on the GitHub organization is removed.
 
 Adding a provider is a decision of the founder and a line here. What binds us to each provider in use, its limits, what we do when it fails and how we leave it, is the register `shared/facts/providers.cue`, which a test keeps in step with the OpenTofu providers the code declares. The licences of the components that the platform adopts are a separate list, that of Anima, verified from each product's licence file before adoption ([record](../decisions/2026-12-03-licence-wording-and-the-admission-of-components.md)).

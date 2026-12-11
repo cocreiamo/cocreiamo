@@ -27,7 +27,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.4, 5.2.5, 5.2.6, 6.4 (analysis of the set), 9.2: [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 5.2.4, 5.2.5, 5.2.6, 6.4 (analysis of the set), 9.2: `compliance/README.md` (in the private knowledge base).
 
 The language check reads each requirement and runs in shared but not on the model of architecture. Nothing checks the qualities that are not language (necessary, appropriate, feasible, correct) or the qualities of the set (complete against the concerns, consistent, no conflicts, no duplicates, the same term and unit throughout), and the defined terms are not listed.
 

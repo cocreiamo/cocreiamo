@@ -18,7 +18,7 @@ links:
 
 ## Description
 
-Gap 7 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 7, in the order of that section.
+Gap 7 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 7, in the order of that section.
 
 Self-modification gate (agent configuration paths require the founder).
 

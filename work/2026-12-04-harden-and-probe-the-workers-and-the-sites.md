@@ -10,7 +10,7 @@ priority: normal
 created: "2026-12-04"
 satisfies: [conformanceByProfile]
 links:
-  - "architecture/compliance/README.md"
+  - "README (in the private knowledge base)"
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "work/2026-12-04-property-tests-and-a-dynamic-scan-for-the-workers-and-sites.md"
   - "architecture/model/stakeholder/security-control-with-the-owner.sysml"

@@ -26,7 +26,7 @@ Not yet enforced: rules 2 and 5 are read by the agent until the session hook exi
 5. **Specified, not yet built: the session hook.** For interactive agent sessions, a hook runs before each shell command, matches it against the same patterns, and refuses it unless a decision with `authorises: <door id>:session` exists; a refusal is reported, never worked around. Its task is the learning [learning](../../../architecture/learnings/2026-11-28-one-way-doors-session-hook.md).
 6. **What agents may carry on while the founder is away stops at these doors**; everything before them is theirs.
 7. **A destroy of live resources through the pipeline** is not covered by any standing authorisation; it needs the founder's approval of that plan, under the conditions of `skills/recording-decisions/SKILL.md`, rule 10.
-8. **A release pull request that the release tool prepared** stays open and is merged only by the founder's word: merging it is the door `publish` and no pattern recognises it, so it rests on [decision](../../../architecture/decisions/2026-11-29-a-release-is-merged-only-when-the-founder-says.md).
+8. **A release pull request that the release tool prepared** stays open and is merged only by the founder's word: merging it is the door `publish` and no pattern recognises it, so it rests on decision (in the private knowledge base).
 9. **After publishing or applying, read the result back** from the registry or platform and compare it with what the pipeline reported (learning `2026-11-28-read-back-after-publish`).
 
 ## Questions to answer before proposing

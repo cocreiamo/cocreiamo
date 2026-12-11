@@ -58,7 +58,7 @@ The security requirements are the files named above, each with a source, a trigg
 
 ## Governance and roles
 
-The founder leads as architect and decides; the assistant and the agents work within the boundaries that the checks hold (`architecture/strategy/operating-model.md`, `shared/roles/author.md`, `shared/roles/reviewer.md`). Every path that governs the platform has the founder as owner, and `CODEOWNERS` is checked for it (`every-path-that-governs-the-platform-has-a-founder-owner`). A change reaches `main` only through a pull request; a pushed branch is never rewritten (`pushed-branch-is-never-rewritten`). A decision of the founder is a record with their words and its date in `architecture/decisions/`.
+The founder leads as architect and decides; the assistant and the agents work within the boundaries that the checks hold (`operating-model` (in the private knowledge base), `shared/roles/author.md`, `shared/roles/reviewer.md`). Every path that governs the platform has the founder as owner, and `CODEOWNERS` is checked for it (`every-path-that-governs-the-platform-has-a-founder-owner`). A change reaches `main` only through a pull request; a pushed branch is never rewritten (`pushed-branch-is-never-rewritten`). A decision of the founder is a record with their words and its date in `architecture/decisions/`.
 
 ## Roadmap
 

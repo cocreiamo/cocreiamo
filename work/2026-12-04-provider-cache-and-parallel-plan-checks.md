@@ -10,7 +10,7 @@ scope: infrastructure
 satisfies: none
 satisfies-reason: "from the parallelism audit of 2026-12-04; the requirements it serves are proposed in the audit and not yet in the model"
 outcome: change
-links: ["architecture/strategy/parallelism-audit.md"]
+links: ["parallelism-audit (in the private knowledge base)"]
 touches:
   - "infrastructure/mise-tasks/pipeline/plan"
   - "shared/bazel/tofu_test.sh"

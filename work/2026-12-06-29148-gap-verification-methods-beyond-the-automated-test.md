@@ -19,7 +19,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.5.2, 9.5 (verification): [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 29148:2018, clauses 6.5.2, 9.5 (verification): `compliance/README.md` (in the private knowledge base).
 
 Every requirement is verified, but the only method the model names is the automated test, so a requirement that is verified by looking at it (inspection), by calculation or reasoning (analysis) or by running it before the founder (demonstration) has no honest way to say so.
 

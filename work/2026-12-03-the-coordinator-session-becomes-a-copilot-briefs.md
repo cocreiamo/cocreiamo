@@ -17,7 +17,7 @@ links:
 
 ## Description
 
-Gap 10 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 10, in the order of that section.
+Gap 10 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 10, in the order of that section.
 
 The coordinator session becomes a copilot: briefs are work items in git, not temporary files.
 

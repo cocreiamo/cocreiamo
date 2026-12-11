@@ -21,11 +21,11 @@ links:
 
 ## Description
 
-Gap 23 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); added after gaps 1 and 2, priority 23.
+Gap 23 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); added after gaps 1 and 2, priority 23.
 
 Router in Actions delivering to OpenClaw.
 
-The router does not deliver through OpenClaw: it sends the message with buttons directly through the Telegram bot API from Actions (deterministic, no model, no inbound port). OpenClaw reads the bot's updates (replies and button callbacks) by long polling and turns them into record changes and `repository_dispatch`. OpenClaw hooks (`/hooks/agent` runs a model turn) stay disabled and no inbound tunnel is needed. See the interface server section of [`strategy/operating-model.md`](../architecture/strategy/operating-model.md).
+The router does not deliver through OpenClaw: it sends the message with buttons directly through the Telegram bot API from Actions (deterministic, no model, no inbound port). OpenClaw reads the bot's updates (replies and button callbacks) by long polling and turns them into record changes and `repository_dispatch`. OpenClaw hooks (`/hooks/agent` runs a model turn) stay disabled and no inbound tunnel is needed. See the interface server section of `strategy/operating-model.md` (in the private knowledge base).
 
 When: after the public monorepo exists ([decision](../architecture/decisions/2026-12-03-the-factory-and-the-assistant-wait-for-the-public-monorepo.md)).
 

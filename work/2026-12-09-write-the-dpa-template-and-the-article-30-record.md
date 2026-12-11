@@ -14,7 +14,7 @@ satisfies-reason: "follows a decision of the founder of 2026-12-09; the requirem
 outcome: change
 links:
   [
-    "architecture/decisions/2026-12-09-full-alignment-with-nis2-cra-gdpr-and-accessibility-as-if-obliged.md",
+    "2026-12-09-full-alignment-with-nis2-cra-gdpr-and-accessibility-as-if-obliged (in the private knowledge base)",
   ]
 touches:
   - "architecture/compliance/**"
@@ -24,7 +24,7 @@ touches:
 
 ## Description
 
-Decision [full alignment with NIS2, CRA, GDPR and accessibility](../architecture/decisions/2026-12-09-full-alignment-with-nis2-cra-gdpr-and-accessibility-as-if-obliged.md): for client sites the organization is a GDPR processor. Write a data processing agreement template, filled once per client in the private monorepo, and the record of processing activities carried out as processor (Art. 30(2)), without any client name in the public one. A text with legal effect is merged after the founder confirms its summary in the chat.
+Decision full alignment with NIS2, CRA, GDPR and accessibility (in the private knowledge base): for client sites the organization is a GDPR processor. Write a data processing agreement template, filled once per client in the private monorepo, and the record of processing activities carried out as processor (Art. 30(2)), without any client name in the public one. A text with legal effect is merged after the founder confirms its summary in the chat.
 
 Acceptance:
 

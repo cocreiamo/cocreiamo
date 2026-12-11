@@ -19,7 +19,7 @@ links:
 
 ## Description
 
-Gap 9 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 9, in the order of that section.
+Gap 9 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 9, in the order of that section.
 
 Replace the hosts register and `working-across-hosts` with `working-modes` (copilot and autonomous, hand-off).
 

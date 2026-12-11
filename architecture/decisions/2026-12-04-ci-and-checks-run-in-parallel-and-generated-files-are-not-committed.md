@@ -26,7 +26,7 @@ recorded_by: copilot
 
 ## What is decided
 
-The founder answered «fixa tutto» to the findings of the audit in `architecture/strategy/parallelism-audit.md`, and «si fixa tutto ... va bene tutto» to five lines: (1) the backlog index is generated at integration and is no longer committed by branches; (2) the comparison of what a pull request touched is computed once in CI, the budget of 5 minutes unchanged; (3) parallel tests use a fixed number of workers from configuration; (4) the six drafted requirements enter the model after the fixes land; (5) a shallow checkout is not done for now.
+The founder answered «fixa tutto» to the findings of the audit in `parallelism-audit` (in the private knowledge base), and «si fixa tutto ... va bene tutto» to five lines: (1) the backlog index is generated at integration and is no longer committed by branches; (2) the comparison of what a pull request touched is computed once in CI, the budget of 5 minutes unchanged; (3) parallel tests use a fixed number of workers from configuration; (4) the six drafted requirements enter the model after the fixes land; (5) a shallow checkout is not done for now.
 
 Four of the six requirements are written with this change, each with its test and its companion: the critical path of the commit moment, checks that need no order, a generated file not edited by two changes, and Bazel started from one environment. The two that concern tests and workers belong to the change of the tests.
 

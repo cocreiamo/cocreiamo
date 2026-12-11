@@ -20,7 +20,7 @@ links:
 
 ## Description
 
-Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.2 (a, g): [`compliance/README.md`](../architecture/compliance/README.md).
+Gap of the profile of ISO/IEC/IEEE 12207:2026, clauses 6.4.2 (a, g): `compliance/README.md` (in the private knowledge base).
 
 `strategy/stakeholders.md` lists concerns that have no stakeholder requirement yet, and suppliers, partners and investors have no concerns stated. The users exist; the founder agrees the requirements for those who cannot be asked one by one.
 

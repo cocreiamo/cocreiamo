@@ -17,7 +17,7 @@ links:
 
 ## Description
 
-Gap 6 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); priority 6, in the order of that section.
+Gap 6 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); priority 6, in the order of that section.
 
 Metrics generated from end-of-task records.
 

@@ -10,7 +10,7 @@ priority: low
 created: "2026-12-04"
 satisfies: [conformanceByProfile]
 links:
-  - "architecture/compliance/README.md"
+  - "README (in the private knowledge base)"
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "work/2026-12-04-security-metrics-and-central-audit-logs.md"
   - "services/build-cache/model/requirements/refusal-names-failed-condition.sysml"

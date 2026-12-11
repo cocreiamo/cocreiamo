@@ -21,7 +21,7 @@ links:
 
 ## Description
 
-Gap 18 of the operating model approved by the founder on 2026-12-03 ([`strategy/operating-model.md`](../architecture/strategy/operating-model.md)); added after gaps 1 and 2, priority 18.
+Gap 18 of the operating model approved by the founder on 2026-12-03 (`strategy/operating-model.md` (in the private knowledge base)); added after gaps 1 and 2, priority 18.
 
 Organization router: routing rules in git, people and channels in the secret store, reply endpoint (the reply path is OpenClaw's, not a separate endpoint: see the interface server).
 
