@@ -173,13 +173,13 @@ readinessWorkflow: #Workflow & {
 			harden,
 			_fullCheckout,
 			installTools.root,
-			// One open pull request at a time: its record is the one this run updates.
-			#Run & {name: "Take the record of the open pull request", id: "open", env: {PREFIX: "readiness/", BASE: "main", FALLBACK: "day", TAKE: "shared/readiness work", GH_TOKEN: "${{ github.token }}"}, run: "mise run //:pull-request:adopt"},
+			// The open pull request's records are brought in, so the report compares with them and the run adds to them.
+			#Run & {name: "Take what the open pull request holds", env: {BRANCH: "readiness/weekly", TAKE: "shared/readiness work"}, run: "mise run //:pull-request:fetch"},
 			#Run & {name: "Report", env: GH_TOKEN: "${{ github.token }}", run: "mise run readiness:report -- --write"},
 			_botToken,
 			#Propose & {name: "Commit, signed, and open or update the pull request", with: {
 				"add-paths":      "work\nshared/readiness\n"
-				branch:           "${{ steps.open.outputs.branch }}"
+				branch:           "readiness/weekly"
 				"commit-message": "chore(work): the weekly readiness report\n\nAuthored-By: platform / readiness-report (none)\n"
 				title:            "chore(work): the weekly readiness report"
 				body: """
@@ -216,8 +216,8 @@ auditLogWorkflow: #Workflow & {
 			checkout,
 			installTools.infrastructure,
 			#Use & {uses: actions.googleAuth.uses, with: {workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}", service_account: "${{ vars.GOOGLE_SERVICE_ACCOUNT }}"}},
+			// The encrypted log goes only to the archive of 400 days: no artifact keeps a second copy.
 			#Run & {run: "mise run audit:fetch-edge-log"},
-			#Use & {uses: actions.uploadArtifact.uses, with: {name: "edge-audit-log", path: "infrastructure/.cache/pipeline/artifact", "include-hidden-files": true, "if-no-files-found": "error", "retention-days": 7}},
 		]
 	}
 }
@@ -349,13 +349,13 @@ dueWorkflow: #Workflow & {
 			_fullCheckout,
 			installTools.root,
 			// The records the open pull request holds count as filed: they are copied in, so the scan does not write them again under another day.
-			#Run & {name: "Take the records of the open pull request", id: "open", env: {PREFIX: "due/scan-", BASE: "${{ github.ref_name }}", FALLBACK: "day", TAKE: "work", GH_TOKEN: "${{ github.token }}"}, run: "mise run //:pull-request:adopt"},
+			#Run & {name: "Take the records of the open pull request", env: {BRANCH: "due/scan", TAKE: "work"}, run: "mise run //:pull-request:fetch"},
 			#Run & {name: "Scan", run: "mise run //:due:records"},
 			_botToken,
 			// Nothing new is due: no change in work/, so no commit and no pull request.
 			#Propose & {name: "Commit, signed, and open or update the pull request", with: {
 				"add-paths":      "work"
-				branch:           "${{ steps.open.outputs.branch }}"
+				branch:           "due/scan"
 				"commit-message": "chore(work): records of what is due"
 				title:            "chore(work): records of what is due"
 				body: """
@@ -393,13 +393,12 @@ reviewWorkflow: #Workflow & {
 			harden,
 			_fullCheckout,
 			installTools.root,
-			#Run & {name: "Name the month", id: "month", env: {PREFIX: "review/", BASE: "main", FALLBACK: "month", GH_TOKEN: "${{ github.token }}"}, run: "mise run //:pull-request:adopt"},
 			#Run & {name: "Write the review of the month", run: "mise run //:review:records"},
 			_botToken,
 			// The month has its record already: no change in work/, so no commit and no pull request.
 			#Propose & {name: "Commit, signed, and open the pull request", with: {
 				"add-paths":      "work"
-				branch:           "${{ steps.month.outputs.branch }}"
+				branch:           "review/monthly"
 				"commit-message": "chore(work): the monthly review of the processes and of the risks"
 				title:            "chore(work): the monthly review of the processes and of the risks"
 				body:             "The review of the month, prepared from the series of measures, the risks, the open work and the decisions. The copilot brings it to the founder in chat."
@@ -430,13 +429,14 @@ metricsSeriesWorkflow: #Workflow & {
 			harden,
 			_fullCheckout,
 			installTools.root,
-			#Run & {name: "Name the week", id: "week", env: {PREFIX: "metrics/series-", BASE: "main", FALLBACK: "week", GH_TOKEN: "${{ github.token }}"}, run: "mise run //:pull-request:adopt"},
+			// The series is append-only: a week still in the open pull request stays in it.
+			#Run & {name: "Take the series of the open pull request", env: {BRANCH: "metrics/series", TAKE: "architecture/metrics/series.csv"}, run: "mise run //:pull-request:fetch"},
 			#Run & {name: "Append the last complete week", run: "mise run //:metrics:week"},
 			_botToken,
 			// The series holds the last week already: no change, so no commit and no pull request.
 			#Propose & {name: "Commit, signed, and open the pull request", with: {
 				"add-paths":      "architecture/metrics/series.csv"
-				branch:           "${{ steps.week.outputs.branch }}"
+				branch:           "metrics/series"
 				"commit-message": "chore(metrics): append the last complete week to the series"
 				title:            "chore(metrics): append the last complete week to the series"
 				body:             "The measures of the last complete week, generated by the metrics series task. Append-only: no line of the series is changed."

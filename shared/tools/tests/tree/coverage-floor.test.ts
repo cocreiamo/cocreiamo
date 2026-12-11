@@ -27,6 +27,8 @@ interface Component {
     readonly config: string;
     /** Whether the check task of the folder runs the coverage (the Workers do; the slow coverage of the tools is the scheduled coverage workflow's). */
     readonly inCheck?: boolean;
+    /** Whether Vitest raises the floor itself (`thresholds.autoUpdate`): the model then holds the lowest floor and no ratchet task runs. */
+    readonly autoUpdate?: boolean;
 }
 
 const COMPONENTS: readonly Component[] = [
@@ -54,6 +56,7 @@ const COMPONENTS: readonly Component[] = [
         folder: "shared/tools",
         config: "vitest.config.ts",
         inCheck: false,
+        autoUpdate: true,
     },
     {
         attribute: "infrastructureToolsStatementCoveragePercent",
@@ -68,6 +71,7 @@ const COMPONENTS: readonly Component[] = [
         folder: "architecture/tools",
         config: "vitest.config.ts",
         inCheck: false,
+        autoUpdate: true,
     },
 ];
 
@@ -93,17 +97,25 @@ function componentFaults(
     miseText: string,
     floor: number,
     runsInCheck: boolean,
+    autoUpdate = false,
 ): string[] {
     const faults: string[] = [];
     const found = floorOf(kind, configText);
     if (found === undefined)
         faults.push("the configuration declares no statements floor");
-    else if (found !== floor)
+    else if (autoUpdate ? found < floor : found !== floor)
         faults.push(
-            `the configuration floor ${String(found)} is not the model's ${String(floor)}`,
+            `the configuration floor ${String(found)} is ` +
+                (autoUpdate ? "below" : "not") +
+                ` the model's ${String(floor)}`,
         );
+    if (autoUpdate && !/autoUpdate:\s*true/.test(configText))
+        faults.push("the configuration does not set thresholds.autoUpdate");
     const tasks = tasksOf("mise.toml", miseText);
-    if (!JSON.stringify(tasks["test-coverage"]?.run ?? "").includes(RATCHET))
+    if (
+        !autoUpdate &&
+        !JSON.stringify(tasks["test-coverage"]?.run ?? "").includes(RATCHET)
+    )
         faults.push("the test-coverage task does not run the ratchet");
     if (
         runsInCheck &&
@@ -118,7 +130,14 @@ const REQUIREMENTS = join(SHARED, "requirements");
 test("test_statement_coverage_has_a_floor", () => {
     const file = join(REQUIREMENTS, "statement-coverage-has-a-floor.sysml");
     const faults: string[] = [];
-    for (const { attribute, kind, folder, config, inCheck } of COMPONENTS) {
+    for (const {
+        attribute,
+        kind,
+        folder,
+        config,
+        inCheck,
+        autoUpdate,
+    } of COMPONENTS) {
         const { value, unit } = attributeOf(file, attribute);
         expect(unit, "a percent has no unit here").toBeUndefined();
         const base = join(MONOREPO, folder);
@@ -132,6 +151,7 @@ test("test_statement_coverage_has_a_floor", () => {
                 ),
                 value,
                 inCheck ?? true,
+                autoUpdate ?? false,
             ).map((fault) => `${folder}: ${fault}`),
         );
     }
@@ -168,6 +188,29 @@ test("test_statement_coverage_has_a_floor_detects_violation", () => {
     expect(componentFaults("pytest", python, mise, 50, false)).toEqual([]);
     expect(componentFaults("pytest", python, mise, 51, false)).not.toEqual([]);
     expect(componentFaults("pytest", "", mise, 50, false)).not.toEqual([]);
+    // A floor Vitest raises itself (thresholds.autoUpdate) needs no ratchet call.
+    {
+        const noRatchet =
+            '[tasks.check]\ndepends = []\n[tasks.test-coverage]\nrun = "npm"\n';
+        const on =
+            "coverage: { thresholds: { statements: 95, autoUpdate: true } }";
+        expect(
+            componentFaults("vitest", on, noRatchet, 94, false, true),
+        ).toEqual([]);
+        expect(
+            componentFaults("vitest", on, noRatchet, 96, false, true),
+        ).not.toEqual([]);
+        expect(
+            componentFaults(
+                "vitest",
+                "coverage: { thresholds: { statements: 95 } }",
+                noRatchet,
+                94,
+                false,
+                true,
+            ),
+        ).not.toEqual([]);
+    }
 });
 
 test("test_coverage_floors_follow_the_measure", () => {

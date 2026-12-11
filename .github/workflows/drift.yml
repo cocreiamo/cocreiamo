@@ -55,7 +55,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       - if: always()
-        run: mise run //:pipeline:summarize -- found .cache/pipeline/summary.md
+        run: mise run //:pipeline:summarize -- found
         id: summary
       - if: always() && steps.summary.outputs.found == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -108,7 +108,6 @@ jobs:
           permission-pull-requests: write
         id: token
       - env:
-          GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: mise run pipeline:drift-report -- .cache/pipeline/summary.md "$RUN"
         id: record
@@ -117,7 +116,7 @@ jobs:
           token: ${{ steps.token.outputs.token }}
           sign-commits: true
           add-paths: infrastructure/work
-          branch: ${{ steps.record.outputs.branch }}
+          branch: drift/open
           commit-message: |-
             chore: record the drift seen on ${{ steps.record.outputs.day }}
 
@@ -131,3 +130,4 @@ jobs:
 defaults:
   run:
     working-directory: infrastructure
+    shell: bash

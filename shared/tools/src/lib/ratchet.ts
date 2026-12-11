@@ -20,7 +20,7 @@ export const SLACK = 1.0;
 export const KINDS = ["vitest", "pytest"] as const;
 export type Kind = (typeof KINDS)[number];
 
-const VITEST_FLOOR = /thresholds:\s*\{\s*statements:\s*(\d+)\s*\}/;
+const VITEST_FLOOR = /thresholds:\s*\{\s*statements:\s*(\d+)/;
 
 function table(value: unknown): Record<string, unknown> | undefined {
     return value !== null && typeof value === "object" && !Array.isArray(value)

@@ -1,0 +1,441 @@
+# Checklist of CIS Critical Security Controls v8.1, Implementation Group 1: one item per control, in our own words (skills/keeping-readiness/SKILL.md).
+# An item with no evidence, or whose evidence path or check does not exist, is a gap; a declared
+# exception is a reason, never a silence. The count of gaps may only fall (mise run readiness:report).
+# scf: ids of the Secure Controls Framework controls whose official mapping names this item (SCF 2026.4).
+
+[framework]
+id = "cis-controls-v8-ig1"
+name = "CIS Critical Security Controls v8.1, Implementation Group 1"
+version = "v8.1 (2024-08), IG1"
+read = "2026-12-09"
+
+[[item]]
+id = "CIS-1.1"
+level = "ig1"
+title = "Keep a detailed inventory of enterprise assets"
+verify = "manual"
+scf = ["AST-04", "AST-08"]
+
+[[item]]
+id = "CIS-1.2"
+level = "ig1"
+title = "Have a weekly process to address unauthorised assets"
+verify = "manual"
+scf = ["AST-11", "NET-43"]
+
+[[item]]
+id = "CIS-2.1"
+level = "ig1"
+title = "Keep a software inventory"
+verify = "manual"
+scf = ["AST-02", "AST-04", "AST-08.1"]
+
+[[item]]
+id = "CIS-2.2"
+level = "ig1"
+title = "Make sure authorised software is still supported"
+verify = "manual"
+scf = ["AST-02", "AST-04", "AST-13", "AST-39", "RSK-18"]
+
+[[item]]
+id = "CIS-2.3"
+level = "ig1"
+title = "Address unauthorised software"
+verify = "manual"
+scf = [
+  "AST-11",
+  "CHG-12",
+  "CFG-08.1",
+  "CFG-08.2",
+  "CFG-14.1",
+  "MON-21",
+  "END-09",
+  "IRO-06",
+]
+
+[[item]]
+id = "CIS-3.1"
+level = "ig1"
+title = "Have a data management process"
+verify = "manual"
+scf = [
+  "DCH-01",
+  "DCH-02",
+  "DCH-04",
+  "DCH-06",
+  "DCH-06.1",
+  "DCH-07",
+  "DCH-07.1",
+  "DCH-08.2",
+  "DCH-17",
+  "DCH-18",
+  "DCH-27",
+]
+
+[[item]]
+id = "CIS-3.2"
+level = "ig1"
+title = "Keep a data inventory"
+verify = "manual"
+scf = ["DCH-05", "DCH-05.1"]
+
+[[item]]
+id = "CIS-3.3"
+level = "ig1"
+title = "Set access control lists on data"
+verify = "manual"
+scf = [
+  "DCH-02",
+  "DCH-06.1",
+  "DCH-07.1",
+  "DCH-08.1",
+  "DCH-08.2",
+  "DCH-09",
+  "DCH-22.1",
+  "DCH-26",
+  "IAC-06",
+  "NET-04",
+]
+
+[[item]]
+id = "CIS-3.4"
+level = "ig1"
+title = "Enforce data retention"
+verify = "manual"
+scf = ["DCH-27"]
+
+[[item]]
+id = "CIS-3.5"
+level = "ig1"
+title = "Dispose of data securely"
+verify = "manual"
+scf = ["AST-22", "DCH-17", "DCH-18", "PRI-30"]
+
+[[item]]
+id = "CIS-3.6"
+level = "ig1"
+title = "Encrypt data on end-user devices"
+verify = "manual"
+scf = ["CRY-02", "CRY-07"]
+
+[[item]]
+id = "CIS-4.1"
+level = "ig1"
+title = "Have a secure configuration process for assets and software"
+verify = "manual"
+scf = ["CFG-02", "CFG-04", "CFG-07"]
+
+[[item]]
+id = "CIS-4.2"
+level = "ig1"
+title = "Have a secure configuration process for network infrastructure"
+verify = "manual"
+scf = ["CFG-02", "CFG-04"]
+
+[[item]]
+id = "CIS-4.3"
+level = "ig1"
+title = "Lock sessions automatically"
+verify = "manual"
+scf = ["CFG-04", "CFG-04.3"]
+
+[[item]]
+id = "CIS-4.4"
+level = "ig1"
+title = "Run a firewall on servers"
+verify = "manual"
+scf = ["CFG-04", "END-07", "NET-34"]
+
+[[item]]
+id = "CIS-4.5"
+level = "ig1"
+title = "Run a firewall on end-user devices"
+verify = "manual"
+scf = ["CFG-04", "END-07"]
+
+[[item]]
+id = "CIS-4.6"
+level = "ig1"
+title = "Manage assets and software over secure protocols"
+verify = "manual"
+scf = ["CFG-03", "CFG-04", "CFG-04.7", "MNT-12", "NET-04", "TDA-11.2"]
+
+[[item]]
+id = "CIS-4.7"
+level = "ig1"
+title = "Manage default accounts"
+verify = "manual"
+scf = ["CFG-04", "IAC-02", "IAC-14.4"]
+
+[[item]]
+id = "CIS-5.1"
+level = "ig1"
+title = "Keep an inventory of accounts"
+verify = "manual"
+scf = ["IAC-10", "IAC-10.1"]
+
+[[item]]
+id = "CIS-5.2"
+level = "ig1"
+title = "Use unique passwords"
+verify = "manual"
+scf = ["IAC-14", "IAC-15"]
+
+[[item]]
+id = "CIS-5.3"
+level = "ig1"
+title = "Disable dormant accounts"
+verify = "manual"
+scf = ["IAC-08.4"]
+
+[[item]]
+id = "CIS-5.4"
+level = "ig1"
+title = "Keep administrator rights on dedicated accounts"
+verify = "manual"
+scf = ["IAC-10", "IAC-30", "IAC-30.3"]
+
+[[item]]
+id = "CIS-6.1"
+level = "ig1"
+title = "Have a process to grant access"
+verify = "manual"
+scf = ["IAC-04"]
+
+[[item]]
+id = "CIS-6.2"
+level = "ig1"
+title = "Have a process to revoke access"
+verify = "manual"
+scf = ["IAC-04"]
+
+[[item]]
+id = "CIS-6.3"
+level = "ig1"
+title = "Require MFA on externally exposed applications"
+verify = "manual"
+scf = ["IAC-37"]
+
+[[item]]
+id = "CIS-6.4"
+level = "ig1"
+title = "Require MFA for remote network access"
+verify = "manual"
+scf = ["IAC-37", "IAC-37.6"]
+
+[[item]]
+id = "CIS-6.5"
+level = "ig1"
+title = "Require MFA for administrative access"
+verify = "manual"
+scf = ["IAC-37.5", "IAC-37.7"]
+
+[[item]]
+id = "CIS-7.1"
+level = "ig1"
+title = "Have a vulnerability management process"
+verify = "manual"
+scf = ["VPM-01", "VPM-02"]
+
+[[item]]
+id = "CIS-7.2"
+level = "ig1"
+title = "Have a remediation process"
+verify = "manual"
+evidence = "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md"
+scf = ["VPM-06"]
+
+[[item]]
+id = "CIS-7.3"
+level = "ig1"
+title = "Patch operating systems automatically"
+verify = "manual"
+scf = ["VPM-08"]
+
+[[item]]
+id = "CIS-7.4"
+level = "ig1"
+title = "Patch applications automatically"
+verify = "manual"
+scf = ["VPM-06.1", "VPM-08", "VPM-08.1", "VPM-08.3"]
+
+[[item]]
+id = "CIS-8.1"
+level = "ig1"
+title = "Have an audit log management process"
+verify = "manual"
+evidence = "architecture/decisions/2026-12-04-patch-times-coverage-floors-and-central-audit-logs.md"
+scf = ["MON-03", "MON-05"]
+
+[[item]]
+id = "CIS-8.2"
+level = "ig1"
+title = "Collect audit logs"
+verify = "manual"
+evidence = ".github/workflows/audit-log.yml"
+scf = ["MON-02", "MON-04", "MON-04.1", "MON-05", "MON-09"]
+
+[[item]]
+id = "CIS-8.3"
+level = "ig1"
+title = "Keep enough storage for audit logs"
+verify = "manual"
+scf = ["MON-05", "MON-10"]
+
+[[item]]
+id = "CIS-9.1"
+level = "ig1"
+title = "Use only fully supported browsers and email clients"
+verify = "manual"
+scf = ["CFG-12", "CFG-15"]
+
+[[item]]
+id = "CIS-9.2"
+level = "ig1"
+title = "Use DNS filtering services"
+verify = "manual"
+scf = ["NET-17"]
+
+[[item]]
+id = "CIS-10.1"
+level = "ig1"
+title = "Run anti-malware software"
+verify = "manual"
+scf = ["END-04"]
+
+[[item]]
+id = "CIS-10.2"
+level = "ig1"
+title = "Update anti-malware signatures automatically"
+verify = "manual"
+scf = ["END-03.2"]
+
+[[item]]
+id = "CIS-10.3"
+level = "ig1"
+title = "Disable autorun and autoplay for removable media"
+verify = "manual"
+scf = ["CFG-04", "END-03"]
+
+[[item]]
+id = "CIS-11.1"
+level = "ig1"
+title = "Have a data recovery process"
+verify = "manual"
+scf = ["BCD-02"]
+
+[[item]]
+id = "CIS-11.2"
+level = "ig1"
+title = "Back up automatically"
+verify = "manual"
+evidence = ".github/workflows/backup.yml"
+scf = ["BCD-24"]
+
+[[item]]
+id = "CIS-11.3"
+level = "ig1"
+title = "Protect recovery data"
+verify = "manual"
+scf = ["BCD-18", "BCD-24.3", "BCD-31", "BCD-32", "DCH-02"]
+
+[[item]]
+id = "CIS-11.4"
+level = "ig1"
+title = "Keep an isolated copy of recovery data"
+verify = "manual"
+scf = ["BCD-19"]
+
+[[item]]
+id = "CIS-12.1"
+level = "ig1"
+title = "Keep network infrastructure up to date"
+verify = "manual"
+scf = ["AST-37.1", "NET-02", "VPM-06.2", "VPM-08"]
+
+[[item]]
+id = "CIS-14.1"
+level = "ig1"
+title = "Run a security awareness programme"
+verify = "manual"
+scf = ["SAT-02"]
+
+[[item]]
+id = "CIS-14.2"
+level = "ig1"
+title = "Train staff to recognise social engineering"
+verify = "manual"
+scf = ["SAT-06.1"]
+
+[[item]]
+id = "CIS-14.3"
+level = "ig1"
+title = "Train staff on authentication practice"
+verify = "manual"
+scf = ["SAT-04", "SAT-05"]
+
+[[item]]
+id = "CIS-14.4"
+level = "ig1"
+title = "Train staff on data handling"
+verify = "manual"
+scf = ["SAT-05"]
+
+[[item]]
+id = "CIS-14.5"
+level = "ig1"
+title = "Train staff on causes of unintended data exposure"
+verify = "manual"
+scf = ["SAT-05.1"]
+
+[[item]]
+id = "CIS-14.6"
+level = "ig1"
+title = "Train staff to recognise and report incidents"
+verify = "manual"
+scf = ["SAT-06.2"]
+
+[[item]]
+id = "CIS-14.7"
+level = "ig1"
+title = "Train staff to spot and report missing security updates"
+verify = "manual"
+scf = ["SAT-04", "SAT-05"]
+
+[[item]]
+id = "CIS-14.8"
+level = "ig1"
+title = "Train staff on the dangers of insecure networks"
+verify = "manual"
+scf = ["SAT-04", "SAT-05"]
+
+[[item]]
+id = "CIS-15.1"
+level = "ig1"
+title = "Keep an inventory of service providers"
+verify = "manual"
+evidence = "architecture/strategy/allowed-providers.md"
+scf = ["TPM-08"]
+
+[[item]]
+id = "CIS-17.1"
+level = "ig1"
+title = "Designate staff to manage incident handling"
+verify = "manual"
+evidence = "shared/skills/responding-to-an-incident/SKILL.md"
+scf = ["IRO-06", "IRO-08", "IRO-11"]
+
+[[item]]
+id = "CIS-17.2"
+level = "ig1"
+title = "Keep contact information for reporting incidents"
+verify = "manual"
+scf = ["IRO-16", "IRO-16.1", "IRO-16.2", "IRO-16.4", "IRO-19"]
+
+[[item]]
+id = "CIS-17.3"
+level = "ig1"
+title = "Have a process for staff to report incidents"
+verify = "manual"
+evidence = "shared/skills/responding-to-an-incident/SKILL.md"
+scf = ["IRO-06"]
