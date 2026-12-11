@@ -1072,7 +1072,7 @@ verifies(
         ).toMatch(/no schedule trigger/);
         expect(
             codeScanningFaults(
-                codeql.replace(/^ {2}pull_request:.*\n/m, ""),
+                codeql.replace(/^ {2}pull_request:.*\n( {4}.*\n)*/m, ""),
                 files,
             ).join("\n"),
         ).toMatch(/no pull_request trigger/);
