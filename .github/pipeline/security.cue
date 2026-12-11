@@ -145,7 +145,7 @@ fuzzingWorkflow: #Workflow & {
 	}
 }
 
-_trivyDownloads: #Downloads & {scope: "trivy", names: ["npm"]}
+_trivyDownloads: #Downloads & {scope: "trivy", names: ["npm", "trivy"]}
 
 trivyWorkflow: #Workflow & {
 	name: "Trivy"
