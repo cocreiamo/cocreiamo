@@ -102,7 +102,7 @@ test("the consistency rules detect a violation", () => {
         labelFaults(
             ROOT,
             "shared/core",
-            'x = [":node_modules/ajv", "//releases:__subpackages__"]',
+            'x = [":node_modules/ajv", "//releases:__subpackages__", "//shared/core:__pkg__"]',
         ),
     ).toEqual([]);
     expect(
@@ -110,6 +110,9 @@ test("the consistency rules detect a violation", () => {
     ).toHaveLength(1);
     expect(
         labelFaults(ROOT, "shared/core", 'x = ["//nowhere:__subpackages__"]'),
+    ).toHaveLength(1);
+    expect(
+        labelFaults(ROOT, "shared/core", 'x = [":no_such_target/ajv"]'),
     ).toHaveLength(1);
     expect(
         translationFaults(

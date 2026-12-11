@@ -7,11 +7,7 @@ state: future
 owner: product
 author: author / iso12207-gaps (opus)
 created: "2026-12-03"
-satisfies:
-  [
-    theProductObservabilityHoldsEveryLineOfTheMetricsSeries,
-    aDifferenceFromTheRecordedSeriesFailsTheCopyCheck,
-  ]
+satisfies: [theProductObservabilityHoldsEveryLineOfTheMetricsSeries]
 links:
   - "work/2026-12-03-epic-migration-to-the-operating-model.md"
   - "work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md"
@@ -22,7 +18,7 @@ links:
 
 ## Description
 
-Feed the same series into Anima's own observability, with git staying the reference copy: the series file is never replaced, only copied. Acceptance: every line of the series is readable in Anima, and a difference with the file is a fault of the copy.
+Anima's own observability reads the series from the recorded file in git, its one source of truth, and keeps no copy (decision `2026-12-10-content-ledger-and-logs-are-three-flows-apart`). Acceptance: every line of the series is readable in Anima, read from the file.
 
 When: Anima has native observability and the founder decides on dogfooding.
 
@@ -30,3 +26,4 @@ When: Anima has native observability and the founder decides on dogfooding.
 
 - 2026-12-03, author / iso12207-gaps (opus): opened as `future` on the founder's approval of the series («si ok»), linked from the epic.
 - 2026-12-06, lane 4c (sonnet) from cocreiamo: the capability is written as the proposed requirements `theProductObservabilityHoldsEveryLineOfTheMetricsSeries`, `aDifferenceFromTheRecordedSeriesFailsTheCopyCheck` in `shared/requirements/`, with the verification pending, so that it stays visible as not yet satisfied; the item stays `future`.
+- 2026-12-10, lane three-flows (sonnet) from cocreiamo: the copy is dropped by the founder's decision `2026-12-10-content-ledger-and-logs-are-three-flows-apart` («ok tutto si. registro consumi ora ad oggi»); `aDifferenceFromTheRecordedSeriesFailsTheCopyCheck` is superseded by that record and removed, and the remaining requirement reads the recorded series.
