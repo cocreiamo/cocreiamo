@@ -131,6 +131,12 @@ importers:
       mime:
         specifier: ^4.1.2
         version: 4.1.2
+      smol-toml:
+        specifier: ^1.9.1
+        version: 1.9.1
+      tar:
+        specifier: 8.1.4
+        version: 8.1.4
     devDependencies:
       '@cloudflare/vitest-plugin':
         specifier: ^1.10.1
@@ -2601,6 +2607,10 @@ packages:
     resolution: {integrity: sha512-3ofp+LL8E+pK/JuPLPggVAIaEuhvIz4qNcf3nA1Xn2o/7fb7s/TYpHhwGDv1ZU3PkBluUVaF8PyCHcm48cKLWQ==}
     engines: {node: '>=14.0.0'}
     hasBin: true
+
+  tar@8.1.4:
+    resolution: {integrity: sha512-ECla8hXoVFtWxeDk4vZe7841EcAwLBP+W6YqKHZ95O+GEiyw5xI94UF6fKe4jTg+fa+njyf2iaBLtpn3zzPx/g==}
+    engines: {node: '>=22'}
 
   thenify-all@1.6.0:
     resolution: {integrity: sha512-RNxQH/qI8/t3thXJDwcstUO4zeqo64+Uy/+sNVRBx4Xn2OX+OZ9oP+iJnNFqplFra2ZUVeKCSa2oVWi3T4uVmA==}
@@ -5147,6 +5157,8 @@ snapshots:
     transitivePeerDependencies:
       - tsx
       - yaml
+
+  tar@8.1.4: {}
 
   thenify-all@1.6.0:
     dependencies:
