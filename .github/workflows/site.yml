@@ -92,6 +92,7 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
             /shared/core/src/process.ts
@@ -152,6 +153,7 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
             /shared/core/src/process.ts
@@ -204,6 +206,7 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
             /shared/core/src/process.ts
@@ -233,6 +236,7 @@ jobs:
           path: .cache/tools
           sparse-checkout: |
             /.node-version
+            /package.json
             /package-lock.json
             /services/sites/
             /shared/core/src/process.ts

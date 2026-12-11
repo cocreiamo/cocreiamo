@@ -305,7 +305,7 @@ _siteTools: #Use & {
 		repository:                  "cocreiamo/cocreiamo"
 		ref:                         "${{ inputs.tools-ref || github.sha }}"
 		path:                        ".cache/tools"
-		"sparse-checkout":           "/.node-version\n/package-lock.json\n/services/sites/\n/shared/core/src/process.ts\n"
+		"sparse-checkout":           "/.node-version\n/package.json\n/package-lock.json\n/services/sites/\n/shared/core/src/process.ts\n"
 		"sparse-checkout-cone-mode": false
 		"persist-credentials":       false
 	}
