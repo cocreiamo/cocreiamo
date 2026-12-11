@@ -5,7 +5,7 @@
 # that takes a test out of the sandbox), unseen (what the check cannot see, such as a read of the clock).
 # Effort: S a few hours, M about a day, L several days.
 
-ceiling = 53
+ceiling = 54
 
 [[exception]]
 kind = "outside"
@@ -335,6 +335,13 @@ path = "shared/tools/tests/tree/text-language.test.ts"
 reads = "the files git tracks (git ls-files) of the checkout, outside the sandbox"
 fix = "list the files from the declared tree (readTree over TREE of shared/bazel/node.bzl) and move it to tests/repository/"
 effort = "S: a few hours"
+
+[[exception]]
+kind = "outside"
+path = "shared/tools/tests/tree/third-party-update.test.ts"
+reads = "the snapshots of third_party/, which no Bazel package declares, and git, gh and the Java of the machine"
+fix = "declare the METADATA.toml files of third_party/ in a filegroup, feed the refresh recorded outputs of git and gh, and run the real refresh in its job"
+effort = "M: about a day"
 
 [[exception]]
 kind = "outside"
