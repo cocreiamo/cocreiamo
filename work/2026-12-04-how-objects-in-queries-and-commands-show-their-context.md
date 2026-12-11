@@ -3,7 +3,7 @@ id: "2026-12-04-how-objects-in-queries-and-commands-show-their-context"
 scope: anima
 title: "How objects in queries and commands show which context owns them"
 type: work-item
-state: open
+state: dropped
 owner: platform
 author: platform / anima-requirements (opus)
 priority: normal
@@ -29,3 +29,4 @@ The naming is to be decided by the founder, with one recommendation first. Optio
 ## Log
 
 - 2026-12-04T00:00Z opened by platform / anima-requirements (opus)
+- 2026-12-11, platform / anima-requirements lane (sonnet): dropped. The founder withdrew every requirement of Anima on 2026-12-11 («tutti i requisiti di anima ad oggi … non ci servono più, tutto anima lo ricomincio quindi tutti i requisiti sono sbagliati ad ora»); the features this question refined left the folder (decision 2026-12-11-the-requirements-of-anima-are-withdrawn-and-anima-restarts-from-scratch).

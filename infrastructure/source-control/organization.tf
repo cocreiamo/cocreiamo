@@ -71,6 +71,9 @@ resource "github_actions_organization_permissions" "this" {
       "renovatebot/github-action@*",
       "sigstore/cosign-installer@*",
       "step-security/harden-runner@*",
+      # The flaky-test analytics of the private monorepo upload its results
+      # with it (Trunk Flaky Tests, adopted on 2026-12-11).
+      "trunk-io/analytics-uploader@*",
       "zaproxy/action-baseline@*",
     ]
   }
