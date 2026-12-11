@@ -41,9 +41,4 @@ runs:
         R2_SECRET_ACCESS_KEY: ${{ inputs.secret-access-key }}
         FOLDER: ${{ inputs.folder }}
         HEADERS: ${{ inputs.headers }}
-      run: |
-        if [ -n "$HEADERS" ]; then
-          node "$GITHUB_ACTION_PATH/bin/site.ts" publish "$FOLDER" --headers "$HEADERS"
-        else
-          node "$GITHUB_ACTION_PATH/bin/site.ts" publish "$FOLDER"
-        fi
+      run: node "$GITHUB_ACTION_PATH/bin/site.ts" publish "$FOLDER" --headers "$HEADERS"
