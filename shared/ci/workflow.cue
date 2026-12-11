@@ -25,6 +25,21 @@ import (
 
 #Permissions: [string]: "read" | "write" | "none"
 
+// A runner image named by its version, never a moving label such as ubuntu-latest or an expression
+// (requirement everyRunnerImageIsNamedByVersion).
+#Runner: =~"^[a-z]+-[0-9]+(\\.[0-9]+)*(-[a-z0-9]+)*$"
+
+// The days an uploaded artifact is kept at most: the threshold maxRetentionDays of the requirement
+// everyUploadedArtifactIsKeptBriefly (a test compares the two).
+#MaxRetentionDays: 7
+
+// The inputs of the upload of an artifact: its retention is required, so the default of ninety days
+// cannot be generated.
+#UploadArtifact: {
+	"retention-days"!: int & >0 & <=#MaxRetentionDays
+	...
+}
+
 // A boolean switch kept in a repository variable. The workflow compares the variable with the
 // string "true" in one place, here, and nowhere else.
 #Switch: {
@@ -37,6 +52,7 @@ import (
 	name?: string
 	uses:  =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$"
 	with?: {...}
+	if uses == actions.uploadArtifact.uses {with: #UploadArtifact}
 	when?: string
 	out: {
 		if name != _|_ {"name": name}
@@ -80,7 +96,7 @@ import (
 
 #Job: {
 	name?:          string
-	runsOn:         string | *"ubuntu-24.04"
+	runsOn:         #Runner | *"ubuntu-24.04"
 	timeoutMinutes: int & >0 & <=60
 	permissions:    #Permissions
 	environment?:   string

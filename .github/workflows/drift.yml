@@ -50,10 +50,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: plan
+          retention-days: 7
           path: infrastructure/.cache/pipeline/artifact
           include-hidden-files: true
           if-no-files-found: ignore
-          retention-days: 7
       - if: always()
         run: mise run //:pipeline:summarize -- found
         id: summary
@@ -61,9 +61,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: drift-summary
+          retention-days: 1
           path: infrastructure/.cache/pipeline/summary.md
           include-hidden-files: true
-          retention-days: 1
       - env:
           GH_TOKEN: ${{ github.token }}
         run: mise run pipeline:leak-check
@@ -75,9 +75,9 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: alarms
+          retention-days: 1
           path: infrastructure/.cache/pipeline/alarms.md
           include-hidden-files: true
-          retention-days: 1
     outputs:
       changes: ${{ steps.plan.outputs.changes }}
       plan: ${{ steps.plan.outcome }}

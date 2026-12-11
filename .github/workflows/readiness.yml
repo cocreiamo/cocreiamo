@@ -44,6 +44,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise run readiness:report -- --write
+      - name: Statement of applicability
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mise run compliance:report
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}

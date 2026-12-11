@@ -10,4 +10,4 @@ applied_in:
 recorded_by: copilot
 ---
 
-The expiry is in `deadlines.yaml` of the infrastructure repository (the shared hosting, left to expire); `configured-by-hand.yaml` says the application goes when the two sites leave Hostinger. Nothing else of Hostinger is admitted by this record.
+The expiry is in `deadlines.yaml` of the infrastructure repository (the shared hosting, left to expire); `configured-by-hand.yaml` says the application goes when the client sites leave Hostinger. Nothing else of Hostinger is admitted by this record.

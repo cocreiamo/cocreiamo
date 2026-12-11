@@ -6,8 +6,6 @@ import { expect } from "vitest";
 import {
     blockers,
     buildReport,
-    checklistCounts,
-    checklistFaults,
     deadLinks,
     grownCounts,
     oldBranches,
@@ -19,7 +17,6 @@ import {
     toJson,
     unsatisfiedRequirements,
     workRecord,
-    type Framework,
     type ReportInputs,
     type ScheduledRun,
 } from "../src/lib/readiness.ts";
@@ -213,96 +210,6 @@ pair(
             ],
         };
         expect(scorecardGaps(card, new Set())).toEqual({ gaps: 0, score: 9 });
-    },
-);
-
-pair(
-    "test_readiness_unanswered_checklist_item_is_a_gap",
-    () => {
-        const root = scratch();
-        writeFileSync(join(root, "evidence.md"), "x");
-        const items = [
-            { id: "1", verify: "manual", evidence: "evidence.md" },
-            { id: "2", verify: "manual" },
-            { id: "3", verify: "manual", evidence: "missing.md" },
-            { id: "4", verify: "auto:check" },
-            { id: "5", verify: "auto:nothing" },
-            { id: "6", verify: "scorecard:A" },
-            { id: "7", verify: "scorecard:B" },
-            { id: "8", verify: "scorecard:B", exception: "a reason" },
-        ];
-        const card = {
-            checks: [
-                { name: "A", score: 10 },
-                { name: "B", score: 4 },
-            ],
-        };
-        expect(
-            checklistCounts(
-                { f: { name: "F", items } },
-                root,
-                new Set(["check"]),
-                card,
-            ),
-        ).toEqual({ f: { total: 8, unmet: 4, excepted: 1 } });
-    },
-    () => {
-        const root = scratch();
-        writeFileSync(join(root, "evidence.md"), "x");
-        const items = [
-            { id: "1", verify: "manual", evidence: "evidence.md" },
-            { id: "2", verify: "auto:check" },
-        ];
-        const counts = (list: Framework["items"]) =>
-            checklistCounts(
-                { f: { name: "F", items: list } },
-                root,
-                new Set(["check"]),
-                {},
-            );
-        expect(counts(items)).toEqual({
-            f: { total: 2, unmet: 0, excepted: 0 },
-        });
-        expect(
-            counts([...items, { id: "3", verify: "manual" }])["f"]?.unmet,
-        ).toBe(1);
-    },
-);
-
-pair(
-    "test_readiness_committed_checklists_are_well_formed",
-    () => {
-        const ok: Record<string, Framework> = {
-            f: {
-                name: "F",
-                items: [
-                    { id: "1", level: "l", title: "t", verify: "auto:check" },
-                ],
-            },
-        };
-        expect(checklistFaults(ok, new Set(["check"]), () => true)).toEqual([]);
-    },
-    () => {
-        const item = {
-            id: "1",
-            level: "l",
-            title: "t",
-            verify: "auto:nothing",
-        };
-        const twice = {
-            f: { name: "F", items: [item, { ...item, verify: "magic" }] },
-        };
-        const found = checklistFaults(twice, new Set(), () => false);
-        expect(found.some((f) => f.includes("repeated"))).toBe(true);
-        expect(found.some((f) => f.includes("unknown way"))).toBe(true);
-        expect(found.some((f) => f.includes("no task nothing"))).toBe(true);
-        expect(
-            checklistFaults(
-                { f: { name: "F", items: [{ id: "1", verify: "manual" }] } },
-                new Set(),
-                () => false,
-            ),
-        ).not.toEqual([]);
     },
 );
 

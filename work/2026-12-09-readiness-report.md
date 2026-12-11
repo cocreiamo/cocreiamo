@@ -17,60 +17,57 @@ outcome: record
 
 One record, updated each week by the readiness workflow: every count that may only fall, the blockers that hold, and whether the freeze is on (skills/keeping-readiness/SKILL.md). Counts only. A gap leaves it when its count reaches zero.
 
-## Readiness report of 2026-12-10
+## Readiness report of 2026-12-09
 
-Freeze: ON, stabilisation only. Blockers open: 7.
+Freeze: ON, stabilisation only. Blockers open: 6.
 
 ## Blockers
 
 - scheduled-run-red-over-two-days: Audit log
 - scheduled-run-red-over-two-days: Backup
+- scheduled-run-red-over-two-days: Updates
 - scheduled-run-red-over-two-days: Weekly
 - restore-drill-failed: Backup
-- commit-moment-over-budget: above 300 s
-- shrink-only-count-grew: dead-links 278 to 315
-- shrink-only-count-grew: scheduled-failures/failed-recent 16 to 18
+- shrink-only-count-grew: dead-links 278 to 1220
 
 ## Counts that may only fall
 
-| Count                                 | Severity | Now |
-| ------------------------------------- | -------- | --- |
-| list/anima/unframed                   | minor    | 3   |
-| list/architecture/inspections-pending | minor    | 206 |
-| list/architecture/unframed            | minor    | 200 |
-| list/infrastructure/pending           | minor    | 21  |
-| list/services/build-cache/pending     | minor    | 0   |
-| list/services/sites/pending           | minor    | 0   |
-| list/services/status/pending          | minor    | 0   |
-| list/shared/inspections-pending       | minor    | 0   |
-| list/shared/unframed                  | minor    | 11  |
-| list/shared/pending                   | minor    | 146 |
-| unsatisfied-requirements/anima        | minor    | 35  |
-| unsatisfied-requirements/architecture | minor    | 206 |
-| scheduled-failures/failed-recent      | major    | 18  |
-| scheduled-failures/red-over-limit     | major    | 3   |
-| old-branches                          | major    | 1   |
-| dead-links                            | major    | 315 |
-| scorecard/gaps                        | minor    | 6   |
-| checklist/aws-serverless-lens         | minor    | 6   |
-| checklist/best-practices-badge        | minor    | 69  |
-| checklist/cis-controls-v8-ig1         | minor    | 49  |
-| checklist/cra                         | minor    | 48  |
-| checklist/dora                        | minor    | 8   |
-| checklist/finops-framework            | minor    | 25  |
-| checklist/gdpr                        | minor    | 34  |
-| checklist/internet-nl-and-observatory | minor    | 90  |
-| checklist/iso-27001-annex-a           | minor    | 55  |
-| checklist/nis2                        | minor    | 20  |
-| checklist/nist-ssdf                   | minor    | 29  |
-| checklist/osps-baseline               | minor    | 24  |
-| checklist/owasp-asvs                  | minor    | 345 |
-| checklist/scorecard                   | minor    | 8   |
-| checklist/slsa                        | minor    | 4   |
-| checklist/sre-error-budget            | minor    | 2   |
-| checklist/sre-readiness               | minor    | 11  |
-| checklist/wcag-2.2-aa-eaa             | minor    | 67  |
-| checklist/wordpress-hardening         | minor    | 42  |
+| Count                                 | Severity | Now  |
+| ------------------------------------- | -------- | ---- |
+| list/anima/unframed                   | minor    | 3    |
+| list/architecture/unframed            | minor    | 200  |
+| list/infrastructure/pending           | minor    | 21   |
+| list/services/build-cache/pending     | minor    | 0    |
+| list/services/sites/pending           | minor    | 0    |
+| list/services/status/pending          | minor    | 0    |
+| list/shared/unframed                  | minor    | 51   |
+| list/shared/pending                   | minor    | 146  |
+| unsatisfied-requirements/anima        | minor    | 35   |
+| unsatisfied-requirements/architecture | minor    | 206  |
+| scheduled-failures/failed-recent      | major    | 16   |
+| scheduled-failures/red-over-limit     | major    | 4    |
+| old-branches                          | major    | 1    |
+| dead-links                            | major    | 1220 |
+| scorecard/gaps                        | minor    | 6    |
+| checklist/aws-serverless-lens         | minor    | 6    |
+| checklist/best-practices-badge        | minor    | 69   |
+| checklist/cis-controls-v8-ig1         | minor    | 49   |
+| checklist/cra                         | minor    | 48   |
+| checklist/dora                        | minor    | 8    |
+| checklist/finops-framework            | minor    | 25   |
+| checklist/gdpr                        | minor    | 34   |
+| checklist/internet-nl-and-observatory | minor    | 90   |
+| checklist/iso-27001-annex-a           | minor    | 55   |
+| checklist/nis2                        | minor    | 20   |
+| checklist/nist-ssdf                   | minor    | 29   |
+| checklist/osps-baseline               | minor    | 24   |
+| checklist/owasp-asvs                  | minor    | 345  |
+| checklist/scorecard                   | minor    | 8    |
+| checklist/slsa                        | minor    | 4    |
+| checklist/sre-error-budget            | minor    | 2    |
+| checklist/sre-readiness               | minor    | 11   |
+| checklist/wcag-2.2-aa-eaa             | minor    | 67   |
+| checklist/wordpress-hardening         | minor    | 42   |
 
 ## Frameworks
 
@@ -103,4 +100,4 @@ Scorecard score (information, never a target): 5.7.
 - 2026-12-09, platform / readiness-report (none): the weekly report, 6 blocker(s).
 - 2026-12-09, platform / readiness-report (none): the weekly report, 6 blocker(s).
 - 2026-12-09, platform / readiness-report (none): the weekly report, 6 blocker(s).
-- 2026-12-10, platform / readiness-report (none): the weekly report, 7 blocker(s).
+- 2026-12-09, platform / readiness-report (none): the weekly report, 6 blocker(s).

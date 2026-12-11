@@ -1,8 +1,10 @@
-load("@aspect_rules_js//js:defs.bzl", "js_library")
-load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@aspect_gazelle_prebuilt//:def.bzl", "aspect_gazelle")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
+load("//shared/bazel:node.bzl", "node_package")
 
 # The virtual store of the packages of the pnpm lock, which the workspaces link their node_modules from.
-npm_link_all_packages(name = "node_modules")
+node_package(name = "node_modules")
 
 filegroup(
     name = "files",
@@ -28,11 +30,50 @@ filegroup(
 )
 
 exports_files(["mise.toml"])
-exports_files(["package.json", "pnpm-workspace.yaml", "pnpm-lock.yaml"])
 
-# The TypeScript settings every package extends; a test of a package finds it above its files in the output tree.
-js_library(
-    name = "tsconfig",
+exports_files([
+    "package.json",
+    "pnpm-workspace.yaml",
+    "pnpm-lock.yaml",
+])
+
+# The TypeScript settings every package extends, as run-time data of the tests (shared/bazel/node.bzl): a test
+# that imports the shared sources finds it above their files in the output tree.
+copy_to_bin(
+    name = "tsconfig_json",
     srcs = ["tsconfig.json"],
     visibility = ["//visibility:public"],
+)
+
+# Gazelle writes the BUILD files of the TypeScript packages: `mise run generate` runs :gazelle, and
+# `mise run generate:check` runs :gazelle.check, which fails on a BUILD file it would change.
+aspect_gazelle(
+    name = "gazelle",
+    languages = ["js"],
+    with_check = True,
+)
+
+# gazelle:exclude third_party
+# gazelle:exclude **/node_modules
+# gazelle:exclude .mise
+# gazelle:exclude .clusterfuzzlite
+# gazelle:generation_mode update_only
+# The links Gazelle writes are those of node_package, which adds the Vitest run and its run-time files.
+# gazelle:map_kind npm_link_all_packages node_package //shared/bazel:node.bzl
+# The ts_project of a package writes its declarations, the types of the packages that import it.
+# gazelle:map_kind ts_project ts_project //shared/bazel:typescript.bzl
+# The types of Node the root tsconfig.json names: each package links its own @types/node.
+# gazelle:js_ignore_imports node
+# Every package type-checks with the types of Node it links (the `types` of tsconfig.json), imported by a source or not.
+# gazelle:js_import @types/node
+# The tests of a package type-check against the sources of the others they import (the core, the tools).
+# gazelle:js_visibility //visibility:public
+# tsc reads the "type" of the package.json above a file (an ES module or CommonJS), so it is in the sandbox.
+# gazelle:js_tsconfig_package_deps enabled
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = [":__subpackages__"],
+    deps = [":package.json"],
 )

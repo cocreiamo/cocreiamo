@@ -7,4 +7,4 @@ considered and why each lost. An ADR in the status "proposed" describes
 the intended system, not the present one: what is built and verified is
 told by the tests and by `tests/pending.toml`.
 
-- [0001](0001-one-worker-and-a-bucket-for-each-site.md) One Worker serves every site from the site's own bucket, and the pointer to the live version is in that bucket (proposed)
+* [1. One Worker serves every site from the site's own bucket, and the pointer to the live version is in that bucket](0001-one-worker-and-a-bucket-for-each-site.md)

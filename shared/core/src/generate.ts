@@ -139,16 +139,18 @@ function cueTarget(root: string, path: string, entry: CueEntry): Target {
     return { path, content: formatted(root, path, text) };
 }
 
+/** The CUE registry `generated`: each path with what it is written from. */
+function registry(root: string): Record<string, CueEntry> {
+    return JSON.parse(
+        capture("cue", ["export", ".", "-e", "generated", "--out", "json"], {
+            cwd: root,
+        }),
+    ) as Record<string, CueEntry>;
+}
+
 /** The paths of the files the CUE registry `generated` describes, without writing their content. */
 export function cuePaths(root: string): string[] {
-    const exported = capture(
-        "cue",
-        ["export", ".", "-e", "generated", "--out", "json"],
-        { cwd: root },
-    );
-    return Object.keys(
-        JSON.parse(exported) as Record<string, CueEntry>,
-    ).toSorted();
+    return Object.keys(registry(root)).toSorted();
 }
 
 /** Every path `generate` writes in this module: the CUE registry, the types of the schemas and the names of the requirements. */
@@ -158,13 +160,7 @@ export function generatedPaths(root: string): string[] {
 
 /** The files the CUE registry `generated` describes. */
 export function cueTargets(root: string): Target[] {
-    const exported = capture(
-        "cue",
-        ["export", ".", "-e", "generated", "--out", "json"],
-        { cwd: root },
-    );
-    const entries = JSON.parse(exported) as Record<string, CueEntry>;
-    return Object.entries(entries)
+    return Object.entries(registry(root))
         .toSorted(([a], [b]) => a.localeCompare(b))
         .map(([path, entry]) => cueTarget(root, path, entry));
 }
@@ -240,32 +236,37 @@ export async function targets(root: string): Promise<Target[]> {
     ];
 }
 
-export async function write(root: string): Promise<string[]> {
-    const written: string[] = [];
-    for (const target of await targets(root)) {
+/** A generated file that is not what its generator writes. */
+export interface Stale {
+    readonly target: Target;
+    readonly missing: boolean;
+}
+
+/** The targets whose file under `root` is missing or differs from what the generator writes. */
+export function stale(root: string, wanted: readonly Target[]): Stale[] {
+    return wanted.flatMap((target): Stale[] => {
         const file = resolve(root, target.path);
-        if (existsSync(file) && readFileSync(file, "utf8") === target.content)
-            continue;
+        if (!existsSync(file)) return [{ target, missing: true }];
+        return readFileSync(file, "utf8") === target.content
+            ? []
+            : [{ target, missing: false }];
+    });
+}
+
+export async function write(root: string): Promise<string[]> {
+    return stale(root, await targets(root)).map(({ target }) => {
+        const file = resolve(root, target.path);
         mkdirSync(dirname(file), { recursive: true });
         writeFileSync(file, target.content);
-        written.push(target.path);
-    }
-    return written;
+        return target.path;
+    });
 }
 
 /** The generated files that differ from what the generator writes, each with the reason. */
 export async function check(root: string): Promise<string[]> {
-    const faults: string[] = [];
-    for (const target of await targets(root)) {
-        const file = resolve(root, target.path);
-        if (!existsSync(file))
-            faults.push(
-                `${target.path}: is missing; run \`mise run generate\``,
-            );
-        else if (readFileSync(file, "utf8") !== target.content)
-            faults.push(
-                `${target.path}: differs from what the generator writes; edit its source and run \`mise run generate\`, never the file`,
-            );
-    }
-    return faults;
+    return stale(root, await targets(root)).map(({ target, missing }) =>
+        missing
+            ? `${target.path}: is missing; run \`mise run generate\``
+            : `${target.path}: differs from what the generator writes; edit its source and run \`mise run generate\`, never the file`,
+    );
 }

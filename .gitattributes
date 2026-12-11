@@ -33,4 +33,5 @@
 /services/sites/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated
 /services/status/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/* merge=regenerate regenerate=generated linguist-generated
+/shared/core/src/generated/compliance.json -merge -regenerate -linguist-generated
 # END generated

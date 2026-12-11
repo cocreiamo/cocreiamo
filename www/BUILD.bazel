@@ -1,11 +1,14 @@
 load("@aspect_rules_js//js:defs.bzl", "js_test")
-load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
 load("//shared/bazel:component.bzl", "component")
+load("//shared/bazel:node.bzl", "node_package")
+load("//shared/bazel:typescript.bzl", "ts_project")
 
-npm_link_all_packages(name = "node_modules")
+node_package(name = "node_modules")
 
 js_test(
     name = "npm_test",
+    size = "large",
     chdir = package_name(),
     data = [
         ":files",
@@ -13,7 +16,61 @@ js_test(
         "//shared/core:process",
     ],
     entry_point = "test_main.ts",
-    size = "large",
 )
 
 component(deps = ["//shared"])
+
+ts_project(
+    name = "www",
+    srcs = [
+        "eleventy.config.ts",
+        "faro/bundle.ts",
+        "faro/config.ts",
+        "faro/entry.ts",
+        "faro/flag.ts",
+        "faro/index.ts",
+        "src/_data/i18n.ts",
+        "src/scripts/year.ts",
+        "test_main.ts",
+    ],
+    no_emit = True,
+    resolve_json_module = True,
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":node_modules/@grafana/faro-web-sdk",
+        ":node_modules/@grafana/faro-web-tracing",
+        ":node_modules/@types/node",
+        ":node_modules/esbuild",
+        "//shared/core",
+    ],
+)
+
+ts_project(
+    name = "www_tests",
+    testonly = True,
+    srcs = [
+        "tests/delivery.test.ts",
+        "tests/faro-config.test.ts",
+        "tests/privacy.test.ts",
+        "tests/reporting-page.test.ts",
+        "tests/site-files.test.ts",
+    ],
+    no_emit = True,
+    resolve_json_module = True,
+    tsconfig = ":tsconfig",
+    deps = [
+        ":node_modules/@types/node",
+        ":www",
+    ],
+)
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = [":__subpackages__"],
+    deps = [
+        ":package.json",
+        "//:tsconfig",
+    ],
+)

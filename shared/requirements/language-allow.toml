@@ -3,3 +3,15 @@ requirement = "everyInHouseComponentIsJustified"
 rule = "many-shall"
 term = "shall"
 reason = "Three checks of one list, each a case of the same statement"
+
+[[allow]]
+requirement = "everyThingDeclaresItsTraits"
+rule = "many-shall"
+term = "shall"
+reason = "Three checks of one declaration, each a case of the same statement"
+
+[[allow]]
+requirement = "everyTrackedRegulationIsReviewedByItsDate"
+rule = "many-shall"
+term = "shall"
+reason = "Two checks of one entry of the watch, each a case of the same statement"

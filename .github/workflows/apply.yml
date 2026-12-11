@@ -74,10 +74,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: plan
+          retention-days: 7
           path: infrastructure/.cache/pipeline/artifact
           include-hidden-files: true
           if-no-files-found: ignore
-          retention-days: 7
     outputs:
       changes: ${{ steps.plan.outputs.changes }}
       handover: ${{ steps.handover.outputs.changed }}
@@ -124,10 +124,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: apply
+          retention-days: 7
           path: infrastructure/.cache/pipeline/artifact
           include-hidden-files: true
           if-no-files-found: ignore
-          retention-days: 7
 defaults:
   run:
     working-directory: infrastructure

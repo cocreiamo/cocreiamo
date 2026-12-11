@@ -52,6 +52,8 @@ export function disabledFaults(name: string, text: string): string[] {
 }
 
 // ---- everyRunnerImageIsNamedByVersion ----------------------------------------------
+// A generated workflow cannot name another runner (#Runner of shared/ci/workflow.cue); this reads
+// every workflow, so the output of the vocabulary is checked too.
 
 const VERSIONED = /^[a-z]+-\d+(\.\d+)*(-[a-z0-9]+)*$/;
 
@@ -66,6 +68,8 @@ export function runnerFaults(name: string, text: string): string[] {
 }
 
 // ---- everyUploadedArtifactIsKeptBriefly --------------------------------------------
+// A generated upload cannot keep an artifact longer (#UploadArtifact of shared/ci/workflow.cue); this
+// reads every workflow, so the output of the vocabulary is checked too.
 
 export function retentionFaults(
     name: string,
@@ -89,6 +93,7 @@ export function retentionFaults(
 }
 
 // ---- aWorkflowThatChecksAPullRequestHoldsNoSecret ----------------------------------
+// A checkout that keeps its credential is the audit artipacked of zizmor, run on every workflow.
 
 const SECRET = /secrets\.(?!GITHUB_TOKEN\b)|\bsecrets:\s*inherit\b/;
 const PULL_REQUEST_CANNOT_START = ["default_branch", "inputs.rollback"];
@@ -107,16 +112,6 @@ export function secretFaults(name: string, text: string): string[] {
             faults.push(
                 `${name}: job ${job.id} holds a secret or an environment`,
             );
-        for (const step of job.steps) {
-            if (
-                step.uses.startsWith("actions/checkout@") &&
-                textOfValue(step.with["persist-credentials"]) !== "false"
-            ) {
-                faults.push(
-                    `${name}: job ${job.id} leaves a credential in the checkout`,
-                );
-            }
-        }
     }
     return faults;
 }

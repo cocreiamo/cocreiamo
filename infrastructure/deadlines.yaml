@@ -29,9 +29,9 @@
   tenant: swift-lagoon
   expires: 2027-04-14
   renew: check that the renewal happened
-- what: shared hosting of two tenants' sites at Hostinger, left to expire
+- what: shared hosting of client sites at Hostinger, left to expire
   expires: 2027-04-14
-  renew: none; move the two sites elsewhere before this date
+  renew: none; move the client sites elsewhere before this date
 - what: domain 1, registered at Cloudflare, auto-renew off, left to expire on purpose
   tenant: quiet-ember
   expires: 2027-06-25

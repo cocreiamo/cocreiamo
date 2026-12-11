@@ -264,6 +264,9 @@ importers:
       '@grafana/faro-web-tracing':
         specifier: 2.13.0
         version: 2.13.0(supports-color@10.2.2)
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
       esbuild:
         specifier: ^0.28.0
         version: 0.28.2

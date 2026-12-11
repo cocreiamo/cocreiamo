@@ -1,22 +1,31 @@
 load("@aspect_rules_js//js:defs.bzl", "js_library")
+load("@aspect_rules_ts//ts:defs.bzl", "ts_config")
+load("@bazel_lib//lib:copy_to_bin.bzl", "copy_to_bin")
 load("@npm//shared/core:vitest/package_json.bzl", vitest = "bin")
 load("//shared/bazel:node.bzl", "node_package")
+load("//shared/bazel:typescript.bzl", "ts_project")
 
-# Links to the npm store, the files, and the Vitest run: the one macro of every package (shared/bazel/node.bzl).
 node_package(
+    name = "node_modules",
     vitest_test = vitest.vitest_test,
-    deps = ["//shared:schemas"],
-    core = False,
 )
 
-# The sources the typed commands of the other packages import by a relative path: js_library copies them to the
-# output tree, so a target of another package can carry them as data.
-js_library(
-    name = "sources",
+# The sources the typed commands of the other packages import by a relative path, as run-time data of their tests
+# (shared/bazel/node.bzl), copied to the output tree where rules_js reads the data of a test; the type check reads
+# them through the ts_project `core`. The files are a copy_to_bin, which Gazelle does not take as the owner of an
+# import, so an import of the core resolves only to `core`.
+copy_to_bin(
+    name = "source_files",
     srcs = glob([
         "src/**",
         "package.json",
     ]),
+)
+
+js_library(
+    name = "sources",
+    srcs = [":source_files"],
+    visibility = ["//visibility:public"],
     # The packages the sources import travel with them: a test of another package that imports the core resolves
     # them from the core's own node_modules in the output tree, as Node does outside the sandbox.
     deps = [
@@ -24,14 +33,93 @@ js_library(
         ":node_modules/jsonc-parser",
         ":node_modules/smol-toml",
         ":node_modules/yaml",
-        "//:tsconfig",
     ],
-    visibility = ["//visibility:public"],
 )
 
 # The one primitive that starts a program (src/process.ts imports nothing of the repository).
-js_library(
+copy_to_bin(
     name = "process",
     srcs = ["src/process.ts"],
     visibility = ["//visibility:public"],
+)
+
+ts_project(
+    name = "core",
+    srcs = [
+        "src/bin/generate.ts",
+        "src/bin/third-party-check.ts",
+        "src/bin/vet.ts",
+        "src/checks/third-party.ts",
+        "src/command.ts",
+        "src/errors.ts",
+        "src/exec.ts",
+        "src/facts.ts",
+        "src/generate.ts",
+        "src/generated/facts.ts",
+        "src/generated/requirements.ts",
+        "src/generated/schema-types.ts",
+        "src/index.ts",
+        "src/load.ts",
+        "src/lots.ts",
+        "src/map.ts",
+        "src/process.ts",
+        "src/requirements.ts",
+        "src/schemas.ts",
+        "src/sysml.ts",
+        "src/test-titles.ts",
+        "src/testing.ts",
+        "src/trace.ts",
+        "src/vet.ts",
+        "src/work.ts",
+        "tests/fake-runner.ts",
+        "vitest.config.ts",
+    ],
+    no_emit = True,
+    resolve_json_module = True,
+    tsconfig = ":tsconfig",
+    visibility = ["//visibility:public"],
+    deps = [
+        ":node_modules/@types/node",
+        ":node_modules/ajv",
+        ":node_modules/json-schema-to-typescript",
+        ":node_modules/jsonc-parser",
+        ":node_modules/smol-toml",
+        ":node_modules/vitest",
+        ":node_modules/yaml",
+    ],
+)
+
+ts_project(
+    name = "core_tests",
+    testonly = True,
+    srcs = [
+        "tests/generate.test.ts",
+        "tests/load.test.ts",
+        "tests/process.test.ts",
+        "tests/requirements.test.ts",
+        "tests/third-party.test.ts",
+        "tests/tree/ci.test.ts",
+        "tests/tree/facts.test.ts",
+        "tests/tree/generated.test.ts",
+        "tests/tree/vet.test.ts",
+    ],
+    no_emit = True,
+    resolve_json_module = True,
+    tsconfig = ":tsconfig",
+    deps = [
+        ":core",
+        ":node_modules/@types/node",
+        ":node_modules/jsonc-parser",
+        ":node_modules/vitest",
+    ],
+)
+
+ts_config(
+    name = "tsconfig",
+    src = "tsconfig.json",
+    visibility = [":__subpackages__"],
+    deps = [
+        ":package.json",
+        "//:tsconfig",
+    ],
 )

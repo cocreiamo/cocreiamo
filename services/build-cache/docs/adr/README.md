@@ -7,5 +7,5 @@ considered and why each lost. An ADR in the status "proposed" describes
 the intended system, not the present one: what is built and verified is
 told by the tests and by `tests/pending.toml`.
 
-- [0001](0001-conditions-on-the-token-and-credentials-signed-in-the-worker.md) A job proves what it is with its token, and the Worker signs the credentials itself (superseded)
-- [0002](0002-the-worker-speaks-the-bazel-cache-protocol.md) The Worker speaks the Bazel cache protocol and writes through its binding (accepted)
+* [1. A job proves what it is with its token, and the Worker signs the credentials itself](0001-conditions-on-the-token-and-credentials-signed-in-the-worker.md)
+* [2. The Worker speaks the Bazel cache protocol and writes through its binding](0002-the-worker-speaks-the-bazel-cache-protocol.md)
