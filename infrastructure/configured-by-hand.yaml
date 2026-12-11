@@ -160,7 +160,7 @@ domain_registrars:
     exit: "when: a registrar with an interface replaces them, or the domain leaves (dates in deadlines.yaml)"
 
 hosting:
-  - what: shared hosting at Hostinger of the sites of two tenants, left to expire
+  - what: shared hosting at Hostinger of the sites of tenants, left to expire
     why: it is being left; its deadline is in deadlines.yaml
     provider: hostinger
     where_set: console
@@ -168,16 +168,16 @@ hosting:
     api: none
     status: leaving
     next_check: "2026-12-23"
-    exit: "when: the hosting of the two sites expires (deadlines.yaml)"
+    exit: "when: the hosting of the sites expires (deadlines.yaml)"
   - what: the Hostinger application installed on the GitHub organization for selected repositories, and an SSH key of Hostinger on the founder's GitHub account
-    why: both go when the two sites leave Hostinger
+    why: both go when the sites leave Hostinger
     provider: github
     where_set: console
     owner_role: founder
     api: none
     status: leaving
     next_check: "2026-12-23"
-    exit: "when: the hosting of the two sites expires (deadlines.yaml)"
+    exit: "when: the hosting of the sites expires (deadlines.yaml)"
 
 github:
   - what: "organization settings without an interface: two-factor sign-in required with secure methods only, personal access tokens forbidden, spending limits at zero"
@@ -226,7 +226,7 @@ github:
     next_check: "2027-03-09"
     exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the App cocreiamo-updates, which writes contents, pull requests and workflows to propose updates (dependencies and release versions)
-    why: created as cocreiamo-bot and renamed on 2026-12-01 for what it does; its key is in secrets/apply/, and the pipeline hands it to the Environments that propose updates (secrets/handovers). Its installation reaches only the repositories it updates, chosen by hand on 2026-12-01, and on 2026-12-04 widened to the private monorepo and the two repositories of the client sites it mirrors to, by the founder's decision (which repositories an installation reaches is changed only by a person, architecture/learnings/2026-11-29-app-installation-reach-needs-a-person.md)
+    why: created as cocreiamo-bot and renamed on 2026-12-01 for what it does; its key is in secrets/apply/, and the pipeline hands it to the Environments that propose updates (secrets/handovers). Its installation reaches only the repositories it updates, chosen by hand on 2026-12-01, and on 2026-12-04 widened to the private monorepo and the repositories of the client sites it mirrors to, by the founder's decision (which repositories an installation reaches is changed only by a person, architecture/learnings/2026-11-29-app-installation-reach-needs-a-person.md)
     provider: github
     where_set: browser
     owner_role: founder
@@ -360,7 +360,7 @@ github:
     status: current
     next_check: "2027-03-09"
     exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
-  - what: the repository of the Worker that serves the sites, and the repositories of the first two sites, created public on 2026-11-30
+  - what: the repository of the Worker that serves the sites, and the repositories of the first sites, created public on 2026-11-30
     why: creating a repository is an act of the owner; the rules of their main branches are described by the code
     provider: github
     where_set: command line
@@ -496,14 +496,14 @@ github:
     next_check: "2027-03-09"
     exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the Hostinger application, installed on selected repositories
-    why: it deploys the sites of two tenants; it goes when they leave Hostinger
+    why: it deploys the sites of tenants; it goes when they leave Hostinger
     provider: github
     where_set: browser
     owner_role: founder
     api: none
     status: leaving
     next_check: "2026-12-23"
-    exit: "when: the hosting of the two sites expires (deadlines.yaml)"
+    exit: "when: the hosting of the sites expires (deadlines.yaml)"
   - what: each repository that existed before 2026-12-03, its creation and its settings (description, features, how pull requests are merged, deletion of merged branches); the repositories created since (`cocreiamo`, `cocreiamo-private`) are created by the code, and only their merge settings are set from repositories.json; the forks of third-party projects (`source-control/forks.tf`) are adopted by the code, which sets only their name, the rest of each is the platform's; the founder renamed twelve of them by hand to the name of their upstream on 2026-12-10 (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream), before the code adopted them
     why: the platform shows how a repository merges pull requests only to an identity that can write to it, so the identity that plans would see a difference at every plan (GAP-007); the rules of the branches are described by the code
     provider: github
@@ -513,7 +513,7 @@ github:
     status: current
     next_check: "2027-03-09"
     exit: "work: work/2026-11-28-gap-007-github-hides-merge-settings-from-a-reader.md"
-  - what: the rule of the main branch of the two repositories the client sites are deployed from, which only the App that proposes updates may move (updates restricted, no deletion, no force push), and the repository variable SITES_SYNC_TO_MAIN of the private monorepo
+  - what: the rule of the main branch of the repositories the client sites are deployed from, which only the App that proposes updates may move (updates restricted, no deletion, no force push), and the repository variable SITES_SYNC_TO_MAIN of the private monorepo
     why: set on 2026-12-04 after the dry run of the mirror found both trees identical (founder's «sì, continua, fai da solo»); the client repositories are not managed by this code, and the private monorepo has no pipeline of its own yet. The first sync to main pushed nothing.
     provider: github
     where_set: api

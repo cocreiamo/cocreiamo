@@ -669,6 +669,7 @@ export type RequirementName =
     | "theStatusSiteShowsEachMeasureOfTheWayOfWorkingByWeek"
     | "theStepAfterEachAttemptDecidesToContinueReplanOrStop"
     | "theSummaryFlagIsTrueOnlyForANonEmptyFile"
+    | "theTextNeverCountsTheClients"
     | "theVulnerabilityScanFailsOnAFinding"
     | "theWorkerAnswersAsTheContractsOfItsConsumersSay"
     | "thirdPartyChangesTouchNoFolder"
