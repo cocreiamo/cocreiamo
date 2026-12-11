@@ -78,11 +78,11 @@ export function withSharedDefinitions(schema: Json, shared: Json): Json {
     const result = local(schema);
     if (used.size === 0 || !isObject(result)) return result;
     const available =
-        isObject(shared) && isObject(shared.definitions)
-            ? shared.definitions
+        isObject(shared) && isObject(shared["definitions"])
+            ? shared["definitions"]
             : {};
-    const definitions: { [key: string]: Json } = isObject(result.definitions)
-        ? { ...result.definitions }
+    const definitions: { [key: string]: Json } = isObject(result["definitions"])
+        ? { ...result["definitions"] }
         : {};
     for (const name of used) {
         const found = available[name];
