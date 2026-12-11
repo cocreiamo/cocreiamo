@@ -7,14 +7,26 @@
 # but the summary.
 name: Drift
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 17 4 * * *
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: drift
   cancel-in-progress: false
 jobs:
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && ((needs.drift.result == 'failure' && needs.drift.outputs.summary != 'true') || needs.report.result == 'failure' || needs.alarms.result == 'failure') }}
+    needs:
+      - drift
+      - report
+      - alarms
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   drift:
     name: Plan of every unit
     runs-on: ubuntu-26.04

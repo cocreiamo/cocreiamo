@@ -331,6 +331,7 @@ export type RequirementName =
     | "everyResponseCarriesSecurityHeaders"
     | "everyRunnerImageIsNamedByVersion"
     | "everyRunOfAnAgentPullRequestOnAgentConfigurationWaitsForAPerson"
+    | "everyScheduledWorkflowTellsAHeartbeat"
     | "everyScriptStartsTheInterpreterIsolated"
     | "everySecurityPolicyNamesPrivateReporting"
     | "everyShellScriptIsLinted"

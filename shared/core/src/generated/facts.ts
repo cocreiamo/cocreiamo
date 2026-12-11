@@ -53,6 +53,7 @@ export const facts = {
             "R2_ACCESS_KEY_ID",
             "R2_SECRET_ACCESS_KEY",
         ],
+        heartbeat: ["HEARTBEAT_URLS"],
     },
     environments: {
         "deploy-sites": {
@@ -64,7 +65,7 @@ export const facts = {
         updates: {
             repository: "cocreiamo",
             branches: ["main"],
-            secrets: [],
+            secrets: ["HEARTBEAT_URLS"],
             variables: ["BOT_APP_CLIENT_ID"],
         },
         "audit-archive": {
@@ -110,6 +111,44 @@ export const facts = {
         },
     },
     inHouse: {
+        ".github/tools/src/bin/heartbeat-ping.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Tells the heartbeat service that a scheduled workflow ended well, with the address of that workflow only",
+            reason: "A ping is one request to an address kept as a secret; the check of the address and the retries are the whole command, and curl in a workflow step would be logic in YAML or shell",
+            alternatives: [
+                {
+                    name: "a curl step as the Healthchecks documentation shows",
+                    url: "https://healthchecks.io/docs/http_api/",
+                    read: "2026-12-09",
+                },
+                {
+                    name: "the Healthchecks slug addresses with one ping key",
+                    url: "https://healthchecks.io/docs/slug_urls/",
+                    read: "2026-12-09",
+                },
+            ],
+        },
+        ".github/tools/src/bin/scheduled-failure-record.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Writes the failed scheduled run as one problem report per workflow, for the pull request the workflow opens or updates",
+            reason: "The platform's own failure mail tells nobody of this repository, and a repository without issues has no action that files a record in work/; the command is a thin adapter over `gh` and the record writer of shared/core",
+            alternatives: [
+                {
+                    name: "GitHub notifications of failed workflow runs",
+                    url: "https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/notifications-for-workflow-runs",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "an action that opens an issue on failure",
+                    url: "https://github.com/JasonEtco/create-an-issue",
+                    read: "2026-12-10",
+                },
+            ],
+        },
         ".github/tools/src/bin/worker-smoke.ts": {
             verdict: "shrink",
             owner_role: "platform",
@@ -371,6 +410,25 @@ export const facts = {
                 {
                     name: "github_actions_environment_secret",
                     url: "https://registry.terraform.io/providers/integrations/github/latest/docs",
+                    read: "2026-12-10",
+                },
+            ],
+        },
+        "infrastructure/tools/src/bin/pipeline-heartbeat-handover.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "Hands the addresses of the heartbeats, read from the state of the unit that declares them, to one secret of an Environment without printing them",
+            reason: "The pipeline's own handover (pipeline-handover) writes credentials of secrets/apply/ and never an output of a state; this one reads one output and sets one secret through the input of gh",
+            alternatives: [
+                {
+                    name: "the handover of the pipeline (secrets/handovers)",
+                    url: "https://cli.github.com/manual/gh_secret_set",
+                    read: "2026-12-10",
+                },
+                {
+                    name: "the GitHub provider's environment secret resource in the unit",
+                    url: "https://registry.opentofu.org/providers/integrations/github/latest/docs/resources/actions_environment_secret",
                     read: "2026-12-10",
                 },
             ],

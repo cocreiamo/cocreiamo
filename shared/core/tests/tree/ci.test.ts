@@ -35,6 +35,26 @@ describe("the workflow vocabulary", () => {
         expect(JSON.parse(caller).jobs.deploy.secrets).toBe("inherit");
     });
 
+    test("runs every step of a workflow with bash and pipefail", () => {
+        for (const name of ["deployWorkflow", "callerWorkflow"]) {
+            const written = capture(
+                "cue",
+                [
+                    "export",
+                    `./${examples}`,
+                    "-e",
+                    `${name}.out`,
+                    "--out",
+                    "json",
+                ],
+                { cwd: root },
+            );
+            expect(JSON.parse(written).defaults).toEqual({
+                run: { shell: "bash" },
+            });
+        }
+    });
+
     const refused: Record<string, RegExp> = {
         "caller-without-input.cue": /incomplete value/,
         "step-reads-undeclared-secret.cue": /empty disjunction/,

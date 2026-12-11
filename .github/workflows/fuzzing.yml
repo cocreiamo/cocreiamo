@@ -13,14 +13,35 @@ on:
       - shared/core/src/**
       - .clusterfuzzlite/**
       - .github/workflows/fuzzing.yml
-  workflow_dispatch: {}
   schedule:
     - cron: 11 3 * * 4
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: fuzzing-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - fuzz
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: fuzzing
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - fuzz
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   fuzz:
     runs-on: ubuntu-24.04
     timeout-minutes: 45

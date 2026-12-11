@@ -8,26 +8,52 @@ rules:
     ignore:
       - apply.yml
       - audit-log.yml
+      - backup.yml
       - check.yml
       - ci.yml
+      - codeql.yml
       - coverage.yml
       - deploy-build-cache.yml
       - deploy-sites.yml
       - deploy-status.yml
       - drift.yml
       - due.yml
+      - fuzzing.yml
+      - heartbeat.yml
       - interfaces.yml
       - metrics-series.yml
+      - mirror.yml
+      - osv-scanner.yml
       - plan.yml
       - readiness.yml
       - review.yml
+      - scheduled-failure.yml
+      - scorecard.yml
       - site.yml
+      - trivy.yml
+      - updates.yml
       - weekly.yml
       - www-site.yml
+      - zap.yml
   secrets-inherit:
     ignore:
+      - audit-log.yml
+      - backup.yml
       - ci.yml
+      - codeql.yml
+      - drift.yml
+      - due.yml
+      - fuzzing.yml
+      - interfaces.yml
+      - mirror.yml
+      - osv-scanner.yml
+      - readiness.yml
+      - scorecard.yml
+      - trivy.yml
+      - updates.yml
+      - weekly.yml
       - www-site.yml
+      - zap.yml
   github-app:
     ignore:
       - backup.yml

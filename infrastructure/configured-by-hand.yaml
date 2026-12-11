@@ -684,6 +684,15 @@ healthchecks_io:
     status: current
     next_check: "2027-03-09"
     exit: "work: work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md"
+  - what: the checks that expect the other scheduled workflows of the monorepo (resource healthchecksio_check.workflow), and the secret HEARTBEAT_URLS of the Environment updates that holds their addresses
+    why: the unit monitoring/ is applied by hand (GAP-008); after the apply, `mise run pipeline:check-heartbeat-handover` hands the addresses over without printing them
+    provider: healthchecks.io
+    where_set: command line
+    owner_role: platform
+    api: partial
+    status: pending
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md"
   - what: the checks of the previous repository, which watched things that no longer exist
     why: to be removed by hand when the founder says so
     provider: healthchecks.io

@@ -196,7 +196,10 @@ import (
 		"name":        name
 		"on":          on
 		"permissions": permissions
-		"jobs":        {for k, j in jobs {(k): j.out}}
+		// A step with no shell runs as `bash -e {0}`, without pipefail; only `bash` runs as `bash -eo pipefail {0}`
+		// (requirement everyWorkflowStepRunsBashWithPipefail).
+		"defaults": run: shell: "bash"
+		"jobs": {for k, j in jobs {(k): j.out}}
 	}
 	// What GitHub's own schema says of the result.
 	rendered: githubactions.#Workflow & out
