@@ -219,7 +219,10 @@ describe("git:tidy", () => {
 
     test("test_tidy_removes_only_branches_whose_remote_is_gone_detects_violation", () => {
         const everything = commandsOf("git:tidy").map((c) =>
-            c.replace('$2 == "[gone]"', '$2 != "[gone]"'),
+            c.replace(
+                'worktrees-tool.ts" tidy',
+                'worktrees-tool.ts" tidy --dry-run',
+            ),
         );
         expect(everything).not.toEqual(commandsOf("git:tidy"));
         expect(tidySurvivors(everything)).not.toEqual([
@@ -311,7 +314,13 @@ describe("pre-commit", () => {
 
 // ---- hooks ------------------------------------------------------------------------------------
 
-const HOOKS = ["pre-commit", "commit-msg", "pre-push", "post-merge"];
+const HOOKS = [
+    "pre-commit",
+    "commit-msg",
+    "pre-push",
+    "post-merge",
+    "post-checkout",
+];
 
 /** The hooks that running `commands` in `repo` leaves missing or not executable. */
 function hooksNotInstalled(commands: readonly string[]): string[] {

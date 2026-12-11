@@ -232,7 +232,7 @@ depends = ["//:typed:install"]
 tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }
 run = 'node "{{config_root}}/tools/src/bin/components-update-mirror.ts"'
 
-[tasks."third_party:update"]
+[tasks."snapshots:update"]
 description = "Refresh a snapshot of third_party/ from its fork with Copybara and rewrite its METADATA.toml (no name, or --check: compare the forks of shared/facts/third-party.cue with every METADATA.toml)"
 depends = ["//:typed:install"]
 tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }

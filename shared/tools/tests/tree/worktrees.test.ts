@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 import { expect } from "vitest";
 
-import { verifies } from "../../core/src/testing.ts";
+import { verifies } from "../../../core/src/testing.ts";
 import {
     cacheFaults,
     LIMITS,
@@ -14,8 +14,8 @@ import {
     parseWorktrees,
     sparseDirectories,
     verdict,
-} from "../src/lib/worktrees.ts";
-import { MONOREPO } from "./helpers/tree-roots.ts";
+} from "../../src/lib/worktrees.ts";
+import { MONOREPO } from "../helpers/tree-roots.ts";
 
 const BASE = { onRemote: true, clean: true, ageDays: 1 };
 const gone = () => false;
@@ -75,7 +75,7 @@ verifies(
 );
 
 verifies(
-    "anAgentWorktreeIsRemovedWhenItsWorkIsPushedAndItsPullRequestIsMergedOrClosed",
+    "aPushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed",
     () => {
         const locked = "claude agent agent-1 (pid 4242)";
         expect(

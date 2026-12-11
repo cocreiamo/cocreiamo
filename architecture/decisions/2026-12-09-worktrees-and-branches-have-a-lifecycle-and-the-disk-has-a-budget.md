@@ -39,4 +39,3 @@ Each worktree of the main repository holds about a third of what it held. The ol
 A later decision supersedes this one; the requirements are removed with their tests.
 
 Redone in the typed shape on 2026-12-10 (the tool is TypeScript, tested with vitest). Not carried over: the SessionStart entry and `worktree.sparsePaths` of `.claude/settings.json` (the installation that writes them is now `setup-tool.ts`) and the hook check; `mise run git:tidy` and `mise run disk:check` are run by hand until a later change adds them.
-

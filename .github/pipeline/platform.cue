@@ -103,7 +103,7 @@ planWorkflow: #Workflow & {
 					HEAD_REPOSITORY: "${{ github.event.pull_request.head.repo.full_name }}"
 					BASE:            "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"
 				}
-				run: "mise run pipeline:scope"
+				run: "mise run pipeline:check-scope"
 			},
 		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [
 			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.

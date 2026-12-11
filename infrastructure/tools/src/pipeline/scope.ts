@@ -70,7 +70,7 @@ export function planScope(input: ScopeInput): Scope {
     return { run: true, reason: "a plan of the units this change touches" };
 }
 
-/** `mise run pipeline:scope`: reads the event from the environment and the change from git, writes `run=` for the steps after it. */
+/** `mise run pipeline:check-scope`: reads the event from the environment and the change from git, writes `run=` for the steps after it. */
 export function scope(context: Context): Promise<number> {
     return finish(context, () => {
         const env = context.env;

@@ -854,6 +854,14 @@ export const facts = {
             verdict: "under-review",
             next_check: "2027-01-10",
         },
+        "shared/tools/src/bin/worktrees-tool.ts": {
+            purpose:
+                "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget",
+            owner_role: "platform",
+            alternatives: [],
+            verdict: "under-review",
+            next_check: "2027-01-10",
+        },
     },
     thirdParty: {
         "Backlog.md": {

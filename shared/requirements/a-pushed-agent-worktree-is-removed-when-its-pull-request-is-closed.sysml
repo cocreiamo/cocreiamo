@@ -1,8 +1,8 @@
-package AnAgentWorktreeIsRemovedWhenItsWorkIsPushedAndItsPullRequestIsMergedOrClosed {
+package APushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed {
     private import Shared::*;
     private import Traceability::*;
 
-    requirement anAgentWorktreeIsRemovedWhenItsWorkIsPushedAndItsPullRequestIsMergedOrClosed {
+    requirement aPushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed {
         doc /* The tidy task shall remove the worktree of an agent, locked by
              * the agent tool, when the process named in the lock has ended,
              * its work is on the remote and its pull request is merged or
@@ -15,10 +15,10 @@ package AnAgentWorktreeIsRemovedWhenItsWorkIsPushedAndItsPullRequestIsMergedOrCl
         subject tools : Toolchain;
     }
 
-    satisfy anAgentWorktreeIsRemovedWhenItsWorkIsPushedAndItsPullRequestIsMergedOrClosed by toolchain;
+    satisfy aPushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed by toolchain;
 
-    verification def test_an_agent_worktree_is_removed_when_its_work_is_pushed_and_its_pull_request_is_merged_or_closed {
+    verification def test_a_pushed_agent_worktree_is_removed_when_its_pull_request_is_closed {
         subject tools : Toolchain;
-        objective { verify anAgentWorktreeIsRemovedWhenItsWorkIsPushedAndItsPullRequestIsMergedOrClosed; }
+        objective { verify aPushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed; }
     }
 }

@@ -84,7 +84,7 @@ def import_pull_requests(folder, repository):
 _copybaraThirdParty: #"""
 # The snapshots of third-party code (third_party/README.md): one workflow per fork
 # writes the fork, as it is at the ref named here, into a folder that
-# `mise run third_party:update <name>` then copies to third_party/<name>/ in a
+# `mise run snapshots:update <name>` then copies to third_party/<name>/ in a
 # pull request, with its METADATA.toml. Copybara never touches the monorepo
 # itself here: the folder destination is a local directory. The forks and their
 # refs are the list `thirdParty` of shared/facts/third-party.cue.

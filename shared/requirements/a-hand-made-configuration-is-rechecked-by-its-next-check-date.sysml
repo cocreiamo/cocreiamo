@@ -5,8 +5,8 @@ package AHandMadeConfigurationIsRecheckedByItsNextCheckDate {
     requirement aHandMadeConfigurationIsRecheckedByItsNextCheckDate {
         doc /* The due scan shall write one work record, titled as a check that the entry is still
              * by hand and its exit still valid, for every entry of the inventory of what is
-             * configured by hand whose next check date is today or past, and none for an entry
-             * whose date is still to come, and shall fail, writing nothing, when the inventory
+             * configured by hand whose next check date is today or past, none for an entry
+             * whose date is still to come, and none at all, failing, when the inventory
              * holds no entry with a valid next check date. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-03-dates-written-in-files-become-backlog-work"; }

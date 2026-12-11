@@ -1,4 +1,4 @@
-// `mise run third_party:update [-- --check | <name>...]`
+// `mise run snapshots:update [-- --check | <name>...]`
 // With no name (or --check): compares the forks of shared/facts/third-party.cue with every METADATA.toml of
 // third_party/. With names: refreshes each snapshot from its fork with Copybara and rewrites its METADATA.toml;
 // the pull request that carries the files is opened by the caller, one per fork.
@@ -20,8 +20,7 @@ await main(() => {
             facts.thirdPartyOrganization,
             readMetadata(root),
         );
-        for (const fault of faults)
-            console.error(`third_party:update: ${fault}`);
+        for (const fault of faults) console.error(`snapshots:update: ${fault}`);
         process.exitCode = faults.length === 0 ? 0 : 1;
         return;
     }

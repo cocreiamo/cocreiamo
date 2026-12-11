@@ -167,4 +167,5 @@ inHouse: {
 	"shared/tools/src/bin/work-tool.ts":          _seed & {purpose: "The typed command work-tool of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/workflow-guards.ts":    _seed & {purpose: "The typed command workflow-guards of shared/tools; purpose to be written by the census"}
 	"shared/tools/src/bin/workflows-check.ts":    _seed & {purpose: "The typed command workflows-check of shared/tools; purpose to be written by the census"}
+	"shared/tools/src/bin/worktrees-tool.ts":     _seed & {purpose: "Keeps worktrees sparse, removes the finished ones and orphaned output bases, and reports the disk against its budget"}
 }

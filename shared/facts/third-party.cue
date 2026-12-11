@@ -1,7 +1,7 @@
 // The snapshots of third_party/: one entry per folder, named after its upstream repository. The fork of a
 // snapshot has the name of its upstream too (decision 2026-12-09-a-fork-keeps-the-name-of-its-upstream), so its
 // address is derived and never written: https://github.com/<organization>/<name>. `ref` is the branch of the
-// fork the snapshot is taken from. The Copybara workflows of copy.bara.sky, the task `third_party:update` and the
+// fork the snapshot is taken from. The Copybara workflows of copy.bara.sky, the task `snapshots:update` and the
 // `fork` and `fork_ref` of each METADATA.toml all read this one list.
 package facts
 

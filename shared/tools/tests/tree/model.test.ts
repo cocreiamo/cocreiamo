@@ -420,7 +420,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "aWorktreeOfAMergedOrClosedBranchIsRemoved",
         "aWorktreeIsRemovedOnlyWhenCleanAndOnTheRemote",
         "aLocalBranchLivesAtMostSevenDaysWithoutAPullRequest",
-        "anAgentWorktreeIsRemovedWhenItsWorkIsPushedAndItsPullRequestIsMergedOrClosed",
+        "aPushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed",
         "theOutputBaseOfARemovedWorktreeIsRemoved",
         "worktreesAndCachesStayUnderTheDiskBudget",
         "aWorktreeChecksOutNoThirdPartyUnlessAsked",

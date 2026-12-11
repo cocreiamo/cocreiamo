@@ -12,17 +12,27 @@ import type { SchemaName, SchemaTypes } from "./generated/schema-types.ts";
 
 export const schemasDirectory = resolve(import.meta.dirname, "../../schemas");
 
-const ajv = new Ajv({ allErrors: true, strict: false });
-// The definitions the schemas share, under the file name their `$ref` names.
-ajv.addSchema(
-    JSON.parse(
-        readFileSync(
-            resolve(schemasDirectory, "definitions.schema.json"),
-            "utf8",
-        ),
-    ) as object,
-    "definitions.schema.json",
-);
+/** An Ajv that knows the definitions the schemas share, under the file name their `$ref` names. Made on first use: a program that imports this module without validating (a fuzzer built without shared/schemas) reads nothing. */
+function withDefinitions(): () => Ajv {
+    let made: Ajv | undefined;
+    return () => (made ??= definitionsAjv());
+}
+
+function definitionsAjv(): Ajv {
+    const instance = new Ajv({ allErrors: true, strict: false });
+    instance.addSchema(
+        JSON.parse(
+            readFileSync(
+                resolve(schemasDirectory, "definitions.schema.json"),
+                "utf8",
+            ),
+        ) as object,
+        "definitions.schema.json",
+    );
+    return instance;
+}
+
+const ajv = withDefinitions();
 
 /** Checks `value`, read from `file`, against the schema `name`; fails with the file and the field of the first fault. */
 export function validate<N extends SchemaName>(
@@ -31,8 +41,8 @@ export function validate<N extends SchemaName>(
     value: unknown,
 ): SchemaTypes[N] {
     const validator =
-        ajv.getSchema(name) ??
-        ajv
+        ajv().getSchema(name) ??
+        ajv()
             .addSchema(
                 JSON.parse(
                     readFileSync(
@@ -55,14 +65,13 @@ export function validate<N extends SchemaName>(
     );
 }
 
-const checker = new Ajv({ allErrors: true, strict: false });
+const checker = withDefinitions();
 
 /** The faults of `value` against the schema in the file `schemaFile` (draft-07, the draft of shared/schemas), one line per fault; empty when it matches. */
 export function faultsAgainst(schemaFile: string, value: unknown): string[] {
-    const check = checker.compile(
-        JSON.parse(readFileSync(schemaFile, "utf8")) as object,
-    );
-    checker.removeSchema();
+    const schema = JSON.parse(readFileSync(schemaFile, "utf8")) as object;
+    const check = checker().compile(schema);
+    checker().removeSchema(schema);
     if (check(value)) return [];
     return (check.errors ?? []).map(
         (error) =>

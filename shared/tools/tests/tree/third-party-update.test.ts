@@ -5,9 +5,9 @@ import { join } from "node:path";
 
 import { expect } from "vitest";
 
-import { facts } from "../../core/src/index.ts";
-import type { RunResult, RunsACommand } from "../../core/src/process.ts";
-import { verifies } from "../../core/src/testing.ts";
+import { facts } from "../../../core/src/index.ts";
+import type { RunResult, RunsACommand } from "../../../core/src/process.ts";
+import { verifies } from "../../../core/src/testing.ts";
 import {
     forkOf,
     metadataFaults,
@@ -16,9 +16,9 @@ import {
     workflowFaults,
     rewriteMetadata,
     type Snapshots,
-} from "../src/lib/third-party-update.ts";
-import { scratch } from "./helpers/scratch-repo.ts";
-import { MONOREPO } from "./helpers/tree-roots.ts";
+} from "../../src/lib/third-party-update.ts";
+import { scratch } from "../helpers/scratch-repo.ts";
+import { MONOREPO } from "../helpers/tree-roots.ts";
 
 const ORGANIZATION = "cocreiamo";
 const SNAPSHOTS: Snapshots = {
