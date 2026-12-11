@@ -361,6 +361,8 @@ inHouse: {
 		alternatives: [
 			{name: "UptimeFlare", url: "https://github.com/lyc8503/UptimeFlare", read: "2026-12-10"},
 			{name: "Drizzle", url: "https://orm.drizzle.team/", read: "2026-12-10"},
+		]
+	}
 	"shared/bazel/node.bzl": {
 		verdict:     "shrink"
 		owner_role:  "platform"

@@ -12,6 +12,7 @@ ts_project(
     name = "tools",
     srcs = [
         "src/bin/worker-smoke.ts",
+        "src/generated/downloads.ts",
         "src/generated/site.ts",
         "src/generated/workers.ts",
         "src/worker.ts",
@@ -32,6 +33,7 @@ ts_project(
     name = "tools_tests",
     testonly = True,
     srcs = [
+        "tests/tree/pull-request-fetch.test.ts",
         "tests/tree/site-contract.test.ts",
         "tests/worker.test.ts",
     ],
@@ -43,6 +45,7 @@ ts_project(
         ":node_modules/vitest",
         ":node_modules/yaml",
         ":tools",
+        "//shared/core",
     ],
 )
 

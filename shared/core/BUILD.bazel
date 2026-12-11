@@ -11,14 +11,21 @@ node_package(
 )
 
 # The sources the typed commands of the other packages import by a relative path, as run-time data of their tests
-# (shared/bazel/node.bzl): js_library copies them to the output tree where rules_js reads the data of a test; the
-# type check reads them through the ts_project `core`.
-js_library(
-    name = "sources",
+# (shared/bazel/node.bzl), copied to the output tree where rules_js reads the data of a test; the type check reads
+# them through the ts_project `core`. The files are a copy_to_bin, which Gazelle does not take as the owner of an
+# import, so an import of the core resolves only to `core`.
+copy_to_bin(
+    name = "source_files",
     srcs = glob([
         "src/**",
         "package.json",
     ]),
+)
+
+js_library(
+    name = "sources",
+    srcs = [":source_files"],
+    visibility = ["//visibility:public"],
     # The packages the sources import travel with them: a test of another package that imports the core resolves
     # them from the core's own node_modules in the output tree, as Node does outside the sandbox.
     deps = [
@@ -27,7 +34,6 @@ js_library(
         ":node_modules/smol-toml",
         ":node_modules/yaml",
     ],
-    visibility = ["//visibility:public"],
 )
 
 # The one primitive that starts a program (src/process.ts imports nothing of the repository).
