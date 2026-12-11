@@ -127,9 +127,9 @@ jobs:
     with:
       timeout-minutes: 5
       mise-version: 2026.11.16
-      folder: shared
-      task: test
-      arguments: --shard=${{ matrix.shard }}/4
+      folder: .
+      task: typed:test
+      arguments: --shard=${{ matrix.shard }}/8
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
     strategy:
@@ -140,6 +140,10 @@ jobs:
           - 2
           - 3
           - 4
+          - 5
+          - 6
+          - 7
+          - 8
   www-site:
     if: contains(fromJSON(needs.changes.outputs.components), 'www')
     needs:
