@@ -39,3 +39,5 @@ regulatoryWatchWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "regulatory-watch": regulatoryWatchWorkflow

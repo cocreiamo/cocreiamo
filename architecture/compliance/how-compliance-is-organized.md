@@ -18,7 +18,7 @@ A component is a kind of thing the organization has. There are three levels:
 
 A control attaches to the components its condition names, so a new Worker, a new client site or a new product brings its controls with it from the next run. The same item can apply to several components, and then each has its own evidence: a control that holds for the organization and for the client sites splits its evidence into parts, and the client sites' part is marked apart.
 
-The list of components, the level of each, how its instances are found and how many controls name it, is generated: [the components of compliance](components.md).
+The list of components, the level of each, how its instances are found and how many controls name it, is generated from the model where it is read: `mise run compliance:generate` writes it to `architecture/compliance/components.md`, which is never committed.
 
 ## One report per component
 
@@ -41,7 +41,7 @@ An item is met only while its evidence holds. The kinds, each with its own shape
 - **parts**: an item split in two or more parts, met only when every part is.
 - **pending**: no evidence yet, with what is planned. It is always unmet: unmet is the truthful state.
 
-How many controls use each kind is generated, at the end of [the components of compliance](components.md).
+How many controls use each kind is generated, at the end of the same page (`mise run compliance:generate`).
 
 ## The edge cases
 

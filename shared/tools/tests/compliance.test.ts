@@ -688,15 +688,8 @@ test("an item only the client sites have leaves the organization's count and is 
 });
 
 fitness("theComponentsOfComplianceArePublishedFromTheModel", {
-    check: (input: { model: Model; page: string | null }) => [
-        ...componentsPageFaults(input.model, input.page),
-        ...Object.keys(input.model.components)
-            .filter(
-                (name) =>
-                    !componentsPage(input.model).includes(`- \`${name}\`: `),
-            )
-            .map((name) => `${name} is not on the generated page`),
-    ],
+    check: (input: { model: Model; page: string }) =>
+        componentsPageFaults(input.model, input.page),
     conforming: { model: model(), page: componentsPage(model()) },
     violating: {
         input: {
@@ -713,7 +706,7 @@ fitness("theComponentsOfComplianceArePublishedFromTheModel", {
             page: componentsPage(model()),
         },
         violations: [
-            "architecture/compliance/components.md is not what the model gives (it lacks client-site): run mise run compliance:generate and commit it",
+            "architecture/compliance/components.md does not list the component client-site",
         ],
     },
 });

@@ -13,7 +13,10 @@ node_package(
 
 node_tests(
     name = "cli_test",
-    tests = ["tests/cli/site.node-test.ts"],
+    tests = [
+        "tests/cli/paved-road.node-test.ts",
+        "tests/cli/site.node-test.ts",
+    ],
 )
 
 # The contracts the consumers of other components write here (Pact), which their providers verify.

@@ -14,7 +14,6 @@ import {
     componentDefinition,
     COMPONENTS_PAGE_PATH,
     componentsPage,
-    componentsPageFaults,
     countsOf,
     faults,
     lapsing,
@@ -127,12 +126,6 @@ await main(async () => {
         problems.push(
             `${SNAPSHOT_PATH} is not what the model and the facts give: an applicability, a condition or an evidence changed; run mise run compliance:generate and commit it`,
         );
-    problems.push(
-        ...componentsPageFaults(
-            done.model,
-            exists(COMPONENTS_PAGE_PATH) ? text(COMPONENTS_PAGE_PATH) : null,
-        ),
-    );
     const base = snapshotAt(root, values["base-ref"]);
     if (base === null)
         console.error(

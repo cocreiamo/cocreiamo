@@ -416,7 +416,8 @@ const CHECKS: Record<string, readonly string[]> = {
         "everyBoundaryBetweenComponentsIsDeclaredAndHasAContractTest",
     ],
     "mise run generate:check": ["generatedFilesEqualTheGeneratorsOutput"],
-    "mise run typed:check": [
+    "mise run typed:check": ["typedCodeAndCueAreCheckedAtTheCommitMoment"],
+    "mise run typed:test": [
         "aWorktreeOfAMergedOrClosedBranchIsRemoved",
         "aWorktreeIsRemovedOnlyWhenCleanAndOnTheRemote",
         "aLocalBranchLivesAtMostSevenDaysWithoutAPullRequest",
@@ -425,7 +426,6 @@ const CHECKS: Record<string, readonly string[]> = {
         "worktreesAndCachesStayUnderTheDiskBudget",
         "aWorktreeChecksOutNoThirdPartyUnlessAsked",
         "buildsShareOneBoundedCacheInTheHomeDirectory",
-        "typedCodeAndCueAreCheckedAtTheCommitMoment",
         "R2",
         "R3",
         "R4",
@@ -619,6 +619,10 @@ pair(
                 ...(root.tasks["root:check"]?.depends ?? []).map(
                     (d) => `mise run ${d}`,
                 ),
+                // The tests of the typed code: a part of the root check task, in a task of its own that CI shards.
+                ...(root.tasks["check"]?.depends ?? [])
+                    .filter((d) => !d.startsWith("//") && d !== "root:check")
+                    .map((d) => `mise run ${d}`),
             ]),
         ];
         expect(commands.length, "the check task runs nothing").toBeGreaterThan(

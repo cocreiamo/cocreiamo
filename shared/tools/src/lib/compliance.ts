@@ -1359,22 +1359,14 @@ export function componentsPage(model: Model): string {
     return lines.join("\n");
 }
 
-/** What is wrong with the committed page: absent, or not what the model gives, naming the components it lacks. */
-export function componentsPageFaults(
-    model: Model,
-    committed: string | null,
-): string[] {
-    if (committed === null)
-        return [
-            `${COMPONENTS_PAGE_PATH} is missing: run mise run compliance:generate and commit it`,
-        ];
-    if (committed === componentsPage(model)) return [];
-    const lacking = Object.keys(model.components).filter(
-        (name) => !committed.includes(`- \`${name}\`: `),
-    );
-    return [
-        `${COMPONENTS_PAGE_PATH} is not what the model gives${lacking.length > 0 ? ` (it lacks ${lacking.join(", ")})` : ""}: run mise run compliance:generate and commit it`,
-    ];
+/** The components of `model` that `page` does not list. The page is written where it is read and never committed. */
+export function componentsPageFaults(model: Model, page: string): string[] {
+    return Object.keys(model.components)
+        .filter((name) => !page.includes(`- \`${name}\`: `))
+        .map(
+            (name) =>
+                `${COMPONENTS_PAGE_PATH} does not list the component ${name}`,
+        );
 }
 
 // ---- Readers of what lies outside the tree ---------------------------------------------

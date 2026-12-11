@@ -561,6 +561,15 @@ google_workspace:
     status: current
     next_check: "2027-03-09"
     exit: "none: ADR-0012: no maintained provider describes users"
+  - what: the alias security@ of the domain, for reports of vulnerabilities, delivered to the founder's mailbox for now (decision 2026-12-09)
+    why: no maintained provider describes users or their aliases; to be created in the admin console by the founder, then this line says created on its date
+    provider: google_workspace
+    where_set: console
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
+    exit: "none: ADR-0012: no maintained provider describes users or their aliases"
   - what: the role of super administrator, held by the founder alone
     why: no maintained provider describes roles of administration
     provider: google_workspace

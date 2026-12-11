@@ -24,6 +24,8 @@ _fullCheckout: #Use & {uses: actions.checkout.uses, with: {"fetch-depth": 0, "pe
 	with: {token: "${{ steps.token.outputs.token }}", "sign-commits": true, ...}
 }
 
+workflows: "backup": backupWorkflow
+
 backupWorkflow: #Workflow & {
 	name: "Backup"
 	about: """
@@ -69,6 +71,8 @@ backupWorkflow: #Workflow & {
 	}
 }
 
+workflows: "mirror": mirrorWorkflow
+
 mirrorWorkflow: #Workflow & {
 	name: "Mirror"
 	about: """
@@ -107,6 +111,8 @@ mirrorWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "updates": updatesWorkflow
 
 updatesWorkflow: #Workflow & {
 	name: "Updates"
@@ -149,6 +155,8 @@ updatesWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "readiness": readinessWorkflow
 
 readinessWorkflow: #Workflow & {
 	name: "Readiness"
@@ -193,6 +201,8 @@ readinessWorkflow: #Workflow & {
 	}
 }
 
+workflows: "audit-log": auditLogWorkflow
+
 auditLogWorkflow: #Workflow & {
 	name: "Audit log"
 	about: """
@@ -222,6 +232,8 @@ auditLogWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "promote": promoteWorkflow
 
 promoteWorkflow: #Workflow & {
 	name: "Promote"
@@ -270,6 +282,8 @@ promoteWorkflow: #Workflow & {
 	}
 }
 
+workflows: "due": dueWorkflow
+
 dueWorkflow: #Workflow & {
 	name: "Due"
 	about: """
@@ -314,6 +328,8 @@ dueWorkflow: #Workflow & {
 	}
 }
 
+workflows: "review": reviewWorkflow
+
 reviewWorkflow: #Workflow & {
 	name: "Review"
 	about: """
@@ -351,6 +367,8 @@ reviewWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "metrics-series": metricsSeriesWorkflow
 
 metricsSeriesWorkflow: #Workflow & {
 	name: "Metrics series"
