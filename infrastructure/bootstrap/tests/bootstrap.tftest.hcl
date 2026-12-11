@@ -316,19 +316,6 @@ run "federation_trusts_only_the_monorepo" {
   }
 }
 
-run "only_the_plan_and_the_apply_read_the_client_of_the_dashboard_sign_in" {
-  command = plan
-
-  assert {
-    condition     = google_secret_manager_secret_iam_binding.sign_in_client.members == toset([local.pipeline.plan, local.pipeline.apply]) && google_secret_manager_secret_iam_binding.sign_in_client.role == "roles/secretmanager.secretAccessor"
-    error_message = "The client of the dashboard sign-in is read by the identities of the plan and of the apply, and by no one else."
-  }
-  assert {
-    condition     = google_secret_manager_secret.sign_in_client.replication[0].user_managed[0].replicas[0].location == "europe-west8"
-    error_message = "The client of the dashboard sign-in is kept in Europe."
-  }
-}
-
 # Part of aCostOrStatusAlarmBecomesAWorkRecord: the budget speaks to a topic
 # that the identity of the drift check alone may pull.
 run "the_budget_speaks_to_a_topic_the_drift_check_pulls" {

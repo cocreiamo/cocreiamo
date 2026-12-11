@@ -10,11 +10,6 @@ alternatives:
   - "A recovery token kept encrypted in the repository: not chosen; reading it needs Google, which is what has failed when it is needed."
   - "Turn the connector on in the first apply: not chosen; the platform refuses to enable it before the domain is verified, and a sign-in not yet tried could lock the founder out."
 applied_in:
-  - "infrastructure/access/access.tf"
-  - "infrastructure/bootstrap/sign-in-client.tf"
-  - "infrastructure/secrets/token-permissions"
-  - "infrastructure/configured-by-hand.yaml"
-  - "infrastructure/docs/runbooks/dashboard-sign-in.md"
   - "shared/compliance/controls_own.cue"
   - "shared/compliance/exceptions.cue"
   - "shared/compliance/schema.cue"

@@ -4986,7 +4986,7 @@
                         "kind": "pending",
                         "planned": "test",
                         "requirement": "cloudflareDashboardSignInGoesThroughTheWorkspace",
-                        "todo": "Cloudflare: the identity provider of the Workspace, the single sign-on connector of the company domain and its TXT verification record are code in infrastructure/access, created with the connector off (decision 2026-12-10-cloudflare-dashboard-sign-in-goes-through-the-workspace). The pull request that turns it on (enforced = true, after the domain is verified and the sign-in was tried, infrastructure/docs/runbooks/dashboard-sign-in.md) makes this part a test: a requirement of the model whose fitness check reads infrastructure/access and fails when the connector of the domain of the Workspace is not enabled, with its failing companion."
+                        "todo": "Cloudflare: the identity provider of the Workspace, the single sign-on connector of the company domain and its TXT verification record are declared, to be code in infrastructure/access (pull request #188, waiting for the founder to store the client of the Google sign-in in Secret Manager), created with the connector off (decision 2026-12-10-cloudflare-dashboard-sign-in-goes-through-the-workspace). The pull request that turns it on (enforced = true, after the domain is verified and the sign-in was tried, infrastructure/docs/runbooks/dashboard-sign-in.md) makes this part a test: a requirement of the model whose fitness check reads infrastructure/access and fails when the connector of the domain of the Workspace is not enabled, with its failing companion."
                     },
                     {
                         "kind": "excepted",
