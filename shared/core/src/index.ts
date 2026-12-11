@@ -1,5 +1,6 @@
 // What a typed command of any folder imports from the core.
 export { FileError } from "./errors.ts";
+export { parseJsonc } from "./jsonc.ts";
 export { capture, stream } from "./exec.ts";
 export { main, requireEnv } from "./command.ts";
 export {

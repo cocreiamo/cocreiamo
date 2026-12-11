@@ -8,10 +8,10 @@ import "cocreiamo.dev/monorepo/shared/ci"
 
 #Action: {
 	uses:    =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$"
-	version: =~"^v[0-9]+(\\.[0-9]+\\.[0-9]+)?$"
 	// Whether a step of it asks the REST API of GitHub with the job's token, from the hourly allowance every
 	// workflow of the repository shares (requirement aPullRequestRunStaysWithinItsApiBudget).
 	githubApi: bool | *false
+	version: =~"^v[0-9]+(\\.[0-9]+){0,2}$"
 }
 
 actions: [string]: #Action
@@ -27,6 +27,7 @@ actions: {
 	labeler:               {uses: "actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13", version: "v7.0.0", githubApi: true}
 	trunkUploader:         {uses: "trunk-io/analytics-uploader@6bc623e3c4b7a80d7a35badde2a8e8be1e78605d", version: "v3.0.0"}
 	sbom:                  {uses: "anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56", version: "v0.24.4"}
+	setupAtlas:            {uses: "ariga/setup-atlas@faac62728ba43fdb33f8a304971906342cc5b724", version: "v0.7"}
 	awsCredentials:        {uses: "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5", version: "v6.3.1"}
 	codeqlAnalyze:         {uses: "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5", githubApi: true}
 	codeqlInit:            {uses: "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5", githubApi: true}

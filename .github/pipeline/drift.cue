@@ -36,7 +36,7 @@ driftWorkflow: #Workflow & {
 				harden,
 				checkout,
 				installTools.infrastructure,
-			], _cloudSignIn, [
+			], _cloudSignIn, [_atlasSetup], [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				_planArtifact,
 				#Run & {id: "summary", "if": "always()", run: "mise run //:pipeline:summarize -- found"},

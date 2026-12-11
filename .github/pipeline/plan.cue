@@ -34,6 +34,13 @@ import (
 
 _cloudSignIn: (#CloudSignIn & {}).steps
 
+// The Atlas CLI, for the comparison of the D1 schemas with their migrations (the plan runs it). The bot token of Atlas Cloud
+// is a secret of the Environment plan.
+_atlasSetup: #Use & {
+	uses: actions.setupAtlas.uses
+	with: {"cloud-token": "${{ secrets.ATLAS_CLOUD_TOKEN }}"}
+}
+
 // The artifact of the plan holds encrypted files only: anyone signed in to GitHub can download it.
 _artifact: {for n in ["plan", "apply"] {
 	(n): #Use & {
@@ -106,7 +113,7 @@ planWorkflow: #Workflow & {
 				}
 				run: "mise run pipeline:check-scope"
 			},
-		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [
+		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [_atlasSetup & {"if": _planScoped}], [
 			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.
 			#Run & {"if": _planScoped, env: GITHUB_TOKEN: "${{ github.token }}", run: "mise run pipeline:plan -- --affected"},
 			_planArtifact & {_when: "always() && \(_planScoped)"},

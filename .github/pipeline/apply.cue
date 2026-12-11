@@ -54,7 +54,7 @@ applyWorkflow: #Workflow & {
 				#Checkout & {with: {"fetch-depth": 2}},
 				installTools.infrastructure,
 				#Run & {id: "handover", run: "mise run //:pipeline:detect-handover"},
-			], _cloudSignIn, [
+			], _cloudSignIn, [_atlasSetup], [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				// Who approves (ADR-0021): the maintainer, unless the switch in doors.toml is on, the plan has no
 				// destroy, replace, import or one-way door, nothing the apply runs from changed, and the reviewer

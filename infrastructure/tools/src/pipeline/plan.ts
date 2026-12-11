@@ -24,6 +24,7 @@ import { parseJsonText } from "../../../../shared/core/src/index.ts";
 import { type AppsResult, checkApps } from "./apps.ts";
 import { classifyMain } from "./classify.ts";
 import { capturing, type Context, finish, writeOutput } from "./context.ts";
+import { checkD1, type D1Result } from "./d1-drift.ts";
 import { showDiagnostics } from "./diagnostics.ts";
 import {
     credentials,
@@ -47,12 +48,14 @@ export const annotation = (title: string, message: string): string =>
 
 export interface PlanDependencies {
     readonly apps: (context: Context) => Promise<AppsResult>;
+    readonly d1: (context: Context) => Promise<D1Result>;
     readonly classify: (context: Context, argv: readonly string[]) => number;
     readonly diagnostics: (context: Context, argv: readonly string[]) => number;
 }
 
 export const planDependencies: PlanDependencies = {
     apps: checkApps,
+    d1: (context) => checkD1(context),
     classify: (context, argv) => classifyMain(context, argv),
     diagnostics: (context, argv) => showDiagnostics(context, argv),
 };
@@ -279,6 +282,11 @@ async function planned(
         appendFileSync(summary, `### Apps\n\n${apps.lines.join("\n")}\n`);
         if (apps.code !== 0) status = 1;
 
+        // The schemas of the D1 databases (R-D1) read the databases, not the plan.
+        const d1 = await dependencies.d1(context);
+        appendFileSync(summary, `\n### D1 schemas\n\n${d1.lines.join("\n")}\n`);
+        if (d1.code !== 0) status = 1;
+
         // Where the run is read from: one line for each unit that failed, one for the Apps, one for a
         // run that stopped before any unit ran.
         for (const name of failed)
@@ -295,7 +303,19 @@ async function planned(
                     apps.lines.join("\n"),
                 ),
             );
-        if (status !== 0 && apps.code === 0 && failed.length === 0)
+        if (d1.code !== 0)
+            context.out(
+                annotation(
+                    "D1 schemas differ from their migrations",
+                    d1.lines.join("\n"),
+                ),
+            );
+        if (
+            status !== 0 &&
+            apps.code === 0 &&
+            d1.code === 0 &&
+            failed.length === 0
+        )
             context.out(
                 annotation(
                     "Plan failed",
@@ -326,7 +346,9 @@ async function planned(
         rmSync(join(out, "json"), { recursive: true, force: true });
 
         const changes =
-            readFileSync(unitsFile, "utf8") !== "" || apps.code !== 0;
+            readFileSync(unitsFile, "utf8") !== "" ||
+            apps.code !== 0 ||
+            d1.code !== 0;
         writeOutput(context, `changes=${changes ? "true" : "false"}`);
         return status;
     }
