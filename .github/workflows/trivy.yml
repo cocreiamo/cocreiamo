@@ -11,18 +11,39 @@ on:
     paths:
       - infrastructure/**
       - .github/workflows/trivy.yml
+  merge_group: {}
   push:
     branches:
       - main
-  merge_group: {}
-  workflow_dispatch: {}
   schedule:
     - cron: 29 4 * * 3
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: trivy-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - config
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: trivy
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - config
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   config:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -43,14 +64,14 @@ jobs:
           install_args: node java trivy
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.npm
           key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.npm
           restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
         id: npm-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/trivy
           key: trivy-${{ runner.os }}-${{ runner.arch }}-trivy-${{ github.sha }}
+          path: ~/.cache/trivy
           restore-keys: |
             trivy-${{ runner.os }}-${{ runner.arch }}-trivy-
         id: trivy-restore

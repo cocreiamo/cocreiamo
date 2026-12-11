@@ -46,8 +46,8 @@ built goes in "Confirmation". References between ADRs are Markdown links
 1. **`mise run <task>` is the only entry point**, locally and in CI. Tools
    come from `mise.toml` (exact versions, `mise.lock` with checksums) and
    nowhere on the host. Not: a workflow step that calls a tool directly.
-2. **A script task is one call of a typed command**: the task in `mise.toml`
-   runs `node tools/src/bin/<command>.ts`, and the logic is TypeScript in
+2. **A script task is one call of a typed command**: the task, a file of its
+   own in `mise-tasks/`, runs `node tools/src/bin/<command>.ts`, and the logic is TypeScript in
    strict mode in `tools/` (pure functions, a thin `bin`, a test with its
    `_detects_violation` companion). Not: Python or shell, or logic written in
    `mise.toml`, HCL or a workflow.
@@ -74,7 +74,7 @@ generate` writes them and `mise run generate:check` fails when one is
    (Markdown, YAML, JSON), `taplo` (TOML), `typos` (spelling). `mise run
 format` formats; `mise run check` checks everything.
 9. **REUSE for every file** (R3). `REUSE.toml` has a catch-all annotation
-   (AGPL-3.0-only, Cocreiamo; ADR 0014) and an `override` for each adopted text, naming
+   (AGPL-3.0-or-later, Cocreiamo; ADR 0014, changed by the decision of 2026-12-10) and an `override` for each adopted text, naming
    its authors and licence.
 10. **A requirement never names a product**, and each has a verification
     named like its test, `test_<id>_<what it checks>`. A verification

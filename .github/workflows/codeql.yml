@@ -9,10 +9,10 @@ on:
   pull_request:
     branches:
       - main
+  merge_group: {}
   push:
     branches:
       - main
-  merge_group: {}
   schedule:
     - cron: 17 4 * * 1
 permissions: {}
@@ -20,6 +20,29 @@ concurrency:
   group: codeql-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - languages
+      - analyze
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: codeql
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - languages
+      - analyze
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   languages:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -31,9 +54,9 @@ jobs:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: false
           fetch-depth: 0
           filter: blob:none
+          persist-credentials: false
       - env:
           MISE_LOCKED: "1"
         uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
@@ -43,8 +66,8 @@ jobs:
           install_args: node java
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.npm
           key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.npm
           restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
         id: npm-restore
       - env:

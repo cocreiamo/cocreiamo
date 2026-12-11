@@ -72,6 +72,23 @@ export const names = {
                 LEDGER_APP_CLIENT_ID: "",
             },
         },
+        "restore-drill": {
+            repository: "cocreiamo",
+            name: "restore-drill",
+            branch: "main",
+            variables: {
+                R2_BUCKET: "",
+                GOOGLE_SERVICE_ACCOUNT: "",
+            },
+        },
+        "preview-cocreiamo-www": {
+            repository: "cocreiamo",
+            name: "preview-cocreiamo-www",
+            branch: "main",
+            variables: {
+                SITE_BUCKET: "",
+            },
+        },
     },
     backups: {
         github: {

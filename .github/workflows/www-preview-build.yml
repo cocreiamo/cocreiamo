@@ -49,12 +49,12 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: preview-site
+          retention-days: 1
           path: |
             www/_site
             www/headers.json
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
 defaults:
   run:
     shell: bash

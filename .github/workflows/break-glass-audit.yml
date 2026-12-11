@@ -48,8 +48,8 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: break-glass-record
-          path: work/*-the-break-glass-of-the-owners-was-used.md
           retention-days: 1
+          path: work/*-the-break-glass-of-the-owners-was-used.md
     defaults:
       run:
         working-directory: infrastructure

@@ -8,8 +8,11 @@ rules:
     ignore:
       - apply.yml
       - audit-log.yml
+      - backup.yml
+      - break-glass-audit.yml
       - check.yml
       - ci.yml
+      - codeql.yml
       - coverage.yml
       - deploy-build-cache.yml
       - deploy-sites.yml
@@ -17,19 +20,50 @@ rules:
       - dora.yml
       - drift.yml
       - due.yml
+      - fuzzing.yml
+      - heartbeat.yml
       - interfaces.yml
+      - ledger.yml
       - metrics-series.yml
+      - osv-scanner.yml
       - plan.yml
+      - pull-request.yml
       - readiness.yml
       - regulatory-watch.yml
+      - restore-drill.yml
       - review.yml
+      - scheduled-failure.yml
+      - scorecard.yml
       - site.yml
+      - trivy.yml
+      - updates.yml
       - weekly.yml
+      - www-preview-build.yml
+      - www-preview.yml
       - www-site.yml
+      - zap.yml
   secrets-inherit:
     ignore:
+      - audit-log.yml
+      - backup.yml
       - ci.yml
+      - codeql.yml
+      - dora.yml
+      - drift.yml
+      - due.yml
+      - fuzzing.yml
+      - interfaces.yml
+      - ledger.yml
+      - osv-scanner.yml
+      - readiness.yml
+      - regulatory-watch.yml
+      - scorecard.yml
+      - trivy.yml
+      - updates.yml
+      - weekly.yml
       - www-site.yml
+      - zap.yml
   github-app:
     ignore:
       - backup.yml
+      - ledger.yml

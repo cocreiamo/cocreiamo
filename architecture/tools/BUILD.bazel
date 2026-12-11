@@ -35,9 +35,12 @@ ts_project(
     name = "tools_tests",
     testonly = True,
     srcs = [
+        "tests/fields-and-slugs.test.ts",
         "tests/model-sources.test.ts",
+        "tests/model-sources-model.test.ts",
         "tests/records.test.ts",
         "tests/review.test.ts",
+        "tests/run-review.test.ts",
         "tests/tree/matrix-view.test.ts",
         "tests/tree/records.test.ts",
     ],

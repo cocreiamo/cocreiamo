@@ -5,14 +5,35 @@
 # its token can only add: a record is never changed or deleted. Metadata only, never content.
 name: Ledger
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 29 3 * * *
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: ledger
   cancel-in-progress: false
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - record
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: ledger
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - record
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   record:
     name: Record the day and report the month
     runs-on: ubuntu-26.04
