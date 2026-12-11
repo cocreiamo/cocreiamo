@@ -188,7 +188,8 @@ describe("R10, R11, R12: formatting and spelling", () => {
             ["fmt", "--check", "bad.toml"],
             directory,
         );
-        expect(result.status).not.toBe(0);
+        expect(result.status, result.stderr).not.toBe(0);
+        expect(result.stderr).toContain("not properly formatted");
         expect(taploFindings(result.stderr)).toEqual([
             join(directory, "bad.toml"),
         ]);
