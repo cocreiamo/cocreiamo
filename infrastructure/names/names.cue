@@ -2,7 +2,7 @@
 // the backups and the repositories they belong to. A name that is also a fact of the organization is
 // taken from shared/facts, so it cannot differ; a name that only the infrastructure has is written
 // here once, and every file of the code that carries it is generated from here (see
-// generated_infrastructure.cue). The HCL reads the generated JSON and holds no name of its own.
+// generated/infrastructure-*.cue at the root). The HCL reads the generated JSON and holds no name of its own.
 package names
 
 import "cocreiamo.dev/monorepo/shared/facts"

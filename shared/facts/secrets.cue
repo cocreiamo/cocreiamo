@@ -39,3 +39,13 @@ environments: {
 	backup:          {repository: "cocreiamo", secrets: []}
 	"sites-backup":  {repository: "cocreiamo-private", secrets: []}
 }
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _secretSets = secretSets
+let _environments = environments
+let _notFromAFork = notFromAFork
+typed: {
+	secretSets:   _secretSets
+	environments: _environments
+	notFromAFork: _notFromAFork
+}

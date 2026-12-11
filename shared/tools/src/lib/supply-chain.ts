@@ -218,7 +218,7 @@ export function codeScanningFaults(
     for (const language of [...present].toSorted())
         if (!matrix.has(language))
             faults.push(
-                `codeql.yml: the language ${language} of the tracked files is not in the matrix; add it to codeqlWorkflow in .github/pipeline/security.cue`,
+                `codeql.yml: the language ${language} of the tracked files is not in the matrix; add it to codeqlWorkflow in .github/pipeline/codeql.cue`,
             );
     if (!codeql.includes("third_party"))
         faults.push("codeql.yml: third_party is not left out of the analysis");

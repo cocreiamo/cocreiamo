@@ -2,7 +2,7 @@
 // answers at, the buckets and bindings of the sites Worker (derived from shared/facts), the list of sites
 // both Workers read, the database and the queue of the status Worker. The configuration of each Worker
 // (wrangler.jsonc), the hostnames a smoke test asks and a scan targets, and the Environment each deploys
-// from are written from this one file (see generated_ci.cue); a name written twice cannot differ.
+// from are written from this one file (see generated/services-name-wrangler.jsonc.cue); a name written twice cannot differ.
 package services
 
 import (

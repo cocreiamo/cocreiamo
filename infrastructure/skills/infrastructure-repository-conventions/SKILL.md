@@ -57,8 +57,8 @@ generate` writes them and `mise run generate:check` fails when one is
    stale (R6). Today: `docs/adr/README.md`, `skills/README.md`,
    `.claude/skills/<name>/SKILL.md`, `tests/pending.toml`. To add one, add
    its generator to `tools/src/generate/outputs.ts`; a file written from the
-   facts is an entry of `generated_infrastructure.cue` at the root of the
-   monorepo instead.
+   facts is a file of its own in `generated/` at the root of the monorepo
+   instead, one entry per file.
 5. **One ignored directory, `.cache/`.**
 6. **Layout by capability, not by provider** (ADR 0003): `bootstrap/`,
    `organization/`, `source-control/`, `dns/`, `email/`, `edge/`,
