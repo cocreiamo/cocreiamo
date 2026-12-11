@@ -11,6 +11,7 @@ path = [
   ".github/**",
   ".claude/**",
   "cue.mod/**",
+  "generated/**",
   ".clusterfuzzlite/**",
   ".devcontainer/**",
   ".mise/**",
