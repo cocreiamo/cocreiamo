@@ -19,7 +19,9 @@ package BuildCache {
     part buildCache : System {
         part issuer : Issuer {
             doc /* One Worker, which verifies the token of a job and signs
-                 * credentials of the storage for it (ADR 0001). */
+                 * credentials of the storage for it (ADR 0001), and speaks the
+                 * cache protocol of the build tool, storing what a writer sends
+                 * through its binding to the bucket (ADR 0002). */
         }
     }
 

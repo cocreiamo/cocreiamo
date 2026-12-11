@@ -11,6 +11,7 @@ mock_provider "cloudflare" {
         { id = "11111111111111111111111111111111", name = "Workers R2 Storage Bucket Item Write", category = "", is_selectable = true, scopes = [] },
         { id = "22222222222222222222222222222222", name = "Workers Scripts Write", category = "", is_selectable = true, scopes = [] },
         { id = "44444444444444444444444444444444", name = "Account Settings Read", category = "", is_selectable = true, scopes = [] },
+        { id = "55555555555555555555555555555555", name = "Workers R2 Storage Read", category = "", is_selectable = true, scopes = [] },
       ]
     }
   }
@@ -42,7 +43,11 @@ run "test_R44_build_cache_written_only_with_short_credentials" {
       for policy in cloudflare_account_token.deploy.policies :
       !contains([for group in policy.permission_groups : group.id], "11111111111111111111111111111111")
     ])
-    error_message = "The token that deploys the Worker holds no permission on the objects of a bucket."
+    error_message = "The token that deploys the Worker writes no object of a bucket."
+  }
+  assert {
+    condition     = toset([for group in cloudflare_account_token.deploy.policies[0].permission_groups : group.id]) == toset(["22222222222222222222222222222222", "44444444444444444444444444444444", "55555555555555555555555555555555"])
+    error_message = "The token that deploys the Worker holds the Worker, the account settings and the read of the bucket it binds, nothing else."
   }
   assert {
     condition     = alltrue([for secret in github_actions_environment_secret.worker : secret.repository == "cocreiamo" && secret.environment == "deploy-build-cache"])
