@@ -10,9 +10,12 @@ alternatives:
 applied_in:
   - "shared/standards/naming.toml"
   - "infrastructure/source-control"
+  - "shared/facts/third-party.cue"
 recorded_by: copilot
 ---
 
 The founder confirmed in the chat that the rename goes ahead and then renamed the twelve forks by hand on 2026-12-10; GitHub redirects the old addresses.
 
-undo: rename each fork back by hand and change its key in `forks` of infrastructure/source-control/variables.tf; GitHub redirects the old and the new name meanwhile.
+The forks are one list, the fact `forks` of shared/facts/third-party.cue (the snapshots that are refreshed and the forks that feed none), from which infrastructure/source-control reads them; a product prefix does not pass its type (requirement everyForkIsDeclaredUnderTheNameOfItsUpstream).
+
+undo: rename each fork back by hand and change its name in shared/facts/third-party.cue, then `mise run generate`; GitHub redirects the old and the new name meanwhile.

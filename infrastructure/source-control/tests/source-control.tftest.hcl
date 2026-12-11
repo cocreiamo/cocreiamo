@@ -425,12 +425,3 @@ run "every_fork_is_declared_by_the_code" {
     error_message = "A fork must carry the name of its upstream."
   }
 }
-
-run "no_fork_name_is_a_prefixed_name" {
-  command = plan
-
-  assert {
-    condition     = length([for key in keys(github_repository.fork) : key if startswith(key, "anima-")]) == 0
-    error_message = "A fork carries the name of its upstream, never a product prefix."
-  }
-}
