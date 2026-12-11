@@ -8,6 +8,7 @@ export const ROLES: readonly string[] = [
     "info",
     "community",
     "trademarks",
+    "security",
     "someone",
 ];
 /** RFC 2606 and RFC 6761. */

@@ -3,7 +3,6 @@
 package monorepo
 
 import (
-	"list"
 	"cocreiamo.dev/monorepo/shared/facts"
 	"cocreiamo.dev/monorepo/infrastructure/names"
 )
@@ -75,7 +74,7 @@ generated: "infrastructure/source-control/environments.generated.json": {
 	content: {
 		private_repository:  names.privateRepository
 		environments:        names.environments
-		private_site_deploy: list.Concat([[for codename in names.privateSiteEnvironments.clients {"deploy-\(codename)"}], [names.privateSiteEnvironments.personal]])
+		private_site_deploy: [for codename in names.privateSiteEnvironments.clients {"deploy-\(codename)"}]
 	}
 }
 
