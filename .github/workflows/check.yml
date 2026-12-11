@@ -205,3 +205,6 @@ jobs:
       components: ${{ steps.task.outputs.components }}
       checks: ${{ steps.task.outputs.checks }}
       tests: ${{ steps.task.outputs.tests }}
+defaults:
+  run:
+    shell: bash

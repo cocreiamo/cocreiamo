@@ -3,7 +3,7 @@
 upstream = "https://github.com/opentofu/opentofu"
 upstream_ref = "main"
 upstream_commit = "b71d43c2b4cbb781189feb3bd8d4df5aece1924d"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-opentofu"
+fork = "https://github.com/cocreiamo/opentofu"
 fork_ref = "main"
 fork_commit = "b71d43c2b4cbb781189feb3bd8d4df5aece1924d"
 license = "MPL-2.0"  # SPDX, read from the upstream licence files kept in this folder

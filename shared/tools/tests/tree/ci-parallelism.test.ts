@@ -133,6 +133,7 @@ const GENERATED_PREFIXES = [
     ".claude/",
     ".github/workflows/",
     ".github/zizmor.yml",
+    "copy.bara.sky",
     ".github/tools/src/generated/",
     "shared/core/src/generated/",
     "infrastructure/tools/src/generated/",

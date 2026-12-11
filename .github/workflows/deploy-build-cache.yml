@@ -79,3 +79,6 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         working-directory: services/build-cache
         run: mise run //:worker:rollback
+defaults:
+  run:
+    shell: bash

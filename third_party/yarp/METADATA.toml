@@ -3,7 +3,7 @@
 upstream = "https://github.com/dotnet/yarp"
 upstream_ref = "main"
 upstream_commit = "6ec4b30efe64088fc6861da0f27e5e69addc8221"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-yarp"
+fork = "https://github.com/cocreiamo/yarp"
 fork_ref = "main"
 fork_commit = "6ec4b30efe64088fc6861da0f27e5e69addc8221"
 license = "MIT"  # SPDX, read from the upstream licence files kept in this folder

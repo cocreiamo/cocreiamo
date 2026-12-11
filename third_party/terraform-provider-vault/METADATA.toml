@@ -3,7 +3,7 @@
 upstream = "https://github.com/hashicorp/terraform-provider-vault"
 upstream_ref = "main"
 upstream_commit = "316547681216b3d6dc023eee437bd8732a06cec9"  # the upstream commit the snapshot is based on; our fork is at or behind this commit
-fork = "https://github.com/cocreiamo/anima-terraform-provider-vault"
+fork = "https://github.com/cocreiamo/terraform-provider-vault"
 fork_ref = "main"
 fork_commit = "316547681216b3d6dc023eee437bd8732a06cec9"
 license = "MPL-2.0"  # SPDX, read from the upstream licence files kept in this folder
