@@ -2,7 +2,8 @@
 // releases an artefact is tied, through its `needs`, to a job that attests the artefact's provenance
 // and its bill of materials (releasedArtefactsCarryProvenanceAndBillOfMaterials); code scanning
 // analyses every language of the tracked files on a change, in the merge queue, on main and weekly
-// (codeScanningRunsOnEveryChangeAndWeekly). Each function is pure: the files come in as text.
+// (codeScanningRunsOnEveryChangeAndWeekly); the preview of a pull request is no release and is never
+// attested (aPreviewIsNeverAttested). Each function is pure: the files come in as text.
 import { parseYamlText } from "../../../core/src/index.ts";
 
 interface Step {
@@ -34,6 +35,8 @@ const needsOf = (job: Job): readonly string[] =>
           ? [job.needs]
           : job.needs;
 
+const SITE_ACTION = /\/services\/sites(@[0-9a-f]{40})?$/;
+
 /**
  * What a step publishes: an image copied by digest, a Worker deployed, a site written to its bucket.
  * The commands are read from the workflows that release today; a release through another command is
@@ -43,8 +46,28 @@ const needsOf = (job: Job): readonly string[] =>
 export const PUBLISHING_STEPS: readonly RegExp[] = [
     /mise run \/\/:release:copy\b/,
     /mise run \/\/:worker:deploy\b/,
-    /\/services\/sites(@[0-9a-f]{40})?$/,
+    SITE_ACTION,
 ];
+
+/**
+ * Whether a job publishes only previews: the action of the sites given a non-empty `prefix`
+ * (`pr-<number>/`) publishes the preview of a pull request, which is not a release
+ * (decision 2026-12-11-a-preview-is-not-a-release).
+ */
+function publishesOnlyPreviews(job: Job): boolean {
+    const publishing = (job.steps ?? []).filter((s) =>
+        PUBLISHING_STEPS.some((p) => p.test(s.run ?? s.uses ?? "")),
+    );
+    return (
+        publishing.length > 0 &&
+        publishing.every(
+            (s) =>
+                SITE_ACTION.test(s.uses ?? "") &&
+                typeof s.with?.["prefix"] === "string" &&
+                s.with["prefix"] !== "",
+        )
+    );
+}
 
 const PROVENANCE = /^actions\/attest-build-provenance@/;
 const ATTEST = /^actions\/attest@/;
@@ -123,6 +146,7 @@ export function releaseFaults(
                     );
                 continue;
             }
+            if (publishesOnlyPreviews(job)) continue;
             const steps = job.steps ?? [];
             const releases =
                 job.permissions?.["attestations"] === "write" ||
@@ -222,5 +246,31 @@ export function codeScanningFaults(
             );
     if (!codeql.includes("third_party"))
         faults.push("codeql.yml: third_party is not left out of the analysis");
+    return faults;
+}
+
+/**
+ * The faults of the preview jobs of a set of workflows (file name to text): a job that publishes only
+ * previews may not write attestations, and no job joined to it attests (aPreviewIsNeverAttested).
+ */
+export function previewFaults(
+    workflows: ReadonlyMap<string, string>,
+    localActions: ReadonlyMap<string, string>,
+): string[] {
+    const faults: string[] = [];
+    for (const [file, text] of workflows) {
+        const jobs = asWorkflow(file, text).jobs ?? {};
+        for (const [name, job] of Object.entries(jobs)) {
+            if (!publishesOnlyPreviews(job)) continue;
+            const attested = connected(jobs, name)
+                .flatMap((j) => jobs[j]?.steps ?? [])
+                .map((s) => attests(s, localActions))
+                .some((f) => f.provenance || f.billOfMaterials);
+            if (job.permissions?.["attestations"] === "write" || attested)
+                faults.push(
+                    `${file}: job ${name} publishes the preview of a pull request and may attest it; a preview is built from code not yet approved and is never attested`,
+                );
+        }
+    }
     return faults;
 }

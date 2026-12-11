@@ -20,6 +20,7 @@ import { parseTomlText } from "../../../core/src/index.ts";
 import { verifies } from "../../../core/src/testing.ts";
 import {
     codeScanningFaults,
+    previewFaults,
     releaseFaults,
 } from "../../src/lib/supply-chain.ts";
 import { readThreshold } from "../../src/lib/thresholds.ts";
@@ -1027,6 +1028,10 @@ verifies(
         expect(
             without("www-site.yml", "attest: true", "attest: false").join("\n"),
         ).toMatch(/www-site\.yml: job publish-www .*attest: true/);
+        // A publication of a site without its prefix is the live site, a release again.
+        expect(
+            without("site-preview.yml", "prefix:", "unused:").join("\n"),
+        ).toMatch(/site-preview\.yml: job preview .*provenance/);
         // The composite action of the Workers without its SBOM attestation.
         const bare = new Map(actions);
         bare.set(
@@ -1110,5 +1115,40 @@ verifies(
         expect(
             scheduleFaults(osv.replace("  schedule:\n", "  push:\n")),
         ).toEqual(["pull_request", "schedule"]);
+    },
+);
+
+verifies(
+    "aPreviewIsNeverAttested",
+    () => {
+        expect(previewFaults(allWorkflows(), localActions())).toEqual([]);
+    },
+    () => {
+        const workflows = allWorkflows();
+        const actions = localActions();
+        const preview = workflows.get("site-preview.yml") ?? "";
+        const with_ = (text: string): string[] =>
+            previewFaults(
+                new Map([...workflows, ["site-preview.yml", text]]),
+                actions,
+            );
+        // A preview job that may write attestations.
+        expect(
+            with_(
+                preview.replace(
+                    "      pull-requests: write\n",
+                    "      pull-requests: write\n      attestations: write\n",
+                ),
+            ).join("\n"),
+        ).toMatch(/site-preview\.yml: job preview .*never attested/);
+        // A preview job that attests its provenance.
+        expect(
+            with_(
+                preview.replace(
+                    "      - name: Say where the preview is\n",
+                    "      - uses: actions/attest-build-provenance@0000000000000000000000000000000000000000\n      - name: Say where the preview is\n",
+                ),
+            ).join("\n"),
+        ).toMatch(/site-preview\.yml: job preview .*never attested/);
     },
 );

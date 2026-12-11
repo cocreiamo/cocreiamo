@@ -109,6 +109,7 @@ export type RequirementName =
     | "appServesOneAudience"
     | "aPreviewAnswersOnlyAtAPreviewName"
     | "aPreviewExpires"
+    | "aPreviewIsNeverAttested"
     | "aPreviewIsNeverIndexed"
     | "aPreviewIsPublishedByTheDefaultBranch"
     | "aPushedAgentWorktreeIsRemovedWhenItsPullRequestIsClosed"
