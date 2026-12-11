@@ -6,7 +6,7 @@
     "site": "bin/site.ts"
   },
   "scripts": {
-    "test": "vitest run && node --test tests/cli/site.node-test.ts tests/cli/paved-road.node-test.ts tests/contract/status-configuration.node-test.ts",
+    "test": "vitest run && node --test tests/cli/site.node-test.ts tests/cli/paved-road.node-test.ts tests/cli/archive.node-test.ts tests/contract/status-configuration.node-test.ts",
     "coverage": "vitest run --coverage",
     "types": "mkdir -p .cache && wrangler types .cache/worker-configuration.d.ts && tsc",
     "deploy": "wrangler deploy"
@@ -14,7 +14,9 @@
   "dependencies": {
     "@aws-sdk/client-s3": "3.1184.0",
     "htmlparser2": "12.0.0",
-    "mime": "4.1.2"
+    "mime": "4.1.2",
+    "smol-toml": "1.9.1",
+    "tar": "8.1.4"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "1.10.3",
