@@ -1,0 +1,4 @@
+["scheduled-failure:report"]
+description = "Write the failed scheduled run as a problem report for the pull request the workflow opens, or updates when one is open (GH_TOKEN, GITHUB_REPOSITORY, GITHUB_RUN_ID, GITHUB_WORKFLOW, GITHUB_SERVER_URL)"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/scheduled-failure-record.ts"

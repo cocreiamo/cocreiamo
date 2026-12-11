@@ -151,7 +151,6 @@ pending = [
   "test_a_guard_declares_the_good_case_and_never_lists_ways_to_fail",
   "test_a_lot_never_runs_the_whole_heavy_suite_to_explore",
   "test_the_state_of_a_pull_request_is_read_after_each_command_that_changes_it",
-  "test_a_failed_scheduled_run_opens_or_updates_one_work_record",
   "test_a_check_is_never_deleted_or_weakened_to_make_a_change_pass",
   "test_the_status_site_shows_each_measure_of_the_way_of_working_by_week",
   "test_a_message_to_the_assistant_is_never_lost_and_arrives_after_its_return",

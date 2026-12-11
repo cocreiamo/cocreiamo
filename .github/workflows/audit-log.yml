@@ -4,14 +4,35 @@
 # people, so nothing of them is printed or kept in clear in a public place.
 name: Audit log
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 41 4 * * *
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: audit-log
   cancel-in-progress: false
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - edge
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: audit-log
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - edge
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   edge:
     name: Read the audit log of the edge platform
     runs-on: ubuntu-26.04

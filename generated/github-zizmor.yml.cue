@@ -16,7 +16,7 @@ generated: ".github/zizmor.yml": {
 	pins: {}
 	content: rules: {
 		for rule in ["self-repository", "secrets-inherit", "github-app"] {
-			(rule): ignore: list.SortStrings([for name, w in _workflows if list.Contains(w.accepts, rule) {"\(name).yml"}])
+			(rule): ignore: list.SortStrings([for name, w in _workflows if list.Contains(w.accepts, rule) || (_base[name].on.schedule != _|_ && list.Contains(["self-repository", "secrets-inherit"], rule)) {"\(name).yml"}])
 		}
 	}
 }

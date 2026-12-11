@@ -16,6 +16,8 @@ secretSets: {
 	ledgerRecord: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "CLOUDFLARE_ANALYTICS_TOKEN"]
 	// The key that only uploads test results to Trunk Flaky Tests (shared/facts/flow.cue), created in the Trunk app.
 	flakyTestsUpload: ["TRUNK_API_KEY"]
+	// The addresses of the heartbeats of the scheduled workflows, as one object of name to address.
+	heartbeat: ["HEARTBEAT_URLS"]
 }
 
 #Environment: {
@@ -35,7 +37,7 @@ notFromAFork: "github.event.pull_request.head.repo.full_name == github.repositor
 environments: [string]: #Environment
 environments: {
 	"deploy-sites":  {repository: "cocreiamo", secrets: secretSets.workerDeploy}
-	updates:         {repository: "cocreiamo", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
+	updates:         {repository: "cocreiamo", secrets: secretSets.heartbeat, variables: ["BOT_APP_CLIENT_ID"]}
 	"audit-archive": {repository: "cocreiamo", secrets: [], variables: ["GOOGLE_SERVICE_ACCOUNT"]}
 	"client-sites":  {repository: "cocreiamo-private", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
 	// The Environments only the infrastructure creates: they hold no secret in the repository.

@@ -4,11 +4,17 @@
 import { expect } from "vitest";
 
 import { verifies } from "../../core/src/testing.ts";
+import { resolve } from "node:path";
+
 import {
     allowedPatterns,
+    checkDirectory,
     faultsOf,
+    heartbeatTableFaults,
     type GuardName,
 } from "../src/lib/workflow-guards.ts";
+
+const ROOT = resolve(import.meta.dirname, "..", "..", "..");
 
 export const GOOD = `name: Good
 on:
@@ -331,5 +337,123 @@ verifies(
                 ),
             ).not.toThrow();
         }
+    },
+);
+
+const SCHEDULED = `name: Nightly
+on:
+  schedule:
+    - cron: "17 4 * * *"
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - run: echo hello
+  other:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - run: echo hello
+  heartbeat:
+    needs: [check, other]
+    if: \${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: nightly
+    secrets: inherit
+  failed-run:
+    needs: [check, other, heartbeat]
+    if: \${{ always() && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
+`;
+const without = (text: string, job: string): string =>
+    text.replace(new RegExp(`  ${job}:\\n(?:    .*\\n|      .*\\n)+`), "");
+
+verifies(
+    "aFailedScheduledRunOpensOrUpdatesOneWorkRecord",
+    () => {
+        expect(faultsOf("scheduledFailure", "nightly.yml", SCHEDULED)).toEqual(
+            [],
+        );
+        holds("scheduledFailure");
+        expect(checkDirectory(ROOT, "scheduledFailure")).toEqual([]);
+    },
+    () => {
+        wrong(
+            "scheduledFailure",
+            "nightly.yml",
+            without(SCHEDULED, "failed-run"),
+        );
+        for (const broken of [
+            SCHEDULED.replace(
+                "needs: [check, other, heartbeat]",
+                "needs: [check]",
+            ),
+            SCHEDULED.replaceAll("always() && ", ""),
+            SCHEDULED.replaceAll("github.event_name == 'schedule' && ", ""),
+            SCHEDULED.replace(
+                "contains(needs.*.result, 'failure') }}",
+                "true }}",
+            ),
+            SCHEDULED.replace("scheduled-failure.yml", "something-else.yml"),
+        ])
+            wrong("scheduledFailure", "nightly.yml", broken);
+    },
+);
+
+verifies(
+    "everyScheduledWorkflowTellsAHeartbeat",
+    () => {
+        expect(
+            faultsOf("scheduledHeartbeat", "nightly.yml", SCHEDULED),
+        ).toEqual([]);
+        holds("scheduledHeartbeat");
+        expect(checkDirectory(ROOT, "scheduledHeartbeat")).toEqual([]);
+        expect(
+            heartbeatTableFaults("nightly.yml", SCHEDULED, {
+                nightly: { schedule: "17 4 * * *" },
+            }),
+        ).toEqual([]);
+    },
+    () => {
+        wrong(
+            "scheduledHeartbeat",
+            "nightly.yml",
+            without(SCHEDULED, "heartbeat"),
+        );
+        for (const broken of [
+            SCHEDULED.replace(
+                "needs: [check, other]\n    if",
+                "needs: [check]\n    if",
+            ),
+            SCHEDULED.replaceAll("always() && ", ""),
+            SCHEDULED.replaceAll("github.event_name == 'schedule' && ", ""),
+            SCHEDULED.replace("contains(needs.*.result, 'success') && ", ""),
+            SCHEDULED.replace("!contains(needs.*.result, 'failure') && ", ""),
+            SCHEDULED.replace("check: nightly", "check: other"),
+            SCHEDULED.replace("heartbeat.yml", "something-else.yml"),
+        ])
+            wrong("scheduledHeartbeat", "nightly.yml", broken);
+        expect(
+            heartbeatTableFaults("nightly.yml", SCHEDULED, {
+                nightly: { schedule: "18 4 * * *" },
+            }),
+        ).toHaveLength(1);
+        expect(heartbeatTableFaults("unknown.yml", SCHEDULED, {})).toHaveLength(
+            1,
+        );
     },
 );

@@ -67,3 +67,46 @@ output "status_ping_url" {
   value       = healthchecksio_check.status.ping_url
   sensitive   = true
 }
+
+# The other scheduled workflows say so the same way (.github/workflows/heartbeat.yml): one
+# check each, named like the workflow file, with the schedule of its cron. The grace is longer
+# than the run can last (the timeout of its jobs) plus the late start of a busy platform.
+# The guard `scheduledHeartbeat` compares this table with the workflows.
+locals {
+  workflow_heartbeats = {
+    "audit-log"   = { schedule = "41 4 * * *", grace = 7200 }
+    "backup"      = { schedule = "17 2 * * *", grace = 14400 }
+    "codeql"      = { schedule = "17 4 * * 1", grace = 7200 }
+    "due"         = { schedule = "41 5 * * *", grace = 7200 }
+    "fuzzing"     = { schedule = "11 3 * * 4", grace = 7200 }
+    "interfaces"  = { schedule = "17 4 * * *", grace = 7200 }
+    "mirror"      = { schedule = "41 * * * *", grace = 3600 }
+    "osv-scanner" = { schedule = "41 5 * * 2", grace = 7200 }
+    "readiness"   = { schedule = "47 5 * * 1", grace = 7200 }
+    "scorecard"   = { schedule = "17 5 * * 1", grace = 7200 }
+    "trivy"       = { schedule = "29 4 * * 3", grace = 7200 }
+    "updates"     = { schedule = "23 4 * * *", grace = 7200 }
+    "weekly"      = { schedule = "23 5 * * 1", grace = 7200 }
+    "zap"         = { schedule = "37 3 * * 5", grace = 7200 }
+  }
+}
+
+resource "healthchecksio_check" "workflow" {
+  for_each = local.workflow_heartbeats
+
+  name     = "workflow-${each.key}"
+  desc     = "The scheduled workflow ${each.key} of the monorepo"
+  tags     = ["monorepo", "workflow"]
+  schedule = each.value.schedule
+  timezone = "UTC"
+  grace    = each.value.grace
+  channels = [var.channel]
+}
+
+# One object, workflow name to address, handed to the Environment `updates` as the secret
+# HEARTBEAT_URLS by `mise run pipeline:check-heartbeat-handover`.
+output "workflow_ping_urls" {
+  description = "The address each scheduled workflow calls when it has run to the end."
+  value       = { for name, check in healthchecksio_check.workflow : name => check.ping_url }
+  sensitive   = true
+}

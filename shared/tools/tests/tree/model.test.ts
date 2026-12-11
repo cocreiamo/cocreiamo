@@ -568,6 +568,8 @@ const CHECKS: Record<string, readonly string[]> = {
         "agentJobsReadKillSwitch",
         "everyJobHardensItsRunnerFirst",
         "everyActionIsOnTheOrganizationsAllowedList",
+        "aFailedScheduledRunOpensOrUpdatesOneWorkRecord",
+        "everyScheduledWorkflowTellsAHeartbeat",
     ],
     "mise run format:check": ["R10", "R11", "R12"],
     "mise run test": [],
