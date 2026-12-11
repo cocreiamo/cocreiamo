@@ -48,6 +48,8 @@ resource "google_billing_budget" "account" {
   all_updates_rule {
     monitoring_notification_channels = google_monitoring_notification_channel.contact[*].id
     disable_default_iam_recipients   = false
+    pubsub_topic                     = google_pubsub_topic.budget.id
+    schema_version                   = "1.0"
   }
 
   depends_on = [google_project_service.this]
@@ -64,4 +66,37 @@ resource "google_essential_contacts_contact" "contact" {
   notification_category_subscriptions = ["BILLING", "SUSPENSION"]
 
   depends_on = [google_project_service.this]
+}
+
+# The budget also speaks to a topic, so that a crossed threshold becomes a
+# work record and not only an e-mail: the daily drift check pulls the
+# subscription (pipeline/alarms.ts) and leaves the messages unacknowledged,
+# so a pull reads the month again and the record is written once by its day.
+resource "google_pubsub_topic" "budget" {
+  project = google_project.this.project_id
+  name    = "budget-alerts"
+
+  message_retention_duration = "604800s"
+
+  depends_on = [google_project_service.this]
+}
+
+resource "google_pubsub_subscription" "budget" {
+  project = google_project.this.project_id
+  name    = "budget-alerts-drift-check"
+  topic   = google_pubsub_topic.budget.id
+
+  message_retention_duration = "604800s"
+  ack_deadline_seconds       = 10
+  expiration_policy {
+    ttl = ""
+  }
+}
+
+# The identity of the drift check may pull this subscription alone.
+resource "google_pubsub_subscription_iam_member" "budget_reader" {
+  project      = google_project.this.project_id
+  subscription = google_pubsub_subscription.budget.name
+  role         = "roles/pubsub.subscriber"
+  member       = "serviceAccount:${google_service_account.pipeline["plan"].email}"
 }

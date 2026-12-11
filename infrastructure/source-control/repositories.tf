@@ -79,3 +79,26 @@ resource "github_repository" "created" {
     ]
   }
 }
+
+# Private vulnerability reporting, where SECURITY.md sends reporters. The
+# platform offers it to public repositories only; the private monorepo is
+# reported through the public one.
+resource "restapi_object" "private_vulnerability_reporting" {
+  for_each = {
+    for name, repository in local.created_repositories : name => repository
+    if repository.visibility == "public" && var.private_vulnerability_reporting
+  }
+
+  path           = "/repos/${local.organization}/${each.key}/private-vulnerability-reporting"
+  create_path    = "/repos/${local.organization}/${each.key}/private-vulnerability-reporting"
+  read_path      = "/repos/${local.organization}/${each.key}/private-vulnerability-reporting"
+  update_path    = "/repos/${local.organization}/${each.key}/private-vulnerability-reporting"
+  destroy_path   = "/repos/${local.organization}/${each.key}/private-vulnerability-reporting"
+  create_method  = "PUT"
+  update_method  = "PUT"
+  destroy_method = "DELETE"
+  object_id      = each.key
+  data           = jsonencode({ enabled = true })
+
+  depends_on = [github_repository.created]
+}
