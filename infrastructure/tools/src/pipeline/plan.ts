@@ -13,6 +13,7 @@ import {
     appendFileSync,
     existsSync,
     mkdirSync,
+    readdirSync,
     readFileSync,
     rmSync,
     writeFileSync,
@@ -66,6 +67,68 @@ export function plannedUnits(json: string): { unit: string; file: string }[] {
         });
 }
 
+/** The units of the tree that Terragrunt runs: each folder with a `terragrunt.hcl` that does not exclude itself, outside the hidden folders and the packages. */
+export function unitsOf(root: string, folder = ""): string[] {
+    const found: string[] = [];
+    for (const entry of readdirSync(join(root, folder), {
+        withFileTypes: true,
+    })) {
+        if (!entry.isDirectory()) continue;
+        if (entry.name.startsWith(".") || entry.name === "node_modules")
+            continue;
+        const unit = folder === "" ? entry.name : `${folder}/${entry.name}`;
+        const file = join(root, unit, "terragrunt.hcl");
+        if (
+            existsSync(file) &&
+            !/^exclude\s*\{/m.test(readFileSync(file, "utf8"))
+        )
+            found.push(unit);
+        found.push(...unitsOf(root, unit));
+    }
+    return found.toSorted();
+}
+
+/** The bucket of the states, as `root.hcl` declares it for every unit. */
+export function stateBucketOf(root: string): string {
+    const file = join(root, "root.hcl");
+    const match = /^\s*state_bucket\s*=\s*"([^"]+)"/m.exec(
+        readFileSync(file, "utf8"),
+    );
+    if (match?.[1] === undefined)
+        throw new Error(`${file}: no state_bucket in its locals`);
+    return match[1];
+}
+
+/** The units whose state object is not in a listing of the bucket (`gcloud storage ls`, one object a line). */
+export function unitsWithoutState(
+    units: readonly string[],
+    listing: string,
+    bucket: string,
+): string[] {
+    const objects = new Set(listing.split("\n").map((line) => line.trim()));
+    return units.filter(
+        (unit) => !objects.has(`gs://${bucket}/${unit}/default.tfstate`),
+    );
+}
+
+/**
+ * The units the pipeline cannot plan yet: the state of a unit that never ran is created by the first
+ * command that reads it, and the identity that plans cannot write the bucket (docs/runbooks/pipeline.md,
+ * "Add a unit"). Only a listing that succeeded is evidence; on the maintainer's machine nothing is
+ * skipped, because that plan is the one that creates the state.
+ */
+function stateless(context: Context): string[] {
+    if (context.env["GITHUB_ACTIONS"] !== "true") return [];
+    const bucket = stateBucketOf(context.root);
+    const listing = context.exec("gcloud", [
+        "storage",
+        "ls",
+        `gs://${bucket}/**`,
+    ]);
+    if (listing.status !== 0) return [];
+    return unitsWithoutState(unitsOf(context.root), listing.stdout, bucket);
+}
+
 export function plan(
     context: Context,
     argv: readonly string[],
@@ -106,10 +169,12 @@ async function planned(
         at("credentials");
         credentials(context, "plan");
         at("planning");
+        const skipped = stateless(context);
 
         // Terragrunt keeps a copy of each unit in .cache/, and would take the copies for units.
         const filter = ["--filter", "!./.cache/**"];
         if (affected) filter.push("--filter", "[origin/main...HEAD]");
+        for (const unit of skipped) filter.push("--filter", `!./${unit}`);
 
         // The identity that plans cannot write the state, so it cannot lock it.
         const ran = context.exec(
@@ -155,6 +220,14 @@ async function planned(
         const unitsFile = join(out, "artifact", "units");
         writeFileSync(unitsFile, "");
         const parts: string[] = ["### Plan\n\n"];
+        for (const unit of skipped) {
+            parts.push(
+                `**${unit}**: not planned: it has no state yet, and the identity that plans cannot create it\n\n`,
+            );
+            context.out(
+                `::warning title=${plain(`No state for ${unit}`)}::${plain(`the unit ${unit} has no state yet and was not planned: the founder runs \`mise run pipeline:plan -- --affected\` once on this branch with their own sign-in (docs/runbooks/pipeline.md, Add a unit), then runs this check again`)}`,
+            );
+        }
         const inPlan = plannedUnits(join(out, "json"));
         for (const { unit, file } of inPlan) {
             const block = planSummary(
