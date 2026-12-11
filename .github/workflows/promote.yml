@@ -67,3 +67,6 @@ jobs:
       fail-fast: false
       matrix:
         component: ${{ fromJSON(needs.changes.outputs.components) }}
+defaults:
+  run:
+    shell: bash

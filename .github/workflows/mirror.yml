@@ -54,3 +54,6 @@ jobs:
       matrix:
         component:
           - anima
+defaults:
+  run:
+    shell: bash
