@@ -1,7 +1,7 @@
 ---
 id: "2026-12-04-the-client-sites-import-bypasses-the-signature-rule-once"
 date: "2026-12-04"
-decided: "The import of the two client sites into the private monorepo entered main once past the rule that asks every commit to carry a verified signature, because their 272 historical commits were never signed; the rule stays in force for everything else."
+decided: "The import of the client sites into the private monorepo entered main once past the rule that asks every commit to carry a verified signature, because their 272 historical commits were never signed; the rule stays in force for everything else."
 words: "«si ok» to «Una sola volta, per questa importazione, faccio entrare i siti scavalcando la regola con i permessi di amministratore. Lo scrivo nei registri come tua decisione. La regola resta accesa per tutto il resto.»"
 supersedes: none
 authorises: []
