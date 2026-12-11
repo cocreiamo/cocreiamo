@@ -173,6 +173,7 @@ describe("publishing", () => {
         await expect(publish(store(), { version: "v1", files: site("one"), headers: { "X-A": "a\r\nX-B: b" } })).rejects.toThrow(
             /one line/,
         );
+        await expect(publish(store(), { version: "v1", files: site("one"), headers: { "X A": "a" } })).rejects.toThrow(/not a header name/);
         expect(await store().list("")).toEqual([]);
         await publish(store(), { version: "v1", files: site("one") });
         await expect(publish(store(), { version: "v1", files: site("again") })).rejects.toThrow(/already in the bucket/);

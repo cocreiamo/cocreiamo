@@ -17,12 +17,14 @@ inputs:
 runs:
   using: composite
   steps:
-    # The tool is downloaded once per version: the key is the hash of the file that pins it.
+    # The tool is downloaded once per version: the key is the hash of the file that pins it, read where the
+    # reusable site workflow checks these actions out (`_siteTools` of .github/pipeline/checks.cue): hashFiles
+    # fails on a path that holds `..`.
     - id: tool
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.npm/_npx
-        key: lighthouse-${{ runner.os }}-${{ hashFiles(format('{0}/../src/lighthouse.ts', github.action_path)) }}
+        key: lighthouse-${{ runner.os }}-${{ hashFiles('.cache/tools/services/sites/src/lighthouse.ts') }}
     - if: steps.tool.outputs.cache-hit != 'true' || inputs.warm != 'true'
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
