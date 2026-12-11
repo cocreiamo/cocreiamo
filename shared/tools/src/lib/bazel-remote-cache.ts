@@ -189,3 +189,21 @@ export function uploadFaults(bazelrc: string): string[] {
         );
     return faults;
 }
+
+/**
+ * The answer Bazel can always read: when the token cannot be had, no header, so the write is refused
+ * and the build goes on (an unreachable cache is a miss, never a failure); a helper that threw left
+ * Bazel with an empty output and failed the build with "error parsing output".
+ */
+export async function helperAnswerOrNone(
+    request: TokenRequest,
+    fetchJson: (url: string, bearer: string) => Promise<unknown>,
+    warn: (message: string) => void,
+): Promise<HelperAnswer> {
+    try {
+        return await helperAnswer(request, fetchJson);
+    } catch (error) {
+        warn(error instanceof Error ? error.message : String(error));
+        return { headers: {} };
+    }
+}
