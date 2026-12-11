@@ -111,7 +111,7 @@ describe("a secret on a file descriptor", () => {
 });
 
 describe("the critical path", () => {
-    const run = (...ends: (string | null | undefined)[]) => ({
+    const run = (...ends: (string | null)[]) => ({
         startedAt: "2026-12-10T10:00:00Z",
         jobs: ends.map((completedAt) => ({ completedAt })),
     });
@@ -125,7 +125,7 @@ describe("the critical path", () => {
     });
 
     test("a run with no completed job has no path", () => {
-        expect(criticalPathSeconds(run(null, undefined))).toBeUndefined();
+        expect(criticalPathSeconds(run(null, null))).toBeUndefined();
         expect(criticalPathSeconds(run())).toBeUndefined();
     });
 

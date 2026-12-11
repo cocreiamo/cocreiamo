@@ -182,7 +182,7 @@ describe("the Bazel output bases", () => {
         const root = userRoot();
         const bases = readBases(root);
         expect(
-            [...bases.keys()].map((b) => b.slice(root.length + 1)).sort(),
+            [...bases.keys()].map((b) => b.slice(root.length + 1)).toSorted(),
         ).toEqual(["gone", "kept", "running"]);
         expect(bases.get(join(root, "running"))?.[1]).toBe(process.pid);
         expect(bases.get(join(root, "kept"))?.[1]).toBeUndefined();
@@ -336,7 +336,7 @@ describe("tidy", () => {
             `git -C /main worktree prune`,
         ].map((c) => calls.indexOf(c));
         expect(order.every((i) => i >= 0)).toBe(true);
-        expect([...order].sort((a, b) => a - b)).toEqual(order);
+        expect(order.toSorted((a, b) => a - b)).toEqual(order);
         expect(calls).not.toContain("git -C /main branch -D busy");
     });
 
