@@ -3,7 +3,9 @@
 # request event, so a pull request from a fork, whose token cannot write, is not labelled.
 name: Labeler
 on:
-  pull_request: {}
+  pull_request:
+    branches:
+      - main
 permissions: {}
 concurrency:
   group: labeler-${{ github.event.pull_request.number }}
