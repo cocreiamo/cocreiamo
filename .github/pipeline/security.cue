@@ -9,6 +9,8 @@ import (
 
 _concurrencyByRequest: ci.#Concurrency & {cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
 
+workflows: "pull-request": pullRequestWorkflow
+
 pullRequestWorkflow: #Workflow & {
 	name: "pull-request"
 	about: """
@@ -54,6 +56,8 @@ pullRequestWorkflow: #Workflow & {
 	}
 }
 
+workflows: "labeler": labelerWorkflow
+
 labelerWorkflow: #Workflow & {
 	name: "Labeler"
 	about: """
@@ -71,6 +75,8 @@ labelerWorkflow: #Workflow & {
 	}
 }
 
+workflows: "scorecard": scorecardWorkflow
+
 scorecardWorkflow: #Workflow & {
 	name:        "Scorecard"
 	about:       "OpenSSF Scorecard of the monorepo, on a push to main and weekly."
@@ -82,6 +88,8 @@ scorecardWorkflow: #Workflow & {
 		steps:          [harden, checkout, #Use & {uses: actions.scorecard.uses, with: {results_file: "results.sarif", results_format: "sarif", publish_results: true}}]
 	}
 }
+
+workflows: "codeql": codeqlWorkflow
 
 codeqlWorkflow: #Workflow & {
 	name:        "CodeQL"
@@ -101,6 +109,8 @@ codeqlWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "osv-scanner": osvScannerWorkflow
 
 osvScannerWorkflow: #Workflow & {
 	name: "OSV scanner"
@@ -123,6 +133,8 @@ osvScannerWorkflow: #Workflow & {
 		]
 	}
 }
+
+workflows: "fuzzing": fuzzingWorkflow
 
 fuzzingWorkflow: #Workflow & {
 	name: "Fuzzing"
@@ -161,6 +173,8 @@ fuzzingWorkflow: #Workflow & {
 
 _trivyDownloads: #Downloads & {scope: "trivy", names: ["npm", "trivy"]}
 
+workflows: "trivy": trivyWorkflow
+
 trivyWorkflow: #Workflow & {
 	name: "Trivy"
 	about: """
@@ -192,6 +206,8 @@ trivyWorkflow: #Workflow & {
 		], _trivyDownloads.save])
 	}
 }
+
+workflows: "zap": zapWorkflow
 
 zapWorkflow: #Workflow & {
 	name: "ZAP baseline"
@@ -236,6 +252,8 @@ zapWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "interfaces": interfacesWorkflow
 
 interfacesWorkflow: #Workflow & {
 	name: "Interfaces"

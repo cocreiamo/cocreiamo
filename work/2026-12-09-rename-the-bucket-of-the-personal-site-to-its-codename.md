@@ -16,6 +16,8 @@ touches:
   - "services/sites/wrangler.jsonc"
   - "services/sites/tests/**"
   - "infrastructure/cells/mellow-river/**"
+  - "infrastructure/names/names.cue"
+  - "infrastructure/source-control/**"
 value: 5
 time-criticality: 3
 risk-reduction: 3
@@ -39,8 +41,11 @@ An R2 bucket cannot be renamed in place, so the change is a copy:
 3. Switch: the entry of the site in the list of the sites points to the new binding; publication of the personal site (from the private monorepo) writes to the new bucket. Check the site and its status page.
 4. After one week with no read of the old bucket, remove the old bucket and binding from the cell (plan shows one destroy; the founder approves that plan), and change `services/sites/wrangler.jsonc` and the tests to the new binding name in the same pull request as the switch.
 
+The Environment follows the same rule. The unit source-control now creates `deploy-mellow-river` (from `infrastructure/names/names.cue`, like `deploy-<codename>` of every other tenant) in place of `publish-personal-site`, which no workflow entered. The Environment the private workflow of the personal site enters today is the one the encrypted inputs of the cell name; in step 3 those inputs name `deploy-mellow-river`, the private workflow enters it in the same change, and the cell writes the bucket variable and the three secrets there. Then the old Environment is forgotten by the cell and deleted by hand, and `infrastructure/configured-by-hand.yaml` says so.
+
 Acceptance: no file of the public repository outside `third_party/` holds the old name; the site answers from the new bucket; the old bucket is gone.
 
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / copilot (sonnet)
+- 2026-12-11T00:00Z the source-control unit names the Environment deploy-mellow-river (plan: one Environment and its branch rule destroyed, publish-personal-site, unused; one created). The bucket and the cell inputs are steps 1 to 4, for a person who may read the inputs; not applied (platform / copilot (sonnet))

@@ -194,3 +194,6 @@ installTools: {for folder in ["root", "infrastructure"] {
 	// What GitHub's own schema says of the result.
 	rendered: githubactions.#Workflow & out
 }
+
+// Every workflow that is generated, by its file name without the extension: each file of this package declares its own beside its definition (requirement aRegisterEveryLaneAddsToHoldsOneEntryPerFile), so two changes that add different workflows never edit the same line.
+workflows: [string]: #Workflow
