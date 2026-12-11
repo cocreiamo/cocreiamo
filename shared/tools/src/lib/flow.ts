@@ -36,28 +36,50 @@ export const byAgent = (
 ): boolean => pr.body.includes(flow.agentMarker);
 
 /**
- * The fault of a pull request of an agent beyond the limit of work in progress, or null. The open
- * pull requests of the agents are ranked by when they were opened; the first `agentWipLimit` pass,
- * so the limit holds back the newest and never the work already under way.
+ * When the check landed on the default branch, or null while it has not landed: the oldest of the
+ * committer dates of the commits of that branch that touched it, one a line, as
+ * `gh api --paginate --jq` prints them.
+ */
+export function landedAt(lines: string): string | null {
+    const dates = lines
+        .split("\n")
+        .map((line) => line.trim())
+        .filter((line) => line !== "")
+        .toSorted();
+    return dates[0] ?? null;
+}
+
+/**
+ * The fault of a pull request of an agent opened beyond the limit of work in progress, or null. The
+ * limit binds only a pull request opened after the check landed (`landed`): the work already open
+ * when it arrived is never held back, so the check cannot block its own cleanup. Such a pull request
+ * fails when `agentWipLimit` or more pull requests of the agents opened before it are still open; it
+ * never counts itself, and one opened after it never counts against it.
  */
 export function wipFault(
     number: number,
     open: readonly OpenPullRequest[],
     flow: Pick<FlowFacts, "agentWipLimit" | "agentMarker">,
+    landed: string | null,
 ): string | null {
-    const agents = open
-        .filter((pr) => byAgent(pr, flow))
+    const self = open.find((pr) => pr.number === number);
+    if (landed === null || self === undefined || !byAgent(self, flow))
+        return null;
+    if (self.createdAt < landed) return null;
+    const ahead = open
+        .filter(
+            (pr) =>
+                pr.number !== number &&
+                byAgent(pr, flow) &&
+                pr.createdAt < self.createdAt,
+        )
         .toSorted(
             (a, b) =>
                 a.createdAt.localeCompare(b.createdAt) || a.number - b.number,
         );
-    const rank = agents.findIndex((pr) => pr.number === number);
-    if (rank < flow.agentWipLimit) return null;
-    const ahead = agents
-        .slice(0, flow.agentWipLimit)
-        .map((pr) => `#${pr.number}`)
-        .join(", ");
-    return `#${number} is open pull request ${rank + 1} of the agents, beyond the limit of ${flow.agentWipLimit} (shared/facts/flow.cue): land or close one of ${ahead} first; this check passes again when it is within the limit`;
+    if (ahead.length < flow.agentWipLimit) return null;
+    const names = ahead.map((pr) => `#${pr.number}`).join(", ");
+    return `#${number} was opened while ${ahead.length} pull requests of the agents were open, at or beyond the limit of ${flow.agentWipLimit} (shared/facts/flow.cue): land or close one of ${names} first; this check passes again when it is within the limit`;
 }
 
 const SOURCE = "gh pr list";

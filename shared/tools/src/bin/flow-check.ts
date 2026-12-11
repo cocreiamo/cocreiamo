@@ -11,7 +11,14 @@ import {
     parseJsonText,
     requireEnv,
 } from "../../../core/src/index.ts";
-import { parseOpenPullRequests, stackFault, wipFault } from "../lib/flow.ts";
+import {
+    landedAt,
+    parseOpenPullRequests,
+    stackFault,
+    wipFault,
+} from "../lib/flow.ts";
+
+const CHECK = "shared/tools/src/bin/flow-check.ts";
 
 await main(() => {
     const env = requireEnv([
@@ -46,9 +53,19 @@ await main(() => {
             ]),
         ),
     );
+    // The limit binds only what was opened after this command reached the default branch.
+    const landed = landedAt(
+        capture("gh", [
+            "api",
+            "--paginate",
+            "--jq",
+            ".[].commit.committer.date",
+            `repos/${env.GITHUB_REPOSITORY}/commits?sha=${facts.flow.defaultBranch}&path=${CHECK}&per_page=100`,
+        ]),
+    );
     const faults = [
         stackFault(number, base, facts.flow),
-        wipFault(number, open, facts.flow),
+        wipFault(number, open, facts.flow, landed),
     ].filter((f) => f !== null);
     for (const fault of faults) console.error(`flow:check: ${fault}`);
     if (faults.length > 0) process.exitCode = 1;
