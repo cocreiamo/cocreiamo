@@ -32,8 +32,8 @@ export function edgeAuditFaults({
         "the workflow does not run the task",
     );
     need(
-        workflow.includes("retention-days: 7"),
-        "the artifact is kept more than 7 days",
+        !workflow.includes("upload-artifact"),
+        "a second copy of the log leaves the job as an artifact",
     );
     need(
         !workflow.includes("gcloud storage cp"),

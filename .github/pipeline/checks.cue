@@ -101,7 +101,7 @@ checkWorkflow: #Workflow & {
 }
 
 // The jobs of ci.yml that a change may skip, and those only the full CI runs (downloads.cue).
-_skippable: "folders, whole-tree, www-site"
+_skippable: "folders, whole-tree, www-site, plan"
 _fullOnly:  [for name, _ in ciWorkflow.jobs if !list.Contains(stacked.ci, name) {name}]
 // The speed rule of a job of the folders (the threshold maxCommitMomentSeconds of the model); a job never gets a larger budget: a suite longer than it is split into parallel jobs.
 _folderMinutes: 5
@@ -136,12 +136,17 @@ ciWorkflow: #Workflow & {
 			"when":         "always()"
 			timeoutMinutes: 5
 			permissions:    {}
-			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "folders", "whole-tree", "www-site"]
+			needs:          ["changes", "root", "affected", "links", "vulnerabilities", "plan", "folders", "whole-tree", "www-site"]
 			steps: [
 				harden,
 				// A skipped job is a component the change did not reach.
 				#Use & {uses: actions.gateOfJobs.uses, with: {jobs: "${{ toJSON(needs) }}", "allowed-skips": "${{ (\(fullRun)) && '\(_skippable)' || '\(_skippable), \(strings.Join(_fullOnly, ", "))' }}"}},
 			]
+		}
+		// The plan of the units a change touches (plan.yml): it succeeds saying so when there is nothing to plan, so a red plan is the only reason it blocks. It runs in the merge queue too; a pull request from a fork and a push skip it.
+		plan: #Call & {
+			reusable:    planReusable
+			permissions: {contents: "read", "id-token": "write", "pull-requests": "write"}
 		}
 		// The components and the test targets the change affects, from one comparison; a change that cannot be compared (the first push) affects every component and every test.
 		changes: #Check & {

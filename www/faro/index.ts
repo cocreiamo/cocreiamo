@@ -39,7 +39,9 @@ export async function initFaro({
             BrowserConfig["beforeSend"]
         >,
         instrumentations: [
-            ...getWebInstrumentations(),
+            ...getWebInstrumentations({
+                captureConsole: config.captureConsole,
+            }),
             new TracingInstrumentation(),
         ],
     });

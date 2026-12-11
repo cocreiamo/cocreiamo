@@ -13,7 +13,7 @@ package monorepo
 
 generated: [string]: #Generated
 
-#Generated: #Yaml | #Json | #TsConst
+#Generated: #Yaml | #Json | #TsConst | #Text
 
 #Yaml: {
 	from:   string
@@ -36,4 +36,11 @@ generated: [string]: #Generated
 	format:  "ts-const"
 	exports: =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 	content: _
+}
+
+// A file in a language no formatter here reads (Starlark): the content is its text, written as it is under the notice.
+#Text: {
+	from:    string
+	format:  "text"
+	content: string
 }

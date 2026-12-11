@@ -8,6 +8,7 @@
 package pipeline
 
 import (
+	"list"
 
 	"cue.dev/x/githubactions"
 
@@ -72,6 +73,16 @@ environmentOf: {for name, _ in facts.environments {(name): name}}
 	outputs: [string]: string
 	defaultsWorkingDirectory?: string
 	steps:                     [#Step, ...#Step]
+	// A job that may write attestations releases an artefact: it attests both its provenance and its bill
+	// of materials, itself or through the composite action of the Workers
+	// (requirement releasedArtefactsCarryProvenanceAndBillOfMaterials).
+	_uses: [for s in steps if s.uses != _|_ {s.uses}]
+	if permissions.attestations != _|_ if permissions.attestations == "write" {
+		_attested: {provenance: true, billOfMaterials: true} & {
+			provenance:      list.Contains(_uses, actions.attestBuildProvenance.uses) || list.Contains(_uses, attestWorker)
+			billOfMaterials: (list.Contains(_uses, actions.attest.uses) && list.Contains(_uses, actions.sbom.uses)) || list.Contains(_uses, attestWorker)
+		}
+	}
 	out: {
 		if name != _|_ {"name": name}
 		"runs-on":         runsOn
@@ -88,6 +99,9 @@ environmentOf: {for name, _ in facts.environments {(name): name}}
 		"steps": steps
 	}
 }
+
+// The composite action that bundles a Worker and attests its provenance and its bill of materials.
+attestWorker: "./.github/actions/attest-worker"
 
 // The step every job starts with.
 harden: #Use & {uses: actions.hardenRunner.uses, with: "egress-policy": "audit"}
@@ -169,7 +183,11 @@ installTools: {for folder in ["root", "infrastructure"] {
 		"name":        name
 		"on":          on
 		"permissions": permissions
-		if defaultsWorkingDirectory != _|_ {"defaults": run: "working-directory": defaultsWorkingDirectory}
+		// A step with no shell runs as `bash -e {0}`, without pipefail; only `bash` runs as `bash -eo pipefail {0}`.
+		"defaults": run: {
+			"shell": "bash"
+			if defaultsWorkingDirectory != _|_ {"working-directory": defaultsWorkingDirectory}
+		}
 		if concurrency != _|_ {"concurrency": concurrency.out}
 		"jobs": {for k, j in jobs {(k): j.out}}
 	}
