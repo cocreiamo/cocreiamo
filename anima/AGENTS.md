@@ -2,7 +2,7 @@
 
 The agent of this repository is defined once, in `shared/` at the root of the monorepo (`AGENTS.md` there). What follows is local to this folder; where the two differ, say so to the founder rather than choose.
 
-- Requirements first: design is written in `requirements/` and reviewed by the founder before anything else.
+- Requirements first: the product restarts from scratch (the requirements written until 2026-12-11 were withdrawn); the new ones are written and reviewed by the founder before anything else.
 - No code, no structure beyond the skeleton (`core/`, `ee/`, `config/`) without the founder.
 - The founder leads: one recommendation, then wait for the decision.
 - The core never depends on `ee/`; `config/` never holds a secret.

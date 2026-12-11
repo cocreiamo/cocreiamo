@@ -23,7 +23,6 @@ rules:
       - heartbeat.yml
       - interfaces.yml
       - metrics-series.yml
-      - mirror.yml
       - osv-scanner.yml
       - plan.yml
       - readiness.yml
@@ -47,7 +46,6 @@ rules:
       - due.yml
       - fuzzing.yml
       - interfaces.yml
-      - mirror.yml
       - osv-scanner.yml
       - readiness.yml
       - scorecard.yml
