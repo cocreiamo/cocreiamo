@@ -1,5 +1,0 @@
-["github:check-backup"]
-description = "Restore the latest backup of the organization from Cloudflare R2 and check it: decrypt with the founder's age identity, then sha256, git fsck, ref counts, JSON"
-depends = ["//:typed:install"]
-tools = { "github:FiloSottile/age" = "v1.3.1" }
-run = 'node "{{config_root}}/tools/src/bin/github-check-backup.ts"'

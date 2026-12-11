@@ -1,5 +1,0 @@
-["components:update-mirror"]
-description = "Mirror a component folder from its green ref to its public repository with Copybara (copy.bara.sky at the root)"
-depends = ["//:typed:install"]
-tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }
-run = 'node "{{config_root}}/tools/src/bin/components-update-mirror.ts"'

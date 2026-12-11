@@ -14,7 +14,7 @@ import { join, resolve } from "node:path";
 
 import { afterAll, describe, expect, test } from "vitest";
 
-import { capture, facts } from "../../../core/src/index.ts";
+import { capture, facts, taskFilesOf } from "../../../core/src/index.ts";
 import { readWorkflow } from "../../src/lib/workflow-view.ts";
 import {
     FOUNDER,
@@ -479,8 +479,14 @@ describe("everyShellScriptIsLinted", () => {
         for (const folder of ["shared", "infrastructure"]) {
             const scripts = shellScripts(folder, FILES, MONOREPO, firstLineOf);
             const mise = join(MONOREPO, folder, "mise.toml");
+            const tasks = Object.values(
+                taskFilesOf(join(MONOREPO, folder, "mise-tasks")),
+            );
             expect(
-                unlinted(scripts, existsSync(mise) ? read(mise) : ""),
+                unlinted(
+                    scripts,
+                    [existsSync(mise) ? read(mise) : "", ...tasks].join("\n"),
+                ),
                 folder,
             ).toEqual([]);
         }

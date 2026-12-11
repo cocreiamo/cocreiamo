@@ -16,8 +16,8 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import {
     FileError,
+    miseTasks,
     parseJsonText,
-    parseTomlText,
     parseYamlText,
 } from "../../../core/src/index.ts";
 import { fitness } from "../../../core/src/testing.ts";
@@ -34,12 +34,9 @@ interface Task {
 }
 type Tasks = Record<string, Task>;
 
+/** The tasks of the folder of the `mise.toml` `file`, with the files it includes. */
 function tasksOf(file: string): Tasks {
-    const parsed = parseTomlText(file, readFileSync(file, "utf8"));
-    const tasks = (parsed as Record<string, unknown>)["tasks"];
-    if (tasks === null || typeof tasks !== "object" || Array.isArray(tasks))
-        throw new FileError(file, "tasks", "must be a table");
-    return tasks as Tasks;
+    return miseTasks(dirname(file)) as Tasks;
 }
 
 const TASKS = tasksOf(join(MONOREPO, "mise.toml"));

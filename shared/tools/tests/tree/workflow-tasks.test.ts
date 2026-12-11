@@ -16,7 +16,7 @@ import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { parseTomlText } from "../../../core/src/load.ts";
+import { miseTasks } from "../../../core/src/index.ts";
 import { parseYamlText } from "../../../core/src/index.ts";
 import { verifies } from "../../../core/src/testing.ts";
 import { StandIns } from "../helpers/standins.ts";
@@ -33,12 +33,7 @@ const scratch = (): string => mkdtempSync(join(tmpdir(), "task-"));
 
 /** The shell lines of a task of the root mise.toml. */
 function taskLines(name: string): string[] {
-    const file = join(ROOT, "mise.toml");
-    const task = mapping(
-        mapping(
-            mapping(parseTomlText(file, readFileSync(file, "utf8")))["tasks"],
-        )[name],
-    );
+    const task = mapping(miseTasks(ROOT)[name]);
     const run = task["run"];
     return Array.isArray(run) ? run.map(String) : [String(run)];
 }

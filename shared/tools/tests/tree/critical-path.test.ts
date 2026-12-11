@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, test } from "vitest";
 
-import { parseTomlText } from "../../../core/src/index.ts";
+import { miseTasks } from "../../../core/src/index.ts";
 import { BUDGET_SECONDS } from "../../src/lib/critical-path.ts";
 import { attributeOf } from "../helpers/sysml-attributes.ts";
 
@@ -25,14 +25,6 @@ function weeklyRunsTheCheck(
             ? []
             : ["no scheduled job measures the critical path"]),
     ];
-}
-
-function tasksOf(file: string): Record<string, unknown> {
-    const parsed = parseTomlText(file, readFileSync(file, "utf8"));
-    const tasks = (parsed as Record<string, unknown>)["tasks"];
-    if (tasks === null || typeof tasks !== "object")
-        throw new Error(`${file}: no tasks`);
-    return tasks as Record<string, unknown>;
 }
 
 test("test_critical_path_of_the_commit_moment_within_budget", () => {
@@ -59,9 +51,7 @@ test("test_critical_path_of_the_commit_moment_within_budget", () => {
         join(MONOREPO, ".github", "workflows", "weekly.yml"),
         "utf8",
     );
-    expect(
-        weeklyRunsTheCheck(weekly, tasksOf(join(MONOREPO, "mise.toml"))),
-    ).toEqual([]);
+    expect(weeklyRunsTheCheck(weekly, miseTasks(MONOREPO))).toEqual([]);
 });
 
 test("a weekly run without the check is reported", () => {

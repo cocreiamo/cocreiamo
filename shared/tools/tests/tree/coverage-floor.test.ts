@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { expect, test } from "vitest";
 
-import { parseTomlText } from "../../../core/src/index.ts";
+import { miseTasks, parseTomlText } from "../../../core/src/index.ts";
 import { floorOf, ratchetFaults, SLACK } from "../../src/lib/ratchet.ts";
 import type { Kind } from "../../src/lib/ratchet.ts";
 import { attributeOf } from "../helpers/sysml-attributes.ts";
@@ -94,7 +94,7 @@ function tasksOf(file: string, miseText: string): Record<string, Task> {
 function componentFaults(
     kind: Kind,
     configText: string,
-    miseText: string,
+    tasks: Readonly<Record<string, Task>>,
     floor: number,
     runsInCheck: boolean,
     autoUpdate = false,
@@ -111,7 +111,6 @@ function componentFaults(
         );
     if (autoUpdate && !/autoUpdate:\s*true/.test(configText))
         faults.push("the configuration does not set thresholds.autoUpdate");
-    const tasks = tasksOf("mise.toml", miseText);
     if (
         !autoUpdate &&
         !JSON.stringify(tasks["test-coverage"]?.run ?? "").includes(RATCHET)
@@ -145,10 +144,9 @@ test("test_statement_coverage_has_a_floor", () => {
             ...componentFaults(
                 kind,
                 readFileSync(join(base, config), "utf8"),
-                readFileSync(
-                    join(MONOREPO, folder.replace(/\/tools$/, ""), "mise.toml"),
-                    "utf8",
-                ),
+                miseTasks(
+                    join(MONOREPO, folder.replace(/\/tools$/, "")),
+                ) as Record<string, Task>,
                 value,
                 inCheck ?? true,
                 autoUpdate ?? false,
@@ -159,7 +157,10 @@ test("test_statement_coverage_has_a_floor", () => {
 });
 
 test("test_statement_coverage_has_a_floor_detects_violation", () => {
-    const mise = `[tasks.check]\ndepends = ["test-coverage"]\n[tasks.test-coverage]\nrun = "x ${RATCHET} y"\n`;
+    const mise = tasksOf(
+        "mise.toml",
+        `[tasks.check]\ndepends = ["test-coverage"]\n[tasks.test-coverage]\nrun = "x ${RATCHET} y"\n`,
+    );
     const config = "coverage: { thresholds: { statements: 94 } }";
     expect(componentFaults("vitest", config, mise, 94, true)).toEqual([]);
     expect(componentFaults("vitest", "test: {}", mise, 94, true)).not.toEqual(
@@ -170,7 +171,10 @@ test("test_statement_coverage_has_a_floor_detects_violation", () => {
         componentFaults(
             "vitest",
             config,
-            `[tasks.check]\ndepends = ["lint"]\n[tasks.test-coverage]\nrun = "${RATCHET}"\n`,
+            tasksOf(
+                "mise.toml",
+                `[tasks.check]\ndepends = ["lint"]\n[tasks.test-coverage]\nrun = "${RATCHET}"\n`,
+            ),
             94,
             true,
         ),
@@ -179,7 +183,10 @@ test("test_statement_coverage_has_a_floor_detects_violation", () => {
         componentFaults(
             "vitest",
             config,
-            '[tasks.check]\ndepends = ["test-coverage"]\n[tasks.test-coverage]\nrun = "npm"\n',
+            tasksOf(
+                "mise.toml",
+                '[tasks.check]\ndepends = ["test-coverage"]\n[tasks.test-coverage]\nrun = "npm"\n',
+            ),
             94,
             true,
         ),
@@ -190,8 +197,10 @@ test("test_statement_coverage_has_a_floor_detects_violation", () => {
     expect(componentFaults("pytest", "", mise, 50, false)).not.toEqual([]);
     // A floor Vitest raises itself (thresholds.autoUpdate) needs no ratchet call.
     {
-        const noRatchet =
-            '[tasks.check]\ndepends = []\n[tasks.test-coverage]\nrun = "npm"\n';
+        const noRatchet = tasksOf(
+            "mise.toml",
+            '[tasks.check]\ndepends = []\n[tasks.test-coverage]\nrun = "npm"\n',
+        );
         const on =
             "coverage: { thresholds: { statements: 95, autoUpdate: true } }";
         expect(

@@ -14,3 +14,36 @@ shfmt = "3.14.1"
 [task_config]
 # One task per file, named from the task (requirement aRegisterEveryLaneAddsToHoldsOneEntryPerFile).
 includes = ["mise-tasks"]
+
+# A task that pins tools of its own stays here: Renovate reads the tools of a task only from mise.toml (skills/using-renovate/SKILL.md, rule 5).
+
+[tasks."components:update-imports"]
+description = "Import the pull requests a maintainer labelled on a component's public mirror into pull requests on the monorepo, and close those already merged (copy.bara.sky at the root)"
+depends = ["//:typed:install"]
+tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" }, "github:cli/cli" = "v2.106.1" }
+run = 'node "{{config_root}}/tools/src/bin/components-update-imports.ts"'
+
+[tasks."components:update-mirror"]
+description = "Mirror a component folder from its green ref to its public repository with Copybara (copy.bara.sky at the root)"
+depends = ["//:typed:install"]
+tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }
+run = 'node "{{config_root}}/tools/src/bin/components-update-mirror.ts"'
+
+[tasks."snapshots:update"]
+description = "Refresh a snapshot of third_party/ from its fork with Copybara and rewrite its METADATA.toml (no name, or --check: compare the forks of shared/facts/third-party.cue with every METADATA.toml)"
+depends = ["//:typed:install"]
+tools = { java = "temurin-25.0.5+8.0.LTS", "github:google/copybara" = { version = "v20261123", rename_exe = "copybara_deploy.jar" } }
+run = 'node "{{config_root}}/tools/src/bin/third-party-update.ts"'
+
+[tasks."github:export-backup"]
+description = "Back up every repository the GitHub App installation reaches to Cloudflare R2: a mirror clone, the JSON of github-backup, a manifest; checked, then encrypted with age before upload"
+depends = ["//:typed:install"]
+# github-backup is a Python tool: mise installs a pipx tool through uv, which the root no longer pins.
+tools = { "github:cli/cli" = "v2.106.1", uv = "0.13.10", "pipx:github-backup" = "0.69.1", "github:FiloSottile/age" = "v1.3.1" }
+run = 'node "{{config_root}}/tools/src/bin/github-export-backup.ts"'
+
+[tasks."github:check-backup"]
+description = "Restore the latest backup of the organization from Cloudflare R2 and check it: decrypt with the founder's age identity, then sha256, git fsck, ref counts, JSON"
+depends = ["//:typed:install"]
+tools = { "github:FiloSottile/age" = "v1.3.1" }
+run = 'node "{{config_root}}/tools/src/bin/github-check-backup.ts"'

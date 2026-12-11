@@ -13,11 +13,12 @@ import {
     readFileSync,
     writeFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 import {
     capture,
     FileError,
+    miseTasks,
     parseJsonText,
     parseTomlText,
 } from "../../../core/src/index.ts";
@@ -440,21 +441,15 @@ function* walk(directory: string): Generator<string[]> {
     }
 }
 
-/** The names of the tasks of the monorepo: those of every mise.toml and the extensionless files under a `mise-tasks` folder, named by their path. */
+/** The names of the tasks of the monorepo: those of every mise.toml with the files it includes, and the extensionless files under a `mise-tasks` folder, named by their path. */
 export function taskNames(root: string): Set<string> {
     const names = new Set<string>();
     for (const parts of walk(root)) {
         const name = parts.at(-1) ?? "";
         const path = join(root, ...parts);
         if (name === "mise.toml") {
-            const tasks = asRecord(
-                path,
-                "",
-                parseTomlText(path, readFileSync(path, "utf8")),
-            )["tasks"];
-            if (tasks !== undefined)
-                for (const task of Object.keys(asRecord(path, "tasks", tasks)))
-                    names.add(task);
+            for (const task of Object.keys(miseTasks(dirname(path))))
+                names.add(task);
         } else if (
             parts.length >= 3 &&
             parts.at(-3) === "mise-tasks" &&

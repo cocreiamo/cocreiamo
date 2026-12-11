@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 import { beforeAll, expect } from "vitest";
 
-import { parseTomlText } from "../../../core/src/index.ts";
+import { miseTasks, parseTomlText } from "../../../core/src/index.ts";
 import { testTitles } from "../../../core/src/test-titles.ts";
 import {
     enumerationValues,
@@ -584,12 +584,11 @@ function checkTaskFaults(
 pair(
     "test_R6_every_check_is_a_requirement",
     () => {
-        const read = (file: string): { tasks: TaskTable } =>
-            parseTomlText(file, readFileSync(file, "utf8")) as {
-                tasks: TaskTable;
-            };
-        const mise = read(join(ROOT, "mise.toml"));
-        const root = read(join(MONOREPO, "mise.toml"));
+        const read = (folder: string): { tasks: TaskTable } => ({
+            tasks: miseTasks(folder) as TaskTable,
+        });
+        const mise = read(ROOT);
+        const root = read(MONOREPO);
         const check = mise.tasks["check"];
         // The check of this folder and the check that spans the folders are the two halves of the commit moment of the monorepo.
         const commands = [

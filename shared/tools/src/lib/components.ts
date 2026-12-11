@@ -1,17 +1,11 @@
 // Which components a change touches, and what promoting one means. These were the shell tasks
 // `components:show` and `components:promote`; the decisions are functions of the output of the build tool,
 // and the binaries only run the tools and print.
-import {
-    existsSync,
-    mkdtempSync,
-    readFileSync,
-    rmSync,
-    writeFileSync,
-} from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { capture } from "../../../core/src/index.ts";
+import { capture, miseTasks } from "../../../core/src/index.ts";
 
 export interface Check {
     readonly folder: string;
@@ -72,13 +66,10 @@ export function checksOf(
     }));
 }
 
-/** Whether the `mise.toml` of `folder` declares the task `static:check`. */
+/** Whether `folder` declares the task `static:check`, in its `mise.toml` or the files it includes. */
 export function declaresStaticCheck(folder: string): boolean {
-    const file = join(folder, "mise.toml");
-    if (!existsSync(file)) return false;
-    return readFileSync(file, "utf8")
-        .split("\n")
-        .some((line) => line.startsWith('[tasks."static:check"]'));
+    if (!existsSync(join(folder, "mise.toml"))) return false;
+    return "static:check" in miseTasks(folder);
 }
 
 export interface ShowOptions {

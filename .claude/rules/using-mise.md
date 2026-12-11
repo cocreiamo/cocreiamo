@@ -21,7 +21,7 @@ How mise, the single entry point for tools and tasks, behaves when run. The conv
 
 ## Rules
 
-1. **Write a script task as a file task under `mise-tasks/`, with its description in a comment line.** Example: `#MISE description="..."`; dependencies with `#MISE depends=["..."]`..
+1. **Write a task as a file of its own under the folder's `mise-tasks/`, which `task_config.includes` of its `mise.toml` names.** A task `<area>:<verb>` is the table `["<area>:<verb>"]` alone in `mise-tasks/<area>/<verb>.toml`; mise reads every `.toml` file of an included folder as task tables, and the list replaces the default task folders; that it reads the subfolders too and that a task of an included file has the `config_root` and default `dir` of the `mise.toml` that includes it are observed (2026-12-11, mise 2026.11.10), not stated by the page; so two changes that add different tasks never edit the same file (requirement `aRegisterEveryLaneAddsToHoldsOneEntryPerFile`). A script task is an executable file there, with its description in a comment line: `#MISE description="..."`; dependencies with `#MISE depends=["..."]`. Not: a `[tasks.*]` table in `mise.toml`, but for a task that pins `tools` of its own, which Renovate reads only there (`skills/using-renovate/SKILL.md`, rule 5). A typed reader takes the tasks of a folder from `miseTasks` of `shared/core`, never by parsing `mise.toml` alone.
 2. **Run tasks under `depends` as if they were parallel.** The page on file tasks does not state whether they run in parallel or in what order (read 2026-12-09), so this is observed, not documented. Not: expecting them in sequence; anything they share on disk must be safe for that, and two model exports once overwrote each other. Write into a directory of its own, then move it into place in one step..
 3. **Generate git hooks with `mise generate git-pre-commit --write --hook <hook> --task <task>`.** The message file is passed to the task of a `commit-msg` hook..
 4. **Install a tool absent from the registry through the `github:` backend with an exact version.** Example: `"github:<owner>/<repo>" = "<exact version>"`; a release binary needing another command name takes `{ version = "<exact>", rename_exe = "<name>" }`..
@@ -46,10 +46,12 @@ How mise, the single entry point for tools and tasks, behaves when run. The conv
 
 ## Where the result goes
 
-Tools to `mise.toml` (and `mise.lock`, generated); tasks to `mise.toml` or `mise-tasks/`; the conventions of the repository to its own skills. Related skills: `using-adrs`, `using-sysml-pilot`, `using-backlog-md`.
+Tools to `mise.toml` (and `mise.lock`, generated); tasks to `mise-tasks/`, one file each; the conventions of the repository to its own skills. Related skills: `using-adrs`, `using-sysml-pilot`, `using-backlog-md`.
 
 ## Sources
 
+- https://mise.jdx.dev/tasks/task-discovery.html: `task_config.includes` (paths, globs, remote URLs), TOML task files holding only tasks, the list replacing the default task folders. Read 2026-12-11, mise version 2026.11.10.
+- https://mise.jdx.dev/tasks/task-configuration.html: `task_config.includes`, `task_config.dir`, the default `dir` of a task (`{{ config_root }}`). Read 2026-12-11, mise version 2026.11.10.
 - https://mise.jdx.dev/tasks/file-tasks.html: file tasks and their `#MISE` header lines (`description`, `depends`). Read 2026-12-09, mise version 2026.11.16 (the one pinned in a workflow).
 - https://mise.jdx.dev/dev-tools/mise-lock.html: `lockfile = true`, what `mise.lock` records per platform, `MISE_LOCKED`, and the sidecar `.mise/locks/` for npm and PyPI graphs. Read 2026-12-09, mise version 2026.11.16.
 - https://mise.jdx.dev/dev-tools/backends/github.html: the `github` backend, exact versions, `rename_exe` and how downloads are checked. Read 2026-12-09, mise version 2026.11.16.
