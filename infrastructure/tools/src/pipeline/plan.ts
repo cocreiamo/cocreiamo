@@ -29,6 +29,7 @@ import {
     credentials,
     outOf,
     reportOf,
+    restBearer,
     results,
     seal,
     signIn,
@@ -171,6 +172,7 @@ async function planned(
         signIn(context);
         at("credentials");
         credentials(context, "plan");
+        await restBearer(context);
         at("planning");
         const skipped = stateless(context);
 
