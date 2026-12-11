@@ -49,4 +49,10 @@ test("the edge audit log: each way the contract can be broken is reported", () =
             workflow: good.workflow.replace("schedule:", ""),
         }),
     ).toEqual(["the workflow is not scheduled"]);
+    expect(
+        edgeAuditFaults({
+            ...good,
+            workflow: `${good.workflow}      - uses: actions/upload-artifact@0000000000000000000000000000000000000000 # v7\n`,
+        }),
+    ).toEqual(["a second copy of the log leaves the job as an artifact"]);
 });

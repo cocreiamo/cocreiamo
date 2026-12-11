@@ -3,10 +3,12 @@ import test from "node:test";
 
 import {
     buildConfig,
+    CAPTURE_CONSOLE,
+    pathOf,
+    SESSION_SAMPLING_RATE,
     parseEnvironment,
     RECEIVER,
     receiverOrigin,
-    sanitizeUrl,
 } from "../faro/config.ts";
 
 const build = (extra = {}) =>
@@ -58,131 +60,20 @@ test("an app without a namespace sends none", () => {
     assert.equal("namespace" in build().app, false);
 });
 
-test("every event is kept: no sampling", () => {
+test("the session sampling is declared, and no storage outlives the tab", () => {
     const faro = build();
-    assert.equal(faro.sessionTracking.samplingRate, 1);
-});
-
-test("no user is set and no storage outlives the tab", () => {
-    const faro = build();
+    assert.equal(faro.sessionTracking.samplingRate, SESSION_SAMPLING_RATE);
+    assert.ok(SESSION_SAMPLING_RATE > 0 && SESSION_SAMPLING_RATE <= 1);
     assert.equal("user" in faro, false);
     assert.equal(faro.sessionTracking.persistent, false);
 });
 
-test("sanitizeUrl drops the query string and the fragment", () => {
-    assert.equal(
-        sanitizeUrl("https://example.com/a/b?email=x%40y.z&token=1#frag"),
-        "https://example.com/a/b",
-    );
-    assert.equal(sanitizeUrl("https://example.com/"), "https://example.com/");
-    assert.equal(sanitizeUrl("not a url"), "not a url");
+test("the console is not captured", () => {
+    assert.equal(CAPTURE_CONSOLE, false);
+    assert.equal(build().captureConsole, false);
 });
 
-test("beforeSend strips the query of the page URL and of the event attributes", () => {
-    const { beforeSend } = build();
-    const item = beforeSend({
-        meta: { page: { url: "https://example.com/p?mail=a@b.c" } },
-        payload: {
-            attributes: {
-                url: "https://example.com/q?x=1#y",
-                other: "kept?yes",
-            },
-        },
-    });
-    assert.equal(item.meta?.page?.url, "https://example.com/p");
-    assert.equal(item.payload.attributes.url, "https://example.com/q");
-    assert.equal(item.payload.attributes.other, "kept?yes");
-});
-
-test("beforeSend lets an item without a page through", () => {
-    const { beforeSend } = build();
-    assert.deepEqual(beforeSend({ meta: {}, payload: {} }), {
-        meta: {},
-        payload: {},
-    });
-});
-
-const span = (key: string, stringValue: string) => ({
-    key,
-    value: { stringValue },
-});
-
-test("beforeSend strips URLs inside trace spans (OTLP attributes)", () => {
-    const { beforeSend } = build();
-    const item = beforeSend({
-        meta: {},
-        payload: {
-            resourceSpans: [
-                {
-                    scopeSpans: [
-                        {
-                            spans: [
-                                {
-                                    attributes: [
-                                        span(
-                                            "http.url",
-                                            "https://example.com/api?token=1",
-                                        ),
-                                        span(
-                                            "location.href",
-                                            "https://example.com/p?mail=a@b.c#x",
-                                        ),
-                                        span("component", "fetch?x"),
-                                    ],
-                                },
-                            ],
-                        },
-                    ],
-                },
-            ],
-        },
-    });
-    const attrs =
-        item.payload.resourceSpans[0].scopeSpans[0].spans[0].attributes;
-    assert.equal(attrs[0].value.stringValue, "https://example.com/api");
-    assert.equal(attrs[1].value.stringValue, "https://example.com/p");
-    assert.equal(attrs[2].value.stringValue, "fetch?x");
-});
-
-test("beforeSend strips a URL whatever the attribute is called (performance events use name)", () => {
-    const { beforeSend } = build();
-    const item = beforeSend({
-        meta: {},
-        payload: {
-            name: "faro.performance.navigation",
-            attributes: {
-                name: "https://example.com/it/?utm=secret#frag",
-                referrer: "https://other.example.org/p?q=1",
-                note: "see https://x.y/z?a=1 for more",
-            },
-        },
-    });
-    assert.equal(item.payload.attributes.name, "https://example.com/it/");
-    assert.equal(
-        item.payload.attributes.referrer,
-        "https://other.example.org/p",
-    );
-    assert.equal(
-        item.payload.attributes.note,
-        "see https://x.y/z?a=1 for more",
-    );
-});
-
-test("beforeSend strips a URL value inside OTLP attributes whatever the key", () => {
-    const { beforeSend } = build();
-    const item = beforeSend({
-        meta: {},
-        payload: {
-            attrs: [
-                {
-                    key: "anything",
-                    value: { stringValue: "https://example.com/a?b=c" },
-                },
-            ],
-        },
-    });
-    assert.equal(
-        item.payload.attrs[0].value.stringValue,
-        "https://example.com/a",
-    );
+test("the page is sent as its path, without origin, query or fragment", () => {
+    assert.equal(pathOf("https://example.com/a/b?email=x%40y.z#frag"), "/a/b");
+    assert.equal(pathOf("not a url"), undefined);
 });

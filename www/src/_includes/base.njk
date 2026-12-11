@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{% if title and title != "Cocreiamo" %}{{ title }} | Cocreiamo{% else %}Cocreiamo{% endif %}</title>
     <meta name="description" content="{{ description or 'Cocreiamo.' }}" />
+    {% if reporting %}<meta name="referrer" content="no-referrer" />{% endif %}
     <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
     {% if alt %}
     <link rel="alternate" hreflang="{{ lang }}" href="{{ site.url }}{{ page.url }}" />
@@ -39,7 +40,7 @@
       ]
     }
     </script>
-    {% if telemetry %}<script src="/assets/js/faro.js" defer></script>{% endif %}
+    {% if telemetry and not reporting %}<script src="/assets/js/faro.js" defer></script>{% endif %}
   </head>
   <body class="min-h-screen flex flex-col">
 

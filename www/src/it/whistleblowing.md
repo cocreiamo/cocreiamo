@@ -1,5 +1,7 @@
 ---
 layout: page.njk
+# A page through which a person reports a concern: no telemetry and no referrer (requirement aReportingPageLoadsNoTelemetry).
+reporting: true
 title: Whistleblowing
 description: Canale di segnalazione di Cocreiamo, riservato e senza ritorsioni.
 alt: /whistleblowing/
