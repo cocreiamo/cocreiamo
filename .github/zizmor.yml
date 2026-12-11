@@ -15,6 +15,7 @@ rules:
       - deploy-build-cache.yml
       - deploy-sites.yml
       - deploy-status.yml
+      - dora.yml
       - drift.yml
       - due.yml
       - interfaces.yml

@@ -1,7 +1,7 @@
 ---
 number: 2
 title: A preview of a pull request lies in a preview bucket of its site, written with a token that cannot reach the live site
-status: proposed
+status: accepted
 date: 2026-12-11
 decision-makers:
   - founder
@@ -81,8 +81,9 @@ pointer.
   the days of its entry, or whose name does not tell when.
 - A preview is not a release and is never attested: no provenance, no bill
   of materials, no attestation step, and it does not go through the path of
-  the live site that attests. Decision of the founder, 2026-12-11: "the
-  preview is not a release and is never attested".
+  the live site that attests. The founder accepted this on 2026-12-11 with
+  «fai come raccomandi», in answer to the recommendation that a preview of a
+  pull request is not a release and carries no attestation.
 
 What was read before choosing: ADR 0001; `infrastructure/modules/cell/site.tf`
 and `infrastructure/sites/sites.tf` (a token and a bucket for each site, the
