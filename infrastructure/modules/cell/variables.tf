@@ -216,3 +216,4 @@ variable "contract_file" {
   type        = string
   default     = null
 }
+

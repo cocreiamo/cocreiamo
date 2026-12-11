@@ -22,6 +22,7 @@ run = 'node "$SHARED/tools/src/bin/metrics-report.ts" --check-series metrics/ser
 
 [tasks."model:check"]
 description = "Validate model/ with the SysML v2 pilot, check that every requirement has a source and is verified, and run the tests of that check"
+depends = ["//:typed:install"]
 run = [
   "bazelisk test //architecture:model_check",
   "node tools/src/bin/model-sources.ts",

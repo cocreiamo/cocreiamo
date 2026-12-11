@@ -4,7 +4,9 @@
 # that signs the commit with the App that proposes updates; nothing found leaves nothing
 # (skills/verifying-hosted-first). The Environment `updates` holds the App credentials (as in drift.yml),
 # so it runs every day. A deadline is filed 30 days before and again 7 days before while its record
-# is open; a register that cannot be read fails the run (mise run due:records).
+# is open; a register that cannot be read fails the run (mise run due:records). The same run measures
+# the flow of both monorepos, appends the day to architecture/metrics/flow.csv and opens a work item
+# for a target missed two days running (mise run flow:report).
 name: Due
 on:
   workflow_dispatch: {}
@@ -38,10 +40,25 @@ jobs:
       - name: Take the records of the open pull request
         env:
           BRANCH: due/scan
-          TAKE: work
+          TAKE: work architecture/metrics/flow.csv
         run: mise run //:pull-request:fetch
       - name: Scan
         run: mise run //:due:records
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: cocreiamo,cocreiamo-private
+          permission-contents: read
+          permission-pull-requests: read
+          permission-actions: read
+          permission-checks: read
+        id: flow-token
+      - name: Measure the flow
+        env:
+          GH_TOKEN: ${{ steps.flow-token.outputs.token }}
+        run: mise run //:flow:report
       - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
@@ -56,7 +73,9 @@ jobs:
         with:
           token: ${{ steps.token.outputs.token }}
           sign-commits: true
-          add-paths: work
+          add-paths: |
+            work
+            architecture/metrics/flow.csv
           branch: due/scan
           commit-message: "chore(work): records of what is due"
           title: "chore(work): records of what is due"
