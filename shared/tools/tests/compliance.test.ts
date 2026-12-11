@@ -14,6 +14,7 @@ import {
     newlyApplicable,
     type Observed,
     type Readings,
+    scopeFaults,
     shapeFaults,
     snapshot,
     statementOfApplicability,
@@ -517,6 +518,7 @@ test("the weekly record names what now applies, what to do and the facts asked",
             observed: withImage,
             readings: r,
             assessed: assess(m, withImage, r),
+            clientSites: [],
         },
         new Set(["f F-1"]),
     );
@@ -530,8 +532,103 @@ test("the weekly record names what now applies, what to do and the facts asked",
                 observed: none,
                 readings: r,
                 assessed: assess(m, none, r),
+                clientSites: [],
             },
             new Set(["f F-1"]),
         ).markdown,
     ).toContain("### This now applies\n\n- none");
+});
+
+// A control that both the organization and the client sites have, split: the organization's test,
+// and the client sites' own part, still pending.
+const mixed = (split: boolean): Model => {
+    const organizationPart: Evidence = {
+        kind: "test",
+        requirement: "policiesExist",
+    };
+    const clientPart: Evidence = {
+        kind: "pending",
+        planned: "attestation",
+        requirement: "policiesExist",
+        todo: "two-step sign-in on every client admin",
+    };
+    return model({
+        components: {
+            ...model().components,
+            "client-site": {
+                title: "a client site",
+                scope: "client-sites",
+                observed_by: { facts: "clients" },
+            },
+        },
+        controls: {
+            ...model().controls,
+            "policies-exist": {
+                ...model().controls["policies-exist"],
+                applies: {
+                    any: [
+                        { component: "organization" },
+                        { component: "client-site" },
+                    ],
+                },
+                evidence: {
+                    kind: "parts",
+                    parts: [
+                        organizationPart,
+                        split
+                            ? { kind: "client-sites", evidence: clientPart }
+                            : clientPart,
+                    ],
+                },
+            } as Model["controls"][string],
+        },
+    });
+};
+const withClients: Observed = {
+    ...withImage,
+    components: { ...withImage.components, "client-site": 1 },
+};
+
+fitness("theOrganizationNeverCountsAClientSitePart", {
+    check: (m: Model) => [
+        ...scopeFaults(m),
+        ...assess(m, withClients, readings())
+            .filter((a) => a.id === "F-1" && a.status !== "met")
+            .map((a) => `organization F-1 ${a.status}`),
+        ...assess(m, withClients, readings(), "client-sites")
+            .filter((a) => a.id === "F-1" && a.status !== "unmet")
+            .map((a) => `client sites F-1 ${a.status}`),
+    ],
+    conforming: mixed(true),
+    violating: {
+        input: mixed(false),
+        violations: [
+            "control policies-exist applies to the client sites and to the organization but marks no client-sites part, so the organization's count would hold the client-site part",
+            "organization F-1 unmet",
+        ],
+    },
+});
+
+test("an item only the client sites have leaves the organization's count and is no weakening", () => {
+    const m: Model = {
+        ...mixed(true),
+        controls: {
+            ...mixed(true).controls,
+            "images-are-scanned": {
+                ...model().controls["images-are-scanned"],
+                applies: { component: "client-site" },
+            } as Model["controls"][string],
+        },
+    };
+    const r = readings();
+    const organization = assess(m, withClients, r);
+    const clientSites = assess(m, withClients, r, "client-sites");
+    expect(organization.find((a) => a.id === "F-2")?.status).toBe(
+        "not-applicable",
+    );
+    expect(clientSites.find((a) => a.id === "F-2")?.status).toBe("unmet");
+    const before = snapshot(model(), assess(model(), withImage, r));
+    expect(
+        weakenings(before, snapshot(m, organization, clientSites), m),
+    ).toEqual([]);
 });

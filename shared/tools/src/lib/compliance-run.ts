@@ -61,6 +61,8 @@ export interface Run {
     readonly observed: Observed;
     readonly readings: Readings;
     readonly assessed: Assessed[];
+    /** The items as the client sites see them, apart from the organization's. */
+    readonly clientSites: Assessed[];
 }
 
 /** The assessment of the tree at `root` on `today`; without `online`, nothing outside the tree is read and the evidence that needs it is unmet. */
@@ -101,6 +103,12 @@ export async function assessTree(
         observed,
         readings,
         assessed: assess(model, observed, readings),
+        clientSites: assess(
+            model,
+            observed,
+            readings,
+            "client-sites",
+        ).filter((a) => a.applicability !== "not-applicable"),
     };
 }
 
@@ -172,11 +180,8 @@ export function committedSnapshot(root: string): Snapshot | null {
         : null;
 }
 
-export function snapshotText(
-    model: Model,
-    assessed: readonly Assessed[],
-): string {
-    return `${JSON.stringify(snapshot(model, assessed), null, 2)}\n`;
+export function snapshotText(done: Run): string {
+    return `${JSON.stringify(snapshot(done.model, done.assessed, done.clientSites), null, 2)}\n`;
 }
 
 export function writeText(root: string, path: string, text: string): void {

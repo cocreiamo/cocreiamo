@@ -39,10 +39,24 @@ controls: {
 					"todo":        "One schema-validated register under the architecture folder, checked by the mise task privacy:records-check in CI (schema validation and one entry and one DPA per client folder). Test: privacy:records-check fails on a client folder without a record entry or DPA and on a record that breaks the schema; manual review whenever a store or client is added."
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "aCurrentRecordOfProcessingExistsForEveryActivityAndClient"
-					"todo":        "One schema-validated register under the architecture folder, checked by the mise task privacy:records-check in CI (schema validation and one entry and one DPA per client folder). Test: privacy:records-check fails on a client folder without a record entry or DPA and on a record that breaks the schema; manual review whenever a store or client is added."
+					"kind":        "attestation"
+					"attestation": "a-record-of-processing-is-kept"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind": "parts"
+						"parts": [
+							{
+								"kind":        "attestation"
+								"attestation": "a-record-of-processing-is-kept"
+							},
+							{
+								"kind":        "attestation"
+								"attestation": "each-client-site-has-a-processing-contract"
+							},
+						]
+					}
 				},
 			]
 		}
@@ -184,6 +198,15 @@ controls: {
 					"requirement": "everyLegalAndContractualDutyMapsToOneRequirementWithATest"
 					"todo":        "One duty register (OSCAL-style rows) in the architecture folder, checked by a script in CI. Test: Automated check that every register row names an existing requirement file with a verification and that every Art. 5 principle has a row; manual: yearly review by the founder."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyLegalAndContractualDutyMapsToOneRequirementWithATest"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -225,6 +248,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "softwareSecurityRequirementsAreDocumentedPerProductAndTested"
 					"todo":        "The current evidence (shared/agents/core.md) is a list of agent working rules, not product security requirements; replace it. Write the 'Secure development' policy section for software we write (CRA Annex I, OWASP ASVS level, WCAG 2.2 AA for sites, GDPR by design) pointing to SysML requirements with tests, and make anima start with the CRA Annex I set as requirements. Record that the requirements are reviewed yearly. Verify: manual: yearly review of the policy against the requirement list; automatic: model check that each linked requirement has a verification …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "softwareSecurityRequirementsAreDocumentedPerProductAndTested"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}

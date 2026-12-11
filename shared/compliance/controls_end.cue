@@ -56,6 +56,15 @@ controls: {
 					"requirement": "maliciousCodeIsDetectedInDependenciesUploadsAndDevices"
 					"todo":        "The existing scanners (OSV malicious-package advisories, Trivy, CodeQL, gitleaks) run in CI; the device part of A.8.7 is satisfied by the device control and is not a second implementation. Test: Automated: trivy.yml and osv-scanner.yml fail the change on a finding; manual quarterly review that the scanners ran."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "maliciousCodeIsDetectedInDependenciesUploadsAndDevices"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}

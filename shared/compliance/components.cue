@@ -226,8 +226,8 @@ facts: {
 	"has-staff": {
 		state:           "answered"
 		value:           false
-		decision:        "architecture/decisions/2026-12-10-the-ten-facts-of-the-organization-are-answered.md"
-		review_by:       "2027-06-10"
+		decision:        "architecture/decisions/2026-12-10-client-sites-never-count-against-the-organization.md"
+		review_by:       "2027-12-10"
 		question:        "Does the organization have staff or contractors other than the founder?"
 		contradicted_by: []
 	}

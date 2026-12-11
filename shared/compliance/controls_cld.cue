@@ -40,6 +40,15 @@ controls: {
 					"requirement": "cloudResourcesFollowTheEuBaselineCheckedInCode"
 					"todo":        "One conftest (OPA) policy set in shared/ run by the existing infrastructure configuration scan in ci.yml over infrastructure/*.tf; it fails on a non-EU jurisdiction (R2, D1), a public bucket or missing encryption. It extends the existing scan requirement shared/requirements/infrastructure-code-is-scanned-for-misconfiguration.sysml, which has no EU rule today. The declared baseline is the allowed-providers strategy document, whose path was named by the source checklist and not opened. Test: Automated policy unit tests: a fixture with a non-EU jurisdiction, one with a public bucket and one without encryption must each fail the scan, and a compliant fixture must pass; the scan runs on every commit."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "cloudResourcesFollowTheEuBaselineCheckedInCode"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}

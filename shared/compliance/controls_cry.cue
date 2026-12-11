@@ -82,10 +82,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyDeliveryChannelResistsAManInTheMiddle"
-			"todo":        "Mise task compliance:no-plain-http (rg for http:// in .github, mise-tasks, docs, excluding localhost and XML namespaces, and checksum URLs over http) in both monorepos, plus MDN Observatory test of www in CI. Signed provenance stays with the existing promotion checks. Test: _detects_violation test: a planted http:// download URL fails the task."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyDeliveryChannelResistsAManInTheMiddle"
+					"todo":        "Mise task compliance:no-plain-http (rg for http:// in .github, mise-tasks, docs, excluding localhost and XML namespaces, and checksum URLs over http) in both monorepos, plus MDN Observatory test of www in CI. Signed provenance stays with the existing promotion checks. Test: _detects_violation test: a planted http:// download URL fails the task."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyDeliveryChannelResistsAManInTheMiddle"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -126,10 +140,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyTlsEndpointOffersForwardSecrecy"
-			"todo":        "Scheduled workflow calling the internet.nl API for www and status (and client sites); fails when the ciphers or key exchange subtest is not green. Anima: checked at each release with the same test. Test: The scheduled run itself: it fails on a non-green subtest and opens or updates one work record (existing failed-scheduled-run requirement)."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyTlsEndpointOffersForwardSecrecy"
+					"todo":        "Scheduled workflow calling the internet.nl API for www and status (and client sites); fails when the ciphers or key exchange subtest is not green. Anima: checked at each release with the same test. Test: The scheduled run itself: it fails on a non-green subtest and opens or updates one work record (existing failed-scheduled-run requirement)."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyTlsEndpointOffersForwardSecrecy"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

@@ -42,10 +42,8 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "aComponentIsBuiltInHouseOnlyWithARecordedReason"
-					"todo":        "mise run components:check on the manifest field … Test: Check fails on a manifest entry without the field."
+					"kind":        "test"
+					"requirement": "everyInHouseComponentIsJustified"
 				},
 				{
 					"kind":        "pending"
@@ -595,6 +593,15 @@ controls: {
 					"requirement": "aVulnerabilityIsFixedOrMitigatedWithinTheTimeOfItsSeverity"
 					"todo":        "Scheduled due.yml check plus the time-to-patch measure in … Test: Check fails on a record open past its time or an accepted risk past expiry; weekly report fails above the threshold."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aVulnerabilityIsFixedOrMitigatedWithinTheTimeOfItsSeverity"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -680,10 +687,34 @@ controls: {
 					"todo":        "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
 				},
 				{
-					"kind":        "pending"
-					"planned":     "periodic"
-					"requirement": "artefactsAndDependenciesAreScannedForKnownVulnerabilities"
-					"todo":        "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":         "periodic"
+							"workflow":     "osv-scanner.yml"
+							"cadence_days": 8
+						},
+						{
+							"kind":         "periodic"
+							"workflow":     "trivy.yml"
+							"cadence_days": 8
+						},
+						{
+							"kind":        "pending"
+							"planned":     "periodic"
+							"requirement": "artefactsAndDependenciesAreScannedForKnownVulnerabilities"
+							"todo":        "mise run vulnerabilities:scan in CI plus the weekly osv-scanner.yml and trivy.yml; end-of-life check against the endoflife.date API; quarterly check that private reporting is … Test: Existing scan test plus the weekly run: a seeded vulnerable lock entry and an end-of-life runtime each fail the run."
+						},
+					]
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "artefactsAndDependenciesAreScannedForKnownVulnerabilities"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -834,10 +865,31 @@ controls: {
 			"kind": "parts"
 			"parts": [
 				{
-					"kind":        "pending"
-					"planned":     "test"
-					"requirement": "everyBuildInputIsPinned"
-					"todo":        "Tool versions are pinned in mise.toml (with mise.lock) and the pipeline is code in .github/workflows, but nothing states which tool types each toolchain must include or how they connect, and the private monorepo has its own workflows. Add a short generated table (scanner types: Renovate, CodeQL, Scorecard, OSV, Trivy, ZAP, gitleaks; build: Bazel; secrets: SOPS) from the architecture model, and cover the private monorepo with the same tool set. Verify: automatic: existing mise lock/pinning checks (mise.lock, every-build-input-is-pinned); manual: quarterly look that the list matches the …"
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":        "test"
+							"requirement": "everyDependencyPinned"
+						},
+						{
+							"kind":        "test"
+							"requirement": "everyInstallReadsItsLockFile"
+						},
+						{
+							"kind":        "test"
+							"requirement": "everyRunnerImageIsNamedByVersion"
+						},
+						{
+							"kind":        "test"
+							"requirement": "languageRuntimesHaveOneVersionEverywhere"
+						},
+						{
+							"kind":        "pending"
+							"planned":     "test"
+							"requirement": "everyBuildInputIsPinned"
+							"todo":        "The same shown for the private monorepo and the client sites, whose checks the public monorepo cannot see: a check there with its failing companion, linked here by a private record."
+						},
+					]
 				},
 				{
 					"kind":        "pending"
@@ -992,6 +1044,15 @@ controls: {
 					"planned":     "test"
 					"requirement": "everySecurityPolicyNamesPrivateReporting"
 					"todo":        "mise check in shared/mise-tasks plus the www site-files … Test: Tests assert the headings, the address in SECURITY.md and in the built security.txt, a Policy line and a valid Expires."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everySecurityPolicyNamesPrivateReporting"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -1320,6 +1381,15 @@ controls: {
 					"requirement": "secureCodingRulesExistPerLanguageAndFramework"
 					"todo":        "Mise task listing languages by file extension against the standard's … Test: Task fails when a language in the repository has no section."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "secureCodingRulesExistPerLanguageAndFramework"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -1368,10 +1438,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "attestation"
-			"requirement": "securityFeaturesUseStandardServicesAndNeverHomeMadeCode"
-			"todo":        "Semgrep p/security-audit in CI plus ADR review of each change adding auth, crypto or … Test: Semgrep fails on a fixture with home-made crypto; reviewer checks the ADR per pull request."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "attestation"
+					"requirement": "securityFeaturesUseStandardServicesAndNeverHomeMadeCode"
+					"todo":        "Semgrep p/security-audit in CI plus ADR review of each change adding auth, crypto or … Test: Semgrep fails on a fixture with home-made crypto; reviewer checks the ADR per pull request."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "securityFeaturesUseStandardServicesAndNeverHomeMadeCode"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -1416,6 +1500,15 @@ controls: {
 					"requirement": "sourceOfEachComponentIsEvaluatedBeforeTrust"
 					"todo":        "mise task dependencies:adopted-check on lock files; Renovate for … Test: Task fails on a new lock entry with no adoption record."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "sourceOfEachComponentIsEvaluatedBeforeTrust"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -1457,6 +1550,15 @@ controls: {
 					"requirement": "technicalThreatModelIsDoneForNewOrChangedFunctions"
 					"todo":        "mise task threat-model:check against the component manifest; quarterly … Test: Task fails when a manifest component lacks its threat model file."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "technicalThreatModelIsDoneForNewOrChangedFunctions"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -1478,10 +1580,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "theSecurityTestTypesPerComponentTypeAreDecidedAndWritten"
-			"todo":        "Test-types table in the security policy; automated rows enforced by their own … Test: Yearly read that each component type has a row (manual)."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "theSecurityTestTypesPerComponentTypeAreDecidedAndWritten"
+					"todo":        "Test-types table in the security policy; automated rows enforced by their own … Test: Yearly read that each component type has a row (manual)."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "theSecurityTestTypesPerComponentTypeAreDecidedAndWritten"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

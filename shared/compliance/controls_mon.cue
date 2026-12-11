@@ -57,10 +57,20 @@ controls: {
 					"todo":        "Existing scheduled audit-log workflow (audit-log.yml) with one fetch task per listed source, archived to the EU bucket; a mise check on source list vs fetch tasks and archive freshness. Builds on edge-audit-log-is-read-daily-through-the-api, edge-audit-archive-is-kept-four-hundred-days-in-europe and cloud-audit-log-is-kept-four-hundred-days-in-europe, which stay as parts. Test: Scheduled mise check: every listed source has a fetch task, and the newest archived object per source is under 36 hours old; fails otherwise and opens a work record. Plus its violation test. Manual: yearly review of the source list."
 				},
 				{
-					"kind":        "pending"
-					"planned":     "periodic"
-					"requirement": "everyPlatformAuditLogIsCollectedAndKeptInEurope"
-					"todo":        "Existing scheduled audit-log workflow (audit-log.yml) with one fetch task per listed source, archived to the EU bucket; a mise check on source list vs fetch tasks and archive freshness. Builds on edge-audit-log-is-read-daily-through-the-api, edge-audit-archive-is-kept-four-hundred-days-in-europe and cloud-audit-log-is-kept-four-hundred-days-in-europe, which stay as parts. Test: Scheduled mise check: every listed source has a fetch task, and the newest archived object per source is under 36 hours old; fails otherwise and opens a work record. Plus its violation test. Manual: yearly review of the source list."
+					"kind": "parts"
+					"parts": [
+						{
+							"kind":         "periodic"
+							"workflow":     "audit-log.yml"
+							"cadence_days": 2
+						},
+						{
+							"kind":        "pending"
+							"planned":     "periodic"
+							"requirement": "everyPlatformAuditLogIsCollectedAndKeptInEurope"
+							"todo":        "Existing scheduled audit-log workflow (audit-log.yml) with one fetch task per listed source, archived to the EU bucket; a mise check on source list vs fetch tasks and archive freshness. Builds on edge-audit-log-is-read-daily-through-the-api, edge-audit-archive-is-kept-four-hundred-days-in-europe and cloud-audit-log-is-kept-four-hundred-days-in-europe, which stay as parts. Test: Scheduled mise check: every listed source has a fetch task, and the newest archived object per source is under 36 hours old; fails otherwise and opens a work record. Plus its violation test. Manual: yearly review of the source list."
+						},
+					]
 				},
 			]
 		}

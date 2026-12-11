@@ -522,6 +522,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "weakeningAComplianceItemNeedsAFounderDecision",
         "anExceptionIsCountedApartAndNeverMet",
         "theAuditorOutputIsGeneratedFromTheAssessment",
+        "theOrganizationNeverCountsAClientSitePart",
     ],
     "mise run lots:check": [
         "lotTemplatesCarryRequiredFields",

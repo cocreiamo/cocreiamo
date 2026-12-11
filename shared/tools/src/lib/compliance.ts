@@ -60,6 +60,7 @@ export type Evidence =
       }
     | { readonly kind: "private"; readonly record: string }
     | { readonly kind: "parts"; readonly parts: readonly Evidence[] }
+    | { readonly kind: "client-sites"; readonly evidence: Evidence }
     | {
           readonly kind: "pending";
           readonly planned: EvidenceKind;
@@ -527,12 +528,85 @@ export function judge(
                       why: `${String(unmet.length)} of ${String(verdicts.length)} parts unmet: ${unmet.map((v) => v.why).join("; ")}`,
                   };
         }
+        case "client-sites":
+            return judge(evidence.evidence, model, readings);
         case "pending":
             return {
                 met: false,
                 why: `no evidence yet (${evidence.planned} for ${evidence.requirement})`,
             };
     }
+}
+
+// ---- Scope: the client sites are a world apart ----------------------------------------
+
+/** Who a count is for: the organization's never holds a client-site part, which each client project's own statement of applicability holds (decision 2026-12-10-client-sites-never-count-against-the-organization). */
+export type ReportScope = "organization" | "client-sites";
+
+const ofClientSites = (model: Model, component: string): boolean =>
+    model.components[component]?.scope === "client-sites";
+
+/** What a scope sees: the organization no client-site component, a client project only those. */
+export function observedFor(
+    model: Model,
+    observed: Observed,
+    scope: ReportScope,
+): Observed {
+    const components: Record<string, number> = {};
+    for (const [name, count] of Object.entries(observed.components))
+        components[name] =
+            (scope === "client-sites") === ofClientSites(model, name)
+                ? count
+                : 0;
+    return { ...observed, components };
+}
+
+const isClientPart = (e: Evidence): boolean => e.kind === "client-sites";
+
+function joined(parts: readonly Evidence[]): Evidence | null {
+    const [first, ...rest] = parts;
+    if (first === undefined) return null;
+    return rest.length === 0 ? first : { kind: "parts", parts };
+}
+
+/** The evidence a scope judges: the organization's without the client-sites parts; a client project's only those, or the whole evidence of a control only client sites have. Null: the scope holds no part. */
+export function evidenceFor(
+    evidence: Evidence,
+    scope: ReportScope,
+): Evidence | null {
+    const parts = evidence.kind === "parts" ? evidence.parts : [evidence];
+    if (!parts.some(isClientPart)) return evidence;
+    return scope === "organization"
+        ? joined(parts.filter((p) => !isClientPart(p)))
+        : joined(
+              parts.flatMap((p) =>
+                  p.kind === "client-sites" ? [p.evidence] : [],
+              ),
+          );
+}
+
+/** A control whose condition names a client-site component beside one of the organization is split: its client-site part is marked, so the organization's count leaves it out. */
+export function scopeFaults(model: Model): string[] {
+    const found: string[] = [];
+    for (const [id, control] of Object.entries(model.controls)) {
+        const named = componentsOf(control.applies);
+        const client = named.some((c) => ofClientSites(model, c));
+        const own = named.some((c) => !ofClientSites(model, c));
+        const parts =
+            control.evidence.kind === "parts"
+                ? control.evidence.parts
+                : [control.evidence];
+        const marked = parts.some(isClientPart);
+        if (client && own && !marked)
+            found.push(
+                `control ${id} applies to the client sites and to the organization but marks no client-sites part, so the organization's count would hold the client-site part`,
+            );
+        if (marked && !(client && own))
+            found.push(
+                `control ${id} marks a client-sites part but does not apply to both the client sites and the organization`,
+            );
+    }
+    return found;
 }
 
 // ---- The assessment --------------------------------------------------------------------
@@ -557,6 +631,7 @@ function todoOf(evidence: Evidence): string {
             .map(todoOf)
             .filter((t) => t !== "")
             .join(" ");
+    if (evidence.kind === "client-sites") return todoOf(evidence.evidence);
     return "";
 }
 
@@ -566,11 +641,19 @@ export function itemCondition(item: Item, control: Control): Condition {
         : { all: [control.applies, item.narrows] };
 }
 
+const NO_PART: Verdict = {
+    met: false,
+    why: "this scope holds no part of the evidence",
+};
+
+/** Every item as `scope` sees it: by default the organization, which never counts a client-site part. */
 export function assess(
     model: Model,
-    observed: Observed,
+    seen: Observed,
     readings: Readings,
+    scope: ReportScope = "organization",
 ): Assessed[] {
+    const observed = observedFor(model, seen, scope);
     const exceptions = new Map(
         Object.values(model.exceptions)
             .filter((e) => fresh(readings.today, e.expires))
@@ -584,15 +667,18 @@ export function assess(
                 throw new Error(
                     `${framework} ${id}: no control ${item.control}`,
                 );
-            const applies = applicability(
-                evaluate(
-                    itemCondition(item, control),
-                    model,
-                    observed,
-                    readings.today,
-                ),
-            );
-            const verdict = judge(control.evidence, model, readings);
+            const condition = itemCondition(item, control);
+            const theirs =
+                scope === "organization" ||
+                componentsOf(condition).some((c) => ofClientSites(model, c));
+            const applies = theirs
+                ? applicability(
+                      evaluate(condition, model, observed, readings.today),
+                  )
+                : "not-applicable";
+            const evidence = evidenceFor(control.evidence, scope);
+            const verdict =
+                evidence === null ? NO_PART : judge(evidence, model, readings);
             const exception = exceptions.get(id);
             const status: Status =
                 applies === "not-applicable"
@@ -613,7 +699,7 @@ export function assess(
                     status === "excepted" && exception !== undefined
                         ? `excepted until ${exception.expires}: ${exception.reason}`
                         : verdict.why,
-                todo: todoOf(control.evidence),
+                todo: evidence === null ? "" : todoOf(evidence),
             });
         }
     return out;
@@ -684,9 +770,11 @@ export function faults(
         if (e.kind === "periodic" && !exists(`.github/workflows/${e.workflow}`))
             found.push(`${at}: no workflow .github/workflows/${e.workflow}`);
         if (e.kind === "parts") for (const p of e.parts) links(p, at);
+        if (e.kind === "client-sites") links(e.evidence, at);
     };
     for (const [id, control] of Object.entries(model.controls))
         links(control.evidence, `control ${id}`);
+    found.push(...scopeFaults(model));
     for (const [name, fact] of Object.entries(model.facts)) {
         if (fact.state === "answered" && !exists(fact.decision))
             found.push(`fact ${name}: no decision ${fact.decision}`);
@@ -729,7 +817,7 @@ export interface SnapshotItem {
     readonly condition: string;
     readonly evidence: readonly string[];
 }
-export interface Snapshot {
+export interface ScopeSnapshot {
     readonly catalogs: Readonly<
         Record<
             string,
@@ -740,12 +828,18 @@ export interface Snapshot {
         >
     >;
 }
+/** The organization's items at the top, the client projects' apart: an item that moves there has not stopped applying. */
+export interface Snapshot extends ScopeSnapshot {
+    readonly client_sites: ScopeSnapshot;
+}
 
 /** The leaves of an evidence, as `kind:reference`; a pending leaf is `pending:<planned>`. */
 export function leaves(evidence: Evidence): string[] {
     switch (evidence.kind) {
         case "parts":
             return evidence.parts.flatMap(leaves).toSorted();
+        case "client-sites":
+            return leaves(evidence.evidence).map((l) => `client-sites/${l}`);
         case "pending":
             return [`pending:${evidence.planned}`];
         case "test":
@@ -770,7 +864,19 @@ export function leaves(evidence: Evidence): string[] {
 export function snapshot(
     model: Model,
     assessed: readonly Assessed[],
+    clientSites: readonly Assessed[] = [],
 ): Snapshot {
+    return {
+        ...scopeSnapshot(model, assessed, "organization"),
+        client_sites: scopeSnapshot(model, clientSites, "client-sites"),
+    };
+}
+
+function scopeSnapshot(
+    model: Model,
+    assessed: readonly Assessed[],
+    scope: ReportScope,
+): ScopeSnapshot {
     const byKey = new Map(assessed.map((a) => [`${a.framework} ${a.id}`, a]));
     const catalogs: Record<
         string,
@@ -782,14 +888,18 @@ export function snapshot(
             const control = model.controls[item.control];
             const a = byKey.get(`${framework} ${id}`);
             if (control === undefined || a === undefined) continue;
+            if (scope === "client-sites" && a.applicability === "not-applicable")
+                continue;
+            const evidence = evidenceFor(control.evidence, scope);
             items[id] = {
                 control: item.control,
                 applicability: a.applicability,
                 condition: JSON.stringify(itemCondition(item, control)),
-                evidence: leaves(control.evidence),
+                evidence: evidence === null ? [] : leaves(evidence),
             };
         }
-        catalogs[framework] = { version: catalog.version, items };
+        if (scope === "organization" || Object.keys(items).length > 0)
+            catalogs[framework] = { version: catalog.version, items };
     }
     return { catalogs };
 }
@@ -802,8 +912,8 @@ export interface Change {
 
 /** Items that apply now and did not apply in `base` (or are new), and are not met: the pull request that made them apply is held until they are met or excepted. */
 export function newlyApplicable(
-    base: Snapshot,
-    current: Snapshot,
+    base: ScopeSnapshot,
+    current: ScopeSnapshot,
     assessed: readonly Assessed[],
 ): Change[] {
     const status = new Map(assessed.map((a) => [`${a.framework} ${a.id}`, a]));
@@ -831,10 +941,13 @@ export function newlyApplicable(
 
 /** Changes that weaken an item (edge M): it stops applying, loses a real evidence, or leaves its catalog; each needs a weakening record of the founder. */
 export function weakenings(
-    base: Snapshot,
+    base: ScopeSnapshot,
     current: Snapshot,
     model: Model,
 ): Change[] {
+    const moved = (framework: string, id: string): boolean =>
+        (current.client_sites.catalogs[framework]?.items[id]?.applicability ??
+            "not-applicable") !== "not-applicable";
     const approved = new Set(
         Object.values(model.weakenings).map((w) => w.item),
     );
@@ -849,7 +962,8 @@ export function weakenings(
             }
             if (
                 before.applicability !== "not-applicable" &&
-                after.applicability === "not-applicable"
+                after.applicability === "not-applicable" &&
+                !moved(framework, id)
             )
                 out.push({ framework, id, what: "the item stops applying" });
             const kept = new Set(after.evidence);
@@ -1070,14 +1184,19 @@ export function statementOfApplicability(
     model: Model,
     assessed: readonly Assessed[],
     today: string,
+    scope: ReportScope = "organization",
 ): string {
     const counts = countsOf(assessed);
+    const whose =
+        scope === "organization"
+            ? "the organization, which never counts a client-site part"
+            : "the client sites, each a world apart from the organization, whose own project holds it";
     const lines = [
         "<!-- Generated by mise run compliance:generate; never edit by hand. -->",
         "",
-        `# Statement of applicability, ${today}`,
+        `# Statement of applicability of ${scope === "organization" ? "the organization" : "the client sites"}, ${today}`,
         "",
-        "Every item of every adopted catalog, with its applicability and its status, computed from the facts of the organization (shared/skills/keeping-compliance/SKILL.md). An item assumed applicable reads a fact the founder has not yet answered.",
+        `Every item of every adopted catalog, with its applicability and its status for ${whose}, computed from the facts (shared/skills/keeping-compliance/SKILL.md). An item assumed applicable reads a fact the founder has not yet answered.`,
         "",
         "| Catalog | Version | Items | Met | Unmet | Excepted | Not applicable | Assumed applicable |",
         "| --- | --- | --- | --- | --- | --- | --- | --- |",
@@ -1088,6 +1207,7 @@ export function statementOfApplicability(
         "",
     ];
     for (const [framework, catalog] of Object.entries(model.catalogs)) {
+        if (!(framework in counts)) continue;
         lines.push(`## ${catalog.name} (${catalog.version})`, "");
         lines.push("| Item | Title | Control | Applicability | Status |");
         lines.push("| --- | --- | --- | --- | --- |");
@@ -1195,6 +1315,7 @@ const EVIDENCE_FIELDS: Readonly<Record<string, readonly string[]>> = {
     expiry: ["source", "host", "min_days"],
     private: ["record"],
     parts: ["parts"],
+    "client-sites": ["evidence"],
     pending: ["planned", "requirement", "todo"],
 };
 
@@ -1248,6 +1369,8 @@ function evidenceFaults(e: unknown, model: Model, at: string): string[] {
                   )
                 : [`${at}: parts are two or more`];
         }
+        case "client-sites":
+            return evidenceFaults(r["evidence"], model, `${at} client-sites`);
         case "pending":
             return text(r["todo"])
                 ? []

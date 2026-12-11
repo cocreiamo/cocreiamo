@@ -42,6 +42,15 @@ controls: {
 					"requirement": "eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
 					"todo":        "Nightly GitHub Actions restore workflow (extends the existing requirement) restoring into a throwaway target, recording backup age and duration, failing above 24h, alerting via Healthchecks; yearly manual drill … Test: Nightly restore workflow itself: fails if backup age > 24h or restore duration > 24h; the existing requirement …"
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -65,10 +74,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "everyDatastoreIsBackedUpEachNight"
-			"todo":        "mise task comparing datastore-tagged nodes in infrastructure/architecture.toml with the backup jobs, run in CI, plus the last-scheduled-run-of-backup readiness … Test: mise coverage task fails on any datastore without a backup job; last backup run …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "everyDatastoreIsBackedUpEachNight"
+					"todo":        "mise task comparing datastore-tagged nodes in infrastructure/architecture.toml with the backup jobs, run in CI, plus the last-scheduled-run-of-backup readiness … Test: mise coverage task fails on any datastore without a backup job; last backup run …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyDatastoreIsBackedUpEachNight"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -134,6 +157,15 @@ controls: {
 					"planned":     "periodic"
 					"requirement": "recoveryDataIsEncryptedAndItsKeyIsHeldApart"
 					"todo":        "Encrypted nightly backup to R2 (EU), key in SOPS with Google Cloud KMS, decrypt permission not granted to the backup … Test: Nightly restore drill decrypts a sample with the held key and the runner identity is checked to lack decrypt rights; quarterly manual key-custody …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "recoveryDataIsEncryptedAndItsKeyIsHeldApart"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}
@@ -234,10 +266,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "securityOfProcessingMeasuresAreListedAndEachHasATest"
-			"todo":        "Listing in architecture/model/compliance plus mise task requirements:art32-coverage, run in … Test: mise task requirements:art32-coverage fails if a listed measure has no …"
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "securityOfProcessingMeasuresAreListedAndEachHasATest"
+					"todo":        "Listing in architecture/model/compliance plus mise task requirements:art32-coverage, run in … Test: mise task requirements:art32-coverage fails if a listed measure has no …"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "securityOfProcessingMeasuresAreListedAndEachHasATest"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

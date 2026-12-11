@@ -24,10 +24,8 @@ controls: {
 					"todo":        "Implement the founder decision of 2026-12-06: agents are trained by skills updated after each incident; the founder by a recorded 20-minute session every quarter. Add a training record (date, topic, role) in work/ and a recurring deadline in the deadlines register that due.toml points to (infrastructure/deadlines.yaml) that opens a work record every 3 months; use free OpenSSF 'Secure Software Development' (LFD121) material for the topics. No training has been given yet, so the first session is still to be held. Verify: fitness function: recurring deadline entry in the deadlines register plus a check that the latest training record is under 100 days …"
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "securityTrainingIsGivenOnARegularCadence"
-					"todo":        "Implement the founder decision of 2026-12-06: agents are trained by skills updated after each incident; the founder by a recorded 20-minute session every quarter. Add a training record (date, topic, role) in work/ and a recurring deadline in the deadlines register that due.toml points to (infrastructure/deadlines.yaml) that opens a work record every 3 months; use free OpenSSF 'Secure Software Development' (LFD121) material for the topics. No training has been given yet, so the first session is still to be held. Verify: fitness function: recurring deadline entry in the deadlines register plus a check that the latest training record is under 100 days …"
+					"kind":        "attestation"
+					"attestation": "security-training-within-three-months"
 				},
 			]
 		}
@@ -94,10 +92,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "theFoundersTrainingCoversEveryAwarenessTopicEachYear"
-			"todo":        "New requirement, a second verification of the training record format. A topic list is kept next to the records, and a mise task (training:topics, same family as training:check) reads the topic tags. Test: training:topics fails when any listed topic has no record in the last twelve months. Enforcement of passkeys on the identity provider is not part of this control. It belongs to the identity and authentication control, where the Workspace admin report is its test."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "theFoundersTrainingCoversEveryAwarenessTopicEachYear"
+					"todo":        "New requirement, a second verification of the training record format. A topic list is kept next to the records, and a mise task (training:topics, same family as training:check) reads the topic tags. Test: training:topics fails when any listed topic has no record in the last twelve months. Enforcement of passkeys on the identity provider is not part of this control. It belongs to the identity and authentication control, where the Workspace admin report is its test."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "theFoundersTrainingCoversEveryAwarenessTopicEachYear"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}

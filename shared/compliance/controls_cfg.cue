@@ -86,6 +86,15 @@ controls: {
 					"requirement": "defaultAccountsAreDisabledOrUnusable"
 					"todo":        "mise task accounts:defaults (WP-CLI user list on client sites, gitleaks rule for vendor global keys) run on a schedule. Test: The task fails when a default account or key is found; quarterly manual review for platforms without an API."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "defaultAccountsAreDisabledOrUnusable"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -135,6 +144,15 @@ controls: {
 					"requirement": "environmentsAreHardenedToABaseline"
 					"todo":        "OpenTofu modules and site templates carry the baseline; the scheduled drift workflow (drift.yml) plus Trivy config in code:check report deviations; configured-by-hand.yaml lists what is not yet code. Test: Fitness function: drift run and Trivy config fail on any difference from the declared OpenTofu settings; fails if a configured-by-hand.yaml entry is not tracked by a work record. Manual: yearly read of the baseline document."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "environmentsAreHardenedToABaseline"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -172,6 +190,15 @@ controls: {
 					"planned":     "attestation"
 					"requirement": "everyZoneCarriesTheHardenedEdgeBaseline"
 					"todo":        "One OpenTofu zone module; assertions in cell.tftest.hcl; scheduled Internet.nl and Observatory run per zone. Test: tofu test fails if a zone setting departs from the template; the scheduled scan fails below the declared grade."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyZoneCarriesTheHardenedEdgeBaseline"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
 				},
 			]
 		}

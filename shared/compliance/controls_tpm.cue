@@ -60,10 +60,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "aSupplierIsUsedOnlyWithARegisterLineAndSecurityAssessment"
-			"todo":        "One register file in the public monorepo (no client or tenant names) and one mise task suppliers:check that compares it with providers in infrastructure/*.tf and .github/workflows. Test: suppliers:check fails when a provider found in infrastructure/*.tf or .github/workflows has no register line or lacks data class, contact or assessment."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "aSupplierIsUsedOnlyWithARegisterLineAndSecurityAssessment"
+					"todo":        "One register file in the public monorepo (no client or tenant names) and one mise task suppliers:check that compares it with providers in infrastructure/*.tf and .github/workflows. Test: suppliers:check fails when a provider found in infrastructure/*.tf or .github/workflows has no register line or lacks data class, contact or assessment."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aSupplierIsUsedOnlyWithARegisterLineAndSecurityAssessment"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -133,10 +147,15 @@ controls: {
 					"todo":        "A dpa field in the same supplier register, checked by suppliers:check; client-site suppliers are listed per client in the private monorepo. Test: suppliers:check fails when a supplier flagged as personal-data has no dpa date and reference."
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "everyPersonalDataSupplierHasARecordedDpa"
-					"todo":        "A dpa field in the same supplier register, checked by suppliers:check; client-site suppliers are listed per client in the private monorepo. Test: suppliers:check fails when a supplier flagged as personal-data has no dpa date and reference."
+					"kind":        "attestation"
+					"attestation": "the-providers-dpas-are-accepted"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "attestation"
+						"attestation": "the-providers-dpas-are-accepted"
+					}
 				},
 			]
 		}

@@ -19,10 +19,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "test"
-			"requirement": "aDormantAccountIsDisabledAfter45Days"
-			"todo":        "Scheduled workflow over last-activity APIs; failure opens a work record. Test: Scheduled workflow reads last-activity data (Workspace Reports, GitHub, Cloudflare where available) and opens a work record for any account idle over 45 days."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "test"
+					"requirement": "aDormantAccountIsDisabledAfter45Days"
+					"todo":        "Scheduled workflow over last-activity APIs; failure opens a work record. Test: Scheduled workflow reads last-activity data (Workspace Reports, GitHub, Cloudflare where available) and opens a work record for any account idle over 45 days."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "aDormantAccountIsDisabledAfter45Days"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -45,10 +59,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "accessIsRevokedTheSameDayItIsNoLongerNeeded"
-			"todo":        "Written offboarding runbook, yearly tabletop, and an inventory check after removal. Test: Yearly tabletop of the offboarding steps, plus a check that removing a member in Terraform leaves no token in the inventory."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "accessIsRevokedTheSameDayItIsNoLongerNeeded"
+					"todo":        "Written offboarding runbook, yearly tabletop, and an inventory check after removal. Test: Yearly tabletop of the offboarding steps, plus a check that removing a member in Terraform leaves no token in the inventory."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "accessIsRevokedTheSameDayItIsNoLongerNeeded"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -90,6 +118,15 @@ controls: {
 					"requirement": "accessRightsAreDeclaredInCodeAndReviewedQuarterly"
 					"todo":        "Daily drift workflow plus the access:review task; one quarterly sign-off record. Test: The daily drift check (access:review) diffs the live members, teams, Access policies and IAM bindings against the declared Terraform state and fails on any difference; quarterly founder sign-off recorded as a work record."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "accessRightsAreDeclaredInCodeAndReviewedQuarterly"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -117,10 +154,24 @@ controls: {
 			]
 		}
 		"evidence": {
-			"kind":        "pending"
-			"planned":     "periodic"
-			"requirement": "accountsAreInventoriedWithAnOwner"
-			"todo":        "Quarterly scheduled workflow 'accounts-inventory'; a difference opens one work record. Test: Scheduled workflow accounts-inventory diffs the inventory against provider APIs each quarter."
+			"kind": "parts"
+			"parts": [
+				{
+					"kind":        "pending"
+					"planned":     "periodic"
+					"requirement": "accountsAreInventoriedWithAnOwner"
+					"todo":        "Quarterly scheduled workflow 'accounts-inventory'; a difference opens one work record. Test: Scheduled workflow accounts-inventory diffs the inventory against provider APIs each quarter."
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "accountsAreInventoriedWithAnOwner"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
+			]
 		}
 		"params": {}
 	}
@@ -188,6 +239,15 @@ controls: {
 					"requirement": "everyCredentialIsUniqueStrongAndRotatedOnADate"
 					"todo":        "Weekly mise task identity:check in the weekly workflow plus the existing gitleaks scan; quarterly password-manager health review until the check covers it. Test: Weekly mise task identity:check reads Workspace 2-Step Verification enrolment and Access settings read-only and fails on a non-passkey/non-KMS credential or an overdue rotation; gitleaks stays as the secret scan."
 				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "private"
+						"requirement": "everyCredentialIsUniqueStrongAndRotatedOnADate"
+						"todo":        "The client sites' own part, held by each client project's statement of applicability in the private monorepo."
+					}
+				},
 			]
 		}
 		"params": {}
@@ -221,10 +281,17 @@ controls: {
 					"todo":        "Weekly access:check plus the Terraform grep fitness function; until then the founder confirms the Workspace 2SV report monthly. Test: Weekly mise task access:check reads Cloudflare Access applications and Workspace 2SV enforcement; a grep-based fitness function over infrastructure/*.tf fails on a tunnel or ingress resource with no access policy."
 				},
 				{
-					"kind":        "pending"
-					"planned":     "attestation"
-					"requirement": "externallyExposedApplicationsRequireMultiFactorSignIn"
-					"todo":        "Weekly access:check plus the Terraform grep fitness function; until then the founder confirms the Workspace 2SV report monthly. Test: Weekly mise task access:check reads Cloudflare Access applications and Workspace 2SV enforcement; a grep-based fitness function over infrastructure/*.tf fails on a tunnel or ingress resource with no access policy."
+					"kind":        "attestation"
+					"attestation": "every-console-of-ours-asks-a-second-factor"
+				},
+				{
+					"kind": "client-sites"
+					"evidence": {
+						"kind":        "pending"
+						"planned":     "attestation"
+						"requirement": "clientWordpressAdministratorsHavePersonalNamesGeneratedPasswordsAndTwoStepSign"
+						"todo":        "Two-step sign-in on the WordPress administrators of the client sites: not now (the founder, 2026-12-10)."
+					}
 				},
 			]
 		}
