@@ -77,6 +77,8 @@ _planScoped: "steps.scope.outputs.run == 'true'"
 
 _planDownloads: #Downloads & {scope: "plan"}
 
+workflows: "plan": planWorkflow
+
 planWorkflow: #Workflow & {
 	reusable: planReusable
 	name:     "Plan"
@@ -127,6 +129,8 @@ planWorkflow: #Workflow & {
 		]])
 	}
 }
+
+workflows: "apply": applyWorkflow
 
 applyWorkflow: #Workflow & {
 	name: "Apply"
@@ -227,6 +231,8 @@ applyWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "drift": driftWorkflow
 
 driftWorkflow: #Workflow & {
 	name: "Drift"
@@ -331,6 +337,8 @@ driftWorkflow: #Workflow & {
 		}
 	}
 }
+
+workflows: "publish": publishWorkflow
 
 publishWorkflow: #Workflow & {
 	name: "Publish"
