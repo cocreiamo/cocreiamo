@@ -93,8 +93,6 @@ export function unresolved(
         // `//pkg` alone names the package: a component lists its dependencies so.
         target = name ?? "";
     } else target = label.slice(1);
-    // `:__pkg__` and `:__subpackages__` are visibilities, not targets.
-    if (target.startsWith("__")) return undefined;
     const buildFile = join(root, pkg, "BUILD.bazel");
     if (!existsSync(buildFile))
         return `${label}: no BUILD.bazel in ${placeOf(pkg)}`;
