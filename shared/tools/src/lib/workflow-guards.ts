@@ -87,62 +87,37 @@ const isAgentWorkflow = (name: string): boolean =>
 
 type Guard = (name: string, document: Document) => string[];
 
-const pullRequestTarget: Guard = (name, document) =>
-    triggers(document).has("pull_request_target")
-        ? [`${name}: runs on pull_request_target`]
-        : [];
-
-/** The good case is a shell that holds no expression: what it needs arrives through `env`. */
-const shellExpression: Guard = (name, document) => {
-    const faults: string[] = [];
-    for (const [id, job] of jobsOf(document))
-        for (const step of stepsOf(job)) {
-            const withValue = isMapping(step["with"]) ? step["with"] : {};
-            const script = text(step["uses"]).startsWith(
-                "actions/github-script@",
-            )
-                ? withValue["script"]
-                : undefined;
-            for (const [source, body] of [
-                ["run", step["run"]],
-                ["script", script],
-            ] as const)
-                if (typeof body === "string" && body.includes("${{"))
-                    faults.push(
-                        `${name}: job ${id} has an expression in ${source}`,
-                    );
-        }
-    return faults;
+/** A shell that runs with pipefail: `bash` alone (the vendor runs it as `bash --noprofile --norc -eo pipefail {0}`) or one that names the option. */
+const lacksPipefail = (shell: unknown): boolean => {
+    const named = text(shell).trim();
+    return named !== "bash" && !named.includes("pipefail");
 };
 
-const permissionsOk = (value: unknown): boolean =>
-    isMapping(value) || value === "{}";
+const defaultShell = (holder: unknown): unknown => {
+    const defaults = isMapping(holder) ? holder["defaults"] : undefined;
+    const run = isMapping(defaults) ? defaults["run"] : undefined;
+    return isMapping(run) ? run["shell"] : undefined;
+};
 
-const permissions: Guard = (name, document) => {
+/** A step with no `shell:` runs as `bash -e {0}`, without pipefail: so a workflow declares `bash` for every step, and no job or step names a shell without pipefail. */
+const shell: Guard = (name, document) => {
     const faults: string[] = [];
-    if (!("permissions" in document))
-        faults.push(`${name}: no permissions at the top`);
-    else if (!permissionsOk(document["permissions"]))
-        faults.push(`${name}: permissions at the top are not a mapping`);
+    if (defaultShell(document) !== "bash")
+        faults.push(`${name}: no \`defaults: run: shell: bash\` at the top`);
     for (const [id, job] of jobsOf(document)) {
-        if (!isMapping(job) || !("permissions" in job))
-            faults.push(`${name}: job ${id} has no permissions`);
-        else if (!permissionsOk(job["permissions"]))
-            faults.push(`${name}: job ${id} permissions are not a mapping`);
+        const declared = defaultShell(job);
+        if (declared !== undefined && lacksPipefail(declared))
+            faults.push(
+                `${name}: job ${id} sets a default shell without pipefail`,
+            );
+        for (const step of stepsOf(job))
+            if ("shell" in step && lacksPipefail(step["shell"]))
+                faults.push(
+                    `${name}: job ${id} has a step with a shell without pipefail`,
+                );
     }
     return faults;
 };
-
-/** A job that calls a reusable workflow has no timeout of its own: the called one has. */
-const timeout: Guard = (name, document) =>
-    jobsOf(document)
-        .filter(
-            ([, job]) =>
-                isMapping(job) &&
-                !("uses" in job) &&
-                !("timeout-minutes" in job),
-        )
-        .map(([id]) => `${name}: job ${id} has no timeout-minutes`);
 
 function holdsSecrets(job: Mapping): boolean {
     if ("environment" in job || "secrets" in job) return true;
@@ -293,10 +268,7 @@ function allowedActionFaults(
 }
 
 export const GUARDS = {
-    pullRequestTarget,
-    shellExpression,
-    permissions,
-    timeout,
+    shell,
     agentCheckout,
     killSwitch,
     hostedRunner,

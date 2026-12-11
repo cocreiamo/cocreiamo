@@ -14,7 +14,8 @@ import { join, resolve } from "node:path";
 
 import { afterAll, describe, expect, test } from "vitest";
 
-import { capture } from "../../../core/src/index.ts";
+import { capture, facts } from "../../../core/src/index.ts";
+import { readWorkflow } from "../../src/lib/workflow-view.ts";
 import {
     FOUNDER,
     GOVERNED,
@@ -220,6 +221,45 @@ describe("aWorkflowThatChecksAPullRequestHoldsNoSecret", () => {
         const guarded =
             "jobs:\n  a:\n    if: github.ref == default_branch\n    environment: deploy\n";
         expect(secretFaults("a.yml", guarded)).toEqual([]);
+    });
+
+    const withCondition = (condition: string): string =>
+        `jobs:\n  plan:\n    if: ${JSON.stringify(condition)}\n    environment: plan\n`;
+
+    test("test_a_workflow_that_checks_a_pull_request_holds_no_secret_not_from_a_fork", () => {
+        expect(facts.notFromAFork).toBe(
+            "github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'merge_group'",
+        );
+        expect(
+            secretFaults("a.yml", withCondition(facts.notFromAFork)),
+        ).toEqual([]);
+        expect(
+            readWorkflow(
+                "plan.yml",
+                workflowTexts().get("plan.yml") ?? "",
+            ).jobs.find((j) => j.id === "plan")?.condition,
+        ).toBe(facts.notFromAFork);
+    });
+
+    test("test_a_workflow_that_checks_a_pull_request_holds_no_secret_not_from_a_fork_detects_violation", () => {
+        // An environment with no condition, and conditions a fork can satisfy.
+        for (const text of [
+            "jobs:\n  plan:\n    environment: plan\n",
+            withCondition("github.event_name == 'pull_request'"),
+            withCondition(
+                "github.event.pull_request.head.repo.full_name != github.repository || github.event_name == 'merge_group'",
+            ),
+            withCondition(
+                "github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'merge_group' || always()",
+            ),
+            withCondition(
+                "github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'pull_request'",
+            ),
+            withCondition("github.event_name == 'merge_group' || true"),
+        ])
+            expect(secretFaults("a.yml", text), text).toEqual([
+                "a.yml: job plan holds a secret or an environment",
+            ]);
     });
 });
 

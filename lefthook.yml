@@ -1,0 +1,75 @@
+# The git hooks of the monorepo, run by lefthook (https://lefthook.dev/configuration/). It extends the generic
+# jobs of shared/lefthook.yml (conflict markers; regenerate after a merge); `mise run setup` installs the hooks.
+extends:
+  - shared/lefthook.yml
+
+pre-commit:
+  jobs:
+    - name: formatting
+      run: prettier --check --ignore-unknown {staged_files}
+    - name: toml-formatting
+      glob: "*.toml"
+      run: taplo fmt --check {staged_files}
+    - name: spelling
+      run: typos {staged_files}
+    - name: lint
+      glob: ["*.ts", "*.tsx"]
+      run: oxlint {staged_files}
+    # Only the tests related to the staged files, per package with a vitest configuration; the whole check is CI's
+    # (requirement thePreCommitHookRunsOnlyTheTestsRelatedToTheStagedFiles). `root` gives the paths inside the package.
+    - name: related-tests-shared-tools
+      root: "shared/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-shared-core
+      root: "shared/core/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-github-tools
+      root: ".github/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-architecture-tools
+      root: "architecture/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-infrastructure-tools
+      root: "infrastructure/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-releases-tools
+      root: "releases/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-services-build-cache
+      root: "services/build-cache/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-services-sites
+      root: "services/sites/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-services-status
+      root: "services/status/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+
+commit-msg:
+  jobs:
+    - name: conventional-commits
+      run: committed --commit-file {1}
+
+pre-push:
+  jobs:
+    - name: no-secret-leaves-the-machine
+      run: mise run secrets:check
+
+post-merge:
+  jobs:
+    - name: remove-what-was-merged
+      run: mise run git:tidy
+
+post-checkout:
+  jobs:
+    - name: checkout-without-third-party
+      run: mise run worktree:prepare
