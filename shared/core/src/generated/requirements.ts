@@ -653,6 +653,7 @@ export type RequirementName =
     | "theFilesACheckReadsAreTheTrackedAndUnignoredOnes"
     | "theFilesTheApplyRunsFromMakeADoorOfTheCommit"
     | "theFounderGetsSecurityTrainingEveryThreeMonths"
+    | "theFourDoraMeasuresAreReadFromThePipelineRuns"
     | "theHandoverGivesACredentialThroughStdinOnly"
     | "theHeartbeatCallsOnlyTheAddressOfTheService"
     | "theJobThatPublishesASiteBuildsNothing"

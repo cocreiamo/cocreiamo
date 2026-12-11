@@ -36,7 +36,12 @@ export async function runToken(source: TokenSource, fetch: Fetch): Promise<strin
 }
 
 /** Send the configuration; any answer but a success fails, with what the monitor said. */
-export async function sendStatus(configuration: Record<string, unknown>, token: string, fetch: Fetch, origin = STATUS_ORIGIN): Promise<void> {
+export async function sendStatus(
+    configuration: Record<string, unknown>,
+    token: string,
+    fetch: Fetch,
+    origin = STATUS_ORIGIN,
+): Promise<void> {
     const answer = await fetch(`${origin}/config`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },

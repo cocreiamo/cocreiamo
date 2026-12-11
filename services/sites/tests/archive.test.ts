@@ -16,7 +16,9 @@ const filesOf = (paths: string[]): SiteFile[] => paths.map((path) => ({ path, re
 type Archiver = (files: SiteFile[]) => Promise<ReadableStream<Uint8Array>>;
 
 const digestOf = async (stream: ReadableStream<Uint8Array>) =>
-    [...new Uint8Array(await crypto.subtle.digest("SHA-256", await new Response(stream).arrayBuffer()))].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    [...new Uint8Array(await crypto.subtle.digest("SHA-256", await new Response(stream).arrayBuffer()))]
+        .map((byte) => byte.toString(16).padStart(2, "0"))
+        .join("");
 
 /** What differs between two archives of the same files, given in another order and made at another moment. */
 async function reproducibilityFaults(archiver: Archiver): Promise<string[]> {
@@ -35,7 +37,7 @@ describe("archiveOfASiteIsReproducible", () => {
             listed.push(`${entry.path} ${entry.type} ${entry.mtime?.getTime() ?? "none"} ${entry.uid ?? 0}`);
             if (entry.type === "File") expect(await entry.text()).toBe(PAGES[entry.path]);
         }
-        expect(listed.map((line) => line.split(" ")[0])).toEqual([
+        expect(listed.map((listedEntry) => listedEntry.split(" ")[0])).toEqual([
             "about/",
             "about/index.html",
             "assets/",
@@ -44,12 +46,17 @@ describe("archiveOfASiteIsReproducible", () => {
             "assets/site.css",
             "index.html",
         ]);
-        for (const line of listed.filter((line) => line.includes(" File "))) expect(line).toMatch(/ File 0 0$/);
+        for (const entry of listed.filter((listedEntry) => listedEntry.includes(" File "))) expect(entry).toMatch(/ File 0 0$/);
     });
 
     test("test_archive_of_a_site_is_reproducible_detects_violation", async () => {
         const keepsTheMoment: Archiver = async (files) =>
-            create({}, await Promise.all(files.map(async (file) => new WriteEntry({ path: file.path, mtime: new Date() }, String(await file.read())))));
+            create(
+                {},
+                await Promise.all(
+                    files.map(async (file) => new WriteEntry({ path: file.path, mtime: new Date() }, String(await file.read()))),
+                ),
+            );
         const faults = await reproducibilityFaults(keepsTheMoment);
         expect(faults).toHaveLength(1);
         expect(faults[0]).toMatch(/digest of the archive changed/);

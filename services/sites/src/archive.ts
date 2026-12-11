@@ -26,7 +26,10 @@ export async function archiveOf(files: readonly SiteFile[]): Promise<ReadableStr
             const file = byPath.get(path);
             if (!file) return new WriteEntry({ ...OWNER, path: `${path}/`, type: "Directory", mode: 0o755 });
             const body = await file.read();
-            return new WriteEntry({ ...OWNER, path, mode: 0o644 }, typeof body === "string" ? new TextEncoder().encode(body) : new Uint8Array(body));
+            return new WriteEntry(
+                { ...OWNER, path, mode: 0o644 },
+                typeof body === "string" ? new TextEncoder().encode(body) : new Uint8Array(body),
+            );
         }),
     );
     return create({ portable: true }, entries);

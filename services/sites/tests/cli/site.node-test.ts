@@ -253,7 +253,8 @@ describe("the actions that call the command", () => {
             assert.match(yaml, /npm ci --omit=dev/);
             const called = [...yaml.matchAll(/(?:site\.ts|\$site)"? (\w+)/g)].map((match) => match[1] as string);
             assert.ok(called.length > 0);
-            for (const command of called) assert.ok(["archive", "check", "publish", "rollback", "status", "versions"].includes(command), command);
+            for (const command of called)
+                assert.ok(["archive", "check", "publish", "rollback", "status", "versions"].includes(command), command);
         });
     }
 
@@ -261,7 +262,8 @@ describe("the actions that call the command", () => {
         for (const file of actions) {
             const yaml = text(file);
             assert.doesNotMatch(yaml, /run: [|>]/, file);
-            for (const [, line] of yaml.matchAll(/run: (.*)/g)) assert.doesNotMatch(line ?? "", /;|&&|\|\||\bif\b|python|curl|tar /, `${file}: ${line}`);
+            for (const [, line] of yaml.matchAll(/run: (.*)/g))
+                assert.doesNotMatch(line ?? "", /;|&&|\|\||\bif\b|python|curl|tar /, `${file}: ${line}`);
         }
     });
 });
