@@ -10,7 +10,8 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: services
   providesApis:
     - build-cache-credentials
   consumesApis:
@@ -29,5 +30,6 @@ metadata:
 spec:
   type: http
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: services
   definition: POST /credentials with a bearer token of an allowed writer (writers.json).

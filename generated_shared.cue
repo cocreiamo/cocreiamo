@@ -24,6 +24,7 @@ generated: "shared/core/src/generated/facts.ts": {
 		notFromAFork:           facts.notFromAFork
 		flow:                   facts.flow
 		providers:              facts.providers
+		catalog:                facts.catalog
 		// The workflows whose completed run on main is a deployment, which the DORA measures read: the apply of the
 		// platform and the deploy of each Worker.
 		deployWorkflows: list.Concat([["apply"], [for name, _ in pipeline.deployWorkflows {"deploy-\(name)"}]])

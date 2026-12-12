@@ -9,7 +9,8 @@ metadata:
 spec:
   type: infrastructure
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: infrastructure
   providesApis:
     - platform-bindings
 ---
@@ -24,5 +25,6 @@ metadata:
 spec:
   type: platform-resources
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: infrastructure
   definition: What each unit creates is what services/*/wrangler.jsonc names; the Workers' binding tests declare the other side.

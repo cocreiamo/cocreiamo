@@ -1,0 +1,36 @@
+# The shared folder in the Backstage descriptor format: the code every other folder's checks run on, and the
+# standards. Generated entities (domains, systems, resources) are in catalog/, never here.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shared-core
+  description: The typed core of the checks and generators, with the facts, the requirements model and the command port.
+spec:
+  type: library
+  lifecycle: production
+  owner: founder
+  system: factory
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shared-tools
+  description: The typed commands of the organization run through mise, that is the checks, the generators and the reports.
+spec:
+  type: tool
+  lifecycle: production
+  owner: founder
+  system: factory
+  dependsOn:
+    - component:default/shared-core
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: shared-standards
+  description: The standards, skills, roles, hooks and requirements every agent and every folder obeys.
+spec:
+  type: documentation
+  lifecycle: production
+  owner: founder
+  system: factory

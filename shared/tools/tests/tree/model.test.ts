@@ -412,6 +412,7 @@ const CHECKS: Record<string, readonly string[]> = {
     "mise run schemas:check": [
         "everyConfigurationFileThatIsNotCodeMatchesItsSchema",
     ],
+    "mise run catalog:check": ["everyDeclaredThingHasAnEntryInTheCatalog"],
     "mise run interfaces:check": [
         "everyBoundaryBetweenComponentsIsDeclaredAndHasAContractTest",
     ],

@@ -1,0 +1,11 @@
+# The architecture records in the Backstage descriptor format.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: architecture
+  description: The strategy, capabilities, decisions, compliance reviews and learnings of the organization.
+spec:
+  type: documentation
+  lifecycle: production
+  owner: founder
+  system: factory

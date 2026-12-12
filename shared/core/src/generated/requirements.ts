@@ -294,6 +294,7 @@ export type RequirementName =
     | "everyConcernIsFramedByARequirement"
     | "everyConfigurationFileThatIsNotCodeMatchesItsSchema"
     | "everyDeadlineOfASchemaIsReadByAnAdapterOfTheDueScan"
+    | "everyDeclaredThingHasAnEntryInTheCatalog"
     | "everyDependencyPinned"
     | "everyFileHasTypeAndCacheRule"
     | "everyFileLicensed"
