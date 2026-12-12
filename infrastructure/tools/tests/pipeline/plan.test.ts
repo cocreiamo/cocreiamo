@@ -30,7 +30,9 @@ const NO_CHANGE = {
     ],
 };
 
-const dependencies = (apps = { code: 0, lines: ["no App"] }): PlanDependencies => ({
+const dependencies = (
+    apps = { code: 0, lines: ["no App"] },
+): PlanDependencies => ({
     apps: () => Promise.resolve(apps),
     classify: () => 0,
     diagnostics: () => 0,

@@ -33,7 +33,9 @@ export async function readIdentity(
     const body = (await answer.json()) as { payload?: { data?: unknown } };
     const data = body.payload?.data;
     const identity =
-        typeof data === "string" ? Buffer.from(data, "base64") : Buffer.alloc(0);
+        typeof data === "string"
+            ? Buffer.from(data, "base64")
+            : Buffer.alloc(0);
     if (identity.length === 0)
         throw new Error(`the secret ${secret.secret} holds no identity`);
     return identity;

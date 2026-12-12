@@ -29,11 +29,55 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+      - uses: ./.github/actions/install-tools
         with:
-          version: 2026.11.16
-          working_directory: shared
-          cache: false
+          folder: .
+          mise-version: 2026.11.16
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
+        id: npm-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/tflint-plugins
+          key: tflint-rulesets-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/.tflint.hcl') }}
+        id: tflint-rulesets-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/plugins
+          key: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/**/.terraform.lock.hcl') }}
+          restore-keys: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-
+        id: opentofu-providers-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/cue
+          key: cue-modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('cue.mod/module.cue') }}
+        id: cue-modules-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: trivy-${{ runner.os }}-${{ runner.arch }}-restore-drill-${{ github.sha }}
+          restore-keys: |
+            trivy-${{ runner.os }}-${{ runner.arch }}-restore-drill-
+        id: trivy-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel-repo
+          key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock') }}
+          restore-keys: bazel-repo-${{ runner.os }}-${{ runner.arch }}-
+        id: bazel-repo-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-restore-drill-${{ github.sha }}
+          restore-keys: |
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-restore-drill-
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-
+        id: bazel-disk-restore
       - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           workload_identity_provider: ${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}
@@ -48,6 +92,50 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: mise run //shared:github:check-restore-drill
+      - if: success() && steps.npm-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: ${{ steps.npm-restore.outputs.cache-primary-key }}
+        id: npm-save
+      - if: success() && steps.tflint-rulesets-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/tflint-plugins
+          key: ${{ steps.tflint-rulesets-restore.outputs.cache-primary-key }}
+        id: tflint-rulesets-save
+      - if: success() && steps.opentofu-providers-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/plugins
+          key: ${{ steps.opentofu-providers-restore.outputs.cache-primary-key }}
+        id: opentofu-providers-save
+      - if: success() && steps.cue-modules-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/cue
+          key: ${{ steps.cue-modules-restore.outputs.cache-primary-key }}
+        id: cue-modules-save
+      - if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: ${{ steps.trivy-restore.outputs.cache-primary-key }}
+        id: trivy-save
+      - if: success() && steps.bazel-repo-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel-repo
+          key: ${{ steps.bazel-repo-restore.outputs.cache-primary-key }}
+        id: bazel-repo-save
+      - if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: ${{ steps.bazel-disk-restore.outputs.cache-primary-key }}
+        id: bazel-disk-save
   report:
     name: Record the failure
     if: always() && needs.drill.result == 'failure'
@@ -71,6 +159,51 @@ jobs:
         with:
           folder: .
           mise-version: 2026.11.16
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
+        id: npm-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/tflint-plugins
+          key: tflint-rulesets-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/.tflint.hcl') }}
+        id: tflint-rulesets-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/plugins
+          key: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/**/.terraform.lock.hcl') }}
+          restore-keys: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-
+        id: opentofu-providers-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/cue
+          key: cue-modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('cue.mod/module.cue') }}
+        id: cue-modules-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: trivy-${{ runner.os }}-${{ runner.arch }}-restore-drill-report-${{ github.sha }}
+          restore-keys: |
+            trivy-${{ runner.os }}-${{ runner.arch }}-restore-drill-report-
+        id: trivy-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel-repo
+          key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock') }}
+          restore-keys: bazel-repo-${{ runner.os }}-${{ runner.arch }}-
+        id: bazel-repo-restore
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-restore-drill-report-${{ github.sha }}
+          restore-keys: |
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-restore-drill-report-
+            bazel-disk-${{ runner.os }}-${{ runner.arch }}-
+        id: bazel-disk-restore
       - name: Take the record of the open pull request
         env:
           BRANCH: restore-drill/open
@@ -105,6 +238,50 @@ jobs:
             The weekly restore drill could not open and check the latest stored backup. The record `${{ steps.record.outputs.record }}` names it; the run is ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}.
 
             While this pull request is open, the drill updates it and opens no other.
+      - if: success() && steps.npm-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.npm
+          key: ${{ steps.npm-restore.outputs.cache-primary-key }}
+        id: npm-save
+      - if: success() && steps.tflint-rulesets-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/tflint-plugins
+          key: ${{ steps.tflint-rulesets-restore.outputs.cache-primary-key }}
+        id: tflint-rulesets-save
+      - if: success() && steps.opentofu-providers-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: infrastructure/.cache/plugins
+          key: ${{ steps.opentofu-providers-restore.outputs.cache-primary-key }}
+        id: opentofu-providers-save
+      - if: success() && steps.cue-modules-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/cue
+          key: ${{ steps.cue-modules-restore.outputs.cache-primary-key }}
+        id: cue-modules-save
+      - if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/trivy
+          key: ${{ steps.trivy-restore.outputs.cache-primary-key }}
+        id: trivy-save
+      - if: success() && steps.bazel-repo-restore.outputs.cache-hit != 'true' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/bazel-repo
+          key: ${{ steps.bazel-repo-restore.outputs.cache-primary-key }}
+        id: bazel-repo-save
+      - if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/bazel/disk
+            ~/.cache/bazelisk
+          key: ${{ steps.bazel-disk-restore.outputs.cache-primary-key }}
+        id: bazel-disk-save
 defaults:
   run:
     shell: bash

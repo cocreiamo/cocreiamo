@@ -80,14 +80,15 @@ ciWorkflow: #Workflow & {
 			with: {
 				folder:            "."
 				task:              "affected:test"
+				"read-token":      true
 				"test-results":    "bazel"
 				arguments:         "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} ${{ needs.changes.outputs.tests }}"
 				"timeout-minutes": 30
 			}
 		}
 		// What spans the folders: licences, secrets, workflows, the generated files, the root files.
-		root:            #Check & {"when": fullRun, with: {folder: ".", task: "root:check", "timeout-minutes": 10}}
-		links:           #Check & {"when": fullRun, with: {folder: ".", task: "links:check", "timeout-minutes": 10}}
+		root:            #Check & {"when": fullRun, with: {folder: ".", "read-token": true, task: "root:check", "timeout-minutes": 10}}
+		links:           #Check & {"when": fullRun, with: {folder: ".", "read-token": true, task: "links:check", "timeout-minutes": 10}}
 		vulnerabilities: #Check & {"when": fullRun, with: {folder: ".", task: "vulnerabilities:scan", "timeout-minutes": 15}}
 		// The checks of each affected component that are not yet Bazel targets: the model, the lint, the trace. A folder with the task `static:check` (shared/) runs only those here; its tests are `whole-tree`.
 		folders: #Check & {
@@ -97,6 +98,7 @@ ciWorkflow: #Workflow & {
 			with: {
 				folder:               "${{ matrix.folder }}"
 				task:                 "${{ matrix.task }}"
+				"read-token":         true
 				"cache-path":         "shared/.cache/sysml-pilot"
 				"cache-key-variable": "SYSML_PILOT_VERSION"
 				"timeout-minutes":    _folderMinutes

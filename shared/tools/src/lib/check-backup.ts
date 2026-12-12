@@ -13,7 +13,10 @@ import {
 } from "./backup.ts";
 import { type R2, rclone, remote } from "./r2.ts";
 
-export type Restore = { readonly identityFile?: string; readonly work: string } & (
+export type Restore = {
+    readonly identityFile?: string;
+    readonly work: string;
+} & (
     | { readonly from: "bucket"; readonly r2: R2 }
     | { readonly from: "folder"; readonly directory: string }
 );
@@ -28,7 +31,8 @@ export function restoreAndCheck(restore: Restore): string {
         const latest = latestPrefix(
             rclone(r2, ["lsf", "--dirs-only", remote(r2, "github/")]),
         );
-        if (latest === undefined) throw new Error("no backup found in the bucket");
+        if (latest === undefined)
+            throw new Error("no backup found in the bucket");
         day = `github/${latest}`;
         console.log(`checking ${day}`);
         directory = join(restore.work, "download");

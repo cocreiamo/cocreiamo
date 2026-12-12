@@ -17,7 +17,8 @@ const isMapping = (value: unknown): value is Mapping =>
     typeof value === "object" && value !== null && !Array.isArray(value);
 
 const LOCAL_WORKFLOW = /^\.\/\.github\/workflows\/([^/]+\.ya?ml)$/;
-const JOB_TOKEN = /\$\{\{\s*(github\.token|secrets\.GITHUB_TOKEN)\s*\}\}/;
+const JOB_TOKEN =
+    /\$\{\{\s*(?:inputs\.([\w-]+)\s*&&\s*)?(?:github\.token|secrets\.GITHUB_TOKEN)\b/;
 
 function mapping(value: unknown): Mapping {
     return isMapping(value) ? value : {};
@@ -32,19 +33,28 @@ function matrixSize(job: Mapping): number {
     return size;
 }
 
-function passesJobToken(value: unknown): boolean {
-    if (typeof value === "string") return JOB_TOKEN.test(value);
-    if (Array.isArray(value)) return value.some(passesJobToken);
-    return isMapping(value) && Object.values(value).some(passesJobToken);
+/** Whether a value hands the job token to a step; a token behind `inputs.<name> &&` only when the caller sets that input. */
+function passesJobToken(value: unknown, inputs: Mapping): boolean {
+    if (typeof value === "string") {
+        const found = JOB_TOKEN.exec(value);
+        if (found === null) return false;
+        return found[1] === undefined || inputs[found[1]] === true;
+    }
+    const inner = Array.isArray(value) ? value : Object.values(mapping(value));
+    return inner.some((v) => passesJobToken(v, inputs));
 }
 
 /** Whether a step asks the API with the job's token: it uses a declared action, or hands the token to what it runs. */
-function stepAsksTheApi(step: Mapping, actions: ReadonlySet<string>): boolean {
+function stepAsksTheApi(
+    step: Mapping,
+    actions: ReadonlySet<string>,
+    inputs: Mapping,
+): boolean {
     const uses = typeof step["uses"] === "string" ? step["uses"].trim() : "";
     return (
         actions.has(uses) ||
-        passesJobToken(step["env"]) ||
-        passesJobToken(step["with"])
+        passesJobToken(step["env"], inputs) ||
+        passesJobToken(step["with"], inputs)
     );
 }
 
@@ -53,6 +63,7 @@ function jobCost(
     workflows: ReadonlyMap<string, Mapping>,
     actions: ReadonlySet<string>,
     seen: readonly string[],
+    inputs: Mapping,
 ): number {
     const called = LOCAL_WORKFLOW.exec(
         typeof job["uses"] === "string" ? job["uses"] : "",
@@ -62,13 +73,21 @@ function jobCost(
         const callee = workflows.get(called);
         if (callee === undefined || seen.includes(called)) return 0;
         return (
-            size * workflowCost(callee, workflows, actions, [...seen, called])
+            size *
+            workflowCost(
+                callee,
+                workflows,
+                actions,
+                [...seen, called],
+                mapping(job["with"]),
+            )
         );
     }
     const steps = Array.isArray(job["steps"]) ? job["steps"] : [];
     return (
         size *
-        steps.filter((s) => isMapping(s) && stepAsksTheApi(s, actions)).length
+        steps.filter((s) => isMapping(s) && stepAsksTheApi(s, actions, inputs))
+            .length
     );
 }
 
@@ -77,9 +96,10 @@ function workflowCost(
     workflows: ReadonlyMap<string, Mapping>,
     actions: ReadonlySet<string>,
     seen: readonly string[],
+    inputs: Mapping = {},
 ): number {
     return Object.values(mapping(workflow["jobs"]))
-        .map((job) => jobCost(mapping(job), workflows, actions, seen))
+        .map((job) => jobCost(mapping(job), workflows, actions, seen, inputs))
         .reduce((sum, n) => sum + n, 0);
 }
 

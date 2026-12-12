@@ -62,8 +62,6 @@ jobs:
       task: //shared:components:show
       arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} --tests
       write-output: true
-    secrets:
-      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   affected:
     needs:
       - changes
@@ -76,10 +74,9 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: affected:test
+      read-token: true
       test-results: bazel
       arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} ${{ needs.changes.outputs.tests }}
-    secrets:
-      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   root:
     if: github.event_name != 'pull_request' || github.base_ref == 'main'
     permissions:
@@ -90,9 +87,8 @@ jobs:
       timeout-minutes: 10
       mise-version: 2026.11.16
       folder: .
+      read-token: true
       task: root:check
-    secrets:
-      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   links:
     if: github.event_name != 'pull_request' || github.base_ref == 'main'
     permissions:
@@ -103,9 +99,8 @@ jobs:
       timeout-minutes: 10
       mise-version: 2026.11.16
       folder: .
+      read-token: true
       task: links:check
-    secrets:
-      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   vulnerabilities:
     if: github.event_name != 'pull_request' || github.base_ref == 'main'
     permissions:
@@ -117,8 +112,6 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: vulnerabilities:scan
-    secrets:
-      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
   folders:
     if: needs.changes.outputs.components != '[]'
     needs:
@@ -132,10 +125,9 @@ jobs:
       mise-version: 2026.11.16
       folder: ${{ matrix.folder }}
       task: ${{ matrix.task }}
+      read-token: true
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
-    secrets:
-      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
     strategy:
       fail-fast: false
       matrix:
@@ -154,8 +146,6 @@ jobs:
       test-results: junit
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
-    secrets:
-      TRUNK_API_KEY: ${{ secrets.TRUNK_API_KEY }}
     strategy:
       fail-fast: false
       matrix:

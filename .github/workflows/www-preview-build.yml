@@ -6,10 +6,15 @@
 name: Preview build of www
 on:
   pull_request:
+    branches:
+      - main
     paths:
       - www/**
 permissions:
   contents: read
+concurrency:
+  group: www-preview-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 jobs:
   build:
     name: Build the preview
@@ -17,9 +22,6 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-    concurrency:
-      group: www-preview-build-${{ github.event.pull_request.number }}
-      cancel-in-progress: true
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:

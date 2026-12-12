@@ -1,8 +1,14 @@
 package pipeline
 
-import "cocreiamo.dev/monorepo/shared/ci"
+import (
+	"list"
+
+	"cocreiamo.dev/monorepo/shared/ci"
+)
 
 _concurrencyByRequest: ci.#Concurrency & {cancelInProgress: "${{ github.event_name == 'pull_request' }}"}
+
+_flowDownloads: #Downloads & {scope: "flow"}
 
 workflows: "pull-request": pullRequestWorkflow
 
@@ -37,12 +43,13 @@ pullRequestWorkflow: #Workflow & {
 			name:           "Flow: base and work in progress"
 			timeoutMinutes: 5
 			permissions:    {contents: "read", "pull-requests": "read"}
-			steps: [
+			steps: list.Concat([[
 				harden,
 				#Use & {"if": _isPullRequest, uses: actions.checkout.uses, with: {"persist-credentials": false, "fetch-depth": 0, filter: "blob:none"}},
 				installTools.root & {"if": _isPullRequest},
+			], _flowDownloads.restore, [
 				#Run & {"if": _isPullRequest, env: GH_TOKEN: "${{ github.token }}", run: "mise run //shared:flow:check"},
-			]
+			], _flowDownloads.save])
 		}
 	}
 }

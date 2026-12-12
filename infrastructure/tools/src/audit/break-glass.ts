@@ -11,7 +11,10 @@ import { names } from "../generated/names.ts";
 import { type Context, finish, writeOutput } from "../pipeline/context.ts";
 import { credentials, githubToken, signIn } from "../pipeline/lib.ts";
 
-export const REPOSITORIES = [names.workerRepository, names.privateRepository] as const;
+export const REPOSITORIES = [
+    names.workerRepository,
+    names.privateRepository,
+] as const;
 export const AUDIT_ACTIONS = [
     "protected_branch.policy_override",
     "repository_ruleset.create",
@@ -47,22 +50,33 @@ export class Unread extends Error {}
 const listOf = (source: string, value: unknown): Record<string, unknown>[] => {
     if (!Array.isArray(value)) throw new Unread(`${source}: not a list`);
     return value.filter(
-        (v): v is Record<string, unknown> => v !== null && typeof v === "object",
+        (v): v is Record<string, unknown> =>
+            v !== null && typeof v === "object",
     );
 };
 const text = (value: unknown, otherwise: string): string =>
-    typeof value === "string" || typeof value === "number" ? String(value) : otherwise;
+    typeof value === "string" || typeof value === "number"
+        ? String(value)
+        : otherwise;
 const instant = (source: string, value: unknown): Date => {
     const when =
         typeof value === "number" ? new Date(value) : new Date(text(value, ""));
-    if (Number.isNaN(when.getTime())) throw new Unread(`${source}: an entry has no time`);
+    if (Number.isNaN(when.getTime()))
+        throw new Unread(`${source}: an entry has no time`);
     return when;
 };
 
-export function suiteFindings(repository: string, suites: unknown, since: Date): Finding[] {
+export function suiteFindings(
+    repository: string,
+    suites: unknown,
+    since: Date,
+): Finding[] {
     const source = `rule suites of ${repository}`;
     return listOf(source, suites)
-        .filter((s) => s["result"] === "bypass" || s["evaluation_result"] === "bypass")
+        .filter(
+            (s) =>
+                s["result"] === "bypass" || s["evaluation_result"] === "bypass",
+        )
         .map((s) => ({
             kind: "a rule was bypassed",
             when: instant(source, s["pushed_at"]),
@@ -71,7 +85,11 @@ export function suiteFindings(repository: string, suites: unknown, since: Date):
         .filter((f) => f.when >= since);
 }
 
-export function auditFindings(action: AuditAction, entries: unknown, since: Date): Finding[] {
+export function auditFindings(
+    action: AuditAction,
+    entries: unknown,
+    since: Date,
+): Finding[] {
     const source = `audit log, ${action}`;
     return listOf(source, entries)
         .filter(
@@ -93,7 +111,10 @@ export function auditFindings(action: AuditAction, entries: unknown, since: Date
 export function pamFindings(entries: unknown, since: Date): Finding[] {
     const found: Finding[] = [];
     for (const entry of listOf("access manager log", entries)) {
-        const payload = (entry["protoPayload"] ?? {}) as Record<string, unknown>;
+        const payload = (entry["protoPayload"] ?? {}) as Record<
+            string,
+            unknown
+        >;
         const kind = PAM_METHODS[text(payload["methodName"], "")];
         if (kind === undefined) continue;
         const when = instant("access manager log", entry["timestamp"]);
@@ -115,17 +136,20 @@ export function collect(sources: Sources, now: Date, hours: number): Finding[] {
     const since = new Date(now.getTime() - hours * 3_600_000);
     const found = [
         ...REPOSITORIES.flatMap((r) => {
-            if (!(r in sources.suites)) throw new Unread(`rule suites of ${r}: not read`);
+            if (!(r in sources.suites))
+                throw new Unread(`rule suites of ${r}: not read`);
             return suiteFindings(r, sources.suites[r], since);
         }),
         ...AUDIT_ACTIONS.flatMap((a) => {
-            if (!(a in sources.audit)) throw new Unread(`audit log, ${a}: not read`);
+            if (!(a in sources.audit))
+                throw new Unread(`audit log, ${a}: not read`);
             return auditFindings(a, sources.audit[a], since);
         }),
         ...pamFindings(sources.pam, since),
     ];
     return found.toSorted(
-        (a, b) => a.when.getTime() - b.when.getTime() || a.what.localeCompare(b.what),
+        (a, b) =>
+            a.when.getTime() - b.when.getTime() || a.what.localeCompare(b.what),
     );
 }
 
@@ -141,7 +165,10 @@ export function record(
     if (found.length === 0) return undefined;
     const id = `${day}-the-break-glass-of-the-owners-was-used`;
     const lines = found
-        .map((f, n) => `${String(n + 1)}. ${minute(f.when)}: ${f.kind}: ${f.what}.`)
+        .map(
+            (f, n) =>
+                `${String(n + 1)}. ${minute(f.when)}: ${f.kind}: ${f.what}.`,
+        )
         .join("\n");
     return {
         file: `${id}.md`,
@@ -184,21 +211,32 @@ Done when an owner has written in the Log, for each use, one of: a drill (archit
 }
 
 /** A read of one source: a refusal names the source and never the answer. */
-export type Read = (source: string, url: string, init?: RequestInit) => Promise<unknown>;
+export type Read = (
+    source: string,
+    url: string,
+    init?: RequestInit,
+) => Promise<unknown>;
 
-export function reader(fetcher: typeof fetch, headers: (url: string) => Record<string, string>): Read {
+export function reader(
+    fetcher: typeof fetch,
+    headers: (url: string) => Record<string, string>,
+): Read {
     return async (source, url, init = {}) => {
         let answer: Response;
         try {
             answer = await fetcher(url, {
                 ...init,
-                headers: { ...headers(url), ...(init.headers as Record<string, string> | undefined) },
+                headers: {
+                    ...headers(url),
+                    ...(init.headers as Record<string, string> | undefined),
+                },
                 signal: AbortSignal.timeout(30_000),
             });
         } catch {
             throw new Unread(`${source}: no answer`);
         }
-        if (!answer.ok) throw new Unread(`${source}: status ${String(answer.status)}`);
+        if (!answer.ok)
+            throw new Unread(`${source}: status ${String(answer.status)}`);
         return (await answer.json()) as unknown;
     };
 }
@@ -210,7 +248,11 @@ export interface Where {
 }
 
 /** Reads the three sources of the last two days. */
-export async function readSources(read: Read, where: Where, now: Date): Promise<Sources> {
+export async function readSources(
+    read: Read,
+    where: Where,
+    now: Date,
+): Promise<Sources> {
     const suites: Record<string, unknown> = {};
     for (const repository of REPOSITORIES)
         suites[repository] = await read(
@@ -269,7 +311,10 @@ export function checkBreakGlass(
             read ??
             reader(context.fetch, (url) =>
                 url.startsWith("https://api.github.com/")
-                    ? { Authorization: `Bearer ${github}`, Accept: "application/vnd.github+json" }
+                    ? {
+                          Authorization: `Bearer ${github}`,
+                          Accept: "application/vnd.github+json",
+                      }
                     : { Authorization: `Bearer ${cloud}` },
             );
         const now = context.now();
@@ -278,7 +323,11 @@ export function checkBreakGlass(
             found = collect(
                 await readSources(
                     reading,
-                    { organization: "cocreiamo", project: "cocreiamo-infrastructure", location: "eu" },
+                    {
+                        organization: "cocreiamo",
+                        project: "cocreiamo-infrastructure",
+                        location: "eu",
+                    },
                     now,
                 ),
                 now,
@@ -292,12 +341,20 @@ export function checkBreakGlass(
         context.out(
             `the last ${String(options.hours)} hours hold ${String(found.length)} uses of the break-glass`,
         );
-        const written = record(found, now.toISOString().slice(0, 10), options.run, now);
+        const written = record(
+            found,
+            now.toISOString().slice(0, 10),
+            options.run,
+            now,
+        );
         if (written !== undefined) {
             mkdirSync(options.records, { recursive: true });
             writeFileSync(join(options.records, written.file), written.text);
         }
-        writeOutput(context, `found=${written === undefined ? "false" : "true"}`);
+        writeOutput(
+            context,
+            `found=${written === undefined ? "false" : "true"}`,
+        );
         return 0;
     });
 }

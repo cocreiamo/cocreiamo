@@ -105,7 +105,8 @@ describe("the comments of a file", () => {
     });
 
     test("the syntaxes come from the name, the suffix or the shebang, and a file of no known kind is not read", () => {
-        expect(syntaxesOf("x.ts", "")).toContain("slash");
+        expect(syntaxesOf("x.js", "")).toContain("slash");
+        expect(syntaxesOf("x.ts", "")).toBeNull();
         expect(syntaxesOf("x.py", "")).toContain("hash");
         expect(syntaxesOf("run", "#!/bin/sh\n")).toEqual(["hash"]);
         expect(syntaxesOf("run", "plain")).toBeNull();

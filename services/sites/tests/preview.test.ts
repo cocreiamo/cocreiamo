@@ -40,7 +40,16 @@ async function previewNameViolations(asking: Ask): Promise<string[]> {
     const out: string[] = [];
     if ((await (await asking(`pr-12.${PREVIEW}`)).text()) !== "twelve") out.push("the preview is not served at its name");
     if ((await (await asking(LIVE)).text()) !== "live") out.push("the live name does not serve the live site");
-    for (const host of [`pr-12.${LIVE}`, PREVIEW, `main.${PREVIEW}`, `pr-0.${PREVIEW}`, `pr-012.${PREVIEW}`, `pr-12x.${PREVIEW}`, `pr-12.other.${PREVIEW}`, "decoy.example"]) {
+    for (const host of [
+        `pr-12.${LIVE}`,
+        PREVIEW,
+        `main.${PREVIEW}`,
+        `pr-0.${PREVIEW}`,
+        `pr-012.${PREVIEW}`,
+        `pr-12x.${PREVIEW}`,
+        `pr-12.other.${PREVIEW}`,
+        "decoy.example",
+    ]) {
         const response = await asking(host);
         if (response.status !== 404 || (await response.text()) === "twelve") out.push(`${host} answers what is not its own`);
     }
@@ -142,7 +151,8 @@ describe("a preview of a pull request", () => {
 
     test("test_a_preview_answers_only_at_a_preview_name_read_strictly", () => {
         expect(previewName("pr-7.preview.example.com")).toEqual({ number: 7, host: "preview.example.com" });
-        for (const name of ["pr-7", "pr-.a.b", "pr-07.a.b", "pr-1234567890.a.b", "x.a.b", ".a", "PR-1.a.b"]) expect(previewName(name), name).toBeNull();
+        for (const name of ["pr-7", "pr-.a.b", "pr-07.a.b", "pr-1234567890.a.b", "x.a.b", ".a", "PR-1.a.b"])
+            expect(previewName(name), name).toBeNull();
     });
 
     test("test_a_preview_expires_by_the_time_its_version_names", () => {

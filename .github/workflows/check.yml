@@ -10,9 +10,6 @@
 name: Check
 on:
   workflow_call:
-    secrets:
-      TRUNK_API_KEY:
-        required: true
     inputs:
       timeout-minutes:
         default: 360
@@ -61,6 +58,11 @@ on:
         default: ""
         description: "The test results the task writes, uploaded to Trunk Flaky Tests: `junit` (Vitest), `bazel` (the build event file of Bazel), or empty for a task that is not only tests"
         type: string
+        required: false
+      read-token:
+        default: false
+        description: "Whether the task is given the job token, to read GitHub: only a task that downloads from it or asks it; each such job costs the budget of the GitHub API"
+        type: boolean
         required: false
     outputs:
       components:
@@ -155,7 +157,7 @@ jobs:
           WRITE_OUTPUT: ${{ inputs.write-output }}
           TASK: ${{ inputs.task }}
           ARGUMENTS: ${{ inputs.arguments }}
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ inputs.read-token && github.token || '' }}
         working-directory: ${{ inputs.folder }}
         run: mise run //:ci:run
         id: task
@@ -169,7 +171,7 @@ jobs:
         with:
           org-slug: cocreiamo
           test-collection-id: ""
-          token: ${{ secrets.TRUNK_API_KEY }}
+          token: ""
           junit-paths: ${{ inputs.test-results == 'junit' && format('{0}/.cache/test-results/*.xml', github.workspace) || '' }}
           bazel-bep-path: ${{ inputs.test-results == 'bazel' && format('{0}/.cache/test-results/bazel.json', github.workspace) || '' }}
           previous-step-outcome: ${{ steps.task.outcome }}

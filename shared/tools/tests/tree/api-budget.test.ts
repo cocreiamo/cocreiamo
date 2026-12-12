@@ -93,3 +93,20 @@ test("CodeQL analyses the languages of the files a change touches", () => {
     expect(changedCodeqlLanguages(all, "unknown")).toEqual(all);
     expect(changedCodeqlLanguages(all, ["third_party/x/a.ts"])).toEqual([]);
 });
+
+test("a token behind an input costs only the callers that set the input", () => {
+    const texts = (ask: boolean): Map<string, string> =>
+        new Map([
+            [
+                "ci.yml",
+                `on: {pull_request: {}}\nconcurrency: {group: ci, cancel-in-progress: true}\njobs:\n  a:\n    uses: ./.github/workflows/check.yml\n    with: {read-token: ${String(ask)}}\n`,
+            ],
+            [
+                "check.yml",
+                "on: {workflow_call: {}}\njobs:\n  c:\n    steps:\n      - env:\n          GITHUB_TOKEN: ${{ inputs.read-token && github.token || '' }}\n",
+            ],
+        ]);
+    const nothing = { actions: [], budget: 0 };
+    expect(apiBudgetFaults(texts(false), nothing)).toEqual([]);
+    expect(apiBudgetFaults(texts(true), nothing)).toHaveLength(1);
+});

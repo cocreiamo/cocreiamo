@@ -276,7 +276,12 @@ describe("preview", () => {
             file,
             JSON.stringify({
                 repository: { full_name: "cocreiamo/cocreiamo", default_branch: "main" },
-                workflow_run: { conclusion: "success", event: "pull_request", head_repository: { full_name: head }, pull_requests: [{ number }] },
+                workflow_run: {
+                    conclusion: "success",
+                    event: "pull_request",
+                    head_repository: { full_name: head },
+                    pull_requests: [{ number }],
+                },
             }),
         );
         return file;

@@ -70,12 +70,12 @@ pointer.
   bucket is the live one.
 - The Worker serves `pr-<number>.<preview host>` when the list of sites holds
   the preview host with `{"binding": "<preview binding>", "preview": true,
-  "days": 14}`, written by the same unit. A name the list holds is served as
+"days": 14}`, written by the same unit. A name the list holds is served as
   before, and a preview host is never served as a site; the preview is looked
   up only for a name the list does not hold, so a request to a live name
   costs what it cost.
 - Every response at the name of a preview carries `X-Robots-Tag: noindex,
-  nofollow`.
+nofollow`.
 - A preview expires: the lifecycle of the preview bucket removes objects after
   14 days, and the Worker answers 410 for a version published longer ago than
   the days of its entry, or whose name does not tell when.

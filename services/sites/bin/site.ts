@@ -145,7 +145,8 @@ try {
                 const done = await publish(prefixed(r2(), previewPrefix(run.publish)), { version: now(), files: filesOf(folder), headers });
                 const address = `https://pr-${run.publish}.${host}/`;
                 console.log(`preview: ${address} (${done.version}; not indexed; refused after the days of the preview host)`);
-                if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Preview of pull request ${run.publish}: ${address}\n`);
+                if (process.env.GITHUB_STEP_SUMMARY)
+                    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `Preview of pull request ${run.publish}: ${address}\n`);
             }
         } else {
             const done = await publish(r2(), { version: now(), files: filesOf(folder), headers });

@@ -26,10 +26,10 @@ type Entry = { kind: "live"; binding: string } | { kind: "preview"; binding: str
 
 function entryOf(value: unknown): Entry | null {
     if (typeof value !== "object" || value === null) return null;
-    const { binding, preview, days } = value as { binding?: unknown; preview?: unknown; days?: unknown };
+    const { binding, preview: marked, days } = value as { binding?: unknown; preview?: unknown; days?: unknown };
     if (typeof binding !== "string" || binding === "") return null;
-    if (preview === undefined) return { kind: "live", binding };
-    if (preview === true && typeof days === "number" && Number.isInteger(days) && days > 0) return { kind: "preview", binding, days };
+    if (marked === undefined) return { kind: "live", binding };
+    if (marked === true && typeof days === "number" && Number.isInteger(days) && days > 0) return { kind: "preview", binding, days };
     return null;
 }
 

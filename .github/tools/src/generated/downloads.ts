@@ -40,6 +40,7 @@ export const ciDownloads = {
     defaultBranch: "main",
     fullRun: "github.event_name != 'pull_request' || github.base_ref == 'main'",
     stacked: {
+        "pull-request": ["title", "flow"],
         ci: [
             "required",
             "changes",

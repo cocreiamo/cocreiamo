@@ -1,7 +1,14 @@
 // The weekly restore drill of the backups of the organization.
 package pipeline
 
-import "cocreiamo.dev/monorepo/shared/facts"
+import (
+	"list"
+
+	"cocreiamo.dev/monorepo/shared/facts"
+)
+
+_drillDownloads:  #Downloads & {scope: "restore-drill"}
+_reportDownloads: #Downloads & {scope: "restore-drill-report"}
 
 workflows: "restore-drill": restoreDrillWorkflow
 
@@ -33,10 +40,11 @@ restoreDrillWorkflow: #Workflow & {
 			timeoutMinutes: 60
 			environment:    environmentOf."restore-drill"
 			permissions: {contents: "read", "id-token": "write"}
-			steps: [
+			steps: list.Concat([[
 				harden,
 				checkout,
-				#Use & {uses: actions.miseAction.uses, with: {version: miseVersion, working_directory: "shared", cache: false}},
+				installTools.root,
+			], _drillDownloads.restore, [
 				// The token of the federated identity lasts minutes; no credentials file is written.
 				#Use & {id: "auth", uses: actions.googleAuth.uses, with: {
 					workload_identity_provider: "${{ vars.GOOGLE_WORKLOAD_IDENTITY_PROVIDER }}"
@@ -54,7 +62,7 @@ restoreDrillWorkflow: #Workflow & {
 					}
 					run: "mise run //shared:github:check-restore-drill"
 				},
-			]
+			], _drillDownloads.save])
 		}
 		report: #Job & {
 			name:           "Record the failure"
@@ -63,10 +71,11 @@ restoreDrillWorkflow: #Workflow & {
 			timeoutMinutes: 10
 			environment:    environmentOf.updates
 			permissions: {contents: "read", "pull-requests": "read"}
-			steps: [
+			steps: list.Concat([[
 				harden,
 				_fullCheckout,
 				installTools.root,
+			], _reportDownloads.restore, [
 				// The record the open pull request holds is brought in, so a later failure adds to its Log.
 				#Run & {name: "Take the record of the open pull request", env: {BRANCH: "restore-drill/open", TAKE: "work"}, run: "mise run //:pull-request:fetch"},
 				#Run & {
@@ -90,7 +99,7 @@ restoreDrillWorkflow: #Workflow & {
 						While this pull request is open, the drill updates it and opens no other.
 						"""
 				}},
-			]
+			], _reportDownloads.save])
 		}
 	}
 }

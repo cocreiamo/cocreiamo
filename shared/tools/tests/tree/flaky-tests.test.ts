@@ -49,7 +49,9 @@ function faults(w: Workflows): string[] {
     const found: string[] = [];
     const task = w.steps.find((s) => s.id === "task");
     const upload = w.steps.find((s) => s.uses?.startsWith("trunk-io/"));
-    const gate = w.steps.find((s) => s.run?.startsWith("mise run //:ci:report-failure"));
+    const gate = w.steps.find((s) =>
+        s.run?.startsWith("mise run //:ci:report-failure"),
+    );
     if (!String(task?.["continue-on-error"]).includes("inputs.test-results"))
         found.push("the task fails the job before its results are uploaded");
     if (upload === undefined) found.push("no step uploads the test results");

@@ -10,7 +10,10 @@ export default defineConfig({
             // A test moves the pointer and asks again at once.
             // miniflare takes JSON values; the declaration read from wrangler.jsonc is JSON, typed unknown by the shared helper.
             // The previews are read through the binding the list of the sites names: the tests bind a bucket of their own for it.
-            miniflare: { r2Buckets: ["PREVIEWS_UNDER_TEST"], bindings:{ POINTER_TTL_MS: 0, ...(bindingsOf(import.meta.dirname) as unknown as Record<string, string>) } },
+            miniflare: {
+                r2Buckets: ["PREVIEWS_UNDER_TEST"],
+                bindings: { POINTER_TTL_MS: 0, ...(bindingsOf(import.meta.dirname) as unknown as Record<string, string>) },
+            },
         }),
     ],
     test: {

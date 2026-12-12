@@ -21,8 +21,10 @@ checkReusable: ci.#Reusable & {
 		"cache-key-variable": {type: "string", description: "Name of the cache: the start of its key, as the pinned variable it holds the tool of", default: ""}
 		"timeout-minutes":    {type: "number", description: "The budget of the commit moment on this machine class, in minutes; the job fails beyond it", default: 360}
 		"test-results":       {type: "string", description: "The test results the task writes, uploaded to Trunk Flaky Tests: `junit` (Vitest), `bazel` (the build event file of Bazel), or empty for a task that is not only tests", default: ""}
+		"read-token":         {type: "boolean", description: "Whether the task is given the job token, to read GitHub: only a task that downloads from it or asks it; each such job costs the budget of the GitHub API", default: false}
 	}
-	secrets: {from: "repository", names: facts.secretSets.flakyTestsUpload}
+	// The key of Trunk is asked only once a collection is declared: a check of a pull request holds no secret before.
+	secrets: [if _trunk.testCollection != "" {{from: "repository", names: facts.secretSets.flakyTestsUpload}}, {from: "none", names: []}][0]
 }
 
 // A run on the default branch (a push, or a start by hand from it) is the only one that saves a cache.
@@ -35,6 +37,7 @@ _checkDownloads: #Downloads & {scope: "${{ inputs.folder }}-${{ inputs.task }}"}
 // Where a task that only runs tests writes its results (TEST_RESULTS_DIR, read by the Vitest configuration and by affected:test).
 _testResults: "${{ inputs.test-results != '' && format('{0}/.cache/test-results', github.workspace) || '' }}"
 _trunk:       facts.pullRequestFlow.flakyTests
+_trunkToken:  [if _trunk.testCollection != "" {"${{ secrets.TRUNK_API_KEY }}"}, ""][0]
 
 // The tests are run, their results go to Trunk Flaky Tests, and the job fails when a test failed that Trunk does not hold in quarantine, or the task failed with no test failed (the uploader then returns the status of the task). With no collection declared the upload never runs and a failed task fails the job as before; an upload that fails with the tests green (an outage of Trunk) never fails it.
 _flakyTests: [
@@ -47,7 +50,7 @@ _flakyTests: [
 		with: {
 			"org-slug":              _trunk.orgSlug
 			"test-collection-id":    _trunk.testCollection
-			token:                   "${{ secrets.TRUNK_API_KEY }}"
+			token:                   _trunkToken
 			"junit-paths":           "${{ inputs.test-results == 'junit' && format('{0}/.cache/test-results/*.xml', github.workspace) || '' }}"
 			"bazel-bep-path":        "${{ inputs.test-results == 'bazel' && format('{0}/.cache/test-results/bazel.json', github.workspace) || '' }}"
 			"previous-step-outcome": "${{ steps.task.outcome }}"
@@ -117,7 +120,7 @@ checkWorkflow: #Workflow & {
 					TASK:         "${{ inputs.task }}"
 					ARGUMENTS:    "${{ inputs.arguments }}"
 					// Tools that download from GitHub (the rulesets of tflint) are limited per address without a token, and the shared runners share addresses. This token only reads the repository (the job's permissions).
-					GITHUB_TOKEN: "${{ github.token }}"
+					GITHUB_TOKEN: "${{ inputs.read-token && github.token || '' }}"
 				}
 				"working-directory": "${{ inputs.folder }}"
 				run:                 "mise run //:ci:run"

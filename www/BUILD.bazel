@@ -13,7 +13,7 @@ js_test(
     data = [
         ":files",
         ":node_modules",
-        "//shared/core:process",
+        "//shared/core:sources",
     ],
     entry_point = "test_main.ts",
 )

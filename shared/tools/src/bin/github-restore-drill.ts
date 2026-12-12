@@ -28,8 +28,15 @@ await main(async () => {
     await withIdentity(base, identity, (identityFile, directory) => {
         const work = mkdtempSync(join(directory, "work-"));
         try {
-            const day = restoreAndCheck({ from: "bucket", r2: r2Of(env), identityFile, work });
-            console.log(`${day} opened with the age identity and is restorable`);
+            const day = restoreAndCheck({
+                from: "bucket",
+                r2: r2Of(env),
+                identityFile,
+                work,
+            });
+            console.log(
+                `${day} opened with the age identity and is restorable`,
+            );
         } finally {
             rmSync(work, { recursive: true, force: true });
         }

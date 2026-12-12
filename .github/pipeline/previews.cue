@@ -45,14 +45,14 @@ for id, p in facts.previews {
 			of services/sites). It holds no secret and enters no Environment; the build of a pull request from a fork
 			is never published.
 			"""
-		on: pull_request: paths: ["\(dir)/**"]
+		on: pull_request: intoDefaultBranch & {paths: ["\(dir)/**"]}
 		permissions: contents: "read"
+		concurrency: {group: "\(buildFile)-${{ github.event.pull_request.number }}", cancelInProgress: true}
 		accepts: ["self-repository"]
 		jobs: build: #Job & {
 			name:           "Build the preview"
 			timeoutMinutes: 15
 			permissions: contents: "read"
-			concurrency: {group: "\(buildFile)-${{ github.event.pull_request.number }}", cancelInProgress: true}
 			steps: [
 				harden,
 				#Use & {uses: actions.checkout.uses, with: {"fetch-depth": 0, "persist-credentials": false}},
