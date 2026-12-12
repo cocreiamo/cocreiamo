@@ -18,6 +18,10 @@ links:
   ]
 touches:
   - "architecture/compliance/**"
+value: 5
+time-criticality: 3
+risk-reduction: 5
+size: 2
 ---
 
 # Write the data processing agreement template per client and the Article 30(2) record of processing as processor

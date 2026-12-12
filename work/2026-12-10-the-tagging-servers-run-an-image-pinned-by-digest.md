@@ -14,6 +14,10 @@ outcome: change
 links: []
 touches:
   - "infrastructure/modules/cell/tagging.tf"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 3
 ---
 
 # The tagging servers of the client cells run an image named by its digest

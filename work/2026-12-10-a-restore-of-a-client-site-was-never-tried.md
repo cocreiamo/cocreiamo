@@ -14,6 +14,10 @@ links:
   - "architecture/decisions/2026-12-10-client-sites-never-count-against-the-organization.md"
 touches:
   - "shared/compliance/controls_own.cue"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 3
 ---
 
 # A restore of a client site was never tried

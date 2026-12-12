@@ -14,6 +14,10 @@ links: []
 touches:
   - "infrastructure/names/reality.cue"
   - "infrastructure/tools/src/pipeline/reality.ts"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 3
 ---
 
 # The reverse check lists every kind of Cloudflare and GitHub the code describes

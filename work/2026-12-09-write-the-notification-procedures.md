@@ -18,6 +18,10 @@ links:
   ]
 touches:
   - "architecture/runbooks/**"
+value: 5
+time-criticality: 3
+risk-reduction: 5
+size: 2
 ---
 
 # Write the notification procedures for the CRA and for a personal data breach

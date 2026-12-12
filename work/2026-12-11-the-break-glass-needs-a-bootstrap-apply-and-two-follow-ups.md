@@ -19,6 +19,10 @@ touches:
   - "infrastructure/source-control/rules.tf"
   - "shared/facts/break-glass.cue"
   - "shared/facts/backups.cue"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 3
 ---
 
 # The break-glass and the restore drill need a bootstrap apply and two follow-ups

@@ -14,6 +14,10 @@ links: []
 touches:
   - "infrastructure/modules/cell/tagging.tf"
   - "infrastructure/cells/clients"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 3
 ---
 
 # Everything in the client projects is held by the cell, or turned off

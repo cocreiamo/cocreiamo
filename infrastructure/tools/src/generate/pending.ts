@@ -62,7 +62,7 @@ export function titlesOf(text: string): string[] {
         found.push(m[1] ?? "");
     for (const m of text.matchAll(/\bvariant\(\s*"(test_\w+)"/g))
         found.push(m[1] ?? "", `${m[1] ?? ""}_detects_violation`);
-    for (const m of text.matchAll(/\bfitness\(\s*"(\w+)"/g)) {
+    for (const m of text.matchAll(/\b(?:fitness|verifies)\(\s*"(\w+)"/g)) {
         const name = `test_${snake(m[1] ?? "")}`;
         found.push(name, `${name}_detects_violation`);
     }
