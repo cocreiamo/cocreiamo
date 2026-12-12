@@ -260,6 +260,8 @@ const KEPT_COMPANIONS: Readonly<Record<string, string>> = {
         NOT_MEASURED,
     test_the_founder_preflight_lists_every_step_only_the_founder_can_take_detects_violation:
         NOT_MEASURED,
+    test_every_pull_request_is_queued_by_default_unless_held_detects_violation:
+        NOT_MEASURED,
     test_workflow_shell_holds_no_expression_detects_violation: OUTSIDE,
     test_a_change_that_cannot_be_compared_touches_every_component_detects_violation:
         OUTSIDE,
