@@ -67,6 +67,7 @@ resource "github_actions_organization_permissions" "this" {
       "jdx/mise-action@*",
       "ossf/scorecard-action@*",
       "peter-evans/create-pull-request@*",
+      "peter-evans/enable-pull-request-automerge@*",
       "re-actors/alls-green@*",
       "renovatebot/github-action@*",
       "sigstore/cosign-installer@*",
