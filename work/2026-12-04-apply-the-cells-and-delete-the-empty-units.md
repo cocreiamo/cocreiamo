@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / parent-session from cocreiamo
@@ -34,3 +35,4 @@ Open points the first real plans decide: the import identifiers of the GitHub an
 ## Log
 
 - 2026-12-04T00:00Z created with the pull request of the cells
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, duplicate of `move-the-client-tenants-to-the-private-monorepo`, which stays open), founder's approval of 2026-12-12 («si per tutto come consigli»).

@@ -3,7 +3,8 @@ id: "2026-12-03-infrastructure-applies-the-decisions-on-the-contradictions"
 scope: architecture
 title: "infrastructure applies the decisions on the contradictions"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: author / architecture-contradictions (sonnet)
 priority: low
@@ -33,3 +34,4 @@ Done when each is merged, or recorded as waiting for the server.
 ## Log
 
 - 2026-12-03, author / architecture-contradictions (sonnet) from architecture: created from the resolution of the contradictions (strategy/gap-analysis.md).
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the infrastructure and pipeline decisions behind it changed or its subject is gone), founder's approval of 2026-12-12 («si per tutto come consigli»).

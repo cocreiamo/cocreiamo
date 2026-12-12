@@ -3,7 +3,8 @@ id: "2026-12-09-open-gaps-of-the-12207-and-29148-profiles-have-no-order"
 scope: .
 title: "Eight 29148 gaps and the 12207 profile are open with no order and no owner during the stabilisation period"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: low
@@ -32,3 +33,4 @@ Verified by: `model:matrix` output in the Log; `work:check`.
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity minor
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder wants minimal requirements; the profiles are not kept), founder's approval of 2026-12-12 («si per tutto come consigli»).

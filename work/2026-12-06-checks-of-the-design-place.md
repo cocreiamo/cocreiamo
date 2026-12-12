@@ -3,7 +3,8 @@ id: "2026-12-06-checks-of-the-design-place"
 scope: architecture
 title: "Check the allocation of requirements to the design of a folder"
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: author / close-the-12207-profile (opus)
 priority: low
@@ -24,3 +25,4 @@ Condition to start: the first `model/design/` is created, and the requirements m
 ## Log
 
 - 2026-12-06, author / close-the-12207-profile (opus): opened as the part of a gap of the 12207 profile that can be done only once the thing it needs exists. Until it is done, `conformanceByProfile` stays unsatisfied for the clauses named.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder wants minimal requirements), founder's approval of 2026-12-12 («si per tutto come consigli»).

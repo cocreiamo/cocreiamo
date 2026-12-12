@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -27,3 +28,4 @@ Fill the passing level of the Best Practices badge from the gap report of 2026-1
 
 - 2026-12-04T06:00Z opened by copilot / parent-session (opus) from the external checklists gap report
 - 2026-12-09T00:00Z platform / audit-shared-ci (opus): Scorecard of cocreiamo/cocreiamo reads CII-Best-Practices 0 and an overall 5.7; the exceptions and the OSPS Baseline level 1 are in work/2026-12-09-scorecard-5-7-and-the-osps-baseline-level-1-have-no-owner.md.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

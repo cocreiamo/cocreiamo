@@ -3,7 +3,8 @@ id: "2026-12-03-reverse-extraction-of-implied-requirements"
 scope: architecture
 title: "Reverse extraction of the requirements that are implied and not written"
 type: work-item
-state: in-progress
+state: dropped
+closed: "2026-12-12"
 owner: founder
 assignee: copilot / cocreiamo (sonnet)
 author: coordinator
@@ -57,3 +58,4 @@ The technology skills (`using-keycloak`, `using-openbao`, `using-postgresql-oaut
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: created from the founder's words on the migration plan.
 - 2026-12-06, lane 4c (sonnet) from cocreiamo: backward extraction for the platform and shared parts. The skills of `shared/skills/` were read for their "must", "never" and "shall" rules, and each was compared with the 227 requirements of `shared/requirements/`. The tests of `shared/tests/` all name a verification (no orphan test), so the gaps are in the skills. Thirty-six requirements are written (three rules about never weakening a check are one requirement; two more rules are not written because a requirement of the architecture or governance model already states them: an agent keeps no private memory is `instanceKeepsNoMemory`, an autonomous agent never changes its governing mechanism is `governancePathsChangeOnlyWithTheFoundersApproval`), ranked by risk (security and one-way doors first, then triage and judging, then records and comments), each `proposed`, with a source decision, a framed concern and its verification pending.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder wants minimal requirements; no reverse extraction), founder's approval of 2026-12-12 («si per tutto come consigli»).

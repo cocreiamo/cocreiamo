@@ -3,11 +3,11 @@ id: "2026-12-03-return-code-owner-review-for-the-ai-author-pull-requests"
 scope: infrastructure
 title: "Bring back the review of the code owners when the AI author App opens the pull requests"
 type: change-request
-state: open
+state: dropped
 owner: platform
 author: platform / macro-wave-2026-12-03 (opus)
 created: "2026-12-03"
-closed: null
+closed: "2026-12-12"
 origin: founder decision of 2026-12-03 (code-owner review off in architecture and .github)
 labels: []
 ---
@@ -31,3 +31,4 @@ The verdict of the independent reader is written by one identity only, the `cocr
 ## Log
 
 - 2026-12-03, platform / macro-wave-2026-12-03 (opus): created with the macro pull request.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

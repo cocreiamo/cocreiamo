@@ -25,10 +25,11 @@ SysML2JSON names its output by cutting the input path at the first dot, so a pat
 - Component: SysML v2 Pilot Implementation.
 - Version: 0.63.1.
 - Impact: The exported file is not where the caller expects it.
-- Workaround: mise-tasks/model/export
+- Workaround: `shared/tools/src/lib/sysml-export.ts` (see its GAP-004 comment)
 - Upstream: not reported
 - Closed when: SysML2JSON writes the JSON next to the input whatever the path.
 
 ## Log
 
 - 2026-12-03, platform / phase-3-work-records (opus): moved here from `gaps.toml`, entry GAP-004; the entry is deleted.
+- 2026-12-12T00:00Z platform / backlog-cut-2 (sonnet) from cocreiamo: rewritten to today's vocabulary and files, founder's approval of 2026-12-12 («le cose da riscrivere riscrivile»); intent and acceptance unchanged. The workaround path was a file that no longer exists.
