@@ -3,7 +3,8 @@ id: "2026-12-09-create-the-security-alias-in-the-admin-console"
 scope: .
 title: "Create the security@ alias in the Google Workspace admin console"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: "copilot / foundations (sonnet)"
@@ -35,3 +36,4 @@ Acceptance:
 ## Log
 
 - 2026-12-09T16:00Z opened by copilot / foundations (sonnet)
+- 2026-12-12T03:00Z platform / session (opus) from cocreiamo: closed (done), the founder confirms the alias exists (2026-12-12: «alias ti ho detto che c'è»).
