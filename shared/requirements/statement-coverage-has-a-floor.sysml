@@ -10,9 +10,9 @@ package StatementCoverageHasAFloor {
         frame ChecksSayAtOnceWhatIsBroken::checksSayAtOnceWhatIsBroken;
         subject tools : Toolchain;
         // Statements of the source of each Worker (src/), by istanbul under the Workers test pool; each floor is
-        // the measure of 2026-12-04 rounded down (sites 98.41, status 94.05, build-cache 100), on a developer
+        // the measured level rounded down, on a developer
         // machine of 16 vCPU and 14 GB.
-        attribute sitesWorkerStatementCoveragePercent : ScalarValues::Integer = 98;
+        attribute sitesWorkerStatementCoveragePercent : ScalarValues::Integer = 99;
         attribute statusWorkerStatementCoveragePercent : ScalarValues::Integer = 95;
         attribute buildCacheWorkerStatementCoveragePercent : ScalarValues::Integer = 100;
         // Statements of mise-tasks/ of each folder, run in the process of its tests (a tool that a test

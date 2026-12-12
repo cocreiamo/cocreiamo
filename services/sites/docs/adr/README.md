@@ -8,3 +8,4 @@ the intended system, not the present one: what is built and verified is
 told by the tests and by `tests/pending.toml`.
 
 * [1. One Worker serves every site from the site's own bucket, and the pointer to the live version is in that bucket](0001-one-worker-and-a-bucket-for-each-site.md)
+* [2. A preview of a pull request lies in a preview bucket of its site, written with a token that cannot reach the live site](0002-a-preview-of-a-pull-request-in-a-bucket-of-its-own.md)

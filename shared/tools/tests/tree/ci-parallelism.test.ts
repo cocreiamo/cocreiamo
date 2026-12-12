@@ -63,14 +63,31 @@ function* files(directory: string, name: RegExp): Generator<string> {
     }
 }
 
+/** The tasks of a folder: those of its mise.toml and the one-per-file ones of its mise-tasks/. */
+function tasksOf(folder: string): Tasks {
+    const directory = join(folder, "mise-tasks");
+    const paths = [
+        join(folder, "mise.toml"),
+        ...(existsSync(directory) ? [...files(directory, /\.toml$/)] : []),
+    ];
+    const tasks: Tasks = {};
+    for (const path of paths) {
+        const parsed = parseTomlText(path, readFileSync(path, "utf8")) as {
+            tasks?: Tasks;
+        } & Tasks;
+        Object.assign(
+            tasks,
+            path.endsWith(`${sep}mise.toml`) ? parsed.tasks : parsed,
+        );
+    }
+    return tasks;
+}
+
 function miseFiles(): Map<string, Tasks> {
     const found = new Map<string, Tasks>();
     for (const path of files(MONOREPO, /^mise\.toml$/)) {
         const folder = relative(MONOREPO, dirname(path)) || ".";
-        const parsed = parseTomlText(path, readFileSync(path, "utf8")) as {
-            tasks?: Tasks;
-        };
-        found.set(folder, parsed.tasks ?? {});
+        found.set(folder, tasksOf(dirname(path)));
     }
     return found;
 }
@@ -357,13 +374,7 @@ export function uncovered(root: string, typedCheck: string): string[] {
 }
 
 function typedCheckRun(root: string): string {
-    const tasks = (
-        parseTomlText(
-            "mise.toml",
-            readFileSync(join(root, "mise.toml"), "utf8"),
-        ) as { tasks: Tasks }
-    ).tasks;
-    return JSON.stringify(tasks["typed:test"]?.run ?? "");
+    return JSON.stringify(tasksOf(root)["typed:test"]?.run ?? "");
 }
 
 verifies(

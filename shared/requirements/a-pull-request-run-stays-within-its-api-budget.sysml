@@ -7,8 +7,9 @@ package APullRequestRunStaysWithinItsApiBudget {
              * ask the REST API of GitHub with the job's token than the budget
              * declared in .github/pipeline, counted over the generated
              * workflows with every path filter matching and every static
-             * matrix at its size, and each of them shall cancel its run in
-             * progress when a new push arrives. The title of a pull request is
+             * matrix at its size, a token handed behind an input counted for the
+             * callers that set it; each of them cancels its run in progress when a
+             * new push arrives. The title of a pull request is
              * read from the event, not from the API. */
         @FitnessFunction { trigger = Trigger::commit; }
         @Source { kind = SourceKind::decision; decision = "2026-12-10-ci-downloads-are-cached-by-design"; }

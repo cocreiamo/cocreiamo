@@ -5,7 +5,7 @@
 mock_provider "google" {
   mock_resource "google_logging_organization_sink" {
     defaults = {
-      writer_identity = "serviceAccount:o000000000000-1@gcp-sa-logging.iam.gserviceaccount.com"
+      writer_identity = "serviceAccount:o000000000000-1@logging.example"
     }
   }
 }

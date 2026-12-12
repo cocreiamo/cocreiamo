@@ -136,7 +136,7 @@ run "test_the_restore_drill_holds_credentials_that_only_read_and_only_main_reach
     condition = (
       toset(keys(github_actions_environment_secret.restore_drill)) == toset(["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]) &&
       github_actions_environment_variable.restore_drill["R2_BUCKET"].value == "backup-github" &&
-      github_actions_environment_variable.restore_drill["GOOGLE_SERVICE_ACCOUNT"].value == "backup-restore@cocreiamo-infrastructure.iam.gserviceaccount.com"
+      github_actions_environment_variable.restore_drill["GOOGLE_SERVICE_ACCOUNT"].value == "backup-restore@${local.drill.project}.iam.gserviceaccount.com"
     )
     error_message = "The Environment of the drill holds the reading keys, the bucket of the organization and the identity it becomes."
   }
