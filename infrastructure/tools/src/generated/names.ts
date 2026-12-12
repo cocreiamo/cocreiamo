@@ -5,6 +5,7 @@ export const names = {
     workers: {
         sites: "sites",
         status: "status",
+        backstage: "backstage",
     },
     environments: {
         updates: {
@@ -48,6 +49,12 @@ export const names = {
         "deploy-status": {
             repository: "cocreiamo",
             name: "deploy-status",
+            branch: "main",
+            variables: {},
+        },
+        "deploy-backstage": {
+            repository: "cocreiamo",
+            name: "deploy-backstage",
             branch: "main",
             variables: {},
         },

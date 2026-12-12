@@ -8,6 +8,7 @@ packages:
   - services/build-cache
   - services/sites
   - services/status
+  - services/backstage
   - www
   - .github/tools
 

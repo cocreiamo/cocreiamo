@@ -1,0 +1,13 @@
+# The boundaries of this component, in the Backstage descriptor format
+# (architecture/runbooks/declaring-and-testing-boundaries.md).
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: backstage
+  description: The portal of the organization, Backstage behind Cloudflare Access on a Cloudflare container.
+spec:
+  type: service
+  lifecycle: experimental
+  owner: platform
+  dependsOn:
+    - component:default/infrastructure

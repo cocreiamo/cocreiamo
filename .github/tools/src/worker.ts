@@ -87,6 +87,17 @@ export const probes: Record<WorkerName, readonly Probe[]> = {
             accepts: (r) => r.status === 200 && isStatusDocument(r.body),
         },
     ],
+    // No credential: Cloudflare Access, which sits in front of the name, refuses or sends to its sign-in.
+    backstage: [
+        {
+            path: "",
+            method: "GET",
+            accepts: (r) =>
+                r.status === 403 ||
+                r.status === 302 ||
+                (r.status === 200 && /cloudflareaccess|Cloudflare Access/i.test(r.body)),
+        },
+    ],
 };
 
 export function urlOf(worker: WorkerName, probe: Probe): string {

@@ -91,6 +91,12 @@ export const facts = {
             secrets: [],
             variables: [],
         },
+        "deploy-backstage": {
+            repository: "cocreiamo",
+            branches: ["main"],
+            secrets: [],
+            variables: [],
+        },
         backup: {
             repository: "cocreiamo",
             branches: ["main"],
@@ -1594,6 +1600,7 @@ export const facts = {
         "deploy-build-cache",
         "deploy-sites",
         "deploy-status",
+        "deploy-backstage",
     ],
 } as const;
 

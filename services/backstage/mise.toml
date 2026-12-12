@@ -1,0 +1,72 @@
+# Single entry point for the maintainer and CI: `mise run <task>`.
+# Every version here is exact: no ranges, no "latest". Where a tool is also
+# pinned by infrastructure/, the version is the same.
+
+[settings]
+# mise.lock records the download URL and checksum of every tool below.
+lockfile = true
+
+[tasks.install]
+description = "Install the packages of the workspace: the one install of the monorepo, whose package-lock.json is at the root (two installs at once break each other)"
+depends = ["//:typed:install"]
+
+[tasks.test]
+description = "Run the automated verifications of the Worker and of the configuration of Backstage"
+depends = ["install"]
+run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test"
+
+[tasks.test-coverage]
+description = "Run the automated verifications with the coverage of the statements of src/, and fail below the floor of the vitest configuration"
+depends = ["install"]
+run = [
+  "npm run coverage",
+  'node "$SHARED/tools/src/bin/ratchet.ts" vitest .cache/coverage/coverage-summary.json vitest.config.ts',
+]
+
+[tasks."model:check"]
+description = "Validate the SysML v2 requirements model"
+run = "bazelisk test //services/backstage:model_check"
+
+[tasks."model:export"]
+description = "Export the model to JSON (Bazel caches it by the content of the files) and print the path of the JSON file"
+run = [
+  "bazelisk build --noshow_progress --ui_event_filters=-info //services/backstage:model_export",
+  'echo "$(bazelisk info bazel-bin)/services/status/model_export.json"',
+]
+
+[tasks."requirements:trace"]
+description = "Check the backward trace of the requirements: a source for each, a requirement for each verification, and the requirements each work item satisfies"
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/trace-tool.ts" --root {{config_root}} --model model --check-tests'
+dir = "{{config_root}}"
+
+[tasks.generate]
+description = "Write every generated file (ADR index, list of pending tests)"
+depends = ["install"]
+run = 'node "$SHARED/tools/src/bin/service-generate.ts"'
+dir = "{{config_root}}"
+
+[tasks."generate:check"]
+description = "Fail if a generated file is out of date, a test verifies no requirement or a requirement has no verification; writes nothing"
+depends = ["install"]
+run = 'node "$SHARED/tools/src/bin/service-generate.ts" --check'
+dir = "{{config_root}}"
+
+[tasks.lint]
+description = "Lint and check the formatting of the repository's files"
+depends = ["install"]
+run = ["npm run types"]
+
+[tasks.format]
+description = "Write the generated files; the root formats every file"
+run = "mise run generate"
+
+[tasks.check]
+description = "Run every check"
+depends = [
+  "model:check",
+  "generate:check",
+  "lint",
+  "test-coverage",
+  "requirements:trace",
+]

@@ -12,6 +12,7 @@ _deploySecrets: {
 	"build-cache": {for n in facts.secretSets.workerDeploy {(n): "${{ secrets.\(n) }}"}, for n in ["R2_ACCOUNT_ID", "R2_PARENT_ACCESS_KEY_ID", "R2_PARENT_SECRET_ACCESS_KEY"] {(n): "${{ secrets.\(n) }}"}}
 	sites:         secretEnv.workerDeploy
 	status:        secretEnv.workerDeploy
+	backstage:     secretEnv.workerDeploy
 }
 
 for name, w in deployWorkflows {workflows: "deploy-\(name)": w}

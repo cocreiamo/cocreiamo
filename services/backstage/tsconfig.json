@@ -1,0 +1,15 @@
+{
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "es2022",
+        "moduleResolution": "bundler",
+        "lib": ["es2023"],
+        "types": ["node"],
+        "allowImportingTsExtensions": true,
+        "noUncheckedIndexedAccess": true,
+        "noEmit": true,
+        "strict": true,
+        "skipLibCheck": true
+    },
+    "include": [".cache/worker-configuration.d.ts", "src", "tests", "vitest.config.ts"]
+}

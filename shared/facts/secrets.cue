@@ -36,6 +36,7 @@ environments: {
 	// The Environments only the infrastructure creates: they hold no secret in the repository.
 	mirror:          {repository: "cocreiamo", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
 	"deploy-status": {repository: "cocreiamo", secrets: []}
+	"deploy-backstage": {repository: "cocreiamo", secrets: []}
 	backup:          {repository: "cocreiamo", secrets: []}
 	"sites-backup":  {repository: "cocreiamo-private", secrets: []}
 }
