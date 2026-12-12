@@ -354,7 +354,7 @@ export function uncovered(root: string, typedCheck: string): string[] {
 }
 
 function typedCheckRun(root: string): string {
-    return JSON.stringify(miseTasks(root)["typed:test"]?.run ?? "");
+    return JSON.stringify(miseTasks(root)["typed:test"]?.["run"] ?? "");
 }
 
 verifies(
