@@ -3,9 +3,11 @@
 # self-repository: the reusable workflow or the composite action is the one of this same commit, which is the code under review.
 # secrets-inherit: the secrets of an Environment reach a reusable workflow only through inherit; the called job reads only those of its Environment.
 # github-app: a backup must reach every repository of the installation, with read-only permissions.
+# dangerous-triggers: agent-review.yml alone, on workflow_run: it runs the trusted code of the default branch, reads the diff of the pull request through the API as text, never checks out or executes the head, and holds only contents read and pull-requests write.
 rules:
   self-repository:
     ignore:
+      - agent-review.yml
       - apply.yml
       - audit-log.yml
       - check.yml
@@ -19,6 +21,7 @@ rules:
       - due.yml
       - interfaces.yml
       - metrics-series.yml
+      - mutation.yml
       - plan.yml
       - readiness.yml
       - review.yml
@@ -32,3 +35,6 @@ rules:
   github-app:
     ignore:
       - backup.yml
+  dangerous-triggers:
+    ignore:
+      - agent-review.yml

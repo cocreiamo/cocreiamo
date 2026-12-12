@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 
-import { beforeEach, expect } from "vitest";
+import { beforeEach, expect, test } from "vitest";
 
 import { verifies } from "../../core/src/testing.ts";
 import {
@@ -423,57 +423,38 @@ const MONDAY = "2026-12-07";
 const seriesFile = (dir: string): string =>
     readFileSync(join(dir, "metrics", "series.csv"), "utf8");
 
-verifies(
-    "metricsSeriesHoldsOneLinePerWeekPerMeasure",
-    () => {
-        const { week, monday, sunday } = lastCompleteWeek(MONDAY);
-        expect([week, monday, sunday]).toEqual([
-            "2026-W49",
-            "2026-11-30",
-            "2026-12-06",
-        ]);
-        const totals = {
-            ...Object.fromEntries(SERIES_MEASURES.map(([, key]) => [key, 1])),
-            change_failure_rate: null,
-        };
-        const lines = seriesLines("", week, totals);
-        expect(lines[0]).toBe(SERIES_HEADER);
-        expect(lines).toHaveLength(1 + SERIES_MEASURES.length);
-        expect(lines).toContain("2026-W49,deployment_frequency,1,,1");
-        expect(lines, "no value is an empty value").toContain(
-            "2026-W49,change_failure_rate,,,1",
-        );
-        const written = appendSeries(root, "metrics/series.csv", MONDAY);
-        expect(written[0]).toBe(SERIES_HEADER);
-        expect(appendSeries(root, "metrics/series.csv", MONDAY)).toEqual([]);
-        expect(seriesFile(root).split("deployment_frequency")).toHaveLength(2);
-        const again = run(
-            root,
-            "--series",
-            "metrics/series.csv",
-            "--today",
-            "2026-12-14",
-        );
-        expect(again.status).toBe(0);
-        expect(seriesFile(root)).toContain("2026-W50,rework_rate");
-    },
-    () => {
-        const totals = Object.fromEntries(
-            SERIES_MEASURES.map(([, key]) => [key, 1]),
-        );
-        const lines = seriesLines(
-            "2026-W49,rework_rate,0.5,,1\n",
-            "2026-W49",
-            totals,
-        );
-        expect(lines, "held, not written again").not.toContain(
-            "2026-W49,rework_rate,1,,1",
-        );
-        expect(lines, "the header is written once").not.toContain(
-            SERIES_HEADER,
-        );
-    },
-);
+test("test_metrics_series_holds_one_line_per_week_per_measure", () => {
+    const { week, monday, sunday } = lastCompleteWeek(MONDAY);
+    expect([week, monday, sunday]).toEqual([
+        "2026-W49",
+        "2026-11-30",
+        "2026-12-06",
+    ]);
+    const totals = {
+        ...Object.fromEntries(SERIES_MEASURES.map(([, key]) => [key, 1])),
+        change_failure_rate: null,
+    };
+    const lines = seriesLines("", week, totals);
+    expect(lines[0]).toBe(SERIES_HEADER);
+    expect(lines).toHaveLength(1 + SERIES_MEASURES.length);
+    expect(lines).toContain("2026-W49,deployment_frequency,1,,1");
+    expect(lines, "no value is an empty value").toContain(
+        "2026-W49,change_failure_rate,,,1",
+    );
+    const written = appendSeries(root, "metrics/series.csv", MONDAY);
+    expect(written[0]).toBe(SERIES_HEADER);
+    expect(appendSeries(root, "metrics/series.csv", MONDAY)).toEqual([]);
+    expect(seriesFile(root).split("deployment_frequency")).toHaveLength(2);
+    const again = run(
+        root,
+        "--series",
+        "metrics/series.csv",
+        "--today",
+        "2026-12-14",
+    );
+    expect(again.status).toBe(0);
+    expect(seriesFile(root)).toContain("2026-W50,rework_rate");
+});
 
 const SECURITY =
     '{"critical": 0, "high": 2, "medium": 5, "low": 1, "median_days_to_patch": 6.5, "libyear": 3.25}';

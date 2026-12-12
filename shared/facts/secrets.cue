@@ -11,6 +11,8 @@ secretSets: {
 	workerDeploy: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
 	// The credentials a site workflow publishes a site to its bucket with (services/sites).
 	sitePublish: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
+	// The token the agent port signs in to Claude Code with, a secret of the repository (shared/tools/src/lib/agent.ts).
+	agentRun: ["CLAUDE_CODE_OAUTH_TOKEN"]
 }
 
 #Environment: {

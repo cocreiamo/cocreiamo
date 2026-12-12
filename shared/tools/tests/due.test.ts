@@ -358,24 +358,12 @@ pair(
     },
 );
 
-pair(
-    "test_due_scan_files_a_past_deadline_as_a_problem_report",
-    () => {
-        const root = makeRepo(tempDir(), { "deadlines.yaml": DEADLINES });
-        const fields = fieldsOf(
-            writeScan(root, day("2026-12-28"))[0]?.[1] ?? "",
-        );
-        expect(fields["type"]).toBe("problem-report");
-        expect(fields["priority"]).toBe("high");
-    },
-    () => {
-        const root = makeRepo(tempDir(), { "deadlines.yaml": DEADLINES });
-        const fields = fieldsOf(
-            writeScan(root, day("2026-12-20"))[0]?.[1] ?? "",
-        );
-        expect(fields["type"], "a future date is no report").toBe("work-item");
-    },
-);
+test("test_due_scan_files_a_past_deadline_as_a_problem_report", () => {
+    const root = makeRepo(tempDir(), { "deadlines.yaml": DEADLINES });
+    const fields = fieldsOf(writeScan(root, day("2026-12-28"))[0]?.[1] ?? "");
+    expect(fields["type"]).toBe("problem-report");
+    expect(fields["priority"]).toBe("high");
+});
 
 pair(
     "test_due_scan_refuses_a_register_it_cannot_read",

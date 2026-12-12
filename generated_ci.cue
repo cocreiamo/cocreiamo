@@ -69,14 +69,18 @@ generated: ".github/zizmor.yml": {
 		self-repository: the reusable workflow or the composite action is the one of this same commit, which is the code under review.
 		secrets-inherit: the secrets of an Environment reach a reusable workflow only through inherit; the called job reads only those of its Environment.
 		github-app: a backup must reach every repository of the installation, with read-only permissions.
+		dangerous-triggers: agent-review.yml alone, on workflow_run: it runs the trusted code of the default branch, reads the diff of the pull request through the API as text, never checks out or executes the head, and holds only contents read and pull-requests write.
 		"""
 	pins: {}
 	content: rules: {
-		for rule in ["self-repository", "secrets-inherit", "github-app"] {
+		for rule in ["self-repository", "secrets-inherit", "github-app", "dangerous-triggers"] {
 			(rule): ignore: list.SortStrings([for name, w in _workflows if list.Contains(w.accepts, rule) {"\(name).yml"}])
 		}
 	}
 }
+
+// The one workflow that may run on workflow_run; a second that asks for the exception fails generation.
+_dangerousTriggers: [for name, w in _workflows if list.Contains(w.accepts, "dangerous-triggers") {name}] & ["agent-review"]
 
 // What the jobs of CI download and which jobs a stacked pull request runs, for the contract tests of the workflows
 // (shared/tools/tests/tree/ci-downloads.test.ts).

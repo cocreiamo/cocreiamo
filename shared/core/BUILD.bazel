@@ -13,10 +13,11 @@ node_package(
 # output tree, so a target of another package can carry them as data.
 js_library(
     name = "sources",
+    # tests/fake-runner.ts is the one fake of the port to run a command, imported by the tests of other packages.
     srcs = glob([
         "src/**",
         "package.json",
-    ]),
+    ]) + ["tests/fake-runner.ts"],
     # The packages the sources import travel with them: a test of another package that imports the core resolves
     # them from the core's own node_modules in the output tree, as Node does outside the sandbox.
     deps = [

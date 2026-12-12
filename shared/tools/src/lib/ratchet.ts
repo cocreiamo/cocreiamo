@@ -1,14 +1,21 @@
-// The ratchet of a coverage floor (requirement `coverageFloorsFollowTheMeasure`).
+// The ratchet of a coverage floor (requirement `coverageFloorsFollowTheMeasure`) and of a mutation
+// floor (requirement `mutationScoresFollowTheFloor`).
 //
 //   ratchet.ts vitest REPORT CONFIG   REPORT is the `coverage-summary.json` of istanbul (vitest, c8, nyc: `total.statements.pct`),
 //                                     CONFIG its `vitest.config.*`, which holds `thresholds: { statements: N }`
 //   ratchet.ts pytest REPORT CONFIG   REPORT is the JSON of coverage.py (`totals.percent_covered`),
 //                                     CONFIG a TOML file with `[tool.coverage.report] fail_under`
+//   ratchet.ts stryker REPORT CONFIG  REPORT is the JSON report of Stryker (the mutation-testing-report-schema), whose
+//                                     score the metrics library of the same schema computes; CONFIG its
+//                                     `stryker.config.json`, generated from shared/facts/mutation.cue, which holds
+//                                     `thresholds.break`
 //
 // The tool of the component already fails below its floor; this adds the other half: a measure more than
 // one point above the floor fails until the floor is raised in the same change. The measure and the floor
 // are read by the kind of tool that wrote them; the decision is one function of the two numbers.
 import { readFileSync } from "node:fs";
+
+import { calculateMutationTestMetrics } from "mutation-testing-metrics";
 
 import {
     FileError,
@@ -17,7 +24,7 @@ import {
 } from "../../../core/src/index.ts";
 
 export const SLACK = 1.0;
-export const KINDS = ["vitest", "pytest"] as const;
+export const KINDS = ["vitest", "pytest", "stryker"] as const;
 export type Kind = (typeof KINDS)[number];
 
 const VITEST_FLOOR = /thresholds:\s*\{\s*statements:\s*(\d+)/;
@@ -34,6 +41,12 @@ export function floorOf(
     configText: string,
     file = "config",
 ): number | undefined {
+    if (kind === "stryker") {
+        const floor = table(
+            table(parseJsonText(file, configText))?.["thresholds"],
+        )?.["break"];
+        return typeof floor === "number" ? Math.trunc(floor) : undefined;
+    }
     if (kind === "vitest") {
         const found = VITEST_FLOOR.exec(configText);
         return found?.[1] === undefined
@@ -53,6 +66,7 @@ export function measuredOf(
     reportText: string,
     file = "report",
 ): number {
+    if (kind === "stryker") return mutationScoreOf(reportText, file);
     const report = table(parseJsonText(file, reportText));
     const measured =
         kind === "vitest"
@@ -69,19 +83,36 @@ export function measuredOf(
     return measured;
 }
 
+/** The mutation score of a Stryker report: killed and timed-out mutants over every valid one, in percent. */
+export function mutationScoreOf(reportText: string, file = "report"): number {
+    const report = table(parseJsonText(file, reportText));
+    if (table(report?.["files"]) === undefined)
+        throw new FileError(
+            file,
+            "files",
+            "must be the files of a mutation report",
+        );
+    const score = calculateMutationTestMetrics(
+        report as unknown as Parameters<typeof calculateMutationTestMetrics>[0],
+    ).systemUnderTestMetrics.metrics.mutationScore;
+    if (Number.isNaN(score))
+        throw new FileError(file, "files", "holds no valid mutant to score");
+    return score;
+}
+
 /** No floor, a measure below it, or a measure that left it behind by more than a point. */
 export function ratchetFaults(
     measured: number,
     floor: number | undefined,
 ): string[] {
-    if (floor === undefined) return ["no coverage floor is declared"];
+    if (floor === undefined) return ["no floor is declared"];
     if (measured < floor)
         return [
-            `coverage ${measured.toFixed(2)} is below the floor ${String(floor)}`,
+            `measure ${measured.toFixed(2)} is below the floor ${String(floor)}`,
         ];
     if (measured - floor > SLACK)
         return [
-            `coverage ${measured.toFixed(2)} is more than ${String(SLACK)} above the floor ${String(floor)}: ` +
+            `measure ${measured.toFixed(2)} is more than ${String(SLACK)} above the floor ${String(floor)}: ` +
                 `raise the floor to ${String(Math.trunc(measured))} in this change`,
         ];
     return [];
