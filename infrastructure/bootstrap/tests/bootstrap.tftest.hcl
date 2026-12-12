@@ -330,3 +330,16 @@ run "the_budget_speaks_to_a_topic_the_drift_check_pulls" {
     error_message = "The drift check may pull the budget's subscription, and no more."
   }
 }
+
+run "the_apply_identity_acts_as_the_runtime_accounts_of_the_tagging_servers_only" {
+  command = plan
+
+  assert {
+    condition     = google_organization_iam_member.pipeline_acts_as_runtime.role == "roles/iam.serviceAccountUser" && strcontains(google_organization_iam_member.pipeline_acts_as_runtime.condition[0].expression, "tagging-runtime@")
+    error_message = "The Service Account User role is granted by the name of the runtime account, never over every account."
+  }
+  assert {
+    condition     = !contains(keys(local.organization_access), "apply roles/iam.serviceAccountUser") && !contains(keys(local.organization_access), "plan roles/iam.serviceAccountUser")
+    error_message = "No identity holds the Service Account User role without the condition on the name."
+  }
+}

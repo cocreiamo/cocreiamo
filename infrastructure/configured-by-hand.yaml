@@ -646,6 +646,15 @@ google_cloud:
     status: current
     next_check: "2027-03-09"
     exit: "none: a client and its consent screen can only be created in the browser"
+  - what: the role Service Account User, given by hand on 2026-12-12 to the identity that applies, on the default Compute account of each of the two client projects
+    why: the founder's session gave it so that the tagging servers could be deployed before the code described a runtime account of their own; the code now creates the account `tagging-runtime` per cell and grants the role on that name alone (bootstrap/organization-access.tf), so the hand grant is no longer needed
+    provider: google_cloud
+    where_set: command line
+    owner_role: founder
+    api: full
+    status: leaving
+    next_check: "2026-12-23"
+    exit: "when: the next apply of the client cells has run as the account `tagging-runtime`; then the two grants are removed and this entry with them"
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline
