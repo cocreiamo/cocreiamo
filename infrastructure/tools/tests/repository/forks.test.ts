@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { facts } from "../../../../shared/core/src/generated/facts.ts";
 import { fitness } from "../../../../shared/core/src/testing.ts";
 import { forkFaults } from "../../src/repository/forks.ts";
-import { INFRASTRUCTURE, read } from "./support.ts";
+import { INFRASTRUCTURE, read } from "../tree/support.ts";
 
 const unit = join(INFRASTRUCTURE, "source-control");
 const declared = (
