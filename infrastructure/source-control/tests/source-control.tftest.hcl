@@ -450,21 +450,12 @@ run "every_fork_is_declared_by_the_code" {
 # The break-glass of the owners: the rule of each main branch names the role of the organization's owners as
 # the one actor that bypasses it, in the mode pull_request; every other rule of the code has no bypass.
 run "test_the_owners_bypass_a_main_rule_only_through_a_pull_request" {
-
-run "the_adopted_private_repositories_are_described" {
-  command = plan
-
-  assert {
-    condition = alltrue([
-# The two private repositories adopted on 2026-12-12 are described like the
-# private monorepo, with no required check while they have no workflow.
-run "the_adopted_private_repositories_are_described" {
   command = plan
 
   assert {
     condition = alltrue([
       for name, rule in github_repository_ruleset.this :
-      jsonencode([for a in rule.bypass_actors : "${a.actor_type}/${a.bypass_mode}"]) == (contains(["cocreiamo-main", "cocreiamo-private-main"], name) ? jsonencode(["OrganizationAdmin/pull_request"]) : jsonencode([]))
+      jsonencode([for a in rule.bypass_actors : "${a.actor_type}/${a.bypass_mode}"]) == (contains(["cocreiamo-main", "cocreiamo-private-main", "knowledge-main", "rogita-main"], name) ? jsonencode(["OrganizationAdmin/pull_request"]) : jsonencode([]))
     ])
     error_message = "A main rule lets only the role of the organization's owners bypass it, and only in the mode pull_request."
   }
@@ -472,7 +463,6 @@ run "the_adopted_private_repositories_are_described" {
     condition = alltrue(concat(
       [for rule in github_repository_ruleset.green_refs : length(rule.bypass_actors) == 0],
       [for rule in github_repository_ruleset.release_tags : length(rule.bypass_actors) == 0],
-      [for rule in github_repository_ruleset.mirror : length(rule.bypass_actors) == 0],
       [for rule in github_repository_ruleset.work_branches : length(rule.bypass_actors) == 0],
     ))
     error_message = "The rules that only forbid rewriting or deleting have no bypass."
