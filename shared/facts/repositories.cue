@@ -38,6 +38,8 @@ repositories: [=~"^[a-z0-9][a-z0-9-]*$"]: #Repository
 repositories: {
 	cocreiamo:           _standard & {has_issues: false}
 	"cocreiamo-private": _standard
+	knowledge:           _standard & {has_issues: false}
+	rogita:              _standard & {has_issues: false}
 }
 
 // For the TypeScript code (shared/core/src/generated/facts.ts).

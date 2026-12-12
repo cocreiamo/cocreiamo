@@ -147,6 +147,19 @@ verifies(
             secret.replace("default_branch", "head_ref"),
         );
         right("agentCheckout", "bad.yml", head);
+        const afterChecks = GOOD_AGENT.replace(
+            "  workflow_dispatch:\n",
+            "  workflow_run:\n    workflows: [ci]\n    types: [completed]\n",
+        );
+        right("agentCheckout", "agent-review.yml", afterChecks);
+        wrong(
+            "agentCheckout",
+            "agent-review.yml",
+            afterChecks.replace(
+                branch,
+                "${{ github.event.workflow_run.head_sha }}",
+            ),
+        );
     },
 );
 

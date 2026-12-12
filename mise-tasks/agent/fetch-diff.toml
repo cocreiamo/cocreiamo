@@ -1,0 +1,7 @@
+["agent:fetch-diff"]
+description = "Write the diff of the pull request PR_NUMBER, read from the API as text, to .cache/agent/change.diff, which the review task reads; the head is never checked out"
+tools = { gh = "2.106.0" }
+run = [
+  'mkdir -p .cache/agent',
+  'gh pr diff "$PR_NUMBER" > .cache/agent/change.diff',
+]

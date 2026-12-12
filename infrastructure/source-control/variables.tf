@@ -19,7 +19,7 @@ variable "contact_email" {
 variable "adopted_repositories" {
   description = "The repositories of local.created_repositories that already exist and are imported into the state by the plan"
   type        = set(string)
-  default     = ["cocreiamo", "cocreiamo-private"]
+  default     = ["cocreiamo", "cocreiamo-private", "knowledge", "rogita"]
 }
 
 variable "audit_archive_branch" {

@@ -10,22 +10,20 @@ node_package(
     vitest_test = vitest.vitest_test,
 )
 
-# The sources the typed commands of the other packages import by a relative path, as run-time data of their tests
-# (shared/bazel/node.bzl), copied to the output tree where rules_js reads the data of a test; the type check reads
-# them through the ts_project `core`. The files are a copy_to_bin, which Gazelle does not take as the owner of an
-# import, so an import of the core resolves only to `core`.
+# The sources the typed commands of the other packages import by a relative path: js_library copies them to the
+# output tree, so a target of another package can carry them as data.
+# tests/fake-runner.ts is the one fake of the port to run a command, imported by the tests of other packages.
 copy_to_bin(
     name = "source_files",
     srcs = glob([
         "src/**",
         "package.json",
-    ]),
+    ]) + ["tests/fake-runner.ts"],
 )
 
 js_library(
     name = "sources",
     srcs = [":source_files"],
-    visibility = ["//visibility:public"],
     # The packages the sources import travel with them: a test of another package that imports the core resolves
     # them from the core's own node_modules in the output tree, as Node does outside the sandbox.
     deps = [
@@ -76,6 +74,7 @@ ts_project(
         "src/work.ts",
         "tests/fake-runner.ts",
         "vitest.config.ts",
+        "vitest.mutation.config.ts",
     ],
     no_emit = True,
     resolve_json_module = True,

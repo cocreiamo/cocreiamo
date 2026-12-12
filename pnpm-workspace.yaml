@@ -19,3 +19,10 @@ allowBuilds: {}
 # and that miniflare pins the vulnerable ws; this keeps the fixed one until the two agree.
 overrides:
   ws@>=8.0.0 <8.23.0: 8.23.1
+  # GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 and GHSA-3924-r96c-gp9w: minimatch before 11.0.10. The latest Stryker pins ~10.2.4;
+  # the override of package.json gives npm the same version. Removed when Stryker moves to a fixed line.
+  minimatch@>=7.0.0 <11.0.10: 11.0.10
+  # GHSA-q8mj-m7cp-5q26, GHSA-6pq8-jhm2-2vcw, GHSA-4mjr-xmp4-gh2g, GHSA-x5fp-wj9c-mxmx: qs before 6.16.1. The latest
+  # Stryker takes typed-rest-client ~2.3.0, whose 2.3.1 pins qs 6.15.1; the override of package.json gives npm the
+  # same version. Removed when Stryker moves to typed-rest-client 3.
+  typed-rest-client>qs: 6.17.1

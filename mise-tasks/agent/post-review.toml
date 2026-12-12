@@ -1,0 +1,4 @@
+["agent:post-review"]
+description = "Post the answer of the review task as the one comment of this run on the pull request PR_NUMBER, replacing the last one it posted; a step of its own, so the agent never holds the token that writes"
+tools = { gh = "2.106.0" }
+run = 'gh pr comment "$PR_NUMBER" --edit-last --create-if-none --body-file .cache/agent/review.md'

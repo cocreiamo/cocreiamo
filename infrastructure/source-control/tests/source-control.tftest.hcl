@@ -123,7 +123,7 @@ run "every_main_rule_merges_by_squash_only" {
   assert {
     condition = alltrue([
       for name, rule in github_repository_ruleset.this :
-      toset(rule.rules[0].pull_request[0].allowed_merge_methods) == toset(name == "cocreiamo-private-main" ? ["merge", "squash"] : ["squash"])
+      toset(rule.rules[0].pull_request[0].allowed_merge_methods) == toset(contains(["cocreiamo-private-main", "knowledge-main", "rogita-main"], name) ? ["merge", "squash"] : ["squash"])
       if length(rule.rules[0].pull_request) > 0
     ])
     error_message = "A main rule allows the squash merge only."
@@ -450,6 +450,15 @@ run "every_fork_is_declared_by_the_code" {
 # The break-glass of the owners: the rule of each main branch names the role of the organization's owners as
 # the one actor that bypasses it, in the mode pull_request; every other rule of the code has no bypass.
 run "test_the_owners_bypass_a_main_rule_only_through_a_pull_request" {
+
+run "the_adopted_private_repositories_are_described" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+# The two private repositories adopted on 2026-12-12 are described like the
+# private monorepo, with no required check while they have no workflow.
+run "the_adopted_private_repositories_are_described" {
   command = plan
 
   assert {
@@ -480,4 +489,28 @@ run "test_the_owners_bypass_a_main_rule_only_through_a_pull_request_detects_viol
   }
 
   expect_failures = [var.break_glass_bypass_mode]
+}
+
+run "the_adopted_private_repositories_are_described" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name in ["knowledge", "rogita"] : alltrue([
+        github_repository.created[name].visibility == "private",
+        !github_repository.created[name].allow_forking,
+        !github_repository.created[name].has_issues,
+        !github_repository.created[name].has_wiki,
+        github_repository_ruleset.this["${name}-main"].repository == name,
+        github_repository_ruleset.this["${name}-main"].enforcement == "active",
+        github_repository_ruleset.this["${name}-main"].rules[0].required_signatures,
+        github_repository_ruleset.this["${name}-main"].rules[0].non_fast_forward,
+        github_repository_ruleset.this["${name}-main"].rules[0].deletion,
+        length(github_repository_ruleset.this["${name}-main"].rules[0].required_status_checks) == 0,
+        github_repository_ruleset.work_branches[name].enforcement == "active",
+        github_team_repository.founder[name].permission == "push",
+      ])
+    ])
+    error_message = "knowledge and rogita must be private, with the main rule and the work-branch rule and the founder team."
+  }
 }

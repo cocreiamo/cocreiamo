@@ -1,6 +1,7 @@
 // What lets the checks of the commit moment go together: checks that wait for nothing, generated files
 // that no two changes edit, and Bazel started from one environment; and that every test file is run by a
 // target. Each companion feeds the check a realistic violation.
+import { miseTasks, parseTomlText } from "../../../core/src/index.ts";
 import { commandRunner } from "../../../core/src/process.ts";
 import {
     existsSync,
@@ -15,7 +16,6 @@ import { dirname, join, relative, sep } from "node:path";
 
 import { expect } from "vitest";
 
-import { parseTomlText } from "../../../core/src/index.ts";
 import { verifies } from "../../../core/src/testing.ts";
 import { pair } from "../helpers/pair.ts";
 import { MONOREPO } from "../helpers/model.ts";
@@ -63,31 +63,11 @@ function* files(directory: string, name: RegExp): Generator<string> {
     }
 }
 
-/** The tasks of a folder: those of its mise.toml and the one-per-file ones of its mise-tasks/. */
-function tasksOf(folder: string): Tasks {
-    const directory = join(folder, "mise-tasks");
-    const paths = [
-        join(folder, "mise.toml"),
-        ...(existsSync(directory) ? [...files(directory, /\.toml$/)] : []),
-    ];
-    const tasks: Tasks = {};
-    for (const path of paths) {
-        const parsed = parseTomlText(path, readFileSync(path, "utf8")) as {
-            tasks?: Tasks;
-        } & Tasks;
-        Object.assign(
-            tasks,
-            path.endsWith(`${sep}mise.toml`) ? parsed.tasks : parsed,
-        );
-    }
-    return tasks;
-}
-
 function miseFiles(): Map<string, Tasks> {
     const found = new Map<string, Tasks>();
     for (const path of files(MONOREPO, /^mise\.toml$/)) {
         const folder = relative(MONOREPO, dirname(path)) || ".";
-        found.set(folder, tasksOf(dirname(path)));
+        found.set(folder, miseTasks(dirname(path)));
     }
     return found;
 }
@@ -374,7 +354,7 @@ export function uncovered(root: string, typedCheck: string): string[] {
 }
 
 function typedCheckRun(root: string): string {
-    return JSON.stringify(tasksOf(root)["typed:test"]?.run ?? "");
+    return JSON.stringify(miseTasks(root)["typed:test"]?.run ?? "");
 }
 
 verifies(

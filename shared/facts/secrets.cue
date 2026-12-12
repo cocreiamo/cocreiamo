@@ -18,6 +18,8 @@ secretSets: {
 	flakyTestsUpload: ["TRUNK_API_KEY"]
 	// The addresses of the heartbeats of the scheduled workflows, as one object of name to address.
 	heartbeat: ["HEARTBEAT_URLS"]
+	// The token the agent port signs in to Claude Code with, a secret of the repository (shared/tools/src/lib/agent.ts).
+	agentRun: ["CLAUDE_CODE_OAUTH_TOKEN"]
 }
 
 #Environment: {

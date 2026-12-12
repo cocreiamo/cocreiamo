@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { expect } from "vitest";
+import { expect, test } from "vitest";
 
 import {
     blockers,
@@ -165,20 +165,11 @@ pair(
     },
 );
 
-pair(
-    "test_readiness_dead_links_are_read",
-    () => {
-        expect(deadLinks("Total 10\nErrors 3\n")).toBe(3);
-        expect(deadLinks("all good")).toBe(0);
-        expect(deadLinks(null)).toBeNull();
-    },
-    () => {
-        expect(deadLinks("Total 10\nErrors 0\n")).toBe(0);
-        expect(deadLinks("Total 10\nErrors 3\n")).not.toBe(
-            deadLinks("Total 10\nErrors 0\n"),
-        );
-    },
-);
+test("test_readiness_dead_links_are_read", () => {
+    expect(deadLinks("Total 10\nErrors 3\n")).toBe(3);
+    expect(deadLinks("all good")).toBe(0);
+    expect(deadLinks(null)).toBeNull();
+});
 
 pair(
     "test_readiness_scorecard_gaps_are_counted",
@@ -297,59 +288,37 @@ pair(
     },
 );
 
-pair(
-    "test_readiness_blocker_for_each_trigger",
-    () => {
-        const found = blockers(
-            report({
-                schedule: {
-                    "failed-recent": 2,
-                    red: ["Drift"],
-                    immediate: ["Backup"],
-                },
-                critical: true,
-                secrets: true,
-            }),
-            null,
-        );
-        expect(new Set(found.map((b) => b.trigger))).toEqual(
-            new Set([
-                "scheduled-run-red-over-two-days",
-                "restore-drill-failed",
-                "commit-moment-over-budget",
-                "secret-finding",
-            ]),
-        );
-        expect(blockers(report(), null)).toEqual([]);
-    },
-    () => {
-        const found = blockers(report({ critical: true }), null);
-        expect(found.map((b) => b.trigger)).toEqual([
+test("test_readiness_blocker_for_each_trigger", () => {
+    const found = blockers(
+        report({
+            schedule: {
+                "failed-recent": 2,
+                red: ["Drift"],
+                immediate: ["Backup"],
+            },
+            critical: true,
+            secrets: true,
+        }),
+        null,
+    );
+    expect(new Set(found.map((b) => b.trigger))).toEqual(
+        new Set([
+            "scheduled-run-red-over-two-days",
+            "restore-drill-failed",
             "commit-moment-over-budget",
-        ]);
-        expect(blockers(report({ secrets: true }), null)).not.toEqual(found);
-    },
-);
+            "secret-finding",
+        ]),
+    );
+    expect(blockers(report(), null)).toEqual([]);
+});
 
-pair(
-    "test_readiness_committed_report_is_read_back",
-    () => {
-        const root = scratch();
-        mkdirSync(join(root, "shared", "readiness"), { recursive: true });
-        expect(readPrevious(root)).toBeNull();
-        writeFileSync(
-            join(root, "shared", "readiness", "latest.json"),
-            toJson(report()),
-        );
-        expect(readPrevious(root)).toEqual(report());
-    },
-    () => {
-        const root = scratch();
-        mkdirSync(join(root, "shared", "readiness"), { recursive: true });
-        writeFileSync(
-            join(root, "shared", "readiness", "latest.json"),
-            toJson(report({ today: "2026-12-10" })),
-        );
-        expect(readPrevious(root)?.date).not.toBe(TODAY);
-    },
-);
+test("test_readiness_committed_report_is_read_back", () => {
+    const root = scratch();
+    mkdirSync(join(root, "shared", "readiness"), { recursive: true });
+    expect(readPrevious(root)).toBeNull();
+    writeFileSync(
+        join(root, "shared", "readiness", "latest.json"),
+        toJson(report()),
+    );
+    expect(readPrevious(root)).toEqual(report());
+});

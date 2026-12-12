@@ -172,7 +172,7 @@ installTools: {for folder in ["root", "infrastructure"] {
 	defaultsWorkingDirectory?: string
 	concurrency?:              ci.#Concurrency
 	// What zizmor is told to accept in this file, because it is the design and not a mistake (zizmor.cue).
-	accepts: [...("self-repository" | "secrets-inherit" | "github-app")] | *[]
+	accepts: [...("self-repository" | "secrets-inherit" | "github-app" | "dangerous-triggers")] | *[]
 	jobs: [string]: #Job | #Call
 	if reusable != _|_ {
 		on: workflow_call: {

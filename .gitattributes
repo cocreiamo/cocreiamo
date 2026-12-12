@@ -35,4 +35,6 @@
 /services/status/wrangler.jsonc merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/* merge=regenerate regenerate=generated linguist-generated
 /shared/core/src/generated/compliance.json -merge -regenerate -linguist-generated
+/shared/core/stryker.config.json merge=regenerate regenerate=generated linguist-generated
+/shared/tools/stryker.config.json merge=regenerate regenerate=generated linguist-generated
 # END generated

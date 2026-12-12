@@ -83,6 +83,7 @@ locals {
     "interfaces"  = { schedule = "17 4 * * *", grace = 7200 }
     "ledger"      = { schedule = "29 3 * * *", grace = 7200 }
     "mirror"      = { schedule = "41 * * * *", grace = 3600 }
+    "mutation"    = { schedule = "41 2 * * *", grace = 14400 }
     "osv-scanner" = { schedule = "41 5 * * 2", grace = 7200 }
     "readiness"   = { schedule = "47 5 * * 1", grace = 7200 }
     "regulatory-watch" = { schedule = "23 6 * * 1", grace = 7200 }

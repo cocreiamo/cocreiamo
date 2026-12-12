@@ -23,7 +23,7 @@ A fitness function is more architectural than specific to the implementation. Ho
 3. **It quantifies over a set discovered from the system** ("every unit", "no step"), never a hand-kept list: a new member is covered the day it appears, and an uncovered member is the violation.
 4. **It is implementation-agnostic**: still right after the adapter or tool is replaced. It checks the contract or the observable effect, and structure only when the property is structural.
 5. **A limit is a declared threshold** with its unit, machine class and dated evidence; a default always exists, an override is declared configuration, and the absence of a limit is the violation.
-6. **It has been seen failing**: a companion feeds it a realistic violation, and where cheap the real artefact is mutated once to see it caught.
+6. **It has been seen failing**: mutation testing changes its code and a test must fail on each mutant, under the floor of its package that may only rise (`mutationScoresFollowTheFloor`); where mutation does not reach (a test that reads the repository), a companion feeds it a realistic violation, and where cheap the real artefact is mutated once to see it caught. Source: the founder's decision of 2026-12-11 ([decision](../../../architecture/decisions/2026-12-11-mutation-testing-renovate-and-the-agent-port.md)).
 7. **Its failure names the violator and what to do next.** The failure of a size limit on texts says: split, move a whole rule to the skill that owns it and leave a pointer; never shorten or join lines. Source: 2026-11-29, four agents shortened text at a limit, eight times in a day, before being told to split.
 8. **It declares its moment** (commit, review, promotion, runtime) and costs what that moment can afford.
 9. **One property, one function**: it does not repeat what another check, the type system or the construction already guarantees; when the property becomes true by construction, it is retired with a recorded reason.
@@ -55,8 +55,8 @@ The review question for a model: what architectural promise does this protect, a
 
 ## Where the result goes
 
-The requirement of the model, with its marker for the moment, its test and its `_detects_violation` companion (`requirements/requirements-model.md`).
+The requirement of the model, with its marker for the moment and its test, seen failing by the mutation score of its package (`requirements/requirements-model.md`).
 
 The records cited by the rules, as links: `references/sources.md`.
 
-The guard, with its test and its `_detects_violation` companion (`skills/writing-fitness-functions/SKILL.md`, rule 6); the judge's finding where it is a list.
+The guard, with its test, seen failing by mutation (`skills/writing-fitness-functions/SKILL.md`, rule 6); the judge's finding where it is a list.

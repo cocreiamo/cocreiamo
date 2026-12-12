@@ -16,6 +16,8 @@ flowchart LR
         repo_infrastructure["infrastructure: the platform as code"]
         repo_cocreiamo["cocreiamo: the organization's monorepo"]
         repo_cocreiamo_private["cocreiamo-private: the organization's private monorepo"]
+        repo_knowledge["knowledge: the organization's private knowledge"]
+        repo_rogita["rogita: a private repository"]
         repo_sites["sites: the Worker that serves the sites"]
         repo_build_cache["build-cache: the Worker that gives credentials"]
         repo_publish["publish: copies a released image"]

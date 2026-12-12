@@ -795,6 +795,30 @@ export const facts = {
                 },
             ],
         },
+        "shared/tools/src/bin/agent-run.ts": {
+            verdict: "build",
+            owner_role: "platform",
+            purpose:
+                "The agent port: runs a versioned task of shared/agents/tasks through one adapter of an agent command-line tool (Claude Code headless today), the same locally and in CI",
+            reason: "The founder chose one entry point of ours over the vendor's action (decision 2026-12-11-mutation-testing-renovate-and-the-agent-port); the adapter is a thin call of the pinned CLI in print mode, and another CLI is another adapter",
+            alternatives: [
+                {
+                    name: "anthropics/claude-code-action",
+                    url: "https://github.com/anthropics/claude-code-action",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "Claude Code headless mode",
+                    url: "https://docs.claude.com/en/docs/claude-code/headless",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "OpenCode run",
+                    url: "https://opencode.ai/docs/cli/",
+                    read: "2026-12-11",
+                },
+            ],
+        },
         "shared/tools/src/bin/bazel-credential-helper.ts": {
             verdict: "build",
             owner_role: "platform",
@@ -1394,17 +1418,30 @@ export const facts = {
             next_check: "2027-01-10",
         },
         "shared/tools/src/bin/ratchet.ts": {
-            verdict: "adopt",
+            verdict: "shrink",
             owner_role: "platform",
             purpose:
-                "Fails when the measured test coverage is more than a point above its floor, so the floor is raised in the same change",
+                "Fails when a measured test coverage or mutation score is more than a point above its floor, so the floor is raised in the same change",
+            keeps: "the upper half of the mutation ratchet: Stryker fails below thresholds.break but has nothing that raises it; the score is computed by mutation-testing-metrics, the library of the report schema",
             replaced_by:
-                "Vitest coverage.thresholds.autoUpdate, set in shared/tools and architecture/tools; this command is removed when services/ and infrastructure/ stop calling it",
+                "Vitest coverage.thresholds.autoUpdate for coverage, set in shared/tools and architecture/tools; Stryker thresholds.break for the lower half of the mutation floor",
+            remaining:
+                "the coverage kinds, removed when services/ and infrastructure/ stop calling them",
             alternatives: [
                 {
                     name: "Vitest coverage thresholds.autoUpdate",
                     url: "https://vitest.dev/config/coverage#coverage-thresholds-autoupdate",
                     read: "2026-12-10",
+                },
+                {
+                    name: "Stryker thresholds",
+                    url: "https://stryker-mutator.io/docs/stryker-js/configuration/#thresholds-object",
+                    read: "2026-12-11",
+                },
+                {
+                    name: "mutation-testing-metrics",
+                    url: "https://github.com/stryker-mutator/mutation-testing-elements/tree/master/packages/metrics",
+                    read: "2026-12-11",
                 },
             ],
         },
@@ -1807,6 +1844,16 @@ export const facts = {
             },
         },
     },
+    mutation: {
+        "shared/core": {
+            floor: 4,
+            mutate: ["src/**/*.ts", "!src/generated/**", "!src/bin/**"],
+        },
+        "shared/tools": {
+            floor: 16,
+            mutate: ["src/lib/**/*.ts"],
+        },
+    },
     providers: {
         cloudflare: {
             for: "DNS zones, the edge in front of every site, Workers, R2 storage and D1",
@@ -1957,6 +2004,34 @@ export const facts = {
             squash_merge_commit_title: "COMMIT_OR_PR_TITLE",
             web_commit_signoff_required: false,
         },
+        knowledge: {
+            allow_auto_merge: true,
+            allow_merge_commit: true,
+            allow_rebase_merge: false,
+            allow_squash_merge: true,
+            allow_update_branch: true,
+            delete_branch_on_merge: true,
+            has_issues: false,
+            merge_commit_message: "PR_TITLE",
+            merge_commit_title: "MERGE_MESSAGE",
+            squash_merge_commit_message: "COMMIT_MESSAGES",
+            squash_merge_commit_title: "COMMIT_OR_PR_TITLE",
+            web_commit_signoff_required: false,
+        },
+        rogita: {
+            allow_auto_merge: true,
+            allow_merge_commit: true,
+            allow_rebase_merge: false,
+            allow_squash_merge: true,
+            allow_update_branch: true,
+            delete_branch_on_merge: true,
+            has_issues: false,
+            merge_commit_message: "PR_TITLE",
+            merge_commit_title: "MERGE_MESSAGE",
+            squash_merge_commit_message: "COMMIT_MESSAGES",
+            squash_merge_commit_title: "COMMIT_OR_PR_TITLE",
+            web_commit_signoff_required: false,
+        },
     },
     secretSets: {
         workerDeploy: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"],
@@ -1973,6 +2048,7 @@ export const facts = {
         ],
         flakyTestsUpload: ["TRUNK_API_KEY"],
         heartbeat: ["HEARTBEAT_URLS"],
+        agentRun: ["CLAUDE_CODE_OAUTH_TOKEN"],
     },
     environments: {
         "deploy-sites": {
