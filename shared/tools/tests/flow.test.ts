@@ -435,9 +435,19 @@ test("the preflight says in one line that nothing waits", () => {
 });
 
 test("the query of the pull requests reads the check suites of the Actions app only, and a bounded number of them", () => {
-    expect(PULL_REQUESTS_QUERY).toContain("checkSuites(first: 10, filterBy: {appId: 15368})");
-    expect(PULL_REQUESTS_QUERY).toMatch(/merged: pullRequests\(states: MERGED, first: (\d+)/);
-    const pulls = Number(/merged: pullRequests\(states: MERGED, first: (\d+)/.exec(PULL_REQUESTS_QUERY)?.[1]);
-    const commits = Number(/commits\(last: (\d+)\)/.exec(PULL_REQUESTS_QUERY)?.[1]);
+    expect(PULL_REQUESTS_QUERY).toContain(
+        "checkSuites(first: 10, filterBy: {appId: 15368})",
+    );
+    expect(PULL_REQUESTS_QUERY).toMatch(
+        /merged: pullRequests\(states: MERGED, first: (\d+)/,
+    );
+    const pulls = Number(
+        /merged: pullRequests\(states: MERGED, first: (\d+)/.exec(
+            PULL_REQUESTS_QUERY,
+        )?.[1],
+    );
+    const commits = Number(
+        /commits\(last: (\d+)\)/.exec(PULL_REQUESTS_QUERY)?.[1],
+    );
     expect(pulls * commits * 10 * 20 * 3).toBeLessThanOrEqual(60_000);
 });
