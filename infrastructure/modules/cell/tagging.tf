@@ -36,6 +36,28 @@ resource "google_project_service" "run" {
   disable_on_destroy = false
 }
 
+# The account the servers run as: one for the tenant, with no role, because
+# the tagging image calls no Google API with it. It is not the default
+# account of the project, which holds a broad role, and the identity that
+# applies is allowed to act as this one by name (bootstrap/organization-access.tf).
+resource "google_service_account" "tagging" {
+  for_each = local.tagging_on
+
+  project      = google_project.this["this"].project_id
+  account_id   = "tagging-runtime"
+  display_name = "Runs the tagging servers"
+
+  depends_on = [google_project_service.iam]
+}
+
+resource "google_project_service" "iam" {
+  for_each = local.tagging_on
+
+  project            = google_project.this["this"].project_id
+  service            = "iam.googleapis.com"
+  disable_on_destroy = false
+}
+
 resource "google_cloud_run_v2_service" "tagging" {
   for_each = local.tagging
 
@@ -49,6 +71,7 @@ resource "google_cloud_run_v2_service" "tagging" {
 
   template {
     max_instance_request_concurrency = 1
+    service_account                  = google_service_account.tagging["this"].email
     timeout                          = "300s"
 
     scaling {
@@ -100,7 +123,7 @@ resource "google_cloud_run_v2_service" "tagging" {
     ]
   }
 
-  depends_on = [google_project_service.run]
+  depends_on = [google_project_service.run, google_service_account.tagging]
 }
 
 # The tenant's name the site sends its measurements to, so that they are

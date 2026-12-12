@@ -566,6 +566,10 @@ run "the_tagging_servers_run_as_they_were_adopted" {
     condition     = cloudflare_dns_record.tagging["this"].name == "metrics.example.org" && cloudflare_dns_record.tagging["this"].content == "ghs.googlehosted.com" && !cloudflare_dns_record.tagging["this"].proxied
     error_message = "The record of the tenant's name points to Google, not through the edge."
   }
+  assert {
+    condition     = google_service_account.tagging["this"].account_id == "tagging-runtime" && alltrue([for service in google_cloud_run_v2_service.tagging : service.template[0].service_account != null])
+    error_message = "The tagging servers run as an account of their own, never as the default account of the project."
+  }
 }
 
 run "a_cell_without_a_project_or_with_several_zones_has_no_tagging" {
