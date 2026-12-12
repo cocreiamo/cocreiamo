@@ -89,7 +89,7 @@ run "test_R20_main_branch_protected" {
 
   assert {
     condition = alltrue([
-      for name in ["cocreiamo-main", "cocreiamo-private-main"] : alltrue([
+      for name in ["cocreiamo-main", "platform-main"] : alltrue([
         github_repository_ruleset.this[name].enforcement == "active",
         github_repository_ruleset.this[name].conditions[0].ref_name[0].include == tolist(["~DEFAULT_BRANCH"]),
         github_repository_ruleset.this[name].rules[0].required_signatures,
@@ -101,7 +101,7 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["cocreiamo-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
+    condition     = alltrue([for name in ["cocreiamo-main", "platform-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
     error_message = "Nobody bypasses the rules of a main branch."
   }
   assert {
@@ -123,7 +123,7 @@ run "every_main_rule_merges_by_squash_only" {
   assert {
     condition = alltrue([
       for name, rule in github_repository_ruleset.this :
-      toset(rule.rules[0].pull_request[0].allowed_merge_methods) == toset(name == "cocreiamo-private-main" ? ["merge", "squash"] : ["squash"])
+      toset(rule.rules[0].pull_request[0].allowed_merge_methods) == toset(name == "platform-main" ? ["merge", "squash"] : ["squash"])
       if length(rule.rules[0].pull_request) > 0
     ])
     error_message = "A main rule allows the squash merge only."
@@ -222,7 +222,7 @@ run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
     error_message = "The main rule of a public repository whose checks report in the queue must use the merge queue."
   }
   assert {
-    condition     = length(github_repository_ruleset.this["cocreiamo-private-main"].rules[0].merge_queue) == 0
+    condition     = length(github_repository_ruleset.this["platform-main"].rules[0].merge_queue) == 0
     error_message = "A private repository on the Team plan has no merge queue."
   }
 }
@@ -263,7 +263,7 @@ run "the_monorepo_is_created_public_and_empty_by_the_code" {
   }
 
   assert {
-    condition     = github_repository.created["cocreiamo"].allow_forking && !github_repository.created["cocreiamo-private"].allow_forking
+    condition     = github_repository.created["cocreiamo"].allow_forking && !github_repository.created["platform"].allow_forking
     error_message = "Only a public repository allows forks: the organization refuses forking of a private one, and an update that asks it fails."
   }
 }
@@ -289,14 +289,14 @@ run "the_monorepo_main_rule_is_enforced" {
   }
   assert {
     condition = alltrue([
-      github_repository_ruleset.this["cocreiamo-private-main"].repository == "cocreiamo-private",
-      github_repository_ruleset.this["cocreiamo-private-main"].enforcement == "active",
-      github_repository_ruleset.this["cocreiamo-private-main"].rules[0].required_status_checks[0].required_check[*].context == tolist(["check", "names"]),
-      github_repository.created["cocreiamo-private"].visibility == "private",
-      github_repository.created["cocreiamo-private"].has_issues == false,
-      github_repository.created["cocreiamo-private"].has_wiki == false,
-      github_repository_ruleset.work_branches["cocreiamo-private"].enforcement == "active",
-      github_team_repository.founder["cocreiamo-private"].permission == "push",
+      github_repository_ruleset.this["platform-main"].repository == "platform",
+      github_repository_ruleset.this["platform-main"].enforcement == "active",
+      github_repository_ruleset.this["platform-main"].rules[0].required_status_checks[0].required_check[*].context == tolist(["check", "names"]),
+      github_repository.created["platform"].visibility == "private",
+      github_repository.created["platform"].has_issues == false,
+      github_repository.created["platform"].has_wiki == false,
+      github_repository_ruleset.work_branches["platform"].enforcement == "active",
+      github_team_repository.founder["platform"].permission == "push",
     ])
     error_message = "The private monorepo must be private, enforced at once, with the work-branch rule and the founder team on it."
   }
@@ -348,7 +348,7 @@ run "each_private_site_deploy_is_entered_from_main_only" {
   assert {
     condition = alltrue([
       for environment in values(github_repository_environment.private_site_deploy) : alltrue([
-        environment.repository == "cocreiamo-private",
+        environment.repository == "platform",
         environment.deployment_branch_policy[0].custom_branch_policies,
         !environment.deployment_branch_policy[0].protected_branches,
       ])

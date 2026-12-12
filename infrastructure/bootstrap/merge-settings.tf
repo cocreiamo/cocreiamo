@@ -8,6 +8,14 @@
 # The repository the code creates (source-control) is adopted here by its
 # merge settings only; source-control ignores them.
 
+# The private monorepo is declared renamed to `platform` (repositories.json, key `platform`): its
+# settings keep their place in the state. It is renamed by the source-control unit; this one sets the
+# same name, so neither renames it back.
+moved {
+  from = github_repository.merge_settings["cocreiamo-private"]
+  to   = github_repository.merge_settings["platform"]
+}
+
 # trivy:ignore:GIT-0001
 resource "github_repository" "merge_settings" {
   for_each = var.merge_settings

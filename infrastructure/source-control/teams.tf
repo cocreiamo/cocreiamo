@@ -17,6 +17,11 @@ resource "github_team_membership" "founder" {
 
 # The platform recognises a team in CODEOWNERS only if it can write to the
 # repository. Every repository that has a rule on its main branch.
+moved {
+  from = github_team_repository.founder["cocreiamo-private"]
+  to   = github_team_repository.founder["platform"]
+}
+
 resource "github_team_repository" "founder" {
   for_each = toset([for rule in local.rules : rule.repository])
 

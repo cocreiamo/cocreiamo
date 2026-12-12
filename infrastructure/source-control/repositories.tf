@@ -17,13 +17,21 @@ locals {
       description = "The organization's monorepo"
       visibility  = "public"
     }
-    # The private monorepo, created by command line on 2026-12-03 and imported
-    # with its history before the code described it: the code adopts it.
-    cocreiamo-private = {
+    # The private monorepo, created by command line on 2026-12-03 as `cocreiamo-private` and
+    # imported with its history before the code described it: the code adopts it. Declared renamed
+    # to `platform` (decision of 2026-12-12: it holds who exists, one file per organization); the
+    # apply renames it in place and GitHub redirects the old name.
+    platform = {
       description = "The organization's private monorepo"
       visibility  = "private"
     }
   }
+}
+
+# The repository was `cocreiamo-private`: its address in the state moves with its name.
+moved {
+  from = github_repository.created["cocreiamo-private"]
+  to   = github_repository.created["platform"]
 }
 
 # The repositories cocreiamo and cocreiamo-private were created by hand on

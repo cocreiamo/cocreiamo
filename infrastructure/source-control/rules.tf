@@ -70,8 +70,8 @@ locals {
     # already in, so the rule is enforced at once, and the platform's queue is not
     # available to a private repository on the Team plan (decision of
     # 2026-12-03; Trunk.io is on the list of allowed providers for it).
-    cocreiamo-private-main = {
-      repository = "cocreiamo-private"
+    platform-main = {
+      repository = "platform"
       name       = "main"
       branches   = ["~DEFAULT_BRANCH"]
       # An import keeps its history only through a merge commit (decision
@@ -82,6 +82,16 @@ locals {
       queue         = false
     }
   }
+}
+
+moved {
+  from = github_repository_ruleset.this["cocreiamo-private-main"]
+  to   = github_repository_ruleset.this["platform-main"]
+}
+
+moved {
+  from = github_repository_ruleset.work_branches["cocreiamo-private"]
+  to   = github_repository_ruleset.work_branches["platform"]
 }
 
 resource "github_repository_ruleset" "this" {
@@ -186,7 +196,7 @@ removed {
 # follows, so the merge queue is untouched. A repository is added with one
 # line when it adopts `work/`.
 resource "github_repository_ruleset" "work_branches" {
-  for_each = toset(["cocreiamo", "cocreiamo-private"])
+  for_each = toset(["cocreiamo", "platform"])
 
   repository  = try(github_repository.created[each.key].name, each.key)
   name        = "work-branches"

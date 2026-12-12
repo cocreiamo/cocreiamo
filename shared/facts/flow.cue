@@ -42,7 +42,7 @@ flow: {
 			required: ["required"]
 			queue:    {kind: "github", event: "merge_group", prefix: "gh-readonly-queue/"}
 		}
-		"cocreiamo-private": {
+		"platform": {
 			owner:    "cocreiamo"
 			required: ["check", "names"]
 			queue:    {kind: "trunk", event: "pull_request", prefix: "trunk-merge/"}
