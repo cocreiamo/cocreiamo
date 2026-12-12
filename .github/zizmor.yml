@@ -24,10 +24,13 @@ rules:
       - review.yml
       - site.yml
       - weekly.yml
+      - wordpress-build.yml
+      - wordpress-deploy.yml
       - www-site.yml
   secrets-inherit:
     ignore:
       - ci.yml
+      - wordpress-deploy.yml
       - www-site.yml
   github-app:
     ignore:

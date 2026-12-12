@@ -37,6 +37,7 @@ actions: {
 	renovate:              {uses: "renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5", version: "v48.0.1"}
 	cosignInstaller:       {uses: "sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab", version: "v4.1.4"}
 	dockerLogin:           {uses: "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550", version: "v4.8.0"}
+	rsyncDeployments:      {uses: "burnett01/rsync-deployments@b8733f9f81fe2d9c29b756e57cd373429be7bae2", version: "v9.0.4"}
 	zapBaseline:           {uses: "zaproxy/action-baseline@de8ad967d3548d44ef623df22cf95c3b0baf8b25", version: "v0.15.0"}
 }
 

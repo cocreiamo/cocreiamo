@@ -157,6 +157,8 @@ export type RequirementName =
     | "autoMergeIsOn"
     | "autonomyByRiskClass"
     | "aVerificationThatIsNotATestHasARecord"
+    | "aWordPressDeployRunsItsStepsOnEachSideOfTheCopy"
+    | "aWordPressThemeIsBuiltLintedAndPackedFromItsLockFile"
     | "aWorkerDeployIsFollowedByASmokeTestAndARollback"
     | "aWorkerIsDeployedOnlyAfterItsTests"
     | "aWorkflowThatChecksAPullRequestHoldsNoSecret"
