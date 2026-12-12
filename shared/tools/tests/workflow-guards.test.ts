@@ -231,6 +231,15 @@ verifies(
             REQUIRED.replace("if: always()", "if: success()"),
         ])
             wrong("mergeQueue", "checks.yml", bad);
+        // A run that compares with the entry ahead leaves that entry unchecked.
+        wrong(
+            "mergeQueue",
+            "plan.yml",
+            REQUIRED.replace(
+                'run: "true"',
+                "run: diff ${{ github.event.merge_group.base_sha }}",
+            ),
+        );
     },
 );
 

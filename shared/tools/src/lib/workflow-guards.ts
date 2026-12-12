@@ -179,13 +179,27 @@ const hostedRunner: Guard = (name, document) => {
     return faults;
 };
 
-/** The workflow of the required check runs for pull requests and the merge queue, and its required job runs whatever the jobs it needs did. */
+/** The workflow of the required check runs for pull requests and the merge queue, and its required job runs whatever the jobs it needs did. No
+ * workflow compares a run of the queue with the entry ahead: the queue merges a group on the verdict
+ * of its head (HEADGREEN), so that run checks everything the default branch does not hold yet.
+ */
 const mergeQueue: Guard = (name, document) => {
+    const scoped = JSON.stringify(document).includes("merge_group.base_sha")
+        ? [
+              `${name}: a run of the merge queue compares with the entry ahead (merge_group.base_sha); compare with origin/main`,
+          ]
+        : [];
     const job = jobsOf(document).find(([id]) => id === REQUIRED_JOB)?.[1];
-    if (!isMapping(job)) return [];
-    const faults = ["pull_request", "merge_group"]
-        .filter((event) => !triggers(document).has(event))
-        .map((event) => `${name}: the required check does not run on ${event}`);
+    if (!isMapping(job)) return scoped;
+    const faults = [
+        ...scoped,
+        ...["pull_request", "merge_group"]
+            .filter((event) => !triggers(document).has(event))
+            .map(
+                (event) =>
+                    `${name}: the required check does not run on ${event}`,
+            ),
+    ];
     if (text(job["if"]).trim() !== "always()")
         faults.push(
             `${name}: job ${REQUIRED_JOB} can be skipped; give it if: always()`,
