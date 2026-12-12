@@ -68,6 +68,10 @@ resource "google_project_iam_member" "counted_here" {
 # called `tagging-runtime` and no other, whatever the project. The identity
 # creates the account but cannot write an access policy, so it cannot widen
 # this (the name is the one in modules/cell/tagging.tf).
+# The scanner reports the role at the level of the organization. It is
+# narrowed by a condition to the accounts of one name, and a project cannot
+# hold it for the identity: the identity may not write an access policy.
+# trivy:ignore:GCP-0009
 resource "google_organization_iam_member" "pipeline_acts_as_runtime" {
   org_id = var.organization_id
   role   = "roles/iam.serviceAccountUser"
