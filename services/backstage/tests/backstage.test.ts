@@ -27,8 +27,8 @@ describe("the portal", () => {
     });
     test("test_the_container_receives_only_the_names_backstage_reads_detects_violation", () => {
         expect("UNRELATED_SECRET" in containerEnv({ UNRELATED_SECRET: "y" })).toBe(false);
-        const read = new Set([...config.matchAll(/\$\{([A-Z0-9_]+)\}/g)].map((match) => match[1]));
-        expect([...read].every((name) => (CONTAINER_ENV_NAMES as readonly (string | undefined)[]).includes(name))).toBe(true);
+        const referenced = new Set([...config.matchAll(/\$\{([A-Z0-9_]+)\}/g)].map((match) => match[1]));
+        expect([...referenced].every((name) => (CONTAINER_ENV_NAMES as readonly (string | undefined)[]).includes(name))).toBe(true);
     });
 
     test("test_the_scaffolder_only_opens_pull_requests", () => {

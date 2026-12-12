@@ -7,7 +7,7 @@ export class Backstage extends Container<Env> {
     override defaultPort = 7007;
     override sleepAfter = "30m";
 
-    constructor(ctx: DurableObjectState, env: Env) {
+    constructor(ctx: Container["ctx"], env: Env) {
         super(ctx, env);
         this.envVars = containerEnv(env as unknown as Record<string, unknown>);
     }
