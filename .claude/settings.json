@@ -1,34 +1,36 @@
 {
-    "hooks": {
-        "PreToolUse": [
-            {
-                "matcher": "Bash",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "node \"$CLAUDE_PROJECT_DIR\"/shared/tools/src/bin/hook-pre-bash.ts"
-                    }
-                ]
-            }
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/shared/tools/src/bin/hook-pre-bash.ts"
+          }
         ]
-    },
-    "worktree": {
-        "sparsePaths": [
-            ".claude",
-            ".clusterfuzzlite",
-            ".devcontainer",
-            ".github",
-            ".mise",
-            "LICENSES",
-            "anima",
-            "architecture",
-            "cue.mod",
-            "infrastructure",
-            "releases",
-            "services",
-            "shared",
-            "work",
-            "www"
-        ]
-    }
+      }
+    ]
+  },
+  "worktree": {
+    "sparsePaths": [
+      ".claude",
+      ".clusterfuzzlite",
+      ".devcontainer",
+      ".github",
+      ".mise",
+      "LICENSES",
+      "anima",
+      "architecture",
+      "cue.mod",
+      "generated",
+      "infrastructure",
+      "mise-tasks",
+      "releases",
+      "services",
+      "shared",
+      "work",
+      "www"
+    ]
+  }
 }
