@@ -21,12 +21,15 @@ copy_to_bin(
     ]) + ["tests/fake-runner.ts"],
 )
 
+# The site imports the flags and the process adapter: its build under Bazel carries the sources and what they import.
 js_library(
     name = "sources",
     srcs = [":source_files"],
     # The packages the sources import travel with them: a test of another package that imports the core resolves
     # them from the core's own node_modules in the output tree, as Node does outside the sandbox.
+    visibility = ["//www:__pkg__"],
     deps = [
+        ":node_modules/@openfeature/server-sdk",
         ":node_modules/ajv",
         ":node_modules/jsonc-parser",
         ":node_modules/smol-toml",

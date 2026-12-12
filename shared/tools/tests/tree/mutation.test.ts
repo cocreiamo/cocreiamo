@@ -6,7 +6,8 @@ import { join } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-import { facts, parseTomlText } from "../../../core/src/index.ts";
+import { facts } from "../../../core/src/index.ts";
+import { miseTasks } from "../../../core/src/mise-tasks.ts";
 import {
     floorOf,
     mutationScoreOf,
@@ -69,12 +70,10 @@ describe("the mutation floors", () => {
     });
 
     test("test_mutation_scores_follow_the_floor_every_package_is_measured", () => {
-        const tasks = (
-            parseTomlText(
-                "shared/mise.toml",
-                readFileSync(join(ROOT, "mise.toml"), "utf8"),
-            ) as { tasks: Record<string, { dir?: string; run?: string[] }> }
-        ).tasks;
+        const tasks = miseTasks(ROOT) as Record<
+            string,
+            { dir?: string; run?: string | string[] }
+        >;
         const packages = Object.entries(facts.mutation);
         expect(packages.length).toBeGreaterThan(0);
         for (const [pkg, { floor }] of packages) {
@@ -91,7 +90,7 @@ describe("the mutation floors", () => {
             const name = pkg.replace(/^shared\//, "");
             const task = tasks[`mutation:check-${name}`];
             expect(task?.dir, pkg).toBe(`{{config_root}}/${name}`);
-            expect(task?.run?.join("\n"), pkg).toContain('ratchet.ts" stryker');
+            expect([task?.run].flat().join("\n"), pkg).toContain('ratchet.ts" stryker');
         }
     });
 });
