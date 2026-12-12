@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: platform / readiness-report (none) from shared
 created: "2026-12-09"
@@ -105,3 +106,5 @@ Scorecard score (information, never a target): 5.7.
 - 2026-12-09, platform / readiness-report (none): the weekly report, 6 blocker(s).
 - 2026-12-09, platform / readiness-report (none): the weekly report, 6 blocker(s).
 - 2026-12-09, platform / readiness-report (none): the weekly report, 6 blocker(s).
+- 2026-12-10, platform / readiness-report (none): the weekly report, 7 blocker(s).
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder cut the documentation and governance backlog to what is needed now), founder's approval of 2026-12-12 («si per tutto come consigli»).

@@ -36,3 +36,4 @@ Verified by: the check red on a decision citing a misspelt path.
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity minor
+- 2026-12-12T00:00Z platform / backlog-cut-2 (sonnet) from cocreiamo: done with the knowledge reorganization (PR #199); the record stays open for what that reorganization left, by the founder's decision of 2026-12-12.

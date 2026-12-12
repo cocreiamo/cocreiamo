@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: audit / platform-folders (sonnet) from cocreiamo
@@ -37,3 +38,4 @@ Verified by: the requirement traceability check; the test; the recorded drill.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, duplicate of `releases-carry-provenance-an-sbom-and-a-signature`, which stays open), founder's approval of 2026-12-12 («si per tutto come consigli»).

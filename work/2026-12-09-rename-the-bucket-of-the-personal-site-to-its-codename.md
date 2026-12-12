@@ -3,7 +3,8 @@ id: "2026-12-09-rename-the-bucket-of-the-personal-site-to-its-codename"
 scope: infrastructure
 title: "Rename the bucket, the binding and the host of the personal site to its codename, through the pipeline"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: "platform / copilot (sonnet)"
 priority: normal
@@ -49,3 +50,4 @@ Acceptance: no file of the public repository outside `third_party/` holds the ol
 
 - 2026-12-09T00:00Z opened by platform / copilot (sonnet)
 - 2026-12-11T00:00Z the source-control unit names the Environment deploy-mellow-river (plan: one Environment and its branch rule destroyed, publish-personal-site, unused; one created). The bucket and the cell inputs are steps 1 to 4, for a person who may read the inputs; not applied (platform / copilot (sonnet))
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). the personal site is public under its real name

@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / subagent (sonnet) from cocreiamo
@@ -35,3 +36,4 @@ The workflow `.github/workflows/audit-log.yml` reads the audit log of the edge p
 - 2026-12-04T12:00Z opened by copilot / subagent (sonnet): the task `audit:fetch-edge-log`, the reader `edge_log.py` and the workflow are written and tested with a stand-in for the platform; no real call has been made, so that the reader works against the real answer is unverified.
 - 2026-12-04T14:00Z progress by copilot / subagent (sonnet): the task copies the encrypted log to the archive bucket; the bucket, its retention and the write-only binding for the dedicated identity are in `infrastructure/bootstrap/audit-log.tf` with tftest runs. Remains: the permission (item 1) and the apply of the bootstrap by the platform.
 - 2026-12-04T18:00Z progress by copilot / subagent (sonnet): item 1 is done in code (`Account Settings Read` on the read-only token, recorded in `architecture/decisions/2026-12-04-the-read-only-edge-token-reads-the-audit-log.md`). Remains: the bootstrap apply by the founder, and the first real call of the reader.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, duplicate of `audit-log-has-never-succeeded`, which stays open), founder's approval of 2026-12-12 («si per tutto come consigli»).

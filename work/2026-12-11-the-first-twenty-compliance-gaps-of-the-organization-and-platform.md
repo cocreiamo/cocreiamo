@@ -3,7 +3,8 @@ id: "2026-12-11-the-first-twenty-compliance-gaps-of-the-organization-and-platfor
 scope: .
 title: "The first twenty unmet controls of the organization and the platform, each with its evidence, its build or its proposed exception"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: "platform / copilot (sonnet)"
 priority: high
@@ -61,3 +62,4 @@ Acceptance:
 ## Log
 
 - 2026-12-11T00:00Z opened by platform / copilot (sonnet), from the snapshot of #163
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

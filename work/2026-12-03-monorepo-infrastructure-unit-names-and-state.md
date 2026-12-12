@@ -3,7 +3,8 @@ id: "2026-12-03-monorepo-infrastructure-unit-names-and-state"
 scope: architecture
 title: "Monorepo: names for the infrastructure units that do not collide with services"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: copilot / monorepo-whole (opus)
 priority: normal
@@ -35,3 +36,4 @@ Acceptance: a plan of each renamed unit reports no change; the old state objects
 ## Log
 
 - 2026-12-03, copilot / monorepo-whole (opus): opened with the pull request that makes the tree whole; the founder's list says not to rename these units in the first pass.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the infrastructure and pipeline decisions behind it changed or its subject is gone), founder's approval of 2026-12-12 («si per tutto come consigli»).

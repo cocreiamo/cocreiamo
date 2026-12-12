@@ -3,7 +3,8 @@ id: "2026-12-03-portfolio-folder-in-architecture-and-the-feature"
 scope: architecture
 title: "Portfolio folder in architecture (epics with scope agreement) and the feature level in each product backlog; link checks (every product work item has a parent; every epic links a strategic theme)"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: coordinator
 priority: normal
@@ -28,3 +29,4 @@ Portfolio folder in architecture (epics with scope agreement) and the feature le
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder cut the documentation and governance backlog to what is needed now), founder's approval of 2026-12-12 («si per tutto come consigli»).

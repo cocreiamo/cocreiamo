@@ -3,7 +3,8 @@ id: "2026-12-03-the-private-repository-rogita-has-no-github-merge-queue-on-team"
 scope: architecture
 title: "The private repository rogita has no GitHub merge queue on the Team plan"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: author / architecture-contradictions (sonnet)
 priority: low
@@ -31,3 +32,4 @@ Done when `rogita` has the queue that the decision allows, or the founder says i
 ## Log
 
 - 2026-12-03, author / architecture-contradictions (sonnet) from architecture: created from the resolution of the contradictions (strategy/gap-analysis.md).
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the private repository uses Trunk, not the GitHub merge queue), founder's approval of 2026-12-12 («si per tutto come consigli»).

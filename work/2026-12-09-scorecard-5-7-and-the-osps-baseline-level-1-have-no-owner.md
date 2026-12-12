@@ -3,7 +3,8 @@ id: "2026-12-09-scorecard-5-7-and-the-osps-baseline-level-1-have-no-owner"
 scope: .
 title: "OpenSSF Scorecard 5.7 and the OSPS Baseline level 1: exceptions are not written, items are not tracked"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: normal
@@ -45,3 +46,4 @@ Verified by: the generated file's date within seven days; the profile checked by
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

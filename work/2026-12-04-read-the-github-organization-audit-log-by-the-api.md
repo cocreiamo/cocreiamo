@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: founder
 assignee:
 author: copilot / subagent (sonnet) from cocreiamo
@@ -37,3 +38,4 @@ When 1 is chosen, the task `audit:fetch-edge-log` is the pattern: a reader that 
 ## Log
 
 - 2026-12-04T14:00Z opened by copilot / subagent (sonnet): the plan and the 404 were read with the founder's own sign-in on 2026-12-04; no workflow is written because it would fail every day.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

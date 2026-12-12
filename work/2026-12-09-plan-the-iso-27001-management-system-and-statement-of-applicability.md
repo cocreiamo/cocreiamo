@@ -3,7 +3,8 @@ id: "2026-12-09-plan-the-iso-27001-management-system-and-statement-of-applicabil
 scope: .
 title: "Plan the ISO 27001 management system and the statement of applicability inside the single mechanism"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: architecture
 author: "architecture / copilot"
 priority: normal
@@ -37,3 +38,4 @@ Acceptance: the phase 3 plan names the requirements of clauses 4 to 10 and the s
 ## Log
 
 - 2026-12-09T00:00Z opened by architecture / copilot
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

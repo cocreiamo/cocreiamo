@@ -3,7 +3,8 @@ id: "2026-12-06-every-night-the-last-postgresql-backup-is-restored-and-checked"
 scope: infrastructure
 title: "Every night the last PostgreSQL backup is restored and checked"
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 created: "2026-12-06"
 satisfies:
   [
@@ -31,3 +32,4 @@ State `future`: asked by the founder on 2026-12-06 («restato non ora, ma apri i
 
 - 2026-12-06, copilot / parent-session (opus): recorded at the founder's word; nothing is started.
 - 2026-12-06, lane 4c (sonnet) from cocreiamo: the capability is written as the proposed requirements `eachNightTheLastBackupIsRestoredIntoAThrowawayDatabase`, `aRestoredBackupMatchesItsManifest` in `shared/requirements/`, with the verification pending, so that it stays visible as not yet satisfied; the item stays `future`.
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). the founder said there is no PostgreSQL in production today (2026-12-12)

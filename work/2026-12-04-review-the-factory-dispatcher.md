@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -30,3 +31,4 @@ The local dispatcher of agents came from the old product repository as it was (`
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus)
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178, which replaces apps, roles and the coordinator (founder 2026-12-12: «si agent port rende inutili»)

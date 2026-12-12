@@ -3,11 +3,11 @@ id: "2026-11-30-apps-secrets-and-a-ruleset-for-the-products-agents-on-the"
 scope: infrastructure
 title: "Apps, secrets and a ruleset for the product's agents on the hosting platform"
 type: change-request
-state: open
+state: dropped
 owner: platform
 author: coordinator-export (sonnet) from infrastructure
 created: "2026-11-30"
-closed: null
+closed: "2026-12-12"
 origin: GitHub issue cocreiamo/infrastructure#109
 labels: []
 value: 5
@@ -53,3 +53,5 @@ Agreed with the requester on 2026-11-30: every workflow of the agents runs from 
 ### 2026-12-01, founder
 
 The three Apps exist, installed on the product's repository alone, and are named as AI agents: `cocreiamo-ai-writer`, `cocreiamo-ai-reviewer`, `cocreiamo-ai-coordinator`. Since #118: Environments `writer`, `reviewer`, `coordinator` of the product, entered only from main, each holding `<CAPABILITY>_APP_PRIVATE_KEY` (handed over by the pipeline) and `<CAPABILITY>_APP_CLIENT_ID` (the client identifier, which `actions/create-github-app-token` takes in place of the App ID); `FACTORY_ENABLED` created `false` and left to the founder. Still to do here: the ruleset confining the Apps to `agent/**`, after a trial.
+
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178, which replaces apps, roles and the coordinator (founder 2026-12-12: «si agent port rende inutili»)

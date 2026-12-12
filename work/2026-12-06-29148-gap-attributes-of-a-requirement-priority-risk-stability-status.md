@@ -3,7 +3,8 @@ id: "2026-12-06-29148-gap-attributes-of-a-requirement-priority-risk-stability-st
 scope: architecture
 title: "29148 gap: attributes of a requirement, priority, risk, stability and status"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: author / architecture-profile-29148 from cocreiamo
 priority: normal
@@ -37,3 +38,4 @@ Closure: the skill `specifying-requirements`, the rules of the requirements mode
 ## Log
 
 - 2026-12-06, author / architecture-profile-29148 from cocreiamo: opened with the profile `model/compliance/iso-iec-ieee-29148-2018/`.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder wants minimal requirements; the 29148 gap is not pursued), founder's approval of 2026-12-12 («si per tutto come consigli»).

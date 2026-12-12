@@ -3,7 +3,8 @@ id: "2026-12-03-evaluate-git-native-review-and-tracking-tools"
 scope: architecture
 title: "Evaluate git-native review and tracking tools"
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 created: "2026-12-03"
 satisfies: none
 satisfies-reason: "The requirement this item serves is not written yet; the reverse extraction (2026-12-03-reverse-extraction-of-implied-requirements) derives it."
@@ -28,3 +29,4 @@ State `future`: approved by the founder on 2026-12-03 as backlog for later, rela
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178 (founder 2026-12-12)

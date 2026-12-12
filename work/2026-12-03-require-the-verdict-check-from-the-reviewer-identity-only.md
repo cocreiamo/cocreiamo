@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: platform / reverse-extraction (sonnet) from .github
@@ -29,3 +30,4 @@ Requirement: `requirements/only-the-reviewer-writes-the-verdict-and-the-findings
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / reverse-extraction (sonnet)
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178, which replaces apps, roles and the coordinator (founder 2026-12-12: «si agent port rende inutili»)

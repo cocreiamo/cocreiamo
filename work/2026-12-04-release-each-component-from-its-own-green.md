@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -43,3 +44,4 @@ Done when a change to one component releases that component alone, from its gree
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus)
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, duplicate of `releases-carry-provenance-an-sbom-and-a-signature`, which stays open), founder's approval of 2026-12-12 («si per tutto come consigli»).

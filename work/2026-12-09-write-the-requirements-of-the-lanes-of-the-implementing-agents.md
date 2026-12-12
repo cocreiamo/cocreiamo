@@ -3,7 +3,8 @@ id: "2026-12-09-write-the-requirements-of-the-lanes-of-the-implementing-agents"
 scope: .
 title: "Write the requirements of the lanes of the implementing agents, with their tests"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: "platform / copilot (sonnet)"
 priority: normal
@@ -34,3 +35,4 @@ Acceptance: each requirement has a test seen to fail and then to pass; a write o
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / copilot (sonnet)
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). the lane rules live in the session memory

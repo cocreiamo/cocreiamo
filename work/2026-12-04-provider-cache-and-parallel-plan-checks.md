@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: platform / audit-parallelism (sonnet) from cocreiamo
@@ -29,3 +30,4 @@ Finding 9 of the audit. No provider cache is set for the twelve units of a plan 
 ## Log
 
 - 2026-12-04T15:00Z opened by platform / audit-parallelism (sonnet)
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the infrastructure and pipeline decisions behind it changed or its subject is gone), founder's approval of 2026-12-12 («si per tutto come consigli»).
