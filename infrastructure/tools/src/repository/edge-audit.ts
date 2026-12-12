@@ -58,7 +58,8 @@ export function edgeAuditFaults({
         "the task does not archive to the bucket that bootstrap/audit-log.tf creates",
     );
     need(
-        task.includes("--no-clobber") && archive.includes("objectCreator"),
+        !task.includes("--no-clobber") &&
+            archive.includes("roles/storage.objectCreator"),
         "the archive may be replaced",
     );
     const sealed = task.indexOf('seal(context, "edge-audit")');
