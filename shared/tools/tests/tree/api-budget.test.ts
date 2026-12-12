@@ -5,6 +5,9 @@ import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";
 
+import { parseTomlText } from "../../../core/src/index.ts";
+import { commandRunner } from "../../../core/src/process.ts";
+
 import { fitness } from "../../../core/src/testing.ts";
 import { ciApiBudget } from "../../../../.github/tools/src/generated/api-budget.ts";
 import { apiBudgetFaults } from "../../src/lib/api-budget.ts";
@@ -109,4 +112,25 @@ test("a token behind an input costs only the callers that set the input", () => 
     const nothing = { actions: [], budget: 0 };
     expect(apiBudgetFaults(texts(false), nothing)).toEqual([]);
     expect(apiBudgetFaults(texts(true), nothing)).toHaveLength(1);
+});
+
+test("a check that reads nothing hands its task no empty token", () => {
+    const file = join(WORKFLOWS, "../../mise-tasks/ci/run.toml");
+    const [first] = (
+        parseTomlText(file, readFileSync(file, "utf8")) as {
+            "ci:run": { run: string[] };
+        }
+    )["ci:run"].run;
+    // `mise` is a shell function here: it says whether the task it was asked to run sees the variable.
+    const seen = (token: string): string =>
+        commandRunner.run(
+            "sh",
+            [
+                "-c",
+                `mise() { echo "\${GITHUB_TOKEN-unset}"; }; RUNNER_TEMP=/dev; ${String(first).replace(/> "\$RUNNER_TEMP\/task-output\.txt".*$/, "")}`,
+            ],
+            { env: { PATH: process.env["PATH"], GITHUB_TOKEN: token } },
+        ).stdout.trim();
+    expect(seen("")).toBe("unset");
+    expect(seen("t")).toBe("t");
 });

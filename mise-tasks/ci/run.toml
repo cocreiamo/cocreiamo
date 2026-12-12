@@ -3,7 +3,8 @@ description = "Run the task a reusable workflow was asked for (TASK, ARGUMENTS) 
 dir = "{{cwd}}"
 run = [
   # What a failed task printed (the output of a failed test) is shown too, before the step fails with its code.
-  'set -f; mise run "$TASK" $ARGUMENTS > "$RUNNER_TEMP/task-output.txt" || { code=$?; cat "$RUNNER_TEMP/task-output.txt"; exit "$code"; }',
+  # A check that reads nothing is handed an empty GITHUB_TOKEN, which zizmor refuses: an empty token is no token.
+  'set -f; [ -n "$GITHUB_TOKEN" ] || unset GITHUB_TOKEN; mise run "$TASK" $ARGUMENTS > "$RUNNER_TEMP/task-output.txt" || { code=$?; cat "$RUNNER_TEMP/task-output.txt"; exit "$code"; }',
   'cat "$RUNNER_TEMP/task-output.txt"',
   '[ "$WRITE_OUTPUT" != true ] || cat "$RUNNER_TEMP/task-output.txt" >> "$GITHUB_OUTPUT"',
 ]
