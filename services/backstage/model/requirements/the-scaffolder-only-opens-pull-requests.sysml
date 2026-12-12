@@ -16,4 +16,9 @@ package TheScaffolderOnlyOpensPullRequests {
         subject portal : Portal;
         objective { verify theScaffolderOnlyOpensPullRequests; }
     }
+
+    verification def test_the_scaffolder_only_opens_pull_requests_detects_violation {
+        subject portal : Portal;
+        objective { verify theScaffolderOnlyOpensPullRequests; }
+    }
 }

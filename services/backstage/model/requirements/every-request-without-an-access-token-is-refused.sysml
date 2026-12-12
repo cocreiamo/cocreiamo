@@ -16,4 +16,9 @@ package EveryRequestWithoutAnAccessTokenIsRefused {
         subject portal : Portal;
         objective { verify everyRequestWithoutAnAccessTokenIsRefused; }
     }
+
+    verification def test_every_request_without_an_access_token_is_refused_detects_violation {
+        subject portal : Portal;
+        objective { verify everyRequestWithoutAnAccessTokenIsRefused; }
+    }
 }

@@ -16,4 +16,9 @@ package TheDatabaseIsThrowaway {
         subject portal : Portal;
         objective { verify theDatabaseIsThrowaway; }
     }
+
+    verification def test_the_database_is_throwaway_detects_violation {
+        subject portal : Portal;
+        objective { verify theDatabaseIsThrowaway; }
+    }
 }

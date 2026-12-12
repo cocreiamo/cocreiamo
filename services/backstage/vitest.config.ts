@@ -8,7 +8,7 @@ export default defineConfig({
             include: ["src/access.ts"],
             reportsDirectory: ".cache/coverage",
             reporter: ["text-summary", "json-summary"],
-            thresholds: { statements: 95 },
+            thresholds: { statements: 100 },
         },
     },
 });

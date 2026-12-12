@@ -18,12 +18,12 @@ The agent of this folder is defined once, in `shared/` at the root of the monore
 
 ## Where facts live
 
-| Kind of fact                                | Home                                      |
-| ------------------------------------------- | ----------------------------------------- |
-| Decisions and rejected alternatives         | `docs/adr/`                               |
-| Requirements and their verifications        | `model/`, one file for each requirement   |
-| Tests                                       | `tests/`, each named like its verification |
-| The configuration of the Worker             | `services/workers.cue` (generated into `wrangler.jsonc`) |
-| The configuration of Backstage              | `app/app-config.yaml`                     |
-| The template of a static site               | `templates/static-site/`                  |
-| The Access application and the name         | `infrastructure/backstage/`               |
+| Kind of fact                         | Home                                                     |
+| ------------------------------------ | -------------------------------------------------------- |
+| Decisions and rejected alternatives  | `docs/adr/`                                              |
+| Requirements and their verifications | `model/`, one file for each requirement                  |
+| Tests                                | `tests/`, each named like its verification               |
+| The configuration of the Worker      | `services/workers.cue` (generated into `wrangler.jsonc`) |
+| The configuration of Backstage       | `app/app-config.yaml`                                    |
+| The template of a static site        | `templates/static-site/`                                 |
+| The Access application and the name  | `infrastructure/backstage/`                              |

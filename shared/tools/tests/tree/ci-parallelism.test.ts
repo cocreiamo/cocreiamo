@@ -125,6 +125,8 @@ const GENERATED = new Set([
     "services/build-cache/tests/pending.toml",
     "services/sites/docs/adr/README.md",
     "services/sites/tests/pending.toml",
+    "services/backstage/docs/adr/README.md",
+    "services/backstage/tests/pending.toml",
     "services/status/docs/adr/README.md",
     "services/status/tests/pending.toml",
 ]);

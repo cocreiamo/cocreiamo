@@ -95,7 +95,8 @@ export const probes: Record<WorkerName, readonly Probe[]> = {
             accepts: (r) =>
                 r.status === 403 ||
                 r.status === 302 ||
-                (r.status === 200 && /cloudflareaccess|Cloudflare Access/i.test(r.body)),
+                (r.status === 200 &&
+                    /cloudflareaccess|Cloudflare Access/i.test(r.body)),
         },
     ],
 };

@@ -8,11 +8,11 @@ organization:
 
 backend:
   baseUrl: ${BACKSTAGE_BASE_URL}
-  listen: ':7007'
+  listen: ":7007"
   # The database is throwaway: the catalog is rebuilt from git at each start.
   database:
     client: better-sqlite3
-    connection: ':memory:'
+    connection: ":memory:"
 
 # The credentials are those of the GitHub App of Backstage, read from the environment by name.
 integrations:
@@ -45,7 +45,7 @@ catalog:
         organization: cocreiamo
         catalogPath: /**/catalog-info.yaml
         filters:
-          repository: '^org-.*'
+          repository: "^org-.*"
         schedule:
           frequency: { minutes: 30 }
           timeout: { minutes: 3 }

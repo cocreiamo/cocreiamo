@@ -100,8 +100,18 @@ describe("the smoke test of a Worker", () => {
 
 describe("the smoke test of the Backstage Worker", () => {
     test("accepts a refusal by Access and refuses a page served with no credential", async () => {
-        expect(await askOnce("backstage", () => Promise.resolve(reply(302, "", "text/html")))).toBe(true);
-        expect(await askOnce("backstage", () => Promise.resolve(reply(200, "<html>Backstage</html>", "text/html")))).toBe(false);
+        expect(
+            await askOnce("backstage", () =>
+                Promise.resolve(reply(302, "", "text/html")),
+            ),
+        ).toBe(true);
+        expect(
+            await askOnce("backstage", () =>
+                Promise.resolve(
+                    reply(200, "<html>Backstage</html>", "text/html"),
+                ),
+            ),
+        ).toBe(false);
     });
 });
 

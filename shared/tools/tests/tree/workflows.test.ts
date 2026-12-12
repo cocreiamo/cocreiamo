@@ -51,6 +51,7 @@ const PIPELINE_WORKFLOWS = [
     "deploy-build-cache.yml",
     "deploy-sites.yml",
     "deploy-status.yml",
+    "deploy-backstage.yml",
     "publish.yml",
     "trivy.yml",
     "zap.yml",

@@ -16,4 +16,9 @@ package TheContainerReceivesOnlyTheNamesBackstageReads {
         subject portal : Portal;
         objective { verify theContainerReceivesOnlyTheNamesBackstageReads; }
     }
+
+    verification def test_the_container_receives_only_the_names_backstage_reads_detects_violation {
+        subject portal : Portal;
+        objective { verify theContainerReceivesOnlyTheNamesBackstageReads; }
+    }
 }

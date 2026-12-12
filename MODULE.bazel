@@ -37,6 +37,7 @@ npm.npm_translate_lock(
         "//releases/tools:package.json",
         "//services/build-cache:package.json",
         "//services/sites:package.json",
+        "//services/backstage:package.json",
         "//services/status:package.json",
         "//www:package.json",
         "//.github/tools:package.json",

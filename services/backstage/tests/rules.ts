@@ -31,8 +31,7 @@ export function credentialFaults(config: string): string[] {
     const faults: string[] = [];
     const walk = (node: unknown, path: string): void => {
         if (Array.isArray(node)) node.forEach((item, i) => walk(item, `${path}[${i}]`));
-        else if (node !== null && typeof node === "object")
-            for (const [key, value] of Object.entries(node)) walk(value, `${path}.${key}`);
+        else if (node !== null && typeof node === "object") for (const [key, value] of Object.entries(node)) walk(value, `${path}.${key}`);
         else if (CREDENTIAL_KEYS.has(path.split(".").at(-1) ?? "") && !/^\$\{[A-Z][A-Z0-9_]*\}$/.test(String(node))) faults.push(path);
     };
     walk(parse(config), "");

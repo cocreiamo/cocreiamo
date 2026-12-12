@@ -16,4 +16,9 @@ package SignInIsCloudflareAccessAlone {
         subject portal : Portal;
         objective { verify signInIsCloudflareAccessAlone; }
     }
+
+    verification def test_sign_in_is_cloudflare_access_alone_detects_violation {
+        subject portal : Portal;
+        objective { verify signInIsCloudflareAccessAlone; }
+    }
 }

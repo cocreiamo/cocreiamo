@@ -16,4 +16,9 @@ package TheCredentialsAreReadByNameOnly {
         subject portal : Portal;
         objective { verify theCredentialsAreReadByNameOnly; }
     }
+
+    verification def test_the_credentials_are_read_by_name_only_detects_violation {
+        subject portal : Portal;
+        objective { verify theCredentialsAreReadByNameOnly; }
+    }
 }

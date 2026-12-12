@@ -42,7 +42,10 @@ test("every folder with a package.json is a workspace package or a vendored one"
                 folder !== "" &&
                 !FOLDERS.includes(folder) &&
                 !folder.startsWith(".mise/") &&
-                folder !== ".clusterfuzzlite",
+                folder !== ".clusterfuzzlite" &&
+                // Backstage is a yarn application with a lock file of its own (its ADR), and the skeleton of its template.
+                !folder.startsWith("services/backstage/app") &&
+                !folder.startsWith("services/backstage/templates/"),
         );
     expect(stray).toEqual([]);
 });

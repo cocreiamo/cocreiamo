@@ -14,11 +14,11 @@ spec:
         name:
           title: Name of the site folder
           type: string
-          pattern: '^[a-z][a-z0-9-]*$'
+          pattern: "^[a-z][a-z0-9-]*$"
         repository:
           title: Organization repository (org-<name>)
           type: string
-          pattern: '^org-[a-z0-9-]+$'
+          pattern: "^org-[a-z0-9-]+$"
         owner:
           title: Team that owns the site
           type: string
@@ -26,7 +26,7 @@ spec:
         workflowCommit:
           title: Commit of cocreiamo/cocreiamo the shared site workflow is pinned to
           type: string
-          pattern: '^[0-9a-f]{40}$'
+          pattern: "^[0-9a-f]{40}$"
   steps:
     - id: fetch
       name: Write the new files
@@ -45,7 +45,7 @@ spec:
         repoUrl: github.com?owner=cocreiamo&repo=${{ parameters.repository }}
         branchName: backstage/site-${{ parameters.name }}
         targetBranchName: main
-        title: 'feat: add the static site ${{ parameters.name }}'
+        title: "feat: add the static site ${{ parameters.name }}"
         description: Adds the folder `${{ parameters.name }}`, its catalog entry and its workflow. Opened by Backstage.
   output:
     links:
