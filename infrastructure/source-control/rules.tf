@@ -81,6 +81,29 @@ locals {
       up_to_date    = false
       queue         = false
     }
+    # The two private repositories adopted on 2026-12-12: the rule of the
+    # private monorepo (a pull request, resolved threads, signed commits, no
+    # force push or deletion, both merge methods) without a required check:
+    # neither has a workflow yet, and a check that never reports would block
+    # every merge. The check is added here with the first workflow.
+    knowledge-main = {
+      repository    = "knowledge"
+      name          = "main"
+      branches      = ["~DEFAULT_BRANCH"]
+      merge_methods = ["squash", "merge"]
+      checks        = []
+      up_to_date    = false
+      queue         = false
+    }
+    rogita-main = {
+      repository    = "rogita"
+      name          = "main"
+      branches      = ["~DEFAULT_BRANCH"]
+      merge_methods = ["squash", "merge"]
+      checks        = []
+      up_to_date    = false
+      queue         = false
+    }
   }
 }
 
@@ -186,7 +209,7 @@ removed {
 # follows, so the merge queue is untouched. A repository is added with one
 # line when it adopts `work/`.
 resource "github_repository_ruleset" "work_branches" {
-  for_each = toset(["cocreiamo", "cocreiamo-private"])
+  for_each = toset(["cocreiamo", "cocreiamo-private", "knowledge", "rogita"])
 
   repository  = try(github_repository.created[each.key].name, each.key)
   name        = "work-branches"

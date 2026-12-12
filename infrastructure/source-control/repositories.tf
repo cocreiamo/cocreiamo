@@ -23,9 +23,23 @@ locals {
       description = "The organization's private monorepo"
       visibility  = "private"
     }
+    # Created by command line on 2026-12-12 (founder: create from the command
+    # line, then import into the code), private, with their first content:
+    # the code adopts them. The names are brands and may be public; the
+    # content is not.
+    knowledge = {
+      description = "Knowledge base of Cocreiamo: architecture, decisions, memory, archive"
+      visibility  = "private"
+    }
+    rogita = {
+      description = "Rogita, parked as it was on 2026-12-12"
+      visibility  = "private"
+    }
   }
 }
 
+# The repositories knowledge and rogita were created by command line on
+# 2026-12-12, private, issues and wiki off, and are adopted the same way.
 # The repositories cocreiamo and cocreiamo-private were created by hand on
 # 2026-12-03 (the platform lets only a person create one, GAP-007), empty, before the code described it: the
 # code adopts it. A repository created later by the code needs no import.
