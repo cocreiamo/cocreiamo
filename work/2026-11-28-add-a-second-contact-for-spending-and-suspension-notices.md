@@ -20,4 +20,5 @@ satisfies: [spendingReported]
 Requirement R9 asks that the maintainer and a second contact are told when spending passes the threshold. The bootstrap notifies every contact of its encrypted inputs, and today that is the maintainer alone: there is no second person yet.
 
 When there is one, add the address to `bootstrap/inputs.enc.yaml`, apply the bootstrap, and name the test run `test_R9_spending_reported` so that the verification leaves `tests/pending.toml`. The organization restricts the domains a contact may have.
+
 - 2026-12-12T03:00Z platform / session (opus) from cocreiamo: closed (dropped), founder's decision of 2026-12-12: «secondo contatto niente per ora».
