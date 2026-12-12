@@ -128,12 +128,14 @@ const GENERATED = new Set([
     "services/status/docs/adr/README.md",
     "services/status/tests/pending.toml",
 ]);
-/** What a platform reads from the repository, or what `generate:check` regenerates and compares (decision 2026-12-09-yaml-and-hcl-are-wiring-logic-is-typed): GitHub reads the workflows and the settings of its scanners from the committed files, and the typed code imports its facts from the generated folders. */
+/** What a platform reads from the repository, or what `generate:check` regenerates and compares (decision 2026-12-09-yaml-and-hcl-are-wiring-logic-is-typed): GitHub reads the workflows and the settings of its scanners from the committed files, and the typed code imports its facts from the generated folders, and Backstage reads the generated entities of the catalog from the committed files. */
 const GENERATED_PREFIXES = [
     ".claude/",
     ".github/workflows/",
     ".github/zizmor.yml",
     "copy.bara.sky",
+    "catalog/",
+    "catalog-info.yaml",
     ".github/tools/src/generated/",
     "shared/core/src/generated/",
     "infrastructure/tools/src/generated/",
