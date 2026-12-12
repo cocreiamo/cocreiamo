@@ -335,6 +335,7 @@ export type RequirementName =
     | "everyProfileItemMapsToACatalogItem"
     | "everyProviderInUseIsRegistered"
     | "everyPublicRepositoryTakesPrivateVulnerabilityReports"
+    | "everyPullRequestIsQueuedByDefaultUnlessHeld"
     | "everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
     | "everyRequirementFramesAConcern"
     | "everyRequirementHasSource"

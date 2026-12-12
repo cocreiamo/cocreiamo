@@ -11,6 +11,7 @@ export const ciApiBudget = {
         "google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1",
         "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5",
         "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1",
+        "peter-evans/enable-pull-request-automerge@a660677d5469627102a1c1e11409dd063606628d",
         "renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5",
     ],
     budget: 26,

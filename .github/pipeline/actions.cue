@@ -38,6 +38,7 @@ actions: {
 	osvScanner:            {uses: "google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932", version: "v2.7.1"}
 	scorecard:             {uses: "ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5", version: "v2.6.0", githubApi: true}
 	createPullRequest:     {uses: "peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1", version: "v8.1.3", githubApi: true}
+	enableAutoMerge:       {uses: "peter-evans/enable-pull-request-automerge@a660677d5469627102a1c1e11409dd063606628d", version: "v3.0.0", githubApi: true}
 	renovate:              {uses: "renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5", version: "v48.0.1", githubApi: true}
 	cosignInstaller:       {uses: "sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab", version: "v4.1.4"}
 	dockerLogin:           {uses: "docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550", version: "v4.8.0"}

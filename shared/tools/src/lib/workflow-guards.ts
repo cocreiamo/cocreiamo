@@ -193,6 +193,34 @@ const mergeQueue: Guard = (name, document) => {
     return faults;
 };
 
+/** A job that enables auto-merge runs only for a pull request that is ready, from this repository, not the update bot's and not held. */
+const AUTO_MERGE_ACTION = "peter-evans/enable-pull-request-automerge@";
+const AUTO_MERGE_CONDITIONS = [
+    "github.event.pull_request.draft == false",
+    "github.event.pull_request.head.repo.full_name == github.repository",
+    "github.event.pull_request.user.login != 'renovate[bot]'",
+    "!startsWith(github.event.pull_request.head.ref, 'renovate/')",
+    "!contains(github.event.pull_request.labels.*.name, 'hold')",
+];
+const autoMerge: Guard = (name, document) =>
+    jobsOf(document)
+        .filter(([, job]) =>
+            stepsOf(job).some((step) =>
+                text(step["uses"]).startsWith(AUTO_MERGE_ACTION),
+            ),
+        )
+        .flatMap(([id, job]) =>
+            AUTO_MERGE_CONDITIONS.filter(
+                (condition) =>
+                    !text(isMapping(job) ? job["if"] : undefined).includes(
+                        condition,
+                    ),
+            ).map(
+                (condition) =>
+                    `${name}: job ${id} enables auto-merge without requiring ${condition}`,
+            ),
+        );
+
 /** A job that runs steps starts with the runner hardening, its egress policy named. */
 const hardenedRunner: Guard = (name, document) => {
     const faults: string[] = [];
@@ -413,6 +441,7 @@ export const GUARDS = {
     killSwitch,
     hostedRunner,
     mergeQueue,
+    autoMerge,
     hardenedRunner,
     scheduledFailure,
     scheduledHeartbeat,
