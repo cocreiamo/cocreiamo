@@ -20,7 +20,7 @@ host = "Hosting platform"
 "person:founder" = "The founder"
 "repo:infrastructure" = "infrastructure: the platform as code"
 "repo:cocreiamo" = "cocreiamo: the organization's monorepo"
-"repo:cocreiamo-private" = "cocreiamo-private: the organization's private monorepo"
+"repo:platform" = "platform: the organization's private monorepo"
 "repo:sites" = "sites: the Worker that serves the sites"
 "repo:build-cache" = "build-cache: the Worker that gives credentials"
 "repo:publish" = "publish: copies a released image"
@@ -118,7 +118,7 @@ what = "writes the credentials of the backup"
 
 [[edges]]
 from = "unit:backups"
-to = "repo:cocreiamo-private"
+to = "repo:platform"
 what = "writes the credentials of the backup"
 
 [[edges]]
@@ -173,7 +173,7 @@ what = "proposes updates, to every repository it lists"
 
 [[edges]]
 from = "repo:infrastructure"
-to = "repo:cocreiamo-private"
+to = "repo:platform"
 what = "proposes updates; hands a key over, to mirror the client sites"
 
 [[edges]]

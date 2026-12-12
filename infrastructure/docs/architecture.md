@@ -15,7 +15,7 @@ flowchart LR
     subgraph repo["Repositories"]
         repo_infrastructure["infrastructure: the platform as code"]
         repo_cocreiamo["cocreiamo: the organization's monorepo"]
-        repo_cocreiamo_private["cocreiamo-private: the organization's private monorepo"]
+        repo_platform["platform: the organization's private monorepo"]
         repo_sites["sites: the Worker that serves the sites"]
         repo_build_cache["build-cache: the Worker that gives credentials"]
         repo_publish["publish: copies a released image"]
@@ -67,7 +67,7 @@ flowchart LR
     unit_build_cache -->|"writes its tokens"| repo_build_cache
     unit_backups -->|"creates, with rules of age"| edge_backup_buckets
     unit_backups -->|"writes the credentials of the backup"| repo_cocreiamo
-    unit_backups -->|"writes the credentials of the backup"| repo_cocreiamo_private
+    unit_backups -->|"writes the credentials of the backup"| repo_platform
     repo_sites -->|"deploys"| edge_sites_worker
     repo_build_cache -->|"deploys"| edge_cache_worker
     repo_cocreiamo_www -->|"calls the workflow of a site"| repo_cocreiamo
@@ -78,7 +78,7 @@ flowchart LR
     repo_publish -->|"writes the released image"| host_registry
     repo_infrastructure -->|"hands a key over, to propose updates"| repo_cocreiamo
     repo_infrastructure -->|"proposes updates, to every repository it lists"| repo_sites
-    repo_infrastructure -->|"proposes updates; hands a key over, to mirror the client sites"| repo_cocreiamo_private
+    repo_infrastructure -->|"proposes updates; hands a key over, to mirror the client sites"| repo_platform
     unit_status -->|"creates"| edge_status_store
     unit_status -->|"writes its token"| repo_status
     unit_cells -->|"attaches the names status.<site>"| edge_status_worker
