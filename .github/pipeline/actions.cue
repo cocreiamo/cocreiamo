@@ -8,7 +8,7 @@ import "cocreiamo.dev/monorepo/shared/ci"
 
 #Action: {
 	uses:    =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$"
-	version: =~"^v[0-9]+(\\.[0-9]+\\.[0-9]+)?$"
+	version: =~"^v[0-9]+(\\.[0-9]+){0,2}$"
 }
 
 actions: [string]: #Action
@@ -24,6 +24,7 @@ actions: {
 	labeler:               {uses: "actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13", version: "v7.0.0"}
 	semanticPullRequest:   {uses: "amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5", version: "v6.1.4"}
 	sbom:                  {uses: "anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56", version: "v0.24.4"}
+	setupAtlas:            {uses: "ariga/setup-atlas@faac62728ba43fdb33f8a304971906342cc5b724", version: "v0.7"}
 	awsCredentials:        {uses: "aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5", version: "v6.3.1"}
 	codeqlAnalyze:         {uses: "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5"}
 	codeqlInit:            {uses: "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934", version: "v4.39.5"}
