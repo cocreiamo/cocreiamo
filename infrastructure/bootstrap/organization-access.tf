@@ -27,6 +27,7 @@ locals {
     "roles/billing.user",                         # link a project to the billing account
     "roles/run.developer",                        # the tagging servers and their domain mappings of the client cells
     "roles/monitoring.notificationChannelEditor", # the notification channel of a client's budget
+    "roles/iam.serviceAccountCreator",            # the runtime account of the tagging servers of a client cell (creates, never edits an access policy)
   ]
 
   organization_access = merge(
@@ -56,6 +57,31 @@ resource "google_project_iam_member" "counted_here" {
   project = google_project.this.project_id
   role    = "roles/serviceusage.serviceUsageConsumer"
   member  = each.value
+
+  depends_on = [google_service_account.pipeline]
+}
+
+# The Cloud Run services of a client cell run as an account of their own, not
+# as the default account of the project, which holds a broad role. To deploy a
+# service the identity that applies must act as the account it runs as. That
+# is granted here and by name: the Service Account User role, on the accounts
+# called `tagging-runtime` and no other, whatever the project. The identity
+# creates the account but cannot write an access policy, so it cannot widen
+# this (the name is the one in modules/cell/tagging.tf).
+# The scanner reports the role at the level of the organization. It is
+# narrowed by a condition to the accounts of one name, and a project cannot
+# hold it for the identity: the identity may not write an access policy.
+# trivy:ignore:GCP-0009
+resource "google_organization_iam_member" "pipeline_acts_as_runtime" {
+  org_id = var.organization_id
+  role   = "roles/iam.serviceAccountUser"
+  member = local.pipeline["apply"]
+
+  condition {
+    title       = "only the runtime accounts of the tagging servers"
+    description = "The accounts named tagging-runtime, in any project of the organization."
+    expression  = "resource.type == 'iam.googleapis.com/ServiceAccount' && resource.name.matches('^projects/[^/]+/serviceAccounts/tagging-runtime@[^/]+$')"
+  }
 
   depends_on = [google_service_account.pipeline]
 }
