@@ -3,7 +3,8 @@ id: "2026-12-03-touches-binding-judge-check-and-coordinator-rule"
 scope: architecture
 title: "`touches` binding: judge check and coordinator rule"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: coordinator
 priority: high
@@ -29,3 +30,4 @@ The rule that no two work items with overlapping `touches` run in parallel is en
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform); scope updated.
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178, which replaces apps, roles and the coordinator (founder 2026-12-12: «si agent port rende inutili»)

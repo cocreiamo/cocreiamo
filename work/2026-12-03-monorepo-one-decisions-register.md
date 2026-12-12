@@ -36,3 +36,4 @@ Done: the founder decisions of infrastructure and sites are in `architecture/dec
 ## Log
 
 - 2026-12-03, copilot / monorepo-whole (opus): opened by the cleanup pull request of the monorepo; the safe part of the list was done there, this part is left for the reason above.
+- 2026-12-12T00:00Z platform / backlog-cut-2 (sonnet) from cocreiamo: done with the knowledge reorganization (PR #199); the record stays open for what that reorganization left, by the founder's decision of 2026-12-12.

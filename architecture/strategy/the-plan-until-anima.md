@@ -93,4 +93,4 @@ Other records of 2026-12-09 that frame the plan:
 - The hand steps of #109.
 - The Atlas token into CI.
 - The NIS2 DNS point.
-- The end of support for the two client sites stays open: they remain live, fed by Copybara.
+- The end of support for the client sites stays open: they remain live, fed by Copybara.

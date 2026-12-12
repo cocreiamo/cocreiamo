@@ -94,7 +94,10 @@ export function expiryOf(token: string): string | undefined {
     )
         return undefined;
     // A minute early, so Bazel never presents a token that expires on the way.
-    return new Date((claims.exp - 60) * 1000).toISOString();
+    // Bazel parses only yyyy-MM-dd'T'HH:mm:ssXXX: a fraction of a second is "error parsing output".
+    return new Date((claims.exp - 60) * 1000)
+        .toISOString()
+        .replace(/\.\d+Z$/, "Z");
 }
 
 /**
@@ -188,4 +191,22 @@ export function uploadFaults(bazelrc: string): string[] {
             `${REMOTE_CACHE.read}: does not set --remote_upload_local_results=false`,
         );
     return faults;
+}
+
+/**
+ * The answer Bazel can always read: when the token cannot be had, no header, so the write is refused
+ * and the build goes on (an unreachable cache is a miss, never a failure); a helper that threw left
+ * Bazel with an empty output and failed the build with "error parsing output".
+ */
+export async function helperAnswerOrNone(
+    request: TokenRequest,
+    fetchJson: (url: string, bearer: string) => Promise<unknown>,
+    warn: (message: string) => void,
+): Promise<HelperAnswer> {
+    try {
+        return await helperAnswer(request, fetchJson);
+    } catch (error) {
+        warn(error instanceof Error ? error.message : String(error));
+        return { headers: {} };
+    }
 }

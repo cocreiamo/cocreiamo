@@ -3,7 +3,8 @@ id: "2026-12-04-decide-the-people-practices-of-dsomm-for-one-person"
 scope: architecture
 title: "DSOMM gap: the people practices for an organization of one person"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: founder
 author: author / architecture-profile-dsomm (sonnet) from cocreiamo
 priority: low
@@ -38,3 +39,4 @@ Done when the founder has answered each line and the rationale of each requireme
 ## Log
 
 - 2026-12-04T09:53Z opened by author / architecture-profile-dsomm (sonnet) from cocreiamo: gap of the profile of OWASP DSOMM 5.1.0
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

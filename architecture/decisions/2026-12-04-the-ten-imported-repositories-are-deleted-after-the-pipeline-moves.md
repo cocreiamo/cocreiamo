@@ -23,6 +23,6 @@ The founder confirmed the list with «Ok»:
 
 The deletion happens only after the pipeline trust (the identities, the environments and the secrets that the pipeline relies on) has moved to the monorepo and the monorepo is green.
 
-Not decided: the fate of the forks, of other forks and of the two client repositories (the forks of anima are decided in [`anima-is-kept-and-its-forks-are-third-party-of-the-monorepo`](2026-12-04-anima-is-kept-and-its-forks-are-third-party-of-the-monorepo.md)).
+Not decided: the fate of the forks, of other forks and of the client repositories (the forks of anima are decided in [`anima-is-kept-and-its-forks-are-third-party-of-the-monorepo`](2026-12-04-anima-is-kept-and-its-forks-are-third-party-of-the-monorepo.md)).
 
 This replaces the archiving of [`the-monorepo-starts-clean-and-the-old-repositories-are-archived`](2026-12-03-the-monorepo-starts-clean-and-the-old-repositories-are-archived.md) for these ten repositories; the field `supersedes` is none because that record also holds decisions that stand (no history, clean start).

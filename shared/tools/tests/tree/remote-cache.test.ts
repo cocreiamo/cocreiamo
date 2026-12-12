@@ -12,6 +12,7 @@ import {
     configOptions,
     expiryOf,
     helperAnswer,
+    helperAnswerOrNone,
     REMOTE_CACHE,
     remoteCacheConfig,
     uploadFaults,
@@ -167,8 +168,11 @@ test("the credential helper presents the job's token for the cache, and nothing 
     ]);
     expect(answer).toEqual({
         headers: { Authorization: [`Bearer ${token}`] },
-        expires: new Date((1_800_000_000 - 60) * 1000).toISOString(),
+        expires: new Date((1_800_000_000 - 60) * 1000)
+            .toISOString()
+            .replace(".000Z", "Z"),
     });
+    expect(answer.expires).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
     expect(
         await helperAnswer({}, () => Promise.reject(new Error("never asked"))),
     ).toEqual({ headers: {} });
@@ -183,4 +187,18 @@ test("the credential helper presents the job's token for the cache, and nothing 
     ).rejects.toThrow(/without a value/);
     expect(expiryOf("not-a-token")).toBeUndefined();
     expect(expiryOf(tokenWith({ sub: "x" }))).toBeUndefined();
+});
+
+test("the credential helper answers with no header, never with an empty output, when the token cannot be had", async () => {
+    const warnings: string[] = [];
+    const answer = await helperAnswerOrNone(
+        {
+            ACTIONS_ID_TOKEN_REQUEST_URL: "u",
+            ACTIONS_ID_TOKEN_REQUEST_TOKEN: "t",
+        },
+        () => Promise.reject(new Error("the token service answered 403")),
+        (message) => warnings.push(message),
+    );
+    expect(answer).toEqual({ headers: {} });
+    expect(warnings).toEqual(["the token service answered 403"]);
 });

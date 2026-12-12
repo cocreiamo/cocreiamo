@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -27,3 +28,4 @@ The founder asked for a design study on making each tenant one cell (one state, 
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus)
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. decision architecture/decisions/2026-12-04-the-tenant-is-the-unit-of-infrastructure-and-the-migration-is-one-pull-request.md exists and infrastructure/cells/ was built from it

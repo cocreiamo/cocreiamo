@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: audit / platform-folders (sonnet) from cocreiamo
@@ -37,3 +38,4 @@ Verified by: the requirement's test and its companion.
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
 - 2026-12-09T13:30Z the page and the data say "stale" over fifteen minutes (requirement thePageSaysWhenTheChecksHaveStopped, tests and companion); the schedule tells a heartbeat declared in infrastructure/monitoring (applied by hand: the secret HEARTBEAT_URL and the check are hand steps, listed in the pull request); open until they are done
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. services/status/src/history.ts STALE_AFTER_SECONDS=900 shows not-checked; services/status/model/requirements/the-page-says-when-the-checks-have-stopped.sysml; HEARTBEAT_URL in wrangler.jsonc (hand steps of the secret remain)

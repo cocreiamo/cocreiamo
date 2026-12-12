@@ -346,3 +346,36 @@ verifies(
         }
     },
 );
+
+const QUEUED = `name: Auto-merge
+on:
+  pull_request:
+permissions: {}
+jobs:
+  enable:
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'renovate[bot]' && !startsWith(github.event.pull_request.head.ref, 'renovate/') && !contains(github.event.pull_request.labels.*.name, 'hold')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: peter-evans/enable-pull-request-automerge@a660677d5469627102a1c1e11409dd063606628d # v3.0.0
+`;
+
+verifies(
+    "everyPullRequestIsQueuedByDefaultUnlessHeld",
+    () => {
+        holds("autoMerge");
+        right("autoMerge", "auto-merge.yml", QUEUED);
+    },
+    () => {
+        for (const condition of [
+            "github.event.pull_request.draft == false && ",
+            "github.event.pull_request.head.repo.full_name == github.repository && ",
+            "github.event.pull_request.user.login != 'renovate[bot]' && ",
+            "!startsWith(github.event.pull_request.head.ref, 'renovate/') && ",
+            " && !contains(github.event.pull_request.labels.*.name, 'hold')",
+        ])
+            wrong("autoMerge", "auto-merge.yml", QUEUED.replace(condition, ""));
+    },
+);

@@ -3,7 +3,8 @@ id: "2026-12-10-a-hook-refuses-a-push-during-a-heavy-run"
 scope: .
 title: "A hook refuses a push or a return to draft while the heavy run of that pull request is in progress"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: enabling
 author: "enabling / skill-intent"
 priority: normal
@@ -29,3 +30,4 @@ Acceptance: the hook, its requirement, its test and its `_detects_violation` com
 ## Log
 
 - 2026-12-10T00:00Z opened by enabling / skill-intent
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178 (founder 2026-12-12)

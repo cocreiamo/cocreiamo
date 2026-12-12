@@ -3,7 +3,8 @@ id: "2026-12-03-epic-migration-to-the-operating-model"
 scope: architecture
 title: "Migration of every repository to the operating model"
 type: work-item
-state: in-progress
+state: dropped
+closed: "2026-12-12"
 owner: founder
 assignee: copilot / architecture (sonnet)
 author: coordinator
@@ -167,3 +168,4 @@ Done in the browser during phases 1 and 2, with the founder present: the App per
 - 2026-12-03, copilot (opus) from architecture: phases 6 and 7 added by the founder's decision 64; no other phase changed.
 - 2026-12-03, author / iso12207-gaps (opus): linked the three future items of the metrics series (charts on the status site, the series in Anima's observability, the assistant's out-of-threshold messages); the factory and the OpenClaw and router items are `future` until the public monorepo exists (decision 65).
 - 2026-12-04T05:00Z, copilot / parent-session (opus): the repositories sites, build-cache, status, publish and cocreiamo-www were deleted after their code left infrastructure (pull request 10 merged), under the founder's «si cancellale definitivamente» (decision 2026-12-04-the-copilot-is-preauthorised-to-finish-the-move-to-the-monorepo); read back absent from the organization's list. Only cocreiamo-www still held an Environment, publish, whose token no code hands to it any more.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, superseded), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. epic of the old repository-by-repository migration: monorepo done and repos deleted; phases 3 (OpenClaw assistant app), 5 and 7 (anima, Copybara return) overtaken by anima withdrawal and OpenClaw drop

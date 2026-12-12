@@ -3,7 +3,8 @@ id: "2026-12-09-wire-the-bazel-remote-cache-in-bazelrc-and-ci"
 scope: .
 title: "The Bazel remote cache is not wired on the client side: .bazelrc has only a disk cache"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: normal
@@ -33,3 +34,4 @@ Verified by: two consecutive runs of `affected` with the job summary of hit rate
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. .bazelrc has remote-cache and remote-cache-write configs, check.yml runs ci:setup-remote-cache; shared/tools/tests/tree/remote-cache.test.ts and requirement a-pull-request-never-writes-the-build-cache.sysml (PR #181)

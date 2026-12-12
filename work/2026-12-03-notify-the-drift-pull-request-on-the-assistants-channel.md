@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: platform / drift-issues-reqs (sonnet) from infrastructure
 created: "2026-12-03"
@@ -26,3 +27,4 @@ State `future`: it waits for the bot and for the secret that holds its token, wh
 ## Log
 
 - 2026-12-03T22:00Z opened by platform / drift-issues-reqs (sonnet)
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, superseded), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. waits for the assistant bot and router (record operating-model-23), dropped with OpenClaw; .github/workflows/drift.yml has no notify step

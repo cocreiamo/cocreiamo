@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: platform / audit-parallelism (sonnet) from cocreiamo
@@ -28,3 +29,4 @@ Finding 6 of the audit. The client environment of Bazel differs between a plain 
 ## Log
 
 - 2026-12-04T15:00Z opened by platform / audit-parallelism (sonnet)
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. .bazelrc has startup --max_idle_secs=600, mise.toml pins JAVA_HOME, test shared/tools/tests/tree/ci-parallelism.test.ts (environmentFaults) enforces it

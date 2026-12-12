@@ -149,7 +149,9 @@ export async function runEdgeLog(
 
 /**
  * The task: read the log of the day with the token that only reads, keep it only encrypted, and
- * add the encrypted file to the archive, one object a day that cannot be replaced.
+ * add the encrypted file to the archive, one object a day that cannot be replaced: the role of the writer
+ * creates but neither reads nor deletes, so a second copy of the day is refused by the bucket, and a
+ * copy that reads the destination first would be refused too.
  */
 export function fetchEdgeLog(context: Context): Promise<number> {
     return finish(context, async () => {
@@ -168,7 +170,6 @@ export function fetchEdgeLog(context: Context): Promise<number> {
         const copied = context.exec("gcloud", [
             "storage",
             "cp",
-            "--no-clobber",
             join(out, "artifact", "edge-audit.log.enc.json"),
             `gs://${ARCHIVE_BUCKET}/edge/${day}.log.enc.json`,
         ]);
