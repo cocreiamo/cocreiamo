@@ -105,7 +105,7 @@ verifies(
         expect(m["waiting_founder_max_hours"]).toBe(5);
         const trunk = measure(
             healthy,
-            facts.flow.repositories["cocreiamo-private"],
+            facts.flow.repositories["platform"],
             null,
             now,
             7,

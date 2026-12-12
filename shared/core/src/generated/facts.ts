@@ -15,7 +15,7 @@ export const facts = {
             squash_merge_commit_title: "COMMIT_OR_PR_TITLE",
             web_commit_signoff_required: false,
         },
-        "cocreiamo-private": {
+        platform: {
             allow_auto_merge: true,
             allow_merge_commit: true,
             allow_rebase_merge: false,
@@ -74,7 +74,7 @@ export const facts = {
             variables: ["GOOGLE_SERVICE_ACCOUNT"],
         },
         "client-sites": {
-            repository: "cocreiamo-private",
+            repository: "platform",
             branches: ["main"],
             secrets: [],
             variables: ["BOT_APP_CLIENT_ID"],
@@ -98,7 +98,7 @@ export const facts = {
             variables: [],
         },
         "sites-backup": {
-            repository: "cocreiamo-private",
+            repository: "platform",
             branches: ["main"],
             secrets: [],
             variables: [],
@@ -1467,7 +1467,7 @@ export const facts = {
                     prefix: "gh-readonly-queue/",
                 },
             },
-            "cocreiamo-private": {
+            platform: {
                 owner: "cocreiamo",
                 required: ["check", "names"],
                 queue: {

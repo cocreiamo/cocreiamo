@@ -1,5 +1,5 @@
 {
-    "private_repository": "cocreiamo-private",
+    "private_repository": "platform",
     "environments": {
         "updates": {
             "repository": "cocreiamo",
@@ -14,7 +14,7 @@
             "variables": { "BOT_APP_CLIENT_ID": "Iv23lilczWQ3Po0SKHjh" }
         },
         "client-sites": {
-            "repository": "cocreiamo-private",
+            "repository": "platform",
             "name": "client-sites",
             "branch": "main",
             "variables": { "BOT_APP_CLIENT_ID": "Iv23lilczWQ3Po0SKHjh" }
@@ -44,7 +44,7 @@
             "variables": {}
         },
         "sites-backup": {
-            "repository": "cocreiamo-private",
+            "repository": "platform",
             "name": "sites-backup",
             "branch": "main",
             "variables": {}

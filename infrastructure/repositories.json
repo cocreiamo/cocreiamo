@@ -13,7 +13,7 @@
         "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
         "web_commit_signoff_required": false
     },
-    "cocreiamo-private": {
+    "platform": {
         "allow_auto_merge": true,
         "allow_merge_commit": true,
         "allow_rebase_merge": false,

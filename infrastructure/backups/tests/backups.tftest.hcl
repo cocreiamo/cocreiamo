@@ -50,7 +50,7 @@ run "every_credential_lands_in_the_environment_of_its_repository" {
     condition = alltrue([
       for secret in github_actions_environment_secret.backup :
       (secret.repository == "cocreiamo" && secret.environment == "backup") ||
-      (secret.repository == "cocreiamo-private" && secret.environment == "sites-backup")
+      (secret.repository == "platform" && secret.environment == "sites-backup")
     ]) && length(github_actions_environment_secret.backup) == 6
     error_message = "Three secrets go to each Environment, in the repository that writes the bucket."
   }

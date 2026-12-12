@@ -1,10 +1,7 @@
 {
     "targets": {
         "github": { "repository": "cocreiamo", "environment": "backup" },
-        "sites": {
-            "repository": "cocreiamo-private",
-            "environment": "sites-backup"
-        }
+        "sites": { "repository": "platform", "environment": "sites-backup" }
     },
     "app_client_id": "Iv23liV5UDOQlRtuI8NF"
 }

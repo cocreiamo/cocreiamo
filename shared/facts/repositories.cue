@@ -35,6 +35,6 @@ _standard: #Repository & {
 
 repositories: [=~"^[a-z0-9][a-z0-9-]*$"]: #Repository
 repositories: {
-	cocreiamo:           _standard & {has_issues: false}
-	"cocreiamo-private": _standard
+	cocreiamo: _standard & {has_issues: false}
+	platform:  _standard
 }

@@ -14,7 +14,7 @@ import "cocreiamo.dev/monorepo/shared/facts"
 workerRepository: #Repository & "cocreiamo"
 
 // The repository that holds the private monorepo.
-privateRepository: #Repository & "cocreiamo-private"
+privateRepository: #Repository & "platform"
 
 // The Workers of the platform.
 workers: {
