@@ -1,7 +1,7 @@
 ---
 id: "2026-12-04-unused-repositories-are-archived-and-the-updates-app-mirrors-the-client-sites"
 date: "2026-12-04"
-decided: "Two repositories no part of the monorepo uses are archived now; the repository of the old product imports and the one of the personal site are archived once their content publishes from the private monorepo. The App that proposes updates also writes the client sites' repositories from the private monorepo, with no App of its own."
+decided: "The repositories no part of the monorepo uses are archived now; the repository of the old product imports and the one of the personal site are archived once their content publishes from the private monorepo. The App that proposes updates also writes the client sites' repositories from the private monorepo, with no App of its own."
 words: "«si ok» to «Archiviamo anima-installations e pg_workflow-old? … Archiviamo anche rogita e [mellow-river]-www, quando il sito pubblicherà dal privato?»; «questo è overkill» to a dedicated App for the mirror, then «si ti dico si a tutto»."
 supersedes: none
 authorises: []
