@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / parent-session (opus) from cocreiamo
@@ -26,3 +27,4 @@ touches: [".clusterfuzzlite/**", ".github/workflows/fuzzing.yml"]
 ## Log
 
 - 2026-12-04T12:00Z opened by copilot / parent-session (opus) with the first target and its workflow (decision 2026-12-04-adopt-the-security-workflows-of-the-gap-report); the workflow cannot run until the organization's list of allowed actions is applied
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

@@ -3,7 +3,8 @@ id: "2026-12-03-process-and-risk-review-cycle"
 scope: architecture
 title: "ISO 12207 gap: periodic review of the processes and of the risks"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: founder
 author: author / architecture-profile-12207 (sonnet)
 priority: normal
@@ -36,3 +37,4 @@ Done when the first review is held and recorded, the check exists and no impact 
 - 2026-12-04, author / close-the-12207-profile (sonnet): the founder decided that the first quarterly review is held with them in the next session ([`the-founder-answers-the-open-questions-of-the-12207-gaps`](../architecture/decisions/2026-12-04-the-founder-answers-the-open-questions-of-the-12207-gaps.md)). Scheduled, not held: the record stays open until it is held and written in the Review section of each risk. The check that every incident has a postmortem or a learning remains a platform test, not yet written.
 - 2026-12-06, author / close-the-12207-profile (opus): partly done, left open for the review alone. The check exists: `everyClosedIncidentHasAPostmortemALearningOrAReason` (a closed incident has a postmortem that names it, a learning that cites it, or a Log line `no postmortem needed: <reason>`; `mise run records:check`), with rule 9 of `skills/responding-to-an-incident/SKILL.md`; the one closed incident that had none got its line. No impact or likelihood says to confirm (the remaining phrase concerns the treatment). Remains: the first quarterly review, held with the founder in their next session and written in the Review section of each risk; the item closes then. Until then `conformanceByProfile` stays unsatisfied for 6.2.1 (d), 6.2.5 (d, e), 6.3.4 (f) and 6.3.8 (d, e).
 - 2026-12-06, author / founders-answers-requirements (opus): the founder decided that a scheduled job prepares a monthly review of the processes and of the risks and the copilot brings it to them in chat ([decision](../architecture/decisions/2026-12-06-the-founders-answers-on-the-factory-the-requirements-and-the-platform.md), C4). The job exists: requirement `theMonthlyReviewIsPreparedByAScheduledJob`, task `review:generate` of `architecture/`, workflow `.github/workflows/review.yml`, disabled (manual start only) until the Environment `updates` is entered from this repository, as `due.yml`. Left open for the first review alone: it is held with the founder and written in the Review section of each risk.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the weekly kaizen covers the review cycle), founder's approval of 2026-12-12 («si per tutto come consigli»).

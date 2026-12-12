@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: platform / reverse-extraction (sonnet) from .github
@@ -25,3 +26,4 @@ Requirement: `requirements/public-text-names-no-real-subtenant.sysml`, followed 
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / reverse-extraction (sonnet)
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the reorganization removes the clients from the public monorepo (they live in the private one), so the check has nothing to guard), founder's approval of 2026-12-12 («si per tutto come consigli»).
