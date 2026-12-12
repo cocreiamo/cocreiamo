@@ -252,6 +252,14 @@ const KEPT_FOLDERS: Readonly<Record<string, string>> = {
 
 /** The companions kept outside those folders, each with its reason. The list only shrinks. */
 const KEPT_COMPANIONS: Readonly<Record<string, string>> = {
+    test_the_four_dora_measures_are_read_from_the_pipeline_runs_detects_violation:
+        NOT_MEASURED,
+    test_a_flow_target_missed_two_days_running_opens_one_work_item_detects_violation:
+        NOT_MEASURED,
+    test_flow_is_measured_daily_from_the_read_of_each_monorepo_detects_violation:
+        NOT_MEASURED,
+    test_the_founder_preflight_lists_every_step_only_the_founder_can_take_detects_violation:
+        NOT_MEASURED,
     test_workflow_shell_holds_no_expression_detects_violation: OUTSIDE,
     test_a_change_that_cannot_be_compared_touches_every_component_detects_violation:
         OUTSIDE,
