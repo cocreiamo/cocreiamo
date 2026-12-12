@@ -24,7 +24,7 @@ size: 3
 
 ## Description
 
-The inventory read on 2026-12-10 of the two client projects lists, besides what the cell holds: the two Cloud Run services and their revisions, a Cloud Run domain mapping, its record in the client's zone, about 36 enabled interfaces, a notification channel of a budget, the default compute service account, and the log buckets and sinks `_Default` and `_Required`. The services, the mapping and the interface of Cloud Run are adopted by the change that adds `modules/cell/tagging.tf`; revisions, buckets, sinks, the default service account and the interfaces Google turns on in every project are declared as the platform's own in `infrastructure/names/reality.cue`.
+The inventory read on 2026-12-10 of the client projects lists, besides what the cell holds: the two Cloud Run services and their revisions, a Cloud Run domain mapping, its record in the client's zone, about 36 enabled interfaces, a notification channel of a budget, the default compute service account, and the log buckets and sinks `_Default` and `_Required`. The services, the mapping and the interface of Cloud Run are adopted by the change that adds `modules/cell/tagging.tf`; revisions, buckets, sinks, the default service account and the interfaces Google turns on in every project are declared as the platform's own in `infrastructure/names/reality.cue`.
 
 The cell derives everything from what its inputs already hold (the project and the one zone of a client), so the founder writes nothing: the tagging server and the preview server, the interface of Cloud Run, the domain mapping `metrics.` under the client's zone, its record on Cloudflare (found by name and type) and the notification channel of the budget (found by its name) are imported by the plan of each client cell, which changes nothing. The container configuration and the start-up boost are left to the setup that made them (`ignore_changes`, see `docs/server-side-tagging.md`).
 
@@ -35,4 +35,4 @@ What remains, each a plan the founder approves:
 
 ## Log
 
-- 2026-12-10: written from the inventory of the two client projects.
+- 2026-12-10: written from the inventory of the client projects.

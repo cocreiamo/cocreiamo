@@ -2441,7 +2441,7 @@ controls: {
 				},
 				{
 					"kind":        "by-hand"
-					"entry":       "shared hosting at Hostinger of client sites, left to expire"
+					"entry":       "shared hosting at Hostinger of the sites of tenants, left to expire"
 					"attestation": "client-site-files-travel-only-over-sftp-or-ssh"
 				},
 			]
