@@ -4,6 +4,7 @@
 // Nothing here starts a process: `tick` takes the launcher and the service manager's scopes as
 // arguments, and the command-line entry runs only the commands that never launch.
 import { commandRunner } from "../../../core/src/process.ts";
+import { KEEP_LINKS, STORE_ENV } from "../helpers/keep-links.ts";
 import {
     existsSync,
     mkdirSync,
@@ -520,9 +521,17 @@ describe("the dispatcher is off until turned on", () => {
 });
 
 function dispatch(...args: string[]) {
-    return commandRunner.run(process.execPath, [DISPATCH, ...args], {
-        env: { PATH: "/usr/bin:/bin", FACTORY_CACHE: join(tmp, "factory") },
-    });
+    return commandRunner.run(
+        process.execPath,
+        [...KEEP_LINKS, DISPATCH, ...args],
+        {
+            env: {
+                ...STORE_ENV,
+                PATH: "/usr/bin:/bin",
+                FACTORY_CACHE: join(tmp, "factory"),
+            },
+        },
+    );
 }
 
 describe("an event starts an agent once", () => {
@@ -570,13 +579,18 @@ function secondDispatcherExit(
 ): number | null {
     let status: number | null = null;
     holding(tmp, () => {
-        const probe = commandRunner.run(process.execPath, [
-            "--input-type=module",
-            "-e",
-            `import { tryLock } from ${JSON.stringify(`file://${LIB}`)};\n` +
-                `const release = tryLock(${JSON.stringify(tmp)});\n` +
-                "if (release === undefined) process.exit(7);\nrelease();\n",
-        ]);
+        const probe = commandRunner.run(
+            process.execPath,
+            [
+                ...KEEP_LINKS,
+                "--input-type=module",
+                "-e",
+                `import { tryLock } from ${JSON.stringify(`file://${LIB}`)};\n` +
+                    `const release = tryLock(${JSON.stringify(tmp)});\n` +
+                    "if (release === undefined) process.exit(7);\nrelease();\n",
+            ],
+            { env: { ...process.env, ...STORE_ENV } },
+        );
         status = probe.status;
     });
     return status;

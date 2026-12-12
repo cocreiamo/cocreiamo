@@ -79,7 +79,7 @@ generated: ".github/zizmor.yml": {
 }
 
 // What the jobs of CI download and which jobs a stacked pull request runs, for the contract tests of the workflows
-// (shared/tools/tests/tree/ci-downloads.test.ts).
+// (shared/tools/tests/repository/ci-downloads.test.ts).
 generated: ".github/tools/src/generated/downloads.ts": {
 	from:    ".github/pipeline"
 	format:  "ts-const"

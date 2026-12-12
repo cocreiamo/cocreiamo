@@ -3,14 +3,14 @@ import { join } from "node:path";
 import { parse } from "jsonc-parser";
 
 import { fitness } from "../../../core/src/testing.ts";
-import { trackedNames } from "../../src/lib/tracked-text.ts";
+import { declaredNames } from "../../src/lib/tracked-text.ts";
 import {
     type WorkerConfig,
     workerLogFaults,
 } from "../../src/lib/worker-logs.ts";
 import { MONOREPO } from "../helpers/tree-roots.ts";
 
-const workers: WorkerConfig[] = trackedNames(MONOREPO, [
+const workers: WorkerConfig[] = declaredNames(MONOREPO, [
     "services/*/wrangler.jsonc",
 ]).map((name) => ({
     name,

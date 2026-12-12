@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 
 import { fitness } from "../../../core/src/testing.ts";
-import { trackedText, type TextFile } from "../../src/lib/tracked-text.ts";
+import { declaredText, type TextFile } from "../../src/lib/tracked-text.ts";
 import { userContentFaults } from "../../src/lib/user-content-logs.ts";
 import { MONOREPO } from "../helpers/tree-roots.ts";
 
@@ -51,10 +51,10 @@ describe("what a log call may take", () => {
 
 fitness("noLogCallCarriesUserContent", {
     check: (files: readonly TextFile[]) => files.flatMap(userContentFaults),
-    conforming: trackedText(MONOREPO, [
-        ".",
-        ":!third_party",
-        ":!**/node_modules/**",
+    conforming: declaredText(MONOREPO, [
+        "**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,py}",
+        // A glob does not enter a folder whose name starts with a dot, such as .github/.
+        ".*/**/*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,py}",
     ]),
     violating: {
         input: [

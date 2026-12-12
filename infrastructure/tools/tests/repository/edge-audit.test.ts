@@ -7,7 +7,7 @@ import {
     edgeAuditFaults,
     type EdgeAuditInput,
 } from "../../src/repository/edge-audit.ts";
-import { inFolder, MONOREPO, read } from "./support.ts";
+import { inFolder, MONOREPO, read } from "../tree/support.ts";
 
 const good: EdgeAuditInput = {
     workflow: read(join(MONOREPO, ".github/workflows/audit-log.yml")),

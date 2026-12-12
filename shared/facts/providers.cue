@@ -1,7 +1,7 @@
 // Every external service the organization uses: what it is for, why it is admitted, the limits
 // that bind us, what we do when it fails and how we leave it. The admission rule and the decision
 // of each line are architecture/strategy/allowed-providers.md; this is the operational register.
-// The contract test shared/tools/tests/tree/providers.test.ts fails on an OpenTofu provider used in
+// The contract test shared/tools/tests/repository/providers.test.ts fails on an OpenTofu provider used in
 // code that no entry names, and on an entry that names one used nowhere.
 package facts
 

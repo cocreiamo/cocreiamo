@@ -426,6 +426,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "worktreesAndCachesStayUnderTheDiskBudget",
         "aWorktreeChecksOutNoThirdPartyUnlessAsked",
         "buildsShareOneBoundedCacheInTheHomeDirectory",
+        "everyTestRunsInTheSandboxWithDeclaredInputs",
         "R2",
         "R3",
         "R4",

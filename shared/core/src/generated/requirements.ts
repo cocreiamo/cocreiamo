@@ -329,6 +329,7 @@ export type RequirementName =
     | "everyTaskAWorkflowRunsExists"
     | "everyTaskScriptCarriesADescription"
     | "everyTestFileIsRunByATarget"
+    | "everyTestRunsInTheSandboxWithDeclaredInputs"
     | "everyTestVerifiesRequirement"
     | "everyTextFileHasTheOneEncodingAndLineEnding"
     | "everythingThatIsDeployedIsUnderVersionControl"

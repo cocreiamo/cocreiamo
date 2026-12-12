@@ -1,5 +1,6 @@
 load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@npm//.github/tools:vitest/package_json.bzl", vitest = "bin")
+load("//shared/bazel:node.bzl", "CORE", "TREE", "repository_args")
 
 npm_link_all_packages(name = "node_modules")
 
@@ -13,6 +14,14 @@ filegroup(
             "tests/tree/**",
         ],
     ),
+    visibility = ["//visibility:public"],
+)
+
+# The tests that still run outside the sandbox (shared/tests/not-hermetic.toml): the check of the register reads them.
+filegroup(
+    name = "tree_tests",
+    srcs = glob(["tests/tree/**"], allow_empty = True),
+    visibility = ["//visibility:public"],
 )
 
 # The tests that need only their own files: hermetic, in the sandbox, run by `mise run test`
@@ -24,6 +33,8 @@ vitest.vitest_test(
         "run",
         "--exclude",
         "tests/tree/**",
+        "--exclude",
+        "tests/repository/**",
     ],
     chdir = package_name(),
     data = [
@@ -32,4 +43,15 @@ vitest.vitest_test(
         "//shared/core:sources",
     ],
     size = "medium",
+)
+
+# The tests of tests/repository/ read the whole tree, declared as TREE (requirement everyTestRunsInTheSandboxWithDeclaredInputs).
+vitest.vitest_test(
+    name = "repository_test",
+    args = repository_args(),
+    chdir = package_name(),
+    # rules_js copies a source file of `data` to the output tree only from its own package, and the tree is every package.
+    copy_data_to_bin = False,
+    data = [":node_modules", CORE] + TREE,
+    size = "large",
 )

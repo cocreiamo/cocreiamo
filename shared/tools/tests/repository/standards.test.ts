@@ -621,10 +621,17 @@ function loadDoors(): Door[] {
 
 function filesOf(directory: string, keep: (name: string) => boolean): string[] {
     if (!existsSync(directory)) return [];
-    return readdirSync(directory, { recursive: true, withFileTypes: true })
-        .filter((entry) => entry.isFile() && keep(entry.name))
-        .map((entry) => join(entry.parentPath, entry.name))
-        .toSorted();
+    return (
+        readdirSync(directory, { recursive: true, withFileTypes: true })
+            // In the sandbox of Bazel a declared file is a symbolic link to it.
+            .filter(
+                (entry) =>
+                    (entry.isFile() || entry.isSymbolicLink()) &&
+                    keep(entry.name),
+            )
+            .map((entry) => join(entry.parentPath, entry.name))
+            .toSorted()
+    );
 }
 
 /** The scripts and workflows a door can be passed in: a file of the folder `base` by its path in the folder, a workflow of the root by its path at the root. `base` is the folder of the records (RECORDS_ROOT) when a project runs this check on its own, else this folder. */

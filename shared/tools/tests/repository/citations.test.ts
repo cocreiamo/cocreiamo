@@ -10,7 +10,7 @@ import {
 import { SHARED } from "../helpers/tree-roots.ts";
 
 // This file holds examples of citations, so it is not scanned.
-const THIS_FILE = "tools/tests/tree/citations.test.ts";
+const THIS_FILE = "tools/tests/repository/citations.test.ts";
 
 const skills = skillRules(SHARED);
 const held = repositoryFiles(SHARED, [THIS_FILE]);
