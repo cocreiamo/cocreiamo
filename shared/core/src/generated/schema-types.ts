@@ -115,6 +115,23 @@ export interface WorkerConfig {
     triggers?: {
         crons?: string[];
     };
+    containers?: {
+        class_name: string;
+        image: string;
+        image_build_context?: string;
+        max_instances?: number;
+        instance_type?: string;
+    }[];
+    durable_objects?: {
+        bindings?: {
+            name: Binding;
+            class_name: string;
+        }[];
+    };
+    migrations?: {
+        tag: string;
+        new_sqlite_classes?: string[];
+    }[];
 }
 
 export type Writers = {

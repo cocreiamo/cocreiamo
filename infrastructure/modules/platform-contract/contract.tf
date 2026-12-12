@@ -21,16 +21,18 @@ locals {
 
   # The names the platform's Workers, Environments and registry have: written once in
   # infrastructure/names/names.cue, generated into names.generated.json.
-  names              = jsondecode(file("${path.module}/names.generated.json"))
-  sites_worker       = local.names.sites_worker
-  status_worker      = local.names.status_worker
-  worker_repository  = local.names.worker_repository
-  sites_environment  = local.names.sites_environment
-  status_environment = local.names.status_environment
-  mail_configuration = local.names.mail_configuration_set
-  registry_title     = local.names.registry_title
-  missing_message    = "The platform contract has no value yet: write the four values in modules/platform-contract/contract.json and commit it."
-  unfilled           = [for key in ["account_id", "registry_namespace_id", "sending_account", "folder"] : key if try(local.values[key], "") == ""]
+  names                 = jsondecode(file("${path.module}/names.generated.json"))
+  sites_worker          = local.names.sites_worker
+  status_worker         = local.names.status_worker
+  backstage_worker      = local.names.backstage_worker
+  worker_repository     = local.names.worker_repository
+  sites_environment     = local.names.sites_environment
+  status_environment    = local.names.status_environment
+  backstage_environment = local.names.backstage_environment
+  mail_configuration    = local.names.mail_configuration_set
+  registry_title        = local.names.registry_title
+  missing_message       = "The platform contract has no value yet: write the four values in modules/platform-contract/contract.json and commit it."
+  unfilled              = [for key in ["account_id", "registry_namespace_id", "sending_account", "folder"] : key if try(local.values[key], "") == ""]
 }
 
 output "account_id" {
@@ -81,6 +83,16 @@ output "sites_worker" {
 output "status_worker" {
   description = "The name of the Worker that serves the status pages."
   value       = local.status_worker
+}
+
+output "backstage_worker" {
+  description = "The name of the Worker that fronts the container of Backstage."
+  value       = local.backstage_worker
+}
+
+output "backstage_environment" {
+  description = "The Environment the deploy of the Worker of Backstage enters."
+  value       = local.backstage_environment
 }
 
 output "worker_repository" {

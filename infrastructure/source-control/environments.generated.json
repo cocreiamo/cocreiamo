@@ -37,6 +37,12 @@
             "branch": "main",
             "variables": {}
         },
+        "deploy-backstage": {
+            "repository": "cocreiamo",
+            "name": "deploy-backstage",
+            "branch": "main",
+            "variables": {}
+        },
         "backup": {
             "repository": "cocreiamo",
             "name": "backup",

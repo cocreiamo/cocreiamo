@@ -1,0 +1,53 @@
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: static-site
+  title: Static site
+  description: Opens a pull request that adds a new static site, with its catalog entry and its workflow, to an organization repository.
+spec:
+  owner: platform
+  type: website
+  parameters:
+    - title: The site
+      required: [name, repository, owner, workflowCommit]
+      properties:
+        name:
+          title: Name of the site folder
+          type: string
+          pattern: "^[a-z][a-z0-9-]*$"
+        repository:
+          title: Organization repository (org-<name>)
+          type: string
+          pattern: "^org-[a-z0-9-]+$"
+        owner:
+          title: Team that owns the site
+          type: string
+          ui:field: OwnerPicker
+        workflowCommit:
+          title: Commit of cocreiamo/cocreiamo the shared site workflow is pinned to
+          type: string
+          pattern: "^[0-9a-f]{40}$"
+  steps:
+    - id: fetch
+      name: Write the new files
+      action: fetch:template
+      input:
+        url: ./skeleton
+        values:
+          name: ${{ parameters.name }}
+          owner: ${{ parameters.owner }}
+          repository: ${{ parameters.repository }}
+          workflowCommit: ${{ parameters.workflowCommit }}
+    - id: pull-request
+      name: Open the pull request
+      action: publish:github:pull-request
+      input:
+        repoUrl: github.com?owner=cocreiamo&repo=${{ parameters.repository }}
+        branchName: backstage/site-${{ parameters.name }}
+        targetBranchName: main
+        title: "feat: add the static site ${{ parameters.name }}"
+        description: Adds the folder `${{ parameters.name }}`, its catalog entry and its workflow. Opened by Backstage.
+  output:
+    links:
+      - title: Pull request
+        url: ${{ steps['pull-request'].output.remoteUrl }}

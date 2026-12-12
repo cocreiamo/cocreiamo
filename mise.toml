@@ -15,6 +15,7 @@ config_roots = [
   "services/build-cache",
   "services/sites",
   "services/status",
+  "services/backstage",
   "shared",
   "www",
 ]
@@ -51,7 +52,7 @@ SHARED = "{{config_root}}/shared"
 REUSE_IMAGE = "docker.io/fsfe/reuse:6.3.0@sha256:2748d04c2adeb747c9a44831bc99a9cbfd7bf7ff6fc371a4b63204944e3e47b6"
 # Bazel starts from the Java the tools pin, whatever the shell of the person or the agent exports.
 JAVA_HOME = { value = "{{ tools.java.path }}", tools = true }
-FOLDERS = "architecture infrastructure releases services/build-cache services/sites services/status shared www"
+FOLDERS = "architecture infrastructure releases services/build-cache services/sites services/status services/backstage shared www"
 SYSML_PILOT_RELEASE = "2026-09.1"
 SYSML_PILOT_VERSION = "0.63.1"
 SYSML_PILOT_SHA256 = "2ab938037b8d3a02a3518019b6e81b356a994f4a5214727bfedcfd64bad25415"
@@ -137,6 +138,7 @@ depends = [
   "//services/build-cache:check",
   "//services/sites:check",
   "//services/status:check",
+  "//services/backstage:check",
   "//releases:check",
   "//www:check",
   "root:check",

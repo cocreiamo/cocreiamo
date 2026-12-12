@@ -21,6 +21,7 @@ flowchart LR
         repo_publish["publish: copies a released image"]
         repo_cocreiamo_www["cocreiamo-www: a site"]
         repo_status["status: the Worker of the status pages"]
+        repo_backstage["backstage: the portal, a Worker that fronts a container"]
     end
     subgraph unit["Units of this repository"]
         unit_bootstrap["bootstrap: what the pipeline needs to run"]
@@ -33,6 +34,7 @@ flowchart LR
         unit_build_cache["build-cache: the bucket and tokens of the cache"]
         unit_backups["backups: the buckets and tokens of the nightly backups"]
         unit_status["status: database, queue and deploy token of the monitor"]
+        unit_backstage["backstage: the Access application, the name and the deploy token of the portal"]
         unit_monitoring["monitoring: heartbeat of the drift check"]
         unit_cells["cells: one tenant each, with its zones, mail, sites, status pages and project"]
     end
@@ -45,6 +47,7 @@ flowchart LR
         edge_backup_buckets["Buckets: nightly backups"]
         edge_status_worker["Worker: status"]
         edge_site_list["The one list of the sites"]
+        edge_backstage_worker["Worker: backstage"]
         edge_status_store["Database and queue of the status pages"]
     end
     subgraph cloud["Cloud platform"]
@@ -81,6 +84,9 @@ flowchart LR
     repo_infrastructure -->|"proposes updates; hands a key over, to mirror the client sites"| repo_cocreiamo_private
     unit_status -->|"creates"| edge_status_store
     unit_status -->|"writes its token"| repo_status
+    unit_backstage -->|"attaches the name and the Access application"| edge_backstage_worker
+    unit_backstage -->|"writes its token"| repo_backstage
+    repo_backstage -->|"deploys"| edge_backstage_worker
     unit_cells -->|"attaches the names status.<site>"| edge_status_worker
     repo_status -->|"deploys"| edge_status_worker
     edge_status_worker -->|"queues the checks, keeps what changes"| edge_status_store

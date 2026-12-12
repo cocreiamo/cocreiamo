@@ -20,9 +20,11 @@ generated: "infrastructure/modules/platform-contract/names.generated.json": {
 	content: {
 		sites_worker:           names.workers.sites
 		status_worker:          names.workers.status
+		backstage_worker:       names.workers.backstage
 		worker_repository:      names.workerRepository
 		sites_environment:      names.environments."deploy-sites".name
 		status_environment:     names.environments."deploy-status".name
+		backstage_environment:  names.environments."deploy-backstage".name
 		mail_configuration_set: names.mailConfigurationSet
 		registry_title:         names.registryTitle
 	}

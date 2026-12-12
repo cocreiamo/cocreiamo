@@ -116,6 +116,26 @@ workers: {
 			}
 		}
 	}
+	backstage: {
+		name:     "backstage"
+		host:     "backstage.cocreiamo.com"
+		smokeUrl: "https://backstage.cocreiamo.com"
+		wrangler: {
+			"$schema":            "node_modules/wrangler/config-schema.json"
+			"name":               name
+			"main":               "src/index.ts"
+			"compatibility_date": "2026-11-01"
+			"workers_dev":        false
+			// No route: the name the Worker answers at, and the Access application in front of it, are written by infrastructure/ (unit backstage).
+			"vars": BACKSTAGE_BASE_URL: "https://\(host)"
+			// The one container: built from services/backstage/Dockerfile at each deploy and stored by the platform under its digest.
+			"containers": [{"class_name": "Backstage", "image": "./Dockerfile", "image_build_context": ".", "max_instances": 1, "instance_type": "standard-1"}]
+			"durable_objects": bindings: [{"name": "BACKSTAGE", "class_name": "Backstage"}]
+			"migrations": [{"tag": "v1", "new_sqlite_classes": ["Backstage"]}]
+			// The credentials of the GitHub App of Backstage and the Access application, set by hand once, read by name.
+			"secrets": required: ["BACKSTAGE_GITHUB_APP_ID", "BACKSTAGE_GITHUB_APP_CLIENT_ID", "BACKSTAGE_GITHUB_APP_CLIENT_SECRET", "BACKSTAGE_GITHUB_APP_PRIVATE_KEY", "BACKSTAGE_GITHUB_APP_WEBHOOK_SECRET", "CLOUDFLARE_ACCESS_TEAM_NAME", "CLOUDFLARE_ACCESS_AUDIENCE"]
+		}
+	}
 }
 
 // The public URLs a scan of the Workers targets: the audience of each, in the order of the names.

@@ -164,6 +164,73 @@
                     }
                 }
             }
+        },
+        "containers": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["class_name", "image"],
+                "properties": {
+                    "class_name": {
+                        "type": "string"
+                    },
+                    "image": {
+                        "type": "string"
+                    },
+                    "image_build_context": {
+                        "type": "string"
+                    },
+                    "max_instances": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "instance_type": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "durable_objects": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "bindings": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": ["name", "class_name"],
+                        "properties": {
+                            "name": {
+                                "$ref": "#/definitions/binding"
+                            },
+                            "class_name": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "migrations": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["tag"],
+                "properties": {
+                    "tag": {
+                        "type": "string"
+                    },
+                    "new_sqlite_classes": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {

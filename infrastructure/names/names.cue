@@ -20,6 +20,7 @@ privateRepository: #Repository & "cocreiamo-private"
 workers: {
 	sites:  "sites"
 	status: "status"
+	backstage: "backstage"
 }
 
 // The title of the registry namespace the Workers read the sites from, and the configuration set every

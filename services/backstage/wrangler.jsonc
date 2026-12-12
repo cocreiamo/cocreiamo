@@ -1,0 +1,31 @@
+{
+    "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "invocation_logs": false } },
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "backstage",
+    "main": "src/index.ts",
+    "compatibility_date": "2026-11-01",
+    "workers_dev": false,
+    "vars": { "BACKSTAGE_BASE_URL": "https://backstage.cocreiamo.com" },
+    "containers": [
+        {
+            "class_name": "Backstage",
+            "image": "./Dockerfile",
+            "image_build_context": ".",
+            "max_instances": 1,
+            "instance_type": "standard-1",
+        },
+    ],
+    "durable_objects": { "bindings": [{ "name": "BACKSTAGE", "class_name": "Backstage" }] },
+    "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Backstage"] }],
+    "secrets": {
+        "required": [
+            "BACKSTAGE_GITHUB_APP_ID",
+            "BACKSTAGE_GITHUB_APP_CLIENT_ID",
+            "BACKSTAGE_GITHUB_APP_CLIENT_SECRET",
+            "BACKSTAGE_GITHUB_APP_PRIVATE_KEY",
+            "BACKSTAGE_GITHUB_APP_WEBHOOK_SECRET",
+            "CLOUDFLARE_ACCESS_TEAM_NAME",
+            "CLOUDFLARE_ACCESS_AUDIENCE",
+        ],
+    },
+}

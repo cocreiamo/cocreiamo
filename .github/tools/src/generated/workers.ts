@@ -19,6 +19,12 @@ export const platform = {
             environment: "deploy-status",
             smokeUrl: "https://status.cocreiamo.com/status.json",
         },
+        backstage: {
+            name: "backstage",
+            folder: "services/backstage",
+            environment: "deploy-backstage",
+            smokeUrl: "https://backstage.cocreiamo.com",
+        },
     },
     audiences: ["https://cache.cocreiamo.com", "https://status.cocreiamo.com"],
 } as const;

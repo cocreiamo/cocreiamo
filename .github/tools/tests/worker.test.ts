@@ -98,11 +98,28 @@ describe("the smoke test of a Worker", () => {
     });
 });
 
+describe("the smoke test of the Backstage Worker", () => {
+    test("accepts a refusal by Access and refuses a page served with no credential", async () => {
+        expect(
+            await askOnce("backstage", () =>
+                Promise.resolve(reply(302, "", "text/html")),
+            ),
+        ).toBe(true);
+        expect(
+            await askOnce("backstage", () =>
+                Promise.resolve(
+                    reply(200, "<html>Backstage</html>", "text/html"),
+                ),
+            ),
+        ).toBe(false);
+    });
+});
+
 describe("the Workers", () => {
     test("are the ones of the facts, and a name that is not one is refused with the list", () => {
         expect(parseWorker("status")).toBe("status");
         expect(() => parseWorker("nobody")).toThrow(
-            /the Workers are build-cache, sites, status/,
+            /the Workers are build-cache, sites, status, backstage/,
         );
     });
 });

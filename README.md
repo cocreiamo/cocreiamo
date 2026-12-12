@@ -13,6 +13,7 @@ The public monorepo of the cocreiamo organization: the platform as code, the arc
 | `services/build-cache/` | The Worker that hands out one-hour credentials to write the build cache                                              |
 | `services/sites/`       | The Worker that serves the static sites, and the actions that publish and roll back a site                           |
 | `services/status/`      | The monitor from which the status pages are made                                                                     |
+| `services/backstage/`   | The portal of the organization: Backstage behind Cloudflare Access, on a Cloudflare container                        |
 | `releases/`             | The one place that releases an image: copies a candidate, chosen by digest, to the release packages                  |
 | `www/`                  | The public site                                                                                                      |
 | `.github/`              | The workflows of every folder (GitHub reads only these), the issue forms and the pull request template               |

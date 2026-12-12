@@ -1,0 +1,63 @@
+app:
+  title: Cocreiamo
+  baseUrl: ${BACKSTAGE_BASE_URL}
+  packages: all
+
+organization:
+  name: Cocreiamo
+
+backend:
+  baseUrl: ${BACKSTAGE_BASE_URL}
+  listen: ":7007"
+  # The database is throwaway: the catalog is rebuilt from git at each start.
+  database:
+    client: better-sqlite3
+    connection: ":memory:"
+
+# The credentials are those of the GitHub App of Backstage, read from the environment by name.
+integrations:
+  github:
+    - host: github.com
+      apps:
+        - appId: ${BACKSTAGE_GITHUB_APP_ID}
+          clientId: ${BACKSTAGE_GITHUB_APP_CLIENT_ID}
+          clientSecret: ${BACKSTAGE_GITHUB_APP_CLIENT_SECRET}
+          privateKey: ${BACKSTAGE_GITHUB_APP_PRIVATE_KEY}
+          webhookSecret: ${BACKSTAGE_GITHUB_APP_WEBHOOK_SECRET}
+
+auth:
+  environment: production
+  providers:
+    cfaccess:
+      production:
+        teamName: ${CLOUDFLARE_ACCESS_TEAM_NAME}
+        audience: ${CLOUDFLARE_ACCESS_AUDIENCE}
+        signIn:
+          resolvers:
+            - resolver: emailMatchingUserEntityProfileEmail
+
+catalog:
+  rules:
+    - allow: [Component, System, API, Resource, Location, Template, User, Group]
+  providers:
+    github:
+      organization:
+        organization: cocreiamo
+        catalogPath: /**/catalog-info.yaml
+        filters:
+          repository: "^org-.*"
+        schedule:
+          frequency: { minutes: 30 }
+          timeout: { minutes: 3 }
+    githubOrg:
+      id: cocreiamo
+      githubUrl: https://github.com
+      orgs: [cocreiamo]
+      schedule:
+        frequency: { hours: 1 }
+        timeout: { minutes: 15 }
+  locations:
+    - type: file
+      target: ./templates/static-site/template.yaml
+      rules:
+        - allow: [Template]

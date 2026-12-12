@@ -1,9 +1,11 @@
 {
     "sites_worker": "sites",
     "status_worker": "status",
+    "backstage_worker": "backstage",
     "worker_repository": "cocreiamo",
     "sites_environment": "deploy-sites",
     "status_environment": "deploy-status",
+    "backstage_environment": "deploy-backstage",
     "mail_configuration_set": "default",
     "registry_title": "sites"
 }

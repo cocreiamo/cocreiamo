@@ -37,6 +37,9 @@
 /services/build-cache/writers.json @cocreiamo/founder
 /services/sites/docs/adr/ @cocreiamo/founder
 /services/status/docs/adr/ @cocreiamo/founder
+/services/backstage/docs/adr/ @cocreiamo/founder
+/services/backstage/templates/ @cocreiamo/founder
+/services/backstage/app/app-config.yaml @cocreiamo/founder
 
 # The folders that hold no governing path of their own: owned as a whole all the same.
 /www/ @cocreiamo/founder
