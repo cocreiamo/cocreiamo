@@ -25,4 +25,5 @@ Requested by the product's agent on 2026-11-30, with the founder's wish relayed 
 **To decide (founder)**: the name it answers at.
 
 **To settle before building**: the token of a site is today a secret of the whole repository, which a branch can use; for the product it should sit in an Environment that only the default branch enters. The export must pass the check every site passes (a declared Content-Security-Policy, nothing loaded from another host).
+
 - 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178 (founder 2026-12-12)
