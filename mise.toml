@@ -83,7 +83,7 @@ run = ["prettier --write .", "taplo fmt", "cue fmt ./..."]
 description = "Check the formatting and the spelling of every file of the monorepo"
 run = [
   "prettier --check --cache --cache-location=.cache/prettier .",
-  "taplo fmt --check",
+  'node "$SHARED/tools/src/bin/toml-check.ts"',
   "typos",
 ]
 

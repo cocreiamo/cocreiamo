@@ -1,7 +1,7 @@
 // What the repository's own files must satisfy. R7 to R13. Each check runs a tool of the machine on the
 // repository and reads its machine-readable output (src/lib/tool-output.ts); its companion runs the same
 // tool on a small input that is deliberately wrong and expects findings. Where a tool has no machine
-// format (taplo), the exit status is the verdict and the contract test reads the error line.
+// format (taplo), the exit status is the verdict and our check (src/bin/toml-check.ts) names the files.
 //
 // R13 was ruff and shellcheck over the Python and shell of shared/. Python is going away with this
 // migration, so ruff is no longer run; the same requirement is now oxlint and prettier over the
@@ -26,7 +26,6 @@ import {
     prettierFindings,
     reuseFindings,
     shellcheckFindings,
-    taploFindings,
     typosFindings,
     zizmorFindings,
 } from "../../src/lib/tool-output.ts";
@@ -172,26 +171,28 @@ describe("R10, R11, R12: formatting and spelling", () => {
         expect(result.status).not.toBe(0);
     });
 
+    const tomlCheck = (cwd: string) =>
+        runTool("node", [join(ROOT, "tools/src/bin/toml-check.ts")], cwd);
+
     test("test_R11_toml_files_formatted", () => {
-        const result = runTool("taplo", ["fmt", "--check"], MONOREPO);
-        expect(taploFindings(result.stderr)).toEqual([]);
-        expect(result.status).toBe(0);
+        const result = tomlCheck(MONOREPO);
+        expect(result.status, result.stderr).toBe(0);
     });
 
     test("test_R11_toml_files_formatted_detects_violation", () => {
         const directory = tmp();
-        writeFileSync(join(directory, "bad.toml"), "a    =   1\n[  b ]\nc=2\n");
+        writeFileSync(join(directory, "good.toml"), "a = 1\n");
+        for (const name of ["bad.toml", ".bad.toml"])
+            writeFileSync(join(directory, name), "a    =   1\n[  b ]\nc=2\n");
         // From its own directory, so that the configuration of this repository, which lists the files
         // it formats, does not exclude it.
-        const result = runTool(
-            "taplo",
-            ["fmt", "--check", "bad.toml"],
-            directory,
-        );
+        const result = tomlCheck(directory);
         expect(result.status, result.stderr).not.toBe(0);
-        expect(result.stderr).toContain("not properly formatted");
-        expect(taploFindings(result.stderr)).toEqual([
-            join(directory, "bad.toml"),
+        expect(
+            result.stderr.match(/^toml: \S+ is not properly formatted$/gm),
+        ).toEqual([
+            "toml: .bad.toml is not properly formatted",
+            "toml: bad.toml is not properly formatted",
         ]);
     });
 
