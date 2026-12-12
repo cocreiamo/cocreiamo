@@ -2,7 +2,7 @@ import { parse } from "yaml";
 
 /** The plugins a backend adds, in the order of its index. */
 export function pluginsOf(index: string): string[] {
-    return [...index.matchAll(/backend\.add\(\s*import\('([^']+)'\)/g)].map((match) => match[1] ?? "");
+    return [...index.matchAll(/backend\.add\(\s*import\(["']([^"']+)["']\)/g)].map((match) => match[1] ?? "");
 }
 
 /** The actions the steps of a template run. */
