@@ -111,10 +111,3 @@ export function oxlintFindings(output: string): string[] {
 export function prettierFindings(output: string): string[] {
     return output.split("\n").filter((line) => line.trim() !== "");
 }
-
-/** `taplo fmt --check` has no machine-readable output: its exit status is the verdict, and its error lines name the files (`the file is not properly formatted path="..."`). */
-export function taploFindings(errorOutput: string): string[] {
-    return [
-        ...errorOutput.matchAll(/not properly formatted path="([^"]+)"/g),
-    ].flatMap((m) => (m[1] === undefined ? [] : [m[1]]));
-}
