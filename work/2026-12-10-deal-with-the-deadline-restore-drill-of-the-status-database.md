@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: platform / due-scan (script)
 created: "2026-12-10"
@@ -26,3 +27,4 @@ Acceptance: the thing is dealt with before 2027-01-09, and its source no longer 
 ## Log
 
 - 2026-12-10T00:00Z opened by due:scan from deadline:restore-drill-of-the-status-database-d1-time-travel-monthly:2027-01-09
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, duplicate), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). same ask as 2026-12-09-the-status-database-has-no-backup-and-no-restore-drill, which stays open

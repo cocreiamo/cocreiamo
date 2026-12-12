@@ -3,7 +3,8 @@ id: "2026-12-06-anima-serves-static-sites"
 scope: anima
 title: "Anima serves static sites"
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 created: "2026-12-06"
 satisfies: none
 satisfies-reason: "A capability the founder wants for later; its requirement is written when the item opens."
@@ -23,3 +24,4 @@ State `future`: asked by the founder on 2026-12-06 («una capability che vorrò 
 ## Log
 
 - 2026-12-06, copilot / parent-session (opus): recorded at the founder's word; nothing is started.
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded: Cloudflare serves static sites (founder 2026-12-12)
