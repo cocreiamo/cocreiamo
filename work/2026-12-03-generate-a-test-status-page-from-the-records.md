@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: platform / test-health (sonnet) from .github
@@ -26,3 +27,4 @@ Acceptance: the generator has a test over a register with an active, an expiring
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / test-health (sonnet)
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178 (founder 2026-12-12)

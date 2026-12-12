@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: platform / reverse-extraction (sonnet) from .github
@@ -25,3 +26,4 @@ Requirement: `requirements/denied-action-is-reported-never-worked-around.sysml`,
 ## Log
 
 - 2026-12-03T00:00Z opened by platform / reverse-extraction (sonnet)
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: security and compliance backlog cut; the work is not planned now (founder, 2026-12-12), and it comes back as a new record when it is needed), founder's approval of 2026-12-12 («si per tutto come consigli»).

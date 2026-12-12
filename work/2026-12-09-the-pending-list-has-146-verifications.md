@@ -3,7 +3,8 @@ id: "2026-12-09-the-pending-list-has-146-verifications"
 scope: .
 title: "The list of verifications without a test has 146 entries, 40 percent of the 366"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: normal
@@ -36,3 +37,4 @@ Verified by: the count in the trace output decreasing in the Log's entries; `mis
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, duplicate of `fifty-four-approved-requirements-are-verified-by-nothing-yet`, which stays open), founder's approval of 2026-12-12 («si per tutto come consigli»).

@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: audit / platform-folders (sonnet) from cocreiamo
@@ -34,3 +35,4 @@ Verified by: the tests; the table fully filled.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, superseded), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. The shell and Python it names are gone: tasks are typed (infrastructure/tools/src/pipeline, audit/edge-log.ts) with injected stand-ins and failure tests (apply.test.ts, handover.test.ts, edge-log.test.ts); a gap, if any, is per task and no longer this record.

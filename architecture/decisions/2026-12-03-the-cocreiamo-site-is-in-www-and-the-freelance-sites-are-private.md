@@ -5,7 +5,7 @@ decided: "In the public monorepo the Cocreiamo site is the top-level folder www/
 words: "è il mio sito personale … io come freelancer faccio il prodotto … sono cose occasionali, consulenze … credo che forse non dovremmo metterli nel pubblico. / Forse solo per il sito di cocreiamo potresti metterlo fuori da cartella tenant proprio in una cartella chiamata www. solo lui. Poi per la cartella, per il repo privato, sì, va bene l'organizzazione. si verifica quello che devi dopo. / Nel repo privato potresti anche non fare la cartella tenants, ma fai direttamente freelance."
 supersedes: none
 alternatives:
-  - "Both sites in the public monorepo under tenants/: not chosen, because the founder's personal site and the clients' sites are occasional consulting work that should not be public."
+  - "The personal site and the clients' sites in the public monorepo under tenants/: not chosen, because the founder's personal site and the clients' sites are occasional consulting work that should not be public."
   - "A tenants/ folder in the private monorepo: not chosen, the founder asked for freelance/ directly."
 applied_in:
   - "work/2026-12-03-migrate-to-the-public-monorepo.md"

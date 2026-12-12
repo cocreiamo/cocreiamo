@@ -3,7 +3,8 @@ id: "2026-12-03-operating-model-17-decision-rights-matrix-and-communication-plan
 scope: architecture
 title: "Decision-rights matrix and communication plan"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: founder
 author: coordinator
 priority: normal
@@ -25,3 +26,4 @@ Decision-rights matrix and communication plan.
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): checked, no change.
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder cut the documentation and governance backlog to what is needed now), founder's approval of 2026-12-12 («si per tutto come consigli»).
