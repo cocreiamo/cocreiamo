@@ -73,6 +73,7 @@ autoMergeWorkflow: #Workflow & {
 		"""
 	on: pull_request: intoDefaultBranch & {types: ["opened", "reopened", "ready_for_review"]}
 	permissions: {}
+	concurrency: {group: "auto-merge-${{ github.event.pull_request.number }}", cancelInProgress: true}
 	jobs: enable: #Job & {
 		"when": "github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'renovate[bot]' && !startsWith(github.event.pull_request.head.ref, 'renovate/') && !contains(github.event.pull_request.labels.*.name, 'hold')"
 		timeoutMinutes: 5
