@@ -18,7 +18,7 @@ import (
 
 #Pin:      =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$" | =~"^\\./\\.github/actions/[a-z-]+$" | #SiteTool
 // The actions of services/sites, which the reusable workflow of the sites checks out beside the site (at the commit of the run, or the one a caller of another repository pins).
-#SiteTool: =~"^\\./\\.cache/tools/services/sites(/[a-z]+)?$"
+#SiteTool: =~"^\\./\\.cache/tools/services/sites(/[a-z]+)*$"
 #Task:     =~"^mise run (//[a-z./-]*:)?[a-z][a-z0-9:_-]*( -- .*)?$"
 #Duration: int & >0 & <=360 | ci.#Expression
 

@@ -1,0 +1,23 @@
+name: Build a WordPress theme
+description: Install the packages of the theme from its lock file, build it for production, lint its PHP and pack the compiled assets.
+
+inputs:
+  theme:
+    description: The folder of the theme, from the root of the repository.
+    required: true
+  output:
+    description: The file the compiled assets are packed to.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        # The theme's own version where it declares one, else the repository's, else the tools'.
+        node-version-file: ${{ hashFiles(format('{0}/.node-version', inputs.theme)) != '' && format('{0}/.node-version', inputs.theme) || hashFiles('.node-version') != '' && '.node-version' || format('{0}/../../../../.node-version', github.action_path) }}
+    - shell: bash
+      env:
+        THEME: ${{ inputs.theme }}
+        OUTPUT: ${{ inputs.output }}
+      run: node "$GITHUB_ACTION_PATH/../../bin/wordpress.ts" build . "$THEME" "$OUTPUT"

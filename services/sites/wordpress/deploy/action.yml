@@ -1,0 +1,52 @@
+name: Run one phase of a WordPress deploy
+description: The steps over ssh on one side of the copy of the compiled files. Before, it unpacks the build, has the server pull the branch and installs the PHP dependencies; after, it flushes the WordPress caches.
+
+inputs:
+  phase:
+    description: before or after the copy.
+    required: true
+  theme:
+    description: The folder of the theme, relative to the deploy path.
+    required: true
+  composer:
+    description: Run composer on the server after the pull ("true" or "false").
+    required: false
+    default: "false"
+  branch:
+    description: The branch the server pulls.
+    required: false
+    default: main
+  server-ip:
+    description: The address of the server.
+    required: true
+  ssh-port:
+    description: The ssh port of the server.
+    required: true
+  ssh-user:
+    description: The ssh user.
+    required: true
+  ssh-key:
+    description: The private key of the ssh user.
+    required: true
+  deploy-path:
+    description: The folder of the site on the server.
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: ${{ github.action_path }}/../../../../.node-version
+    - shell: bash
+      env:
+        SERVER_IP: ${{ inputs.server-ip }}
+        SSH_PORT: ${{ inputs.ssh-port }}
+        SSH_USER: ${{ inputs.ssh-user }}
+        SERVER_SSH_KEY: ${{ inputs.ssh-key }}
+        DEPLOY_PATH: ${{ inputs.deploy-path }}
+        THEME: ${{ inputs.theme }}
+        PHASE: ${{ inputs.phase }}
+        COMPOSER: ${{ inputs.composer }}
+        BRANCH: ${{ inputs.branch }}
+      run: node "$GITHUB_ACTION_PATH/../../bin/wordpress.ts" deploy "$THEME" "$PHASE" "$COMPOSER" "$BRANCH"

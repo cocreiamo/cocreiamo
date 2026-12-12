@@ -1,0 +1,7 @@
+# Only what grants power or cannot be undone needs the founder's review; every other path merges on green checks.
+/CODEOWNERS @cocreiamo/founder
+/.github/workflows/ @cocreiamo/founder
+/.github/actions/ @cocreiamo/founder
+/.github/settings.yml @cocreiamo/founder
+/.github/CODEOWNERS @cocreiamo/founder
+/infrastructure/ @cocreiamo/founder

@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: <project>
+  description: <What the site is, in one sentence.>
+  annotations:
+    github.com/project-slug: cocreiamo/org-<organization>
+spec:
+  type: website
+  lifecycle: production
+  owner: <organization>
+  system: <organization>

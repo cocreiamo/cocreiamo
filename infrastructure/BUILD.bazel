@@ -9,6 +9,7 @@ tofu_suite(
         "build-cache",
         "email",
         "modules/cell",
+        "modules/org-zone",
         "modules/platform-contract",
         "monitoring",
         "organization",
