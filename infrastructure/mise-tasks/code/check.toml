@@ -1,0 +1,10 @@
+["code:check"]
+description = "Check the OpenTofu and Terragrunt code: formatting, lint, misconfiguration scan"
+depends = ["caches:prepare"]
+run = [
+  "tofu fmt -check -recursive",
+  "terragrunt hcl fmt --check",
+  "tflint --init",
+  "tflint --recursive",
+  "trivy config --quiet --exit-code 1 --skip-dirs .cache .",
+]

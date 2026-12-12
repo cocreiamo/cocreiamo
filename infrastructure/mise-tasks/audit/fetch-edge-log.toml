@@ -1,0 +1,4 @@
+["audit:fetch-edge-log"]
+description = "Read the audit log of the edge platform account of the last day through its API with the token that only reads, and keep it only encrypted"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/audit-fetch-edge-log.ts"

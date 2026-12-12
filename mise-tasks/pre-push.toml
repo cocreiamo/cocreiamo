@@ -1,0 +1,11 @@
+[pre-push]
+description = "The fast rule checks lanes kept meeting only in CI, run together before a push (requirement theFastRuleChecksRunBeforeAPushAndInCi): the language of the requirements, the names, the work records, the generated files, and no secret leaves the machine; CI runs each of them too"
+depends = [
+  "secrets:check",
+  "generate:check",
+  "naming:check",
+  "work:check",
+  "work:index:check",
+  "//shared:requirements:language",
+  "//architecture:requirements:language",
+]

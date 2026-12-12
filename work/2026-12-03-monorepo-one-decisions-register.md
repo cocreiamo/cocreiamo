@@ -17,6 +17,10 @@ touches:
   - "infrastructure/docs/adr/"
   - "architecture/decisions/"
   - "services/"
+value: 5
+time-criticality: 5
+risk-reduction: 3
+size: 8
 ---
 
 # Monorepo: one decisions register and one learnings folder

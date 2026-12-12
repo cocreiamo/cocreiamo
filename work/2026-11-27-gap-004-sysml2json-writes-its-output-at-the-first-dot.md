@@ -10,6 +10,10 @@ created: "2026-11-27"
 closed: null
 origin: gaps.toml GAP-004, moved to a work record on 2026-12-03
 labels: [gap]
+value: 1
+time-criticality: 1
+risk-reduction: 1
+size: 3
 ---
 
 # GAP-004: SysML2JSON writes its output at the first dot of the path

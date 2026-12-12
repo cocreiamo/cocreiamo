@@ -34,3 +34,14 @@ variable "token_that_changes_tokens" {
   ephemeral   = true
   default     = ""
 }
+
+variable "restore_drill_branch" {
+  description = "The only branch that enters the Environment of the restore drill; a variable so that a test can try another."
+  type        = string
+  default     = "main"
+
+  validation {
+    condition     = var.restore_drill_branch == "main"
+    error_message = "Only the main branch enters the Environment of the restore drill."
+  }
+}

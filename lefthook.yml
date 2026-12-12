@@ -12,9 +12,47 @@ pre-commit:
       run: taplo fmt --check {staged_files}
     - name: spelling
       run: typos {staged_files}
-    - name: typed-check
-      glob: ["*.ts", "*.cue", "shared/schemas/*"]
-      run: mise run typed:check
+    - name: lint
+      glob: ["*.ts", "*.tsx"]
+      run: oxlint {staged_files}
+    # Only the tests related to the staged files, per package with a vitest configuration; the whole check is CI's
+    # (requirement thePreCommitHookRunsOnlyTheTestsRelatedToTheStagedFiles). `root` gives the paths inside the package.
+    - name: related-tests-shared-tools
+      root: "shared/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-shared-core
+      root: "shared/core/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-github-tools
+      root: ".github/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-architecture-tools
+      root: "architecture/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-infrastructure-tools
+      root: "infrastructure/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-releases-tools
+      root: "releases/tools/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-services-build-cache
+      root: "services/build-cache/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-services-sites
+      root: "services/sites/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
+    - name: related-tests-services-status
+      root: "services/status/"
+      glob: ["*.ts", "*.tsx"]
+      run: npx --no-install vitest related --run {staged_files}
 
 commit-msg:
   jobs:

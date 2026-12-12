@@ -1,6 +1,10 @@
 // The neutral hooks: the checks that stand between an agent and a mistake, written once for no tool
 // (shared/hooks/README.md). A hook judges the simple commands of a command line and returns the one line
 // that says what was refused and what to do, or nothing to allow. It knows nothing of any vendor.
+import { refuseHookBypass } from "./hook-bypass.ts";
+import { doorHookOf } from "./hook-door.ts";
+import { heavyRunHook, heavyRunsOnPlatform } from "./hook-heavy-run.ts";
+import { refuseHeavyLocalRun } from "./hook-local-heavy.ts";
 import { realpathLike } from "./path-like.ts";
 import { programOf, type Command } from "./shell-commands.ts";
 
@@ -122,10 +126,22 @@ export const refuseGithubPolling: Hook = {
     },
 };
 
+export { refuseHeavyLocalRun, refuseHookBypass };
+
+/** A one-way door is refused unless a decision of the founder authorises it for the session. */
+export const refuseDoorWithoutDecision: Hook = doorHookOf();
+
+/** A push or a return to draft is refused while a heavy run of the branch is in progress. */
+export const refusePushDuringHeavyRun: Hook = heavyRunHook(heavyRunsOnPlatform);
+
 /** Every hook, in the order the adapter asks them. */
 export const HOOKS: readonly Hook[] = [
     refuseBarePython,
+    refuseDoorWithoutDecision,
     refuseGithubPolling,
+    refuseHeavyLocalRun,
+    refuseHookBypass,
+    refusePushDuringHeavyRun,
     refuseRecursiveRmOfTemporaryRoot,
     refuseSleepLoop,
 ];

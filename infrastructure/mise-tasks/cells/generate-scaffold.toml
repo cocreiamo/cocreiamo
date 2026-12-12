@@ -1,0 +1,4 @@
+["cells:generate-scaffold"]
+description = "Write the directory of a new cell: the one terragrunt.hcl of the template (ADR-0022); it refuses a directory that exists. Argument: the path, cells/<codename> or cells/clients/<codename>"
+usage = 'arg "<path>" help="The directory of the cell, for example cells/swift-lagoon"'
+run = 'mkdir "${usage_path}" && cp cells/template.hcl "${usage_path}/terragrunt.hcl"'

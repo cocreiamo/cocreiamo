@@ -11,6 +11,10 @@ closed: null
 origin: gaps.toml GAP-009, moved to a work record on 2026-12-03
 labels: [gap]
 touches: ["configured-by-hand.yaml"]
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 3
 ---
 
 # GAP-009: GitHub shows who bypasses a ruleset only to a caller that can write it

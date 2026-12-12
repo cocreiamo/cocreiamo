@@ -1,0 +1,7 @@
+["compliance:generate"]
+description = "Write the snapshot of the compliance items and the OSCAL component definition from the model and the facts"
+depends = ["typed:install"]
+run = [
+  'node "$SHARED/tools/src/bin/compliance.ts" generate --root .',
+  "prettier --write shared/readiness/compliance.json shared/readiness/oscal architecture/compliance/components.md",
+]

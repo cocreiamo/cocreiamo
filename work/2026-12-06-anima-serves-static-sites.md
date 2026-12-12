@@ -11,6 +11,10 @@ satisfies-reason: "A capability the founder wants for later; its requirement is 
 owner: platform
 author: copilot / parent-session (opus) from cocreiamo
 links: []
+value: 5
+time-criticality: 1
+risk-reduction: 2
+size: 13
 ---
 
 # Anima serves static sites

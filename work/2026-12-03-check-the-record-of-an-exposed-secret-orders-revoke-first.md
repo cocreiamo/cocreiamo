@@ -11,6 +11,10 @@ satisfies: [exposedSecretIsRevokedBeforeItIsExplained]
 outcome: change
 links: []
 touches: []
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 3
 ---
 
 # Check the record of an exposed secret orders revoke first

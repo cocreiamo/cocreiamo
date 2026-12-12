@@ -3,6 +3,7 @@
 //   store.put(key, body, contentType)   store.get(key) -> text or null
 //   store.list(prefix) -> keys          store.remove(keys)
 
+import { cleanLinks, links } from "./hints.ts";
 import { cleanHeaders, CURRENT, folderOf, isVersion, MANIFEST, VERSIONS } from "./layout.ts";
 import { contentType } from "./serve.ts";
 import type { SiteFile, Store } from "./types.ts";
@@ -27,7 +28,8 @@ export async function versions(store: Store): Promise<string[]> {
 async function point(store: Store, version: string): Promise<void> {
     const manifest = await store.get(`${folderOf(version)}/${MANIFEST}`);
     if (!manifest) throw new Error(`version ${version} is not complete in the bucket`);
-    const body = JSON.stringify({ version, headers: cleanHeaders((JSON.parse(manifest) as { headers?: unknown }).headers) });
+    const read = JSON.parse(manifest) as { headers?: unknown; links?: unknown };
+    const body = JSON.stringify({ version, headers: cleanHeaders(read.headers), links: cleanLinks(read.links) });
     await store.put(CURRENT, body, "application/json");
 }
 
@@ -44,7 +46,7 @@ export async function publish(
     if ((await versions(store)).includes(version)) throw new Error(`version ${version} is already in the bucket`);
     const folder = folderOf(version);
     await uploadAll(store, folder, files);
-    await store.put(`${folder}/${MANIFEST}`, JSON.stringify({ headers: clean }), "application/json");
+    await store.put(`${folder}/${MANIFEST}`, JSON.stringify({ headers: clean, links: await links(files) }), "application/json");
     await point(store, version);
     return { version, removed: await prune(store) };
 }
@@ -89,4 +91,14 @@ export async function rollback(store: Store, to?: string): Promise<{ from: strin
         throw new Error(to ? `version ${to} is not in the bucket` : "there is no earlier version to go back to");
     await point(store, target);
     return { from: live, to: target };
+}
+
+/** The same bucket seen under a prefix of its keys: what a preview of a pull request is published with. */
+export function prefixed(store: Store, prefix: string): Store {
+    return {
+        put: (key, body, type) => store.put(prefix + key, body, type),
+        get: (key) => store.get(prefix + key),
+        list: async (under) => (await store.list(prefix + under)).map((key) => key.slice(prefix.length)),
+        remove: (keys) => store.remove(keys.map((key) => prefix + key)),
+    };
 }

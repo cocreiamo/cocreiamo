@@ -12,6 +12,10 @@ created: "2026-12-03"
 satisfies: [twoAutonomousIdentities]
 links:
   - "strategy/operating-model.md"
+value: 8
+time-criticality: 2
+risk-reduction: 13
+size: 8
 ---
 
 # Autonomous identity: a GitHub App per role with least privilege, installed per repository (platform); the founder installs credentials

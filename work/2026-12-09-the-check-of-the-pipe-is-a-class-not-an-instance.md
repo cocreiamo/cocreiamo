@@ -19,6 +19,10 @@ links:
 touches:
   - "shared/mise-tasks/workflows/check"
   - "shared/tests/test_workflow_guards.py"
+value: 8
+time-criticality: 5
+risk-reduction: 13
+size: 3
 ---
 
 # A check that every run step that pipes stops on the first failing command

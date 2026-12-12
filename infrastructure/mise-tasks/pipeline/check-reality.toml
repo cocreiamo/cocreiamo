@@ -1,0 +1,4 @@
+["pipeline:check-reality"]
+description = "Compare what exists on every platform with what the states hold and the register of things configured by hand declares; after pipeline:plan (everyResourceThatExistsIsHeldOrDeclared)"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-check-reality.ts"

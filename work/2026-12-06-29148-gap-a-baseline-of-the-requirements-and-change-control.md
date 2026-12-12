@@ -19,6 +19,10 @@ links:
   - "shared/requirements/requirements-model.md"
   - "architecture/decisions/"
   - "architecture/model/stakeholder/"
+value: 3
+time-criticality: 1
+risk-reduction: 3
+size: 3
 ---
 
 # 29148 gap: a baseline of the requirements and change control

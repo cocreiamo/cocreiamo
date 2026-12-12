@@ -1,0 +1,4 @@
+["obligations:scan"]
+description = "Write the work records of the regulatory watch (a review or a key date within 30 days, a tracked source whose text changed) and the digests of the sources read"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" watch --root .'

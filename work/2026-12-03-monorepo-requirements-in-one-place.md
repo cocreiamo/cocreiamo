@@ -15,6 +15,10 @@ links:
 touches:
   - "architecture/model/"
   - "services/"
+value: 3
+time-criticality: 3
+risk-reduction: 2
+size: 5
 ---
 
 # Monorepo: requirements in the same place and form in every folder

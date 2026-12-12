@@ -1,0 +1,4 @@
+["lots:check"]
+description = "Check the form of the brief and hand-back templates and of the register of lots in flight (skills/running-a-lot/SKILL.md)"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" check'

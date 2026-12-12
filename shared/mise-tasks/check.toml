@@ -1,0 +1,4 @@
+[check]
+description = "Run every check: the model, the tests, REUSE, the workflows, formatting, linting and spelling"
+# The two halves run together (running-tests rule 5), and CI runs each as a job of its own: the tests are the longest.
+depends = ["static:check", "test"]

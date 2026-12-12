@@ -1,0 +1,8 @@
+["mutation:check-core"]
+description = "Measure the mutation score of shared/core with Stryker (incremental from the kept result when there is one) and fail below its floor, or more than a point above it (requirement mutationScoresFollowTheFloor). Slow: not part of check; the mutation workflow runs it"
+depends = ["//:typed:install"]
+dir = "{{config_root}}/core"
+run = [
+  'node "$SHARED/tools/src/bin/capped.ts" -- node ../../node_modules/@stryker-mutator/core/bin/stryker.js run',
+  'node "$SHARED/tools/src/bin/ratchet.ts" stryker .cache/mutation/mutation.json stryker.config.json',
+]

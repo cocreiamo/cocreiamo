@@ -1,0 +1,4 @@
+["obligations:generate-statement"]
+description = "Write the statement of applicability of one thing (--thing <id> --out <file>): its facts, traits, who owns what, and every obligation its traits bring"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/obligations.ts" statement --root .'

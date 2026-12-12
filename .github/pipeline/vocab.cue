@@ -4,7 +4,7 @@
 // compared with "true" in one place. It adds what the workflows here need and shared/ci does not
 // say yet: the id and the environment of a step, the matrix and the outputs of a job, the defaults and
 // the concurrency of a workflow. Each workflow is a value of #Workflow in this package, and
-// generated_ci.cue lists the files `mise run generate` writes from them.
+// generated/github-workflows-name.yml.cue writes one file of .github/workflows for each.
 package pipeline
 
 import (
@@ -16,7 +16,8 @@ import (
 	"cocreiamo.dev/monorepo/shared/facts"
 )
 
-#Pin:      =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$" | =~"^\\./\\.github/actions/[a-z-]+$" | #SiteTool
+#Pin: =~"^[A-Za-z0-9_./-]+@[0-9a-f]{40}$" | =~"^\\./\\.github/actions/[a-z-]+$" | #SiteTool
+
 // The actions of services/sites, which the reusable workflow of the sites checks out beside the site (at the commit of the run, or the one a caller of another repository pins).
 #SiteTool: =~"^\\./\\.cache/tools/services/sites(/[a-z]+)?$"
 #Task:     =~"^mise run (//[a-z./-]*:)?[a-z][a-z0-9:_-]*( -- .*)?$"
@@ -32,6 +33,7 @@ import (
 	env?: [string]: string
 	uses:  #Pin
 	with?: {...}
+	if uses == actions.uploadArtifact.uses {with: ci.#UploadArtifact}
 }
 
 // One call to a mise task: the command a person runs, the same one locally and in CI. The secrets and
@@ -40,7 +42,7 @@ import (
 	id?:                  string
 	name?:                string
 	"if"?:                string
-	"continue-on-error"?: bool
+	"continue-on-error"?: bool | ci.#Expression
 	"working-directory"?: string
 	env?: [string]: string
 	run: #Task
@@ -63,7 +65,7 @@ environmentOf: {for name, _ in facts.environments {(name): name}}
 
 #Job: {
 	name?:          string
-	runsOn:         string | *"ubuntu-24.04"
+	runsOn:         ci.#Runner | *"ubuntu-24.04"
 	timeoutMinutes: #Duration
 	permissions:    ci.#Permissions
 	environment?:   string

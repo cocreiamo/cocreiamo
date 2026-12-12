@@ -48,6 +48,24 @@
             "name": "sites-backup",
             "branch": "main",
             "variables": {}
+        },
+        "ledger": {
+            "repository": "cocreiamo",
+            "name": "ledger",
+            "branch": "main",
+            "variables": { "R2_BUCKET": "", "LEDGER_APP_CLIENT_ID": "" }
+        },
+        "restore-drill": {
+            "repository": "cocreiamo",
+            "name": "restore-drill",
+            "branch": "main",
+            "variables": { "R2_BUCKET": "", "GOOGLE_SERVICE_ACCOUNT": "" }
+        },
+        "preview-cocreiamo-www": {
+            "repository": "cocreiamo",
+            "name": "preview-cocreiamo-www",
+            "branch": "main",
+            "variables": { "SITE_BUCKET": "" }
         }
     },
     "private_site_deploy": [

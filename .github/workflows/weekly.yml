@@ -5,11 +5,38 @@
 # workBranchesAreShortLived and criticalPathOfTheCommitMomentWithinBudget).
 name: Weekly
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 23 5 * * 1
+  workflow_dispatch: {}
 permissions: {}
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - links
+      - vulnerabilities
+      - critical-path
+      - branches
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: weekly
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - links
+      - vulnerabilities
+      - critical-path
+      - branches
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   links:
     permissions:
       contents: read
@@ -17,8 +44,8 @@ jobs:
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 20
-      mise-version: 2026.11.16
       folder: .
+      mise-version: 2026.11.16
       task: links:check-external
   vulnerabilities:
     permissions:
@@ -27,8 +54,8 @@ jobs:
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 15
-      mise-version: 2026.11.16
       folder: .
+      mise-version: 2026.11.16
       task: vulnerabilities:scan
   critical-path:
     permissions:
@@ -37,8 +64,8 @@ jobs:
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 10
-      mise-version: 2026.11.16
       folder: .
+      mise-version: 2026.11.16
       task: ci:check-critical-path
   branches:
     permissions:
@@ -47,8 +74,8 @@ jobs:
     uses: ./.github/workflows/check.yml
     with:
       timeout-minutes: 10
-      mise-version: 2026.11.16
       folder: .
+      mise-version: 2026.11.16
       task: branches:check-age
 defaults:
   run:

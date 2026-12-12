@@ -1,9 +1,11 @@
 import { env, SELF } from "cloudflare:test";
 import { beforeEach, describe, expect, test } from "vitest";
 
+import { cleanLinks, fonts, links, MAX_LINK, target } from "../src/hints.ts";
 import { parsePointer } from "../src/layout.ts";
 import { KEEP, prune, publish, rollback, versions } from "../src/publish.ts";
-import { cacheControl, contentType, resolve } from "../src/serve.ts";
+import { cacheControl, contentType, resolve, serve } from "../src/serve.ts";
+import type { SiteFile } from "../src/types.ts";
 import { filesOf, storeOf } from "./store.ts";
 
 // The binding SITE_IAMBILOTTA_WWW is a real resource that the pipeline renames: work/2026-12-09-rename-the-bucket-of-the-personal-site-to-its-codename.md
@@ -171,6 +173,7 @@ describe("publishing", () => {
         await expect(publish(store(), { version: "v1", files: site("one"), headers: { "X-A": "a\r\nX-B: b" } })).rejects.toThrow(
             /one line/,
         );
+        await expect(publish(store(), { version: "v1", files: site("one"), headers: { "X A": "a" } })).rejects.toThrow(/not a header name/);
         expect(await store().list("")).toEqual([]);
         await publish(store(), { version: "v1", files: site("one") });
         await expect(publish(store(), { version: "v1", files: site("again") })).rejects.toThrow(/already in the bucket/);
@@ -210,5 +213,74 @@ describe("publishing", () => {
         expect(parsePointer('{"version":"v1","headers":{"X":"a\\nb"}}')).toBeNull();
         await store().put("current.json", '{"version":"../other"}', "application/json");
         expect((await ask("/")).status).toBe(503);
+    });
+});
+
+// A page that names its stylesheet and a stylesheet that declares a font, as a build emits them.
+const styled = filesOf({
+    ...pages,
+    "index.html": '<html><head><link rel="stylesheet" href="/assets/site-0123abcd.css"></head><body>home</body></html>',
+    "about/index.html": '<link rel="stylesheet" href="../assets/site-0123abcd.css"><p>about</p>',
+    "assets/site-0123abcd.css": '@font-face{font-family:A;src:url("../fonts/a-89abcdef.woff2") format("woff2")}body{font-family:A}',
+    "fonts/a-89abcdef.woff2": "font",
+});
+
+// What a built page names as critical and its response does not announce, read without the code under test.
+async function unannounced(files: SiteFile[], response: (path: string) => Promise<Response>): Promise<string[]> {
+    const missing: string[] = [];
+    for (const file of files.filter((each) => each.path.endsWith(".html"))) {
+        const html = String(await file.read());
+        const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map(([, href]) => href ?? "");
+        if (!sheets.length) continue;
+        const url = `/${file.path.replace(/index\.html$/, "")}`;
+        const link = (await response(url)).headers.get("Link") ?? "";
+        for (const sheet of sheets) {
+            const path = new URL(sheet, `https://site${url}`).pathname;
+            if (!link.includes(`<${path}>; rel=preload; as=style`)) missing.push(`${url}: ${path}`);
+        }
+        if (!link.includes("</fonts/a-89abcdef.woff2>; rel=preload; as=font")) missing.push(`${url}: /fonts/a-89abcdef.woff2`);
+    }
+    return missing;
+}
+
+describe("early hints", () => {
+    test("test_every_page_announces_its_critical_assets", async () => {
+        await publish(store(), { version: "v1", files: styled });
+        expect(await unannounced(styled, (path) => ask(path))).toEqual([]);
+        expect((await ask("/assets/site-0123abcd.css")).headers.get("Link")).toBeNull();
+        // What is not announced: another host, data, a path out of the site, a font that is not woff2 or not in the site.
+        expect(target("a/b.html", "https://cdn.example/x.css")).toBeNull();
+        expect(target("a/b.html", "//cdn.example/x.css")).toBeNull();
+        expect(target("a/b.html", "data:text/css,x")).toBeNull();
+        expect(target("a/b.html", "../../x.css")).toBeNull();
+        expect(target("a/b.html", "?v=1")).toBeNull();
+        expect(target("a/b.html", "./c/../d.css?v=1#x")).toBe("a/d.css");
+        expect(fonts("s.css", "@font-face{src:url(a.woff) format('woff'), url('b.woff2')} p{background:url(c.woff2)}")).toEqual([
+            "b.woff2",
+        ]);
+        const many = Object.fromEntries(Array.from({ length: 80 }, (_, at) => [`assets/s${at}-0123abcd.css`, "p{}"]));
+        const page = Object.keys(many)
+            .map((path) => `<link rel="stylesheet" href="/${path}">`)
+            .join("");
+        const bytes = new TextEncoder().encode(page + '<link rel="stylesheet" href="/missing.css">');
+        const long = await links([...filesOf(many), { path: "index.html", read: async () => bytes }]);
+        expect(long["index.html"]?.length).toBeLessThanOrEqual(MAX_LINK);
+        expect(long["index.html"]).not.toContain("missing.css");
+        expect(cleanLinks(null)).toEqual({});
+        expect(() => cleanLinks([])).toThrow();
+        expect(() => cleanLinks({ "index.html": "a\nb" })).toThrow();
+        expect(parsePointer('{"version":"v1","links":{"index.html":"a\\nb"}}')).toBeNull();
+    });
+
+    test("test_every_page_announces_its_critical_assets_detects_violation", async () => {
+        await publish(store(), { version: "v1", files: styled });
+        const folder = `versions/v1`;
+        const silent = (path: string) => serve(new Request(`https://${HOST}${path}`), { bucket: env.SITE_COCREIAMO_WWW, folder });
+        expect(await unannounced(styled, silent)).toEqual([
+            "/: /assets/site-0123abcd.css",
+            "/: /fonts/a-89abcdef.woff2",
+            "/about/: /assets/site-0123abcd.css",
+            "/about/: /fonts/a-89abcdef.woff2",
+        ]);
     });
 });

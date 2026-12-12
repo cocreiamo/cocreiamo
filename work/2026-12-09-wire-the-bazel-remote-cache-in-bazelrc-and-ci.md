@@ -17,6 +17,10 @@ touches:
   - ".bazelrc"
   - ".github/workflows/check.yml"
   - "shared/bazel/"
+value: 8
+time-criticality: 5
+risk-reduction: 5
+size: 5
 ---
 
 # The Bazel remote cache is not wired on the client side: .bazelrc has only a disk cache

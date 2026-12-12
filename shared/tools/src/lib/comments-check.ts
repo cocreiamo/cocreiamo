@@ -16,7 +16,7 @@ import {
 
 export type Syntax = "hash" | "slash";
 
-/** The comment syntaxes of each file type the repository holds; a type that is not here is not read. */
+/** The comment syntaxes of each file type the repository holds; a type that is not here is not read. TypeScript is read by Oxlint, through the rule of src/oxlint/comments.ts. */
 export const SYNTAX: Readonly<Record<string, readonly Syntax[]>> = {
     ".bash": ["hash"],
     ".cs": ["slash"],
@@ -31,7 +31,6 @@ export const SYNTAX: Readonly<Record<string, readonly Syntax[]>> = {
     ".sysml": ["slash"],
     ".tf": ["hash", "slash"],
     ".toml": ["hash"],
-    ".ts": ["slash"],
     ".yaml": ["hash"],
     ".yml": ["hash"],
 };
@@ -219,6 +218,37 @@ export function comments(
     return found;
 }
 
+/** How a comment is read for code: as Python, as shell, or as a language of the slash family. */
+export interface CodeShapes {
+    readonly python: boolean;
+    readonly shell: boolean;
+    readonly slash: boolean;
+}
+
+/** The fault of one comment, its text without the marker: a to-do that names no task, or commented-out code. */
+export function commentFault(
+    comment: string,
+    shapes: CodeShapes,
+): Omit<CommentFault, "line"> | undefined {
+    if (comment === "" || DIRECTIVE.test(comment)) return undefined;
+    const shown = JSON.stringify(comment.slice(0, 60));
+    if (MARKER.test(comment) && !AN_ID.test(comment))
+        return {
+            what: `a to-do with no task or issue id: ${shown}`,
+            todo: "give it the id of the task or issue that holds it, or delete it",
+        };
+    const code =
+        (shapes.python && isPythonCode(comment)) ||
+        (shapes.shell && SHELL_CODE.test(comment)) ||
+        (shapes.slash && SLASH_CODE.test(comment));
+    return code
+        ? {
+              what: `commented-out code: ${shown}`,
+              todo: "delete it: the history of the repository holds it",
+          }
+        : undefined;
+}
+
 /** The faults of one file: a to-do that names no task, and commented-out code. */
 export function commentFaults(
     name: string,
@@ -230,31 +260,15 @@ export function commentFaults(
         suffix === ".sh" ||
         suffix === ".bash" ||
         (suffix === "" && !(baseName(name) in BY_NAME));
-    const faults: CommentFault[] = [];
-    for (const { line, text: comment } of comments(name, text, syntaxes)) {
-        if (comment === "" || DIRECTIVE.test(comment)) continue;
-        const shown = JSON.stringify(comment.slice(0, 60));
-        if (MARKER.test(comment) && !AN_ID.test(comment)) {
-            faults.push({
-                line,
-                what: `a to-do with no task or issue id: ${shown}`,
-                todo: "give it the id of the task or issue that holds it, or delete it",
-            });
-            continue;
-        }
-        const code =
-            (name.endsWith(".py") && isPythonCode(comment)) ||
-            (shell && SHELL_CODE.test(comment)) ||
-            (syntaxes.includes("slash") && SLASH_CODE.test(comment));
-        if (code) {
-            faults.push({
-                line,
-                what: `commented-out code: ${shown}`,
-                todo: "delete it: the history of the repository holds it",
-            });
-        }
-    }
-    return faults;
+    const shapes: CodeShapes = {
+        python: name.endsWith(".py"),
+        shell,
+        slash: syntaxes.includes("slash"),
+    };
+    return comments(name, text, syntaxes).flatMap(({ line, text: comment }) => {
+        const fault = commentFault(comment, shapes);
+        return fault === undefined ? [] : [{ line, ...fault }];
+    });
 }
 
 /** The comment syntaxes of a file, from its name, or from its first line when it is a script with no extension; null when it is not read. */

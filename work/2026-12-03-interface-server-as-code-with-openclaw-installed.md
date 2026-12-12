@@ -16,6 +16,10 @@ satisfies:
   ]
 links:
   - "strategy/operating-model.md"
+value: 5
+time-criticality: 1
+risk-reduction: 2
+size: 8
 ---
 
 # Assistant service always available (gateway as a service, supported runtime)

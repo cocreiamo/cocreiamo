@@ -14,6 +14,10 @@ satisfies-reason: "The requirement this item serves is not written yet; the reve
 links:
   - "decisions/2026-12-03-the-ee-boundary-is-enforced-by-a-check.md"
   - "decisions/2026-12-03-ee-takes-the-polyform-free-trial-licence.md"
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 3
 ---
 
 # Anima: a requirement and a check that the core never imports ee/

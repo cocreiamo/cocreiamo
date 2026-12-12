@@ -1,0 +1,4 @@
+[test]
+description = "Run the tests of the model sources, the compliance matrix, the monthly review and the typed records"
+depends = ["//:typed:install"]
+run = "node \"$SHARED/tools/src/bin/capped.ts\" -- npm test --workspace tools"

@@ -19,6 +19,8 @@ export type Headers = Record<string, string>;
 export interface Pointer {
     version: string;
     headers: Headers;
+    /** The Link value of each page that has critical assets, by the path of the page. */
+    links: Record<string, string>;
 }
 
 /** What the Worker is given: the list of the sites, and one bucket per binding named in it. */

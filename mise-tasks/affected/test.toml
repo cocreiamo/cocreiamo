@@ -1,0 +1,32 @@
+["affected:test"]
+description = "Test, in the sandbox, the Bazel test targets a change affects: the ones given (from `components:show --tests`, computed once by CI), or those found between its merge base with a revision and HEAD"
+usage = '''
+arg "<base>" help="The revision to compare with, for example origin/main" default="origin/main"
+arg "[targets]" help="The affected test targets, already computed: none for no test, //... for every one" var=#true required=#false
+'''
+shell = "bash -c"
+run = '''
+# In CI, TEST_RESULTS_DIR asks for the build event file Trunk Flaky Tests reads the test results from.
+results=()
+if [ -n "${TEST_RESULTS_DIR:-}" ]; then
+  mkdir -p "$TEST_RESULTS_DIR"
+  results=("--build_event_json_file=$TEST_RESULTS_DIR/bazel.json")
+fi
+if [ -n "${usage_targets:-}" ]; then
+  read -ra given <<< "$usage_targets"
+  if [ "${given[0]}" = none ]; then
+    echo "No test target is affected."
+    exit 0
+  fi
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${results[@]}" "${given[@]}"
+elif base=$(git merge-base "${usage_base}" HEAD 2> /dev/null); then
+  affected=$(target-determinator -bazel bazelisk -targets 'tests(//...)' -delete-cached-worktree "$base")
+  if [ -z "$affected" ]; then
+    echo "No test target is affected."
+    exit 0
+  fi
+  echo "$affected" | xargs node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${results[@]}"
+else
+  node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- bazelisk test "${results[@]}" //...
+fi
+'''

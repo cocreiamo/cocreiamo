@@ -16,7 +16,7 @@ import { join, resolve } from "node:path";
 import { randomInt } from "node:crypto";
 import { expect } from "vitest";
 
-import { parseTomlText } from "../../../core/src/index.ts";
+import { miseTasks, parseTomlText } from "../../../core/src/index.ts";
 import { verifies } from "../../../core/src/testing.ts";
 import {
     codeScanningFaults,
@@ -53,6 +53,8 @@ const PIPELINE_WORKFLOWS = [
     "deploy-status.yml",
     "publish.yml",
     "trivy.yml",
+    "codeql.yml",
+    "pull-request.yml",
     "zap.yml",
 ];
 const ARCHIVES = "path: ~/.cache/mise/downloads-cas";
@@ -538,11 +540,10 @@ verifies(
             "maxTestWorkers",
         );
         expect(unit).toBeNull();
-        const tasks = (
-            parseTomlText("mise.toml", read(join(SHARED, "mise.toml"))) as {
-                tasks: Record<string, { run: string | string[] }>;
-            }
-        ).tasks;
+        const tasks = miseTasks(SHARED) as Record<
+            string,
+            { run: string | string[] }
+        >;
         const run = [tasks["test"]?.run ?? ""].flat().join("\n");
         expect(workersFaults(run, Number(value))).toEqual([]);
         expect(run, "the test task runs no workers").toMatch(
@@ -732,9 +733,9 @@ verifies(
     () => {
         const result = trivy(join(MONOREPO, "infrastructure"));
         expect(result.status, out(result)).toBe(0);
-        expect(read(join(MONOREPO, "infrastructure", "mise.toml"))).toContain(
-            "trivy config --quiet --exit-code 1",
-        );
+        expect(
+            JSON.stringify(miseTasks(join(MONOREPO, "infrastructure"))),
+        ).toContain("trivy config --quiet --exit-code 1");
         expect(
             readFileSync(
                 join(MONOREPO, "infrastructure", ".trivyignore"),
@@ -795,10 +796,13 @@ function taskFaults(
 verifies(
     "workflowsCheckedAsOne",
     () => {
-        const mise = parseTomlText(
-            "mise.toml",
-            read(join(MONOREPO, "mise.toml")),
-        ) as MiseTasks;
+        const mise = {
+            ...(parseTomlText(
+                "mise.toml",
+                read(join(MONOREPO, "mise.toml")),
+            ) as MiseTasks),
+            tasks: miseTasks(MONOREPO) as MiseTasks["tasks"],
+        };
         const task = read(
             join(SHARED, "tools", "src", "bin", "workflows-check.ts"),
         );

@@ -1,0 +1,4 @@
+["requirements:view"]
+description = "Render the requirements of a repository into one Markdown view (SyRS, or StRS with --item strs), grouped by type"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/view-tool.ts"'

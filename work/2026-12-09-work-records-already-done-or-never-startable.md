@@ -15,6 +15,10 @@ outcome: change
 links: []
 touches:
   - "work/"
+value: 2
+time-criticality: 2
+risk-reduction: 1
+size: 1
 ---
 
 # Open work records whose work is already done on the platform: propose closing

@@ -16,6 +16,10 @@ touches:
   - "shared/principles/handling-denials.md"
   - "architecture/runbooks/"
   - "shared/hooks/README.md"
+value: 5
+time-criticality: 3
+risk-reduction: 8
+size: 5
 ---
 
 # No automatic block of the monorepo documents how the founder passes it in an emergency

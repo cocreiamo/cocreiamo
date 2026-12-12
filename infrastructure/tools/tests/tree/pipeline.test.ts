@@ -6,10 +6,7 @@ import { join, resolve } from "node:path";
 
 import { expect } from "vitest";
 
-import {
-    parseTomlText,
-    parseYamlText,
-} from "../../../../shared/core/src/index.ts";
+import { miseTasks, parseYamlText } from "../../../../shared/core/src/index.ts";
 import { apply } from "../../src/pipeline/apply.ts";
 import { loadDoors, typeClass } from "../../src/pipeline/classify.ts";
 import { fake, variant } from "../pipeline/support.ts";
@@ -1038,11 +1035,11 @@ export function missingCommands(
 variant(
     "test_every_script_a_pipeline_task_calls_beside_it_exists",
     () => {
-        const mise = parseTomlText(
-            "mise.toml",
-            readFileSync(join(infrastructure, "mise.toml"), "utf8"),
-        ) as {
-            tasks?: Record<string, { run?: string | string[] }>;
+        const mise = {
+            tasks: miseTasks(infrastructure) as Record<
+                string,
+                { run?: string | string[] }
+            >,
         };
         const tasks = Object.fromEntries(
             Object.entries(mise.tasks ?? {}).flatMap(([name, task]) =>

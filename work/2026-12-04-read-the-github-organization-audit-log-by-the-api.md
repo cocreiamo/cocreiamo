@@ -16,6 +16,10 @@ links:
 touches:
   - infrastructure/mise-tasks/audit/**
   - .github/workflows/audit-log.yml
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 1
 ---
 
 # Read the GitHub organization audit log by the API

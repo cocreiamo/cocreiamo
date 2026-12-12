@@ -9,14 +9,35 @@
 # for a target missed two days running (mise run flow:report).
 name: Due
 on:
-  workflow_dispatch: {}
   schedule:
     - cron: 41 5 * * *
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: due
   cancel-in-progress: false
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - scan
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: due
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - scan
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   scan:
     name: Write the records of what is due
     runs-on: ubuntu-24.04
@@ -71,8 +92,6 @@ jobs:
       - name: Commit, signed, and open or update the pull request
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
-          token: ${{ steps.token.outputs.token }}
-          sign-commits: true
           add-paths: |
             work
             architecture/metrics/flow.csv
@@ -83,6 +102,8 @@ jobs:
             Work records written by the due scan: things that fall due within their lead time, and the next occurrences of closed recurring records.
 
             Each record names its source in the field source; a record that exists for a source is never written again. Close or drop the records you deal with.
+          token: ${{ steps.token.outputs.token }}
+          sign-commits: true
 defaults:
   run:
     shell: bash

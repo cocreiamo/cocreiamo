@@ -1,0 +1,4 @@
+["generate:check"]
+description = "Generate again in a temporary directory and fail on any difference with the committed generated files"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/generate-claude.ts" check'

@@ -49,3 +49,7 @@ flow: {
 		}
 	}
 }
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _flow = flow
+typed: flow: _flow

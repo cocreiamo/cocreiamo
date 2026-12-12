@@ -10,6 +10,10 @@ created: "2026-11-30"
 closed: "2026-12-12"
 origin: GitHub issue cocreiamo/infrastructure#109
 labels: []
+value: 5
+time-criticality: 2
+risk-reduction: 5
+size: 8
 ---
 
 # Apps, secrets and a ruleset for the product's agents on the hosting platform

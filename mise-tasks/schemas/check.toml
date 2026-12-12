@@ -1,0 +1,4 @@
+["schemas:check"]
+description = "Check that every configuration file that is not code has a schema (shared/schemas/map.toml) and matches it"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/schemas-check.ts" --root .'

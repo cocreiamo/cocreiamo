@@ -11,6 +11,7 @@ import {
 import { join, resolve } from "node:path";
 import { afterEach, expect, test } from "vitest";
 
+import { miseTasks } from "../../../core/src/index.ts";
 import { testsQuery } from "../../src/lib/components.ts";
 import { scratch } from "../helpers/scratch-repo.ts";
 
@@ -82,7 +83,7 @@ test("test_the_tests_that_read_the_whole_tree_run_for_every_change", () => {
     expect(
         treeWideFaults(
             testsQuery(["//www:site"]),
-            readFileSync(join(MONOREPO, "mise.toml"), "utf8"),
+            JSON.stringify(miseTasks(MONOREPO)["typed:test"] ?? {}),
         ),
     ).toEqual([]);
 });

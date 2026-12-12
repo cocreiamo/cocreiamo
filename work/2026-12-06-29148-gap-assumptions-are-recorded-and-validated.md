@@ -15,6 +15,10 @@ links:
   - "work/2026-12-06-compliance-profile-29148-2018.md"
   - "shared/requirements/requirements-model.md"
   - "shared/requirements/traceability.sysml"
+value: 2
+time-criticality: 1
+risk-reduction: 3
+size: 3
 ---
 
 # 29148 gap: assumptions are recorded and validated

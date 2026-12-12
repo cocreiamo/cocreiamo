@@ -55,6 +55,14 @@ thirdParty: {
 	}
 }
 
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _thirdParty = thirdParty
+let _thirdPartyOrganization = thirdPartyOrganization
+typed: {
+	thirdParty:             _thirdParty
+	thirdPartyOrganization: _thirdPartyOrganization
+}
+
 // The forks the organization keeps, each under the name of its upstream (decision
 // 2026-12-09-a-fork-keeps-the-name-of-its-upstream): the fork of every snapshot that is refreshed, and a
 // fork that feeds no snapshot. infrastructure/source-control declares and adopts each one, under this

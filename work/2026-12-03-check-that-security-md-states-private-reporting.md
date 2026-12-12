@@ -11,6 +11,10 @@ satisfies: [vulnerabilityReportIsTakenPrivatelyAndAcknowledged]
 outcome: change
 links: []
 touches: []
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 2
 ---
 
 # Check that SECURITY.md states private reporting

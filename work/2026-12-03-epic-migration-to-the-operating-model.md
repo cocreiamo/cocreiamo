@@ -61,6 +61,10 @@ links:
   - "work/2026-12-03-charts-over-time-on-the-status-site-from-the-metrics-series.md"
   - "work/2026-12-03-the-metrics-series-also-enters-anima-observability.md"
   - "work/2026-12-03-the-assistant-sends-only-out-of-threshold-measures.md"
+value: 13
+time-criticality: 8
+risk-reduction: 8
+size: 20
 ---
 
 # Migration of every repository to the operating model

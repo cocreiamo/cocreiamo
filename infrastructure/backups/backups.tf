@@ -5,13 +5,15 @@
 
 locals {
   item_write = "Workers R2 Storage Bucket Item Write"
+  item_read  = "Workers R2 Storage Bucket Item Read"
 
   # Which repository and Environment writes which bucket.
   # (infrastructure/names/names.cue, generated into names.generated.json)
   names   = jsondecode(file("${path.module}/names.generated.json"))
   targets = local.names.targets
 
-  permission = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_write.result : group.id if group.name == local.item_write])
+  permission      = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_write.result : group.id if group.name == local.item_write])
+  read_permission = one([for group in data.cloudflare_account_api_token_permission_groups_list.item_read.result : group.id if group.name == local.item_read])
 
   # The identifier of the App cocreiamo-backup, which reads every repository
   # and writes none; its key is set in the Environment by the founder

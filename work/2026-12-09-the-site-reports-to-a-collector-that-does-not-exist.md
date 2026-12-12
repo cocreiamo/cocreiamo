@@ -18,6 +18,10 @@ touches:
   - "www/src/privacy-policy.md"
   - "www/src/privacy-notice.md"
   - "www/src/it/**"
+value: 13
+time-criticality: 13
+risk-reduction: 13
+size: 2
 ---
 
 # The company site sends browser telemetry to a host that has no name, and its privacy text says otherwise

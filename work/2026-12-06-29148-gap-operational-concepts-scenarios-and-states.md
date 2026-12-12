@@ -22,6 +22,10 @@ links:
   - "architecture/strategy/operating-model.md"
   - "architecture/strategy/tenant-as-the-unit.md"
   - "architecture/runbooks/"
+value: 5
+time-criticality: 2
+risk-reduction: 5
+size: 8
 ---
 
 # 29148 gap: operational concepts, scenarios and states

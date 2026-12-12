@@ -15,6 +15,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: [".github/workflows/**", "CLA.md"]
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 3
 ---
 
 # Sign the contributor licence agreement with a workflow

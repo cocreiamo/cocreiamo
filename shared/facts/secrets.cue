@@ -11,6 +11,13 @@ secretSets: {
 	workerDeploy: ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"]
 	// The credentials a site workflow publishes a site to its bucket with (services/sites).
 	sitePublish: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
+	// The credentials the daily run of the metering ledger appends with and reads its sources with
+	// (infrastructure/ledger): the bucket under lock, and the analytics of the edge account.
+	ledgerRecord: ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "CLOUDFLARE_ANALYTICS_TOKEN"]
+	// The key that only uploads test results to Trunk Flaky Tests (shared/facts/flow.cue), created in the Trunk app.
+	flakyTestsUpload: ["TRUNK_API_KEY"]
+	// The addresses of the heartbeats of the scheduled workflows, as one object of name to address.
+	heartbeat: ["HEARTBEAT_URLS"]
 	// The token the agent port signs in to Claude Code with, a secret of the repository (shared/tools/src/lib/agent.ts).
 	agentRun: ["CLAUDE_CODE_OAUTH_TOKEN"]
 }
@@ -32,7 +39,7 @@ notFromAFork: "github.event.pull_request.head.repo.full_name == github.repositor
 environments: [string]: #Environment
 environments: {
 	"deploy-sites":  {repository: "cocreiamo", secrets: secretSets.workerDeploy}
-	updates:         {repository: "cocreiamo", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
+	updates:         {repository: "cocreiamo", secrets: secretSets.heartbeat, variables: ["BOT_APP_CLIENT_ID"]}
 	"audit-archive": {repository: "cocreiamo", secrets: [], variables: ["GOOGLE_SERVICE_ACCOUNT"]}
 	"client-sites":  {repository: "cocreiamo-private", secrets: [], variables: ["BOT_APP_CLIENT_ID"]}
 	// The Environments only the infrastructure creates: they hold no secret in the repository.
@@ -40,4 +47,16 @@ environments: {
 	"deploy-status": {repository: "cocreiamo", secrets: []}
 	backup:          {repository: "cocreiamo", secrets: []}
 	"sites-backup":  {repository: "cocreiamo-private", secrets: []}
+	// The daily run of the metering ledger: main alone enters, and its token can only add to the bucket.
+	ledger: {repository: "cocreiamo", secrets: secretSets.ledgerRecord, variables: ["R2_BUCKET", "LEDGER_APP_CLIENT_ID"]}
+}
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _secretSets = secretSets
+let _environments = environments
+let _notFromAFork = notFromAFork
+typed: {
+	secretSets:   _secretSets
+	environments: _environments
+	notFromAFork: _notFromAFork
 }

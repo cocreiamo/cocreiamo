@@ -1,0 +1,4 @@
+["pipeline:check-scope"]
+description = "Say whether the change has a unit to plan (the pull request is from this repository and touches what a plan reads) and write run=true or run=false for the steps after it"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/pipeline-scope.ts"

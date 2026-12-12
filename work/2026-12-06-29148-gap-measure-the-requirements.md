@@ -14,6 +14,10 @@ links:
   - "work/2026-12-06-compliance-profile-29148-2018.md"
   - "architecture/metrics/"
   - "shared/requirements/requirements-model.md"
+value: 1
+time-criticality: 1
+risk-reduction: 1
+size: 3
 ---
 
 # 29148 gap: measure the requirements

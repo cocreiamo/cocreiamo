@@ -12,6 +12,10 @@ origin: founder decision 60 of 2026-12-03; ADR-0021
 labels: []
 satisfies: none
 satisfies-reason: "An activation of a decision, with no requirement of its own: R17 is amended by ADR-0021."
+value: 8
+time-criticality: 5
+risk-reduction: 8
+size: 5
 ---
 
 # Activate the approval of applies by the pipeline

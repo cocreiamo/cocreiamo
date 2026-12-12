@@ -10,6 +10,10 @@ created: "2026-12-03"
 closed: "2026-12-12"
 origin: last Apply summary of 2026-12-03 and the inventory of implied requirements (IN-17, IN-18)
 labels: []
+value: 3
+time-criticality: 5
+risk-reduction: 2
+size: 1
 ---
 
 # Merge settings: the platform must agree with repositories.json (auto-merge on, merged branch deleted)

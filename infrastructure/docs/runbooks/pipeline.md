@@ -75,11 +75,13 @@ A merge that still waits for approval shows as drift: approve or refuse it.
 
 ## Add a unit
 
-The first plan of a new unit fails in the pull request with `Error loading
-state`: the state of a unit that never ran is created empty by the first
-command that reads it, and the identity that plans cannot write to the
-bucket. Run `mise run pipeline:plan -- --affected` once on your own machine,
-on the branch, with your own sign-in; then run the failed check again.
+The state of a unit that never ran is created empty by the first command that
+reads it, and the identity that plans cannot write to the bucket. So the plan
+of a pull request leaves out a unit whose state the bucket does not hold, and
+says so with a warning and a line of the summary. Run
+`mise run pipeline:plan -- --affected` once on your own machine, on the branch,
+with your own sign-in (on a machine nothing is left out, so this plan creates
+the state); then run the check again, and the unit is planned.
 
 ## Add a repository
 

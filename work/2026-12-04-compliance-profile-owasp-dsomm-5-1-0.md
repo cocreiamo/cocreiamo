@@ -16,6 +16,10 @@ links:
   - "work/2026-12-03-compliance-profile-12207-2026.md"
   - "shared/requirements/traceability.sysml"
   - "architecture/model/structure.sysml"
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 13
 ---
 
 # Compliance profile of OWASP DSOMM 5.1.0

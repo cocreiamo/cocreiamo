@@ -11,20 +11,28 @@ import {
     symlinkSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 
 // The Node of the toolchain, not the launcher script of rules_js.
 const node = process.env["JS_BINARY__NODE_BINARY"]
     ? resolve(process.env["JS_BINARY__NODE_BINARY"])
     : process.execPath;
 const source = process.cwd();
-// The copy keeps the place of the folder in the monorepo: the Faro bundle imports the one process adapter of
-// shared/core by a relative path, which the copy brings beside it.
+// The copy keeps the place of the folder in the monorepo: the build imports the flags and the one process adapter
+// of shared/core by a relative path, so the copy brings the core beside it, with the packages it imports.
 const root = mkdtempSync(join(process.env["TEST_TMPDIR"] ?? tmpdir(), "www-"));
 const work = join(root, "www");
-const adapter = join("shared", "core", "src", "process.ts");
-mkdirSync(dirname(join(root, adapter)), { recursive: true });
-cpSync(resolve(source, "..", adapter), join(root, adapter));
+const core = join("shared", "core");
+mkdirSync(join(root, core), { recursive: true });
+for (const part of ["src", "package.json"])
+    cpSync(resolve(source, "..", core, part), join(root, core, part), {
+        recursive: true,
+        dereference: true,
+    });
+symlinkSync(
+    realpathSync(resolve(source, "..", core, "node_modules")),
+    join(root, core, "node_modules"),
+);
 
 cpSync(source, work, {
     recursive: true,

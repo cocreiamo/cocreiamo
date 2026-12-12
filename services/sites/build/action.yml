@@ -19,8 +19,9 @@ runs:
         node-version-file: ${{ hashFiles(format('{0}/.node-version', inputs.working-directory)) != '' && format('{0}/.node-version', inputs.working-directory) || '.node-version' }}
         cache: npm
         cache-dependency-path: "**/package-lock.json"
+    # From the root of the monorepo: run inside a workspace, npm installs only that workspace, and a site that
+    # imports shared/core would miss its packages.
     - shell: bash
-      working-directory: ${{ inputs.working-directory }}
       run: npm ci --no-audit --no-fund
     - shell: bash
       working-directory: ${{ inputs.working-directory }}

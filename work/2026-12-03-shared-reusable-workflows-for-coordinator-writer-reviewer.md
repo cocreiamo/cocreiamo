@@ -12,6 +12,10 @@ created: "2026-12-03"
 satisfies: [twoAutonomousIdentities]
 links:
   - "strategy/operating-model.md"
+value: 13
+time-criticality: 2
+risk-reduction: 8
+size: 13
 ---
 
 # Shared reusable workflows for coordinator, writer, reviewer in .github, from anima's design (event-driven, concurrency, timeout, kill switch, egress firewall, transcript artifact)

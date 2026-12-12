@@ -7,7 +7,7 @@ import { headersFor, telemetryOn } from "./flag.ts";
 
 // The headers of this build, for the state of the flag TELEMETRY (on unless "off"), are written to _headers.json;
 // with the flag off no bundle is written and the policy allows no connection.
-const on = telemetryOn(process.env);
+const on = await telemetryOn(process.env);
 const headers = JSON.parse(readFileSync("headers.json", "utf8")) as Record<
     string,
     string

@@ -16,7 +16,7 @@ import { join, resolve } from "node:path";
 
 import { expect, test } from "vitest";
 
-import { parseTomlText } from "../../../core/src/load.ts";
+import { miseTasks } from "../../../core/src/index.ts";
 import { parseYamlText } from "../../../core/src/index.ts";
 import { verifies } from "../../../core/src/testing.ts";
 import { StandIns } from "../helpers/standins.ts";
@@ -33,12 +33,7 @@ const scratch = (): string => mkdtempSync(join(tmpdir(), "task-"));
 
 /** The shell lines of a task of the root mise.toml. */
 function taskLines(name: string): string[] {
-    const file = join(ROOT, "mise.toml");
-    const task = mapping(
-        mapping(
-            mapping(parseTomlText(file, readFileSync(file, "utf8")))["tasks"],
-        )[name],
-    );
+    const task = mapping(miseTasks(ROOT)[name]);
     const run = task["run"];
     return Array.isArray(run) ? run.map(String) : [String(run)];
 }
@@ -107,6 +102,10 @@ function deploy(line: string, env: Record<string, string>) {
     return { stand, directory, checkout, temporary, result };
 }
 
+/** The arguments wrangler received through npx, without the flag that keeps npx from downloading it (everyToolIsAdoptedAtAPinnedVersion). */
+const wranglerArguments = (call: string): string =>
+    call.replace(/^--no-install /, "");
+
 /** What is wrong with the way the line hands the secrets to the Worker, or [] when nothing. */
 function secretsFileFaults(line: string): string[] {
     const { stand, directory, checkout, temporary, result } = deploy(
@@ -116,7 +115,7 @@ function secretsFileFaults(line: string): string[] {
     const faults: string[] = [];
     if (
         result.status !== 0 ||
-        !(stand.calls("npx")[0] ?? "").startsWith(
+        !wranglerArguments(stand.calls("npx")[0] ?? "").startsWith(
             "wrangler deploy --secrets-file ",
         )
     )
@@ -149,8 +148,8 @@ verifies(
     },
     () => {
         const open = secretsLine().replace(
-            "npx wrangler",
-            'chmod 644 "$f" && npx wrangler',
+            "npx --no-install wrangler",
+            'chmod 644 "$f" && npx --no-install wrangler',
         );
         expect(secretsFileFaults(open)).toContain(
             "the file is readable by others",
@@ -234,7 +233,7 @@ verifies(
         stand.add("npx");
         const lines = taskLines("worker:apply-migrations").join("\n");
         expect(sh(lines, scratch(), {}, stand).status).toBe(0);
-        expect(stand.calls("npx")).toEqual([
+        expect(stand.calls("npx").map(wranglerArguments)).toEqual([
             "wrangler d1 migrations apply status --remote",
         ]);
     },

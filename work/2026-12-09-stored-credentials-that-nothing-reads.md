@@ -12,6 +12,10 @@ satisfies-reason: "a gap found by the audit of the platform folders; it satisfie
 outcome: change
 links: []
 touches: ["infrastructure/secrets/**", "infrastructure/deadlines.yaml"]
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 2
 ---
 
 # Write credentials stay stored (and on a rotation calendar) although nothing reads them

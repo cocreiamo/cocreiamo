@@ -1,0 +1,3 @@
+[build]
+description = "Build every Bazel target of the monorepo"
+run = "node \"$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts\" -- bazelisk build //..."

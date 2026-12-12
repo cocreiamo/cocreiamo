@@ -15,6 +15,10 @@ links:
   - "work/2026-12-06-compliance-profile-29148-2018.md"
   - "work/2026-12-06-29148-gap-operational-concepts-scenarios-and-states.md"
   - "work/2026-12-06-29148-gap-two-levels-of-requirements-with-a-concern-traced-to-each.md"
+value: 20
+time-criticality: 1
+risk-reduction: 8
+size: 20
 ---
 
 # 29148 future: the requirements of the product at both levels and its modes

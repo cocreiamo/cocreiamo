@@ -1,0 +1,4 @@
+["typed:test"]
+description = "Run the tests of the typed code of every workspace (vitest); extra arguments go to vitest, so CI splits them into parallel jobs with --shard=<i>/<n>"
+depends = ["typed:install"]
+run = 'node "$MISE_CONFIG_ROOT/shared/tools/src/bin/capped.ts" -- npm test --workspace shared/core --workspace shared/tools --workspace infrastructure/tools --workspace architecture/tools --workspace releases/tools --workspace .github/tools -- --maxWorkers 4 --passWithNoTests'

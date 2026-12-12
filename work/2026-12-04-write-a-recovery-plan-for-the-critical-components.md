@@ -14,6 +14,10 @@ links:
   - "work/2026-12-04-compliance-profile-owasp-dsomm-5-1-0.md"
   - "infrastructure/requirements/procedures-written.sysml"
   - "infrastructure/requirements/earlier-state-restorable.sysml"
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 3
 ---
 
 # DSOMM gap: a recovery plan for the critical components

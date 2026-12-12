@@ -12,6 +12,10 @@ satisfies-reason: "a gap found by the audit of the platform folders; it satisfie
 outcome: change
 links: ["work/2026-12-04-serve-the-bazel-remote-cache-from-the-build-cache.md"]
 touches: ["services/build-cache/writers.json", "services/build-cache/tests/**"]
+value: 2
+time-criticality: 3
+risk-reduction: 1
+size: 1
 ---
 
 # The writer list of the build cache holds the identifier of the deleted product repository

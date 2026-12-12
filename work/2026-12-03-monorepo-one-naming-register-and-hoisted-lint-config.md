@@ -18,6 +18,10 @@ touches:
   - ".taplo.toml"
   - "_typos.toml"
   - ".prettierignore"
+value: 2
+time-criticality: 2
+risk-reduction: 1
+size: 3
 ---
 
 # Monorepo: one naming register and one copy of the lint configuration

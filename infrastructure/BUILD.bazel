@@ -21,11 +21,11 @@ tofu_suite(
 component(deps = ["//shared"])
 
 model_check(
+    srcs = glob(["requirements/**/*.sysml"]),
     first = [
         "requirements/traceability.sysml",
         "requirements/infrastructure.sysml",
     ],
-    srcs = glob(["requirements/**/*.sysml"]),
 )
 
 model_export(

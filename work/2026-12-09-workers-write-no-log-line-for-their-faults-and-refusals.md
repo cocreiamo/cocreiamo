@@ -17,6 +17,10 @@ touches:
   - "services/sites/src/**"
   - "services/status/src/**"
   - "services/*/wrangler.jsonc"
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 3
 ---
 
 # The three Workers write no log line of their own: observability is on and has nothing to show

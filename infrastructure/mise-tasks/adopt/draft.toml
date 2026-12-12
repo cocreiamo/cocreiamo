@@ -1,0 +1,4 @@
+["adopt:draft"]
+description = "Generate a draft of the code of what exists on a platform, with read-only credentials, into .cache/ (skill: adopting existing resources). Arguments: <kind> [--zone <zone>] [--account]"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/adopt-draft.ts"

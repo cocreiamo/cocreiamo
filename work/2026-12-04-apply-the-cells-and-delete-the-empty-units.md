@@ -22,6 +22,10 @@ touches:
     "infrastructure/edge/**",
     "infrastructure/tenants/**",
   ]
+value: 13
+time-criticality: 8
+risk-reduction: 8
+size: 13
 ---
 
 # Apply the cells and delete the empty units

@@ -1,0 +1,4 @@
+["lots:close"]
+description = "Post the close comment of a lot from a file of numbers, refusing anything that is not a known key with a whole number (references/templates/lot-close-comment.md)"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/lots-tool.ts" close'

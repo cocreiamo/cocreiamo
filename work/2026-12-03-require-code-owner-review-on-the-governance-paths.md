@@ -11,6 +11,10 @@ satisfies: [governancePathsChangeOnlyWithTheFoundersApproval]
 outcome: change
 links: []
 touches: []
+value: 5
+time-criticality: 3
+risk-reduction: 13
+size: 2
 ---
 
 # Require code-owner review on the governance paths

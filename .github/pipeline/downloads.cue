@@ -90,5 +90,7 @@ defaultBranch:     "main"
 fullRun:           "github.event_name != 'pull_request' || github.base_ref == '\(defaultBranch)'"
 intoDefaultBranch: {branches: [defaultBranch]}
 stacked: {
+	// The checks of the pull request itself run on any base, so that a stacked one is seen and refused.
+	"pull-request": ["title", "flow"]
 	ci: ["required", "changes", "affected", "plan", "folders", "whole-tree", "www-site"]
 }

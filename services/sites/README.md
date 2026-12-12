@@ -7,9 +7,9 @@ serves the version that is live.
 ## How a site lies in its bucket
 
 ```text
-current.json                     which version is live, and its headers
+current.json                     which version is live, its headers and its links
 versions/<version>/...           the files of one version
-versions/<version>/_site.json    the headers of that version
+versions/<version>/_site.json    the headers of that version, and the Link of each page
 ```
 
 A version is named by the time of its publication. The newest five are kept.
@@ -90,6 +90,24 @@ uploaded, which suits pages and images and not videos.
 
 It rewrites the pointer, uploads nothing, and prints the versions kept.
 
+## Previews of pull requests
+
+A pull request of a site of this repository gets its built site at
+`https://pr-N.<preview host>/`. A workflow started by the pull request builds
+the site with no secret and keeps it as an artifact; when it has finished, a
+workflow started by `workflow_run`, which runs from the default branch, enters
+the Environment of the previews and runs `site preview <folder> --host <preview
+host> --headers <file>` (the action `preview/`). The command reads the run
+GitHub describes (`GITHUB_EVENT_NAME`, `GITHUB_REF`, `GITHUB_REPOSITORY`,
+`GITHUB_EVENT_PATH`), publishes nothing for a fork or a failed build, refuses
+any other run, and uploads the files under `pr-N/` of the preview bucket. The
+Worker serves a preview when the list of sites holds the preview host with
+`{"binding": "<preview binding>", "preview": true, "days": 14}`; every answer
+carries `X-Robots-Tag: noindex, nofollow` and a preview older than its days is
+refused with 410. A site gets previews by a line in `previews` of
+`shared/facts/sites.cue`. The reasons are in
+`docs/adr/0002-a-preview-of-a-pull-request-in-a-bucket-of-its-own.md`.
+
 ## Adding a site
 
 In `wrangler.jsonc`, the bucket in `r2_buckets`. Then the Worker is deployed.
@@ -104,6 +122,9 @@ bindings of one Worker, about five thousand.
   site's own `404.html`.
 - The security headers common to all, plus the ones the site declares (its
   `Content-Security-Policy`).
+- A `Link` header on each page that preloads its stylesheets and the woff2
+  fonts they declare, read from the build at publication, which the edge
+  replays as Early Hints.
 - No cache for pages, a year for files with a hash in their name, five
   minutes for the rest.
 - Files and folders that start with `_` or `.` are not served, except

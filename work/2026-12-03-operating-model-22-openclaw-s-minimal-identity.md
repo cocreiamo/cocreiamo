@@ -16,6 +16,10 @@ satisfies:
   ]
 links:
   - "strategy/operating-model.md"
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 5
 ---
 
 # OpenClaw's minimal identity (a GitHub App: write `work/` records, send `repository_dispatch`)

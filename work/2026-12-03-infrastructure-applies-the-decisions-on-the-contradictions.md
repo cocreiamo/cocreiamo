@@ -14,6 +14,10 @@ links:
   - "strategy/gap-analysis.md"
   - "decisions/2026-12-03-identity-secrets-and-certificates.md"
   - "decisions/2026-12-03-the-freelance-projects-are-clients-and-the-brands-live-in-anima.md"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 5
 ---
 
 # infrastructure applies the decisions on the contradictions

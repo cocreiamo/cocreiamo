@@ -19,6 +19,10 @@ links:
 touches:
   - "shared/"
   - "infrastructure/source-control/"
+value: 5
+time-criticality: 8
+risk-reduction: 5
+size: 5
 ---
 
 # Write the requirements of the batches and of the merge queues, with their tests

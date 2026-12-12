@@ -1,0 +1,20 @@
+{
+    "days": 14,
+    "secrets": {
+        "account": "R2_ACCOUNT_ID",
+        "access_key": "R2_ACCESS_KEY_ID",
+        "secret_key": "R2_SECRET_ACCESS_KEY"
+    },
+    "previews": {
+        "example-www": {
+            "bucket": "site-example-www",
+            "live_bucket": "site-example-www",
+            "binding": "SITE_EXAMPLE_WWW_PREVIEW",
+            "host": "preview.example.com",
+            "repository": "cocreiamo",
+            "environment": "preview-example-www",
+            "branch": "main",
+            "variable": "SITE_BUCKET"
+        }
+    }
+}

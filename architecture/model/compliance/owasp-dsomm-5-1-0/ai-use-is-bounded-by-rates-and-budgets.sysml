@@ -1,6 +1,6 @@
 /* OWASP DSOMM 5.1.0 (data release v5.1.0), Agentic AI / Isolation / level 2, activity 64aef733-bfb0-4df4-95de-bcecf668605d, in the organization's words.
  *
- * Evidence: shared: an-agent-starts-only-under-its-limits, cost-per-work-item-is-read-from-end-of-task-numbers, cost-and-status-alerts-become-work-records; infrastructure: hosted-jobs-within-budget
+ * Evidence: shared: an-agent-starts-only-under-its-limits, cost-per-work-item-is-read-from-end-of-task-numbers, cost-and-status-alerts-become-work-records, the-monthly-cost-report-is-computed-from-the-ledger-alone; infrastructure: hosted-jobs-within-budget
  * Gap: None.
  */
 package DsommAiUseIsBoundedByRatesAndBudgets {

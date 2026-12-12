@@ -267,3 +267,59 @@ describe("the actions that call the command", () => {
         }
     });
 });
+
+describe("preview", () => {
+    /** The event of a run started by the end of a build of pull request `number` of this repository. */
+    function event(store: Bucket, number: unknown, head = "cocreiamo/cocreiamo"): string {
+        const file = join(store.dir, "event.json");
+        writeFileSync(
+            file,
+            JSON.stringify({
+                repository: { full_name: "cocreiamo/cocreiamo", default_branch: "main" },
+                workflow_run: {
+                    conclusion: "success",
+                    event: "pull_request",
+                    head_repository: { full_name: head },
+                    pull_requests: [{ number }],
+                },
+            }),
+        );
+        return file;
+    }
+    const github = (file: string, ref = "refs/heads/main") => ({
+        GITHUB_EVENT_NAME: "workflow_run",
+        GITHUB_REF: ref,
+        GITHUB_REPOSITORY: "cocreiamo/cocreiamo",
+        GITHUB_EVENT_PATH: file,
+    });
+    const args = (folder: string) => ["preview", folder, "--host", "preview.example.com", "--headers", ""];
+
+    test("the preview of the pull request the event names is published under its prefix alone", () => {
+        const store = bucket("preview");
+        const done = site(store, args(built(store.dir, PAGES)), { env: github(event(store, 12)) });
+        assert.equal(done.status, 0, done.stderr);
+        assert.match(done.stdout, /https:\/\/pr-12\.preview\.example\.com\//);
+        const keys = Object.keys(objects(store));
+        assert.ok(keys.length > 0 && keys.every((key) => key.startsWith("pr-12/")), keys.join(", "));
+        assert.equal((JSON.parse(objects(store)["pr-12/current.json"] as string) as { version: string }).version, "2026-12-01T10-00-00Z");
+    });
+
+    test("a run off the default branch, or a number that is not plain, writes nothing", () => {
+        const store = bucket("preview-refused");
+        const folder = built(store.dir, PAGES);
+        for (const env of [github(event(store, 12), "refs/heads/feature"), github(event(store, "12/../x"))]) {
+            const done = site(store, args(folder), { env });
+            assert.equal(done.status, 1);
+            assert.match(done.stderr, /no preview is published/);
+        }
+        assert.equal(existsSync(store.file), false, "nothing was written");
+    });
+
+    test("a fork gets no preview, and the run says so without failing", () => {
+        const store = bucket("preview-fork");
+        const done = site(store, args(built(store.dir, PAGES)), { env: github(event(store, 12, "someone/fork")) });
+        assert.equal(done.status, 0, done.stderr);
+        assert.match(done.stdout, /no preview: the pull request comes from another repository/);
+        assert.equal(existsSync(store.file), false);
+    });
+});

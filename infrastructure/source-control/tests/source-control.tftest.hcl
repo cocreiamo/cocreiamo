@@ -101,8 +101,8 @@ run "test_R20_main_branch_protected" {
     error_message = "The main branch must require a pull request, passing checks and signed commits, and refuse rewriting and deletion."
   }
   assert {
-    condition     = alltrue([for name in ["cocreiamo-main", "cocreiamo-private-main"] : length(github_repository_ruleset.this[name].bypass_actors) == 0])
-    error_message = "Nobody bypasses the rules of a main branch."
+    condition     = alltrue([for name in ["cocreiamo-main", "cocreiamo-private-main"] : [for a in github_repository_ruleset.this[name].bypass_actors : "${a.actor_type}/${a.bypass_mode}"] == ["OrganizationAdmin/pull_request"]])
+    error_message = "Nobody bypasses the rules of a main branch but the owners of the organization, through a pull request."
   }
   assert {
     condition = alltrue([
@@ -282,7 +282,7 @@ run "the_monorepo_main_rule_is_enforced" {
       github_repository_ruleset.this["cocreiamo-main"].rules[0].pull_request[0].allowed_merge_methods == tolist(["squash"]),
       github_repository_ruleset.this["cocreiamo-main"].rules[0].required_status_checks[0].required_check[*].context == tolist(["required"]),
       length(github_repository_ruleset.this["cocreiamo-main"].rules[0].merge_queue) == 1,
-      length(github_repository_ruleset.this["cocreiamo-main"].bypass_actors) == 0,
+      github_repository_ruleset.this["cocreiamo-main"].bypass_actors[*].bypass_mode == tolist(["pull_request"]),
       github_repository_ruleset.this["cocreiamo-main"].enforcement == "active",
     ])
     error_message = "The monorepo's main rule must be the standard one, enforced once its history is in."
@@ -447,8 +447,40 @@ run "every_fork_is_declared_by_the_code" {
   }
 }
 
-# The two private repositories adopted on 2026-12-12 are described like the
-# private monorepo, with no required check while they have no workflow.
+# The break-glass of the owners: the rule of each main branch names the role of the organization's owners as
+# the one actor that bypasses it, in the mode pull_request; every other rule of the code has no bypass.
+run "test_the_owners_bypass_a_main_rule_only_through_a_pull_request" {
+  command = plan
+
+  assert {
+    condition = alltrue([
+      for name, rule in github_repository_ruleset.this :
+      jsonencode([for a in rule.bypass_actors : "${a.actor_type}/${a.bypass_mode}"]) == (contains(["cocreiamo-main", "cocreiamo-private-main", "knowledge-main", "rogita-main"], name) ? jsonencode(["OrganizationAdmin/pull_request"]) : jsonencode([]))
+    ])
+    error_message = "A main rule lets only the role of the organization's owners bypass it, and only in the mode pull_request."
+  }
+  assert {
+    condition = alltrue(concat(
+      [for rule in github_repository_ruleset.green_refs : length(rule.bypass_actors) == 0],
+      [for rule in github_repository_ruleset.release_tags : length(rule.bypass_actors) == 0],
+      [for rule in github_repository_ruleset.work_branches : length(rule.bypass_actors) == 0],
+    ))
+    error_message = "The rules that only forbid rewriting or deleting have no bypass."
+  }
+}
+
+# The companion: the modes that make the way out a standing one, or one that leaves no entry in the log, are
+# refused before anything is planned.
+run "test_the_owners_bypass_a_main_rule_only_through_a_pull_request_detects_violation" {
+  command = plan
+
+  variables {
+    break_glass_bypass_mode = "always"
+  }
+
+  expect_failures = [var.break_glass_bypass_mode]
+}
+
 run "the_adopted_private_repositories_are_described" {
   command = plan
 

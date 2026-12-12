@@ -15,6 +15,10 @@ links: ["work/2026-12-04-wire-cost-and-status-alerts-to-the-backlog.md"]
 touches:
   - "infrastructure/tests/repository/**"
   - "infrastructure/requirements/**"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 5
 ---
 
 # Spending (R9), updates (R30) and watched domains (R38) are claimed without a test

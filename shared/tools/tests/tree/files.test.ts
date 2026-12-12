@@ -181,16 +181,19 @@ describe("R10, R11, R12: formatting and spelling", () => {
     test("test_R11_toml_files_formatted_detects_violation", () => {
         const directory = tmp();
         writeFileSync(join(directory, "bad.toml"), "a    =   1\n[  b ]\nc=2\n");
-        // From its own directory, so that the configuration of this repository, which lists the files
-        // it formats, does not exclude it.
+        const config = join(directory, "taplo.toml");
+        writeFileSync(config, "");
+        // From the root, as the check itself runs: outside the monorepo the mise shim of taplo has no
+        // version and exits 1 having formatted nothing, the shape of the failures in CI (a status, no
+        // path). The empty configuration named here replaces the repository's, which would exclude it.
         const result = runTool(
             "taplo",
-            ["fmt", "--check", "bad.toml"],
-            directory,
+            ["fmt", "--check", "--config", config, join(directory, "bad.toml")],
+            MONOREPO,
         );
         expect(result.status, result.stderr).not.toBe(0);
         expect(result.stderr).toContain("not properly formatted");
-        expect(taploFindings(result.stderr)).toEqual([
+        expect(taploFindings(result.stderr), result.stderr).toEqual([
             join(directory, "bad.toml"),
         ]);
     });

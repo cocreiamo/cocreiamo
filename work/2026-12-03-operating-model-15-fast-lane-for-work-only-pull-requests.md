@@ -11,6 +11,10 @@ created: "2026-12-03"
 satisfies: [twoSpeedsMainAndMainGreen]
 links:
   - "strategy/operating-model.md"
+value: 5
+time-criticality: 3
+risk-reduction: 1
+size: 3
 ---
 
 # Fast lane for `work/`-only pull requests

@@ -1,0 +1,7 @@
+["format:check"]
+description = "Check the formatting and the spelling of every file of the monorepo"
+run = [
+  "prettier --check --cache --cache-location=.cache/prettier .",
+  "taplo fmt --check",
+  "typos",
+]

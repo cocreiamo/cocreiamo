@@ -4,7 +4,11 @@
 // handed here as JSON; everything below is a pure function of it, of the day and of the series so far.
 // The facts (window, bound, targets, the queue of each repository) are shared/facts/flow.cue.
 import { FileError } from "../../../core/src/errors.ts";
-import { recordText, titleSlug } from "../../../core/src/work.ts";
+import {
+    DATED_COST_OF_DELAY,
+    recordText,
+    titleSlug,
+} from "../../../core/src/work.ts";
 
 export const DEFINITION_VERSION = "1";
 export const FLOW_HEADER =
@@ -668,6 +672,7 @@ export function alarms(
                     description: `The daily flow measure (architecture/metrics/flow.csv) missed the target of ${name} for ${repository} on ${String(days)} days running:\n\n${recent}\n\nFind the cause and remove it, or bring the founder a change of the target (shared/facts/flow.cue).`,
                     source: alarmSource(repository, name),
                     priority: "high",
+                    costOfDelay: DATED_COST_OF_DELAY,
                     reason: "an alarm of the daily flow measure; no change is waiting on it yet",
                     note: "opened by flow:report",
                 }),

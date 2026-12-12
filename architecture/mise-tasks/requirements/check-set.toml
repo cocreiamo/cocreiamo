@@ -1,0 +1,4 @@
+["requirements:check-set"]
+description = "Check the requirements of model/ as a set: concerns and their framing, assumptions, verification records, duplicates and contradicting thresholds"
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/set-tool.ts" check --root {{config_root}} --model model'

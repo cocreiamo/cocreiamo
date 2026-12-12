@@ -17,6 +17,10 @@ touches:
   - ".github/workflows/review.yml"
   - ".github/workflows/metrics-series.yml"
   - ".github/workflows/publish.yml"
+value: 5
+time-criticality: 8
+risk-reduction: 5
+size: 3
 ---
 
 # Review, metrics-series and publish are disabled although the Environment updates now holds the App credentials

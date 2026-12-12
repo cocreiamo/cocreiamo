@@ -1,0 +1,4 @@
+["comments:check"]
+description = "Check that no comment is commented-out code or a to-do without an id (skills/writing-comments/SKILL.md)"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/comments-check.ts"'

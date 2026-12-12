@@ -13,6 +13,10 @@ satisfies-reason: "from the parallelism audit of 2026-12-04; the requirements it
 outcome: change
 links: ["architecture/strategy/parallelism-audit.md"]
 touches: ["work/INDEX.md", "mise.toml", "shared/skills/running-a-lot/SKILL.md"]
+value: 3
+time-criticality: 3
+risk-reduction: 2
+size: 2
 ---
 
 # Stop committing work/INDEX.md; generate it at integration

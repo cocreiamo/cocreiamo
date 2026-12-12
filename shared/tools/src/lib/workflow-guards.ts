@@ -295,6 +295,146 @@ function allowedActionFaults(
     return faults;
 }
 
+const REPORTER = "scheduled-failure.yml";
+const HEARTBEAT = "heartbeat.yml";
+const HEARTBEAT_STEP = "mise run pipeline:heartbeat";
+
+const needsOf = (job: Mapping): Set<string> => {
+    const needs = job["needs"];
+    if (typeof needs === "string") return new Set([needs]);
+    return new Set(Array.isArray(needs) ? needs.map(String) : []);
+};
+
+const callersOf = (document: Document, file: string): [string, Mapping][] =>
+    jobsOf(document).filter(
+        (entry): entry is [string, Mapping] =>
+            isMapping(entry[1]) && text(entry[1]["uses"]).endsWith(`/${file}`),
+    );
+
+/** A workflow with a schedule has a job that calls the one workflow that opens the work record of a failed run; it waits for every other job and runs whatever they did, for the schedule only. */
+const scheduledFailure: Guard = (name, document) => {
+    if (!triggers(document).has("schedule") || name === REPORTER) return [];
+    const callers = callersOf(document, REPORTER);
+    if (callers.length === 0)
+        return [
+            `${name}: runs on a schedule and has no job that calls ${REPORTER}, so a failed scheduled run opens no work record`,
+        ];
+    const faults: string[] = [];
+    const jobs = jobsOf(document).map(([id]) => id);
+    for (const [id, job] of callers) {
+        const missing = jobs.filter(
+            (other) =>
+                !callers.some(([c]) => c === other) && !needsOf(job).has(other),
+        );
+        if (missing.length > 0)
+            faults.push(
+                `${name}: job ${id} does not wait for ${missing.join(", ")}`,
+            );
+        const condition = text(job["if"]);
+        for (const part of [
+            "always()",
+            "github.event_name == 'schedule'",
+            "failure",
+        ])
+            if (!condition.includes(part))
+                faults.push(`${name}: the if of job ${id} lacks ${part}`);
+    }
+    return faults;
+};
+
+/** A workflow with a schedule tells a heartbeat at the end of a run that went well: a job that calls the one workflow that pings, waits for every other job, names its own check and runs for the schedule only when a job succeeded and none failed; or the step of the platform's own heartbeat. */
+const scheduledHeartbeat: Guard = (name, document) => {
+    if (
+        !triggers(document).has("schedule") ||
+        name === REPORTER ||
+        name === HEARTBEAT
+    )
+        return [];
+    for (const [, job] of jobsOf(document))
+        if (stepsOf(job).some((s) => text(s["run"]).includes(HEARTBEAT_STEP)))
+            return [];
+    const callers = callersOf(document, HEARTBEAT);
+    if (callers.length === 0)
+        return [
+            `${name}: runs on a schedule and tells no heartbeat, so a schedule that stops is not noticed`,
+        ];
+    const faults: string[] = [];
+    const reporters = callersOf(document, REPORTER).map(([id]) => id);
+    const jobs = jobsOf(document)
+        .map(([id]) => id)
+        .filter((id) => !reporters.includes(id));
+    for (const [id, job] of callers) {
+        const missing = jobs.filter(
+            (other) =>
+                !callers.some(([c]) => c === other) && !needsOf(job).has(other),
+        );
+        if (missing.length > 0)
+            faults.push(
+                `${name}: job ${id} does not wait for ${missing.join(", ")}`,
+            );
+        const condition = text(job["if"]);
+        for (const part of [
+            "always()",
+            "github.event_name == 'schedule'",
+            "contains(needs.*.result, 'success')",
+            "!contains(needs.*.result, 'failure')",
+        ])
+            if (!condition.includes(part))
+                faults.push(`${name}: the if of job ${id} lacks ${part}`);
+        const given = job["with"];
+        if (
+            !isMapping(given) ||
+            text(given["check"]) !== name.replace(/\.ya?ml$/, "")
+        )
+            faults.push(
+                `${name}: job ${id} must pass check: ${name.replace(/\.ya?ml$/, "")}`,
+            );
+    }
+    return faults;
+};
+
+/** The checks the unit of the heartbeats declares: name to schedule and grace in seconds. */
+export function heartbeatTable(
+    hcl: string,
+): Record<string, { schedule: string; grace: number }> {
+    const table: Record<string, { schedule: string; grace: number }> = {};
+    for (const m of hcl.matchAll(
+        /"([\w-]+)"\s*=\s*\{\s*schedule\s*=\s*"([^"]+)",\s*grace\s*=\s*(\d+)\s*\}/g,
+    ))
+        table[m[1] ?? ""] = { schedule: m[2] ?? "", grace: Number(m[3]) };
+    return table;
+}
+
+/** A workflow that calls the heartbeat has a check declared in code with its cron. */
+export function heartbeatTableFaults(
+    name: string,
+    content: string,
+    table: Record<string, { schedule: string }>,
+): string[] {
+    let document: Document;
+    try {
+        document = load(name, content);
+    } catch {
+        return [];
+    }
+    if (callersOf(document, HEARTBEAT).length === 0) return [];
+    const on = document["on"];
+    const schedule = isMapping(on) ? on["schedule"] : undefined;
+    const crons = (Array.isArray(schedule) ? schedule : [])
+        .filter(isMapping)
+        .map((entry) => text(entry["cron"]));
+    const check = table[name.replace(/\.ya?ml$/, "")];
+    if (check === undefined)
+        return [`${name}: has no check in ${HEARTBEAT_UNIT}; declare it there`];
+    if (crons.length !== 1 || crons[0] !== check.schedule)
+        return [
+            `${name}: its cron ${JSON.stringify(crons)} is not the schedule "${check.schedule}" of its check in ${HEARTBEAT_UNIT}`,
+        ];
+    return [];
+}
+
+export const HEARTBEAT_UNIT = "infrastructure/monitoring/heartbeat.tf";
+
 export const GUARDS = {
     shell,
     agentCheckout,
@@ -303,6 +443,8 @@ export const GUARDS = {
     mergeQueue,
     autoMerge,
     hardenedRunner,
+    scheduledFailure,
+    scheduledHeartbeat,
 } as const;
 export type GuardName = keyof typeof GUARDS;
 export const ALLOWED_GUARD = "allowedActions";
@@ -350,15 +492,19 @@ export function checkDirectory(
         ? allowedPatterns(readFileSync(listed, "utf8"))
         : undefined;
     const faults: string[] = [];
-    for (const file of yamlFiles(directory))
-        faults.push(
-            ...faultsOf(
-                guard,
-                file,
-                readFileSync(join(directory, file), "utf8"),
-                patterns,
-            ),
-        );
+    const unit = join(root, HEARTBEAT_UNIT);
+    const table = existsSync(unit)
+        ? heartbeatTable(readFileSync(unit, "utf8"))
+        : undefined;
+    for (const file of yamlFiles(directory)) {
+        const content = readFileSync(join(directory, file), "utf8");
+        faults.push(...faultsOf(guard, file, content, patterns));
+        if (
+            table !== undefined &&
+            (guard === null || guard === "scheduledHeartbeat")
+        )
+            faults.push(...heartbeatTableFaults(file, content, table));
+    }
     // A composite action runs inside the jobs that call it: its steps use actions too.
     if ((guard === null || guard === ALLOWED_GUARD) && patterns !== undefined) {
         const actions = join(base, "actions");

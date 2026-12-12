@@ -16,6 +16,10 @@ touches:
   - "releases/README.md"
   - "releases/AGENTS.md"
   - ".github/workflows/publish.yml"
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 1
 ---
 
 # The release folder's README and instructions describe a trigger and a trust model the workflow lacks

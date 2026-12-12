@@ -16,6 +16,10 @@ links:
     "architecture/decisions/2026-12-04-adopt-the-security-workflows-of-the-gap-report.md",
   ]
 touches: [".clusterfuzzlite/**", ".github/workflows/fuzzing.yml"]
+value: 2
+time-criticality: 1
+risk-reduction: 5
+size: 5
 ---
 
 # Fuzz the other parsers of the monorepo

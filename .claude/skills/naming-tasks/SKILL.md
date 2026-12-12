@@ -39,4 +39,4 @@ Sources: the GNU Coding Standards, "Standard Targets for Users" (`all`, `check`,
 
 ## Where the result goes
 
-The task to the root `mise.toml` or to the folder's; the verb list to the check (its test).
+The task to a file of its own, `mise-tasks/<area>/<verb>.toml` of the root or of the folder (`skills/using-mise/SKILL.md`, rule 1); the verb list to the check (its test).

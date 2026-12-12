@@ -1,0 +1,4 @@
+["founder:report"]
+description = "The founder's preflight: list in one go everything only the founder can do, each with its one command (the session runs it at the start of every day)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/founder-report.ts" --root . --root ../cocreiamo-private'

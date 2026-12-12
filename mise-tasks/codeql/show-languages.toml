@@ -1,0 +1,4 @@
+["codeql:show-languages"]
+description = "Write languages=<JSON list> as the output of the step: the languages of LANGUAGES whose files changed since BASE, as git tells it; all of them when BASE is empty"
+depends = ["typed:install"]
+run = 'git diff --name-only "${BASE:-HEAD}" HEAD | node shared/tools/src/bin/show-codeql-languages.ts >> "$GITHUB_OUTPUT"'

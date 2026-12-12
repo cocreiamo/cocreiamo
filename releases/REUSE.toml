@@ -1,5 +1,7 @@
 version = 1
 
+# Departs from AGPL-3.0-or-later: tools and actions that others include in their own projects, so they need a permissive licence.
+
 [[annotations]]
 path = "**"
 precedence = "aggregate"

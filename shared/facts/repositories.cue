@@ -1,5 +1,5 @@
 // The repositories of the organization and the settings the platform writes to each: the one
-// source of infrastructure/repositories.json (generated, see generated_infrastructure.cue) and of
+// source of infrastructure/repositories.json (generated, see generated/infrastructure-repositories.json.cue) and of
 // the typed names `facts.repositories` in TypeScript.
 package facts
 
@@ -20,11 +20,12 @@ package facts
 
 // What every repository of the organization has; a repository states only where it differs.
 _standard: #Repository & {
-	allow_auto_merge:            true
-	allow_merge_commit:          true
-	allow_rebase_merge:          false
-	allow_squash_merge:          true
-	allow_update_branch:         false
+	allow_auto_merge:   true
+	allow_merge_commit: true
+	allow_rebase_merge: false
+	allow_squash_merge: true
+	// A pull request behind main can be brought up to date from its page; the merge queue tests it with main anyway (decision 2026-12-11-the-queue-never-stalls).
+	allow_update_branch:         true
 	delete_branch_on_merge:      true
 	merge_commit_message:        "PR_TITLE"
 	merge_commit_title:          "MERGE_MESSAGE"
@@ -40,3 +41,7 @@ repositories: {
 	knowledge:           _standard & {has_issues: false}
 	rogita:              _standard & {has_issues: false}
 }
+
+// For the TypeScript code (shared/core/src/generated/facts.ts).
+let _repositories = repositories
+typed: repositories: _repositories

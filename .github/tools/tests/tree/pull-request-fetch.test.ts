@@ -1,4 +1,5 @@
-// The task that brings the open pull request's files into the tree: run as the line of mise.toml reads, against a throwaway remote.
+// The task that brings the open pull request's files into the tree: run as its line reads, against a throwaway remote.
+import { miseTasks } from "../../../../shared/core/src/index.ts";
 import { execFileSync } from "../../../../shared/core/src/process.ts";
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -6,15 +7,11 @@ import { join, resolve } from "node:path";
 
 import { describe, expect, test } from "vitest";
 
-const line = (() => {
-    const text = readFileSync(
-        resolve(import.meta.dirname, "../../../../mise.toml"),
-        "utf8",
-    );
-    const at = text.indexOf('[tasks."pull-request:fetch"]');
-    const match = /^run = '(.*)'$/m.exec(text.slice(at)) ?? [];
-    return match[1] ?? "";
-})();
+const line = String(
+    miseTasks(resolve(import.meta.dirname, "../../../.."))[
+        "pull-request:fetch"
+    ]?.["run"] ?? "",
+);
 
 function git(cwd: string, ...args: string[]): void {
     execFileSync("git", args, { cwd, stdio: "ignore" });

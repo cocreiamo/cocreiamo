@@ -1,0 +1,4 @@
+["third_party:check"]
+description = "Every folder of third_party/ carries a METADATA.toml (its upstream, the commit it is based on, its licence and our patches)"
+depends = ["typed:install"]
+run = "node shared/core/src/bin/third-party-check.ts ."

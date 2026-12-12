@@ -45,4 +45,4 @@ A mismatch between two files is a defect that shows only when the second one is 
 
 ## Where the result goes
 
-The fact to `shared/facts` (or its folder's CUE package); the workflow to `generated_ci.cue` and its vocabulary to `shared/ci`; the command to the `tools` package of its folder, built on `shared/core`; the contract test beside the boundary it checks. How to migrate an existing check is `MIGRATION.md` at the root. A conflict that repeats on the same file is a boundary that is not closed: `skills/integrating-continuously/SKILL.md`, rule 4.
+The fact to `shared/facts` (or its folder's CUE package); the workflow to a file of its own in `.github/pipeline/` and its vocabulary to `shared/ci`; the command to the `tools` package of its folder, built on `shared/core`; the contract test beside the boundary it checks. How to migrate an existing check is `MIGRATION.md` at the root. A conflict that repeats on the same file is a boundary that is not closed: `skills/integrating-continuously/SKILL.md`, rule 4.

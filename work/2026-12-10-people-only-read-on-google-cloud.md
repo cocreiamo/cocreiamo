@@ -15,6 +15,10 @@ links: []
 touches:
   - "infrastructure/organization"
   - "infrastructure/bootstrap/organization-access.tf"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 3
 ---
 
 # People only read on every Google Cloud project; only the pipeline writes

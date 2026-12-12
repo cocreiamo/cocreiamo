@@ -16,6 +16,10 @@ touches:
   - ".github/workflows/ci.yml"
   - ".github/workflows/check.yml"
   - "shared/mise-tasks/ci/"
+value: 8
+time-criticality: 8
+risk-reduction: 5
+size: 8
 ---
 
 # The commit moment takes a median 384 s against a budget of 300 s: the weekly check is red

@@ -1,0 +1,4 @@
+["requirements:generate-lists"]
+description = "Write the list of unframed requirements of model/ (it only shrinks)"
+depends = ["//:typed:install"]
+run = 'node "$SHARED/tools/src/bin/set-tool.ts" generate --root {{config_root}} --model model'

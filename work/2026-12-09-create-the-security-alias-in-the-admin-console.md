@@ -19,6 +19,10 @@ links:
   ]
 touches:
   - "infrastructure/configured-by-hand.yaml"
+value: 5
+time-criticality: 3
+risk-reduction: 5
+size: 2
 ---
 
 # Create the security@ alias in the Google Workspace admin console

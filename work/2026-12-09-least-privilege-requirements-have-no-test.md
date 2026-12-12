@@ -16,6 +16,10 @@ touches:
   - "infrastructure/tests/repository/**"
   - "infrastructure/modules/cell/**"
   - "infrastructure/bootstrap/**"
+value: 8
+time-criticality: 2
+risk-reduction: 13
+size: 8
 ---
 
 # Least privilege (R21) and the client cell's lack of platform permission are claimed without a test

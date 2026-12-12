@@ -4,7 +4,8 @@ package TypedCodeAndCueAreCheckedAtTheCommitMoment {
 
     requirement typedCodeAndCueAreCheckedAtTheCommitMoment {
         doc /* The commit moment of the monorepo shall run, and fail on any
-             * failure of, the type check in strict mode, the lint of the
+             * failure of, the type check in strict mode (the Bazel test of the
+             * TypeScript of each package, run by its Bazel tests), the lint of the
              * TypeScript, the format and the evaluation of every CUE package,
              * the validation of the configuration files against their JSON
              * Schemas and the tests of the typed code. */

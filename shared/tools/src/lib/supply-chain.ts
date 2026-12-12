@@ -218,9 +218,31 @@ export function codeScanningFaults(
     for (const language of [...present].toSorted())
         if (!matrix.has(language))
             faults.push(
-                `codeql.yml: the language ${language} of the tracked files is not in the matrix; add it to codeqlWorkflow in .github/pipeline/security.cue`,
+                `codeql.yml: the language ${language} of the tracked files is not in the matrix; add it to codeqlWorkflow in .github/pipeline/codeql.cue`,
             );
     if (!codeql.includes("third_party"))
         faults.push("codeql.yml: third_party is not left out of the analysis");
     return faults;
+}
+
+/**
+ * The languages of `analysed` that CodeQL has something new to read in: those of a changed file, every one
+ * when the change touches the workflow of CodeQL, and every one when the change is not known (no base to
+ * compare with, as on a push to main or the weekly run).
+ */
+export function changedCodeqlLanguages(
+    analysed: readonly string[],
+    changed: readonly string[] | "unknown",
+): string[] {
+    if (
+        changed === "unknown" ||
+        changed.includes(".github/workflows/codeql.yml")
+    )
+        return [...analysed];
+    const touched = new Set(
+        changed
+            .filter((f) => !f.startsWith("third_party/"))
+            .map(codeqlLanguageOf),
+    );
+    return analysed.filter((l) => touched.has(l));
 }

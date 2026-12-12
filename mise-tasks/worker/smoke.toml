@@ -1,0 +1,4 @@
+["worker:smoke"]
+description = "Ask the deployed Worker, with no credential, what it should answer, trying again for about a minute; the Worker is the argument"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/worker-smoke.ts"

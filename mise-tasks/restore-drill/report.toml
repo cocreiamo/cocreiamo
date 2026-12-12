@@ -1,0 +1,4 @@
+["restore-drill:report"]
+description = "Write the work item of a failed restore drill under work/, keeping the Log of the open one (what the restore drill workflow commits)"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/github-restore-drill-report.ts" --root .'

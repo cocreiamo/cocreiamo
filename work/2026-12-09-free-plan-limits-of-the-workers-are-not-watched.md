@@ -15,6 +15,10 @@ touches:
   - "infrastructure/monitoring/**"
   - "services/*/wrangler.jsonc"
   - "shared/skills/using-cloudflare-workers/**"
+value: 8
+time-criticality: 5
+risk-reduction: 8
+size: 3
 ---
 
 # Nothing watches how close the Workers and the buckets are to the limits of the plan

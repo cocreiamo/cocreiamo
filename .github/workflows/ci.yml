@@ -6,7 +6,8 @@
 # `affected` job tests in the sandbox of Bazel. The `root` job runs the checks that span the
 # folders, and `required` is the one job the ruleset requires: it passes when every job that ran
 # passed, so a folder is added or renamed without touching the ruleset. It holds no secret and no
-# cloud credential, so it is safe for pull requests from forks.
+# cloud credential, so it is safe for pull requests from forks; the one secret it passes is the key
+# that only uploads test results to Trunk Flaky Tests, which a fork never receives.
 name: ci
 on:
   pull_request: {}
@@ -73,6 +74,8 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: affected:test
+      read-token: true
+      test-results: bazel
       arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} ${{ needs.changes.outputs.tests }}
   root:
     if: github.event_name != 'pull_request' || github.base_ref == 'main'
@@ -84,6 +87,7 @@ jobs:
       timeout-minutes: 10
       mise-version: 2026.11.16
       folder: .
+      read-token: true
       task: root:check
   links:
     if: github.event_name != 'pull_request' || github.base_ref == 'main'
@@ -95,6 +99,7 @@ jobs:
       timeout-minutes: 10
       mise-version: 2026.11.16
       folder: .
+      read-token: true
       task: links:check
   vulnerabilities:
     if: github.event_name != 'pull_request' || github.base_ref == 'main'
@@ -120,6 +125,7 @@ jobs:
       mise-version: 2026.11.16
       folder: ${{ matrix.folder }}
       task: ${{ matrix.task }}
+      read-token: true
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
     strategy:
@@ -137,6 +143,7 @@ jobs:
       folder: .
       task: typed:test
       arguments: --shard=${{ matrix.shard }}/8
+      test-results: junit
       cache-path: shared/.cache/sysml-pilot
       cache-key-variable: SYSML_PILOT_VERSION
     strategy:

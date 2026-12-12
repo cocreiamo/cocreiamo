@@ -9,12 +9,15 @@ owner: enabling
 author: "enabling / skill-intent"
 priority: normal
 created: "2026-12-10"
-satisfies: none
-satisfies-reason: "the requirement is to be written with the check; it serves aLotNeverRunsTheWholeHeavySuiteToExplore and the rule 1 of protecting-heavy-runs"
+satisfies: [aPushIsRefusedWhileAHeavyRunOfTheBranchIsInProgress]
 outcome: change
 links: []
 touches:
   - "shared/skills/protecting-heavy-runs/SKILL.md"
+value: 3
+time-criticality: 2
+risk-reduction: 5
+size: 3
 ---
 
 # A hook refuses a push or a return to draft while the heavy run of that pull request is in progress
@@ -30,4 +33,5 @@ Acceptance: the hook, its requirement, its test and its `_detects_violation` com
 ## Log
 
 - 2026-12-10T00:00Z opened by enabling / skill-intent
+- 2026-12-10T12:30Z done by enabling / checks: The hook refuse-push-during-heavy-run (shared/tools/src/lib/hook-heavy-run.ts) refuses a push or a return to draft while a ci.yml run of the branch is in progress; requirement aPushIsRefusedWhileAHeavyRunOfTheBranchIsInProgress, its test and its companion exist; rule 1 of the skill is deleted from prose.
 - 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, superseded), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). superseded by the agent port of PR #178 (founder 2026-12-12)

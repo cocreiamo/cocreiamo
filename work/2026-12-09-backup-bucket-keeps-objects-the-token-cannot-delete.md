@@ -12,6 +12,10 @@ satisfies-reason: "a gap found by the audit of the platform folders; it satisfie
 outcome: change
 links: ["work/2026-12-06-nightly-backup-of-the-organization-to-r2.md"]
 touches: ["infrastructure/backups/**"]
+value: 8
+time-criticality: 3
+risk-reduction: 13
+size: 3
 ---
 
 # The token that writes the nightly backups can also overwrite or delete them

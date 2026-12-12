@@ -61,35 +61,3 @@ export function entryFileOf(path: string): string {
         .filter((part) => part !== "src" && part !== "bin");
     return `${parts.join("-")}.cue`;
 }
-
-/** The schema of the folder, which holds no entry. */
-export const SCHEMA_FILE = "schema.cue";
-
-const ENTRY_KEY = /^inHouse:\s*"([^"]+)"\s*:/gm;
-
-/** The faults of the folder of entries (requirement aRegisterEveryLaneAddsToHoldsOneEntryPerFile): `files` is {file name: its text}. */
-export function entryFileFaults(
-    files: Readonly<Record<string, string>>,
-): string[] {
-    const faults: string[] = [];
-    for (const [name, text] of Object.entries(files).toSorted(([a], [b]) =>
-        a.localeCompare(b),
-    )) {
-        const keys = [...text.matchAll(ENTRY_KEY)].map((m) => m[1] ?? "");
-        if (name === SCHEMA_FILE) {
-            if (keys.length > 0)
-                faults.push(`${name} holds an entry; the schema holds none`);
-            continue;
-        }
-        if (keys.length !== 1) {
-            faults.push(`${name} holds ${keys.length} entries, not one`);
-            continue;
-        }
-        const wanted = entryFileOf(keys[0] ?? "");
-        if (wanted !== name)
-            faults.push(
-                `${name} holds the entry of ${keys[0]}, which belongs in ${wanted}`,
-            );
-    }
-    return faults;
-}

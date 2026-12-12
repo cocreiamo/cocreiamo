@@ -1,7 +1,8 @@
-// CUE validates the YAML, JSON and TOML files of the monorepo against the existing JSON Schemas of
-// shared/schemas (`map.toml` says which schema governs which files). The schema is imported by CUE
-// at the moment of the check, so there is one schema, the JSON file, and no second copy to drift.
+// `cue vet` validates the YAML, JSON and TOML files of the monorepo against the JSON Schemas of
+// shared/schemas (`map.toml` says which schema governs which files), reading the schema natively with
+// the `jsonschema:` qualifier: one schema, the JSON file, and no second copy to drift.
 import {
+    existsSync,
     globSync,
     mkdirSync,
     mkdtempSync,
@@ -93,6 +94,13 @@ export function withSharedDefinitions(schema: Json, shared: Json): Json {
     return { ...result, definitions };
 }
 
+/** The encoding CUE reads a file as; a JSONC file is read from its JSON copy. */
+function encoding(file: string): string {
+    const extension = file.slice(file.lastIndexOf(".") + 1);
+    if (extension === "yml") return "yaml";
+    return extension === "jsonc" ? "json" : extension;
+}
+
 /** Validates every governed file; returns one message per fault, with the file and the field CUE names. */
 export function vetData(root: string): string[] {
     const work = mkdtempSync(join(tmpdir(), "vet-"));
@@ -105,42 +113,32 @@ export function vetData(root: string): string[] {
                 );
                 continue;
             }
-            const definition = join(work, `${schema}.cue`);
-            const source = join(work, schema);
-            writeFileSync(
-                source,
-                JSON.stringify(
-                    withSharedDefinitions(
-                        readJson(join(root, "shared/schemas", schema)),
-                        readJson(join(root, "shared/schemas", SHARED)),
-                    ),
-                ),
-            );
-            capture(
-                "cue",
-                [
-                    "def",
-                    `jsonschema:`,
-                    source,
-                    "-p",
-                    "schema",
-                    "-o",
-                    definition,
-                ],
-                { cwd: root },
-            );
             try {
+                const source = join(work, schema);
+                writeFileSync(
+                    source,
+                    JSON.stringify(
+                        withSharedDefinitions(
+                            readJson(join(root, "shared/schemas", schema)),
+                            existsSync(join(root, "shared/schemas", SHARED))
+                                ? readJson(join(root, "shared/schemas", SHARED))
+                                : null,
+                        ),
+                    ),
+                );
                 capture(
                     "cue",
                     [
                         "vet",
                         "-c",
-                        definition,
-                        ...files.map((file) => readable(root, work, file)),
+                        "jsonschema:",
+                        source,
+                        ...files.flatMap((file) => [
+                            `${encoding(file)}:`,
+                            readable(root, work, file),
+                        ]),
                     ],
-                    {
-                        cwd: root,
-                    },
+                    { cwd: root },
                 );
             } catch (error) {
                 faults.push(

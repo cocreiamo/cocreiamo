@@ -11,6 +11,10 @@ satisfies: [deniedActionIsReportedNeverWorkedAround]
 outcome: change
 links: []
 touches: []
+value: 3
+time-criticality: 1
+risk-reduction: 8
+size: 5
 ---
 
 # Detect a denied action reached by another route

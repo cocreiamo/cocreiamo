@@ -16,6 +16,10 @@ touches:
   - "shared/skills/verifying-hosted-first/SKILL.md"
   - "shared/references/templates/judge-review.md"
   - "shared/agents/platform.md"
+value: 2
+time-criticality: 2
+risk-reduction: 2
+size: 2
 ---
 
 # Skills and agent files that contradict the code or point at nothing

@@ -15,6 +15,10 @@ touches:
   - "services/status/src/monitor.js"
   - "services/status/wrangler.jsonc"
   - "infrastructure/status/status.tf"
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 2
 ---
 
 # The status consumer swallows database faults silently and drops the message after three retries

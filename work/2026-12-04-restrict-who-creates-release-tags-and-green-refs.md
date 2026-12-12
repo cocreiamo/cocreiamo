@@ -16,6 +16,10 @@ links:
     "architecture/decisions/2026-12-04-branch-governance-and-the-doubtful-cases-of-the-night.md",
   ]
 touches: ["infrastructure/configured-by-hand.yaml"]
+value: 5
+time-criticality: 3
+risk-reduction: 8
+size: 2
 ---
 
 # Restrict who creates release tags and green refs

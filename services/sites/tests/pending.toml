@@ -3,4 +3,13 @@
 # Verifications in model/ whose test is not written yet, computed
 # from the model's JSON export and the names of the tests. The list shrinks
 # as tests are written; it grows only when a requirement is added.
-pending = []
+pending = [
+  "test_a_preview_answers_only_at_a_preview_name",
+  "test_a_preview_answers_only_at_a_preview_name_detects_violation",
+  "test_a_preview_expires",
+  "test_a_preview_expires_detects_violation",
+  "test_a_preview_is_never_indexed",
+  "test_a_preview_is_never_indexed_detects_violation",
+  "test_a_preview_is_published_only_by_the_default_branch",
+  "test_a_preview_is_published_only_by_the_default_branch_detects_violation",
+]

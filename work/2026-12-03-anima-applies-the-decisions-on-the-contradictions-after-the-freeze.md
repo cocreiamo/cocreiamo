@@ -14,6 +14,10 @@ links:
   - "strategy/gap-analysis.md"
   - "decisions/2026-12-03-anima-is-widened-to-the-engine-of-the-verticals.md"
   - "decisions/2026-12-03-observability-and-metering-are-capabilities-of-anima.md"
+value: 5
+time-criticality: 1
+risk-reduction: 3
+size: 8
 ---
 
 # anima applies the decisions on the contradictions after the freeze

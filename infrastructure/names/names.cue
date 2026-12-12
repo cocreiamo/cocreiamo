@@ -2,7 +2,7 @@
 // the backups and the repositories they belong to. A name that is also a fact of the organization is
 // taken from shared/facts, so it cannot differ; a name that only the infrastructure has is written
 // here once, and every file of the code that carries it is generated from here (see
-// generated_infrastructure.cue). The HCL reads the generated JSON and holds no name of its own.
+// generated/infrastructure-*.cue at the root). The HCL reads the generated JSON and holds no name of its own.
 package names
 
 import "cocreiamo.dev/monorepo/shared/facts"
@@ -73,4 +73,22 @@ backups: {
 // (ADR-0011); the personal site is the tenant mellow-river like the others (decision 2026-12-09).
 privateSiteEnvironments: {
 	clients: ["mellow-river", "nimble-harbor", "silver-falcon"]
+}
+
+// The metering ledger (decision 2026-12-10-the-metering-ledger-starts-now): its bucket, an identifier
+// that grants nothing, and the Environment of the one workflow that appends to it.
+ledger: {
+	bucket:      "cocreiamo-ledger"
+	repository:  environments.ledger.repository
+	environment: environments.ledger.name
+}
+
+// The weekly restore drill (unit backups): the Environment it enters, the bucket it reads and the identity it
+// becomes by federation (shared/facts/backups.cue).
+restoreDrill: {
+	repository:      environments[facts.backupIdentity.environment].repository
+	environment:     environments[facts.backupIdentity.environment].name
+	reads:           "github"
+	service_account: facts.backupIdentity.reader
+	project:         facts.backupIdentity.project
 }

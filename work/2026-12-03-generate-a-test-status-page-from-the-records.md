@@ -12,6 +12,10 @@ satisfies-reason: "a generated view of existing records, which adds no obligatio
 outcome: change
 links: []
 touches: []
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 5
 ---
 
 # Generate a test-status page from the records

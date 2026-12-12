@@ -15,6 +15,10 @@ outcome: record
 links: []
 touches:
   - "work/"
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 1
 ---
 
 # Audit of shared, the workflows and architecture: the records it created

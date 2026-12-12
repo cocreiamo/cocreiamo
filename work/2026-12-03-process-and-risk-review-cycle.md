@@ -15,6 +15,10 @@ links:
   - "risks/README.md"
   - "work/2026-12-03-operating-model-06-metrics-generated-from-end-of-task-records.md"
   - "work/2026-12-03-effectiveness-review-in-learnings-owner-and-treatment.md"
+value: 5
+time-criticality: 2
+risk-reduction: 8
+size: 3
 ---
 
 # ISO 12207 gap: periodic review of the processes and of the risks

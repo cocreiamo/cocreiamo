@@ -14,14 +14,37 @@ on:
       - shared/core/**
       - shared/tools/**
       - package-lock.json
-  workflow_dispatch: {}
   schedule:
     - cron: 41 2 * * *
+  workflow_dispatch: {}
 permissions: {}
 concurrency:
   group: mutation-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  heartbeat:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'success') && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    needs:
+      - tools
+      - core
+    permissions:
+      contents: read
+    uses: ./.github/workflows/heartbeat.yml
+    with:
+      check: mutation
+    secrets: inherit
+  failed-run:
+    if: ${{ always() && (github.event_name != 'pull_request' || github.base_ref == 'main') && github.event_name == 'schedule' && contains(needs.*.result, 'failure') }}
+    needs:
+      - tools
+      - core
+      - heartbeat
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    uses: ./.github/workflows/scheduled-failure.yml
+    secrets: inherit
   tools:
     name: Mutation score of shared/tools
     runs-on: ubuntu-24.04
@@ -41,45 +64,45 @@ jobs:
           mise-version: 2026.11.16
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.npm
           key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.npm
           restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
         id: npm-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: infrastructure/.cache/tflint-plugins
           key: tflint-rulesets-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/.tflint.hcl') }}
+          path: infrastructure/.cache/tflint-plugins
         id: tflint-rulesets-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: infrastructure/.cache/plugins
           key: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/**/.terraform.lock.hcl') }}
+          path: infrastructure/.cache/plugins
           restore-keys: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-
         id: opentofu-providers-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/cue
           key: cue-modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('cue.mod/module.cue') }}
+          path: ~/.cache/cue
         id: cue-modules-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/trivy
           key: trivy-${{ runner.os }}-${{ runner.arch }}-mutation-tools-${{ github.sha }}
+          path: ~/.cache/trivy
           restore-keys: |
             trivy-${{ runner.os }}-${{ runner.arch }}-mutation-tools-
         id: trivy-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/bazel-repo
           key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock') }}
+          path: ~/.cache/bazel-repo
           restore-keys: bazel-repo-${{ runner.os }}-${{ runner.arch }}-
         id: bazel-repo-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
+          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-mutation-tools-${{ github.sha }}
           path: |
             ~/.cache/bazel/disk
             ~/.cache/bazelisk
-          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-mutation-tools-${{ github.sha }}
           restore-keys: |
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-mutation-tools-
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-
@@ -159,45 +182,45 @@ jobs:
           mise-version: 2026.11.16
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.npm
           key: npm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}
+          path: ~/.npm
           restore-keys: npm-${{ runner.os }}-${{ runner.arch }}-
         id: npm-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: infrastructure/.cache/tflint-plugins
           key: tflint-rulesets-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/.tflint.hcl') }}
+          path: infrastructure/.cache/tflint-plugins
         id: tflint-rulesets-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: infrastructure/.cache/plugins
           key: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('infrastructure/**/.terraform.lock.hcl') }}
+          path: infrastructure/.cache/plugins
           restore-keys: opentofu-providers-${{ runner.os }}-${{ runner.arch }}-
         id: opentofu-providers-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/cue
           key: cue-modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('cue.mod/module.cue') }}
+          path: ~/.cache/cue
         id: cue-modules-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/trivy
           key: trivy-${{ runner.os }}-${{ runner.arch }}-mutation-core-${{ github.sha }}
+          path: ~/.cache/trivy
           restore-keys: |
             trivy-${{ runner.os }}-${{ runner.arch }}-mutation-core-
         id: trivy-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ~/.cache/bazel-repo
           key: bazel-repo-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('MODULE.bazel.lock') }}
+          path: ~/.cache/bazel-repo
           restore-keys: bazel-repo-${{ runner.os }}-${{ runner.arch }}-
         id: bazel-repo-restore
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
+          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-mutation-core-${{ github.sha }}
           path: |
             ~/.cache/bazel/disk
             ~/.cache/bazelisk
-          key: bazel-disk-${{ runner.os }}-${{ runner.arch }}-mutation-core-${{ github.sha }}
           restore-keys: |
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-mutation-core-
             bazel-disk-${{ runner.os }}-${{ runner.arch }}-

@@ -7,7 +7,7 @@ import { join, relative } from "node:path";
 
 import { beforeAll, expect } from "vitest";
 
-import { parseTomlText } from "../../../core/src/index.ts";
+import { miseTasks, parseTomlText } from "../../../core/src/index.ts";
 import { testTitles, titlesOf } from "../../../core/src/test-titles.ts";
 import {
     enumerationValues,
@@ -538,9 +538,6 @@ const CHECKS: Record<string, readonly string[]> = {
         "theBaselineChangesOnlyWithADecisionOfTheFounder",
     ],
     "mise run secrets:check": ["checkTaskScansHistoryForCommittedSecrets"],
-    "mise run flaky:check": [
-        "flakyTestsAreRegisteredWithOwnerEvidenceAndExpiry",
-    ],
     "mise run metrics:series-check": ["metricsSeriesIsAppendOnly"],
     "mise run naming:check": ["R28", "R29", "R30"],
     "mise run schemas:check": [
@@ -583,6 +580,11 @@ const CHECKS: Record<string, readonly string[]> = {
         "testsDeclareTheirIndependence",
         "workersFollowTheDeclaredCapacity",
         "hookRefusesPlatformPolling",
+        "doorCommandIsRefusedWithoutSessionDecision",
+        "aPushIsRefusedWhileAHeavyRunOfTheBranchIsInProgress",
+        "anAgentSessionRunsOnlyTheTestsOfTheFilesItTouched",
+        "thePreCommitHookRunsOnlyTheTestsRelatedToTheStagedFiles",
+        "aHookBypassIsRefusedToAnAgentSession",
         "hooksFollowTheNeutralContract",
         "agentAdapterOnlyTranslates",
         "installedAdaptersMatchTheirSource",
@@ -629,6 +631,7 @@ const CHECKS: Record<string, readonly string[]> = {
         "theCacheOfDownloadedToolsIsSavedOnlyFromTheDefaultBranch",
         "everyPathThatGovernsThePlatformHasAFounderOwner",
         "everyInstallReadsItsLockFile",
+        "everyToolIsAdoptedAtAPinnedVersion",
         "theBuildNeverChangesTheModuleLockFile",
         "languageRuntimesHaveOneVersionEverywhere",
         "everyTaskScriptCarriesADescription",
@@ -662,12 +665,33 @@ const CHECKS: Record<string, readonly string[]> = {
     ],
     "mise run comments:check": ["commentsHoldNoDeadCodeOrUnownedTodo"],
     "mise run adr:check": ["R22"],
+    "mise run compliance:check": [
+        "complianceItemsAreComputedFromFacts",
+        "complianceEvidenceCountsOnlyWhileItHolds",
+        "aNegativeFactIsCheckedByItsDetectors",
+        "anItemThatStartsToApplyHoldsTheChange",
+        "weakeningAComplianceItemNeedsAFounderDecision",
+        "anExceptionIsCountedApartAndNeverMet",
+        "theAuditorOutputIsGeneratedFromTheAssessment",
+        "theOrganizationNeverCountsAClientSitePart",
+        "theComponentsOfComplianceArePublishedFromTheModel",
+    ],
     "mise run lots:check": [
         "lotTemplatesCarryRequiredFields",
         "lotCloseCommentWellFormed",
         "findingsCarryTypeLocationAndScenario",
     ],
     "mise run licenses:check": ["R7"],
+    "mise run obligations:check": [
+        "everyThingDeclaresItsTraits",
+        "everyProfileItemMapsToACatalogItem",
+        "everyTrackedRegulationIsReviewedByItsDate",
+        "aTraitWithoutObligationsIsReviewedByItsDate",
+        "aDroppedTraitNeedsADecisionOfTheFounder",
+    ],
+    "mise run licenses:check-default": [
+        "aRepositoryLicenceThatIsNotTheDefaultDeclaresItsDeparture",
+    ],
     "mise run workflows:check": [
         "R8",
         "R9",
@@ -681,6 +705,8 @@ const CHECKS: Record<string, readonly string[]> = {
         "agentJobsReadKillSwitch",
         "everyJobHardensItsRunnerFirst",
         "everyActionIsOnTheOrganizationsAllowedList",
+        "aFailedScheduledRunOpensOrUpdatesOneWorkRecord",
+        "everyScheduledWorkflowTellsAHeartbeat",
     ],
     "mise run format:check": ["R10", "R11", "R12"],
     "mise run test": [],
@@ -722,12 +748,11 @@ function checkTaskFaults(
 pair(
     "test_R6_every_check_is_a_requirement",
     () => {
-        const read = (file: string): { tasks: TaskTable } =>
-            parseTomlText(file, readFileSync(file, "utf8")) as {
-                tasks: TaskTable;
-            };
-        const mise = read(join(ROOT, "mise.toml"));
-        const root = read(join(MONOREPO, "mise.toml"));
+        const read = (folder: string): { tasks: TaskTable } => ({
+            tasks: miseTasks(folder) as TaskTable,
+        });
+        const mise = read(ROOT);
+        const root = read(MONOREPO);
         const check = mise.tasks["check"];
         // The check of this folder and the check that spans the folders are the two halves of the commit moment of the monorepo.
         const commands = [

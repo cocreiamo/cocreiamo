@@ -17,6 +17,10 @@ touches:
   - ".github/workflows/plan.yml"
   - ".github/workflows/ci.yml"
   - "infrastructure/mise-tasks/pipeline/**"
+value: 13
+time-criticality: 13
+risk-reduction: 8
+size: 3
 ---
 
 # The plan of a pull request fails without naming its unit, and the failure does not block the merge
@@ -40,4 +44,5 @@ Verified by: a branch with a deliberately broken unit showing the named unit; th
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
 - 2026-12-10T12:00Z by platform (sonnet): redone in the typed shape. The plan task (infrastructure/tools/src/pipeline/plan.ts) prints one error annotation per failed unit, per difference of the Apps and per stage that stopped the run, with no value and no workflow command in the text; the step `scope` is the typed command `pipeline:scope` (scope.ts), which says when there is nothing to plan; plan.yml is a reusable workflow generated from CUE and called by the job `plan` of ci.yml, which `required` waits for, so a red plan blocks a merge in the pull request and in the merge queue. Requirements aPlanRunsOnlyForAChangeAPlanReads and aFailedPlanNamesTheUnitAndTheReasonInTheLog. Not verified: a hosted plan run in the merge queue and on a fork pull request (the first run will show).
+- 2026-12-11T18:00Z platform / port-d (sonnet) from cocreiamo: done by pull request 148, verified on main: the plan prints one error annotation for each failed unit, for the Apps and for the stage that stopped it (`infrastructure/tools/src/pipeline/plan.ts`, tests in `plan.test.ts`); `ci.yml` calls `plan.yml` and `required` needs it, so a red plan blocks the merge, in the queue too; the step `scope` lets a change no plan reads pass saying why (requirement aPlanRunsOnlyForAChangeAPlanReads, `scope.test.ts`). Pull request 107 is closed in favour of it.
 - 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. plan.ts prints one error annotation per failed unit; ci.yml job plan is needed by required (ci.yml lines 23-51); requirement a-failed-plan-names-the-unit-and-the-reason-in-the-log.sysml; Log of 2026-12-10 says so.

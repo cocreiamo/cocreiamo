@@ -22,6 +22,8 @@ import {
     parseTomlText,
 } from "../../../core/src/index.ts";
 import { branchFaults, remoteBranches } from "./branches-check.ts";
+import { countsOf } from "./compliance.ts";
+import { assessTree } from "./compliance-run.ts";
 import { BUDGET_SECONDS, pathFaults, readRuns } from "./critical-path.ts";
 
 export const RED_DAYS = 2;
@@ -31,7 +33,6 @@ const LIST_FILES: Readonly<Record<string, string>> = {
     "pending.toml": "pending",
     "unframed.toml": "unframed",
     "inspections-pending.toml": "inspections-pending",
-    "flaky.toml": "flaky",
     "gaps.toml": "gaps",
 };
 /** A scheduled workflow whose last run failing is a blocker at once, without the two days. */
@@ -46,14 +47,6 @@ const SEVERITY: Readonly<Record<string, string>> = {
 const STATE_DIR = "readiness";
 const RECORD_SOURCE = "readiness-report";
 const DAY_MS = 86_400_000;
-const SKIPPED = new Set([
-    "node_modules",
-    ".cache",
-    "third_party",
-    ".claude",
-    ".worktrees",
-    ".git",
-]);
 
 // ---- Typed models --------------------------------------------------------------------
 
@@ -111,19 +104,6 @@ export interface Scorecard {
         readonly score?: number;
     }[];
 }
-export interface ChecklistItem {
-    readonly id?: string;
-    readonly level?: string;
-    readonly title?: string;
-    readonly verify: string;
-    readonly evidence?: string;
-    readonly exception?: string;
-}
-export interface Framework {
-    readonly name: string;
-    readonly items: readonly ChecklistItem[];
-}
-
 function isRecord(value: unknown): value is Record<string, unknown> {
     return value !== null && typeof value === "object" && !Array.isArray(value);
 }
@@ -147,16 +127,6 @@ function asString(file: string, field: string, value: unknown): string {
     if (typeof value !== "string")
         throw new FileError(file, field, "is not a text");
     return value;
-}
-
-function optionalString(
-    file: string,
-    field: string,
-    value: unknown,
-): string | undefined {
-    return value === undefined || value === null
-        ? undefined
-        : asString(file, field, value);
 }
 
 function numbers(
@@ -373,179 +343,6 @@ export function readScorecard(text: string): Scorecard | null {
     return typeof score === "number" ? { score, checks } : { checks };
 }
 
-/** {framework id: framework} from the TOML files of the checklist folder. */
-export function readChecklists(directory: string): Record<string, Framework> {
-    const out: Record<string, Framework> = {};
-    for (const name of readdirSync(directory)
-        .filter((n) => n.endsWith(".toml"))
-        .toSorted()) {
-        const file = join(directory, name);
-        const data = asRecord(
-            file,
-            "",
-            parseTomlText(file, readFileSync(file, "utf8")),
-        );
-        const framework = asRecord(file, "framework", data["framework"]);
-        const items = data["item"] ?? [];
-        if (!Array.isArray(items))
-            throw new FileError(file, "item", "is not a list");
-        out[asString(file, "framework.id", framework["id"])] = {
-            name: asString(file, "framework.name", framework["name"]),
-            items: items.map((raw: unknown, at) => {
-                const field = `item[${String(at)}]`;
-                const item = asRecord(file, field, raw);
-                const id = optionalString(file, `${field}.id`, item["id"]);
-                const level = optionalString(
-                    file,
-                    `${field}.level`,
-                    item["level"],
-                );
-                const title = optionalString(
-                    file,
-                    `${field}.title`,
-                    item["title"],
-                );
-                const evidence = optionalString(
-                    file,
-                    `${field}.evidence`,
-                    item["evidence"],
-                );
-                const exception = optionalString(
-                    file,
-                    `${field}.exception`,
-                    item["exception"],
-                );
-                return {
-                    ...(id === undefined ? {} : { id }),
-                    ...(level === undefined ? {} : { level }),
-                    ...(title === undefined ? {} : { title }),
-                    verify: asString(file, `${field}.verify`, item["verify"]),
-                    ...(evidence === undefined ? {} : { evidence }),
-                    ...(exception === undefined ? {} : { exception }),
-                };
-            }),
-        };
-    }
-    return out;
-}
-
-function* walk(directory: string): Generator<string[]> {
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-        if (SKIPPED.has(entry.name) || entry.name.startsWith("bazel-"))
-            continue;
-        if (entry.isDirectory())
-            for (const rest of walk(join(directory, entry.name)))
-                yield [entry.name, ...rest];
-        else yield [entry.name];
-    }
-}
-
-/** The names of the tasks of the monorepo: those of every mise.toml and the extensionless files under a `mise-tasks` folder, named by their path. */
-export function taskNames(root: string): Set<string> {
-    const names = new Set<string>();
-    for (const parts of walk(root)) {
-        const name = parts.at(-1) ?? "";
-        const path = join(root, ...parts);
-        if (name === "mise.toml") {
-            const tasks = asRecord(
-                path,
-                "",
-                parseTomlText(path, readFileSync(path, "utf8")),
-            )["tasks"];
-            if (tasks !== undefined)
-                for (const task of Object.keys(asRecord(path, "tasks", tasks)))
-                    names.add(task);
-        } else if (
-            parts.length >= 3 &&
-            parts.at(-3) === "mise-tasks" &&
-            !name.includes(".")
-        )
-            names.add(`${parts.at(-2) ?? ""}:${name}`);
-    }
-    return names;
-}
-
-/** [met, excepted]: an exception is a declared reason and counts as met, apart. */
-export function itemMet(
-    item: ChecklistItem,
-    root: string,
-    tasks: ReadonlySet<string>,
-    scorecard: Scorecard | null,
-): [boolean, boolean] {
-    if (item.exception !== undefined && item.exception !== "")
-        return [true, true];
-    const at = item.verify.indexOf(":");
-    const kind = at < 0 ? item.verify : item.verify.slice(0, at);
-    const name = at < 0 ? "" : item.verify.slice(at + 1);
-    if (kind === "auto") return [tasks.has(name), false];
-    if (kind === "scorecard") {
-        const found = (scorecard?.checks ?? []).find((c) => c.name === name);
-        return [
-            found !== undefined && [10, -1].includes(found.score ?? -1),
-            false,
-        ];
-    }
-    const evidence = item.evidence;
-    return [
-        evidence !== undefined &&
-            evidence !== "" &&
-            existsSync(join(root, evidence)),
-        false,
-    ];
-}
-
-/** {framework: {total, unmet, excepted}}; an unanswered item is unmet. */
-export function checklistCounts(
-    checklists: Readonly<Record<string, Framework>>,
-    root: string,
-    tasks: ReadonlySet<string>,
-    scorecard: Scorecard | null,
-): Record<string, ChecklistCount> {
-    const out: Record<string, ChecklistCount> = {};
-    for (const id of Object.keys(checklists).toSorted()) {
-        const framework = checklists[id];
-        let unmet = 0;
-        let excepted = 0;
-        for (const item of framework?.items ?? []) {
-            const [met, byException] = itemMet(item, root, tasks, scorecard);
-            if (!met) unmet += 1;
-            if (byException) excepted += 1;
-        }
-        out[id] = { total: framework?.items.length ?? 0, unmet, excepted };
-    }
-    return out;
-}
-
-/** What is wrong with the committed checklists: a repeated id, a missing field, an unknown way to verify, a task or a path that does not exist. */
-export function checklistFaults(
-    checklists: Readonly<Record<string, Framework>>,
-    tasks: ReadonlySet<string>,
-    exists: (path: string) => boolean,
-): string[] {
-    const faults: string[] = [];
-    for (const [id, framework] of Object.entries(checklists)) {
-        const ids = framework.items.map((i) => i.id);
-        if (ids.length !== new Set(ids).size)
-            faults.push(`${id}: an id is repeated`);
-        for (const item of framework.items) {
-            const at = item.verify.indexOf(":");
-            const kind = at < 0 ? item.verify : item.verify.slice(0, at);
-            const name = at < 0 ? "" : item.verify.slice(at + 1);
-            if (!item.id || !item.level || !item.title)
-                faults.push(
-                    `${id} ${item.id ?? ""}: id, level and title are needed`,
-                );
-            if (!["auto", "scorecard", "manual"].includes(kind))
-                faults.push(`${id} ${item.id ?? ""}: unknown way to verify`);
-            if (kind === "auto" && !tasks.has(name))
-                faults.push(`${id} ${item.id ?? ""}: no task ${name}`);
-            if (kind === "manual" && item.evidence && !exists(item.evidence))
-                faults.push(`${id} ${item.id ?? ""}: no path ${item.evidence}`);
-        }
-    }
-    return faults;
-}
-
 // ---- The report and its comparison ---------------------------------------------------
 
 export interface ReportInputs {
@@ -758,6 +555,17 @@ function tracked(root: string): Record<string, string> {
     return files;
 }
 
+/** The score of each Scorecard check, or null when the API cannot be read. */
+export async function fetchScorecardChecks(
+    repository: string,
+): Promise<Record<string, number> | null> {
+    const scorecard = await fetchScorecard(repository);
+    if (scorecard === null) return null;
+    return Object.fromEntries(
+        (scorecard.checks ?? []).map((c) => [c.name, c.score ?? -1]),
+    );
+}
+
 async function fetchScorecard(repository: string): Promise<Scorecard | null> {
     try {
         const response = await fetch(SCORECARD_API + repository, {
@@ -787,10 +595,26 @@ export async function gather(
         999,
     );
     const files = tracked(root);
-    const checklists = readChecklists(join(root, "shared/standards/readiness"));
     const scorecard = offline
         ? null
         : await fetchScorecard("cocreiamo/cocreiamo");
+    const compliance = await assessTree(
+        root,
+        today,
+        offline
+            ? null
+            : {
+                  scorecard:
+                      scorecard === null
+                          ? null
+                          : Object.fromEntries(
+                                (scorecard.checks ?? []).map((c) => [
+                                    c.name,
+                                    c.score ?? -1,
+                                ]),
+                            ),
+              },
+    );
     let schedule: ScheduleState | null = null;
     if (!offline) {
         const [code, out] = runText(
@@ -826,13 +650,10 @@ export async function gather(
             critical = false;
         }
     const exceptions = new Set(
-        Object.values(checklists).flatMap((f) =>
-            f.items.flatMap((i) =>
-                i.exception && i.verify.startsWith("scorecard:")
-                    ? [i.verify.slice("scorecard:".length)]
-                    : [],
-            ),
-        ),
+        Object.values(compliance.model.exceptions)
+            .map((e) => e.item)
+            .filter((item) => item.startsWith("SC-"))
+            .map((item) => item.slice("SC-".length)),
     );
     return buildReport({
         today,
@@ -842,11 +663,11 @@ export async function gather(
         branches: oldBranches(remoteBranches(root), today),
         links: linkCode === null ? null : deadLinks(linkOut),
         scorecard: scorecardGaps(scorecard, exceptions),
-        checklists: checklistCounts(
-            checklists,
-            root,
-            taskNames(root),
-            scorecard,
+        checklists: Object.fromEntries(
+            Object.entries(countsOf(compliance.assessed)).map(([id, c]) => [
+                id,
+                { total: c.total, unmet: c.unmet, excepted: c.excepted },
+            ]),
         ),
         critical,
         secrets: secretCode !== null && secretCode !== 0,

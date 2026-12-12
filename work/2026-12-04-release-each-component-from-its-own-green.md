@@ -21,6 +21,10 @@ touches:
     ".release-please-manifest.json",
     "**/BUILD.bazel",
   ]
+value: 13
+time-criticality: 5
+risk-reduction: 8
+size: 13
 ---
 
 # Release each component from its own green

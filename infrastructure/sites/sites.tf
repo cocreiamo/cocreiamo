@@ -13,6 +13,7 @@ locals {
     worker_script = "Workers Scripts Write"
     worker_routes = "Workers Routes Write"
     account_read  = "Account Settings Read"
+    bucket_items  = "Workers R2 Storage Bucket Item Write"
   }
   permission = {
     for key, name in local.permissions :

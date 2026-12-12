@@ -18,6 +18,10 @@ links:
 touches:
   - "infrastructure/source-control/rules.tf"
   - "infrastructure/source-control/tests/source-control.tftest.hcl"
+value: 3
+time-criticality: 5
+risk-reduction: 2
+size: 1
 ---
 
 # Set the target batch of the public monorepo's merge queue to 4 in the infrastructure code

@@ -1,0 +1,3 @@
+["bazel:clean"]
+description = "Remove the Bazel output bases whose workspace is gone and whose server is not running"
+run = 'node "$SHARED/tools/src/bin/worktrees-tool.ts" orphans'

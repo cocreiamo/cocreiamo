@@ -1,17 +1,23 @@
-load("//shared/bazel:component.bzl", "component")
-load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 load("@aspect_rules_js//js:defs.bzl", "js_library")
-load("@npm//:defs.bzl", "npm_link_all_packages")
 load("@npm//services/sites:vitest/package_json.bzl", vitest = "bin")
-load("//shared/bazel:node.bzl", "node_tests", "vitest_suite")
+load("//shared/bazel:component.bzl", "component")
+load("//shared/bazel:node.bzl", "node_package", "node_tests")
+load("//shared/bazel:sysml.bzl", "model_check", "model_export")
 
-npm_link_all_packages(name = "node_modules")
-
-vitest_suite(vitest.vitest_test, data = ["//services:bindings"])
+node_package(
+    name = "node_modules",
+    size = "large",
+    data = ["//services:bindings"],
+    vitest_test = vitest.vitest_test,
+)
 
 node_tests(
     name = "cli_test",
-    tests = ["tests/cli/site.node-test.ts", "tests/cli/paved-road.node-test.ts", "tests/cli/archive.node-test.ts"],
+    tests = [
+        "tests/cli/archive.node-test.ts",
+        "tests/cli/paved-road.node-test.ts",
+        "tests/cli/site.node-test.ts",
+    ],
 )
 
 # The contracts the consumers of other components write here (Pact), which their providers verify.
@@ -24,11 +30,11 @@ js_library(
 component(deps = ["//shared"])
 
 model_check(
+    srcs = glob(["model/**/*.sysml"]),
     first = [
         "//shared:requirements/traceability.sysml",
         "model/sites.sysml",
     ],
-    srcs = glob(["model/**/*.sysml"]),
 )
 
 model_export(

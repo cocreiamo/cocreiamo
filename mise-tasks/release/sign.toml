@@ -1,0 +1,3 @@
+["release:sign"]
+description = "Sign the release image by its digest, keylessly (REFERENCE)"
+run = 'cosign sign --yes "$REFERENCE"'

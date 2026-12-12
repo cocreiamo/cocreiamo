@@ -1,0 +1,3 @@
+["release:describe"]
+description = "Write the digest and the name of the release image as the outputs of the step (SOURCE_IMAGE, TARGET_IMAGE); the gate of the copy has checked their form"
+run = 'echo "digest=${SOURCE_IMAGE##*@}" >> "$GITHUB_OUTPUT" && echo "name=${TARGET_IMAGE%:*}" >> "$GITHUB_OUTPUT"'

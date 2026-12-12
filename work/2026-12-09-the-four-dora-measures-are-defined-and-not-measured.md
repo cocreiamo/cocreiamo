@@ -19,6 +19,10 @@ touches:
   - ".github/workflows/metrics-series.yml"
   - "architecture/metrics/series.csv"
   - "shared/mise-tasks/metrics/metrics_report.py"
+value: 5
+time-criticality: 3
+risk-reduction: 5
+size: 5
 ---
 
 # Deployment frequency, lead time, change failure rate and recovery time are requirements with no data

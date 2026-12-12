@@ -52,6 +52,8 @@ export function disabledFaults(name: string, text: string): string[] {
 }
 
 // ---- everyRunnerImageIsNamedByVersion ----------------------------------------------
+// A generated workflow cannot name another runner (#Runner of shared/ci/workflow.cue); this reads
+// every workflow, so the output of the vocabulary is checked too.
 
 const VERSIONED = /^[a-z]+-\d+(\.\d+)*(-[a-z0-9]+)*$/;
 
@@ -66,6 +68,8 @@ export function runnerFaults(name: string, text: string): string[] {
 }
 
 // ---- everyUploadedArtifactIsKeptBriefly --------------------------------------------
+// A generated upload cannot keep an artifact longer (#UploadArtifact of shared/ci/workflow.cue); this
+// reads every workflow, so the output of the vocabulary is checked too.
 
 export function retentionFaults(
     name: string,
@@ -89,6 +93,7 @@ export function retentionFaults(
 }
 
 // ---- aWorkflowThatChecksAPullRequestHoldsNoSecret ----------------------------------
+// A checkout that keeps its credential is the audit artipacked of zizmor, run on every workflow.
 
 const SECRET = /secrets\.(?!GITHUB_TOKEN\b)|\bsecrets:\s*inherit\b/;
 const PULL_REQUEST_CANNOT_START = ["default_branch", "inputs.rollback"];
@@ -107,16 +112,6 @@ export function secretFaults(name: string, text: string): string[] {
             faults.push(
                 `${name}: job ${job.id} holds a secret or an environment`,
             );
-        for (const step of job.steps) {
-            if (
-                step.uses.startsWith("actions/checkout@") &&
-                textOfValue(step.with["persist-credentials"]) !== "false"
-            ) {
-                faults.push(
-                    `${name}: job ${job.id} leaves a credential in the checkout`,
-                );
-            }
-        }
     }
     return faults;
 }
@@ -536,4 +531,199 @@ export function trackedFiles(
     return listed
         .split("\0")
         .filter((n) => n !== "" && !n.startsWith("third_party/") && isFile(n));
+}
+
+// ---- everyToolIsAdoptedAtAPinnedVersion -----------------------------------------------
+//
+// A tool is adopted only at a version that is written exactly and, where a lock file exists for its kind,
+// locked: mise tools (exact version, and a checksum in mise.lock), actions (a full commit), npm packages
+// (exact, with the lock file), container images (a digest), OpenTofu providers and tflint rulesets (exact,
+// with the lock), and a tool a task downloads itself (refused). The mise, npm and tool-download checks
+// are here; the actions are read by this file too, and zizmor's unpinned-uses reads them again.
+
+const EXACT = /^[vV]?(\d+\.\d+\.\d+([-+.][\w.+-]*)?|\d{8})$/;
+const FUZZY = /[\^~<>*|]|^=|\bx\b|\.x\b|^(latest|stable|lts)$/i;
+
+/** A version written exactly: three numeric parts at least, no range, no wildcard, no moving name. */
+export function isExactVersion(version: string): boolean {
+    const bare = version.replace(/^[A-Za-z][\w-]*-(?=\d)/, "");
+    return EXACT.test(bare) && !FUZZY.test(bare);
+}
+
+function versionOf(value: unknown): string | undefined {
+    if (typeof value === "string") return value;
+    if (Array.isArray(value)) return value.map(String).join(" ");
+    if (typeof value === "object" && value !== null) {
+        const version = (value as Record<string, unknown>)["version"];
+        return typeof version === "string" ? version : "";
+    }
+    return "";
+}
+
+/** The `[tools]` tables of a mise.toml, those of the file and those of its tasks, as name to version. */
+function miseToolTables(file: string, text: string): Map<string, string> {
+    const parsed = parseTomlText(file, text) as Record<string, unknown>;
+    const found = new Map<string, string>();
+    const take = (table: unknown): void => {
+        if (typeof table !== "object" || table === null) return;
+        for (const [name, value] of Object.entries(table))
+            found.set(name, versionOf(value) ?? "");
+    };
+    take(parsed["tools"]);
+    const tasks = parsed["tasks"];
+    if (typeof tasks === "object" && tasks !== null)
+        for (const task of Object.values(tasks))
+            if (typeof task === "object" && task !== null)
+                take((task as Record<string, unknown>)["tools"]);
+    return found;
+}
+
+/** The faults of a mise.toml and its lock: a tool without an exact version, or without a checksum in the lock. */
+export function miseToolFaults(
+    file: string,
+    text: string,
+    lock: string | undefined,
+): string[] {
+    const tools = miseToolTables(file, text);
+    const faults: string[] = [];
+    let locked: Record<string, unknown> = {};
+    if (tools.size > 0) {
+        if (lock === undefined)
+            faults.push(`${file}: tools without a mise.lock beside it`);
+        else {
+            const parsed = parseTomlText(`${file}.lock`, lock) as Record<
+                string,
+                unknown
+            >;
+            const table = parsed["tools"];
+            locked =
+                typeof table === "object" && table !== null
+                    ? (table as Record<string, unknown>)
+                    : {};
+        }
+    }
+    for (const [name, version] of tools) {
+        if (!isExactVersion(version))
+            faults.push(
+                `${file}: ${name} is "${version}", not an exact version`,
+            );
+        if (
+            lock !== undefined &&
+            !/"(checksum|digest)"/.test(JSON.stringify(locked[name] ?? ""))
+        )
+            faults.push(`${file}: ${name} has no checksum in mise.lock`);
+    }
+    return faults;
+}
+
+/** A dependency of a package.json whose version is not exact, as "name@spec"; the lock file beside the workspace root fixes what a range resolves to. */
+export function npmRanges(file: string, text: string): string[] {
+    const manifest = JSON.parse(text) as Record<string, unknown>;
+    const ranges: string[] = [];
+    for (const section of [
+        "dependencies",
+        "devDependencies",
+        "optionalDependencies",
+        "peerDependencies",
+    ]) {
+        const table = manifest[section];
+        if (typeof table !== "object" || table === null) continue;
+        for (const [name, spec] of Object.entries(table))
+            if (typeof spec !== "string" || !isExactVersion(spec))
+                ranges.push(`${file}:${name}`);
+    }
+    return ranges;
+}
+
+const FROM = /^\s*FROM\s+(?!scratch\b)(\S+)/i;
+
+/** A container image named by a tag, or not at all, instead of by digest. */
+export function imageFaults(name: string, text: string): string[] {
+    return text.split("\n").flatMap((line, index) => {
+        if (commented(line)) return [];
+        const from = FROM.exec(line)?.[1];
+        const bad =
+            (from !== undefined &&
+                !from.includes("@sha256:") &&
+                !/^\$\{?\w+\}?$/.test(from)) ||
+            (/(docker\.io|ghcr\.io|quay\.io|gcr\.io|mcr\.microsoft\.com|public\.ecr\.aws|registry\.[\w.-]+)\/[\w./-]+:[\w.-]+/.test(
+                line,
+            ) &&
+                !line.includes("@sha256:"));
+        return bad ? [`${name}:${String(index + 1)}: ${line.trim()}`] : [];
+    });
+}
+
+/** An OpenTofu provider, module or tflint ruleset at a version that is not exact. */
+export function tofuVersionFaults(name: string, text: string): string[] {
+    return text.split("\n").flatMap((line, index) => {
+        const match = /^\s*(?:required_version|version)\s*=\s*"([^"]*)"/.exec(
+            line,
+        );
+        return match !== null &&
+            !commented(line) &&
+            !isExactVersion(match[1] ?? "")
+            ? [`${name}:${String(index + 1)}: ${line.trim()}`]
+            : [];
+    });
+}
+
+/** A directory with a versions.tf and no .terraform.lock.hcl beside it. */
+export function tofuLockFaults(files: readonly string[]): string[] {
+    const locks = new Set(
+        files.filter((f) => f.endsWith(".terraform.lock.hcl")),
+    );
+    return files
+        .filter((f) => f.endsWith("/versions.tf") && !f.includes("/modules/"))
+        .filter(
+            (f) =>
+                !locks.has(f.replace(/versions\.tf$/, ".terraform.lock.hcl")),
+        )
+        .map((f) => `${f}: no .terraform.lock.hcl beside it`);
+}
+
+const RUNNERS = /\b(npx|bunx|pnpx|uvx|pipx run|pnpm dlx|npm exec)\b(.*)/;
+
+/** A tool a task downloads itself: a program fetched and run (npx, uvx, pipx run, pnpm dlx) with no version and no `--no-install`, or a download piped to a shell or saved as a file. */
+export function downloadFaults(name: string, text: string): string[] {
+    return text.split("\n").flatMap((line, index) => {
+        if (commented(line)) return [];
+        const runner = RUNNERS.exec(line);
+        let bad = false;
+        if (runner !== null) {
+            const rest = runner[2] ?? "";
+            const named = rest
+                .split(/\s+/)
+                .find((w) => w !== "" && !w.startsWith("-"));
+            bad =
+                !/(^|\s)(--no-install|--no)(\s|$)/.test(rest) &&
+                !(named !== undefined && /@\d+\.\d+\.\d+/.test(named)) &&
+                !(runner[1] === "npm exec" && /(^|\s)--no(\s|$)/.test(rest));
+        }
+        if (/\b(curl|wget)\b.*\|\s*(sudo\s+)?(sh|bash|tar|unzip)\b/.test(line))
+            bad = true;
+        if (
+            /\b(curl|wget)\b.*(\s-[a-zA-Z]*[oO]\b|--output\b|--remote-name\b|--output-document\b)/.test(
+                line,
+            )
+        )
+            bad = true;
+        return bad ? [`${name}:${String(index + 1)}: ${line.trim()}`] : [];
+    });
+}
+
+/** A step that uses an action or a reusable workflow by anything but a full commit; a local path and a digest-named image are fine. */
+export function unpinnedActionFaults(name: string, text: string): string[] {
+    return text.split("\n").flatMap((line, index) => {
+        const uses = /^\s*(?:-\s+)?uses:\s*["']?([^"'\s#]+)/.exec(line)?.[1];
+        if (uses === undefined || commented(line) || uses.startsWith("./"))
+            return [];
+        if (uses.startsWith("docker://"))
+            return uses.includes("@sha256:")
+                ? []
+                : [`${name}:${String(index + 1)}: ${uses}`];
+        return /@[0-9a-f]{40}$/.test(uses)
+            ? []
+            : [`${name}:${String(index + 1)}: ${uses}`];
+    });
 }

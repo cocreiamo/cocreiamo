@@ -9,7 +9,6 @@
 //   deadlines      `deadlines.yaml`: a list of `what`, `expires`, `renew` (and `tenant`)
 //   rotations      `rotations.yaml`: a list of `what`, `rotated`, `every`, `renew`
 //   dispensations  `strategy/dispensations.md`: a list item whose line holds `Ends: yyyy-mm-dd`
-//   flaky          `tests/flaky.toml`: the `expires` of each entry
 //   configured-by-hand  `infrastructure/configured-by-hand.yaml` (set in `due.toml`): the entries,
 //                  in any section, that carry a `next_check`; due on that date, never earlier (lead 0),
 //                  as "check <entry>: still by hand? exit still valid?"
@@ -32,6 +31,7 @@ import {
     parseEvery,
     readRecords,
     recordText,
+    DATED_COST_OF_DELAY,
     text,
     titleOf,
     titleSlug,
@@ -41,14 +41,13 @@ import {
 export const AUTHOR = "platform / due-scan (script)";
 const DEFAULT_LEAD = 30;
 const DEFAULT_REMINDER = 7;
-const DATED = ["deadline", "rotation", "dispensation", "flaky"];
+const DATED = ["deadline", "rotation", "dispensation"];
 // Not in DATED: a hand-made entry is due on its day and is not reminded before it.
 export const BY_HAND = "configured-by-hand";
 const FILES = {
     deadlines: "deadlines.yaml",
     rotations: "rotations.yaml",
     dispensations: "strategy/dispensations.md",
-    flaky: "tests/flaky.toml",
     [BY_HAND]: "infrastructure/configured-by-hand.yaml",
 } as const;
 type FileSource = keyof typeof FILES;
@@ -194,69 +193,6 @@ export function dispensationsDue(
     return found;
 }
 
-/** An entry of the register of flaky tests, as `tests/flaky.toml` writes it. */
-export interface FlakyEntry {
-    readonly test?: string;
-    readonly evidence?: string;
-    readonly "work-item"?: string;
-    readonly registered?: string;
-    readonly expires?: string;
-}
-
-export function flakyEntries(
-    content: string,
-    file = "tests/flaky.toml",
-): FlakyEntry[] {
-    const data = parseTomlText(file, content) as { flaky?: unknown };
-    if (!Array.isArray(data.flaky)) return [];
-    return (data.flaky as unknown[]).flatMap((raw): FlakyEntry[] => {
-        if (raw === null || typeof raw !== "object") return [];
-        const entry = raw as Record<string, unknown>;
-        const pick = (key: string): string | undefined => {
-            const value = entry[key];
-            return typeof value === "string"
-                ? value
-                : value instanceof Date
-                  ? isoDay(value)
-                  : undefined;
-        };
-        const test = pick("test");
-        const evidence = pick("evidence");
-        const item = pick("work-item");
-        const registered = pick("registered");
-        const expires = pick("expires");
-        return [
-            {
-                ...(test === undefined ? {} : { test }),
-                ...(evidence === undefined ? {} : { evidence }),
-                ...(item === undefined ? {} : { "work-item": item }),
-                ...(registered === undefined ? {} : { registered }),
-                ...(expires === undefined ? {} : { expires }),
-            },
-        ];
-    });
-}
-
-export function flakyDue(content: string, name = "tests/flaky.toml"): Due[] {
-    const found: Due[] = [];
-    for (const entry of flakyEntries(content, name)) {
-        const day = dayOf(entry.expires);
-        const test = entry.test;
-        if (day === null || !test) continue;
-        found.push(
-            due(
-                `flaky:${slugOf(test)}:${isoDay(day)}`,
-                day,
-                `Fix or re-register the flaky test: ${test}`,
-                `The entry of \`${test}\` in the register of flaky tests expires on ${isoDay(day)}; after that the check fails.`,
-                `Fix the cause (work item \`${entry["work-item"] ?? "unknown"}\`) and remove the entry, or write a new entry with fresh evidence.`,
-                name,
-            ),
-        );
-    }
-    return found;
-}
-
 /** An entry of the inventory of what is configured by hand whose `next_check` is a date: due on that day (the lead time of its source is 0), read back against the platform. */
 export function byHandDue(
     content: string,
@@ -373,7 +309,6 @@ export interface DueConfig {
     readonly deadlines?: SourceTable;
     readonly rotations?: SourceTable;
     readonly dispensations?: SourceTable;
-    readonly flaky?: SourceTable;
     readonly [BY_HAND]?: SourceTable;
     readonly work?: SourceTable;
     readonly when?: SourceTable;
@@ -422,7 +357,6 @@ export const ADAPTERS: Readonly<Record<FileSource, Adapter>> = {
     },
     rotations: { read: rotationsDue, reads: [] },
     dispensations: { read: dispensationsDue, reads: [] },
-    flaky: { read: flakyDue, reads: [] },
     [BY_HAND]: {
         read: byHandDue,
         reads: [["configured-by-hand.schema.json", "next_check"]],
@@ -637,6 +571,7 @@ export function scan(
                 due: isoDay(d.day),
                 source: d.source,
                 priority: overdue || d.urgent ? "high" : "normal",
+                costOfDelay: DATED_COST_OF_DELAY,
                 evidence: `${d.what} The date has passed (today is ${todayText}).`,
                 reason: "the date is written in a source that no change of the repository is waiting on",
                 note: `opened by due:scan from ${d.source}`,

@@ -1,0 +1,3 @@
+[setup]
+description = "Make a fresh clone ready in one command: the tools, the git hooks (lefthook, by //shared:setup), the agent adapters and the Bazel modules"
+run = ["mise install", "mise run //shared:setup", "bazelisk fetch //..."]

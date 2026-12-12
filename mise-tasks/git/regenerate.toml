@@ -1,0 +1,3 @@
+["git:regenerate"]
+description = "After a merge: write again, with the tool that owns each, the generated and lock files both sides changed, and put them into the merge commit"
+run = 'node "$SHARED/tools/src/bin/merge-drivers.ts" regenerate'

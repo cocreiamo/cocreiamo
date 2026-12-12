@@ -17,6 +17,10 @@ links:
     "architecture/decisions/2026-12-04-layered-units-stay-unwired-and-a-tenant-as-the-unit-study-is-prepared.md",
   ]
 touches: ["infrastructure/**"]
+value: 8
+time-criticality: 5
+risk-reduction: 5
+size: 1
 ---
 
 # Decide on the tenant as the unit of infrastructure

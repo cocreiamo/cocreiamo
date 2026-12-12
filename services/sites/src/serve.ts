@@ -77,7 +77,12 @@ async function notFound(bucket: R2Bucket, folder: string, extra: Record<string, 
 // headers this site adds to the common ones (its Content-Security-Policy).
 export async function serve(
     request: Request,
-    { bucket, folder, headers: extra = {} }: { bucket: R2Bucket; folder: string; headers?: Record<string, string> },
+    {
+        bucket,
+        folder,
+        headers: extra = {},
+        links = {},
+    }: { bucket: R2Bucket; folder: string; headers?: Record<string, string>; links?: Record<string, string> },
 ): Promise<Response> {
     if (request.method !== "GET" && request.method !== "HEAD") {
         return new Response("Method not allowed\n", { status: 405, headers: { Allow: "GET, HEAD", ...SECURITY_HEADERS } });
@@ -96,6 +101,8 @@ export async function serve(
     const object = await bucket.get(key, { onlyIf: request.headers });
     if (!object) return notFound(bucket, folder, extra, head);
     const out = headers(target.file, object, extra);
+    const link = links[target.file];
+    if (link) out.set("Link", link);
     // The bucket answers without a body when the browser already has this version.
     if (!("body" in object)) return new Response(null, { status: 304, headers: out });
     return new Response(head ? null : object.body, { status: 200, headers: out });

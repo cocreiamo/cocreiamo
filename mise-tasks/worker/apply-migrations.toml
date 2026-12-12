@@ -1,0 +1,4 @@
+["worker:apply-migrations"]
+description = "Apply the migrations of the status Worker's database on the real one, from the folder of the Worker"
+dir = "{{cwd}}"
+run = "npx --no-install wrangler d1 migrations apply status --remote"

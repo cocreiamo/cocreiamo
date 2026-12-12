@@ -16,6 +16,10 @@ links:
     "architecture/decisions/2026-12-04-recover-generic-pieces-and-adopt-mature-ci-practices.md",
   ]
 touches: ["infrastructure/bootstrap/**"]
+value: 5
+time-criticality: 5
+risk-reduction: 13
+size: 1
 ---
 
 # Remove the old repository from the federation

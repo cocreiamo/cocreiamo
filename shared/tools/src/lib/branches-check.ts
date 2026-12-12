@@ -4,12 +4,25 @@
 // day) and reports every work branch whose last commit is older than LIMITS. It reports and never
 // deletes: what to do with a branch is its owner's. A work branch is a claim (`work/<record>`) or a
 // branch named `<conventional type>/<slug>`; the branches of the tools, `backport/*`, `green/*` and
-// `main` have a life of their own. Each decision is a function of its inputs, and the clock is a parameter.
+// `main` have a life of their own. git selects the work branches by their prefixes and strips the name of
+// the remote; the age is a function of its inputs, and the clock is a parameter.
 import { capture } from "../../../core/src/index.ts";
 
 export const LIMITS = { maxDaysWorkBranch: 2 } as const;
-const WORK_BRANCH =
-    /^(work|build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test)\//;
+const WORK_BRANCH_PREFIXES = [
+    "work",
+    "build",
+    "chore",
+    "ci",
+    "docs",
+    "feat",
+    "fix",
+    "perf",
+    "refactor",
+    "revert",
+    "style",
+    "test",
+] as const;
 
 /** A branch of the remote and the day of its last commit (`YYYY-MM-DD`). */
 export interface RemoteBranch {
@@ -36,7 +49,12 @@ export function branchFaults(
     for (const { name, day } of branches.toSorted((a, b) =>
         a.name < b.name ? -1 : a.name > b.name ? 1 : a.day < b.day ? -1 : 1,
     )) {
-        if (!WORK_BRANCH.test(name)) continue;
+        if (
+            !WORK_BRANCH_PREFIXES.some((prefix) =>
+                name.startsWith(`${prefix}/`),
+            )
+        )
+            continue;
         const age = daysBetween(day, today);
         if (age > limit)
             faults.push(
@@ -47,25 +65,23 @@ export function branchFaults(
     return faults;
 }
 
-/** The branches of `refs/remotes/origin` in the clone, with the day of their last commit. */
+/** The work branches of `refs/remotes/origin` in the clone, with the day of their last commit. */
 export function remoteBranches(root: string): RemoteBranch[] {
     const out = capture("git", [
         "-C",
         root,
         "for-each-ref",
-        "--format=%(refname:short)%00%(committerdate:short)",
-        "refs/remotes/origin",
+        "--format=%(refname:lstrip=3)%00%(committerdate:short)",
+        ...WORK_BRANCH_PREFIXES.map(
+            (prefix) => `refs/remotes/origin/${prefix}/`,
+        ),
     ]);
-    const branches: RemoteBranch[] = [];
-    for (const line of out.split("\n")) {
-        const [reference, day] = line.split("\0");
-        if (reference === undefined || day === undefined || day === "")
-            continue;
-        const name = reference.replace(/^origin\//, "");
-        if (name === "origin" || name === "HEAD") continue;
-        branches.push({ name, day });
-    }
-    return branches;
+    return out.split("\n").flatMap((line): RemoteBranch[] => {
+        const [name, day] = line.split("\0");
+        return name === undefined || day === undefined || day === ""
+            ? []
+            : [{ name, day }];
+    });
 }
 
 /** Prints the faults and returns the exit status: 1 when a work branch is over the limit. */

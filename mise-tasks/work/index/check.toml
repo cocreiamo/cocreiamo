@@ -1,0 +1,4 @@
+["work:index:check"]
+description = "Fail on a work record that is not well formed and on a committed work/INDEX.md"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/work-tool.ts" index --check --root .'

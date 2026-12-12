@@ -1,0 +1,4 @@
+["workflows:check"]
+description = "Analyse the GitHub Actions workflows of the monorepo (syntax, permissions, injection, unpinned actions) and apply the shared guard checks"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/workflows-check.ts" --root .'

@@ -1,0 +1,4 @@
+["compliance:check"]
+description = "Compute every readiness item from the facts and fail on a broken contract, a stale snapshot, an item that starts to apply unmet, or a weakening without a decision of the founder"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/compliance.ts" check --root .'

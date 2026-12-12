@@ -16,6 +16,10 @@ touches:
   - "services/status/src/history.js"
   - "services/status/src/page.js"
   - "services/status/model/requirements/**"
+value: 8
+time-criticality: 3
+risk-reduction: 8
+size: 3
 ---
 
 # The status page says a site is up when nothing has checked it for hours

@@ -96,15 +96,13 @@ export function archiveName(fullName: string): string {
     return fullName.replaceAll("/", "__");
 }
 
-/** The latest day folder of `aws s3 ls`: the last of the `PRE <day>/` lines in order, or undefined when there is none. */
+/** The latest day folder of `rclone lsf --dirs-only` (one `<day>/` per line), or undefined when there is none. */
 export function latestPrefix(listing: string): string | undefined {
-    const prefixes = listing
+    return listing
         .split("\n")
-        .map((line) => line.trim().split(/\s+/))
-        .filter((parts) => parts[0] === "PRE" && parts[1] !== undefined)
-        .map((parts) => parts[1] ?? "")
-        .toSorted();
-    return prefixes.at(-1);
+        .filter((line) => line.endsWith("/"))
+        .toSorted()
+        .at(-1);
 }
 
 /** The repositories of the organization that the installation does not reach, sorted. */

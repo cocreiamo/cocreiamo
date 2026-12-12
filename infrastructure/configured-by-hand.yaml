@@ -84,6 +84,24 @@ created_by_hand_to_import:
     exit: "none: adopted by the code where the provider allows it; the rest is gap 7 and 9"
 
 cloudflare:
+  - what: the value of the token 'sso-break-glass' of the account, which only turns the single sign-on of the dashboard off, kept offline by the founder; the token itself is declared and adopted by code (access/), only its value is by hand
+    why: it is the way back into the dashboard when the Workspace cannot sign anyone in (docs/runbooks/dashboard-sign-in.md); a token kept in the repository would need Google to decrypt it, which is what has failed
+    provider: cloudflare
+    where_set: workstation
+    owner_role: founder
+    api: none
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the way back into the dashboard must not depend on the sign-in it replaces"
+  - what: the application of Zero Trust that the platform creates for the single sign-on of the dashboard, and its policy that admits the company domain
+    why: created by the platform with the connector; deleting its policy locks every administrator out, so it is left as the platform makes it; restricting it to the Workspace alone is done in the dashboard after the first sign-in (docs/runbooks/dashboard-sign-in.md)
+    provider: cloudflare
+    where_set: platform
+    owner_role: founder
+    api: partial
+    status: current
+    next_check: "2027-03-09"
+    exit: "none: the platform creates it with the connector and deleting its policy locks every administrator out"
   - what: the certificate authority of the account for SSH access
     why: the provider has no resource for it; not used while no machine exists
     provider: cloudflare
@@ -314,6 +332,15 @@ github:
     api: none
     status: current
     next_check: "2027-03-09"
+    exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
+  - what: the App cocreiamo-ledger, which reads the usage of the organization (organization administration and actions, read only) for the metering ledger, and its installation on all repositories of the organization
+    why: an App and its key are created in the browser, and only a person's sign-in chooses the repositories of an installation (GAP-010); its key is set by the founder straight into the secret LEDGER_APP_PRIVATE_KEY of the Environment ledger alone, and its client identifier, which grants nothing, becomes the input app_client_id of the unit ledger; decided by the founder on 2026-12-10 (decision 2026-12-10-the-metering-ledger-starts-now), not created yet
+    provider: github
+    where_set: browser
+    owner_role: founder
+    api: none
+    status: pending
+    next_check: "2026-12-23"
     exit: "work: work/2026-12-03-gap-010-github-app-settings-have-no-api.md"
   - what: the Secret Manager interface turned on in the project of the infrastructure, and its secret backup-age-identity, which holds the age identity that decrypts the nightly backups (of the organization and of the client sites)
     why: the key that opens the backups must survive the loss of GitHub and of R2, so it lives at a third provider and in an offline copy kept by the founder; its value is never in code nor in a state, and no identity of the pipeline holds a role on it; created on 2026-12-07 by the founder's sign-in, the founder's word «ok secret manager fai tutto tu»
@@ -638,7 +665,7 @@ google_cloud:
     next_check: "2027-03-09"
     exit: "none: the billing account has no interface to create it; the roles on it are described by the code"
   - what: the consent screen and the client of the Google sign-in used by Cloudflare Access
-    why: a client and its consent screen can only be created in the browser; created on 2026-11-28 in the project of the bootstrap, for members of the organization only, with its id and secret in secrets/apply/
+    why: a client and its consent screen can only be created in the browser, and Google has no interface that creates an OAuth client of a web application; created on 2026-11-28 in the project of the bootstrap, for members of the organization only; its id and secret are entered only in the identity provider of Zero Trust, which infrastructure/access adopts and whose client it never reads (ignore_changes)
     provider: google_cloud
     where_set: browser
     owner_role: founder
@@ -646,7 +673,7 @@ google_cloud:
     status: current
     next_check: "2027-03-09"
     exit: "none: a client and its consent screen can only be created in the browser"
-  - what: the role Service Account User, given by hand on 2026-12-12 to the identity that applies, on the default Compute account of each of the two client projects
+  - what: the role Service Account User, given by hand on 2026-12-12 to the identity that applies, on the default Compute account of each client project
     why: the founder's session gave it so that the tagging servers could be deployed before the code described a runtime account of their own; the code now creates the account `tagging-runtime` per cell and grants the role on that name alone (bootstrap/organization-access.tf), so the hand grant is no longer needed
     provider: google_cloud
     where_set: command line
@@ -654,7 +681,7 @@ google_cloud:
     api: full
     status: leaving
     next_check: "2026-12-23"
-    exit: "when: the next apply of the client cells has run as the account `tagging-runtime`; then the two grants are removed and this entry with them"
+    exit: "when: the next apply of the client cells has run as the account `tagging-runtime`; then the grants are removed and this entry with them"
 
 amazon_web_services:
   - what: the two roles the pipeline becomes by federation, one that reads and one that changes, their permissions, and the federation with the platform that runs the pipeline
@@ -702,6 +729,15 @@ healthchecks_io:
     owner_role: platform
     api: partial
     status: current
+    next_check: "2027-03-09"
+    exit: "work: work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md"
+  - what: the checks that expect the other scheduled workflows of the monorepo (resource healthchecksio_check.workflow), and the secret HEARTBEAT_URLS of the Environment updates that holds their addresses
+    why: the unit monitoring/ is applied by hand (GAP-008); after the apply, `mise run pipeline:check-heartbeat-handover` hands the addresses over without printing them
+    provider: healthchecks.io
+    where_set: command line
+    owner_role: platform
+    api: partial
+    status: pending
     next_check: "2027-03-09"
     exit: "work: work/2026-11-28-gap-008-healthchecks-read-key-cannot-read-a-check.md"
   - what: the checks of the previous repository, which watched things that no longer exist

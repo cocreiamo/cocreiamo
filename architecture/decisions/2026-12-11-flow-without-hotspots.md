@@ -14,8 +14,10 @@ alternatives:
 applied_in:
   - "shared/facts/in-house/: one entry per file, and shared/facts/in-house.cue that loads them"
   - "shared/tools/src/lib/merge-drivers.ts: the attributes by folder"
-  - ".github/pipeline/: each workflow declares itself in pipeline.workflows beside its definition"
-  - "mise.toml: typed:check without the tests, typed:test sharded by vitest projects; .github/pipeline/checks.cue: the jobs"
+  - ".github/pipeline/: each workflow declares itself in pipeline.workflows beside its definition, one workflow per file named from it"
+  - "generated/: one file written from CUE per entry, and generated.cue that loads them; shared/facts declares its typed facts in `typed` beside each"
+  - "shared/tools/src/lib/registers.ts: the check of every register of one entry per file"
+  - "mise.toml: typed:check without the tests, typed:test sharded by vitest projects; .github/pipeline/ci.cue: the jobs"
   - "lefthook.yml: the pre-push checks"
   - "shared/requirements/a-register-every-lane-adds-to-holds-one-entry-per-file.sysml"
   - "shared/requirements/the-merge-attributes-of-generated-files-name-their-folders.sysml"
@@ -27,7 +29,7 @@ The words were said in Italian on 2026-12-11, in answer to the account of why th
 
 ## Decision
 
-1. **A register every lane adds to holds one entry per file.** The in-house components live in `shared/facts/in-house/`, one file per component named from its path; the list of generated workflows is the union of what each workflow file of `.github/pipeline/` declares. Two changes that add different entries never edit the same file (`aRegisterEveryLaneAddsToHoldsOneEntryPerFile`).
+1. **A register every lane adds to holds one entry per file.** The in-house components live in `shared/facts/in-house/`, one file per component named from its path; the files written from CUE live in `generated/`, one file per entry named from the path it writes; each workflow of `.github/pipeline/` is a file of its own named from the workflow, and the list of generated workflows is the union of what those files declare. Two changes that add different entries never edit the same file (`aRegisterEveryLaneAddsToHoldsOneEntryPerFile`).
 2. **The merge attributes of the generated files name their folders.** A folder that holds more generated files than written ones is one pattern, with the written ones named as exceptions; a new generated file in such a folder does not edit `.gitattributes` (`theMergeAttributesOfGeneratedFilesNameTheirFolders`).
 3. **The committed generated files are listed with the reason each stays** (the register of `aGeneratedFileIsNotEditedByTwoChanges`); where two changes still meet in one of them, the generator writes it again after the merge.
 4. **The checks that span the folders do not run the tests.** `typed:check` is the types, the lint and CUE; `typed:test` is the tests of every workspace, which CI splits across parallel jobs with the native shards of vitest.

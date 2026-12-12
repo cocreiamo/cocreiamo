@@ -15,6 +15,10 @@ links:
   - "shared/requirements/traceability.sysml"
   - "shared/requirements/requirements-model.md"
   - "architecture/mise.toml"
+value: 3
+time-criticality: 1
+risk-reduction: 3
+size: 5
 ---
 
 # 29148 gap: attributes of a requirement, priority, risk, stability and status

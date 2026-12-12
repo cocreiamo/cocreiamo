@@ -1,0 +1,8 @@
+["comments:check"]
+description = "Check the comments of every folder: no commented-out code, no to-do without an id"
+depends = ["typed:install"]
+run = '''
+status=0
+for d in $FOLDERS; do node "$SHARED/tools/src/bin/comments-check.ts" --root "$d" || status=1; done
+exit $status
+'''

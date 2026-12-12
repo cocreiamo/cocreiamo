@@ -10,6 +10,10 @@ satisfies: [eachRunThatTestsAComponentForAClusterUsesAClusterOfItsOwn]
 owner: platform
 author: copilot / parent-session (opus) from cocreiamo
 links: []
+value: 3
+time-criticality: 1
+risk-reduction: 5
+size: 8
 ---
 
 # Ephemeral Kubernetes clusters test what will run on Kubernetes

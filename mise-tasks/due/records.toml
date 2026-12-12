@@ -1,0 +1,7 @@
+["due:records"]
+description = "Write the work records of what falls due, then the next occurrences of closed recurring records (what the due workflow commits)"
+depends = ["typed:install"]
+run = [
+  'node "$SHARED/tools/src/bin/due-scan.ts" --root .',
+  'node "$SHARED/tools/src/bin/work-tool.ts" next --root .',
+]

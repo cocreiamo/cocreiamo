@@ -7,6 +7,12 @@ build --experimental_disk_cache_gc_max_size=10G
 build --experimental_disk_cache_gc_max_age=14d
 common --repository_cache=~/.cache/bazel-repo
 test --test_output=errors
+# A local build takes at most a third of the memory and half of the processors of the host, so that several
+# agent sessions and a build do not exhaust the workstation. The tools that start a local build add
+# --config=local (shared/tools/src/bin/capped.ts); CI never does, the runner being the cap.
+# https://bazel.build/reference/command-line-reference#flag--local_resources
+build:local --local_resources=memory=HOST_RAM*.3
+build:local --local_resources=cpu=HOST_CPUS*.5
 try-import %workspace%/.bazelrc.user
 common --incompatible_default_to_explicit_init_py
 build --java_runtime_version=remotejdk_21
@@ -16,6 +22,8 @@ build --tool_java_language_version=21
 run --noshow_progress
 run --ui_event_filters=-info
 build --show_result=0
+# rules_ts asks for a choice; the tsconfig.json of the monorepo sets skipLibCheck.
+common --@aspect_rules_ts//ts:skipLibCheck=honor_tsconfig
 # The remote cache of the organization (services/build-cache): a hosted run takes one of these two,
 # chosen by shared/tools/src/bin/bazel-remote-cache.ts, which writes its options out in the user .bazelrc
 # (requirement aPullRequestNeverWritesTheBuildCache).

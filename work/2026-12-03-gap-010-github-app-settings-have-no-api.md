@@ -11,6 +11,10 @@ closed: null
 origin: gaps.toml GAP-010, moved to a work record on 2026-12-03
 labels: [gap]
 touches: ["configured-by-hand.yaml"]
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 3
 ---
 
 # GAP-010: No API edits the settings of an existing GitHub App

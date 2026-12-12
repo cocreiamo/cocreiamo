@@ -4,8 +4,8 @@ package DueDatesBecomeWorkItems {
 
     requirement dueDatesBecomeWorkItems {
         doc /* The due scan shall write one open work record naming its source for every date, in a
-             * deadline register, a credential rotation declaration, a dispensation, a flaky-test
-             * register, a work record or a future record, that falls within the lead time of its
+             * deadline register, a credential rotation declaration, a dispensation,
+             * a work record or a future record, that falls within the lead time of its
              * source, and none for a date beyond it, so that nothing recurring depends on anyone's
              * memory. */
         @FitnessFunction { trigger = Trigger::commit; }

@@ -14,6 +14,10 @@ links:
     "architecture/decisions/2026-12-04-the-whole-monorepo-builds-with-bazel-hermetically.md",
   ]
 touches: ["MODULE.bazel", "**/BUILD.bazel", ".github/workflows/ci.yml"]
+value: 8
+time-criticality: 5
+risk-reduction: 5
+size: 20
 ---
 
 # Move every check of the monorepo into Bazel

@@ -10,6 +10,10 @@ satisfies: [driftReported]
 outcome: change
 links: []
 touches: [".github/workflows/drift.yml", "mise-tasks/pipeline/drift-report"]
+value: 2
+time-criticality: 1
+risk-reduction: 2
+size: 2
 ---
 
 # Tell the maintainer of a drift pull request on the AI assistant's channel

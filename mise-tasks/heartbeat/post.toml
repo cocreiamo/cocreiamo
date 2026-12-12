@@ -1,0 +1,4 @@
+["heartbeat:post"]
+description = "Tell the heartbeat of a scheduled workflow that its run ended well; the workflow name is the argument, HEARTBEAT_URLS the secret that holds the addresses"
+depends = ["typed:install"]
+run = "node .github/tools/src/bin/heartbeat-ping.ts"

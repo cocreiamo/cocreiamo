@@ -15,6 +15,10 @@ links:
   - "shared/agents/core.md"
   - "work/2026-12-04-write-the-security-case-and-the-test-policy.md"
   - "work/2026-12-04-property-tests-and-a-dynamic-scan-for-the-workers-and-sites.md"
+value: 8
+time-criticality: 3
+risk-reduction: 13
+size: 5
 ---
 
 # DSOMM gap: security rules and a register for the AI agents

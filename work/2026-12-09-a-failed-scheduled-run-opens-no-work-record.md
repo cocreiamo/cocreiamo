@@ -17,6 +17,10 @@ touches:
   - ".github/workflows/"
   - "shared/tests/test_workflows.py"
   - "shared/skills/verifying-hosted-first/SKILL.md"
+value: 8
+time-criticality: 8
+risk-reduction: 8
+size: 5
 ---
 
 # Only the drift workflow opens a work record when it fails; the other twelve scheduled ones do not

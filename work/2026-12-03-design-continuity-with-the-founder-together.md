@@ -12,6 +12,10 @@ links:
   - "risks/2026-12-03-the-organization-depends-on-one-person.md"
   - "decisions/2026-12-03-the-founder-works-alone-as-a-freelancer.md"
   - "decisions/2026-12-03-the-six-inferences-and-six-additions-are-approved.md"
+value: 13
+time-criticality: 3
+risk-reduction: 20
+size: 3
 ---
 
 # Decision request: design continuity with the founder together

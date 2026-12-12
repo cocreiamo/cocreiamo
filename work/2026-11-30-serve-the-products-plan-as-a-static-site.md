@@ -10,6 +10,10 @@ created: "2026-11-30"
 closed: "2026-12-12"
 origin: GitHub issue cocreiamo/infrastructure#107
 labels: []
+value: 3
+time-criticality: 1
+risk-reduction: 1
+size: 3
 ---
 
 # Serve the product's plan as a static site

@@ -13,6 +13,10 @@ satisfies: none
 satisfies-reason: "The requirement this item serves is not written yet; the reverse extraction (2026-12-03-reverse-extraction-of-implied-requirements) derives it."
 links:
   - "strategy/operating-model.md"
+value: 5
+time-criticality: 2
+risk-reduction: 13
+size: 13
 ---
 
 # Attack-case suite for agent configuration changes

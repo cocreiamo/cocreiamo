@@ -13,6 +13,10 @@ satisfies-reason: "the summary of an audit; it satisfies no requirement"
 outcome: record
 links: []
 touches: ["work/"]
+value: 3
+time-criticality: 2
+risk-reduction: 3
+size: 1
 ---
 
 # Audit of the platform folders

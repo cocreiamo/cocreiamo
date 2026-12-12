@@ -6,8 +6,6 @@ import { expect, test } from "vitest";
 import {
     blockers,
     buildReport,
-    checklistCounts,
-    checklistFaults,
     deadLinks,
     grownCounts,
     oldBranches,
@@ -19,7 +17,6 @@ import {
     toJson,
     unsatisfiedRequirements,
     workRecord,
-    type Framework,
     type ReportInputs,
     type ScheduledRun,
 } from "../src/lib/readiness.ts";
@@ -52,21 +49,34 @@ const run = (
     createdAt: string,
 ): ScheduledRun => ({ workflowName, conclusion, createdAt });
 
-test("test_readiness_lists_that_only_shrink_are_counted_per_component", () => {
-    const files = {
-        "shared/tests/pending.toml": 'pending = ["a", "b"]\n',
-        "services/sites/tests/pending.toml": "pending = []\n",
-        "architecture/model/unframed.toml": 'unframed = ["x"]\n',
-        "tests/flaky.toml": '[[flaky]]\nname = "t"\n[[flaky]]\nname = "u"\n',
-        "shared/other.toml": 'pending = ["ignored"]\n',
-    };
-    expect(shrinkLists(files, ROOTS)).toEqual({
-        shared: { pending: 2 },
-        "services/sites": { pending: 0 },
-        architecture: { unframed: 1 },
-        repository: { flaky: 2 },
-    });
-});
+pair(
+    "test_readiness_lists_that_only_shrink_are_counted_per_component",
+    () => {
+        const files = {
+            "shared/tests/pending.toml": 'pending = ["a", "b"]\n',
+            "services/sites/tests/pending.toml": "pending = []\n",
+            "architecture/model/unframed.toml": 'unframed = ["x"]\n',
+            "shared/other.toml": 'pending = ["ignored"]\n',
+        };
+        expect(shrinkLists(files, ROOTS)).toEqual({
+            shared: { pending: 2 },
+            "services/sites": { pending: 0 },
+            architecture: { unframed: 1 },
+        });
+    },
+    () => {
+        const one = shrinkLists(
+            { "shared/tests/pending.toml": 'pending = ["a"]\n' },
+            ROOTS,
+        );
+        const two = shrinkLists(
+            { "shared/tests/pending.toml": 'pending = ["a", "b"]\n' },
+            ROOTS,
+        );
+        expect(one).not.toEqual(two);
+        expect(one["shared"]?.["pending"]).toBe(1);
+    },
+);
 
 pair(
     "test_readiness_unsatisfied_requirements_are_counted",
@@ -192,103 +202,25 @@ pair(
 );
 
 pair(
-    "test_readiness_unanswered_checklist_item_is_a_gap",
+    "test_readiness_report_is_counts_only",
     () => {
-        const root = scratch();
-        writeFileSync(join(root, "evidence.md"), "x");
-        const items = [
-            { id: "1", verify: "manual", evidence: "evidence.md" },
-            { id: "2", verify: "manual" },
-            { id: "3", verify: "manual", evidence: "missing.md" },
-            { id: "4", verify: "auto:check" },
-            { id: "5", verify: "auto:nothing" },
-            { id: "6", verify: "scorecard:A" },
-            { id: "7", verify: "scorecard:B" },
-            { id: "8", verify: "scorecard:B", exception: "a reason" },
-        ];
-        const card = {
-            checks: [
-                { name: "A", score: 10 },
-                { name: "B", score: 4 },
-            ],
-        };
-        expect(
-            checklistCounts(
-                { f: { name: "F", items } },
-                root,
-                new Set(["check"]),
-                card,
-            ),
-        ).toEqual({ f: { total: 8, unmet: 4, excepted: 1 } });
+        const markdown = renderMarkdown(report(), []);
+        expect(markdown).toContain("Freeze: off");
+        expect(markdown).toContain("- none");
+        const blocked = renderMarkdown(report(), [
+            { trigger: "t", detail: "d" },
+        ]);
+        expect(blocked).toContain("Freeze: ON");
+        expect(blocked).toContain("- t: d");
     },
     () => {
-        const root = scratch();
-        writeFileSync(join(root, "evidence.md"), "x");
-        const items = [
-            { id: "1", verify: "manual", evidence: "evidence.md" },
-            { id: "2", verify: "auto:check" },
-        ];
-        const counts = (list: Framework["items"]) =>
-            checklistCounts(
-                { f: { name: "F", items: list } },
-                root,
-                new Set(["check"]),
-                {},
-            );
-        expect(counts(items)).toEqual({
-            f: { total: 2, unmet: 0, excepted: 0 },
-        });
-        expect(
-            counts([...items, { id: "3", verify: "manual" }])["f"]?.unmet,
-        ).toBe(1);
+        const markdown = renderMarkdown(report(), [
+            { trigger: "t", detail: "d" },
+        ]);
+        expect(markdown).not.toContain("Freeze: off");
+        expect(markdown).not.toContain("- none");
     },
 );
-
-pair(
-    "test_readiness_committed_checklists_are_well_formed",
-    () => {
-        const ok: Record<string, Framework> = {
-            f: {
-                name: "F",
-                items: [
-                    { id: "1", level: "l", title: "t", verify: "auto:check" },
-                ],
-            },
-        };
-        expect(checklistFaults(ok, new Set(["check"]), () => true)).toEqual([]);
-    },
-    () => {
-        const item = {
-            id: "1",
-            level: "l",
-            title: "t",
-            verify: "auto:nothing",
-        };
-        const twice = {
-            f: { name: "F", items: [item, { ...item, verify: "magic" }] },
-        };
-        const found = checklistFaults(twice, new Set(), () => false);
-        expect(found.some((f) => f.includes("repeated"))).toBe(true);
-        expect(found.some((f) => f.includes("unknown way"))).toBe(true);
-        expect(found.some((f) => f.includes("no task nothing"))).toBe(true);
-        expect(
-            checklistFaults(
-                { f: { name: "F", items: [{ id: "1", verify: "manual" }] } },
-                new Set(),
-                () => false,
-            ),
-        ).not.toEqual([]);
-    },
-);
-
-test("test_readiness_report_is_counts_only", () => {
-    const markdown = renderMarkdown(report(), []);
-    expect(markdown).toContain("Freeze: off");
-    expect(markdown).toContain("- none");
-    const blocked = renderMarkdown(report(), [{ trigger: "t", detail: "d" }]);
-    expect(blocked).toContain("Freeze: ON");
-    expect(blocked).toContain("- t: d");
-});
 
 pair(
     "test_readiness_one_work_record_is_updated",

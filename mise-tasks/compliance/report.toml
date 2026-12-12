@@ -1,0 +1,7 @@
+["compliance:report"]
+description = "Write the OSCAL assessment results and the statement of applicability, reading the platform (the weekly run)"
+depends = ["typed:install"]
+run = [
+  'node "$SHARED/tools/src/bin/compliance.ts" report --root .',
+  "prettier --write shared/readiness/oscal shared/readiness/statement-of-applicability.md",
+]

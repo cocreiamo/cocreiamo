@@ -1,0 +1,4 @@
+[run]
+description = "Serve a site locally while editing it"
+usage = 'arg "<folder>" help="The folder of the site, for example www"'
+run = "npm run dev --workspace \"${usage_folder}\""

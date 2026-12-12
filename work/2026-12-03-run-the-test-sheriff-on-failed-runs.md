@@ -10,6 +10,10 @@ satisfies: [agentJobsNeverCheckOutPullRequestCode, agentJobsReadKillSwitch]
 outcome: change
 links: []
 touches: []
+value: 3
+time-criticality: 1
+risk-reduction: 3
+size: 8
 ---
 
 # Run the test sheriff on failed runs

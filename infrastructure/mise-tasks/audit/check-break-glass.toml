@@ -1,0 +1,4 @@
+["audit:check-break-glass"]
+description = "Read the last day of uses of the break-glass (rule bypasses, rulesets changed by hand, grants of the access manager) and write a work record for them"
+depends = ["//:typed:install"]
+run = "node tools/src/bin/audit-check-break-glass.ts"

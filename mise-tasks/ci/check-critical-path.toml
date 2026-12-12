@@ -1,0 +1,4 @@
+["ci:check-critical-path"]
+description = "Fail when the median time from the start of a run of ci.yml on the default branch to the end of its last job is above the budget of the commit moment"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/critical-path.ts"'

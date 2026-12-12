@@ -123,10 +123,10 @@ export function licenceFaults(
     const covering = annotations.filter(coversFolder);
     if (covering.length !== 1)
         faults.push("no single annotation covers every file");
-    else if (covering[0]?.["SPDX-License-Identifier"] !== "AGPL-3.0-only")
-        faults.push("the default licence is not AGPL-3.0-only");
-    if (!licenceFiles.has("AGPL-3.0-only.txt"))
-        faults.push("LICENSES/AGPL-3.0-only.txt is missing");
+    else if (covering[0]?.["SPDX-License-Identifier"] !== "AGPL-3.0-or-later")
+        faults.push("the default licence is not AGPL-3.0-or-later");
+    if (!licenceFiles.has("AGPL-3.0-or-later.txt"))
+        faults.push("LICENSES/AGPL-3.0-or-later.txt is missing");
     return faults;
 }
 

@@ -1,0 +1,4 @@
+["metrics:report"]
+description = "Print the measures of the way of working, read from the work records and the git history"
+depends = ["//:typed:install"]
+run = 'node "{{config_root}}/tools/src/bin/metrics-report.ts"'

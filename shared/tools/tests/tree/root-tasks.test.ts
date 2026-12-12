@@ -16,8 +16,8 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 
 import {
     FileError,
+    miseTasks,
     parseJsonText,
-    parseTomlText,
     parseYamlText,
 } from "../../../core/src/index.ts";
 import { fitness } from "../../../core/src/testing.ts";
@@ -34,12 +34,9 @@ interface Task {
 }
 type Tasks = Record<string, Task>;
 
+/** The tasks of the folder of the `mise.toml` `file`, with the files it includes. */
 function tasksOf(file: string): Tasks {
-    const parsed = parseTomlText(file, readFileSync(file, "utf8"));
-    const tasks = (parsed as Record<string, unknown>)["tasks"];
-    if (tasks === null || typeof tasks !== "object" || Array.isArray(tasks))
-        throw new FileError(file, "tasks", "must be a table");
-    return tasks as Tasks;
+    return miseTasks(dirname(file)) as Tasks;
 }
 
 const TASKS = tasksOf(join(MONOREPO, "mise.toml"));
@@ -376,6 +373,38 @@ describe("pre-commit", () => {
     test("test_the_pre_commit_hook_gives_each_formatter_only_its_files_formatter_fails", () => {
         stage({ "b.md": "# b\n" });
         expect(preCommit(LEFTHOOK, "exit 1").status).not.toBe(0);
+    });
+});
+
+describe("pre-commit is light", () => {
+    const preCommitRuns = (text: string): string[] =>
+        (
+            (parseYamlText("lefthook.yml", text) as Hooks)["pre-commit"]
+                ?.jobs ?? []
+        ).map((job) => job.run ?? "");
+    const wholeCheck = (commands: readonly string[]) =>
+        commands.some((command) => /mise run [\w:/]*check\b/.test(command));
+
+    test("test_the_pre_commit_hook_runs_only_the_tests_related_to_the_staged_files", () => {
+        expect(wholeCheck(preCommitRuns(LEFTHOOK))).toBe(false);
+        stand.add("oxlint");
+        stand.add("npx");
+        stage({ "shared/tools/src/x.ts": "export const x = 1;\n" });
+        const result = preCommit();
+        expect(result.status, result.stderr).toBe(0);
+        expect(stand.calls("oxlint")).toEqual(["shared/tools/src/x.ts"]);
+        expect(stand.calls("npx")).toEqual([
+            "--no-install vitest related --run ./src/x.ts",
+        ]);
+    });
+
+    test("test_the_pre_commit_hook_runs_only_the_tests_related_to_the_staged_files_detects_violation", () => {
+        const heavy = `${LEFTHOOK}\n`.replace(
+            "pre-commit:\n  jobs:\n",
+            "pre-commit:\n  jobs:\n    - name: whole\n      run: mise run typed:check\n",
+        );
+        expect(heavy).not.toEqual(`${LEFTHOOK}\n`);
+        expect(wholeCheck(preCommitRuns(heavy))).toBe(true);
     });
 });
 
@@ -867,7 +896,6 @@ describe("the tasks the workflows run", () => {
 // ---- typedCodeAndCueAreCheckedAtTheCommitMoment -----------------------------------------------
 
 const TYPED_PARTS = [
-    "tsc -p tsconfig.json",
     "oxlint --deny-warnings",
     "cue fmt --check",
     "cue vet",
@@ -885,6 +913,11 @@ function typedCheckFaults(tasks: Tasks): string[] {
     if (!commandsIn(tasks, "typed:test").join(" ").includes("npm test"))
         faults.push("typed:test does not run npm test");
     const commands = commandsIn(tasks, "typed:check").join(" ");
+    // The type check is the `<name>_typecheck_test` of each ts_project (shared/bazel/typescript.bzl), which the
+    // Bazel tests of the commit moment run: `test` locally, `affected:test` in CI.
+    for (const task of ["test", "affected:test"])
+        if (!commandsIn(tasks, task).join(" ").includes("bazelisk test"))
+            faults.push(`${task} does not run the type check (bazelisk test)`);
     return [
         ...faults,
         ...TYPED_PARTS.filter((part) => !commands.includes(part)).map(
@@ -913,6 +946,12 @@ test("the commit moment of the monorepo depends on the typed check", () => {
     expect(
         typedCheckFaults({ ...TASKS, "root:check": { depends: [] } }),
     ).toEqual(["root:check does not depend on typed:check"]);
+});
+
+test("the type check of the commit moment is the Bazel test of each ts_project", () => {
+    expect(
+        typedCheckFaults({ ...TASKS, test: { run: "bazelisk build //..." } }),
+    ).toEqual(["test does not run the type check (bazelisk test)"]);
 });
 
 // ---- theFastRuleChecksRunBeforeAPushAndInCi -------------------------------------------------------

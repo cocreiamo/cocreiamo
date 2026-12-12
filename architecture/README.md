@@ -38,4 +38,4 @@ The other areas of TOGAF's repository (principles, requirements, standards, skil
 
 The records were copied from the former `.github` repository (now `shared/`) at commit `dac7d5c23e5ad590f135016606709b08c03c9870` (`main` on 2026-12-03). The records are the same in `main` at `63ef872bac855277477fce302e1582b27e143c42`. Their earlier history is in the history of the former repository; from the copy on, they change only here.
 
-The monorepo is public: no credential, no data about a person, no name of a tenant, no commercial detail. Licence: AGPL-3.0-only.
+The monorepo is public: no credential, no data about a person, no name of a tenant, no commercial detail. Licence: AGPL-3.0-or-later.

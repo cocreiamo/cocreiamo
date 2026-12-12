@@ -16,6 +16,10 @@ satisfies:
   ]
 links:
   - "strategy/operating-model.md"
+value: 5
+time-criticality: 1
+risk-reduction: 3
+size: 8
 ---
 
 # Organization router: routing rules in git, people and channels in the secret store, reply endpoint (the reply path is OpenClaw's, not a separate endpoint: see the interface server)

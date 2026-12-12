@@ -1,0 +1,11 @@
+["typed:install"]
+description = "Install the packages of every workspace of the monorepo (one package-lock.json at the root); the install task of each folder depends on this one, so no two installs run together"
+depends = ["git:setup"]
+run = "npm ci --no-audit --no-fund >&2"
+sources = [
+  "package-lock.json",
+  "package.json",
+  "*/package.json",
+  "*/*/package.json",
+]
+outputs = ["node_modules/.package-lock.json"]

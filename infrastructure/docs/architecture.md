@@ -34,8 +34,10 @@ flowchart LR
         unit_sites["sites: the deploy token of the Worker and the registry of the sites"]
         unit_build_cache["build-cache: the bucket and tokens of the cache"]
         unit_backups["backups: the buckets and tokens of the nightly backups"]
+        unit_ledger["ledger: the bucket under lock and the tokens of the metering ledger"]
         unit_status["status: database, queue and deploy token of the monitor"]
         unit_monitoring["monitoring: heartbeat of the drift check"]
+        unit_access["access: the sign-in to the dashboard of the edge platform through the Workspace"]
         unit_cells["cells: one tenant each, with its zones, mail, sites, status pages and project"]
     end
     subgraph edge["Edge platform"]
@@ -45,9 +47,11 @@ flowchart LR
         edge_cache_worker["Worker: build-cache"]
         edge_cache_bucket["Bucket: build cache and mirror"]
         edge_backup_buckets["Buckets: nightly backups"]
+        edge_ledger_bucket["Bucket: the metering ledger, locked"]
         edge_status_worker["Worker: status"]
         edge_site_list["The one list of the sites"]
         edge_status_store["Database and queue of the status pages"]
+        edge_dashboard_sign_in["Identity provider and single sign-on connector of the dashboard"]
     end
     subgraph cloud["Cloud platform"]
         cloud_state["State, keys and the pipeline's identities"]
@@ -91,4 +95,7 @@ flowchart LR
     unit_sites -->|"writes"| edge_site_list
     edge_sites_worker -->|"reads which bucket to serve"| edge_site_list
     edge_status_worker -->|"reads which sites to check"| edge_site_list
+    unit_ledger -->|"creates, with a lock without end"| edge_ledger_bucket
+    unit_ledger -->|"writes the credentials of the ledger"| repo_cocreiamo
+    unit_access -->|"adopts the identity provider; creates the connector and verifies the domain with a record"| edge_dashboard_sign_in
 ```
