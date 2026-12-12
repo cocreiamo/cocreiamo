@@ -3,7 +3,8 @@ id: "2026-12-09-audit-shared-ci-and-architecture"
 scope: .
 title: "Audit of shared, the workflows and architecture: the records it created"
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: high
@@ -55,3 +56,4 @@ Done when every record above is closed or dropped; verified by `mise run work:ch
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus)
+- 2026-12-12T00:00Z triage by platform / backlog-cut-2 (sonnet) from cocreiamo: closed (dropped, superseded: the founder cut the documentation and governance backlog to what is needed now), founder's approval of 2026-12-12 («si per tutto come consigli»).

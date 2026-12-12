@@ -23,7 +23,7 @@ touches:
 
 Severity: minor. Audit of the platform folders of 2026-12-09 (summary: `work/2026-12-09-audit-platform-folders.md`).
 
-In `services/status/src/monitor.js` the consumer catches any error while recording a batch of checks and calls `message.retry()`; the queue is configured with three retries and no dead-letter queue (`wrangler.jsonc`), and nothing is logged. A database outage of a quarter of an hour loses the checks of that period for every site without a line anywhere, and the pages show a gap as "no data". The test `status-faults.test.js` covers the retry but not what happens after the last one.
+In `services/status/src/monitor.ts` the consumer catches any error while recording a batch of checks and calls `message.retry()`; the queue is configured with three retries and no dead-letter queue (`wrangler.jsonc`), and nothing is logged. A database outage of a quarter of an hour loses the checks of that period for every site without a line anywhere, and the pages show a gap as "no data". The test `services/status/tests/status-faults.test.ts` covers the retry but not what happens after the last one.
 
 Acceptance:
 
@@ -36,3 +36,4 @@ Verified by: the test; the unit's `tftest` asserting the queue.
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-12T00:00Z platform / backlog-cut-2 (sonnet) from cocreiamo: rewritten to today's vocabulary and files, founder's approval of 2026-12-12 («le cose da riscrivere riscrivile»); intent and acceptance unchanged. monitor.js is now monitor.ts; wrangler.jsonc still has max_retries 3 and no dead-letter queue.
