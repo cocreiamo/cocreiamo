@@ -1,0 +1,35 @@
+# Copy to .github/workflows/<project>.yml. A pull request builds and lints the theme; a deploy runs after a push to main.
+# <commit> is the commit of cocreiamo/cocreiamo that holds the two WordPress workflows.
+name: <project> site
+on:
+  pull_request:
+    paths: ["<project>/**"]
+  push:
+    branches: [main]
+    paths: ["<project>/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    uses: cocreiamo/cocreiamo/.github/workflows/wordpress-build.yml@<commit> # main
+    with:
+      name: <project>
+      theme: <project>/<theme-folder>
+      upload: ${{ github.event_name != 'pull_request' }}
+      tools-ref: <commit>
+    permissions:
+      contents: read
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [build]
+    uses: cocreiamo/cocreiamo/.github/workflows/wordpress-deploy.yml@<commit> # main
+    with:
+      name: <project>
+      environment: deploy-<project>
+      theme: <project>/<theme-folder>
+      composer: false
+      tools-ref: <commit>
+    permissions:
+      contents: read
+    secrets: inherit

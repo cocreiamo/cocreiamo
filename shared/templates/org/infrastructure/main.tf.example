@@ -1,0 +1,15 @@
+# The DNS zone, the hostnames and the buckets of this organization. The module is pinned by commit.
+module "organization" {
+  source = "git::https://github.com/cocreiamo/cocreiamo.git//infrastructure/modules/org-zone?ref=<commit>"
+
+  account_id = "<cloudflare-account-id>"
+  zone       = { name = "<domain>" }
+
+  hostnames = {
+    apex = { name = "<domain>", type = "CNAME", content = "<target>" }
+  }
+
+  site_buckets = {
+    "<project>" = { name = "site-<organization>-<project>" }
+  }
+}

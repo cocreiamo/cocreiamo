@@ -1,0 +1,25 @@
+# Copy to .github/workflows/<project>.yml. The shared workflow builds, tests, checks and publishes the site.
+name: <project> site
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      rollback: { type: boolean, default: false }
+      version: { type: string, default: "" }
+permissions:
+  contents: read
+jobs:
+  site:
+    uses: cocreiamo/cocreiamo/.github/workflows/site.yml@ff293465faab1ec3c66f50c6187ede1d1efffc03 # main
+    with:
+      working-directory: <project>
+      tools-ref: ff293465faab1ec3c66f50c6187ede1d1efffc03
+      rollback: ${{ inputs.rollback || false }}
+      version: ${{ inputs.version || '' }}
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    secrets: inherit
