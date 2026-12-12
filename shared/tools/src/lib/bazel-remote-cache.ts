@@ -94,7 +94,10 @@ export function expiryOf(token: string): string | undefined {
     )
         return undefined;
     // A minute early, so Bazel never presents a token that expires on the way.
-    return new Date((claims.exp - 60) * 1000).toISOString();
+    // Bazel parses only yyyy-MM-dd'T'HH:mm:ssXXX: a fraction of a second is "error parsing output".
+    return new Date((claims.exp - 60) * 1000)
+        .toISOString()
+        .replace(/\.\d+Z$/, "Z");
 }
 
 /**
