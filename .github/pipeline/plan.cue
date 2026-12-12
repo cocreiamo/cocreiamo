@@ -113,7 +113,7 @@ planWorkflow: #Workflow & {
 				}
 				run: "mise run pipeline:check-scope"
 			},
-		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [_atlasSetup & {"if": _planScoped}], [
+		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [
 			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.
 			#Run & {"if": _planScoped, env: GITHUB_TOKEN: "${{ github.token }}", run: "mise run pipeline:plan -- --affected"},
 			_planArtifact & {_when: "always() && \(_planScoped)"},
