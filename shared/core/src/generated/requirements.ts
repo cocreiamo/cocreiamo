@@ -311,6 +311,7 @@ export type RequirementName =
     | "everyPathThatGovernsThePlatformHasAFounderOwner"
     | "everyProviderInUseIsRegistered"
     | "everyPublicRepositoryTakesPrivateVulnerabilityReports"
+    | "everyPullRequestIsQueuedByDefaultUnlessHeld"
     | "everyRequestIsAuthorisedOnTheServerAndRefusedByDefault"
     | "everyRequirementFramesAConcern"
     | "everyRequirementHasSource"
