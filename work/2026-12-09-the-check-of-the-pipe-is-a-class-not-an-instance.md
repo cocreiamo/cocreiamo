@@ -3,7 +3,8 @@ id: "2026-12-09-the-check-of-the-pipe-is-a-class-not-an-instance"
 scope: .
 title: "A check that every run step that pipes stops on the first failing command"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: normal
@@ -39,3 +40,4 @@ Verified by: `mise run workflows:check` red on a fixture, green on the tree.
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. shared/tools/src/lib/workflow-guards.ts guard "shell" requires defaults.run.shell bash with pipefail; every .github/workflows/*.yml sets shell: bash; tested in shared/tools/tests/workflow-guards.test.ts

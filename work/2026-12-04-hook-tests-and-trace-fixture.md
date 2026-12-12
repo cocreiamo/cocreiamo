@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: platform / audit-parallelism (sonnet) from cocreiamo
@@ -32,3 +33,4 @@ Findings 2, 3 and 11 of the audit. Turn the cases of the three slow hook tests i
 ## Log
 
 - 2026-12-04T15:00Z opened by platform / audit-parallelism (sonnet)
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, superseded), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. about pytest hook tests and pytest-xdist (shared/tests/test_hooks.py, test_trace.py); no .py left, ported to TypeScript (shared/tools/tests/hook-adapter.test.ts)

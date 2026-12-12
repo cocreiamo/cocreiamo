@@ -18,20 +18,20 @@ export const WAITING_FOUNDER = "waiting-founder";
 const HOUR = 3_600_000;
 const DAY = 86_400_000;
 
-/** The GraphQL query of the pull requests: the bounds multiply to at most 150 000 nodes, under GitHub's limit of 500 000. */
+/** The GraphQL query of the pull requests: the bounds multiply to at most 54 000 nodes of check data (30 pull requests, 3 commits, 10 suites of the Actions app, 20 runs, 3 annotations); at 150 000 GitHub answered "Resource limits for this query exceeded". */
 export const PULL_REQUESTS_QUERY = `query($owner: String!, $name: String!) {
   repository(owner: $owner, name: $name) {
     open: pullRequests(states: OPEN, first: 50, orderBy: {field: CREATED_AT, direction: DESC}) {
       nodes { number createdAt isDraft author { __typename } }
     }
-    merged: pullRequests(states: MERGED, first: 50, orderBy: {field: UPDATED_AT, direction: DESC}) {
+    merged: pullRequests(states: MERGED, first: 30, orderBy: {field: UPDATED_AT, direction: DESC}) {
       nodes {
         number createdAt mergedAt author { __typename }
         timelineItems(itemTypes: [REMOVED_FROM_MERGE_QUEUE_EVENT], first: 10) {
           nodes { ... on RemovedFromMergeQueueEvent { createdAt reason } }
         }
-        commits(last: 5) {
-          nodes { commit { oid committedDate checkSuites(first: 10) {
+        commits(last: 3) {
+          nodes { commit { oid committedDate checkSuites(first: 10, filterBy: {appId: 15368}) {
             nodes { checkRuns(first: 20) { nodes { name conclusion annotations(first: 3) { nodes { message } } } } }
           } } }
         }

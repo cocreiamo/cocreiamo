@@ -3,7 +3,8 @@ id: "2026-12-03-operating-model-12-delete-github-issues-after-export-and-switch"
 scope: architecture
 title: "Delete GitHub issues after export and switch issues off (platform)"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: coordinator
 priority: high
@@ -29,3 +30,4 @@ Delete GitHub issues after export and switch issues off (platform).
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): checked, no change.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. infrastructure/source-control/repositories.tf sets has_issues = false (and infrastructure/repositories.json); .github/ISSUE_TEMPLATE files remain, harmless

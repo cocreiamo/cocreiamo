@@ -3,7 +3,8 @@ id: "2026-12-03-effectiveness-review-in-learnings-owner-and-treatment"
 scope: architecture
 title: "Effectiveness review in learnings; owner and treatment plan in risks; `risks/` and `postmortems/` in architecture"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: coordinator
 priority: normal
@@ -29,3 +30,4 @@ Effectiveness review in learnings; owner and treatment plan in risks; `risks/` a
 ## Log
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. learnings carry effectiveness_review (architecture/learnings/2026-11-28-apply-approval-and-read-back.md), risks carry owner and treatment plan (architecture/risks/2026-12-03-the-organization-depends-on-one-person.md), architecture/risks and architecture/postmortems exist

@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: copilot / subagent (sonnet)
@@ -363,3 +364,4 @@ All twelve were answered on 2026-12-06 with «tutto si come scritto qui sopra.»
 
 - 2026-12-06T09:00Z opened by copilot / subagent (sonnet): requirements of the factory written for review; nothing is implemented.
 - 2026-12-06T18:00Z copilot / subagent (sonnet): the founder's answers A1 to A11 applied; requirements approved, not baselined.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. Founder answered A1 to A11 (decision 2026-12-06); requirements approved in shared/requirements incl. factory-model.sysml, 22 agent requirement files

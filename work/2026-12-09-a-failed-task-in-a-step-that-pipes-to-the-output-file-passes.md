@@ -3,7 +3,8 @@ id: "2026-12-09-a-failed-task-in-a-step-that-pipes-to-the-output-file-passes"
 scope: .
 title: "A task that fails inside the step that tees it to the output file passes the job"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: high
@@ -40,3 +41,4 @@ Verified by: the test of point 2 red on `main` and green after; `mise run workfl
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity blocker
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. check.yml no longer tees (step is `mise run //:ci:run`), default shell is bash with pipefail, and shared/tools/src/lib/workflow-guards.ts plus tests/workflow-guards.test.ts refuse a shell without pipefail.

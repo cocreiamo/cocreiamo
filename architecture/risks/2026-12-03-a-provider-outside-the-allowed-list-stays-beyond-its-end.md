@@ -15,7 +15,7 @@ links:
 
 ## Risk
 
-Hostinger is admitted by a dispensation until the shared hosting of the client sites expires ([record](../decisions/2026-12-03-hostinger-is-admitted-for-now-the-first-dispensation.md)). If the end passes without the application being removed, a provider outside the list keeps access to repositories of the organization.
+Hostinger is admitted by a dispensation until the shared hosting of the sites expires ([record](../decisions/2026-12-03-hostinger-is-admitted-for-now-the-first-dispensation.md)). If the end passes without the application being removed, a provider outside the list keeps access to repositories of the organization.
 
 ## Impact and likelihood
 

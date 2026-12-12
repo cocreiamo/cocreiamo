@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: audit / platform-folders (sonnet) from cocreiamo
@@ -40,3 +41,4 @@ Verified by: the test; the founder's confirmation in chat of the one-line summar
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, duplicate), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. Same runbook-per-block acceptance as 2026-12-09-an-automatic-block-has-no-break-glass, which covers the whole monorepo and stays.

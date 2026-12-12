@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: audit / platform-folders (sonnet) from cocreiamo
@@ -41,3 +42,4 @@ Verified by: the two tests; one deliberately failed manual run per workflow in a
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, duplicate), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. Same acceptance (one reusable record-on-failure job plus a test over every schedule) as 2026-12-09-a-failed-scheduled-run-opens-no-work-record, which is the broader one and stays.

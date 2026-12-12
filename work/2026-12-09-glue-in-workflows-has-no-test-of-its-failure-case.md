@@ -3,7 +3,8 @@ id: "2026-12-09-glue-in-workflows-has-no-test-of-its-failure-case"
 scope: .
 title: "Shell glue of workflows without a test that makes it fail"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: normal
@@ -39,3 +40,4 @@ Verified by: the new tests red against a copy of the step with `|| true` appende
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity major
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. Every workflow step is now one `mise run` call of a typed task (grep run: in .github/workflows/*.yml; due.yml, site.yml, deploy-build-cache.yml have no multi-line glue), the case the record allows as the alternative.

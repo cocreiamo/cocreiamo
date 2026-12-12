@@ -3,7 +3,8 @@ id: "2026-12-09-work-check-does-not-resolve-the-requirements-a-record-satisfies"
 scope: .
 title: "The work check does not resolve satisfies: items 02, 05 and 22 cite requirements that are not in a repository model"
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 author: "platform / audit-shared-ci (opus)"
 priority: normal
@@ -37,3 +38,4 @@ Verified by: `mise run work:check` red on a record that cites a misspelt name.
 ## Log
 
 - 2026-12-09T00:00Z opened by platform / audit-shared-ci (opus); severity minor
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. shared/core/src/work.ts workFaults rejects an unknown satisfies name, tested with "satisfies: [gone]" in shared/tools/tests/tree/requirements.test.ts; re-reading items 02/05/22 falls to this triage (22 is OpenClaw)

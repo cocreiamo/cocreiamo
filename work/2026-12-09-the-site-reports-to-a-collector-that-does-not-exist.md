@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: done
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: audit / platform-folders (sonnet) from cocreiamo
@@ -43,3 +44,4 @@ Verified by: the two tests with companions; the built site read in a browser wit
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
 - 2026-12-09 the founder decided ([decision](../architecture/decisions/2026-12-09-browser-telemetry-stays-on-by-default-behind-a-flag.md)): «telemtria spenta con feature flag piuttosto. privacy tienila com'è. cioè per me non è giusto che telemetria stia spenta. di default deve essere attiva ANCHE SE IL CAZZO DI ENDPOINT NON FUNZIONA. è voluto che non funziona.» Outcome in the pull request that closes this record: the collector stays on by default, the privacy text is untouched, and a build with `TELEMETRY=off` switches it off (no script tag, no bundle, `connect-src 'none'`, written to `_headers.json`); tests cover both states. New requirement `everyHostASiteNamesIsDeclared` in the model of `services/sites` (test and `_detects_violation` companion): every host the policy or the scripts and styles of a site name is declared in its `hosts.json` with a reason; `www/hosts.json` declares `faro.cocreiamo.com`.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (done), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. founder decision in Log implemented: TELEMETRY flag in www/faro/bundle.ts, www/hosts.json declares faro.cocreiamo.com, services/sites/model/requirements/every-host-a-site-names-is-declared.sysml

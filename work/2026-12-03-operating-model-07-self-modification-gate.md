@@ -3,7 +3,8 @@ id: "2026-12-03-operating-model-07-self-modification-gate"
 scope: architecture
 title: "Self-modification gate (agent configuration paths require the founder)"
 type: work-item
-state: future
+state: dropped
+closed: "2026-12-12"
 owner: platform
 author: coordinator
 priority: high
@@ -32,3 +33,4 @@ When: after the public monorepo exists ([decision](../architecture/decisions/202
 
 - 2026-12-03, coordinator-copilot (sonnet) from architecture: simplification decided by the founder ([`2026-12-03-simplification-of-the-agent-system`](../architecture/decisions/2026-12-03-simplification-of-the-agent-system.md)): owner enabling to platform (enabling is an activity of the platform).
 - 2026-12-03, author / iso12207-gaps (opus): parked as `future` until the public monorepo exists, by the founder's decision 65 (the factory and the OpenClaw and router work wait); the record is kept as written.
+- 2026-12-12T00:00Z triage by platform / backlog-triage (sonnet) from cocreiamo: closed (dropped, duplicate), founder's request of 2026-12-12 to triage the backlog honestly after the pivot. same ask as 2026-12-03-require-code-owner-review-on-the-governance-paths (founder approval on agent configuration paths, ruleset still off in infrastructure/source-control/rules.tf)
