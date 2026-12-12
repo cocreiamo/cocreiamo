@@ -10,9 +10,9 @@ The content every `org-<name>` repository starts from. A new repository is creat
 
 ## Project kinds
 
-| Kind | Folder of the template | Workflow it calls |
-| --- | --- | --- |
-| Static site | `projects/static-site/` | `site.yml` of `cocreiamo/cocreiamo` |
+| Kind            | Folder of the template      | Workflow it calls                                                         |
+| --------------- | --------------------------- | ------------------------------------------------------------------------- |
+| Static site     | `projects/static-site/`     | `site.yml` of `cocreiamo/cocreiamo`                                       |
 | WordPress theme | `projects/wordpress-theme/` | `wordpress-build.yml` and `wordpress-deploy.yml` of `cocreiamo/cocreiamo` |
 
 A caller is copied to `.github/workflows/<project>.yml` from the `workflow.yml.example` of its kind, and `catalog-info.yaml` to the project's folder.

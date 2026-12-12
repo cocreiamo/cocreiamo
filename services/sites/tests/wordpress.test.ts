@@ -1,14 +1,36 @@
 import { describe, expect, test } from "vitest";
 
-import { SECRETS, branchName, buildPlan, deployPlan, packPlan, packedFiles, parseBoolean, parsePhase, quotedPath, type Secrets } from "../src/wordpress.ts";
+import {
+    SECRETS,
+    branchName,
+    buildPlan,
+    deployPlan,
+    packPlan,
+    packedFiles,
+    parseBoolean,
+    parsePhase,
+    quotedPath,
+    type Secrets,
+} from "../src/wordpress.ts";
 
 const secrets = Object.fromEntries(SECRETS.map((name) => [name, `${name.toLowerCase()}-value`])) as Secrets;
-const input = { theme: "wp-content/themes/t", secrets: { ...secrets, DEPLOY_PATH: "/srv/site" }, composer: true, branch: "main", keyFile: "/k" };
+const input = {
+    theme: "wp-content/themes/t",
+    secrets: { ...secrets, DEPLOY_PATH: "/srv/site" },
+    composer: true,
+    branch: "main",
+    keyFile: "/k",
+};
 
 describe("aWordPressThemeIsBuiltLintedAndPackedFromItsLockFile", () => {
     test("test_a_wordpress_theme_is_built_linted_and_packed_from_its_lock_file", () => {
         const steps = buildPlan({ project: "wp", theme: "t", phpFiles: ["a.php", "inc/b.php"] });
-        expect(steps.map((s) => [s.program, s.args[0]])).toEqual([["npm", "ci"], ["npm", "run"], ["php", "-l"], ["php", "-l"]]);
+        expect(steps.map((s) => [s.program, s.args[0]])).toEqual([
+            ["npm", "ci"],
+            ["npm", "run"],
+            ["php", "-l"],
+            ["php", "-l"],
+        ]);
         expect(steps.every((s) => s.cwd === "wp/t")).toBe(true);
         const pack = packPlan({ project: "wp", theme: "t", output: "/o.tgz", scripts: ["a.min.js"] });
         expect(pack.args).toEqual(["czf", "/o.tgz", "t/theme/style.css", "t/theme/style-editor.css", "t/theme/js/a.min.js"]);

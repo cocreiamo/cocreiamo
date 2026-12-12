@@ -122,12 +122,22 @@ export function deployPlan(phase: Phase, input: DeployInput): Step[] {
         args: ["-i", input.keyFile, "-p", SSH_PORT, "-o", "StrictHostKeyChecking=accept-new", `${SSH_USER}@${SERVER_IP}`, ...rest],
     });
     if (phase === "after") {
-        return [ssh("Flush the WordPress caches", `cd '${path}'; wp cache flush || true; wp rewrite flush || true; wp litespeed-purge all 2>/dev/null || true`)];
+        return [
+            ssh(
+                "Flush the WordPress caches",
+                `cd '${path}'; wp cache flush || true; wp rewrite flush || true; wp litespeed-purge all 2>/dev/null || true`,
+            ),
+        ];
     }
     return [
         ssh("Pull the sources on the server", `set -e; cd '${path}'; git fetch origin ${branch}; git reset --hard origin/${branch}`),
         ...(input.composer
-            ? [{ ...ssh("Install the PHP dependencies on the server", "bash", "-s", "--", `${path}/${input.theme}`), input: composerScript }]
+            ? [
+                  {
+                      ...ssh("Install the PHP dependencies on the server", "bash", "-s", "--", `${path}/${input.theme}`),
+                      input: composerScript,
+                  },
+              ]
             : []),
     ];
 }

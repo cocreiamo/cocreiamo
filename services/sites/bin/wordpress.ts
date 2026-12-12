@@ -12,16 +12,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 import { spawnSync } from "../../../shared/core/src/process.ts";
-import {
-    SECRETS,
-    buildPlan,
-    deployPlan,
-    packPlan,
-    parseBoolean,
-    parsePhase,
-    type Secrets,
-    type Step,
-} from "../src/wordpress.ts";
+import { SECRETS, buildPlan, deployPlan, packPlan, parseBoolean, parsePhase, type Secrets, type Step } from "../src/wordpress.ts";
 
 function runSteps(steps: readonly Step[]): void {
     for (const step of steps) {
@@ -60,7 +51,9 @@ try {
         if (!project || !theme || !output) throw new Error("build needs the project, the theme and the output file");
         runSteps(buildPlan({ project, theme, phpFiles: findPhp(join(project, theme)) }));
         // The scripts exist only after the production build: they are looked for here, never before it runs.
-        const scripts = readdirSync(join(project, theme, "theme", "js")).filter((name) => name.endsWith(".min.js")).toSorted();
+        const scripts = readdirSync(join(project, theme, "theme", "js"))
+            .filter((name) => name.endsWith(".min.js"))
+            .toSorted();
         runSteps([packPlan({ project, theme, output, scripts })]);
     } else if (command === "deploy") {
         const [theme, phaseText, composerText, branch] = rest;
