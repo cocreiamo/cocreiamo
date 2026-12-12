@@ -159,12 +159,15 @@ resource "github_repository_ruleset" "this" {
       }
     }
 
+    # HEADGREEN: a group merges on the verdict of its head alone. Sound only
+    # because a run in the queue compares with the default branch, not with the
+    # entry ahead (ci.yml, plan.yml; the guard mergeQueue of the workflows).
     dynamic "merge_queue" {
       for_each = each.value.queue ? [1] : []
 
       content {
         merge_method                      = "SQUASH"
-        grouping_strategy                 = "ALLGREEN"
+        grouping_strategy                 = "HEADGREEN"
         check_response_timeout_minutes    = 60
         max_entries_to_build              = 5
         max_entries_to_merge              = 5

@@ -106,7 +106,8 @@ planWorkflow: #Workflow & {
 					EVENT:           "${{ github.event_name }}"
 					REPOSITORY:      "${{ github.repository }}"
 					HEAD_REPOSITORY: "${{ github.event.pull_request.head.repo.full_name }}"
-					BASE:            "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"
+					// In the merge queue the default branch, not the entry ahead: the queue merges a group on its head.
+					BASE:            "${{ github.event.pull_request.base.sha || 'origin/main' }}"
 				}
 				run: "mise run pipeline:check-scope"
 			},

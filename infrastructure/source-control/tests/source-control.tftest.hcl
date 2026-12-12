@@ -225,6 +225,10 @@ run "the_merge_queue_is_on_where_it_exists_and_the_checks_report_in_it" {
     condition     = length(github_repository_ruleset.this["cocreiamo-private-main"].rules[0].merge_queue) == 0
     error_message = "A private repository on the Team plan has no merge queue."
   }
+  assert {
+    condition     = github_repository_ruleset.this["cocreiamo-main"].rules[0].merge_queue[0].grouping_strategy == "HEADGREEN"
+    error_message = "The queue merges a group on the verdict of its head."
+  }
 }
 
 # CODEOWNERS names a team, and the platform honours a team only if it can

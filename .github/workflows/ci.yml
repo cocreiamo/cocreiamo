@@ -59,7 +59,7 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: //shared:components:show
-      arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} --tests
+      arguments: ${{ github.event.pull_request.base.sha || (github.event_name == 'merge_group' && 'origin/main') || github.event.before }} --tests
       write-output: true
   affected:
     needs:
@@ -73,7 +73,7 @@ jobs:
       mise-version: 2026.11.16
       folder: .
       task: affected:test
-      arguments: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} ${{ needs.changes.outputs.tests }}
+      arguments: ${{ github.event.pull_request.base.sha || (github.event_name == 'merge_group' && 'origin/main') || github.event.before }} ${{ needs.changes.outputs.tests }}
   root:
     if: github.event_name != 'pull_request' || github.base_ref == 'main'
     permissions:

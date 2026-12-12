@@ -104,6 +104,10 @@ checkWorkflow: #Workflow & {
 	with: "mise-version": miseVersion
 }
 
+// What a run compares with: the base of a pull request, and in the merge queue the default branch. The queue
+// merges a group on the verdict of its head, so that run checks every entry the default branch does not hold.
+_base: "github.event.pull_request.base.sha || (github.event_name == 'merge_group' && 'origin/main')"
+
 // The jobs of ci.yml that a change may skip, and those only the full CI runs (downloads.cue).
 _skippable: "folders, whole-tree, www-site, plan"
 _fullOnly:  [for name, _ in ciWorkflow.jobs if !list.Contains(stacked.ci, name) {name}]
@@ -159,7 +163,7 @@ ciWorkflow: #Workflow & {
 			with: {
 				folder:            "."
 				task:              "//shared:components:show"
-				arguments:         "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} --tests"
+				arguments:         "${{ \(_base) || github.event.before }} --tests"
 				"write-output":    true
 				"timeout-minutes": 15
 			}
@@ -170,7 +174,7 @@ ciWorkflow: #Workflow & {
 			with: {
 				folder:            "."
 				task:              "affected:test"
-				arguments:         "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }} ${{ needs.changes.outputs.tests }}"
+				arguments:         "${{ \(_base) || github.event.before }} ${{ needs.changes.outputs.tests }}"
 				"timeout-minutes": 30
 			}
 		}
