@@ -230,6 +230,7 @@ export type RequirementName =
     | "credentialsRotate"
     | "criticalComponentsHaveARecoveryPlan"
     | "criticalPathOfTheCommitMomentWithinBudget"
+    | "d1SchemasAreComparedWithTheirMigrations"
     | "dailyUptimeFromChanges"
     | "damagedPointerIsUnpublishedSite"
     | "databaseQueriesAreParameterised"

@@ -38,6 +38,13 @@ import (
 
 _cloudSignIn: (#CloudSignIn & {}).steps
 
+// The Atlas CLI, for the comparison of the D1 schemas with their migrations (the plan runs it). The bot token of Atlas Cloud
+// is a secret of the Environment plan.
+_atlasSetup: #Use & {
+	uses: actions.setupAtlas.uses
+	with: {"cloud-token": "${{ secrets.ATLAS_CLOUD_TOKEN }}"}
+}
+
 // The artifact of the plan holds encrypted files only: anyone signed in to GitHub can download it.
 _artifact: {for n in ["plan", "apply"] {
 	(n): #Use & {
@@ -110,7 +117,7 @@ planWorkflow: #Workflow & {
 				}
 				run: "mise run pipeline:check-scope"
 			},
-		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [
+		], _planDownloads.restore, (#CloudSignIn & {only: _planScoped}).steps, [_atlasSetup & {"if": _planScoped}], [
 			// tflint is among the tools installed here; whatever asks the GitHub API uses the job's token, not the allowance of a shared address.
 			#Run & {"if": _planScoped, env: GITHUB_TOKEN: "${{ github.token }}", run: "mise run pipeline:plan -- --affected"},
 			_planArtifact & {_when: "always() && \(_planScoped)"},
@@ -175,7 +182,7 @@ applyWorkflow: #Workflow & {
 				#Checkout & {with: {"fetch-depth": 2}},
 				installTools.infrastructure,
 				#Run & {id: "handover", run: "mise run //:pipeline:detect-handover"},
-			], _cloudSignIn, [
+			], _cloudSignIn, [_atlasSetup], [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				// Who approves (ADR-0021): the maintainer, unless the switch in doors.toml is on, the plan has no
 				// destroy, replace, import or one-way door, nothing the apply runs from changed, and the reviewer
@@ -261,7 +268,7 @@ driftWorkflow: #Workflow & {
 				harden,
 				checkout,
 				installTools.infrastructure,
-			], _cloudSignIn, [
+			], _cloudSignIn, [_atlasSetup], [
 				#Run & {id: "plan", run: "mise run pipeline:plan"},
 				// What exists and no state holds: the plan above sees only what the code knows (everyResourceThatExistsIsHeldOrDeclared). It reads the
 				// plans the step above wrote, so it runs after it even when a unit failed.

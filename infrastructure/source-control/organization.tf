@@ -54,6 +54,7 @@ resource "github_actions_organization_permissions" "this" {
       "amannn/action-semantic-pull-request@*",
       "anchore/sbom-action@*",
       "aquasecurity/trivy-action@*",
+      "ariga/setup-atlas@*",
       "aws-actions/configure-aws-credentials@*",
       "burnett01/rsync-deployments@*",
       "cocreiamo/*",

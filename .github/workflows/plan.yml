@@ -97,6 +97,10 @@ jobs:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: eu-central-1
       - if: steps.scope.outputs.run == 'true'
+        uses: ariga/setup-atlas@faac62728ba43fdb33f8a304971906342cc5b724 # v0.7
+        with:
+          cloud-token: ${{ secrets.ATLAS_CLOUD_TOKEN }}
+      - if: steps.scope.outputs.run == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: mise run pipeline:plan -- --affected
