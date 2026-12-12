@@ -1,6 +1,7 @@
 ---
 type: work-item
-state: open
+state: dropped
+closed: "2026-12-12"
 owner: platform
 assignee:
 author: audit / platform-folders (sonnet) from cocreiamo
@@ -37,3 +38,4 @@ Verified by: the tests; one real refusal read in the platform's log view and not
 ## Log
 
 - 2026-12-09T11:00Z opened by audit / platform-folders (sonnet) from cocreiamo
+- 2026-12-12T00:00Z backlog cut 1 by platform / lane backlog-cut-1 (sonnet) from cocreiamo: closed (dropped, duplicate), founder's decision of 2026-12-12 («tutto resto si ok tutto come consigli»). same ask as 2026-12-04-collect-logs-and-metrics-of-the-workers, which stays open
