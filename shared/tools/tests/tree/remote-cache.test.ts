@@ -168,8 +168,11 @@ test("the credential helper presents the job's token for the cache, and nothing 
     ]);
     expect(answer).toEqual({
         headers: { Authorization: [`Bearer ${token}`] },
-        expires: new Date((1_800_000_000 - 60) * 1000).toISOString(),
+        expires: new Date((1_800_000_000 - 60) * 1000)
+            .toISOString()
+            .replace(".000Z", "Z"),
     });
+    expect(answer.expires).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
     expect(
         await helperAnswer({}, () => Promise.reject(new Error("never asked"))),
     ).toEqual({ headers: {} });
