@@ -8,6 +8,7 @@ metadata:
 spec:
   type: website
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: public-site
   dependsOn:
     - component:default/sites

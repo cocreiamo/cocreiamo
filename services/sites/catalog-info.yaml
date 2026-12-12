@@ -10,7 +10,8 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: services
   providesApis:
     - site-serving
   consumesApis:
@@ -30,5 +31,6 @@ metadata:
 spec:
   type: http
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: services
   definition: GET and HEAD at a name of the list of the sites.

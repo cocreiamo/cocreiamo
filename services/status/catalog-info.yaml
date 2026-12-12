@@ -10,7 +10,8 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: services
   providesApis:
     - status-configuration
   consumesApis:
@@ -30,7 +31,8 @@ metadata:
 spec:
   type: pact
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: services
   definition: |
     POST /config at status.<site>, bearer token of a job of the shared site workflow.
     The contract is the Pact file named in the annotations.

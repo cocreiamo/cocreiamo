@@ -70,6 +70,7 @@ depends = [
   "naming:check",
   "schemas:check",
   "interfaces:check",
+  "catalog:check",
   "comments:check",
   "adr:check",
   "format:check",
@@ -115,6 +116,7 @@ depends = ["typed:install"]
 run = [
   "node shared/core/src/bin/generate.ts write --root .",
   'node "$SHARED/tools/src/bin/generate-claude.ts" write --root .',
+  'node "$SHARED/tools/src/bin/catalog.ts" write --root .',
   'node "$SHARED/tools/src/bin/merge-drivers.ts" attributes write --root .',
 ]
 
@@ -167,6 +169,11 @@ run = 'node "$SHARED/tools/src/bin/schemas-check.ts" --root .'
 description = "Check the map of the interfaces: every component declares its descriptor, every consumer names a declared provider, every interface has a contract test"
 depends = ["typed:install"]
 run = 'node "$SHARED/tools/src/bin/interfaces-check.ts" check --root .'
+
+[tasks."catalog:check"]
+description = "Check the catalog: the generated entities equal what the generator writes, every resource type that infrastructure declares is classified, every descriptor written by hand names a system and an owner that exist"
+depends = ["typed:install"]
+run = 'node "$SHARED/tools/src/bin/catalog.ts" check --root .'
 
 [tasks."interfaces:test"]
 description = "Run the contract test of every provider against its consumers, across the folders (the scheduled check)"

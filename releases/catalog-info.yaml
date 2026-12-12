@@ -8,4 +8,5 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: platform
+  owner: founder
+  system: services

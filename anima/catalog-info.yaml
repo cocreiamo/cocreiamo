@@ -1,0 +1,11 @@
+# The product in the Backstage descriptor format.
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: anima
+  description: The product, restarting from its requirements; there is no code yet.
+spec:
+  type: product
+  lifecycle: experimental
+  owner: founder
+  system: anima
