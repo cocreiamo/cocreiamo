@@ -1,0 +1,14 @@
+# Single entry point for the maintainer and CI: `mise run check`. Every
+# version is exact; where infrastructure/ pins the same tool, the
+# version is the same. The site itself is built with npm (package.json).
+
+[settings]
+lockfile = true
+
+[env]
+UV_PYTHON_PREFERENCE = "only-system"
+PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+
+[tasks.check]
+description = "Every check of the repository that needs no build; the site is built, tested and checked by the workflow of a site"
+run = "true"
