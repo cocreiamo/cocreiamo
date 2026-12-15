@@ -18,15 +18,14 @@ The browser collector (`faro/`) is on by default, even while its endpoint does n
 
 ## Publishing
 
-A push to `main` builds, tests and publishes: the workflow calls the shared
-one of [`.github/workflows/`](../.github/workflows), which
-uploads `_site/` to the bucket of the site through
-[services/sites/](../services/sites). The headers the site
-adds to the common ones are in `headers.json`. The token is in the
-Environment `publish`, which only `main` enters.
+The site is served by [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/):
+files only, no code of ours. `wrangler.jsonc` says where; `headers.json` holds the headers of every
+page, which the build writes to `_site/_headers`.
 
-Going back to an earlier version: run the workflow `CI` by hand with
-`rollback` on, and a version if not the one before.
+```sh
+npm run build && npx wrangler deploy    # publish
+npx wrangler rollback                   # back to the version before
+```
 
 ## Licence
 
