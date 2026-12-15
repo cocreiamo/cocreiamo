@@ -22,7 +22,7 @@ depends = ["dev:*"]
 
 [tasks."dev:styles"]
 description = "Rebuild the styles on change"
-run = "npx tailwindcss -i ./src/assets/css/input.css -o ./src/assets/css/site.css --watch=always"
+run = "npx @tailwindcss/cli -i ./src/assets/css/input.css -o ./src/assets/css/site.css --watch=always"
 
 [tasks."dev:pages"]
 description = "Serve the pages and rebuild them on change"
@@ -31,7 +31,7 @@ run = "npx @11ty/eleventy --config=eleventy.config.ts --serve"
 [tasks.build]
 description = "The site in _site/"
 run = [
-  "npx tailwindcss -i ./src/assets/css/input.css -o ./src/assets/css/site.css --minify",
+  "npx @tailwindcss/cli -i ./src/assets/css/input.css -o ./src/assets/css/site.css --minify",
   "npx @11ty/eleventy --config=eleventy.config.ts",
   "npx esbuild src/scripts/year.ts --bundle --minify --target=es2020 --outfile=_site/assets/js/year.js --log-level=warning",
 ]
