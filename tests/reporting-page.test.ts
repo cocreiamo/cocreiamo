@@ -1,12 +1,8 @@
-// The built site keeps the promise of aReportingPageLoadsNoTelemetry (checked on the sources by
-// shared/tools/tests/repository/telemetry.test.ts): a reporting page, marked by its referrer policy, loads no
-// telemetry. Run after the build, like the other tests of this folder.
+// A reporting page, marked by its referrer policy, loads no telemetry (requirement aReportingPageLoadsNoTelemetry).
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
-
-import { receiverOrigin } from "../faro/config.ts";
 
 const REPORTING = /<meta name="referrer" content="no-referrer"/;
 
@@ -23,7 +19,7 @@ export function telemetryIn(name: string, html: string): string[] {
     const faults: string[] = [];
     if (/<script[^>]+faro[^>]*>/i.test(html))
         faults.push(`${name}: loads the telemetry script`);
-    if (html.includes(new URL(receiverOrigin).host))
+    if (html.includes("faro.cocreiamo.com"))
         faults.push(`${name}: names the telemetry receiver`);
     return faults;
 }
@@ -46,7 +42,7 @@ test("a built reporting page with the telemetry script is caught", () => {
         "utf8",
     ).replace(
         "</head>",
-        '<script src="/assets/js/faro.js" defer></script></head>',
+        '<script src="/faro.js" defer></script></head>',
     );
     assert.deepEqual(telemetryIn("whistleblowing", page), [
         "whistleblowing: loads the telemetry script",

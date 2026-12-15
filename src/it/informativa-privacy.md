@@ -9,14 +9,16 @@ Questo sito non usa strumenti di analisi, pubblicità o tracciamento e non ha mo
 
 ## Cosa raccoglie Grafana Faro
 
-- un identificativo di sessione casuale, conservato nel `sessionStorage` del tuo browser, che termina quando chiudi la scheda (nessun cookie, nessun identificativo utente, nessuna memorizzazione persistente);
-- lo user agent del browser (nome, versione e sistema operativo);
-- l'indirizzo della pagina, senza query string né frammento;
-- gli errori JavaScript e le misure di prestazione della pagina (web vitals).
+- la velocità della pagina (web vitals);
+- gli errori JavaScript: il tipo e il punto del nostro codice in cui avvengono, non il loro testo;
+- il percorso della pagina, senza query string né frammento;
+- il nome del browser e se è un dispositivo mobile.
+
+Non imposta cookie, non memorizza nulla nel tuo browser e non assegna identificativi a te o alla tua visita.
 
 ## Dove vanno i dati e per quanto tempo
 
-I dati sono inviati a `faro.cocreiamo.com`, che funziona sui nostri server. Non sono inviati a terzi né a fornitori di analisi. I log sono conservati 30 giorni <!-- retention:loki --> e le tracce 14 giorni <!-- retention:tempo -->, poi cancellati automaticamente. I dati personali che potrebbero comparirvi (indirizzi email, indirizzi IP, numeri di telefono, token) sono oscurati prima della conservazione.
+I dati sono inviati a `faro.cocreiamo.com`, che funziona su Cloudflare, il nostro fornitore di hosting, che li tratta per nostro conto. Non sono inviati a fornitori di analisi o di pubblicità. Sono conservati nell'Unione Europea e cancellati automaticamente dopo 30 giorni. L'indirizzo IP serve solo a consegnare la pagina e a limitare gli abusi, e non viene registrato con i dati.
 
 ## Finalità e base giuridica
 
