@@ -16,6 +16,19 @@ writeFileSync(
     "_headers.json",
     `${JSON.stringify(headersFor(headers, on), null, 4)}\n`,
 );
+// The same headers, in the file Cloudflare reads them from.
+writeFileSync(
+    "_site/_headers",
+    [
+        "/*",
+        ...Object.entries(headersFor(headers, on)).map(
+            ([name, value]) => `  ${name}: ${value}`,
+        ),
+        "/assets/*",
+        "  Cache-Control: public, max-age=300",
+        "",
+    ].join("\n"),
+);
 if (!on) rmSync("_site/assets/js/faro.js", { force: true });
 
 // The footer script writes the year of the visit; a script of the browser, built from its typed source.

@@ -1,0 +1,14 @@
+{
+    "$schema": "node_modules/wrangler/config-schema.json",
+    "name": "cocreiamo-www",
+    "compatibility_date": "2026-12-15",
+    // Only files, no code of ours. The build writes their headers in _site/_headers.
+    "assets": {
+        "directory": "_site",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+    },
+    "routes": [{ "pattern": "cocreiamo.com", "custom_domain": true }],
+    "workers_dev": false,
+    "preview_urls": false
+}
