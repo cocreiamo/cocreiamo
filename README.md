@@ -6,10 +6,11 @@ Tailwind.
 ## Working here
 
 ```sh
-npm ci
-npm run dev      # the site at http://localhost:8080, rebuilt on change
-npm run build    # the site in _site/
-npm test
+mise run setup    # once, after the clone
+mise run dev      # the site at http://localhost:8080, rebuilt on change
+mise run build    # the site in _site/
+mise run test
+mise run ci       # everything a pull request must pass
 ```
 
 ## Telemetry

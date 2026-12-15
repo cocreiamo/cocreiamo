@@ -1,14 +1,57 @@
-# Single entry point for the maintainer and CI: `mise run check`. Every
-# version is exact; where infrastructure/ pins the same tool, the
-# version is the same. The site itself is built with npm (package.json).
-
+# Every command of this repository: `mise tasks` lists them.
 [settings]
 lockfile = true
 
-[env]
-UV_PYTHON_PREFERENCE = "only-system"
-PYTHONPYCACHEPREFIX = "{{config_root}}/.cache/pycache"
+[tools]
+actionlint = "1.7.12"
+gitleaks = "8.30.1"
+node = "26.13.1"
+zizmor = "1.33.1"
+
+[tasks.setup]
+description = "Prepare a fresh clone"
+run = [{ task = "update" }]
+
+[tasks.update]
+description = "Refresh the dependencies after a pull"
+run = "npm ci"
+
+[tasks.dev]
+description = "The site at http://localhost:8080, rebuilt on change"
+depends = ["dev:*"]
+
+[tasks."dev:styles"]
+description = "Rebuild the styles on change"
+run = "npx tailwindcss -i ./src/assets/css/input.css -o ./src/assets/css/site.css --watch=always"
+
+[tasks."dev:pages"]
+description = "Serve the pages and rebuild them on change"
+run = "npx @11ty/eleventy --config=eleventy.config.ts --serve"
+
+[tasks.build]
+description = "The site in _site/"
+run = [
+  "npx tailwindcss -i ./src/assets/css/input.css -o ./src/assets/css/site.css --minify",
+  "npx @11ty/eleventy --config=eleventy.config.ts",
+  "node faro/bundle.ts",
+]
+
+[tasks.test]
+description = "Test the built site"
+run = "node --test 'tests/*.ts'"
 
 [tasks.check]
-description = "Every check of the repository that needs no build; the site is built, tested and checked by the workflow of a site"
-run = "true"
+description = "Every check that needs no build"
+depends = ["check:*"]
+
+[tasks."check:workflows"]
+description = "Workflows are valid, pinned and use minimal permissions"
+run = ["actionlint", "zizmor --offline ."]
+
+[tasks."check:secrets"]
+description = "No credential in any commit"
+run = "gitleaks git --no-banner --redact"
+
+[tasks.ci]
+description = "Everything a pull request must pass"
+run = [{ task = "setup" }, { task = "check" }, { task = "build" }, { task = "test" }]
