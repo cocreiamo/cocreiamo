@@ -1,20 +1,20 @@
-# Every command of this repository: `mise tasks` lists them.
+# What is not here is inherited: https://github.com/cocreiamo/platform/blob/main/project/README.md
+min_version = "2026.12.5"
+include = [
+  "git::https://github.com/cocreiamo/platform.git//project/mise.toml?ref=24d63762880b7f5d26f98903bcc905e246a3d6be", # v0.7.0
+]
+
 [settings]
-lockfile = true
+experimental = true
+
+[task_config]
+includes = [
+  "mise-tasks",
+  "git::https://github.com/cocreiamo/platform.git//project/tasks?ref=24d63762880b7f5d26f98903bcc905e246a3d6be", # v0.7.0
+]
 
 [tools]
-actionlint = "1.7.12"
-gitleaks = "8.30.1"
 node = "26.13.1"
-zizmor = "1.33.1"
-
-[tasks.setup]
-description = "Prepare a fresh clone"
-run = [{ task = "update" }]
-
-[tasks.update]
-description = "Refresh the dependencies after a pull"
-run = "npm ci"
 
 [tasks.dev]
 description = "The site at http://localhost:8080, rebuilt on change"
@@ -39,19 +39,3 @@ run = [
 [tasks.test]
 description = "Test the built site"
 run = "node --test 'tests/*.ts'"
-
-[tasks.check]
-description = "Every check that needs no build"
-depends = ["check:*"]
-
-[tasks."check:workflows"]
-description = "Workflows are valid, pinned and use minimal permissions"
-run = ["actionlint", "zizmor --offline ."]
-
-[tasks."check:secrets"]
-description = "No credential in any commit"
-run = "gitleaks git --no-banner --redact"
-
-[tasks.ci]
-description = "Everything a pull request must pass"
-run = [{ task = "setup" }, { task = "check" }, { task = "build" }, { task = "test" }]
