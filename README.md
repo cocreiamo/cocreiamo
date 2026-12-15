@@ -18,14 +18,9 @@ The browser collector (`faro/`) is on by default, even while its endpoint does n
 
 ## Publishing
 
-The site is served by [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/):
-files only, no code of ours. `wrangler.jsonc` says where; `headers.json` holds the headers of every
-page, which the build writes to `_site/_headers`.
-
-```sh
-npm run build && npx wrangler deploy    # publish
-npx wrangler rollback                   # back to the version before
-```
+A merge into `main` publishes: `.github/workflows/ci.yml` builds and tests the site, then the
+[platform](https://github.com/cocreiamo/platform) publishes the files. To go back, revert the commit.
+The headers of every page are in `headers.json`.
 
 ## Licence
 
