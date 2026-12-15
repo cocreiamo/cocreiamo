@@ -36,4 +36,4 @@ jobs:
     needs: build
     permissions:
       id-token: write
-    uses: cocreiamo/platform/.github/workflows/publish-static-site.yml@v0.1.0
+    uses: cocreiamo/platform/.github/workflows/publish-static-site.yml@6c15b191722b97a6ee614c5a113956f04349b55a # v0.2.0
