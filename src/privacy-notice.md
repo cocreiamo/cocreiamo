@@ -10,14 +10,16 @@ This website uses no analytics, no advertising and no tracking scripts, and it h
 
 ## What Grafana Faro collects
 
-- a random session identifier, kept in your browser's `sessionStorage`, which ends when you close the tab (no cookie, no user identifier, no persistent storage);
-- your browser's user agent (browser name, version and operating system);
-- the address of the page, without query string or fragment;
-- JavaScript errors and page performance measurements (web vitals).
+- how fast the page was (web vitals);
+- JavaScript errors: their type and where in our code they happened, not their text;
+- the path of the page, without query string or fragment;
+- the name of your browser, and whether it is a mobile one.
+
+It sets no cookie, stores nothing in your browser, and gives no identifier to you or to your visit.
 
 ## Where it goes and for how long
 
-The data is sent to `faro.cocreiamo.com`, which runs on our own servers. It is not sent to any third party or analytics provider. Logs are kept for 30 days <!-- retention:loki --> and traces for 14 days <!-- retention:tempo -->, then deleted automatically. Personal data that may appear in them (email addresses, IP addresses, telephone numbers, tokens) is masked before it is stored.
+The data is sent to `faro.cocreiamo.com`, which runs on Cloudflare, our hosting provider, which processes it on our behalf. It is sent to no analytics or advertising provider. It is stored in the European Union and deleted automatically after 30 days. Your IP address is used only to deliver the page and to limit abuse, and is not recorded with the data.
 
 ## Purpose and legal basis
 

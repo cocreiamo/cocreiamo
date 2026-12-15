@@ -33,7 +33,7 @@ description = "The site in _site/"
 run = [
   "npx tailwindcss -i ./src/assets/css/input.css -o ./src/assets/css/site.css --minify",
   "npx @11ty/eleventy --config=eleventy.config.ts",
-  "node faro/bundle.ts",
+  "npx esbuild src/scripts/year.ts --bundle --minify --target=es2020 --outfile=_site/assets/js/year.js --log-level=warning",
 ]
 
 [tasks.test]

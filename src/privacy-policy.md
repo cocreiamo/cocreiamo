@@ -8,7 +8,7 @@ permalink: /privacy-policy/
 
 **cocreiamo.com** uses no analytics, advertising or tracking scripts and has no login forms. It runs one technical component, Grafana Faro, for frontend observability.
 
-Grafana Faro collects a random session identifier kept in `sessionStorage` (it ends with the tab; no cookie, no user identifier), the browser user agent, the page address without query string or fragment, JavaScript errors and web vitals. The data goes to `faro.cocreiamo.com`, on our own servers, and to no third party. Logs are kept 30 days <!-- retention:loki --> and traces 14 days <!-- retention:tempo -->. Legal basis: legitimate interest in security and reliability (Article 6(1)(f) GDPR).
+Grafana Faro measures how fast each page is (web vitals) and records JavaScript errors: their type and where in our code they happened, not their text. With them go the path of the page and the name of your browser, and whether it is a mobile one. No cookie, nothing stored in your browser, no identifier of you or of your visit. The data goes to `faro.cocreiamo.com`, which runs on Cloudflare, our hosting provider, which processes it on our behalf; it is stored in the European Union and deleted after 30 days. Your IP address is used only to deliver the page and to limit abuse, and is not recorded with the data. Legal basis: legitimate interest in security and reliability (Article 6(1)(f) GDPR).
 
 See the [privacy notice](/privacy-notice/) for the details.
 
@@ -16,4 +16,4 @@ If you contact us via email at [info@cocreiamo.com](mailto:info@cocreiamo.com), 
 
 Controller: Cocreiamo, Italy, [info@cocreiamo.com](mailto:info@cocreiamo.com)
 
-Last updated: November 2026.
+Last updated: December 2026.

@@ -15,13 +15,13 @@ mise run ci       # everything a pull request must pass
 
 ## Telemetry
 
-The browser collector (`faro/`) is on by default, even while its endpoint does not resolve yet, which is on purpose. A build with `TELEMETRY=off` switches it off: no script tag, no bundle, and `_headers.json`, which the build writes for the flag, allows no connection (`connect-src 'none'`). `headers.json` is the policy of the default; a run with the flag off must publish and check `_headers.json`, which the shared workflow does not yet take from the environment.
+The pages load `https://faro.cocreiamo.com/faro.js`, which sends how fast they are and their errors. The service is in [`platform`](https://github.com/cocreiamo/platform/tree/main/receive-browser-telemetry); the whistleblowing pages do not load it.
 
 ## Publishing
 
 A merge into `main` publishes: `.github/workflows/ci.yml` builds and tests the site, then the
 [platform](https://github.com/cocreiamo/platform) publishes the files. To go back, revert the commit.
-The headers of every page are in `headers.json`.
+The headers of every page are in `src/_headers`.
 
 ## Licence
 

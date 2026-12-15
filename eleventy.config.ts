@@ -1,8 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
-import { telemetryOn } from "./faro/flag.ts";
-
 // What of Eleventy's configuration object this file uses.
 interface EleventyConfig {
     addPassthroughCopy(path: string | Record<string, string>): void;
@@ -15,6 +13,7 @@ interface EleventyConfig {
 
 export default function (eleventyConfig: EleventyConfig) {
     eleventyConfig.addPassthroughCopy("src/assets");
+    eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
     eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
     eleventyConfig.addPassthroughCopy({
         "src/apple-touch-icon.png": "apple-touch-icon.png",
@@ -28,7 +27,6 @@ export default function (eleventyConfig: EleventyConfig) {
     });
 
     eleventyConfig.addGlobalData("lang", "en");
-    eleventyConfig.addGlobalData("telemetry", () => telemetryOn(process.env));
 
     eleventyConfig.addGlobalData("cssHash", () => {
         const css = readFileSync("./src/assets/css/site.css");
