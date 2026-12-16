@@ -31,11 +31,3 @@ domain:
 
     # Proves to Cloudflare that the domain is ours: without it nobody signs in to the dashboard with the company account.
     cloudflare-sign-in: { type: TXT, content: cloudflare_dashboard_sso=ef0636fab7d564251223db2f6096585a, existing: true }
-
-    # Left by the old cluster: taken over to be deleted.
-    xdns-a-faro: { host: xdns-a-faro, type: TXT, content: "heritage=external-dns,external-dns/owner=cocreiamo-k3s,external-dns/resource=ingress/telemetry/faro", existing: true }
-    xdns-a-network: { host: xdns-a-network, type: TXT, content: "heritage=external-dns,external-dns/owner=cocreiamo-k3s,external-dns/resource=ingress/kube-system/hubble-ui", existing: true }
-    xdns-a-policies: { host: xdns-a-policies, type: TXT, content: "heritage=external-dns,external-dns/owner=cocreiamo-k3s,external-dns/resource=ingress/policy-reporter/policy-reporter-ui", existing: true }
-    xdns-a-registry: { host: xdns-a-registry, type: TXT, content: "heritage=external-dns,external-dns/owner=cocreiamo-k3s,external-dns/resource=ingress/harbor/harbor-registry-public", existing: true }
-    xdns-a-storage: { host: xdns-a-storage, type: TXT, content: "heritage=external-dns,external-dns/owner=cocreiamo-k3s,external-dns/resource=ingress/longhorn-system/longhorn-ui", existing: true }
-    xdns-cname-registry: { host: xdns-cname-registry, type: TXT, content: "heritage=external-dns,external-dns/owner=cocreiamo-k3s,external-dns/resource=ingress/harbor/harbor-registry-public", existing: true }
