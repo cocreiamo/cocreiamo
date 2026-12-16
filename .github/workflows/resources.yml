@@ -1,0 +1,21 @@
+name: resources
+on:
+  pull_request:
+    paths: [resources.yaml, .github/workflows/resources.yml]
+  push:
+    branches: [main]
+    paths: [resources.yaml, .github/workflows/resources.yml]
+  # Every night it looks for what was changed by hand.
+  schedule: [{ cron: "41 3 * * *" }]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  provide:
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+      actions: read
+    uses: cocreiamo/platform/.github/workflows/provide-resources.yml@55312cc8007b57c4ebbb11cfaf2cc6f803e36e95 # v0.10.0

@@ -1,7 +1,7 @@
 # What is not here is inherited: https://github.com/cocreiamo/platform/blob/main/project/README.md
 min_version = "2026.12.5"
 include = [
-  "git::https://github.com/cocreiamo/platform.git//project/mise.toml?ref=24d63762880b7f5d26f98903bcc905e246a3d6be", # v0.7.0
+  "git::https://github.com/cocreiamo/platform.git//project/mise.toml?ref=55312cc8007b57c4ebbb11cfaf2cc6f803e36e95", # v0.10.0
 ]
 
 [settings]
@@ -10,7 +10,7 @@ experimental = true
 [task_config]
 includes = [
   "mise-tasks",
-  "git::https://github.com/cocreiamo/platform.git//project/tasks?ref=24d63762880b7f5d26f98903bcc905e246a3d6be", # v0.7.0
+  "git::https://github.com/cocreiamo/platform.git//project/tasks?ref=55312cc8007b57c4ebbb11cfaf2cc6f803e36e95", # v0.10.0
 ]
 
 [tools]

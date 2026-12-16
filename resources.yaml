@@ -1,0 +1,33 @@
+# What this project needs. A pull request shows what would change, main changes it.
+version: 1
+domain:
+  name: cocreiamo.com
+  records:
+    www: { host: www, type: CNAME, content: cocreiamo.com, proxied: true, existing: true }
+
+    # The mail is at Google.
+    mail-server: { type: MX, content: smtp.google.com, priority: 1, existing: true }
+    who-may-send-mail: { type: TXT, content: "v=spf1 include:_spf.google.com ~all", existing: true }
+    mail-signature:
+      host: google._domainkey
+      type: TXT
+      content: "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArUiVpcOwejSBXqMZ8IFw2Fae4/GhqbLr8Rp7OOTQpZwsonG1wN/TN4lYPBoAefjEGU7AOZW/mtpYra9JMMGpXyevQY5Zn4w3PrM4a9u3oYTiqnWtwc8h3fckfxvZK0eg9TGjcMli2d3YACVvR/pSHjM+9LqHGyXTG09/22pqxkOgInnnkbuD8C8dXmwPr4HsJR0BM6y1aVqOrW+uR8NrxS4ryqRCS7W+V3zDCVfUPW0G0HJkgoSazv7jpGDrya4pv8XHMsRjy33r/cQZW+Xsl+5nklGGmDUVlCfmFVw5Nou02iJmZArL7PfSJ0rUx7IrjZWHhuh+2xq0M0HPcfnVvwIDAQAB"
+      existing: true
+    mail-that-fails-the-checks:
+      host: _dmarc
+      type: TXT
+      content: "v=DMARC1; p=quarantine; sp=quarantine; adkim=r; aspf=r; rua=mailto:d26627eb56024bb9b9ef60d9e4af77a8@dmarc-reports.cloudflare.net; fo=1"
+      existing: true
+
+    # The mail that programs send goes through Amazon SES.
+    program-mail-signature-1: { host: lk6ehpgdfitdsasdibiaul4nnitj3h6z._domainkey, type: CNAME, content: lk6ehpgdfitdsasdibiaul4nnitj3h6z.dkim.amazonses.com, existing: true }
+    program-mail-signature-2: { host: mirnpfa55qs543dswhwlxbvmuanrsdve._domainkey, type: CNAME, content: mirnpfa55qs543dswhwlxbvmuanrsdve.dkim.amazonses.com, existing: true }
+    program-mail-signature-3: { host: s5bgqon6yqjk4qf4keynytpadqci2x67._domainkey, type: CNAME, content: s5bgqon6yqjk4qf4keynytpadqci2x67.dkim.amazonses.com, existing: true }
+    program-mail-returns: { host: bounce, type: MX, content: feedback-smtp.eu-central-1.amazonses.com, priority: 10, existing: true }
+    who-may-send-program-mail: { host: bounce, type: TXT, content: "v=spf1 include:amazonses.com ~all", existing: true }
+
+    # saramiodini.it may send its DMARC reports to this domain.
+    accept-dmarc-reports-of-saramiodini: { host: saramiodini.it._report._dmarc, type: TXT, content: v=DMARC1, existing: true }
+
+    # Proves to Cloudflare that the domain is ours: without it nobody signs in to the dashboard with the company account.
+    cloudflare-sign-in: { type: TXT, content: cloudflare_dashboard_sso=ef0636fab7d564251223db2f6096585a, existing: true }
