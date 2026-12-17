@@ -18,4 +18,4 @@ jobs:
       id-token: write
       pull-requests: write
       actions: read
-    uses: cocreiamo/platform/.github/workflows/provide-resources.yml@a09787f6dee4898962057cdb90abb78b74136f13 # v0.11.0
+    uses: cocreiamo/platform/.github/workflows/provide-resources.yml@96ed429ed4eb96e33d9779c40f21bd87bfe20065 # v0.14.3
