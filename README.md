@@ -26,6 +26,6 @@ The headers of every page are in `src/_headers`.
 ## Licence
 
 The code is under the GNU Affero General Public License, version 3
-([LICENSE](../LICENSE)). The texts, the images and the marks are not licensed
-for reuse ([LICENSES/LicenseRef-AllRightsReserved.txt](../LICENSES/LicenseRef-AllRightsReserved.txt)).
+([LICENSE](LICENSE)). The texts, the images and the marks are not licensed
+for reuse ([LICENSES/LicenseRef-Cocreiamo.txt](LICENSES/LicenseRef-Cocreiamo.txt)).
 Which file is which is declared in `REUSE.toml`.
