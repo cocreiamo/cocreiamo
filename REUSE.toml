@@ -1,22 +1,15 @@
+# Which licence each file has, in the form of the REUSE specification. The texts are in LICENSES/.
 version = 1
 
-# The code that builds and tests the site.
 [[annotations]]
 path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
-SPDX-License-Identifier = "AGPL-3.0-or-later"
+SPDX-License-Identifier = "LicenseRef-Cocreiamo"
 
-# What the site says and shows: its pages, its images, its marks.
+# The font Poppins, by the Indian Type Foundry.
 [[annotations]]
-path = [
-  "src/**/*.md",
-  "src/**/*.jpg",
-  "src/**/*.png",
-  "src/**/*.ico",
-  "src/**/*.svg",
-  "src/_data/**",
-]
+path = "src/assets/fonts/**"
 precedence = "override"
-SPDX-FileCopyrightText = "2026 Cocreiamo di Bilotta Francesco"
-SPDX-License-Identifier = "LicenseRef-AllRightsReserved"
+SPDX-FileCopyrightText = "2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)"
+SPDX-License-Identifier = "OFL-1.1"
