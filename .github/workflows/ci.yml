@@ -13,7 +13,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: cocreiamo/platform/.github/workflows/verify-project.yml@96ed429ed4eb96e33d9779c40f21bd87bfe20065 # v0.14.3
+      security-events: write
+    uses: cocreiamo/platform/.github/workflows/verify-project.yml@93f83fb723e566de19740d8c64e9bd2adc4d72ca # v0.18.0
     with:
       built-files: _site
 
@@ -22,4 +23,4 @@ jobs:
     needs: verify
     permissions:
       id-token: write
-    uses: cocreiamo/platform/.github/workflows/publish-static-site.yml@96ed429ed4eb96e33d9779c40f21bd87bfe20065 # v0.14.3
+    uses: cocreiamo/platform/.github/workflows/publish-static-site.yml@93f83fb723e566de19740d8c64e9bd2adc4d72ca # v0.18.0
