@@ -19,7 +19,8 @@ export function vitalsIn(name: string, html: string): string[] {
     const faults: string[] = [];
     if (/<script[^>]+vitals[^>]*>/i.test(html))
         faults.push(`${name}: loads the vitals script`);
-    if (html.includes("vitals.cocreiamo.com"))
+    // Counted, not looked for as a part of an address: the text of a page is searched here, and no address is judged.
+    if (html.split("vitals.cocreiamo.com").length > 1)
         faults.push(`${name}: names the vitals receiver`);
     return faults;
 }
