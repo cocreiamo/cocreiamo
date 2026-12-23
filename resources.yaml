@@ -1,5 +1,7 @@
 # What this project needs. A pull request shows what would change, main changes it.
 version: 1
+publish:
+  site: { built-files: _site, worker: cocreiamo-www }
 
 # The speed and the errors of the pages, at faro.cocreiamo.com.
 telemetry: {}
