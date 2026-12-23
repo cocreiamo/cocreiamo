@@ -1,0 +1,36 @@
+# The same in every repository: what is different here is in resources.yaml.
+# https://github.com/cocreiamo/platform/blob/main/.github/workflows/lifecycle.yml
+name: lifecycle
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  schedule: [{ cron: "41 3 * * *" }]
+  workflow_dispatch:
+    inputs:
+      do:
+        description: What to do
+        type: choice
+        options: [publish, provide, back-up, restore]
+      day:
+        description: "For restore: the day of the backup (2026-12-31); empty for the latest"
+
+permissions: {}
+
+jobs:
+  lifecycle:
+    permissions:
+      actions: read
+      attestations: write
+      contents: write
+      id-token: write
+      pull-requests: write
+      security-events: write
+    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@c63c65be695ae64e0b12e183f3e99e317f31bd65 # v1.0.1
+    with:
+      do: ${{ inputs.do }}
+      day: ${{ inputs.day }}
+    secrets:
+      WEBSITE_HOSTING_SSH_KEY: ${{ secrets.WEBSITE_HOSTING_SSH_KEY }}
+      WEBSITE_BACKUP_PASSWORD: ${{ secrets.WEBSITE_BACKUP_PASSWORD }}
