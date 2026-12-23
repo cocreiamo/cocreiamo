@@ -1,6 +1,6 @@
 ---
 layout: page.njk
-# A page through which a person reports a concern: no telemetry and no referrer (requirement aReportingPageLoadsNoTelemetry).
+# A page through which a person reports a concern: no vitals and no referrer (requirement aReportingPageLoadsNoVitals).
 reporting: true
 title: Whistleblowing
 description: How to report a concern to Cocreiamo.

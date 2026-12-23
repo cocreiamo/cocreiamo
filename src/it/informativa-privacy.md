@@ -18,7 +18,7 @@ Non imposta cookie, non memorizza nulla nel tuo browser e non assegna identifica
 
 ## Dove vanno i dati e per quanto tempo
 
-I dati sono inviati a `faro.cocreiamo.com`, che funziona su Cloudflare, il nostro fornitore di hosting, che li tratta per nostro conto. Non sono inviati a fornitori di analisi o di pubblicità. Sono conservati nell'Unione Europea e cancellati automaticamente dopo 30 giorni. L'indirizzo IP serve solo a consegnare la pagina e a limitare gli abusi, e non viene registrato con i dati.
+I dati sono inviati a `vitals.cocreiamo.com`, che funziona su Cloudflare, il nostro fornitore di hosting, che li tratta per nostro conto. Non sono inviati a fornitori di analisi o di pubblicità. Sono conservati nell'Unione Europea e cancellati automaticamente dopo 30 giorni. L'indirizzo IP serve solo a consegnare la pagina e a limitare gli abusi, e non viene registrato con i dati.
 
 ## Finalità e base giuridica
 

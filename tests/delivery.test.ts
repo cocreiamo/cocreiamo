@@ -4,7 +4,7 @@ import { join } from "node:path";
 import test from "node:test";
 
 const site = "_site";
-const telemetry = "https://faro.cocreiamo.com";
+const vitals = "https://vitals.cocreiamo.com";
 const headers = readFileSync("_site/_headers", "utf8");
 
 function pages(dir: string): string[] {
@@ -27,12 +27,12 @@ const csp = () => {
     ) as Record<string, string[]>;
 };
 
-test("every page but a reporting one loads the telemetry of this domain, and nothing from a CDN", () => {
+test("every page but a reporting one loads the vitals of this domain, and nothing from a CDN", () => {
     const found = pages(site);
     assert.ok(found.length > 0, "the site has pages");
     for (const page of found) {
         const html = readFileSync(page, "utf8");
-        const loader = `<script src="${telemetry}/faro.js" defer>`;
+        const loader = `<script src="${vitals}/vitals.js" defer>`;
         const reporting = /<meta name="referrer" content="no-referrer"/.test(
             html,
         );
@@ -59,16 +59,16 @@ test("no page runs an inline script", () => {
     }
 });
 
-test("the pages may send to the telemetry of this domain only", () => {
+test("the pages may send to the vitals of this domain only", () => {
     assert.deepEqual(
         [...(csp()["connect-src"] ?? [])],
-        [telemetry],
+        [vitals],
     );
 });
 
 test("the CSP allows no inline code, no eval, no wildcard and no other script", () => {
     const directives = csp();
-    assert.deepEqual(directives["script-src"], ["'self'", telemetry]);
+    assert.deepEqual(directives["script-src"], ["'self'", vitals]);
     assert.deepEqual(directives["default-src"], ["'self'"]);
     assert.deepEqual(directives["object-src"], ["'none'"]);
     assert.deepEqual(directives["frame-ancestors"], ["'none'"]);
