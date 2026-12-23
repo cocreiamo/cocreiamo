@@ -12,7 +12,7 @@ const cookiePages = ["src/cookie-policy.md", "src/it/cookie-policy.md"];
 const text = (path: string): string => readFileSync(path, "utf8");
 
 test("every privacy page names the Faro frontend observability", () => {
-    const receiver = "faro.cocreiamo.com";
+    const receiver = "vitals.cocreiamo.com";
     for (const page of notices) {
         const body = text(page);
         assert.match(body, /Grafana Faro/, `${page} must mention Grafana Faro`);

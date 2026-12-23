@@ -3,8 +3,8 @@ version: 1
 publish:
   site: { built-files: _site, worker: cocreiamo-www }
 
-# The speed and the errors of the pages, at faro.cocreiamo.com.
-telemetry: {}
+# The speed and the errors of the pages, at vitals.cocreiamo.com.
+vitals: {}
 
 domain:
   name: cocreiamo.com

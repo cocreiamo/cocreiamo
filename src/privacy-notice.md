@@ -19,7 +19,7 @@ It sets no cookie, stores nothing in your browser, and gives no identifier to yo
 
 ## Where it goes and for how long
 
-The data is sent to `faro.cocreiamo.com`, which runs on Cloudflare, our hosting provider, which processes it on our behalf. It is sent to no analytics or advertising provider. It is stored in the European Union and deleted automatically after 30 days. Your IP address is used only to deliver the page and to limit abuse, and is not recorded with the data.
+The data is sent to `vitals.cocreiamo.com`, which runs on Cloudflare, our hosting provider, which processes it on our behalf. It is sent to no analytics or advertising provider. It is stored in the European Union and deleted automatically after 30 days. Your IP address is used only to deliver the page and to limit abuse, and is not recorded with the data.
 
 ## Purpose and legal basis
 

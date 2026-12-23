@@ -13,9 +13,9 @@ mise run test
 mise run ci       # everything a pull request must pass
 ```
 
-## Telemetry
+## Vitals
 
-The pages load `https://faro.cocreiamo.com/faro.js`, which sends how fast they are and their errors. The service is in [`platform`](https://github.com/cocreiamo/platform/tree/main/services/vitals); the whistleblowing pages do not load it.
+The pages load `https://vitals.cocreiamo.com/vitals.js`, which sends how fast they are and their errors. The service is in [`platform`](https://github.com/cocreiamo/platform/tree/main/services/vitals); the whistleblowing pages do not load it.
 
 ## Publishing
 

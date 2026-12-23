@@ -1,4 +1,4 @@
-// A reporting page, marked by its referrer policy, loads no telemetry (requirement aReportingPageLoadsNoTelemetry).
+// A reporting page, marked by its referrer policy, loads no vitals (requirement aReportingPageLoadsNoVitals).
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -14,17 +14,17 @@ function pages(dir: string): string[] {
     });
 }
 
-/** What in a page would send a visit to the telemetry: its script, or the receiver named in the page. */
-export function telemetryIn(name: string, html: string): string[] {
+/** What in a page would send a visit to the vitals: its script, or the receiver named in the page. */
+export function vitalsIn(name: string, html: string): string[] {
     const faults: string[] = [];
-    if (/<script[^>]+faro[^>]*>/i.test(html))
-        faults.push(`${name}: loads the telemetry script`);
-    if (html.includes("faro.cocreiamo.com"))
-        faults.push(`${name}: names the telemetry receiver`);
+    if (/<script[^>]+vitals[^>]*>/i.test(html))
+        faults.push(`${name}: loads the vitals script`);
+    if (html.includes("vitals.cocreiamo.com"))
+        faults.push(`${name}: names the vitals receiver`);
     return faults;
 }
 
-test("the built whistleblowing pages are reporting pages and load no telemetry", () => {
+test("the built whistleblowing pages are reporting pages and load no vitals", () => {
     const reporting = pages("_site").filter((page) =>
         REPORTING.test(readFileSync(page, "utf8")),
     );
@@ -33,18 +33,18 @@ test("the built whistleblowing pages are reporting pages and load no telemetry",
         "_site/whistleblowing/index.html",
     ]);
     for (const page of reporting)
-        assert.deepEqual(telemetryIn(page, readFileSync(page, "utf8")), []);
+        assert.deepEqual(vitalsIn(page, readFileSync(page, "utf8")), []);
 });
 
-test("a built reporting page with the telemetry script is caught", () => {
+test("a built reporting page with the vitals script is caught", () => {
     const page = readFileSync(
         "_site/whistleblowing/index.html",
         "utf8",
     ).replace(
         "</head>",
-        '<script src="/faro.js" defer></script></head>',
+        '<script src="/vitals.js" defer></script></head>',
     );
-    assert.deepEqual(telemetryIn("whistleblowing", page), [
-        "whistleblowing: loads the telemetry script",
+    assert.deepEqual(vitalsIn("whistleblowing", page), [
+        "whistleblowing: loads the vitals script",
     ]);
 });
