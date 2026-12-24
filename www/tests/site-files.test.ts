@@ -11,6 +11,7 @@ import test from "node:test";
 const site = "_site";
 const text = (path: string): string => readFileSync(path, "utf8");
 const DAY = 86_400_000;
+const origin = () => JSON.parse(text("src/_data/site.json")).url;
 
 function files(dir: string): string[] {
     return readdirSync(dir).flatMap((name) => {
@@ -49,16 +50,64 @@ test("security.txt does not expire within sixty days detects a lapsed or missing
 
 test("security.txt names a contact and its own canonical address", () => {
     const body = text(join(site, ".well-known", "security.txt"));
-    assert.match(body, /^Contact: mailto:\S+@\S+$/m);
+    assert.match(body, /^Contact: mailto:security@cocreiamo\.com$/m, "reports go to the address that is made for them");
     assert.match(
         body,
         /^Canonical: https:\/\/\S+\/\.well-known\/security\.txt$/m,
     );
 });
 
-// ---- robots, sitemap, 404 -----------------------------------------------------------------------
+/** The address that the Policy line of a security.txt names, or undefined when it has none. */
+export function policyOf(securityTxt: string): string | undefined {
+    return /^Policy: (\S+)$/m.exec(securityTxt)?.[1];
+}
 
-const origin = () => JSON.parse(text("src/_data/site.json")).url;
+/** The built file of a page of this site, from its address. */
+const builtPage = (address: string): string =>
+    join(site, new URL(address).pathname, "index.html");
+
+test("security.txt names the policy, a page of this site that exists in both languages", () => {
+    const policy = policyOf(text(join(site, ".well-known", "security.txt")));
+    assert.ok(policy, "security.txt has a Policy line");
+    assert.ok(
+        policy.startsWith(`${origin()}/`),
+        `${policy} is a page of this site`,
+    );
+    assert.ok(existsSync(builtPage(policy)), `${policy} is built`);
+    const page = text(builtPage(policy));
+    assert.match(page, /<html lang="en"/);
+    const twin = /<link rel="alternate" hreflang="it" href="([^"]+)"/.exec(
+        page,
+    )?.[1];
+    assert.ok(twin, "the policy names its Italian twin");
+    assert.ok(existsSync(builtPage(twin)), `${twin} is built`);
+    assert.match(text(builtPage(twin)), /<html lang="it"/);
+});
+
+test("the policy that security.txt names is in the sitemap, in both languages", () => {
+    const policy = policyOf(text(join(site, ".well-known", "security.txt")));
+    assert.ok(policy, "security.txt has a Policy line");
+    const twin = /<link rel="alternate" hreflang="it" href="([^"]+)"/.exec(
+        text(builtPage(policy)),
+    )?.[1];
+    const sitemap = text(join(site, "sitemap.xml"));
+    for (const address of [policy, twin])
+        assert.ok(
+            sitemap.includes(`<loc>${address}</loc>`),
+            `${address} is in the sitemap`,
+        );
+});
+
+test("the Policy line of a security.txt is found, and its absence too", () => {
+    assert.equal(
+        policyOf("Contact: mailto:a@b.example\nPolicy: https://b.example/p/\n"),
+        "https://b.example/p/",
+    );
+    assert.equal(policyOf("Contact: mailto:a@b.example\n"), undefined);
+    assert.equal(policyOf("# Policy: https://b.example/p/\n"), undefined);
+});
+
+// ---- robots, sitemap, 404 -----------------------------------------------------------------------
 
 test("robots.txt names the sitemap of the site", () => {
     assert.match(
@@ -188,8 +237,18 @@ test("every built page declares its language, and an Italian page sits under /it
 });
 
 test("the legal pages exist in both languages", () => {
-    const legal = ["whistleblowing", "legal-notice", "accessibility"];
-    const italian = ["whistleblowing", "note-legali", "accessibilita"];
+    const legal = [
+        "whistleblowing",
+        "legal-notice",
+        "accessibility",
+        "security-policy",
+    ];
+    const italian = [
+        "whistleblowing",
+        "note-legali",
+        "accessibilita",
+        "security-policy",
+    ];
     for (const slug of legal)
         assert.ok(existsSync(join(site, slug, "index.html")), slug);
     for (const slug of italian)

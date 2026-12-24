@@ -1,7 +1,7 @@
 # What this project needs. A pull request shows what would change, main changes it.
 version: 1
 publish:
-  site: { built-files: _site, worker: cocreiamo-www }
+  site: { built-files: www/_site, worker: cocreiamo-www }
 
 # The speed and the errors of the pages, at vitals.cocreiamo.com.
 vitals: {}

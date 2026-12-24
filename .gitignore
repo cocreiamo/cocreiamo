@@ -1,6 +1,3 @@
-_site/
-node_modules/
-
 # logs
 npm-debug.log*
 
@@ -13,9 +10,6 @@ npm-debug.log*
 .idea/
 .vscode/
 .DS_Store
-
-# tailwind build artifact
-src/assets/css/site.css
 
 # local secrets
 .envrc
