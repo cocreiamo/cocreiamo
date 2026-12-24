@@ -12,9 +12,13 @@ on:
       do:
         description: What to do
         type: choice
-        options: [publish, provide, back-up, restore]
+        options: [publish, provide, move-state, back-up, restore]
       day:
         description: "For restore: the day of the backup (2026-12-31); empty for the latest"
+      old:
+        description: "For move-state: the name that the component had"
+      new:
+        description: "For move-state: the name that it has now"
 
 permissions: {}
 
@@ -27,10 +31,12 @@ jobs:
       id-token: write
       pull-requests: write
       security-events: write
-    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@0830b9056ac93f34936b557d7e8e5d5f80bafb70 # v2.0.0
+    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@d34d3000622c1dc737cbbd99138445bd6d1c6c91 # v4.0.0
     with:
       do: ${{ inputs.do }}
       day: ${{ inputs.day }}
+      old: ${{ inputs.old }}
+      new: ${{ inputs.new }}
     secrets:
       WEBSITE_HOSTING_SSH_KEY: ${{ secrets.WEBSITE_HOSTING_SSH_KEY }}
       WEBSITE_BACKUP_PASSWORD: ${{ secrets.WEBSITE_BACKUP_PASSWORD }}
