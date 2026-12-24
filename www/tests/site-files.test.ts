@@ -50,7 +50,7 @@ test("security.txt does not expire within sixty days detects a lapsed or missing
 
 test("security.txt names a contact and its own canonical address", () => {
     const body = text(join(site, ".well-known", "security.txt"));
-    assert.match(body, /^Contact: mailto:\S+@\S+$/m);
+    assert.match(body, /^Contact: mailto:security@cocreiamo\.com$/m, "reports go to the address that is made for them");
     assert.match(
         body,
         /^Canonical: https:\/\/\S+\/\.well-known\/security\.txt$/m,
