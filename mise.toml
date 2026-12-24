@@ -21,14 +21,17 @@ depends = ["dev:*"]
 
 [tasks."dev:styles"]
 description = "Rebuild the styles on change"
+dir = "www"
 run = "npx @tailwindcss/cli -i ./src/assets/css/input.css -o ./src/assets/css/site.css --watch=always"
 
 [tasks."dev:pages"]
 description = "Serve the pages and rebuild them on change"
+dir = "www"
 run = "npx @11ty/eleventy --config=eleventy.config.ts --serve"
 
 [tasks.build]
-description = "The site in _site/"
+description = "The site in www/_site/"
+dir = "www"
 run = [
   "npx @tailwindcss/cli -i ./src/assets/css/input.css -o ./src/assets/css/site.css --minify",
   "npx @11ty/eleventy --config=eleventy.config.ts",
@@ -37,4 +40,5 @@ run = [
 
 [tasks.test]
 description = "Test the built site"
+dir = "www"
 run = "node --test 'tests/*.ts'"
