@@ -9,7 +9,7 @@ SPDX-License-Identifier = "LicenseRef-Cocreiamo"
 
 # The font Poppins, by the Indian Type Foundry.
 [[annotations]]
-path = "src/assets/fonts/**"
+path = "www/src/assets/fonts/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)"
 SPDX-License-Identifier = "OFL-1.1"
