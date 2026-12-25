@@ -1,17 +1,3 @@
-# logs
-npm-debug.log*
-
-# env / secrets
+node_modules/
 .env
 .env.*
-!.env.example
-
-# editors
-.idea/
-.vscode/
-.DS_Store
-
-# local secrets
-.envrc
-
-.cache/
