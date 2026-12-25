@@ -31,7 +31,7 @@ jobs:
       id-token: write
       pull-requests: write
       security-events: write
-    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@v9.0.0
+    uses: cocreiamo/platform/.github/workflows/lifecycle.yml@v9.2.1
     with:
       do: ${{ inputs.do }}
       day: ${{ inputs.day }}
