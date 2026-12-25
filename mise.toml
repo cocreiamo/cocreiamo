@@ -13,7 +13,7 @@ includes = [
 ]
 
 [tools]
-node = "26.15.0"
+node = "26.15.1"
 
 [tasks.dev]
 description = "The site at http://localhost:8080, rebuilt on change"
